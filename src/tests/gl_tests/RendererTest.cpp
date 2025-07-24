@@ -9,6 +9,7 @@
 //   configured incorrectly. For example, they might be using the D3D11 renderer when the test is
 //   meant to be using the D3D9 renderer.
 
+#include <cstdio>
 #include "common/string_utils.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
@@ -42,6 +43,7 @@ TEST_P(RendererTest, Strings)
 
 TEST_P(RendererTest, RequestedRendererCreated)
 {
+
     std::string rendererString =
         std::string(reinterpret_cast<const char *>(glGetString(GL_RENDERER)));
     angle::ToLower(&rendererString);
@@ -212,10 +214,86 @@ TEST_P(RendererTest, Draw)
     glDrawArrays(GL_TRIANGLES, 0, 3);
 }
 
+// This test validates that the GL_RENDERER string reported by ANGLE adheres to the
+// canonical format: "ANGLE (Vendor, Renderer, Version)".
+// This format is a de-facto API contract relied upon by upstream clients like Skia
+// to enable workarounds and optimizations.
+TEST_P(RendererTest, ValidateCanonicalFormat)
+{
+    // Use the idiomatic IsNULL() check to skip this test on the Null backend.
+    if (IsNULL())
+    {
+        std::cout << "Skipping canonical format validation for the Null backend." << std::endl;
+        return;
+    }
+
+    // 1. Query the renderer string from the driver.
+    const char *rendererCStr = reinterpret_cast<const char *>(glGetString(GL_RENDERER));
+    ASSERT_NE(rendererCStr, nullptr);
+    std::string rendererStr(rendererCStr);
+    std::cout << "Renderer string detected: \"" << rendererStr << "\"" << std::endl;
+
+    // 2. The string must start with "ANGLE (" and end with ")".
+    const std::string prefix = "ANGLE (";
+    const std::string suffix = ")";
+
+    ASSERT_EQ(rendererStr.rfind(prefix, 0), static_cast<size_t>(0))
+        << "Renderer string must start with '" << prefix << "'. Got: " << rendererStr;
+    ASSERT_EQ(rendererStr.length() - suffix.length(), rendererStr.rfind(suffix))
+        << "Renderer string must end with '" << suffix << "'. Got: " << rendererStr;
+
+    // 3. Use sscanf to robustly parse the three components.
+    char vendor[128]   = "";
+    char renderer[128] = "";
+    char version[128]  = "";
+
+    std::string innerStr = rendererStr.substr(
+        prefix.length(), rendererStr.length() - prefix.length() - suffix.length());
+
+    int itemsParsed =
+        sscanf(innerStr.c_str(), "%127[^,], %127[^,], %127[^)]", vendor, renderer, version);
+
+    // 4. Validate that all three components were successfully parsed and are not empty.
+    ASSERT_EQ(itemsParsed, 3) << "Failed to parse the expected three components (vendor, renderer, "
+                                 "version) from the renderer string: "
+                              << rendererStr;
+
+    EXPECT_GT(strlen(vendor), static_cast<size_t>(0)) << "Vendor component should not be empty.";
+    EXPECT_GT(strlen(renderer), static_cast<size_t>(0))
+        << "Renderer component should not be empty.";
+    EXPECT_GT(strlen(version), static_cast<size_t>(0)) << "Version component should not be empty.";
+
+    // 5. Impose the character set contract on each component.
+    //    To ensure compatibility with string parsers in clients like Skia and Chrome,
+    //    the Vendor, Renderer, and Version strings must only contain the following
+    //    printable 7-bit ASCII characters:
+    //      - Alphanumeric: a-z, A-Z, 0-9
+    //      - Space: ' '
+    //      - Punctuation: '.', '-', '_'
+    //      - Brackets: '(', ')'
+    auto validate_component_chars = [&](const char *componentName, const char *componentStr) {
+        SCOPED_TRACE(std::string(componentName) + " component check");
+        for (const char *c = componentStr; *c != '\0'; ++c)
+        {
+            bool is_allowed = (*c >= 'a' && *c <= 'z') || (*c >= 'A' && *c <= 'Z') ||
+                              (*c >= '0' && *c <= '9') || *c == ' ' || *c == '.' || *c == '-' ||
+                              *c == '_' || *c == '(' || *c == ')';
+            EXPECT_TRUE(is_allowed) << "Component contains a forbidden character: '" << *c
+                                    << "' (ASCII: " << static_cast<int>(*c)
+                                    << "). Full component string: \"" << componentStr << "\"";
+        }
+    };
+
+    validate_component_chars("Vendor", vendor);
+    validate_component_chars("Renderer", renderer);
+    validate_component_chars("Version", version);
+
+    EXPECT_GL_NO_ERROR();
+}
+
 // Select configurations (e.g. which renderer, which GLES major version) these tests should be run
 // against.
 // TODO(http://anglebug.com/42266907): move ES2_WEBGPU to the definition of
 // ANGLE_ALL_TEST_PLATFORMS_ES2 once webgpu is developed enough to run more tests.
-ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_NULL_AND(RendererTest,
-                                                         ES2_WEBGPU());
+ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_NULL_AND(RendererTest, ES2_WEBGPU());
 }  // namespace angle
