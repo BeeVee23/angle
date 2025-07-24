@@ -16,6 +16,24 @@
       "message": "do you mean android_main() **doesn\u0027t** return?",
       "revId": "2cbc2465d4cf5669aac128c95ec5769224417659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e7655c_a00b2802",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-07-24T15:05:10Z",
+      "side": 1,
+      "message": "Yup. Good catch. Fixed.",
+      "parentUuid": "cc18ddff_125b731c",
+      "revId": "2cbc2465d4cf5669aac128c95ec5769224417659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
