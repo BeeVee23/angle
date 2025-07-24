@@ -139,6 +139,7 @@ class UtilsVk : angle::NonCopyable
         // and source clipping effects have already been applied to it.
         gl::Rectangle blitArea;
         int srcLayer;
+        int layerCount;
         // Whether linear or point sampling should be used.
         bool linear;
         bool flipX;
