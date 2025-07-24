@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee36ca3d_087dffee",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-24T01:08:27Z",
+      "side": 1,
+      "message": "Note that for the sake of code review, this is intentionally not grouped together with the other VertexArrayPrivate methods. Will move all VertexArray functions to the bottom of file before landing.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "revId": "4633a15f4b7b3c5bc04830dbd83188d8c6d42a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
