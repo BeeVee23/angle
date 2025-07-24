@@ -1186,9 +1186,21 @@ angle::Result FramebufferVk::blitWithCommand(ContextVk *contextVk,
     }
 
     vk::CommandResources resources;
-    resources.onImageTransferRead(imageAspectMask, srcImage);
-    resources.onImageTransferWrite(drawRenderTarget->getLevelIndex(), 1,
-                                   drawRenderTarget->getLayerIndex(), 1, imageAspectMask, dstImage);
+    if (srcImage != dstImage)
+    {
+        resources.onImageTransferRead(imageAspectMask, srcImage);
+        resources.onImageTransferWrite(drawRenderTarget->getLevelIndex(), 1,
+                                       drawRenderTarget->getLayerIndex(), 1, imageAspectMask,
+                                       dstImage);
+    }
+    else
+    {
+        resources.onImageSelfCopy(readRenderTarget->getLevelIndex(), 1,
+                                  readRenderTarget->getLayerIndex(), 1,
+                                  drawRenderTarget->getLevelIndex(), 1,
+                                  drawRenderTarget->getLayerIndex(), 1, imageAspectMask, srcImage);
+    }
+
     vk::OutsideRenderPassCommandBuffer *commandBuffer;
     ANGLE_TRY(contextVk->getOutsideRenderPassCommandBuffer(resources, &commandBuffer));
 
@@ -1561,10 +1573,11 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             ANGLE_TRY(
                 contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForBlit));
 
-            const vk::ImageView *copyImageView = nullptr;
-            ANGLE_TRY(readRenderTarget->getCopyImageView(contextVk, &copyImageView));
+            const vk::ImageView *sampleImageView = nullptr;
+            ANGLE_TRY(readRenderTarget->getLevelSampleImageView(
+                contextVk, VK_IMAGE_ASPECT_COLOR_BIT, &sampleImageView));
             ANGLE_TRY(utilsVk.colorBlitResolve(
-                contextVk, this, &readRenderTarget->getImageForCopy(), copyImageView, params));
+                contextVk, this, &readRenderTarget->getImageForCopy(), sampleImageView, params));
         }
     }
 
@@ -1682,13 +1695,13 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
 
                 if (blitDepthBuffer)
                 {
-                    ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
+                    ANGLE_TRY(readRenderTarget->getLevelSampleImageView(
                         contextVk, VK_IMAGE_ASPECT_DEPTH_BIT, &depthView));
                 }
 
                 if (blitStencilBuffer)
                 {
-                    ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
+                    ANGLE_TRY(readRenderTarget->getLevelSampleImageView(
                         contextVk, VK_IMAGE_ASPECT_STENCIL_BIT, &stencilView));
                 }
 
