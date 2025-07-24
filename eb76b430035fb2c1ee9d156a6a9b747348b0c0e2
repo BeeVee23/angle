@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d2b00b0_057c2615",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-24T09:47:42Z",
+      "side": 1,
+      "message": "Thanks for the details. I have made the changes.",
+      "parentUuid": "a62f8c89_34ba1200",
+      "revId": "eb76b430035fb2c1ee9d156a6a9b747348b0c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2c9ef36_73dc3ff3",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 2
