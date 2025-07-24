@@ -1836,6 +1836,19 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameImageColor);
                         return false;
                     }
+
+                    if (readColorBuffer->getResource() == attachment->getResource())
+                    {
+                        if (readColorBuffer->type() == GL_RENDERBUFFER ||
+                            (readColorBuffer->type() == GL_TEXTURE &&
+                             (readColorBuffer->mipLevel() == attachment->mipLevel() ||
+                              readColorBuffer->getTextureImageIndex() ==
+                                  attachment->getTextureImageIndex())))
+                        {
+                            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                            return false;
+                        }
+                    }
                 }
             }
 
@@ -1882,6 +1895,12 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                 if (context->isWebGL() && *readBuffer == *drawBuffer)
                 {
                     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameImageDepthOrStencil);
+                    return false;
+                }
+
+                if (readBuffer->getResource() == drawBuffer->getResource())
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
                     return false;
                 }
             }
