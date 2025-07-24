@@ -111,6 +111,8 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
     // For 3D textures, the 2D view created for render target is invalid to read from.  The
     // following will return a view to the whole image (for all types, including 3D and 2DArray).
     angle::Result getCopyImageView(ContextVk *contextVk, const vk::ImageView **imageViewOut) const;
+    angle::Result getSampleImageView(vk::ErrorContext *context,
+                                     const vk::ImageView **imageViewOut) const;
 
     angle::FormatID getImageActualFormatID() const;
     const angle::Format &getImageActualFormat() const;
