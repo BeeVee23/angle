@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e142db1_6e118972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-24T07:45:58Z",
+      "side": 1,
+      "message": "Validity of user-provided pointers is considered undefined by the OpenGL WG. The reasoning is as follows:\n- An OpenGL implementation cannot know whether an arbitrary user pointer is valid or not. Even if it\u0027s not NULL, it can cause runtime crashes on access.\n- An application that passes a null pointer to a command that does not explicitly support it is likely incorrect and thus should be fixed. Generating an error or causing a runtime crash is arguably better than doing nothing.\n\nGiven that the whole purpose of these two commands is to return two values, I\u0027d suggest generating `INVALID_VALUE` instead of doing a no-op when either of those pointers is NULL.",
+      "parentUuid": "01f6d89e_b10c84fd",
+      "revId": "eb76b430035fb2c1ee9d156a6a9b747348b0c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2c9ef36_73dc3ff3",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 2
