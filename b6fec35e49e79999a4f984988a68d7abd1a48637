@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e34aee2_f666f0dd",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "I still think we should deduplicate this. It\u0027s one codebase, we have to keep it maintainable. I left some specific suggestions below.",
+      "parentUuid": "51a2a22f_346e256c",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9af4de4_b8dfec73",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 5
@@ -301,6 +319,24 @@
       "side": 1,
       "message": "We already finished per draw VRS in this patch and could expose this extension, there are 3 extension for VRS to expose\n        GL_EXT_fragment_shading_rate\n        GL_EXT_fragment_shading_rate_primitive\n        GL_EXT_fragment_shading_rate_attachment",
       "parentUuid": "4aeec298_3199e419",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5fa297_e0a33316",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "40203977_26d09d11",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -453,6 +489,24 @@
       "side": 1,
       "message": "Add a error test, thanks.",
       "parentUuid": "740fb992_c41594e5",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80684fcd_b9bbde8e",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "88284742_db56a712",
       "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

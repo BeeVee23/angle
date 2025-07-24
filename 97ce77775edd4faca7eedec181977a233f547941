@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32eaa76b_3e8f40b3",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "Left over, please revert (and save some unnecessary autogen hash changes)",
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35341bad_fd0629dc",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "For consistency, this should go in the `Caps` struct above. I\u0027m not opposed to them being grouped in a struct, but you can move this up and instantiate it in `Caps`",
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccf8ca8_70e8377a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "Please deduplicate the two dirty bits back in one. The implementation in this function is already almost good enough to handle the EXT case. It just needs two things:\n\nOne is to add the new cases to the `switch` below. Another is this:\n\n```suggestion\n    gl::ShadingRate shadingRate \u003d\n        isFoveationEnabled ? gl::ShadingRate::_1x1 : getState().getShadingRateQCOM();\n    if (shadingRate \u003d\u003d gl::ShadingRate::Undefined)\n    {\n        // Shading rate has not been set through the QCOM extension.\n        // Take the rate from the EXT extension, which defaults to 1x1 if not set.\n        shadingRate \u003d getState().getShadingRateEXT();\n    }\n```",
+      "range": {
+        "startLine": 3217,
+        "startChar": 0,
+        "endLine": 3223,
+        "endChar": 5
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3675deec_ab3a4144",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "`GetShadingRateFromVkExtent` is now unnecessary, `GetShadingRateExtFromVkExtent` produces the same values for the smaller QCOM subset.\n\nPlease deduplicate the QCOM and EXT members in `Renderer`. Bear in mind that this is `namespace vk`, meaning it\u0027s not supposed to care about GL as much, that\u0027s the job of `ContextGL` for example, in `namespace rx`.\n\nSo architecturally:\n\n* `vk::Renderer` would include only what you currently have for EXT version, which corresponds to what Vulkan offers.\n* `rx::ContextVk` (and anything else in `namespace rx`) would have to mask `mSupportedFragmentShadingRates` with a `constexpr` mask predefined for what is valid for QCOM, which would be the OpenGL logic.",
+      "range": {
+        "startLine": 4763,
+        "startChar": 0,
+        "endLine": 4771,
+        "endChar": 60
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609df246_b3c0d985",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T11:20:51Z",
+      "side": 1,
+      "message": "This weirdness will be gone if you move `FragmentShadingRateProperties` into `Caps` per the other comment 😊",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 5
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
