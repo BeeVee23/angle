@@ -1165,6 +1165,7 @@ angle::Result FramebufferVk::blitWithCommand(ContextVk *contextVk,
 
     vk::ImageHelper *srcImage = &readRenderTarget->getImageForCopy();
     vk::ImageHelper *dstImage = &drawRenderTarget->getImageForWrite();
+    VkImageLayout srcImageLayout, dstImageLayout;
 
     VkImageAspectFlags imageAspectMask = srcImage->getAspectFlags();
     VkImageAspectFlags blitAspectMask  = imageAspectMask;
@@ -1180,9 +1181,24 @@ angle::Result FramebufferVk::blitWithCommand(ContextVk *contextVk,
     }
 
     vk::CommandBufferAccess access;
-    access.onImageTransferRead(imageAspectMask, srcImage);
-    access.onImageTransferWrite(drawRenderTarget->getLevelIndex(), 1,
-                                drawRenderTarget->getLayerIndex(), 1, imageAspectMask, dstImage);
+    if (srcImage != dstImage)
+    {
+        access.onImageTransferRead(imageAspectMask, srcImage);
+        access.onImageTransferWrite(drawRenderTarget->getLevelIndex(), 1,
+                                    drawRenderTarget->getLayerIndex(), 1, imageAspectMask,
+                                    dstImage);
+        srcImageLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+        dstImageLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+    }
+    else
+    {
+        access.onImageSelfCopy(readRenderTarget->getLevelIndex(), 1,
+                               readRenderTarget->getLayerIndex(), 1,
+                               drawRenderTarget->getLevelIndex(), 1,
+                               drawRenderTarget->getLayerIndex(), 1, imageAspectMask, srcImage);
+        srcImageLayout = VK_IMAGE_LAYOUT_GENERAL;
+        dstImageLayout = VK_IMAGE_LAYOUT_GENERAL;
+    }
     vk::OutsideRenderPassCommandBuffer *commandBuffer;
     ANGLE_TRY(contextVk->getOutsideRenderPassCommandBuffer(access, &commandBuffer));
 
@@ -1217,9 +1233,8 @@ angle::Result FramebufferVk::blitWithCommand(ContextVk *contextVk,
                                         &blit.dstOffsets[1]);
     }
 
-    commandBuffer->blitImage(srcImage->getImage(), VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                             dstImage->getImage(), VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit,
-                             gl_vk::GetFilter(filter));
+    commandBuffer->blitImage(srcImage->getImage(), srcImageLayout, dstImage->getImage(),
+                             dstImageLayout, 1, &blit, gl_vk::GetFilter(filter));
 
     return angle::Result::Continue;
 }
@@ -1555,10 +1570,10 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             ANGLE_TRY(
                 contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForBlit));
 
-            const vk::ImageView *copyImageView = nullptr;
-            ANGLE_TRY(readRenderTarget->getCopyImageView(contextVk, &copyImageView));
+            const vk::ImageView *destView = nullptr;
+            ANGLE_TRY(readRenderTarget->getImageView(contextVk, &destView));
             ANGLE_TRY(utilsVk.colorBlitResolve(
-                contextVk, this, &readRenderTarget->getImageForCopy(), copyImageView, params));
+                contextVk, this, &readRenderTarget->getImageForCopy(), destView, params));
         }
     }
 
