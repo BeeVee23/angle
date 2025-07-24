@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7eb9c39a_84804c44",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-24T10:43:44Z",
+      "side": 1,
+      "message": "Should be just `shaders !\u003d nullptr`.",
+      "parentUuid": "f16ac69c_e49555a4",
+      "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc654a35_1a9db76e",
         "filename": "src/libANGLE/Program.cpp",
         "patchSetId": 4
@@ -54,6 +72,24 @@
       "writtenOn": "2025-07-24T10:34:02Z",
       "side": 1,
       "message": "This condition should be removed.",
+      "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d415910_33249b7d",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-24T10:43:44Z",
+      "side": 1,
+      "message": "The condition should stay.",
+      "parentUuid": "cc654a35_1a9db76e",
       "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
