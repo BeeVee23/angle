@@ -158,10 +158,12 @@ class Renderer : angle::NonCopyable
     void reloadVolkIfNeeded() const;
     void onDestroy(vk::ErrorContext *context);
 
+    void recordGuiltyContextID(gl::ContextID contextID);
     void notifyDeviceLost();
     bool isDeviceLost() const;
     bool hasSharedGarbage();
 
+    gl::ContextID getGuiltyContextID() const;
     std::string getVendorString() const;
     std::string getRendererDescription() const;
     std::string getVersionString(bool includeFullVersion) const;
@@ -1073,6 +1075,9 @@ class Renderer : angle::NonCopyable
 
     // Record submitted queue serials not belongs to any context.
     vk::ResourceUse mSubmittedResourceUse;
+
+    // Record the context that causes graphics reset
+    gl::ContextID mGuiltyContextID;
 };
 
 ANGLE_INLINE Serial Renderer::generateQueueSerial(SerialIndex index)

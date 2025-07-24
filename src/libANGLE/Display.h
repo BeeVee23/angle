@@ -93,6 +93,7 @@ struct DisplayState final : private angle::NonCopyable
     std::shared_ptr<angle::WorkerThreadPool> multiThreadPool;
 
     mutable bool deviceLost;
+    mutable gl::ContextID guiltyContextID;
 };
 
 // Constant coded here as a reasonable limit.

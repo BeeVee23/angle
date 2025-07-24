@@ -1884,7 +1884,8 @@ Renderer::Renderer()
       mSupportedBufferWritePipelineStageMask(0),
       mSupportedVulkanShaderStageMask(0),
       mMemoryAllocationTracker(MemoryAllocationTracker(this)),
-      mMaxBufferMemorySizeLimit(0)
+      mMaxBufferMemorySizeLimit(0),
+      mGuiltyContextID(0)
 {
     VkFormatProperties invalid = {0, 0, kInvalidFormatFeatureFlags};
     mFormatProperties.fill(invalid);
@@ -2013,6 +2014,11 @@ VkResult Renderer::retrieveDeviceLostDetails() const
         return VK_SUCCESS;
     }
     return RetrieveDeviceLostInfoFromDevice(mDevice, mFaultFeatures);
+}
+
+void Renderer::recordGuiltyContextID(gl::ContextID contextID)
+{
+    mGuiltyContextID = contextID;
 }
 
 void Renderer::notifyDeviceLost()
@@ -4464,6 +4470,11 @@ angle::Result Renderer::checkQueueForSurfacePresent(vk::ErrorContext *context,
 
     *supportedOut = supportsPresent == VK_TRUE;
     return angle::Result::Continue;
+}
+
+gl::ContextID Renderer::getGuiltyContextID() const
+{
+    return mGuiltyContextID;
 }
 
 std::string Renderer::getVendorString() const

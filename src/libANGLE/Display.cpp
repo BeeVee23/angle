@@ -715,7 +715,8 @@ DisplayState::DisplayState(EGLNativeDisplayType nativeDisplayId)
       displayId(nativeDisplayId),
       singleThreadPool(nullptr),
       multiThreadPool(nullptr),
-      deviceLost(false)
+      deviceLost(false),
+      guiltyContextID(0)
 {}
 
 DisplayState::~DisplayState() {}
@@ -731,7 +732,14 @@ void DisplayState::notifyDeviceLost() const
         std::lock_guard<angle::SimpleMutex> lock(contextMapMutex);
         for (auto context = contextMap.begin(); context != contextMap.end(); context++)
         {
-            context->second->markContextLost(gl::GraphicsResetStatus::UnknownContextReset);
+            if (context->first == guiltyContextID.value)
+            {
+                context->second->markContextLost(gl::GraphicsResetStatus::GuiltyContextReset);
+            }
+            else
+            {
+                context->second->markContextLost(gl::GraphicsResetStatus::InnocentContextReset);
+            }
         }
     }
 
