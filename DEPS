@@ -1028,11 +1028,20 @@ deps = {
     'url': Var('chromium_git') + '/external/github.com/KhronosGroup/VK-GL-CTS' + '@' + Var('vk_gl_cts_revision'),
   },
 
+<<<<<<< PATCH SET (457cace4bac3aa87f25f5a0807c299449b189219 Remove dupe dependency: vulkan-deps)
+||||||| BASE
+  'third_party/vulkan-deps': {
+    'url': Var('chromium_git') + '/vulkan-deps@0b8bda098b9aec66881812324314085f9bc53983',
+    'condition': 'not build_with_chromium',
+  },
+
+=======
   'third_party/vulkan-deps': {
     'url': Var('chromium_git') + '/vulkan-deps@b7374531e4a2dcec81a18fe09d02a2c16668c1a5',
     'condition': 'not build_with_chromium',
   },
 
+>>>>>>> BASE      (cd6680b48470187988a870f0be20c61312141075 Tests: Add Last Z: Survival Shooter trace)
   'third_party/glslang/src': {
     'url': '{chromium_git}/external/github.com/KhronosGroup/glslang@f43df42fe69bb38d43625b53e0706bbee43d74b4',
     'condition': 'not build_with_chromium',
