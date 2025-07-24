@@ -1836,6 +1836,28 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameImageColor);
                         return false;
                     }
+
+                    if (readColorBuffer->getResource() == attachment->getResource())
+                    {
+                        if (readColorBuffer->isRenderToTexture())
+                        {
+                            bool sameMipLevel =
+                                readColorBuffer->mipLevel() == attachment->mipLevel();
+                            bool sameLayerOrFace =
+                                (readColorBuffer->layer() == attachment->layer() ||
+                                 readColorBuffer->cubeMapFace() == attachment->cubeMapFace());
+                            if (sameMipLevel && sameLayerOrFace)
+                            {
+                                ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                            return false;
+                        }
+                    }
                 }
             }
 
@@ -1882,6 +1904,12 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                 if (context->isWebGL() && *readBuffer == *drawBuffer)
                 {
                     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameImageDepthOrStencil);
+                    return false;
+                }
+
+                if (readBuffer->getResource() == drawBuffer->getResource())
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
                     return false;
                 }
             }
