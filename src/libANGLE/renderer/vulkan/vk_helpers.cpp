@@ -12976,8 +12976,8 @@ angle::Result ImageViewHelper::getLevelLayerDrawImageViewImpl(ErrorContext *cont
     // Note that these views are specifically made to be used as framebuffer attachments, and
     // therefore don't have swizzle.
     return image.initReinterpretedLayerImageView(
-        context, Get2DTextureType(layerCount, image.getSamples()), image.getAspectFlags(),
-        gl::SwizzleState(), imageViewOut, levelVk, 1, layer, layerCount,
+        context, Get2DTextureType(image.getLayerCount(), image.getSamples()),
+        image.getAspectFlags(), gl::SwizzleState(), imageViewOut, levelVk, 1, layer, layerCount,
         vk::ImageHelper::kDefaultImageViewUsageFlags, actualFormat, GL_NONE);
 }
 
@@ -13123,9 +13123,9 @@ angle::Result ImageViewHelper::getLevelLayerDepthOrStencilImageViewImpl(
     // Note that these views are specifically made to be used as input attachments, and
     // therefore don't have swizzle.
     return image.initReinterpretedLayerImageView(
-        context, Get2DTextureType(layerCount, image.getSamples()), aspect, gl::SwizzleState(),
-        imageViewOut, levelVk, 1, layer, layerCount, vk::ImageHelper::kDefaultImageViewUsageFlags,
-        image.getActualFormatID(), GL_NONE);
+        context, Get2DTextureType(image.getLayerCount(), image.getSamples()), aspect,
+        gl::SwizzleState(), imageViewOut, levelVk, 1, layer, layerCount,
+        vk::ImageHelper::kDefaultImageViewUsageFlags, image.getActualFormatID(), GL_NONE);
 }
 
 angle::Result ImageViewHelper::initFragmentShadingRateView(ContextVk *contextVk, ImageHelper *image)
