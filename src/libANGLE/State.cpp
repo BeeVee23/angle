@@ -3276,12 +3276,13 @@ angle::Result State::detachBuffer(Context *context, const Buffer *buffer)
     {
         ANGLE_TRY(curTransformFeedback->detachBuffer(context, bufferID));
         context->getStateCache().onActiveTransformFeedbackChange(context);
+        context->getMutablePrivateStateCache()->updateBasicDrawElementsError();
     }
 
     if (mVertexArray && mVertexArray->detachBuffer(context, bufferID))
     {
         mDirtyObjects.set(state::DIRTY_OBJECT_VERTEX_ARRAY);
-        context->getStateCache().onVertexArrayStateChange(context);
+        context->getMutablePrivateStateCache()->onVertexArrayStateChange();
     }
 
     for (size_t uniformBufferIndex : mBoundUniformBuffersMask)

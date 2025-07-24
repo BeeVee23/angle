@@ -973,7 +973,7 @@ ANGLE_INLINE bool ValidateDrawElementsBase(const Context *context,
         return false;
     }
 
-    intptr_t drawElementsError = context->getStateCache().getBasicDrawElementsError(context);
+    intptr_t drawElementsError = context->getPrivateStateCache().getBasicDrawElementsError(context);
     if (ANGLE_UNLIKELY(drawElementsError))
     {
         // All errors from ValidateDrawElementsStates return INVALID_OPERATION.

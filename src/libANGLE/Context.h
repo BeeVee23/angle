@@ -172,6 +172,8 @@ class PrivateStateCache final : angle::NonCopyable
     PrivateStateCache();
     ~PrivateStateCache();
 
+    void initialize();
+
     void onCapChange() { mIsCachedBasicDrawStatesErrorValid = false; }
     void onColorMaskChange() { mIsCachedBasicDrawStatesErrorValid = false; }
     void onDefaultVertexAttributeChange() { mIsCachedBasicDrawStatesErrorValid = false; }
@@ -197,18 +199,66 @@ class PrivateStateCache final : angle::NonCopyable
 
     void onStencilStateChange() { mIsCachedBasicDrawStatesErrorValid = false; }
 
-    bool isCachedBasicDrawStatesErrorValid() const { return mIsCachedBasicDrawStatesErrorValid; }
-    void setCachedBasicDrawStatesErrorValid() const { mIsCachedBasicDrawStatesErrorValid = true; }
+    void onBufferBindingChange()
+    {
+        mIsCachedBasicDrawStatesErrorValid = false;
+        mCachedBasicDrawElementsError      = kInvalidPointer;
+    }
 
-    void onVertexArrayStateChange(const PrivateState &privateState)
+    void onVertexArrayBindingChange()
+    {
+        mIsCachedActiveAttribMasksValid    = false;
+        mIsCachedBasicDrawStatesErrorValid = false;
+        mCachedBasicDrawElementsError      = kInvalidPointer;
+    }
+    void onVertexArrayStateChange()
+    {
+        mIsCachedActiveAttribMasksValid    = false;
+        mIsCachedBasicDrawStatesErrorValid = false;
+        mCachedBasicDrawElementsError      = kInvalidPointer;
+    }
+    void onVertexArrayFormatChange() { mIsCachedActiveAttribMasksValid = false; }
+    void onVertexArrayBufferContentsChange()
     {
         mIsCachedActiveAttribMasksValid    = false;
         mIsCachedBasicDrawStatesErrorValid = false;
     }
+    void onVertexArrayBufferStateChange()
+    {
+        mIsCachedBasicDrawStatesErrorValid = false;
+        mCachedBasicDrawElementsError      = kInvalidPointer;
+    }
+
+    // Places that can trigger updateBasicDrawElementsError:
+    // 1. onActiveTransformFeedbackChange.
+    // 2. onVertexArrayBufferStateChange.
+    // 3. onBufferBindingChange.
+    // 4. onVertexArrayStateChange.
+    // 5. onVertexArrayBindingStateChange.
+    intptr_t getBasicDrawElementsError(const Context *context) const
+    {
+        if (mCachedBasicDrawElementsError != kInvalidPointer)
+        {
+            return mCachedBasicDrawElementsError;
+        }
+
+        return getBasicDrawElementsErrorImpl(context);
+    }
+
+    // Cache update functions.
+    void updateBasicDrawElementsError() { mCachedBasicDrawElementsError = kInvalidPointer; }
+
+    bool isCachedBasicDrawStatesErrorValid() const { return mIsCachedBasicDrawStatesErrorValid; }
+    void setCachedBasicDrawStatesErrorValid() const { mIsCachedBasicDrawStatesErrorValid = true; }
+
     bool isCachedActiveAttribMasksValid() const { return mIsCachedActiveAttribMasksValid; }
     void setCachedActiveAttribMasksValid() const { mIsCachedActiveAttribMasksValid = true; }
 
   private:
+    intptr_t getBasicDrawElementsErrorImpl(const Context *context) const;
+
+    static constexpr intptr_t kInvalidPointer = 1;
+
     // StateCache::mCachedBasicDrawStatesError* may be invalidated through numerous calls (see the
     // comment on getBasicDrawStatesErrorString), some of which may originate from other contexts
     // (through the observer interface).  However, ContextPrivate* helpers may also need to
@@ -225,6 +275,8 @@ class PrivateStateCache final : angle::NonCopyable
     // StateCache::mCachedNonInstancedVertexElementLimit,
     // StateCache::mCachedInstancedVertexElementLimit
     mutable bool mIsCachedActiveAttribMasksValid;
+
+    mutable intptr_t mCachedBasicDrawElementsError;
 };
 
 // Helper class for managing cache variables and state changes.
@@ -339,22 +391,6 @@ class StateCache final : angle::NonCopyable
         return getProgramPipelineErrorImpl(context);
     }
 
-    // Places that can trigger updateBasicDrawElementsError:
-    // 1. onActiveTransformFeedbackChange.
-    // 2. onVertexArrayBufferStateChange.
-    // 3. onBufferBindingChange.
-    // 4. onVertexArrayStateChange.
-    // 5. onVertexArrayBindingStateChange.
-    intptr_t getBasicDrawElementsError(const Context *context) const
-    {
-        if (mCachedBasicDrawElementsError != kInvalidPointer)
-        {
-            return mCachedBasicDrawElementsError;
-        }
-
-        return getBasicDrawElementsErrorImpl(context);
-    }
-
     // Places that can trigger updateValidDrawModes:
     // 1. onProgramExecutableChange.
     // 2. onActiveTransformFeedbackChange.
@@ -409,12 +445,7 @@ class StateCache final : angle::NonCopyable
     bool getCanDraw() const { return mCachedCanDraw; }
 
     // State change notifications.
-    void onVertexArrayBindingChange(Context *context);
     void onProgramExecutableChange(Context *context);
-    void onVertexArrayFormatChange(Context *context);
-    void onVertexArrayBufferContentsChange(Context *context);
-    void onVertexArrayStateChange(Context *context);
-    void onVertexArrayBufferStateChange(Context *context);
     void onGLES1TextureStateChange(Context *context);
     void onGLES1ClientStateChange(Context *context);
     void onDrawFramebufferChange(Context *context);
@@ -424,7 +455,6 @@ class StateCache final : angle::NonCopyable
     void onUniformBufferStateChange(Context *context);
     void onAtomicCounterBufferStateChange(Context *context);
     void onShaderStorageBufferStateChange(Context *context);
-    void onBufferBindingChange(Context *context);
 
     // Cache update functions.
     void updateActiveAttribsMask(const Context *context);
@@ -444,7 +474,6 @@ class StateCache final : angle::NonCopyable
         mCachedBasicDrawStatesErrorCode   = GL_NO_ERROR;
     }
     void updateProgramPipelineError() { mCachedProgramPipelineError = kInvalidPointer; }
-    void updateBasicDrawElementsError() { mCachedBasicDrawElementsError = kInvalidPointer; }
     void updateTransformFeedbackActiveUnpaused(Context *context);
     void updateVertexAttribTypesValidation(Context *context);
     void updateActiveShaderStorageBufferIndices(Context *context);
@@ -461,7 +490,6 @@ class StateCache final : angle::NonCopyable
     intptr_t getBasicDrawStatesErrorImpl(const Context *context,
                                          const PrivateStateCache *privateStateCache) const;
     intptr_t getProgramPipelineErrorImpl(const Context *context) const;
-    intptr_t getBasicDrawElementsErrorImpl(const Context *context) const;
 
     static constexpr intptr_t kInvalidPointer = 1;
 
@@ -517,7 +545,6 @@ class StateCache final : angle::NonCopyable
 
     mutable intptr_t mCachedBasicDrawStatesErrorString;
     mutable GLenum mCachedBasicDrawStatesErrorCode;
-    mutable intptr_t mCachedBasicDrawElementsError;
     // mCachedProgramPipelineError checks only the
     // current-program-exists subset of mCachedBasicDrawStatesError.
     // Therefore, mCachedProgramPipelineError follows

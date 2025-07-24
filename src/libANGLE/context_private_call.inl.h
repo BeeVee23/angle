@@ -1519,7 +1519,7 @@ inline void ContextPrivateDisableVertexAttribArray(PrivateState *privateState,
                                                    GLuint index)
 {
     privateState->setEnableVertexAttribArray(index, false);
-    privateStateCache->onVertexArrayStateChange(*privateState);
+    privateStateCache->onVertexArrayStateChange();
 }
 
 inline void ContextPrivateEnableVertexAttribArray(PrivateState *privateState,
@@ -1533,7 +1533,7 @@ inline void ContextPrivateEnableVertexAttribArray(PrivateState *privateState,
     }
 
     privateState->setEnableVertexAttribArray(index, true);
-    privateStateCache->onVertexArrayStateChange(*privateState);
+    privateStateCache->onVertexArrayStateChange();
 }
 
 }  // namespace gl
