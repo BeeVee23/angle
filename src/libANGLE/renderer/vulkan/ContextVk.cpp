@@ -3950,6 +3950,7 @@ void ContextVk::handleDeviceLost()
     (void)mRenderPassCommands->reset(this, &collector);
     collector.releaseCommandBuffers();
 
+    mRenderer->recordGuiltyContextID(mState.getContextID());
     mRenderer->notifyDeviceLost();
 }
 
@@ -4512,10 +4513,14 @@ gl::GraphicsResetStatus ContextVk::getResetStatus()
 {
     if (mRenderer->isDeviceLost())
     {
-        // TODO(geofflang): It may be possible to track which context caused the device lost and
-        // return either GL_GUILTY_CONTEXT_RESET or GL_INNOCENT_CONTEXT_RESET.
-        // http://anglebug.com/42261488
-        return gl::GraphicsResetStatus::UnknownContextReset;
+        if (mRenderer->getGuiltyContextID() == mState.getContextID())
+        {
+            return gl::GraphicsResetStatus::GuiltyContextReset;
+        }
+        else
+        {
+            return gl::GraphicsResetStatus::InnocentContextReset;
+        }
     }
 
     return gl::GraphicsResetStatus::NoError;

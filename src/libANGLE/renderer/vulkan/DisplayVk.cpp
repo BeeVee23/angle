@@ -682,6 +682,7 @@ std::shared_ptr<angle::WaitableEvent> DisplayVk::postMultiThreadWorkerTask(
 
 void DisplayVk::notifyDeviceLost()
 {
+    mState.guiltyContextID = mRenderer->getGuiltyContextID();
     mState.notifyDeviceLost();
 }
 
