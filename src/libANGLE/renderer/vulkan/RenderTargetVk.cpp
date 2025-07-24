@@ -307,6 +307,48 @@ angle::Result RenderTargetVk::getCopyImageView(ContextVk *contextVk,
                                        : getImageView(contextVk, imageViewOut);
 }
 
+angle::Result RenderTargetVk::getLevelSampleImageView(ContextVk *contextVk,
+                                                      VkImageAspectFlagBits aspect,
+                                                      const vk::ImageView **imageViewOut) const
+{
+    vk::ImageHelper *image;
+    vk::ImageViewHelper *imageViews;
+    if (!isResolveImageOwnerOfData())
+    {
+        image      = mImage;
+        imageViews = mImageViews;
+    }
+    else
+    {
+        image      = mResolveImage;
+        imageViews = mResolveImageViews;
+    }
+    ASSERT(image->valid() && imageViews);
+    vk::LevelIndex levelVk = image->toVkLevel(getLevelIndexForImage(*image));
+    gl::TextureType type;
+
+    if (image->getType() == VK_IMAGE_TYPE_3D)
+    {
+        type = gl::TextureType::_3D;
+    }
+    else
+    {
+        type = vk::Get2DTextureType(image->getLayerCount(), image->getSamples());
+    }
+
+    if (aspect == VK_IMAGE_ASPECT_COLOR_BIT)
+    {
+        return imageViews->getLevelStorageImageView(contextVk, type, *image, levelVk, 0,
+                                                    VK_IMAGE_USAGE_SAMPLED_BIT,
+                                                    getImageActualFormatID(), imageViewOut);
+    }
+    else
+    {
+        return imageViews->getLevelDepthOrStencilImageView(
+            contextVk, *image, levelVk, 0, image->getLayerCount(), aspect, imageViewOut);
+    }
+}
+
 angle::FormatID RenderTargetVk::getImageActualFormatID() const
 {
     ASSERT(mImage && mImage->valid());
