@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e23ebb_e9f9fe51",
+        "filename": "src/compiler/translator/wgsl/OutputUniformBlocks.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T19:58:05Z",
+      "side": 1,
+      "message": "FYI, we use `ERR() \u003c\u003c ...`",
+      "revId": "6a3ff5a1eae43541743872e258fa63b4798097dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
