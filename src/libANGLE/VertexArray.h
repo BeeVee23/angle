@@ -84,6 +84,12 @@ class VertexArrayState final : angle::NonCopyable
 
     bool isDefault() const;
 
+    void updateCachedElementLimit(size_t attribIndex, size_t bindingIndex, size_t bufferSize)
+    {
+        mVertexAttributes[attribIndex].updateCachedElementLimit(mVertexBindings[bindingIndex],
+                                                                bufferSize);
+    }
+
   private:
     friend class VertexArrayPrivate;
     friend class VertexArray;
@@ -193,7 +199,10 @@ class VertexArrayPrivate : public angle::NonCopyable
         return mState.getBindingFromAttribIndex(attribIndex);
     }
 
-    void setVertexBindingDivisor(const Context *context, size_t bindingIndex, GLuint divisor);
+    void setVertexBindingDivisor(size_t bindingIndex, GLuint divisor);
+
+    void setVertexAttribBinding(size_t attribIndex, GLuint bindingIndex);
+    void setVertexAttribDivisor(size_t attribIndex, GLuint divisor);
 
     size_t getMaxAttribs() const { return mState.getMaxAttribs(); }
     size_t getMaxBindings() const { return mState.getMaxBindings(); }
@@ -348,9 +357,6 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
                           Buffer *boundBuffer,
                           GLintptr offset,
                           GLsizei stride);
-
-    void setVertexAttribBinding(const Context *context, size_t attribIndex, GLuint bindingIndex);
-    void setVertexAttribDivisor(const Context *context, size_t index, GLuint divisor);
 
     Buffer *getElementArrayBuffer() const
     {
