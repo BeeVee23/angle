@@ -51,6 +51,7 @@ void CLExtensions::initializeExtensions(std::string &&extensionStr)
     khrInt64BaseAtomics     = hasExtension("cl_khr_int64_base_atomics");
     khrInt64ExtendedAtomics = hasExtension("cl_khr_int64_extended_atomics");
     khrExternalMemory       = hasExtension("cl_khr_external_memory");
+    khrPriorityHints        = hasExtension("cl_khr_priority_hints");
 }
 
 void CLExtensions::initializeVersionedExtensions(const NameVersionVector &versionedExtList)

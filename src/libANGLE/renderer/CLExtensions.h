@@ -58,6 +58,7 @@ struct CLExtensions
     bool khrInt64BaseAtomics     = false;  // cl_khr_int64_base_atomics
     bool khrInt64ExtendedAtomics = false;  // cl_khr_int64_extended_atomics
     bool khrExternalMemory       = false;  // cl_khr_external_memory
+    bool khrPriorityHints        = false;  // cl_khr_priority_hints
 };
 
 }  // namespace rx

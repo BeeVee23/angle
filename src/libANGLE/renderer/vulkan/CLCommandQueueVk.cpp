@@ -1814,8 +1814,8 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk)
                 imageInfo.imageLayout = arg.type == NonSemanticClspvReflectionArgumentStorageImage
                                             ? VK_IMAGE_LAYOUT_GENERAL
                                             : vkMem.getImage().getCurrentLayout();
-                imageInfo.imageView = vkMem.getImageView().getHandle();
-                imageInfo.sampler   = VK_NULL_HANDLE;
+                imageInfo.imageView   = vkMem.getImageView().getHandle();
+                imageInfo.sampler     = VK_NULL_HANDLE;
                 VkWriteDescriptorSet &writeDescriptorSet =
                     kernelArgDescSetBuilder.allocWriteDescriptorSet();
                 writeDescriptorSet.descriptorCount = 1;
@@ -2034,7 +2034,8 @@ angle::Result CLCommandQueueVk::flushComputePassCommands()
     mLastFlushedQueueSerial = mComputePassCommands->getQueueSerial();
     // Here, we flush our compute cmds to RendererVk's primary command buffer
     ANGLE_TRY(mContext->getRenderer()->flushOutsideRPCommands(
-        mContext, getProtectionType(), egl::ContextPriority::Medium, &mComputePassCommands));
+        mContext, getProtectionType(), convertClToEglPriority(getPriority(mCommandQueue)),
+        &mComputePassCommands));
 
     mContext->getPerfCounters().flushedOutsideRenderPassCommandBuffers++;
 
@@ -2081,9 +2082,9 @@ angle::Result CLCommandQueueVk::submitCommands()
     ASSERT(hasCommandsPendingSubmission());
 
     // Kick off renderer submit
-    ANGLE_TRY(mContext->getRenderer()->submitCommands(mContext, getProtectionType(),
-                                                      egl::ContextPriority::Medium, nullptr,
-                                                      nullptr, {}, mLastFlushedQueueSerial));
+    ANGLE_TRY(mContext->getRenderer()->submitCommands(
+        mContext, getProtectionType(), convertClToEglPriority(getPriority(mCommandQueue)), nullptr,
+        nullptr, {}, mLastFlushedQueueSerial));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
 
@@ -2344,6 +2345,46 @@ void CLCommandQueueVk::addEventReference(CLEventVk &eventVk)
     std::lock_guard<std::mutex> lock(mCommandQueueMutex);
 
     mCommandsStateMap[eventVk.getQueueSerial()].events.emplace_back(&eventVk.getFrontendObject());
+}
+
+cl_queue_priority_khr CLCommandQueueVk::getPriority(const cl::CommandQueue &commandQueue)
+{
+    std::vector<cl_queue_properties> properties;
+    size_t propertyCount           = 0;
+    cl_queue_priority_khr priority = CL_QUEUE_PRIORITY_MED_KHR;
+    if (!IsError(commandQueue.getInfo(cl::CommandQueueInfo::PropertiesArray, 0, nullptr,
+                                      &propertyCount)))
+    {
+        properties.resize(propertyCount / sizeof(cl_queue_properties));
+        if (!IsError(commandQueue.getInfo(cl::CommandQueueInfo::PropertiesArray, propertyCount,
+                                          properties.data(), nullptr)))
+        {
+            auto it = std::find(properties.begin(), properties.end(), CL_QUEUE_PRIORITY_KHR);
+            if (it != properties.end() && it + 1 != properties.end())
+            {
+                priority = (cl_queue_priority_khr) * (it + 1);
+            }
+            else
+            {
+                priority = 0;
+            }
+        }
+    }
+    return priority;
+}
+
+egl::ContextPriority CLCommandQueueVk::convertClToEglPriority(cl_queue_priority_khr priority)
+{
+    egl::ContextPriority eglPriority = egl::ContextPriority::Medium;
+    if (priority == CL_QUEUE_PRIORITY_HIGH_KHR)
+    {
+        eglPriority = egl::ContextPriority::High;
+    }
+    else if (priority == CL_QUEUE_PRIORITY_LOW_KHR)
+    {
+        eglPriority = egl::ContextPriority::Low;
+    }
+    return eglPriority;
 }
 
 }  // namespace rx
