@@ -1027,11 +1027,6 @@ deps = {
     'url': Var('chromium_git') + '/external/github.com/KhronosGroup/VK-GL-CTS' + '@' + Var('vk_gl_cts_revision'),
   },
 
-  'third_party/vulkan-deps': {
-    'url': Var('chromium_git') + '/vulkan-deps@0b8bda098b9aec66881812324314085f9bc53983',
-    'condition': 'not build_with_chromium',
-  },
-
   'third_party/glslang/src': {
     'url': '{chromium_git}/external/github.com/KhronosGroup/glslang@f43df42fe69bb38d43625b53e0706bbee43d74b4',
     'condition': 'not build_with_chromium',
