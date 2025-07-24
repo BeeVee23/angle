@@ -84,6 +84,12 @@ class VertexArrayState final : angle::NonCopyable
 
     bool isDefault() const;
 
+    void updateCachedElementLimit(size_t attribIndex, size_t bindingIndex, size_t bufferSize)
+    {
+        mVertexAttributes[attribIndex].updateCachedElementLimit(mVertexBindings[bindingIndex],
+                                                                bufferSize);
+    }
+
   private:
     friend class VertexArrayPrivate;
     friend class VertexArray;
