@@ -266,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cb9a75c_fa7afe9f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7554,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T03:10:21Z",
+      "side": 1,
+      "message": "Oh wait, I\u0027m not sure I get it. The \"is YUV resolve\" tag on the texture is a little misleading I think. Take the `nullColorAttachmentWithExternalFormatResolve` path for a moment. The actual texture is YUV. When rendered to, it\u0027s logically the color attachment (from GL\u0027s point of view). The extension puts the YUV image in the resolve attachment instead but with no color attachment (that\u0027s implicitly allocated on the tile).\n\nWithout `nullColorAttachmentWithExternalFormatResolve`, the YUV texture, which is the one the _GL_ application is rendering to (i.e. from its point of view is the color attachment), is still put in the resolve attachment and a temp RGB image is needed to hold draw call results.\n\nFrom what I understand, the RGB image might as well be ephemeral, and it\u0027s not accessed by anything other than draw calls. During readback, you\u0027d want to read the actual image which is the YUV one.\n\nIs any of that incorrect?",
+      "parentUuid": "7e0e7c62_138c1796",
+      "revId": "28f1ee3aa1c54bca0d31f02f11ccf9bbb47b1ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f6e7dba_b9d5e200",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 5
