@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a71578_7c5e2fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379689
+      },
+      "writtenOn": "2025-07-24T20:42:39Z",
+      "side": 1,
+      "message": "Merging to M139",
+      "revId": "276f3826f368d3b675a44f80b26529bca33a8c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
