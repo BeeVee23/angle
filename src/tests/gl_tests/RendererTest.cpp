@@ -9,6 +9,7 @@
 //   configured incorrectly. For example, they might be using the D3D11 renderer when the test is
 //   meant to be using the D3D9 renderer.
 
+#include <cstdio>
 #include "common/string_utils.h"
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
@@ -42,6 +43,7 @@ TEST_P(RendererTest, Strings)
 
 TEST_P(RendererTest, RequestedRendererCreated)
 {
+
     std::string rendererString =
         std::string(reinterpret_cast<const char *>(glGetString(GL_RENDERER)));
     angle::ToLower(&rendererString);
@@ -210,6 +212,57 @@ TEST_P(RendererTest, Draw)
     ANGLE_GL_PROGRAM(prog, essl1_shaders::vs::Zero(), essl1_shaders::fs::Red());
     glUseProgram(prog);
     glDrawArrays(GL_TRIANGLES, 0, 3);
+}
+
+// This test validates that the GL_RENDERER string reported by ANGLE adheres to the
+// canonical format: "ANGLE (Vendor, Renderer, Version)".
+// This format is a de-facto API contract relied upon by upstream clients like Skia
+// to enable workarounds and optimizations.
+TEST_P(RendererTest, ValidateCanonicalFormat)
+{
+    if (IsNULL())
+    {
+        std::cout << "Skipping canonical format validation for the Null backend." << std::endl;
+        return;
+    }
+
+    // 1. Query the renderer string from the driver.
+    const char *rendererCStr = reinterpret_cast<const char *>(glGetString(GL_RENDERER));
+    ASSERT_NE(rendererCStr, nullptr);
+    std::string rendererStr(rendererCStr);
+    std::cout << "Renderer string detected: \"" << rendererStr << "\"" << std::endl;
+
+    // 2. The string must start with "ANGLE (" and end with ")".
+    const std::string prefix = "ANGLE (";
+    const std::string suffix = ")";
+
+    ASSERT_EQ(rendererStr.rfind(prefix, 0), static_cast<size_t>(0))
+        << "Renderer string must start with '" << prefix << "'. Got: " << rendererStr;
+    ASSERT_EQ(rendererStr.length() - suffix.length(), rendererStr.rfind(suffix))
+        << "Renderer string must end with '" << suffix << "'. Got: " << rendererStr;
+
+    // 3. Use sscanf to robustly parse the components within the parentheses.
+    char vendor[128]   = "";
+    char renderer[128] = "";
+    char version[128]  = "";
+
+    std::string innerStr = rendererStr.substr(
+        prefix.length(), rendererStr.length() - prefix.length() - suffix.length());
+
+    int itemsParsed =
+        sscanf(innerStr.c_str(), "%127[^,], %127[^,], %127[^)]", vendor, renderer, version);
+
+    // 4. Validate that all three components were successfully parsed and are not empty.
+    ASSERT_EQ(itemsParsed, 3) << "Failed to parse the expected three components (vendor, renderer, "
+                                 "version) from the renderer string: "
+                              << rendererStr;
+
+    EXPECT_GT(strlen(vendor), static_cast<size_t>(0)) << "Vendor component should not be empty.";
+    EXPECT_GT(strlen(renderer), static_cast<size_t>(0))
+        << "Renderer component should not be empty.";
+    EXPECT_GT(strlen(version), static_cast<size_t>(0)) << "Version component should not be empty.";
+
+    EXPECT_GL_NO_ERROR();
 }
 
 // Select configurations (e.g. which renderer, which GLES major version) these tests should be run
