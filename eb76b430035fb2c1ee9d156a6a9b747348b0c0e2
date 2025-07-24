@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c454518_460c6f09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T03:02:08Z",
+      "side": 1,
+      "message": "Could you please point out which part of the spec? I looked at both functions, and they say nothing about what happens if the parameters this CL touches are nullptr.\n\nFor `glGetAttachedShaders` it just doesn\u0027t say anything.\n\nFor `glGetShaderPrecisionFormat` it says `range points to ...` and `precision points to ...`. While it doesn\u0027t explicitly list an error if nullptr, it also doesn\u0027t say what happens if they are nullptr (like what if `range \u003d\u003d nullptr` is still supported to let you query the precision?)",
+      "revId": "eb76b430035fb2c1ee9d156a6a9b747348b0c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c9ef36_73dc3ff3",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7286,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T03:02:08Z",
+      "side": 1,
+      "message": "Style nit:\n\n```suggestion\n    if (range \u003d\u003d nullptr || precision \u003d\u003d nullptr)\n```",
+      "revId": "eb76b430035fb2c1ee9d156a6a9b747348b0c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1371a7d7_f683162e",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-24T03:02:08Z",
+      "side": 1,
+      "message": "Nit: this looks like two tests, you might want to split them. The test names could be something like `NullParameterInGetAttachedShaders` and `NullParameterInGetShaderPrecisionFormat`",
+      "range": {
+        "startLine": 1655,
+        "startChar": 0,
+        "endLine": 1670,
+        "endChar": 1
+      },
+      "revId": "eb76b430035fb2c1ee9d156a6a9b747348b0c0e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
