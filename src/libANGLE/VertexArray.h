@@ -63,7 +63,7 @@ class VertexArrayState final : angle::NonCopyable
         return mVertexAttributes[attribIndex].bindingIndex;
     }
 
-    void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex);
+    void setAttribBinding(size_t attribIndex, GLuint newBindingIndex);
 
     // Extra validation performed on the Vertex Array.
     bool hasEnabledNullPointerClientArray() const;
@@ -83,6 +83,12 @@ class VertexArrayState final : angle::NonCopyable
     VertexArrayID id() const { return mId; }
 
     bool isDefault() const;
+
+    void updateCachedElementLimit(size_t attribIndex, size_t bindingIndex, size_t bufferSize)
+    {
+        mVertexAttributes[attribIndex].updateCachedElementLimit(mVertexBindings[bindingIndex],
+                                                                bufferSize);
+    }
 
   private:
     friend class VertexArrayPrivate;
@@ -193,7 +199,10 @@ class VertexArrayPrivate : public angle::NonCopyable
         return mState.getBindingFromAttribIndex(attribIndex);
     }
 
-    void setVertexBindingDivisor(const Context *context, size_t bindingIndex, GLuint divisor);
+    void setVertexBindingDivisor(size_t bindingIndex, GLuint divisor);
+
+    void setVertexAttribBinding(size_t attribIndex, GLuint bindingIndex);
+    void setVertexAttribDivisor(size_t attribIndex, GLuint divisor);
 
     size_t getMaxAttribs() const { return mState.getMaxAttribs(); }
     size_t getMaxBindings() const { return mState.getMaxBindings(); }
@@ -251,6 +260,16 @@ class VertexArrayPrivate : public angle::NonCopyable
     void setDirtyAttribBit(size_t attribIndex, DirtyAttribBitType dirtyAttribBit);
     void setDirtyBindingBit(size_t bindingIndex, DirtyBindingBitType dirtyBindingBit);
     void clearDirtyAttribBit(size_t attribIndex, DirtyAttribBitType dirtyAttribBit);
+
+    void setAttribBinding(size_t attribIndex, GLuint newBindingIndex)
+    {
+        mState.setAttribBinding(attribIndex, newBindingIndex);
+        if (mBufferAccessValidationEnabled)
+        {
+            mState.updateCachedElementLimit(attribIndex, newBindingIndex,
+                                            mCachedBufferSize[newBindingIndex]);
+        }
+    }
 
     // These are used to optimize draw call validation.
     void updateCachedBufferBindingSize(size_t bindingIndex);
@@ -341,9 +360,6 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
                           GLintptr offset,
                           GLsizei stride);
 
-    void setVertexAttribBinding(const Context *context, size_t attribIndex, GLuint bindingIndex);
-    void setVertexAttribDivisor(const Context *context, size_t index, GLuint divisor);
-
     Buffer *getElementArrayBuffer() const
     {
         return mVertexArrayBuffers[kElementArrayBufferIndex].get();
@@ -378,9 +394,9 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
 
     const VertexArrayBuffers &getBufferBindingPointers() const { return mVertexArrayBuffers; }
 
-    void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex)
+    void setAttribBinding(size_t attribIndex, GLuint newBindingIndex)
     {
-        mState.setAttribBinding(context, attribIndex, newBindingIndex);
+        mState.setAttribBinding(attribIndex, newBindingIndex);
     }
 
   private:

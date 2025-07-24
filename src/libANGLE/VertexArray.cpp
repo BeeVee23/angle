@@ -49,9 +49,7 @@ AttributesMask VertexArrayState::getBindingToAttributesMask(GLuint bindingIndex)
 }
 
 // Set an attribute using a new binding.
-void VertexArrayState::setAttribBinding(const Context *context,
-                                        size_t attribIndex,
-                                        GLuint newBindingIndex)
+void VertexArrayState::setAttribBinding(size_t attribIndex, GLuint newBindingIndex)
 {
     ASSERT(attribIndex < mVertexAttributes.size() && newBindingIndex < mVertexBindings.size());
 
@@ -404,9 +402,7 @@ void VertexArray::bindVertexBuffer(const Context *context,
     }
 }
 
-void VertexArray::setVertexAttribBinding(const Context *context,
-                                         size_t attribIndex,
-                                         GLuint bindingIndex)
+void VertexArrayPrivate::setVertexAttribBinding(size_t attribIndex, GLuint bindingIndex)
 {
     ASSERT(attribIndex < getMaxAttribs() && bindingIndex < getMaxBindings());
 
@@ -416,9 +412,9 @@ void VertexArray::setVertexAttribBinding(const Context *context,
     }
 
     // In ES 3.0 contexts, the binding cannot change, hence the code below is unreachable.
-    ASSERT(context->getClientVersion() >= ES_3_1 && !mState.isDefault());
+    // ASSERT(context->getClientVersion() >= ES_3_1 && !mState.isDefault());
 
-    setAttribBinding(context, attribIndex, bindingIndex);
+    setAttribBinding(attribIndex, bindingIndex);
 
     setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_BINDING);
 
@@ -434,9 +430,7 @@ void VertexArray::setVertexAttribBinding(const Context *context,
                                       mCachedMutableOrImpersistentArrayBuffers;
 }
 
-void VertexArrayPrivate::setVertexBindingDivisor(const Context *context,
-                                                 size_t bindingIndex,
-                                                 GLuint divisor)
+void VertexArrayPrivate::setVertexBindingDivisor(size_t bindingIndex, GLuint divisor)
 {
     ASSERT(bindingIndex < getMaxBindings());
 
@@ -492,12 +486,12 @@ void VertexArray::setVertexAttribFormat(size_t attribIndex,
                                     buffer ? buffer->getSize() : 0);
 }
 
-void VertexArray::setVertexAttribDivisor(const Context *context, size_t attribIndex, GLuint divisor)
+void VertexArrayPrivate::setVertexAttribDivisor(size_t attribIndex, GLuint divisor)
 {
     ASSERT(attribIndex < getMaxAttribs());
 
-    setVertexAttribBinding(context, attribIndex, static_cast<GLuint>(attribIndex));
-    setVertexBindingDivisor(context, attribIndex, divisor);
+    setVertexAttribBinding(attribIndex, static_cast<GLuint>(attribIndex));
+    setVertexBindingDivisor(attribIndex, divisor);
 }
 
 void VertexArrayPrivate::enableAttribute(size_t attribIndex, bool enabledState)
@@ -554,7 +548,7 @@ ANGLE_INLINE void VertexArray::setVertexAttribPointerImpl(const Context *context
 
     if (attrib.bindingIndex != attribIndex)
     {
-        setVertexAttribBinding(context, attribIndex, static_cast<GLuint>(attribIndex));
+        setVertexAttribBinding(attribIndex, static_cast<GLuint>(attribIndex));
     }
 
     GLsizei effectiveStride =
@@ -800,7 +794,7 @@ void VertexArray::onBufferChanged(const Context *context,
                 VertexBufferBindingMask.reset(kElementArrayBufferIndex);
                 for (size_t bindingIndex : VertexBufferBindingMask)
                 {
-                    const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
+                    const Buffer *buffer            = mVertexArrayBuffers[bindingIndex].get();
                     mCachedBufferSize[bindingIndex] = buffer ? buffer->getSize() : 0;
                     updateCachedBufferBindingSize(bindingIndex);
                 }
