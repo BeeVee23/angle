@@ -2956,6 +2956,8 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
                                Blit3DSrc_frag::kBlitUint, Blit3DSrc_frag::kBlitFloat);
     }
 
+    vk::ImageLayout colorImagelayout = vk::ImageLayout::FragmentShaderReadOnly;
+    vk::ImageLayout depthImagelayout = vk::ImageLayout::DepthReadStencilReadFragmentShaderRead;
     vk::GraphicsPipelineDesc pipelineDesc;
     pipelineDesc.initDefaults(contextVk, vk::GraphicsPipelineSubset::Complete,
                               contextVk->pipelineRobustness(),
@@ -2971,6 +2973,15 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
                 kAllColorComponents, gl::BlendStateExt::ColorMaskStorage::GetMask(
                                          framebuffer->getRenderPassDesc().colorAttachmentRange())),
             framebuffer->getEmulatedAlphaAttachmentMask(), ~gl::DrawBufferMask());
+        for (size_t colorIndexGL : framebuffer->getState().getEnabledDrawBuffers())
+        {
+            if (&framebuffer->getColorDrawRenderTarget(colorIndexGL)->getImageForWrite() == src)
+            {
+                colorImagelayout = colorImagelayout =
+                    vk::ImageLayout::ColorWriteFragmentShaderFeedback;
+                break;
+            }
+        }
     }
     else
     {
@@ -2987,6 +2998,12 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
         SetStencilStateForWrite(renderer, &pipelineDesc);
     }
 
+    if ((blitDepth || blitStencil) &&
+        &framebuffer->getDepthStencilRenderTarget()->getImageForWrite() == src)
+    {
+        depthImagelayout = vk::ImageLayout::DepthStencilFragmentShaderFeedback;
+    }
+
     // All deferred clear must have been flushed, otherwise it will conflict with params.blitArea.
     ASSERT(!framebuffer->hasDeferredClears());
     vk::RenderPassCommandBuffer *commandBuffer;
@@ -2997,14 +3014,29 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
                                     Function::BlitResolve, &descriptorSet));
 
     // Pick layout consistent with GetImageReadLayout() to avoid unnecessary layout change.
-    vk::ImageLayout srcImagelayout = src->isDepthOrStencil()
-                                         ? vk::ImageLayout::DepthReadStencilReadFragmentShaderRead
-                                         : vk::ImageLayout::FragmentShaderReadOnly;
+    vk::ImageLayout srcImagelayout = src->isDepthOrStencil() ? depthImagelayout : colorImagelayout;
     contextVk->onImageRenderPassRead(src->getAspectFlags(), srcImagelayout, src);
 
     UpdateColorAccess(contextVk, framebuffer->getState().getColorAttachmentsMask(),
                       framebuffer->getState().getEnabledDrawBuffers());
     UpdateDepthStencilAccess(contextVk, blitDepth, blitStencil);
+
+    if (colorImagelayout == vk::ImageLayout::ColorWriteFragmentShaderFeedback)
+    {
+        src->setRenderPassUsageFlag(vk::RenderPassUsage::ColorTextureSampler);
+    }
+
+    if (depthImagelayout == vk::ImageLayout::DepthStencilFragmentShaderFeedback)
+    {
+        if (blitDepth)
+        {
+            src->setRenderPassUsageFlag(vk::RenderPassUsage::DepthTextureSampler);
+        }
+        if (blitStencil)
+        {
+            src->setRenderPassUsageFlag(vk::RenderPassUsage::StencilTextureSampler);
+        }
+    }
 
     VkDescriptorImageInfo imageInfos[2] = {};
 
@@ -3215,10 +3247,20 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
 
     // Change layouts prior to computation.
     vk::CommandBufferAccess access;
-    access.onImageComputeShaderRead(src->getAspectFlags(), src);
-    access.onImageTransferWrite(depthStencilRenderTarget->getLevelIndex(), 1,
-                                depthStencilRenderTarget->getLayerIndex(), 1,
-                                depthStencilImage->getAspectFlags(), depthStencilImage);
+    if (&depthStencilRenderTarget->getImageForWrite() != src)
+    {
+        access.onImageComputeShaderRead(src->getAspectFlags(), src);
+        access.onImageTransferWrite(depthStencilRenderTarget->getLevelIndex(), 1,
+                                    depthStencilRenderTarget->getLayerIndex(), 1,
+                                    depthStencilImage->getAspectFlags(), depthStencilImage);
+    }
+    else
+    {
+        access.onImageSelfCopy(depthStencilRenderTarget->getLevelIndex(), 1,
+                               depthStencilRenderTarget->getLayerIndex(), 1,
+                               depthStencilRenderTarget->getLevelIndex(), 1, params.srcLayer, 1,
+                               src->getAspectFlags(), src);
+    }
     access.onBufferComputeShaderWrite(&blitBuffer.get());
 
     VkDescriptorSet descriptorSet;

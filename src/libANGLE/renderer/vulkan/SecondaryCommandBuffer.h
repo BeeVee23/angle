@@ -200,6 +200,8 @@ struct BlitImageParams
     VkFilter filter;
     VkImage srcImage;
     VkImage dstImage;
+    VkImageLayout srcImageLayout;
+    VkImageLayout dstImageLayout;
     VkImageBlit region;
 };
 VERIFY_8_BYTE_ALIGNMENT(BlitImageParams)
@@ -1440,12 +1442,16 @@ ANGLE_INLINE void SecondaryCommandBuffer::blitImage(const Image &srcImage,
                                                     VkFilter filter)
 {
     // Currently ANGLE uses limited params so verify those assumptions and update if they change
-    ASSERT(srcImageLayout == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
-    ASSERT(dstImageLayout == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
+    ASSERT(srcImageLayout == VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL ||
+           srcImageLayout == VK_IMAGE_LAYOUT_GENERAL);
+    ASSERT(dstImageLayout == VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL ||
+           dstImageLayout == VK_IMAGE_LAYOUT_GENERAL);
     ASSERT(regionCount == 1);
     BlitImageParams *paramStruct = initCommand<BlitImageParams>(CommandID::BlitImage);
     paramStruct->srcImage        = srcImage.getHandle();
     paramStruct->dstImage        = dstImage.getHandle();
+    paramStruct->srcImageLayout  = srcImageLayout;
+    paramStruct->dstImageLayout  = dstImageLayout;
     paramStruct->filter          = filter;
     paramStruct->region          = regions[0];
 }
