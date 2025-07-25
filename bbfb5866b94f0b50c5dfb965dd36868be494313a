@@ -88,6 +88,24 @@
       "parentUuid": "c14715d3_f38b828b",
       "revId": "bbfb5866b94f0b50c5dfb965dd36868be494313a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c678d5a8_21583e92",
+        "filename": "src/tests/gl_tests/LineLoopTest.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T02:28:56Z",
+      "side": 1,
+      "message": "I rebased my patch and resolved the conflict.",
+      "parentUuid": "843be1a8_6b0e075d",
+      "revId": "bbfb5866b94f0b50c5dfb965dd36868be494313a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
