@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b76eb99_b6be0c58",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-25T16:43:13Z",
+      "side": 1,
+      "message": "The problem is that when GPU hang, all contexts may get errors, which end up with ContextVk::handleDeviceLost(). So this is not the right place to detect who is \"guilty\". You will need get it from vulkan driver in some way. Only low level logic knows who is guilty.",
+      "range": {
+        "startLine": 3953,
+        "startChar": 0,
+        "endLine": 3953,
+        "endChar": 60
+      },
+      "revId": "90d4c44c00c1f3e3af66e8f8ddc6d3829122c61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
