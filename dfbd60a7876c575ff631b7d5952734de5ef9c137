@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cb7443_ff9a22c4",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7226,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T06:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd272e1_87cc26ff",
+      "range": {
+        "startLine": 7226,
+        "startChar": 28,
+        "endLine": 7226,
+        "endChar": 30
+      },
+      "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f16ac69c_e49555a4",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Should be just `shaders !\u003d nullptr`.",
       "parentUuid": "f16ac69c_e49555a4",
+      "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c371d5_fb58f201",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T06:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb9c39a_84804c44",
       "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de488fac_834bdbe9",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T06:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ba6e08_65eab318",
+      "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b5dce5_f374f41e",
@@ -124,6 +184,30 @@
       "writtenOn": "2025-07-24T10:34:02Z",
       "side": 1,
       "message": "Please test NULL params separately, with two commands.",
+      "range": {
+        "startLine": 1672,
+        "startChar": 0,
+        "endLine": 1673,
+        "endChar": 38
+      },
+      "revId": "dfbd60a7876c575ff631b7d5952734de5ef9c137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64dfd0dc_9099e38f",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T06:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b5dce5_f374f41e",
       "range": {
         "startLine": 1672,
         "startChar": 0,
