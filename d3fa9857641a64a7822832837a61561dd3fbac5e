@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a86f84b_e4dd5100",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4490,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T07:44:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea9109b_403b7f92",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "871d551a_f1fdcce8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-25T07:12:32Z",
       "side": 1,
       "message": "The comment does not match the test.",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83591acd_c8fcb206",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T07:44:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871d551a_f1fdcce8",
       "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28dd671d_ca716263",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T07:44:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02fdb7f8_22ecc58d",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c98ff30_21867bc5",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-25T07:12:32Z",
       "side": 1,
       "message": "The comment does not match the test.",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c68cc1_f67d0fe0",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-25T07:44:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c98ff30_21867bc5",
       "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
