@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea9109b_403b7f92",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4490,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-25T07:12:32Z",
+      "side": 1,
+      "message": "This change is not needed, NULL `count` is valid.",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871d551a_f1fdcce8",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-25T07:12:32Z",
+      "side": 1,
+      "message": "The comment does not match the test.",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fdb7f8_22ecc58d",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-25T07:12:32Z",
+      "side": 1,
+      "message": "Should be no error here.",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c98ff30_21867bc5",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-07-25T07:12:32Z",
+      "side": 1,
+      "message": "The comment does not match the test.",
+      "revId": "d3fa9857641a64a7822832837a61561dd3fbac5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
