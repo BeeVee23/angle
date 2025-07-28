@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60498960_3b8f69fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:48:48Z",
+      "side": 1,
+      "message": "Unless you expect this to be a risky change, might as well squash with the CL that added support for VL_KHR_external_memory since it\u0027s mostly removing what was added there.",
+      "revId": "7ff239c60b61298568f9320ab0c8ae4db36f4de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
