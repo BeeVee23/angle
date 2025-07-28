@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "341e51f9_e5bd793e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:35:17Z",
+      "side": 1,
+      "message": "Nice",
+      "revId": "ace7ac5996d14162ab5d065418d0b34f5ce0f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f0d831_39b4c60d",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:35:17Z",
+      "side": 1,
+      "message": "If you move this above the loop, the loop could index instead of `emplace_back` (single allocation)",
+      "revId": "ace7ac5996d14162ab5d065418d0b34f5ce0f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7357b8c_39456eb9",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:35:17Z",
+      "side": 1,
+      "message": "In this case, maybe handling element buffer separately was better? The `if` is paid for every vertex binding instead of once.",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 689,
+        "endChar": 9
+      },
+      "revId": "ace7ac5996d14162ab5d065418d0b34f5ce0f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04947cfc_d16e878b",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:35:17Z",
+      "side": 1,
+      "message": "Minor nit in case you ended up changing this file in this or any future CL\n\n```suggestion\n    // mMaxVertexAttribBindings is the max size of vertex attributes. Element buffer is stored in\n```",
+      "revId": "ace7ac5996d14162ab5d065418d0b34f5ce0f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

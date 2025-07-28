@@ -22,6 +22,30 @@
       },
       "revId": "6bcdbd6d3233b2ea3da7ae7dd29287badbb14085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b2f485_ac1c7657",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:35:17Z",
+      "side": 1,
+      "message": "+1, this\u0027ll remove one indirection",
+      "parentUuid": "f4e0461e_117e76f8",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "6bcdbd6d3233b2ea3da7ae7dd29287badbb14085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
