@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ecdc08_c55acd7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T13:57:52Z",
+      "side": 1,
+      "message": "One minor code move and this is good to land!",
+      "revId": "f30229c18ad36395661b4699f18c97078fa83bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f7d648_de1784af",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4263,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T13:57:52Z",
+      "side": 1,
+      "message": "Sorry for noticing this late, but this belongs in `setupLineLoopIndirectDraw()`, which is where other similar members are set.",
+      "range": {
+        "startLine": 4260,
+        "startChar": 0,
+        "endLine": 4263,
+        "endChar": 38
+      },
+      "revId": "f30229c18ad36395661b4699f18c97078fa83bea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
