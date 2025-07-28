@@ -22,6 +22,30 @@
       },
       "revId": "90d4c44c00c1f3e3af66e8f8ddc6d3829122c61c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236982ab_e50f2c35",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:03:27Z",
+      "side": 1,
+      "message": "This. The one who noticed the GPU fault is not necessarily the one who caused it.",
+      "parentUuid": "5b76eb99_b6be0c58",
+      "range": {
+        "startLine": 3953,
+        "startChar": 0,
+        "endLine": 3953,
+        "endChar": 60
+      },
+      "revId": "90d4c44c00c1f3e3af66e8f8ddc6d3829122c61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
