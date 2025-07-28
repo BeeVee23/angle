@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e198b4f_06989d67",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3404,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-28T02:56:56Z",
+      "side": 1,
+      "message": "I’ve created a new issue to track this.\nhttps://issues.angleproject.org/issues/434432278\nWe still need to confirm some details with @Jan-Harald Fredriksen about the interaction between QCOM and EXT.\nAs our tight schedule and the fact that we still have per-primitive and per-attachment VRS features to implement, I suggest we proceed with the refactoring later.",
+      "parentUuid": "1e34aee2_f666f0dd",
+      "revId": "b6fec35e49e79999a4f984988a68d7abd1a48637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9af4de4_b8dfec73",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 5

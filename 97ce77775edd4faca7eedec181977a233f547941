@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e23cc2_416c78b4",
+        "filename": "src/common/packed_gl_enums.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-28T02:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32eaa76b_3e8f40b3",
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35341bad_fd0629dc",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4872908_2600d11b",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-28T02:56:56Z",
+      "side": 1,
+      "message": "Thanks, This simplify the code and logic by moving to Caps",
+      "parentUuid": "35341bad_fd0629dc",
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ccf8ca8_70e8377a",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 10
@@ -48,6 +84,30 @@
       "writtenOn": "2025-07-24T11:20:51Z",
       "side": 1,
       "message": "Please deduplicate the two dirty bits back in one. The implementation in this function is already almost good enough to handle the EXT case. It just needs two things:\n\nOne is to add the new cases to the `switch` below. Another is this:\n\n```suggestion\n    gl::ShadingRate shadingRate \u003d\n        isFoveationEnabled ? gl::ShadingRate::_1x1 : getState().getShadingRateQCOM();\n    if (shadingRate \u003d\u003d gl::ShadingRate::Undefined)\n    {\n        // Shading rate has not been set through the QCOM extension.\n        // Take the rate from the EXT extension, which defaults to 1x1 if not set.\n        shadingRate \u003d getState().getShadingRateEXT();\n    }\n```",
+      "range": {
+        "startLine": 3217,
+        "startChar": 0,
+        "endLine": 3223,
+        "endChar": 5
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc68e8f_3a575a82",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-28T02:56:56Z",
+      "side": 1,
+      "message": "Created a new issue to track this https://issues.angleproject.org/issues/434432278\nNot sure if the logic（force 1x1 when enable isFoveationEnabled）follow spec.\n\n  If either foveation extension is enabled in conjunction with\n    this extension, then the value of gl_FragSizeEXT is the component-wise product\n    of both fragment sizes.",
+      "parentUuid": "1ccf8ca8_70e8377a",
       "range": {
         "startLine": 3217,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf442b66_896f8dbb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 4771,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-28T02:56:56Z",
+      "side": 1,
+      "message": "Thanks, we keep EXT version here and add checking for QCOM validation",
+      "parentUuid": "3675deec_ab3a4144",
+      "range": {
+        "startLine": 4763,
+        "startChar": 0,
+        "endLine": 4771,
+        "endChar": 60
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609df246_b3c0d985",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-07-24T11:20:51Z",
       "side": 1,
       "message": "This weirdness will be gone if you move `FragmentShadingRateProperties` into `Caps` per the other comment 😊",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 586,
+        "endChar": 5
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bea5122_0aaf4a3f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-07-28T02:56:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609df246_b3c0d985",
       "range": {
         "startLine": 582,
         "startChar": 0,
