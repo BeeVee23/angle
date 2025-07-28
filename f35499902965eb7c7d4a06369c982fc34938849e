@@ -1,0 +1,823 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2394005f_9cc5541a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Lots of nits, sorry 😄",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c409b6_b26ac21e",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "You might want to consider splitting this and the change in `packed_cl_enums.json` in another change so the autogen stuff (with stub implementations if needed) can land faster.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e85b887_55a7aa3d",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cbb992_7224d7b5",
+        "filename": "src/libANGLE/CLMemory.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "The assertion carries enough information that the debug log is unnecessary.\n\n```suggestion\n    ASSERT(!platformInfo.externalMemoryHandleTypesList.empty());\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a77501_f39e3a7b",
+        "filename": "src/libANGLE/CLMemory.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n    const cl::PropNameValue *properties \u003d reinterpret_cast\u003cconst cl::PropNameValue *\u003e(mProperties.data());\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c722898_784d3d05",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref.\n\nOr maybe just address the TODO. It doesn\u0027t look like you need this vector at all. Just use an std::array, and in the `else` block below iterate over it, skipping `name`.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62cc7fc_bf0104c1",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n    size_t requiredPropertiesCount    \u003d 0u;\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56065aa7_70939c6c",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n    size_t otherPropertiesCount  \u003d 0u;\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf96cd1_35d20d96",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Similar comment as in validationCL.cpp, please avoid cryptic variable names:\n\n```suggestion\n    const PropNameValue *allProperties \u003d reinterpret_cast\u003cconst PropNameValue *\u003e(properties);\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfea87a_1fe8edc8",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n        if (p-\u003ename \u003d\u003d static_cast\u003cintptr_t\u003e(name))\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05372a69_65c6d59f",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Both casts seem unnecessary? `p` is already `const PropNameValue *`, and the const_cast is again to the same type",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962c3672_683a9f0d",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n                if (p-\u003ename \u003d\u003d static_cast\u003cintptr_t\u003e(otherExtMemHandleTypesList[i]))\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35be4ad_ee4bb8de",
+        "filename": "src/libANGLE/cl_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Naming nit\n\n```suggestion\n// Memory property element from cl_khr_external_memory\nstruct NameValueProperty\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c0c821_a7c23d97",
+        "filename": "src/libANGLE/renderer/CLExtensions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be26fc8_05ba8575",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "To or from?\n\n```suggestion\n    // Sync here before transfer of ownership of memory object from application\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ea2778_b1d5e2aa",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "This is suspicious, it looks like CL is already giving you the mechanisms to synchronize this operation, do you need to stall the GPU?",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd37f73f_0e66c40d",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cfeb61_eefbbebb",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Same question here about stalling the GPU",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b617c60_610604d1",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b007052_689b262b",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "ASSERT seems a little overkill\n\n```suggestion\n    return mRenderer-\u003egetFeatures().supportsExternalMemoryFd.enabled;\n}\n\nbool CLDeviceVk::supportsExternalMemoryDmaBuf() const\n{\n    return mRenderer-\u003egetFeatures().supportsExternalMemoryDmaBuf.enabled;\n}\n```",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 1
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d21fb6_d7f9c231",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d76522_c5d75947",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n    const cl::PropNameValue *allProperties \u003d reinterpret_cast\u003cconst cl::PropNameValue *\u003e(properties);\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aec58d7_fe87ee0b",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "nit: To avoid repetition a bit, you can consider adding a `bool propertyStatus \u003d true;` and then add a `default:` case that sets it to `false`.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325e9f0e_d7b384c0",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n        const cl::PropNameValue *property \u003d reinterpret_cast\u003cconst cl::PropNameValue *\u003e(properties);\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a467b0cc_95ddd3a8",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Nit: we don\u0027t do Yoda conditions\n\n```suggestion\n        if (static_cast\u003cuint32_t\u003e(p-\u003ename) !\u003d 0)\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ae733d_67354158",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "A comment as to why release is no-op would be good",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0db9801_da3067dc",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n    bool mIsAcquireExternal \u003d false;\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5530db2_7016483e",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b67d51b_9c9adbc0",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n        getFeatures().supportsExternalMemoryDmaBuf.enabled \u0026\u0026\n        getFeatures().supportsImageDrmFormatModifier.enabled;\n```",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 76
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01436dca_997b57dd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Just call `acquireExternal`?",
+      "range": {
+        "startLine": 5595,
+        "startChar": 0,
+        "endLine": 5616,
+        "endChar": 97
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e98f962_4dd8c756",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Looking at implementation, this not only initializes but also acquires from external memory. So you can call it `initAndAcquireFromExternalMemory`",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018a50d7_540d8dff",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Please move below next to `acquireFromExternal` and rename it to something like `acquireFromExternalMemory`",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6245fbf4_68376712",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n    if (!platformInfo.externalMemoryHandleTypesList.empty())\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cdf922_7a4c5192",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "nits:\n\n* Please move to near where the variables are needed.\n* Use memoryHandle, property, etc instead of pFoo\n* Avoid cryptic names like `p`, how about `allProperties` or something?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 24
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889fee92_e512793a",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Instead of looping multiple times, please loop once and have a `switch` inside on `platformInfo.externalMemoryHandleTypesList[i]`. Using range-for would also be nicer.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623f846d_eb395d8c",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "(continued from previous comment) Actually given that `extMemHandleTypesList` is only used once here, you might as well merge the loop in the previous comment with this and remove `extMemHandleTypesList` altogether (i.e. call this for every handle type directly).",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be683087_5784e9bb",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Are these debug logs that are supposed to be removed? I don\u0027t see the other validation functions logging everything that went wrong.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0946db29_a46310f7",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "```suggestion\n        WARN() \u003c\u003c \"CL_MEM_USE_HOST_PTR, CL_MEM_ALLOC_HOST_PTR, or CL_MEM_COPY_HOST_PTR \"\n            \"is not allowed in flags when properties is defined\";\n```",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 64
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f78d34_fb486866",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Nit: You can flatten this a bit by removing the `else`. The true block already `return`s.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7e3b2b_b4f6fb72",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Super nit (mostly in line with avoiding shorthand names):\n\n```suggestion\n                const rx::CLDeviceImpl::Info \u0026deviceInfo \u003d device-\u003ecast\u003cDevice\u003e().getInfo();\n```",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 73
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6301792_2f7ccf14",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "Is the maximum size known? Could this turn into a bitset?",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e541e8d4_50ba68d7",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7226b3a_dd6a779c",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae367825_0ee3f444",
+        "filename": "src/libOpenCL/dispatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "ditto (see Ref)",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b30e456_60a32704",
+        "filename": "src/libOpenCL/dispatch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:33:34Z",
+      "side": 1,
+      "message": "(Ref) nit: If you\u0027d like to keep the TODO, please open a public ANGLE issue to associate it with. You can put your internal tracker reference in that issue.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
