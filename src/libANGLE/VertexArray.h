@@ -117,6 +117,8 @@ class VertexArrayState final : angle::NonCopyable
     AttributesMask mCachedMappedArrayBuffers;
     AttributesMask mCachedMutableOrImpersistentArrayBuffers;
     AttributesMask mCachedInvalidMappedArrayBuffer;
+
+    AttributesMask mCachedMutableOrImpersistentArrayBuffers_WhileAttribDisabled;
 };
 
 class VertexArray final : public LabeledObject, public angle::Subject
