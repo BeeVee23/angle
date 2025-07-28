@@ -16,6 +16,24 @@
       "message": "@syoussefi@chromium.org There are still some fails on pixel6 and win. Should I fill in angle_end2end_tests_expectations.txt?",
       "revId": "62bba71c4e87f18ad0f9e5f788e44db405d07da5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d423602_7603bc6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T01:57:27Z",
+      "side": 1,
+      "message": "The intel/windows failure might be a driver bug. The procedure is to file a a new issue (anglebug.com/new) indicating that the test added in this change is failing on Intel/Vulkan/windows. Suppress the test in `angle_end2end_tests_expectations.txt`\n\nThe failure on Pixel 6 seems unrelated to this change.",
+      "parentUuid": "e567114f_b990066b",
+      "revId": "62bba71c4e87f18ad0f9e5f788e44db405d07da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
