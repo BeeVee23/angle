@@ -52,6 +52,24 @@
       "parentUuid": "b34fe082_4faa1db8",
       "revId": "d38531e82fd85aae0b0d15b2ff0469860c15c6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a07f11_24f2c307",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-28T20:01:02Z",
+      "side": 0,
+      "message": "There are bunches of deqp tests that map buffer while attrib is disabled (see https://ci.chromium.org/ui/p/angle/builders/try/linux-test/29278/overview), but appears none of the end2end test does this. So I just added an end2end test does exact that.",
+      "parentUuid": "3f14e4b9_ae07aea1",
+      "revId": "d38531e82fd85aae0b0d15b2ff0469860c15c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
