@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42555cc2_12392d9a",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T14:02:41Z",
+      "side": 1,
+      "message": "Great (resolving the thread)",
+      "parentUuid": "a4872908_2600d11b",
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ccf8ca8_70e8377a",
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "Created a new issue to track this https://issues.angleproject.org/issues/434432278\nNot sure if the logic（force 1x1 when enable isFoveationEnabled）follow spec.\n\n  If either foveation extension is enabled in conjunction with\n    this extension, then the value of gl_FragSizeEXT is the component-wise product\n    of both fragment sizes.",
       "parentUuid": "1ccf8ca8_70e8377a",
+      "range": {
+        "startLine": 3217,
+        "startChar": 0,
+        "endLine": 3223,
+        "endChar": 5
+      },
+      "revId": "97ce77775edd4faca7eedec181977a233f547941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3be4f2_d2ae2d50",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T14:02:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cc68e8f_3a575a82",
       "range": {
         "startLine": 3217,
         "startChar": 0,
