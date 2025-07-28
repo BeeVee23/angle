@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e44befe0_a6633bb8",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "This makes it harder to verify that `VertexArrayPrivate` is really private and cannot access share group stuff.\n\nI see `updateCachedElementLimit` only needs the buffer size, how about passing that to this and `updateCachedElementLimit` and not the buffer itself? The caller of `updateCachedBufferBindingSize` is still `VertexArray`, right? Access to buffer can be limited to that class this way.",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87123e89_0a71a38c",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "Same with this. I think you can actually just move these three to `VertexArray`:\n\n```\n    AttributesMask mCachedMappedArrayBuffers;\n    AttributesMask mCachedMutableOrImpersistentArrayBuffers;\n    AttributesMask mCachedInvalidMappedArrayBuffer;\n```\n\nBecause they relate to the bound buffer, not context private. If not, please pass the buffer info to the function instead of the buffer itself.",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0433643f_8704dc27",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7739bda_2cce79c2",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "Inconsistent uses of `getVertexArrayBuffer()` and `mVertexArrayBuffers[i].get()`. Maybe use `mVertexArrayBuffers[i].get()` directly everywhere in this file to avoid indirection (for readability).",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e07935_151b4df8",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "Can this be an assert? Elsewhere when iterating `mBufferBindingMask`, `getVertexArrayBuffer` is used and the buffer is asserted not to be nullptr.",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702a692f_41e1f1b8",
+        "filename": "src/libANGLE/VertexAttribute.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "Maybe expand the comment to point out that the info here must not include things that are accessible by share group",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

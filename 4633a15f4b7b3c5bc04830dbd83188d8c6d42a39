@@ -22,6 +22,30 @@
       },
       "revId": "4633a15f4b7b3c5bc04830dbd83188d8c6d42a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21778c3e_1568191a",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:02:26Z",
+      "side": 1,
+      "message": "Thanks. I\u0027d say don\u0027t move them in the same CL, but as a follow up so latest patchset is readable in the future too.",
+      "parentUuid": "ee36ca3d_087dffee",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "revId": "4633a15f4b7b3c5bc04830dbd83188d8c6d42a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
