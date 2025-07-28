@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06dae12_af0b33fa",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:41:20Z",
+      "side": 1,
+      "message": "Is there really no way to just get the information from `commandQueue` without having to make a query (as if from the application) that copies everything? Like, all you need is get a const reference to `mPropArray`, why not have a getter for it?",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea750711_83b3ba23",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:41:20Z",
+      "side": 1,
+      "message": "If you can\u0027t just reference `mPropArray`, the name `propertyCount` is misleading, it\u0027s like `propertyArraySize`.",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e693d698_3885de77",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:41:20Z",
+      "side": 1,
+      "message": "If the properties are a list of pairs of (property, value), then std::find is not correct; it could match some other property\u0027s value if it happens to match `CL_QUEUE_PRIORITY_KHR`.\n\nYou\u0027d need a helper to get over the properties two by two and find the right property.",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142edc1c_712d7247",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T18:41:20Z",
+      "side": 1,
+      "message": "This could be a global function in an anonymous namespace at the top of the file.",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
