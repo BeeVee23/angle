@@ -16,6 +16,24 @@
       "message": "It would also be interesting to test this _after_ `glDisableVertexAttribArray`. Like, maybe the implementation ignores checking this if the attrib is disabled, then miss it when it\u0027s enabled.",
       "revId": "1fe2a9b912ccf417a566fe70caf743297f278bc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3476ec8b_b2977ff9",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5619,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-28T23:11:06Z",
+      "side": 1,
+      "message": "By default, the attrib is disabled. This is doing exact what you asked. You mean you want \"explictly\" calling glDisableVertexAttribArray?",
+      "parentUuid": "73fad6e0_c9aa4deb",
+      "revId": "1fe2a9b912ccf417a566fe70caf743297f278bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
