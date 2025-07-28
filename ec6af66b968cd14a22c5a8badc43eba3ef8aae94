@@ -16,6 +16,24 @@
       "message": "Looks like capture/replay doesn\u0027t support this function completely yet. From the bots:\n\n```\n../../src/tests/capture_replay_tests/traces0/SimpleOperationTest_NullParameterInGetAttachedShaders_ES2_Vulkan_SwiftShader_0001.cpp(17,75): error: cannot initialize a parameter of type \u0027GLuint *\u0027 (aka \u0027unsigned int *\u0027) with an rvalue of type \u0027long long\u0027\n   17 |     glGetAttachedShaders(gShaderProgramMap[1], 0, (GLsizei *)gReadBuffer, 0x30466ff410);\n      |                                                                           ^~~~~~~~~~~~\n```\n\nPlease suppress this test in `capture_replay_expectations.txt` with `SKIP_FOR_CAPTURE`.",
       "revId": "ec6af66b968cd14a22c5a8badc43eba3ef8aae94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c52af9_a1431c71",
+        "filename": "src/tests/gl_tests/SimpleOperationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1667,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-28T06:34:34Z",
+      "side": 1,
+      "message": "Thanks for your reminder, I have added it in latest patch.",
+      "parentUuid": "eaf550b6_c08e3908",
+      "revId": "ec6af66b968cd14a22c5a8badc43eba3ef8aae94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
