@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed5fb4c_731cb650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-28T23:33:07Z",
+      "side": 1,
+      "message": "Thanks Solti!",
+      "revId": "ad4b3a41a489394a53150a2b9521183823c57a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59d8d076_32965729",
+        "filename": "src/tests/gl_tests/RendererTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-28T23:33:07Z",
+      "side": 1,
+      "message": "Interestingly, this failed for me locally when I first tried it:\n```\n[ RUN      ] RendererTest.ValidateCanonicalFormat/ES2_Vulkan\nWARN: ANGLETest.cpp:856 (ANGLETestSetUp): Requested Context version does not match the version created. Requested: 2.0, Actual: 3.2\nRenderer string: \"Mesa Intel(R) Iris(R) Xe Graphics (ADL GT2)\"\n../../src/tests/gl_tests/RendererTest.cpp:245: Failure\nValue of: matches \u0026\u0026 match.size() \u003d\u003d 4\n  Actual: false\nExpected: true\nRenderer string does not match the expected format \u0027ANGLE (Vendor, Renderer, Version)\u0027.\n  Actual string: Mesa Intel(R) Iris(R) Xe Graphics (ADL GT2)\nStack trace:\n  0x5598690bf94c: angle::RendererTest_ValidateCanonicalFormat_Test::TestBody()\n  0x559869ad6144: testing::internal::HandleSehExceptionsInMethodIfSupported\u003c\u003e()\n  0x559869abe2f0: testing::internal::HandleExceptionsInMethodIfSupported\u003c\u003e()\n  0x559869aaac37: testing::Test::Run()\n  0x559869aab28f: testing::TestInfo::Run()\n... Google Test internal frames ...\n\n[  FAILED  ] RendererTest.ValidateCanonicalFormat/ES2_Vulkan, where GetParam() \u003d ES2_Vulkan (164 ms)\n```\n\nIt turned out I had `angle_test_enable_system_egl \u003d true` in my GN args, forcing end2end tests to use the system driver.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 45
+      },
+      "revId": "ad4b3a41a489394a53150a2b9521183823c57a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
