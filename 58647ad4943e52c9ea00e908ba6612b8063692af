@@ -117,6 +117,29 @@
       },
       "revId": "58647ad4943e52c9ea00e908ba6612b8063692af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741adba6_f1bc8256",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8137,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T02:50:58Z",
+      "side": 1,
+      "message": "Some deduplication:\n\n```suggestion\n    // In some cases, it is recommended to flush and submit the command buffer to boost performance\n    // or avoid too much memory allocation.\n    RenderPassClosureReason reason;\n    if (mHasDeferredFlush)\n    {\n        // If we have deferred glFlush call in the middle of render pass, perform a flush now.\n        reason \u003d RenderPassClosureReason::AlreadySpecifiedElsewhere;\n    }\n    else if (hasExcessPendingGarbage())\n    {\n        // If there is too much pending garbage, perform a flush now.\n        reason \u003d RenderPassClosureReason::ExcessivePendingGarbage;\n    }\n    else if (mRenderPassCountSinceSubmit \u003e\u003d kMaxRenderPassCountPerCommandBuffer)\n    {\n        // If there are too many render passes in the command buffer, perform a flush now.\n        reason \u003d RenderPassClosureReason::RenderPassCountLimitReached;\n    }\n    else\n    {\n        // Let more commands accumulate before submitting the command buffer.\n        return angle::Result::Continue;\n    }\n\n    return flushAndSubmitCommands(nullptr, nullptr, reason);\n```",
+      "range": {
+        "startLine": 8117,
+        "startChar": 0,
+        "endLine": 8137,
+        "endChar": 35
+      },
+      "revId": "58647ad4943e52c9ea00e908ba6612b8063692af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
