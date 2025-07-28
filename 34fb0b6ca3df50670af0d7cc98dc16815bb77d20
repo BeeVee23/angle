@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7227cb_48bea8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-28T21:19:32Z",
+      "side": 1,
+      "message": "Would be nice to handle this in OnAppCmd, but no clear way to connect the state. This looks like the expected way to break the loop.\nhttps://cs.android.com/android/platform/superproject/main/+/main:prebuilts/ndk/current/sources/android/native_app_glue/android_native_app_glue.c;l\u003d135\n\nThe online Native Activity examples all handle it separately like you have.\nhttps://developer.android.com/ndk/samples/sample_na\nhttps://developer.android.com/games/agdk/game-activity/migrate-native-activity",
+      "revId": "34fb0b6ca3df50670af0d7cc98dc16815bb77d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
