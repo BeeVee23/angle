@@ -33,6 +33,23 @@
       "message": "Let me know when you have approval and I\u0027ll merge it.",
       "revId": "264ac3e775198ffb92b88c9b634d9ada4393487a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfeb6f8b_ac0ad334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379689
+      },
+      "writtenOn": "2025-07-28T18:13:37Z",
+      "side": 1,
+      "message": "Thanks it\u0027s been approved at b/433717446",
+      "revId": "264ac3e775198ffb92b88c9b634d9ada4393487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
