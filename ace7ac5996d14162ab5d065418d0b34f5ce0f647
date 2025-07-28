@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c170c36_78e4bda6",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-28T23:19:45Z",
+      "side": 1,
+      "message": "This is temporary, will be reverted in https://chromium-review.googlesource.com/c/angle/angle/+/6774702, so better keep it like this.",
+      "parentUuid": "f9f0d831_39b4c60d",
+      "revId": "ace7ac5996d14162ab5d065418d0b34f5ce0f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7357b8c_39456eb9",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 11
