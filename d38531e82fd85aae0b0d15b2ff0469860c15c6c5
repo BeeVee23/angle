@@ -34,6 +34,24 @@
       "parentUuid": "bf02d6a4_4cd53a4b",
       "revId": "d38531e82fd85aae0b0d15b2ff0469860c15c6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f14e4b9_ae07aea1",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-28T19:59:01Z",
+      "side": 0,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/6792268",
+      "parentUuid": "b34fe082_4faa1db8",
+      "revId": "d38531e82fd85aae0b0d15b2ff0469860c15c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
