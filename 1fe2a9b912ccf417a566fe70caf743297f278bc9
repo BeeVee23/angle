@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fad6e0_c9aa4deb",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5619,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T21:55:38Z",
+      "side": 1,
+      "message": "It would also be interesting to test this _after_ `glDisableVertexAttribArray`. Like, maybe the implementation ignores checking this if the attrib is disabled, then miss it when it\u0027s enabled.",
+      "revId": "1fe2a9b912ccf417a566fe70caf743297f278bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
