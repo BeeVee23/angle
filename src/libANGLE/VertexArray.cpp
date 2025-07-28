@@ -88,6 +88,12 @@ void VertexArrayState::setAttribBinding(const Context *context,
 
 void VertexArrayState::updateCachedMutableOrNonPersistentArrayBuffers(size_t index)
 {
+    // Try to catch mCachedMutableOrImpersistentArrayBuffers update while attrib disabled
+    for (size_t attribIndex : getBindingToAttributesMask(static_cast<GLuint>(index)))
+    {
+        ASSERT(mEnabledAttributesMask[attribIndex]);
+    }
+
     const VertexBinding &vertexBinding   = mVertexBindings[index];
     const BindingPointer<Buffer> &buffer = vertexBinding.getBuffer();
     bool isMutableOrImpersistentArrayBuffer =
@@ -292,6 +298,12 @@ ANGLE_INLINE void VertexArray::updateCachedArrayBuffersMasks(
     bool isPersistent,
     const AttributesMask &boundAttributesMask)
 {
+    // Try to catch mCachedMutableOrImpersistentArrayBuffers update while attrib disabled
+    for (size_t attribIndex : boundAttributesMask)
+    {
+        ASSERT(mState.mEnabledAttributesMask[attribIndex]);
+    }
+
     if (isMapped)
     {
         mState.mCachedMappedArrayBuffers |= boundAttributesMask;
@@ -571,7 +583,7 @@ void VertexArray::enableAttribute(size_t attribIndex, bool enabledState)
         clearDirtyAttribBit(attribIndex, DIRTY_ATTRIB_ENABLED);
     }
 
-    mState.updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
+    // mState.updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
     mState.mCachedInvalidMappedArrayBuffer = mState.mCachedMappedArrayBuffers &
                                              mState.mEnabledAttributesMask &
                                              mState.mCachedMutableOrImpersistentArrayBuffers;
