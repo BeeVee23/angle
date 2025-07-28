@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52acfeb_48368e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-28T16:03:20Z",
+      "side": 1,
+      "message": "Looks nice! Just a high level comment to avoid passing `Buffer` to `VertexArrayPrivate`, which should make it easier to reason about its thread-safety.",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e44befe0_a6633bb8",
