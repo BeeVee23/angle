@@ -16,6 +16,24 @@
       "message": "This works because `mCachedMutableOrImpersistentArrayBuffers` is updated even if the attribute is disabled, right? A little test to make sure that happens would be good. Some tests here to take inspiration from: https://chromium-review.googlesource.com/c/angle/angle/+/2596957, but basically:\n\n* Disable the attribute\n* Bind mutable buffer to it\n* Map the buffer\n* Enable the attribute\n* Draw call should fail validation",
       "revId": "d38531e82fd85aae0b0d15b2ff0469860c15c6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34fe082_4faa1db8",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-28T17:23:26Z",
+      "side": 0,
+      "message": "Right, mCachedMutableOrImpersistentArrayBuffers has nothing to do with attribute enable/disable. Let me fire a debug CL to see if there already is a test covers this, if not we certainly should add one.",
+      "parentUuid": "bf02d6a4_4cd53a4b",
+      "revId": "d38531e82fd85aae0b0d15b2ff0469860c15c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
