@@ -171,6 +171,19 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
         testFunction = HasNonFilterableTextureFormatSupport;
     }
 
+    if (renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+        info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        skip = 1;
+    }
+
+    if (renderer->getFeatures().forceFallbackFormat.enabled &&
+        !renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+        info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        // Do not skip when force fallback is enabled.
+        skip = 0;
+    }
     int i = FindSupportedFormat(renderer, info, skip, static_cast<uint32_t>(numInfo), testFunction);
     mActualSampleOnlyImageFormatID = info[i].format;
     mImageInitializerFunction      = info[i].initializer;
