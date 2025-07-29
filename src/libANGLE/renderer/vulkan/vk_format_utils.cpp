@@ -137,6 +137,15 @@ bool HasNonFilterableTextureFormatSupport(vk::Renderer *renderer, angle::FormatI
     return renderer->hasImageFormatFeatureBits(formatID, kBitsColor) ||
            renderer->hasImageFormatFeatureBits(formatID, kBitsDepth);
 }
+
+bool ShouldPreferB5G6R5ToR5G6B5(vk::Renderer *renderer)
+{
+    // For R5G6B5, the fallback B5G6R5 is for performance reasons, and only used for some
+    // platforms by enabling the proper feature flag. Therefore, forcing format fallback should
+    // not apply to R5G6B5.
+    return renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+           !renderer->getFeatures().forceFallbackFormat.enabled;
+}
 }  // anonymous namespace
 
 namespace vk
@@ -164,6 +173,11 @@ Format::Format()
 void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *info, int numInfo)
 {
     size_t skip                 = renderer->getFeatures().forceFallbackFormat.enabled ? 1 : 0;
+    if (info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        skip = ShouldPreferB5G6R5ToR5G6B5(renderer) ? 1 : 0;
+    }
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
@@ -256,6 +270,24 @@ FormatTable::FormatTable() {}
 
 FormatTable::~FormatTable() {}
 
+LoadImageFunctionInfo RGB565_to_B5G6R5_UNORM_PREFER_BGR565_OVERRIDE(GLenum type)
+{
+    // This function should accept the same types as RGB565_to_R5G6B5_UNORM as input, but the output
+    // loading functions should convert the texture data to BGR565 as per the Vulkan spec.
+    switch (type)
+    {
+        case GL_UNSIGNED_BYTE:
+            return LoadImageFunctionInfo(angle::LoadRGB8ToBGR565Packed, true);
+        case GL_UNSIGNED_INT_2_10_10_10_REV_EXT:
+            return LoadImageFunctionInfo(angle::LoadRGB10A2ToBGR565Packed, true);
+        case GL_UNSIGNED_SHORT_5_6_5:
+            return LoadImageFunctionInfo(angle::LoadRGB565ToBGR565Packed, true);
+        default:
+            UNREACHABLE();
+    }
+    return {nullptr, true};
+}
+
 void FormatTable::initialize(Renderer *renderer, gl::TextureCapsMap *outTextureCapsMap)
 {
     for (size_t formatIndex = 0; formatIndex < angle::kNumANGLEFormats; ++formatIndex)
@@ -309,6 +341,14 @@ void FormatTable::initialize(Renderer *renderer, gl::TextureCapsMap *outTextureC
             format.mTextureLoadFunctions = GetLoadFunctionsMap(
                 format.mIntendedGLFormat,
                 transcodeEtcToBc ? intendedFormatID : format.mActualSampleOnlyImageFormatID);
+
+            // In case BGR565 is preferred over RGB565, update the loading function map to make sure
+            // the data copies to this format are converted correctly.
+            if (intendedFormatID == angle::FormatID::R5G6B5_UNORM &&
+                ShouldPreferB5G6R5ToR5G6B5(renderer))
+            {
+                format.mTextureLoadFunctions = RGB565_to_B5G6R5_UNORM_PREFER_BGR565_OVERRIDE;
+            }
         }
 
         if (format.mActualRenderableImageFormatID == format.mActualSampleOnlyImageFormatID)
