@@ -1,0 +1,157 @@
+//
+// Copyright 2025 The ANGLE Project Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+
+#include "compiler/translator/tree_ops/GatherDefaultUniforms.h"
+
+#include "angle_gl.h"
+#include "common/debug.h"
+#include "compiler/translator/Compiler.h"
+#include "compiler/translator/SymbolUniqueId.h"
+#include "compiler/translator/tree_util/IntermNode_util.h"
+#include "compiler/translator/tree_util/IntermTraverse.h"
+#include "compiler/translator/tree_util/ReplaceVariable.h"
+#include "compiler/translator/util.h"
+
+#include "compiler/translator/OutputTree.h"
+
+namespace sh
+{
+
+namespace
+{
+
+class ReplaceDefaultUniformsTraverser : public TIntermTraverser
+{
+  public:
+    ReplaceDefaultUniformsTraverser(const VariableReplacementMap &variableMap)
+        : TIntermTraverser(true, false, false), mVariableMap(variableMap)
+    {}
+
+    bool visitDeclaration(Visit visit, TIntermDeclaration *node) override
+    {
+        const TIntermSequence &sequence = *(node->getSequence());
+
+        TIntermTyped *variable = sequence.front()->getAsTyped();
+        const TType &type      = variable->getType();
+
+        if (IsDefaultUniform(type))
+        {
+            // Remove the uniform declaration.
+            TIntermSequence emptyReplacement;
+            mMultiReplacements.emplace_back(getParentNode()->getAsBlock(), node,
+                                            std::move(emptyReplacement));
+
+            return false;
+        }
+
+        return true;
+    }
+
+    void visitSymbol(TIntermSymbol *symbol) override
+    {
+        const TVariable &variable = symbol->variable();
+        const TType &type         = variable.getType();
+
+        if (!IsDefaultUniform(type) || gl::IsBuiltInName(variable.name().data()))
+        {
+            return;
+        }
+
+        ASSERT(mVariableMap.count(&variable) > 0);
+
+        queueReplacement(mVariableMap.at(&variable)->deepCopy(), OriginalNode::IS_DROPPED);
+    }
+
+  private:
+    const VariableReplacementMap &mVariableMap;
+};
+
+}  // namespace
+
+bool IsDefaultUniform(const TType &type)
+{
+    return type.getQualifier() == EvqUniform && type.getInterfaceBlock() == nullptr &&
+           !IsOpaqueType(type.getBasicType());
+}
+
+bool GatherDefaultUniforms(TCompiler *compiler,
+                           TIntermBlock *root,
+                           TSymbolTable *symbolTable,
+                           gl::ShaderType shaderType,
+                           const ImmutableString &uniformBlockType,
+                           const ImmutableString &uniformBlockVarName,
+                           const TVariable **outUniformBlock)
+{
+    // First, collect all default uniforms and declare a uniform block.
+    TFieldList *uniformList = new TFieldList;
+    TVector<const TVariable *> uniformVars;
+
+    for (TIntermNode *node : *root->getSequence())
+    {
+        TIntermDeclaration *decl = node->getAsDeclarationNode();
+        if (decl == nullptr)
+        {
+            continue;
+        }
+
+        const TIntermSequence &sequence = *(decl->getSequence());
+
+        TIntermSymbol *symbol = sequence.front()->getAsSymbolNode();
+        if (symbol == nullptr)
+        {
+            continue;
+        }
+
+        const TType &type = symbol->getType();
+        if (IsDefaultUniform(type))
+        {
+            TType *fieldType = new TType(type);
+
+            uniformList->push_back(new TField(fieldType, symbol->getName(), symbol->getLine(),
+                                              symbol->variable().symbolType()));
+            uniformVars.push_back(&symbol->variable());
+        }
+    }
+
+    if (uniformList->empty())
+    {
+        *outUniformBlock = nullptr;
+        return true;
+    }
+
+    TLayoutQualifier layoutQualifier = TLayoutQualifier::Create();
+    layoutQualifier.blockStorage     = EbsStd140;
+    *outUniformBlock =
+        DeclareInterfaceBlock(root, symbolTable, uniformList, EvqUniform, layoutQualifier,
+                              TMemoryQualifier::Create(), 0, uniformBlockType, uniformBlockVarName);
+
+    // Create a map from the uniform variables to new variables that reference the fields of the
+    // block.
+    VariableReplacementMap variableMap;
+    for (size_t fieldIndex = 0; fieldIndex < uniformVars.size(); ++fieldIndex)
+    {
+        const TVariable *variable = uniformVars[fieldIndex];
+
+        if ((*outUniformBlock)->symbolType() == SymbolType::Empty)
+        {
+            variableMap[variable] = AccessFieldOfNamelessInterfaceBlock(
+                *outUniformBlock, static_cast<int>(fieldIndex), symbolTable);
+        }
+        else
+        {
+            variableMap[variable] =
+                AccessFieldOfNamedInterfaceBlock(*outUniformBlock, static_cast<int>(fieldIndex));
+        }
+    }
+
+    // Finally transform the AST and make sure references to the uniforms are replaced with the new
+    // variables.
+    ReplaceDefaultUniformsTraverser defaultTraverser(variableMap);
+    root->traverse(&defaultTraverser);
+    return defaultTraverser.updateTree(compiler, root);
+}
+
+}  // namespace sh
