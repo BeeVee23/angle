@@ -164,6 +164,17 @@ Format::Format()
 void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *info, int numInfo)
 {
     size_t skip                 = renderer->getFeatures().forceFallbackFormat.enabled ? 1 : 0;
+    if (info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        // For R5G6B5, the fallback B5G6R5 is for performance reasons, and only used for some
+        // platforms by enabling the proper feature flag. Therefore, forcing format fallback should
+        // not apply to R5G6B5.
+        skip = (renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+                !renderer->getFeatures().forceFallbackFormat.enabled)
+                   ? 1
+                   : 0;
+    }
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
@@ -256,6 +267,37 @@ FormatTable::FormatTable() {}
 
 FormatTable::~FormatTable() {}
 
+void UnreachableLoadFunction(const angle::ImageLoadContext &context,
+                             size_t width,
+                             size_t height,
+                             size_t depth,
+                             const uint8_t *input,
+                             size_t inputRowPitch,
+                             size_t inputDepthPitch,
+                             uint8_t *output,
+                             size_t outputRowPitch,
+                             size_t outputDepthPitch)
+{
+    UNREACHABLE();
+}
+
+LoadImageFunctionInfo RGB565_to_B5G6R5_UNORM_PREFER_BGR565_OVERRIDE(GLenum type)
+{
+    // This function map is used when preferBGR565ToRGB565 is enabled.
+    switch (type)
+    {
+        case GL_UNSIGNED_BYTE:
+            return LoadImageFunctionInfo(angle::LoadRGB8ToRGB565Packed, true);
+        case GL_UNSIGNED_INT_2_10_10_10_REV_EXT:
+            return LoadImageFunctionInfo(angle::LoadRGB10A2ToBGR565Packed, true);
+        case GL_UNSIGNED_SHORT_5_6_5:
+            return LoadImageFunctionInfo(angle::LoadRGB565ToBGR565Packed, true);
+        default:
+            UNREACHABLE();
+    }
+    return {UnreachableLoadFunction, true};
+}
+
 void FormatTable::initialize(Renderer *renderer, gl::TextureCapsMap *outTextureCapsMap)
 {
     for (size_t formatIndex = 0; formatIndex < angle::kNumANGLEFormats; ++formatIndex)
@@ -309,6 +351,14 @@ void FormatTable::initialize(Renderer *renderer, gl::TextureCapsMap *outTextureC
             format.mTextureLoadFunctions = GetLoadFunctionsMap(
                 format.mIntendedGLFormat,
                 transcodeEtcToBc ? intendedFormatID : format.mActualSampleOnlyImageFormatID);
+
+            // In case BGR565 is preferred over RGB565, update the loading function map to make sure
+            // the copies to this texture are converted to the proper format.
+            if (renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+                intendedFormatID == angle::FormatID::R5G6B5_UNORM)
+            {
+                format.mTextureLoadFunctions = RGB565_to_B5G6R5_UNORM_PREFER_BGR565_OVERRIDE;
+            }
         }
 
         if (format.mActualRenderableImageFormatID == format.mActualSampleOnlyImageFormatID)
