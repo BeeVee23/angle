@@ -242,6 +242,24 @@
       "parentUuid": "45194013_dd8bff12",
       "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb1d352_b036edc7",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7681,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:48:45Z",
+      "side": 1,
+      "message": "Conditions, literally as you\u0027ve typed them up!",
+      "parentUuid": "1eb8bd60_278fea28",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
