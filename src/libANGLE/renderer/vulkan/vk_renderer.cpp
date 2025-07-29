@@ -5598,6 +5598,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // Use VMA for image suballocation.
     ANGLE_FEATURE_CONDITION(&mFeatures, useVmaForImageSuballocation, true);
 
+    // Some platforms perform better using BGR565 than RGB565.
+    // TODO: It will be updated to only target specific platforms.
+    bool isBGR565Renderable = hasImageFormatFeatureBits(
+        angle::FormatID::B5G6R5_UNORM, VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT);
+    ANGLE_FEATURE_CONDITION(&mFeatures, useBGR565ForRGB565, isBGR565Renderable);
+
     // Emit SPIR-V 1.4 when supported.  The following old drivers have various bugs with SPIR-V 1.4:
     //
     // - Nvidia drivers - Crashes when creating pipelines, not using any SPIR-V 1.4 features.  Known

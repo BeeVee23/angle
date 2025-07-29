@@ -778,7 +778,7 @@
     },
     "B5G6R5_UNORM": {
       "GL_UNSIGNED_BYTE": "LoadRGB8ToBGR565",
-      "GL_UNSIGNED_SHORT_5_6_5": "LoadToNative<GLushort, 1>"
+      "GL_UNSIGNED_SHORT_5_6_5": "LoadRGB565ToBGR565"
     }
   },
   "GL_LUMINANCE16F_EXT": {
