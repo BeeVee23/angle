@@ -7230,6 +7230,16 @@ angle::Result ImageHelper::initLayerImageViewImpl(ErrorContext *context,
         viewInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
         viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
     }
+
+    if (context->getFeatures().useBGR565ForRGB565.enabled &&
+        mIntendedFormatID == angle::FormatID::R5G6B5_UNORM)
+    {
+        viewInfo.components.r = VK_COMPONENT_SWIZZLE_B;
+        viewInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
+        viewInfo.components.b = VK_COMPONENT_SWIZZLE_R;
+        viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
+    }
+
     viewInfo.subresourceRange.aspectMask     = aspectMask;
     viewInfo.subresourceRange.baseMipLevel   = baseMipLevelVk.get();
     viewInfo.subresourceRange.levelCount     = levelCount;
@@ -8464,7 +8474,14 @@ void ImageHelper::clearColor(Renderer *renderer,
         range.layerCount = 1;
     }
 
-    commandBuffer->clearColorImage(mImage, getCurrentLayout(), color, 1, &range);
+    VkClearColorValue color2 = color;
+    if (renderer->getFeatures().useBGR565ForRGB565.enabled &&
+        mIntendedFormatID == angle::FormatID::R5G6B5_UNORM)
+    {
+        std::swap(color2.float32[0], color2.float32[2]);
+    }
+
+    commandBuffer->clearColorImage(mImage, getCurrentLayout(), color2, 1, &range);
 }
 
 void ImageHelper::clearDepthStencil(Renderer *renderer,
@@ -10670,6 +10687,13 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                     params.level                           = updateMipLevelVk;
                     params.clearArea                       = clearArea;
                     params.clearValue                      = clearPartialUpdate.clearValue;
+
+                    if (contextVk->getFeatures().useBGR565ForRGB565.enabled &&
+                        mIntendedFormatID == angle::FormatID::R5G6B5_UNORM)
+                    {
+                        std::swap(params.clearValue.color.float32[0],
+                                  params.clearValue.color.float32[2]);
+                    }
 
                     bool shouldUseDepthAsLayer =
                         clearPartialUpdate.textureType == gl::TextureType::_3D;

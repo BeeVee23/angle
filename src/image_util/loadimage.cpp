@@ -511,6 +511,8 @@ void LoadRGB565ToBGR565(const ImageLoadContext &context,
                 uint16_t g6 = gl::getShiftedData<6, 5>(rgb);
                 uint16_t b5 = gl::getShiftedData<5, 0>(rgb);
                 dest[x]     = (r5 << 11) | (g6 << 5) | b5;
+                // TODO: This is correct?
+                // dest[x] = (b5 << 11) | (g6 << 5) | r5;
             }
         }
     }
