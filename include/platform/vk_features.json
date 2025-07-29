@@ -1975,6 +1975,14 @@
                 "VkDevice supports the VK_KHR_maintenance9 extension"
             ],
             "issue": "https://anglebug.com/429339330"
-        }
+        },
+		{
+    "name": "use_BGR565_for_RGB565",
+    "category": "Features",
+    "description": [
+        "Use BGR565 instead of RGB565 for performance reasons"
+    ],
+    "issue": "https://issuetracker.google.com/409867243"
+}
     ]
 }
