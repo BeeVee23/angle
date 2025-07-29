@@ -172,6 +172,17 @@ libangle_image_util_sources = [
   "src/image_util/loadimage_paletted.cpp",
   "src/image_util/storeimage_paletted.cpp",
 ]
+if (angle_enable_d3d11) {
+  libangle_image_util_sources += [
+    "src/image_util/imageformats_d3d.cpp",
+    "src/image_util/loadimage_d3d.cpp",
+  ]
+} else {
+  libangle_image_util_sources += [
+    "src/image_util/imageformats_general.cpp",
+    "src/image_util/loadimage_general.cpp",
+  ]
+}
 if (angle_has_astc_encoder) {
   libangle_image_util_sources += [ "src/image_util/AstcDecompressor.cpp" ]
 } else {
