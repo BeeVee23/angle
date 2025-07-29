@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cf49ee_a431d55b",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T22:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7739bda_2cce79c2",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e07935_151b4df8",
@@ -157,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fe697f_b72d68bb",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T22:04:18Z",
+      "side": 1,
+      "message": "Good catch. This `if` was copied from `VertexBinding::onContainerBindingChanged()`. But with loop of `mBufferBindingMask`, it is not needed.",
+      "parentUuid": "14e07935_151b4df8",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "702a692f_41e1f1b8",
@@ -170,6 +206,24 @@
       "writtenOn": "2025-07-28T16:02:26Z",
       "side": 1,
       "message": "Maybe expand the comment to point out that the info here must not include things that are accessible by share group",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5514720e_78ba443c",
+        "filename": "src/libANGLE/VertexAttribute.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T22:04:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702a692f_41e1f1b8",
       "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
