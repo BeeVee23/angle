@@ -171,6 +171,12 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
         testFunction = HasNonFilterableTextureFormatSupport;
     }
 
+    if (renderer->getFeatures().useBGR565ForRGB565.enabled &&
+        info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        skip = 1;
+    }
+
     int i = FindSupportedFormat(renderer, info, skip, static_cast<uint32_t>(numInfo), testFunction);
     mActualSampleOnlyImageFormatID = info[i].format;
     mImageInitializerFunction      = info[i].initializer;
@@ -184,6 +190,13 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
         testFunction = HasFullTextureFormatSupport;
         i = FindSupportedFormat(renderer, info, skip, static_cast<uint32_t>(numInfo), testFunction);
         mActualRenderableImageFormatID = info[i].format;
+    }
+
+    // TODO: TEST
+    if (renderer->getFeatures().useBGR565ForRGB565.enabled &&
+        info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        mActualRenderableImageFormatID = angle::FormatID::R5G6B5_UNORM;
     }
 }
 
