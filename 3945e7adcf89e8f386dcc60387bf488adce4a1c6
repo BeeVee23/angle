@@ -33,6 +33,24 @@
       "message": "nit: explicit cast to bool\n\n```suggestion\n        if ((usage \u0026 VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) !\u003d 0)\n```",
       "revId": "3945e7adcf89e8f386dcc60387bf488adce4a1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa05810_fca0e85b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-07-29T15:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7129d0cf_962576f6",
+      "revId": "3945e7adcf89e8f386dcc60387bf488adce4a1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
