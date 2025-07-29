@@ -137,6 +137,15 @@ bool HasNonFilterableTextureFormatSupport(vk::Renderer *renderer, angle::FormatI
     return renderer->hasImageFormatFeatureBits(formatID, kBitsColor) ||
            renderer->hasImageFormatFeatureBits(formatID, kBitsDepth);
 }
+
+bool ShouldPreferB5G6R5ToR5G6B5(vk::Renderer *renderer)
+{
+    // For R5G6B5, the fallback B5G6R5 is for performance reasons, and only used for some
+    // platforms by enabling the proper feature flag. Therefore, forcing format fallback should
+    // not apply to R5G6B5.
+    return renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+           !renderer->getFeatures().forceFallbackFormat.enabled;
+}
 }  // anonymous namespace
 
 namespace vk
@@ -164,6 +173,11 @@ Format::Format()
 void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *info, int numInfo)
 {
     size_t skip                 = renderer->getFeatures().forceFallbackFormat.enabled ? 1 : 0;
+    if (info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        skip = ShouldPreferB5G6R5ToR5G6B5(renderer) ? 1 : 0;
+    }
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
