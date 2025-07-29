@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ec8710_7cdf64c7",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab9b032_4194d869",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a648701f_21b73670",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-29T14:35:25Z",
       "side": 1,
       "message": "```suggestion\n    // Need to resolve the size before getting it below.\n```",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e359c254_f7324fac",
+        "filename": "src/libANGLE/capture/serialize.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a648701f_21b73670",
       "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62fcd542_c8c231f6",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "For example:\n```\nEGLint SurfaceEGL::getWidth() const\n{\n    EGLint value;\n    EGLBoolean success \u003d mEGL-\u003equerySurface(mSurface, EGL_WIDTH, \u0026value);\n    ASSERT(success \u003d\u003d EGL_TRUE);\n    return value;\n}\n\nEGLint SurfaceEGL::getHeight() const\n{\n    EGLint value;\n    EGLBoolean success \u003d mEGL-\u003equerySurface(mSurface, EGL_HEIGHT, \u0026value);\n    ASSERT(success \u003d\u003d EGL_TRUE);\n    return value;\n}\n```\nI will remove separate functions and make `width`/`height` parameters optional so back-end can optimize.\n\n---\n\nI also think to add `getSize()` because some back-ends may benefit from it:\n```\nEGLint WindowSurfaceWGL::getWidth() const\n{\n    RECT rect;\n    if (!GetClientRect(mWindow, \u0026rect))\n    {\n        return 0;\n    }\n    return rect.right - rect.left;\n}\n\nEGLint WindowSurfaceWGL::getHeight() const\n{\n    RECT rect;\n    if (!GetClientRect(mWindow, \u0026rect))\n    {\n        return 0;\n    }\n    return rect.bottom - rect.top;\n}\n```\nI will try to do this in a separate CL.",
+      "parentUuid": "a339711f_61261bb9",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 87
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7335136_e8c11182",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 6
@@ -112,6 +172,30 @@
       "writtenOn": "2025-07-29T14:35:25Z",
       "side": 1,
       "message": "Return `angle::Result` instead of `bool`. `angle::Result::Stop` is the indication of something fundamentally broken.",
+      "range": {
+        "startLine": 3135,
+        "startChar": 0,
+        "endLine": 3135,
+        "endChar": 4
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dde6cc_9979b484",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3135,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7335136_e8c11182",
       "range": {
         "startLine": 3135,
         "startChar": 0,
@@ -169,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f73bb9_4e9f94aa",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "I have removed this method.",
+      "parentUuid": "a4c42353_779895d7",
+      "range": {
+        "startLine": 3167,
+        "startChar": 0,
+        "endLine": 3184,
+        "endChar": 49
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0152b4f_55a7f618",
@@ -192,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f34b627_d19436e9",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "I have removed this method.",
+      "parentUuid": "a0152b4f_55a7f618",
+      "range": {
+        "startLine": 3189,
+        "startChar": 0,
+        "endLine": 3206,
+        "endChar": 49
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ebfb290_6ffe8284",
@@ -205,6 +337,24 @@
       "writtenOn": "2025-07-29T14:35:25Z",
       "side": 1,
       "message": "Per our style, we don\u0027t create variables in the if expression:\n\n```suggestion\n        const int readExtentValue \u003d readExtent.ValueOrDie();\n        if (readExtentValue \u003e bufferSize)\n```",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac0f905_cfcd2af8",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7671,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebfb290_6ffe8284",
       "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +408,24 @@
       "side": 1,
       "message": "Conditions, literally as you\u0027ve typed them up!",
       "parentUuid": "1eb8bd60_278fea28",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e57f78_34efac7a",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7681,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T16:20:35Z",
+      "side": 1,
+      "message": "Done.\nUnresolve if added ASSERTs are not what you expected.",
+      "parentUuid": "8cb1d352_b036edc7",
       "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
