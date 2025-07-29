@@ -83,6 +83,11 @@ egl::ConfigSet DisplayVkAndroid::generateConfigs()
         {
             VkFormat vkFormat =
                 mRenderer->getFormat(glFormat).getActualRenderableImageVkFormat(mRenderer);
+            if (getFeatures().preferBGR565ToRGB565.enabled &&
+                vkFormat == VK_FORMAT_B5G6R5_UNORM_PACK16)
+            {
+                vkFormat = VK_FORMAT_R5G6B5_UNORM_PACK16;
+            }
             ASSERT(vkFormat != VK_FORMAT_UNDEFINED);
             if (isConfigFormatSupported(vkFormat))
             {
