@@ -23,6 +23,9 @@ class TranslatorWGSL : public TCompiler
                    PerformanceDiagnostics *perfDiagnostics) override;
 
     [[nodiscard]] bool shouldFlattenPragmaStdglInvariantAll() override;
+
+  private:
+    const TVariable *mUniformBlock = nullptr;
 };
 
 }  // namespace sh
