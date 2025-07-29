@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9306551_e5053cd5",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T21:53:49Z",
+      "side": 1,
+      "message": "In later CL, I am going to cache the bufferSize in the VertexArrayPrivate and buffer will be removed from this function.",
+      "parentUuid": "e44befe0_a6633bb8",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87123e89_0a71a38c",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 13
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29c2f56e_674368d8",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T21:53:49Z",
+      "side": 1,
+      "message": "These are needed in VertexArrayPrivate since they will be updated by ContextPrivate functions.",
+      "parentUuid": "87123e89_0a71a38c",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0433643f_8704dc27",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 13
@@ -65,6 +101,24 @@
       "writtenOn": "2025-07-28T16:02:26Z",
       "side": 1,
       "message": "ditto",
+      "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00946c0c_4129a1c2",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T21:53:49Z",
+      "side": 1,
+      "message": "As discussed offline, the buffers are the function argument. The VertexArrayPrivate itself do not have a \"buffer\" class variable, thus these functions can only possibly get called from VertexArray. Thus they pose no risk for thread safety.\n\nBut, I am going to make another change on how the mCached*** variables are updated, so can address some of these concerns in that CL.",
+      "parentUuid": "0433643f_8704dc27",
       "revId": "c378e914ac717ac3717a2bcf64bd61bf69e1ba31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

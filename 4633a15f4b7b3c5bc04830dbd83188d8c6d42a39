@@ -46,6 +46,30 @@
       },
       "revId": "4633a15f4b7b3c5bc04830dbd83188d8c6d42a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd33dd6_f10b5cd4",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T21:53:49Z",
+      "side": 1,
+      "message": "Sure thing. Will keep these as is until the serial of CLs landed.",
+      "parentUuid": "21778c3e_1568191a",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 24
+      },
+      "revId": "4633a15f4b7b3c5bc04830dbd83188d8c6d42a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
