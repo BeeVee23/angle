@@ -70,6 +70,30 @@
       },
       "revId": "6bcdbd6d3233b2ea3da7ae7dd29287badbb14085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d7a789_680580d8",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T18:48:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b7a31d24_9b72bca0",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "6bcdbd6d3233b2ea3da7ae7dd29287badbb14085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
