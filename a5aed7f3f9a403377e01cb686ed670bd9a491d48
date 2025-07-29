@@ -16,6 +16,166 @@
       "message": "Patchsets are incremental:\n1. Adds tests.\n2. Adds ASSERTs into `WindowSurfaceVk::getWidth/Height()` methods.\n3. Fixes `Context::makeCurrent()` method.\n4. Updates `ValidateReadPixelsBase()` to only use `FramebufferAttachment::getSize()` with robust read.\n5. Adds `FramebufferAttachment::ensureSizeResolved()` method.\n6. Fixes `SerializeFramebufferAttachment()` function.",
       "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab9b032_4194d869",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "Probably safer to keep this line after initialization is done, in case `onMakeCurrent` wants to use some info from the context in the future.",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a648701f_21b73670",
+        "filename": "src/libANGLE/capture/serialize.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "```suggestion\n    // Need to resolve the size before getting it below.\n```",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8d2eeb_73f40bac",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "You might as well just get rid of these two functions so `getUserSize` is used everywhere.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 87
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7335136_e8c11182",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3135,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "Return `angle::Result` instead of `bool`. `angle::Result::Stop` is the indication of something fundamentally broken.",
+      "range": {
+        "startLine": 3135,
+        "startChar": 0,
+        "endLine": 3135,
+        "endChar": 4
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97167f09_dc63a548",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "```suggestion\n    EGLint height;\n    return getUserSize(display, value, \u0026height);\n```",
+      "range": {
+        "startLine": 3167,
+        "startChar": 0,
+        "endLine": 3184,
+        "endChar": 49
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0152b4f_55a7f618",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3206,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "```suggestion\n    EGLint width;\n    return getUserSize(display, \u0026width, value);\n```",
+      "range": {
+        "startLine": 3189,
+        "startChar": 0,
+        "endLine": 3206,
+        "endChar": 49
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebfb290_6ffe8284",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7671,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "Per our style, we don\u0027t create variables in the if expression:\n\n```suggestion\n        const int readExtentValue \u003d readExtent.ValueOrDie();\n        if (readExtentValue \u003e bufferSize)\n```",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45194013_dd8bff12",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7681,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-29T14:35:25Z",
+      "side": 1,
+      "message": "Please turn these into ASSERTs 😊",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
