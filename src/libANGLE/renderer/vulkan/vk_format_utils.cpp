@@ -164,6 +164,17 @@ Format::Format()
 void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *info, int numInfo)
 {
     size_t skip                 = renderer->getFeatures().forceFallbackFormat.enabled ? 1 : 0;
+    if (info[0].format == angle::FormatID::R5G6B5_UNORM)
+    {
+        // For R5G6B5, the fallback B5G6R5 is for performance reasons, and only used for some
+        // platforms by enabling the proper feature flag. Therefore, forcing format fallback should
+        // not apply to R5G6B5.
+        skip = (renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+                !renderer->getFeatures().forceFallbackFormat.enabled)
+                   ? 1
+                   : 0;
+    }
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
