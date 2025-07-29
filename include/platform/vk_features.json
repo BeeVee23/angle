@@ -2022,6 +2022,14 @@
                 "VkDevice supports VK_EXT_global_priority_query"
             ],
             "issue": "https://anglebug.com/397474813"
+		},
+		{
+			"name": "prefer_BGR565_to_RGB565",
+			"category": "Features",
+			"description": [
+			    "Use BGR565 instead of RGB565 for performance reasons"
+			],
+			"issue": "https://issuetracker.google.com/409867243"
         }
     ]
 }
