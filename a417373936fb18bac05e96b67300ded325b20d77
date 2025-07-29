@@ -16,6 +16,24 @@
       "message": "Is it `if`?\n\n```suggestion\n    // Since vertex array is not observing while unbound, we need to check buffer\u0027s\n```",
       "revId": "a417373936fb18bac05e96b67300ded325b20d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0ed396_15c87c25",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T20:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132b6fc9_7009a5ee",
+      "revId": "a417373936fb18bac05e96b67300ded325b20d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
