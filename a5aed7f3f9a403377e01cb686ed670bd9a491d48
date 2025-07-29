@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a339711f_61261bb9",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T14:45:12Z",
+      "side": 1,
+      "message": "On some back-ends it is more optimal to have separate functions.",
+      "parentUuid": "5d8d2eeb_73f40bac",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 87
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7335136_e8c11182",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 6
@@ -111,6 +135,30 @@
       "writtenOn": "2025-07-29T14:35:25Z",
       "side": 1,
       "message": "```suggestion\n    EGLint height;\n    return getUserSize(display, value, \u0026height);\n```",
+      "range": {
+        "startLine": 3167,
+        "startChar": 0,
+        "endLine": 3184,
+        "endChar": 49
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c42353_779895d7",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3184,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T14:45:12Z",
+      "side": 1,
+      "message": "I wanted to do it this way. I was micro-optimizing (in case if compiler will not remove extra writes). I will update as you suggesting.",
+      "parentUuid": "97167f09_dc63a548",
       "range": {
         "startLine": 3167,
         "startChar": 0,
@@ -174,6 +222,24 @@
       "writtenOn": "2025-07-29T14:35:25Z",
       "side": 1,
       "message": "Please turn these into ASSERTs 😊",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb8bd60_278fea28",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 7681,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T14:45:12Z",
+      "side": 1,
+      "message": "There was ASSERTs originally, but for this I need to use `CheckedNumeric\u003c\u003e`. I wanted to avoid overhead by using `int`.\n\nOr you mean conditions, like if `start \u003c\u003d 0` then `readExtentValue \u003d\u003d clippedExtent` and so on?",
+      "parentUuid": "45194013_dd8bff12",
       "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
