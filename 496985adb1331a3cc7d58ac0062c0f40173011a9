@@ -16,6 +16,24 @@
       "message": "Probably don\u0027t need a feature for it, but more importantly, this should only be checked if GS || TS is exposed. On SwiftShader for example that doesn\u0027t support geometry and tessellation shaders, there is no reason not to expose clip/cull distance.",
       "revId": "496985adb1331a3cc7d58ac0062c0f40173011a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c2ebec_edc972fd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-29T18:47:28Z",
+      "side": 1,
+      "message": "Added condition to enable clip/cull distance if there is no GS/TS support, bypassing the new flag. However, I am not sure how to remove the new flag altogether.",
+      "parentUuid": "9e84454f_fbb95230",
+      "revId": "496985adb1331a3cc7d58ac0062c0f40173011a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
