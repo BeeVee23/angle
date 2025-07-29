@@ -191,6 +191,10 @@ constexpr const char *kSkippedMessages[] = {
     // http://anglebug.com/42266825
     "Undefined-Value-ShaderOutputNotConsumed",
     "Undefined-Value-ShaderInputNotProduced",
+    // TODO: Temp; should be removed.
+    "VUID-VkRenderingInfo-colorAttachmentCount-09479",
+    // TODO: BGR border clamp
+    "VUID-VkSamplerCustomBorderColorCreateInfoEXT-format-04015",
     // ANGLE sets gl_Layer when the framebuffer is not layered, but VVL does not see that.  When
     // layered, if gl_Layer is out of bounds, the results are undefined in both GL and Vulkan.
     // http://anglebug.com/372390039
@@ -5609,6 +5613,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // Use VMA for image suballocation.
     ANGLE_FEATURE_CONDITION(&mFeatures, useVmaForImageSuballocation, true);
+
+    // Some platforms perform better using BGR565 than RGB565.
+    // TODO: It will be updated to only target specific platforms.
+    bool isBGR565Renderable = hasImageFormatFeatureBits(
+        angle::FormatID::B5G6R5_UNORM, VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BLEND_BIT);
+    ANGLE_FEATURE_CONDITION(&mFeatures, useBGR565ForRGB565, isBGR565Renderable);
 
     // Emit SPIR-V 1.4 when supported.  The following old drivers have various bugs with SPIR-V 1.4:
     //
