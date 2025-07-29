@@ -7230,6 +7230,17 @@ angle::Result ImageHelper::initLayerImageViewImpl(ErrorContext *context,
         viewInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
         viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
     }
+
+    // TODO: Not for draw views
+    //    if (context->getFeatures().useBGR565ForRGB565.enabled &&
+    //        mIntendedFormatID == angle::FormatID::R5G6B5_UNORM)
+    //    {
+    //        viewInfo.components.r = VK_COMPONENT_SWIZZLE_B;
+    //        viewInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
+    //        viewInfo.components.b = VK_COMPONENT_SWIZZLE_R;
+    //        viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
+    //    }
+
     viewInfo.subresourceRange.aspectMask     = aspectMask;
     viewInfo.subresourceRange.baseMipLevel   = baseMipLevelVk.get();
     viewInfo.subresourceRange.levelCount     = levelCount;
@@ -10670,7 +10681,6 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                     params.level                           = updateMipLevelVk;
                     params.clearArea                       = clearArea;
                     params.clearValue                      = clearPartialUpdate.clearValue;
-
                     bool shouldUseDepthAsLayer =
                         clearPartialUpdate.textureType == gl::TextureType::_3D;
                     uint32_t clearBaseLayer =
