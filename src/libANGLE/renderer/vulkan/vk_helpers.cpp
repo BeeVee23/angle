@@ -7230,6 +7230,17 @@ angle::Result ImageHelper::initLayerImageViewImpl(ErrorContext *context,
         viewInfo.components.b = VK_COMPONENT_SWIZZLE_IDENTITY;
         viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
     }
+
+    // TODO: Not for draw views
+    //    if (context->getFeatures().useBGR565ForRGB565.enabled &&
+    //        mIntendedFormatID == angle::FormatID::R5G6B5_UNORM)
+    //    {
+    //        viewInfo.components.r = VK_COMPONENT_SWIZZLE_B;
+    //        viewInfo.components.g = VK_COMPONENT_SWIZZLE_IDENTITY;
+    //        viewInfo.components.b = VK_COMPONENT_SWIZZLE_R;
+    //        viewInfo.components.a = VK_COMPONENT_SWIZZLE_IDENTITY;
+    //    }
+
     viewInfo.subresourceRange.aspectMask     = aspectMask;
     viewInfo.subresourceRange.baseMipLevel   = baseMipLevelVk.get();
     viewInfo.subresourceRange.levelCount     = levelCount;
@@ -8942,6 +8953,16 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
     LoadImageFunctionInfo loadFunctionInfo = vkFormat.getTextureLoadFunction(access, type);
     LoadImageFunction stencilLoadFunction  = nullptr;
 
+    if (contextVk->getFeatures().useBGR565ForRGB565.enabled)
+    {
+        if (vkFormat.getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM &&
+            type == GL_UNSIGNED_BYTE)
+        {
+            ASSERT(loadFunctionInfo.loadFunction == angle::LoadRGB8ToBGR565);
+            loadFunctionInfo.loadFunction = angle::LoadRGB8ToRGB565;
+        }
+    }
+
     bool useComputeTransCoding = false;
     if (storageFormat.isBlock)
     {
@@ -9770,6 +9791,17 @@ angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
     std::vector<uint8_t> actualData(actualPixelSize, 0);
     LoadImageFunctionInfo loadFunctionInfo = vkFormat.getTextureLoadFunction(access, type);
 
+    // TODO: Used?
+    if (contextVk->getFeatures().useBGR565ForRGB565.enabled)
+    {
+        if (vkFormat.getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM &&
+            type == GL_UNSIGNED_BYTE)
+        {
+            ASSERT(loadFunctionInfo.loadFunction == angle::LoadRGB8ToBGR565);
+            loadFunctionInfo.loadFunction = angle::LoadRGB8ToRGB565;
+        }
+    }
+
     bool stencilOnly = formatInfo.sizedInternalFormat == GL_STENCIL_INDEX8;
     if (stencilOnly)
     {
@@ -9927,6 +9959,17 @@ angle::Result ImageHelper::stageSubresourceUpdateFromFramebuffer(
     const Format &vkFormat             = renderer->getFormat(formatInfo.sizedInternalFormat);
     const angle::Format &storageFormat = vkFormat.getActualImageFormat(access);
     LoadImageFunctionInfo loadFunction = vkFormat.getTextureLoadFunction(access, formatInfo.type);
+
+    // TODO: Used?
+    if (contextVk->getFeatures().useBGR565ForRGB565.enabled)
+    {
+        if (vkFormat.getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM &&
+            formatInfo.type == GL_UNSIGNED_BYTE)
+        {
+            ASSERT(loadFunction.loadFunction == angle::LoadRGB8ToBGR565);
+            loadFunction.loadFunction = angle::LoadRGB8ToRGB565;
+        }
+    }
 
     size_t outputRowPitch   = storageFormat.pixelBytes * clippedRectangle.width;
     size_t outputDepthPitch = outputRowPitch * clippedRectangle.height;
@@ -10670,7 +10713,6 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                     params.level                           = updateMipLevelVk;
                     params.clearArea                       = clearArea;
                     params.clearValue                      = clearPartialUpdate.clearValue;
-
                     bool shouldUseDepthAsLayer =
                         clearPartialUpdate.textureType == gl::TextureType::_3D;
                     uint32_t clearBaseLayer =
