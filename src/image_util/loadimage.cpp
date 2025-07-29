@@ -477,7 +477,9 @@ void LoadRGB8ToBGR565(const ImageLoadContext &context,
                 auto r5    = static_cast<uint16_t>(r8 >> 3);
                 auto g6    = static_cast<uint16_t>(g8 >> 2);
                 auto b5    = static_cast<uint16_t>(b8 >> 3);
-                dest[x]    = (r5 << 11) | (g6 << 5) | b5;
+                // dest[x]    = (r5 << 11) | (g6 << 5) | b5;
+                // TODO: This is correct?
+                dest[x] = (b5 << 11) | (g6 << 5) | r5;
             }
         }
     }
@@ -510,7 +512,9 @@ void LoadRGB565ToBGR565(const ImageLoadContext &context,
                 uint16_t r5 = gl::getShiftedData<5, 11>(rgb);
                 uint16_t g6 = gl::getShiftedData<6, 5>(rgb);
                 uint16_t b5 = gl::getShiftedData<5, 0>(rgb);
-                dest[x]     = (r5 << 11) | (g6 << 5) | b5;
+                // dest[x]     = (r5 << 11) | (g6 << 5) | b5;
+                // TODO: This is correct?
+                dest[x] = (b5 << 11) | (g6 << 5) | r5;
             }
         }
     }
