@@ -63,10 +63,7 @@ class VertexArrayState final : angle::NonCopyable
         return mVertexAttributes[attribIndex].bindingIndex;
     }
 
-    void setAttribBindingAndBuffer(const Context *context,
-                                   size_t attribIndex,
-                                   GLuint newBindingIndex,
-                                   const Buffer *newBindingBuffer);
+    void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex);
 
     // Extra validation performed on the Vertex Array.
     bool hasEnabledNullPointerClientArray() const;
@@ -256,13 +253,9 @@ class VertexArrayPrivate : public angle::NonCopyable
     void clearDirtyAttribBit(size_t attribIndex, DirtyAttribBitType dirtyAttribBit);
 
     // These are used to optimize draw call validation.
-    void updateCachedBufferBindingSize(VertexBinding *binding, const Buffer *buffer);
+    void updateCachedBufferBindingSize(size_t bindingIndex);
     void updateCachedTransformFeedbackBindingValidation(size_t bindingIndex, const Buffer *buffer);
-    void updateCachedArrayBuffersMasks(bool isMapped,
-                                       bool isImmutable,
-                                       bool isPersistent,
-                                       const AttributesMask &boundAttributesMask);
-    void updateCachedMappedArrayBuffersBinding(const VertexBinding &binding, const Buffer *buffer);
+    void updateCachedArrayBuffersAttributeMasks(size_t bindingIndex);
 
     // These two functions return true if the state was dirty.
     bool setVertexAttribFormatImpl(VertexAttribute *attrib,
@@ -284,6 +277,11 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     mutable IndexRangeInlineCache mIndexRangeInlineCache;
     bool mBufferAccessValidationEnabled;
+
+    VertexArrayBufferBindingMask mCachedHasArrayBuffersBindingMask;
+    VertexArrayBufferBindingMask mCachedMappedArrayBuffersBindingMask;
+    VertexArrayBufferBindingMask mCachedMutableOrImpersistentArrayBuffersBindingMask;
+    std::array<size_t, kElementArrayBufferIndex> mCachedBufferSize;
 
     // Used for validation cache. Indexed by attribute.
     AttributesMask mCachedMappedArrayBuffers;
@@ -382,8 +380,7 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
 
     void setAttribBinding(const Context *context, size_t attribIndex, GLuint newBindingIndex)
     {
-        const Buffer *newBindingBuffer = mVertexArrayBuffers[newBindingIndex].get();
-        mState.setAttribBindingAndBuffer(context, attribIndex, newBindingIndex, newBindingBuffer);
+        mState.setAttribBinding(context, attribIndex, newBindingIndex);
     }
 
   private:
@@ -412,7 +409,13 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
 
     void setDependentDirtyBits(bool contentsChanged,
                                VertexArrayBufferBindingMask bufferBindingMask);
-    void updateCachedMutableOrNonPersistentArrayBuffers(size_t attribIndex);
+
+    void updateCachedArrayBuffersBindingMask(size_t bindingIndex);
+    void updateCachedMappedArrayBuffersBinding(size_t bindingIndex)
+    {
+        updateCachedArrayBuffersBindingMask(bindingIndex);
+        updateCachedArrayBuffersAttributeMasks(bindingIndex);
+    }
 
     VertexArrayBuffers mVertexArrayBuffers;
     // Track which binding index has a buffer bound
