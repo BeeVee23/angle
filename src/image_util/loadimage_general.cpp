@@ -4,7 +4,7 @@
 // found in the LICENSE file.
 //
 
-// angle_loadimage.cpp: Defines image loading functions.
+// loadimage_general.cpp: Defines image default loading functions for various platforms.
 
 #include "image_util/loadimage.h"
 
@@ -35,15 +35,11 @@ void LoadRGB565ToBGR565(const ImageLoadContext &context,
                 priv::OffsetDataPointer<uint16_t>(output, y, z, outputRowPitch, outputDepthPitch);
             for (size_t x = 0; x < width; x++)
             {
-                // The GL type RGB is packed with with red in the MSB, while the D3D11 type BGR
-                // is packed with red in the LSB
                 auto rgb    = source[x];
                 uint16_t r5 = gl::getShiftedData<5, 11>(rgb);
                 uint16_t g6 = gl::getShiftedData<6, 5>(rgb);
                 uint16_t b5 = gl::getShiftedData<5, 0>(rgb);
-                // dest[x]     = (r5 << 11) | (g6 << 5) | b5;
-                // TODO: This is correct?
-                dest[x] = (b5 << 11) | (g6 << 5) | r5;
+                dest[x]     = (b5 << 11) | (g6 << 5) | r5;
             }
         }
     }
