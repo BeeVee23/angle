@@ -98,6 +98,16 @@ TIntermBinary &AccessField(TIntermTyped &object, const Name &field);
 // The node must be a struct instance.
 TIntermBinary &AccessFieldByIndex(TIntermTyped &object, int index);
 
+// Accesses `object` by the index. This will create a new TVariable for the field, using
+// `symbolTable`, and return a TIntermSymbol referencing the new TVariable.
+TIntermSymbol *AccessFieldOfNamelessInterfaceBlock(const TVariable *object,
+                                                   int index,
+                                                   TSymbolTable *symbolTable);
+
+// Accesses `object` by index, returning a binary referencing the field of the named interface
+// block.
+TIntermBinary *AccessFieldOfNamedInterfaceBlock(const TVariable *object, int index);
+
 // If the input node is nullptr, return nullptr.
 // If the input node is a block node, return it.
 // If the input node is not a block node, put it inside a block node and return that.
