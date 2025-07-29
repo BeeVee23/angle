@@ -49,10 +49,9 @@ AttributesMask VertexArrayState::getBindingToAttributesMask(GLuint bindingIndex)
 }
 
 // Set an attribute using a new binding.
-void VertexArrayState::setAttribBindingAndBuffer(const Context *context,
-                                                 size_t attribIndex,
-                                                 GLuint newBindingIndex,
-                                                 const Buffer *newBindingBuffer)
+void VertexArrayState::setAttribBinding(const Context *context,
+                                        size_t attribIndex,
+                                        GLuint newBindingIndex)
 {
     ASSERT(attribIndex < mVertexAttributes.size() && newBindingIndex < mVertexBindings.size());
 
@@ -74,11 +73,6 @@ void VertexArrayState::setAttribBindingAndBuffer(const Context *context,
     // Set the attribute using the new binding.
     attrib.bindingIndex = newBindingIndex;
 
-    if (context->isBufferAccessValidationEnabled())
-    {
-        attrib.updateCachedElementLimit(newBinding, newBindingBuffer);
-    }
-
     mEnabledAttributesMask.set(attribIndex, attrib.enabled);
 }
 
@@ -93,7 +87,9 @@ VertexArrayPrivate::VertexArrayPrivate(rx::GLImplFactory *factory,
                                        size_t maxAttribs,
                                        size_t maxAttribBindings)
     : mId(id), mState(mId, maxAttribs, maxAttribBindings), mBufferAccessValidationEnabled(false)
-{}
+{
+    mCachedBufferSize.fill(0);
+}
 
 VertexArrayPrivate::~VertexArrayPrivate() {}
 
@@ -238,62 +234,46 @@ ANGLE_INLINE void VertexArrayPrivate::setDirtyBindingBit(size_t bindingIndex,
     mDirtyBindingBits[bindingIndex].set(dirtyBindingBit);
 }
 
-ANGLE_INLINE void VertexArrayPrivate::updateCachedBufferBindingSize(VertexBinding *binding,
-                                                                    const Buffer *buffer)
+ANGLE_INLINE void VertexArrayPrivate::updateCachedElementLimit(size_t bindingIndex)
 {
     ASSERT(mBufferAccessValidationEnabled);
-    for (size_t boundAttribute : binding->getBoundAttributesMask())
+    size_t bufferSize            = mCachedBufferSize[bindingIndex];
+    const VertexBinding &binding = mState.mVertexBindings[bindingIndex];
+    for (size_t boundAttribute : binding.getBoundAttributesMask())
     {
-        mState.mVertexAttributes[boundAttribute].updateCachedElementLimit(*binding, buffer);
+        mState.mVertexAttributes[boundAttribute].updateCachedElementLimit(binding, bufferSize);
     }
 }
 
-ANGLE_INLINE void VertexArrayPrivate::updateCachedArrayBuffersMasks(
-    bool isMapped,
-    bool isImmutable,
-    bool isPersistent,
-    const AttributesMask &boundAttributesMask)
+ANGLE_INLINE void VertexArrayPrivate::updateCachedArrayBuffersAttributeMasks(size_t bindingIndex)
 {
-    if (isMapped)
-    {
-        mCachedMappedArrayBuffers |= boundAttributesMask;
-    }
-    else
-    {
-        mCachedMappedArrayBuffers &= ~boundAttributesMask;
-    }
+    const VertexBinding &binding             = mState.mVertexBindings[bindingIndex];
+    const AttributesMask boundAttributesMask = binding.getBoundAttributesMask();
 
-    if (!isImmutable || !isPersistent)
+    for (size_t attribIndex : boundAttributesMask)
     {
-        mCachedMutableOrImpersistentArrayBuffers |= boundAttributesMask;
-    }
-    else
-    {
-        mCachedMutableOrImpersistentArrayBuffers &= ~boundAttributesMask;
+        mCachedBufferPropertyIsMapped.set(attribIndex,
+                                          mCachedBufferPropertyIsMapped.test(bindingIndex));
+        mCachedMutableOrImpersistentArrayBuffers.set(
+            attribIndex, mCachedBufferPropertyIsMutableOrImpersistent.test(bindingIndex));
     }
 
     mCachedInvalidMappedArrayBuffer = mCachedMappedArrayBuffers & mState.mEnabledAttributesMask &
                                       mCachedMutableOrImpersistentArrayBuffers;
 }
 
-ANGLE_INLINE void VertexArrayPrivate::updateCachedMappedArrayBuffersBinding(
-    const VertexBinding &binding,
-    const Buffer *buffer)
+ANGLE_INLINE void VertexArray::updateCachedArrayBuffersBindingMask(size_t bindingIndex)
 {
-    bool isMapped     = buffer && buffer->isMapped();
-    bool isImmutable  = buffer && buffer->isImmutable();
-    bool isPersistent = buffer && (buffer->getAccessFlags() & GL_MAP_PERSISTENT_BIT_EXT) != 0;
-    return updateCachedArrayBuffersMasks(isMapped, isImmutable, isPersistent,
-                                         binding.getBoundAttributesMask());
-}
-
-ANGLE_INLINE void VertexArray::updateCachedMutableOrNonPersistentArrayBuffers(size_t attribIndex)
-{
-    const BindingPointer<Buffer> &buffer = mVertexArrayBuffers[attribIndex];
+    const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
+    bool hasBuffer       = buffer != nullptr;
+    bool isMapped        = buffer && buffer->isMapped();
     bool isMutableOrImpersistentArrayBuffer =
-        buffer.get() &&
+        hasBuffer &&
         (!buffer->isImmutable() || (buffer->getAccessFlags() & GL_MAP_PERSISTENT_BIT_EXT) == 0);
-    mCachedMutableOrImpersistentArrayBuffers.set(attribIndex, isMutableOrImpersistentArrayBuffer);
+    mCachedBufferPropertyHasBuffer.set(bindingIndex, hasBuffer);
+    mCachedBufferPropertyIsMapped.set(bindingIndex, isMapped);
+    mCachedBufferPropertyIsMutableOrImpersistent.set(bindingIndex,
+                                                     isMutableOrImpersistentArrayBuffer);
 }
 
 ANGLE_INLINE void VertexArrayPrivate::updateCachedTransformFeedbackBindingValidation(
@@ -385,12 +365,6 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
             }
             mBufferBindingMask.set(bindingIndex);
             mState.mClientMemoryAttribsMask &= ~binding->getBoundAttributesMask();
-
-            bool isMapped     = boundBuffer->isMapped() == GL_TRUE;
-            bool isImmutable  = boundBuffer->isImmutable() == GL_TRUE;
-            bool isPersistent = (boundBuffer->getAccessFlags() & GL_MAP_PERSISTENT_BIT_EXT) != 0;
-            updateCachedArrayBuffersMasks(isMapped, isImmutable, isPersistent,
-                                          binding->getBoundAttributesMask());
         }
         else
         {
@@ -399,16 +373,19 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
                 mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, false);
             }
             mState.mClientMemoryAttribsMask |= binding->getBoundAttributesMask();
-            updateCachedArrayBuffersMasks(false, false, false, binding->getBoundAttributesMask());
         }
+
+        updateCachedArrayBuffersBindingMask(bindingIndex);
+        updateCachedArrayBuffersAttributeMasks(bindingIndex);
     }
 
     binding->setOffset(offset);
     binding->setStride(stride);
 
-    if (mBufferAccessValidationEnabled)
+    if (mBufferAccessValidationEnabled && boundBuffer)
     {
-        updateCachedBufferBindingSize(binding, boundBuffer);
+        mCachedBufferSize[bindingIndex] = boundBuffer->getSize();
+        updateCachedElementLimit(bindingIndex);
     }
 
     return dirtyBindingBits;
@@ -448,13 +425,12 @@ void VertexArray::setVertexAttribBinding(const Context *context,
     setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_BINDING);
 
     // Update client attribs mask.
-    const Buffer *newBuffer = mVertexArrayBuffers[bindingIndex].get();
-    bool hasBuffer          = newBuffer != nullptr;
-    mState.mClientMemoryAttribsMask.set(attribIndex, !hasBuffer);
+    mState.mClientMemoryAttribsMask.set(attribIndex,
+                                        mCachedBufferPropertyHasBuffer.test(bindingIndex));
+    mCachedMappedArrayBuffers.set(attribIndex, mCachedBufferPropertyIsMapped.test(bindingIndex));
+    mCachedMutableOrImpersistentArrayBuffers.set(
+        attribIndex, mCachedBufferPropertyIsMutableOrImpersistent.test(bindingIndex));
 
-    bool isMapped = hasBuffer && newBuffer->isMapped();
-    mCachedMappedArrayBuffers.set(attribIndex, isMapped);
-    updateCachedMutableOrNonPersistentArrayBuffers(attribIndex);
     mCachedInvalidMappedArrayBuffer = mCachedMappedArrayBuffers & mState.mEnabledAttributesMask &
                                       mCachedMutableOrImpersistentArrayBuffers;
 }
@@ -512,8 +488,9 @@ void VertexArray::setVertexAttribFormat(size_t attribIndex,
         setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_FORMAT);
     }
 
+    Buffer *buffer = mVertexArrayBuffers[attrib.bindingIndex].get();
     attrib.updateCachedElementLimit(mState.mVertexBindings[attrib.bindingIndex],
-                                    mVertexArrayBuffers[attrib.bindingIndex].get());
+                                    buffer ? buffer->getSize() : 0);
 }
 
 void VertexArray::setVertexAttribDivisor(const Context *context, size_t attribIndex, GLuint divisor)
@@ -696,25 +673,32 @@ void VertexArray::onBind(const Context *context)
     {
         Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
         ASSERT(bufferGL != nullptr);
-
         bufferGL->addVertexArrayBinding(context, bindingIndex);
+        updateCachedMappedArrayBuffersBinding(bindingIndex);
+    }
 
-        ASSERT(bindingIndex != kElementArrayBufferIndex);
-        const VertexBinding &binding = mState.mVertexBindings[bindingIndex];
-        updateCachedMappedArrayBuffersBinding(binding, bufferGL);
-
-        if (mBufferAccessValidationEnabled)
+    if (mBufferAccessValidationEnabled)
+    {
+        for (size_t bindingIndex : bufferBindingMask)
         {
+            Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
+            ASSERT(bufferGL != nullptr);
+            mCachedBufferSize[bindingIndex] = bufferGL->getSize();
+
             for (size_t boundAttribute :
                  mState.mVertexBindings[bindingIndex].getBoundAttributesMask())
             {
                 mState.mVertexAttributes[boundAttribute].updateCachedElementLimit(
-                    mState.mVertexBindings[bindingIndex], bufferGL);
+                    mState.mVertexBindings[bindingIndex], mCachedBufferSize[bindingIndex]);
             }
         }
+    }
 
-        if (context->isWebGL())
+    if (context->isWebGL())
+    {
+        for (size_t bindingIndex : bufferBindingMask)
         {
+            Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
             updateCachedTransformFeedbackBindingValidation(bindingIndex, bufferGL);
         }
     }
@@ -827,10 +811,12 @@ void VertexArray::onBufferChanged(const Context *context,
                 for (size_t bindingIndex : VertexBufferBindingMask)
                 {
                     const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
-                    updateCachedBufferBindingSize(&mState.mVertexBindings[bindingIndex], buffer);
+                    ASSERT(buffer != nullptr);
+                    mCachedBufferSize[bindingIndex] = buffer->getSize();
+                    updateCachedElementLimit(bindingIndex);
                 }
             }
-            // This has to be called after updateCachedBufferBindingSize due to
+            // This has to be called after updateCachedElementLimit due to
             // mCachedElementLimit dependency
             setDependentDirtyBits(false, bufferBindingMask);
             break;
@@ -848,8 +834,7 @@ void VertexArray::onBufferChanged(const Context *context,
             bufferBindingMask.reset(kElementArrayBufferIndex);
             for (size_t bindingIndex : bufferBindingMask)
             {
-                const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
-                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex], buffer);
+                updateCachedMappedArrayBuffersBinding(bindingIndex);
             }
             onStateChange(angle::SubjectMessage::SubjectMapped);
             break;
@@ -860,8 +845,7 @@ void VertexArray::onBufferChanged(const Context *context,
             VertexBufferBindingMask.reset(kElementArrayBufferIndex);
             for (size_t bindingIndex : VertexBufferBindingMask)
             {
-                const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
-                updateCachedMappedArrayBuffersBinding(mState.mVertexBindings[bindingIndex], buffer);
+                updateCachedMappedArrayBuffersBinding(bindingIndex);
             }
             setDependentDirtyBits(true, bufferBindingMask);
             onStateChange(angle::SubjectMessage::SubjectUnmapped);
