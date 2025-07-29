@@ -10054,19 +10054,19 @@ TEST_P(TextureBorderClampTest, TextureBorderClampRGB565)
     setUpProgram();
 
     testFormat(GL_RGB, GL_UNSIGNED_SHORT_5_6_5, kBorder1);
-    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::red, 1);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
 
     testFormat(GL_RGB, GL_UNSIGNED_SHORT_5_6_5, kBorder2);
-    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::green, 1);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 
     testFormat(GL_RGB, GL_UNSIGNED_SHORT_5_6_5, kBorder3);
-    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::blue, 1);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
 
     testFormat(GL_RGB, GL_UNSIGNED_SHORT_5_6_5, kBorder4);
-    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::yellow, 1);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);
 
     testFormat(GL_RGB, GL_UNSIGNED_SHORT_5_6_5, kBorder5);
-    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::cyan, 1);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::cyan);
 }
 
 // Test GL_TEXTURE_BORDER_COLOR parameter with sRGB formats.
@@ -18277,7 +18277,8 @@ ANGLE_INSTANTIATE_TEST_ES2(SamplerArrayAsFunctionParameterTest);
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(Texture2DTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(Texture2DTestES3,
                                ES3_VULKAN().enable(Feature::AllocateNonZeroMemory),
-                               ES3_VULKAN().enable(Feature::ForceFallbackFormat));
+                               ES3_VULKAN().enable(Feature::ForceFallbackFormat),
+                               ES3_VULKAN_SWIFTSHADER().enable(Feature::PreferBGR565ToRGB565));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(Texture2DMemoryTestES3);
 ANGLE_INSTANTIATE_TEST_ES3(Texture2DMemoryTestES3);
@@ -18335,7 +18336,8 @@ ANGLE_INSTANTIATE_TEST_ES2(SamplerInStructArrayAsFunctionParameterTest);
 ANGLE_INSTANTIATE_TEST_ES2(SamplerInNestedStructAsFunctionParameterTest);
 ANGLE_INSTANTIATE_TEST_ES2(SamplerInStructAndOtherVariableTest);
 ANGLE_INSTANTIATE_TEST_ES2(TextureAnisotropyTest);
-ANGLE_INSTANTIATE_TEST_ES2(TextureBorderClampTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND(TextureBorderClampTest,
+                               ES2_VULKAN_SWIFTSHADER().enable(Feature::PreferBGR565ToRGB565));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TextureBorderClampTestES3);
 ANGLE_INSTANTIATE_TEST_ES3(TextureBorderClampTestES3);
