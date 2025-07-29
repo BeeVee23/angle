@@ -2006,6 +2006,14 @@
                 "transform lowp and mediump float uniforms into 16 bits"
             ],
             "issue": "http://anglebug.com/405795981"
+        },
+		{
+			"name": "use_BGR565_for_RGB565",
+			"category": "Features",
+			"description": [
+			    "Use BGR565 instead of RGB565 for performance reasons"
+			],
+			"issue": "https://issuetracker.google.com/409867243"
         }
     ]
 }
