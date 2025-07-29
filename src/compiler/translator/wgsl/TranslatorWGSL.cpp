@@ -24,6 +24,7 @@
 #include "compiler/translator/StaticType.h"
 #include "compiler/translator/SymbolUniqueId.h"
 #include "compiler/translator/Types.h"
+#include "compiler/translator/tree_ops/GatherDefaultUniforms.h"
 #include "compiler/translator/tree_ops/MonomorphizeUnsupportedFunctions.h"
 #include "compiler/translator/tree_ops/ReduceInterfaceBlocks.h"
 #include "compiler/translator/tree_ops/RewriteArrayOfArrayOfOpaqueUniforms.h"
@@ -55,11 +56,11 @@ struct VarDecl
     const TType &type;
 };
 
-bool IsDefaultUniform(const TType &type)
-{
-    return type.getQualifier() == EvqUniform && type.getInterfaceBlock() == nullptr &&
-           !IsOpaqueType(type.getBasicType());
-}
+// bool IsDefaultUniform(const TType &type)
+// {
+//     return type.getQualifier() == EvqUniform && type.getInterfaceBlock() == nullptr &&
+//            !IsOpaqueType(type.getBasicType());
+// }
 
 // When emitting a list of statements, this determines whether a semicolon follows the statement.
 bool RequiresSemicolonTerminator(TIntermNode &node)
@@ -287,11 +288,11 @@ void OutputWGSLTraverser::visitSymbol(TIntermSymbol *symbolNode)
         {
             mSink << kBuiltinOutputStructName << "." << var.name();
         }
-        // Accesses of basic uniforms need to be converted to struct accesses.
-        else if (IsDefaultUniform(type))
-        {
-            mSink << kDefaultUniformBlockVarName << "." << var.name();
-        }
+        // // Accesses of basic uniforms need to be converted to struct accesses.
+        // else if (IsDefaultUniform(type))
+        // {
+        //     mSink << kDefaultUniformBlockVarName << "." << var.name();
+        // }
         else
         {
             WriteNameOf(mSink, var);
@@ -1150,10 +1151,11 @@ bool OutputWGSLTraverser::visitBinary(Visit, TIntermBinary *binaryNode)
     switch (op)
     {
         case TOperator::EOpIndexDirectStruct:
-        case TOperator::EOpIndexDirectInterfaceBlock:
             emitStructIndex(binaryNode);
             break;
-
+        case TOperator::EOpIndexDirectInterfaceBlock:
+            UNREACHABLE();  // Interface blocks should have been converted into structs.
+            break;
         case TOperator::EOpIndexDirect:
         case TOperator::EOpIndexIndirect:
             emitArrayIndex(leftNode, rightNode);
@@ -2072,8 +2074,7 @@ bool OutputWGSLTraverser::visitGlobalQualifierDeclaration(Visit,
 
 void OutputWGSLTraverser::emitStructDeclaration(const TType &type)
 {
-    ASSERT((type.getBasicType() == TBasicType::EbtStruct && type.isStructSpecifier()) ||
-           type.getBasicType() == TBasicType::EbtInterfaceBlock);
+    ASSERT(type.getBasicType() == TBasicType::EbtStruct && type.isStructSpecifier());
 
     mSink << "struct ";
     emitBareTypeName(type);
@@ -2146,7 +2147,8 @@ void OutputWGSLTraverser::emitVariableDeclaration(const VarDecl &decl,
 {
     const TBasicType basicType = decl.type.getBasicType();
 
-    if (decl.type.getQualifier() == EvqUniform || decl.type.getQualifier() == EvqBuffer)
+    if ((decl.type.getQualifier() == EvqUniform || decl.type.getQualifier() == EvqBuffer) &&
+        evdConfig.isGlobalScope)
     {
         // Uniforms/interface blocks are declared in a pre-pass, and don't need to be outputted
         // here.
@@ -2460,15 +2462,23 @@ TranslatorWGSL::TranslatorWGSL(sh::GLenum type, ShShaderSpec spec, ShShaderOutpu
 
 bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root)
 {
+    int defaultUniformCount           = 0;
     int aggregateTypesUsedForUniforms = 0;
     for (const auto &uniform : getUniforms())
     {
+        if (!uniform.isBuiltIn() && uniform.active && !gl::IsOpaqueType(uniform.type))
+        {
+            ++defaultUniformCount;
+        }
+
         if (uniform.isStruct() || uniform.isArrayOfArrays())
         {
             ++aggregateTypesUsedForUniforms;
         }
     }
 
+    // TODO(anglebug.com/42267100): just use the struct mode to avoid a rewrite of the interface
+    // block by ReduceInterfaceBlocks into a struct.
     DriverUniform driverUniforms(DriverUniformMode::InterfaceBlock);
     ASSERT(getShaderType() != GL_COMPUTE_SHADER);
     driverUniforms.addGraphicsDriverUniformsToShader(root, &getSymbolTable());
@@ -2519,6 +2529,8 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root)
         {
             return false;
         }
+
+        defaultUniformCount -= removedUniformsCount;
     }
 
     // Replace array of array of opaque uniforms with a flattened array.  This is run after
@@ -2530,6 +2542,23 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root)
         return false;
     }
 
+    if (defaultUniformCount > 0)
+    {
+        // RewriteStructSamplers should have already run at this point so there are not default
+        // uniforms containing samplers, even within a nested struct.
+        gl::ShaderType packedShaderType = gl::FromGLenum<gl::ShaderType>(getShaderType());
+        if (!GatherDefaultUniforms(this, root, &getSymbolTable(), packedShaderType,
+                                   ImmutableString(kDefaultUniformBlockVarType),
+                                   ImmutableString(kDefaultUniformBlockVarName), &mUniformBlock))
+        {
+            return false;
+        }
+    }
+
+    // Note: It would be possible to to avoid running this AST modification by outputting
+    // interface blocks like structs, with the wrinkle that interface blocks don't need an instance
+    // variable name and so this translator would have to generate a new one and keep a map of
+    // TInterfaceBlock -> WGSLName in order to output field accesses of the interface block.
     int uniqueStructId = 0;
     if (!ReduceInterfaceBlocks(*this, *root, [&uniqueStructId]() -> ImmutableString {
             return BuildConcatenatedImmutableString("ANGLE_unnamed_interface_block_",
@@ -2538,7 +2567,6 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root)
     {
         return false;
     }
-
     return true;
 }
 
@@ -2592,7 +2620,7 @@ bool TranslatorWGSL::translate(TIntermBlock *root,
         return false;
     }
 
-    if (!OutputUniformBlocksAndSamplers(this, root))
+    if (!OutputUniformBlocksAndSamplers(this, root, mUniformBlock))
     {
         ANGLE_LOG(ERR) << "Failed to output uniform blocks and samplers";
         return false;
