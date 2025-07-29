@@ -78,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "78b23655_6ec304b9",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T00:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7357b8c_39456eb9",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 689,
+        "endChar": 9
+      },
+      "revId": "ace7ac5996d14162ab5d065418d0b34f5ce0f647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "04947cfc_d16e878b",
         "filename": "src/libANGLE/VertexArray.h",
         "patchSetId": 11
