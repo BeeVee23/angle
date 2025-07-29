@@ -408,10 +408,6 @@ struct ANGLE_Output_Annotated {
   @location(0) gl_FragColor_ : vec4<f32>,
 };
 
-struct ANGLE_DefaultUniformBlock {
-  u_color : vec4<f32>,
-};
-
 @group(0) @binding(1) var<uniform> ANGLE_defaultUniformBlock : ANGLE_DefaultUniformBlock;
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
 
@@ -422,11 +418,9 @@ struct ANGLEDepthRangeParams
   diff : f32,
 };
 
-;
-
 struct ANGLEUniformBlock
 {
-  acbBufferOffsets : vec2<u32>,
+  @align(16) acbBufferOffsets : vec2<u32>,
   depthRange : vec2<f32>,
   renderArea : u32,
   flipXY : u32,
@@ -436,9 +430,16 @@ struct ANGLEUniformBlock
 
 ;
 
+struct ANGLE_DefaultUniformBlock
+{
+  @align(16) _uu_color : vec4<f32>,
+};
+
+;
+
 fn _umain()
 {
-  (ANGLE_output_global.gl_FragColor_) = (ANGLE_defaultUniformBlock.u_color);
+  (ANGLE_output_global.gl_FragColor_) = ((ANGLE_defaultUniformBlock)._uu_color);
 }
 @fragment
 fn wgslMain() -> ANGLE_Output_Annotated
@@ -1573,6 +1574,37 @@ fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annot
   ANGLE_output_annotated.outMatArr_col2 = ANGLE_output_global.outMatArr[2];
   return ANGLE_output_annotated;
 })";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
+TEST_F(WGSLOutputTest, DefaultUniformsNoStructWrapper)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+precision mediump float;
+
+uniform float x1;
+uniform int y1;
+uniform vec2 z1;
+uniform mat3x2 a1;
+uniform mat4x4 b1;
+
+uniform float[2] x2;
+uniform int[2] y2;
+uniform vec2[2] z2;
+uniform mat3x2[2] a2;
+uniform mat4x4[2] b2;
+
+out vec4 fragColor;
+void main() {
+  fragColor = vec4(x1 + float(y1), z1.x, a1[0][0], b1[0][0]);
+  fragColor += vec4(x2[0] + float(y2[0]), z2[0].x, a2[0][0][0], b2[0][0][0]);
+}
+)";
+    const std::string &outputString =
+        R"(------------
+)";
     compile(shaderString);
     EXPECT_TRUE(foundInCode(outputString.c_str()));
 }
