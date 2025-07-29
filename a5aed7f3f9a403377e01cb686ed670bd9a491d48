@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8586db_34edfbfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-07-29T13:43:36Z",
+      "side": 1,
+      "message": "Patchsets are incremental:\n1. Adds tests.\n2. Adds ASSERTs into `WindowSurfaceVk::getWidth/Height()` methods.\n3. Fixes `Context::makeCurrent()` method.\n4. Updates `ValidateReadPixelsBase()` to only use `FramebufferAttachment::getSize()` with robust read.\n5. Adds `FramebufferAttachment::ensureSizeResolved()` method.\n6. Fixes `SerializeFramebufferAttachment()` function.",
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
