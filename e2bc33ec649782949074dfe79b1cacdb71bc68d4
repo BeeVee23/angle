@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5f640d_742d391a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-29T17:46:42Z",
+      "side": 1,
+      "message": "To be more consistent with `getExternalFormat` above, suggest make it more explicit: `isExternalFormat`.",
+      "range": {
+        "startLine": 2946,
+        "startChar": 9,
+        "endLine": 2946,
+        "endChar": 22
+      },
+      "revId": "e2bc33ec649782949074dfe79b1cacdb71bc68d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
