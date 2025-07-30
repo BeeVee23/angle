@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1392956f_a3c3ab1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390636
+      },
+      "writtenOn": "2025-07-30T19:54:45Z",
+      "side": 1,
+      "message": "How do I submit this change? \nGerrit says: \"Could not perform action: submit not permitted\"",
+      "revId": "7eb5bd12a32bb073d73c83f7bf53bd840125bc50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
