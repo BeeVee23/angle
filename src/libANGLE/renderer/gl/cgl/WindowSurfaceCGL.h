@@ -82,8 +82,10 @@ class WindowSurfaceCGL : public SurfaceGL
     egl::Error releaseTexImage(const gl::Context *context, EGLint buffer) override;
     void setSwapInterval(const egl::Display *display, EGLint interval) override;
 
-    EGLint getWidth() const override;
-    EGLint getHeight() const override;
+    gl::Extents getSize() const override;
+    egl::Error getUserSize(const egl::Display *display,
+                           EGLint *width,
+                           EGLint *height) const override;
 
     EGLint isPostSubBufferSupported() const override;
     EGLint getSwapBehavior() const override;
