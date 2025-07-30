@@ -315,14 +315,29 @@ void WindowSurfaceCGL::setSwapInterval(const egl::Display *display, EGLint inter
     // TODO(cwallez) investigate implementing swap intervals other than 0
 }
 
-EGLint WindowSurfaceCGL::getWidth() const
+gl::Extents WindowSurfaceCGL::getSize() const
 {
-    return static_cast<EGLint>(CGRectGetWidth([mLayer frame]) * [mLayer contentsScale]);
+    EGLint width, height;
+    egl::Error error = WindowSurfaceCGL::getUserSize(&width, &height);
+    ASSERT(!error.isError());
+    return gl::Extents(width, height, 1);
 }
 
-EGLint WindowSurfaceCGL::getHeight() const
+egl::Error WindowSurfaceCGL::getUserSize(const egl::Display *display,
+                                         EGLint *width,
+                                         EGLint *height) const
 {
-    return static_cast<EGLint>(CGRectGetHeight([mLayer frame]) * [mLayer contentsScale]);
+    CGRect frame  = [mLayer frame];
+    CGFloat scale = [mLayer contentsScale];
+    if (width != nullptr)
+    {
+        *width = static_cast<EGLint>(CGRectGetWidth(frame) * scale);
+    }
+    if (height != nullptr)
+    {
+        *height = static_cast<EGLint>(CGRectGetHeight(frame) * scale);
+    }
+    return egl::NoError();
 }
 
 EGLint WindowSurfaceCGL::isPostSubBufferSupported() const

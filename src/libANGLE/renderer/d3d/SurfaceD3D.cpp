@@ -392,14 +392,9 @@ void SurfaceD3D::setFixedHeight(EGLint height)
     mFixedHeight = height;
 }
 
-EGLint SurfaceD3D::getWidth() const
+gl::Extents SurfaceD3D::getSize() const
 {
-    return mWidth;
-}
-
-EGLint SurfaceD3D::getHeight() const
-{
-    return mHeight;
+    return gl::Extents(mWidth, mHeight, 1);
 }
 
 EGLint SurfaceD3D::isPostSubBufferSupported() const
