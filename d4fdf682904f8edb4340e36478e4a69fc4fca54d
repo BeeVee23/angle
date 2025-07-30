@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b7db26_4a471a02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:49:12Z",
+      "side": 1,
+      "message": "Ah yes, I\u0027ve been meaning to fix this too, the first is a chromium issue, the second needs its ID updated:\n\n```suggestion\nBug: chromium:434977616\nBug: angleproject:42261214\n```",
+      "parentUuid": "293eef03_2e984226",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "d4fdf682904f8edb4340e36478e4a69fc4fca54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb404f91_bb6763cc",
