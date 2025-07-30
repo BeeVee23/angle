@@ -34,6 +34,24 @@
       "parentUuid": "9e84454f_fbb95230",
       "revId": "496985adb1331a3cc7d58ac0062c0f40173011a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68d225c_c9667bfa",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T00:45:04Z",
+      "side": 1,
+      "message": "My thought was to just unconditionally disable the extension if GS||TS is exposed, but also see other comment.",
+      "parentUuid": "19c2ebec_edc972fd",
+      "revId": "496985adb1331a3cc7d58ac0062c0f40173011a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
