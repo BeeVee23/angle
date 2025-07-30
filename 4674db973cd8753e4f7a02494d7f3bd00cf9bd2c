@@ -20,6 +20,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a502646_abc0f2ba",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "nit: You could also consider passing the private state cache to `onActiveTransformFeedbackChange` to set this for better encapsulation, like you\u0027ve done with some of the other calls in `StateCache`.",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37365bfd_e1ec7ae4",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 3327,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fb026d_14fd17eb",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 3802,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34332b7_274c38d1",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 7728,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdb329d_1e952bcc",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 7807,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de74370_80ade12c",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 7815,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4f44033_881283e3",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 20
@@ -36,6 +138,29 @@
         "startChar": 0,
         "endLine": 9931,
         "endChar": 5
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dedecc_3eedb2a5",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 9945,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "Lots of duplicates, maybe add an `updateCachedActiveAttribMasks` for this. Depends on how often these are invalid, but assuming it\u0027s most of the times valid, you could also move these functions to the header:\n\n```\nvoid updateCachedActiveAttribMasks()\n{\n    if (!mPrivateStateCache.isCachedActiveAttribMasksValid())\n    {\n        updateCachedActiveAttribMasksImpl();\n    }\n}\nvoid updateCachedActiveAttribMasksImpl(); // in C++\n\nAttributesMask getActiveClientAttribsMask() const\n{\n    updateCachedActiveAttribMasks();\n    return mStateCache.getActiveClientAttribsMask(mPrivateStateCache);\n}\n...\n```",
+      "range": {
+        "startLine": 9935,
+        "startChar": 0,
+        "endLine": 9945,
+        "endChar": 0
       },
       "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -128,6 +253,46 @@
         "startChar": 9,
         "endLine": 564,
         "endChar": 30
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16d7dc1_b2dc2a6e",
+        "filename": "src/libANGLE/context_private_call.inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "Does need a similar no-op treatment if the attrib is already disabled?",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1316a3ef_d5d98b18",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T19:22:10Z",
+      "side": 1,
+      "message": "Slightly simpler logic:\n\n```suggestion\n    if (!context-\u003egetPrivateStateCache().isCachedBasicDrawElementsErrorValid())\n    {\n        context-\u003egetPrivateStateCache().updateBasicDrawElementsError(reinterpret_cast\u003cintptr_t\u003e(ValidateDrawElementsStates(context)));\n    }\n    intptr_t drawElementsError \u003d context-\u003egetPrivateStateCache().getBasicDrawElementsError();\n```",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 985,
+        "endChar": 5
       },
       "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
