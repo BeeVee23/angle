@@ -216,22 +216,37 @@ void SurfaceMtl::setFixedHeight(EGLint height)
     UNIMPLEMENTED();
 }
 
-EGLint SurfaceMtl::getWidth() const
+gl::Extents SurfaceMtl::getSize() const
 {
-    if (mColorTexture)
-    {
-        return static_cast<EGLint>(mColorTexture->widthAt0());
-    }
-    return 0;
+    EGLint width, height;
+    egl::Error error = SurfaceMtl::getUserSize(nullptr, &width, &height);
+    ASSERT(!error.isError());
+    return gl::Extents(width, height, 1);
 }
 
-EGLint SurfaceMtl::getHeight() const
+egl::Error SurfaceMtl::getUserSize(const egl::Display *display, EGLint *width, EGLint *height) const
 {
     if (mColorTexture)
     {
-        return static_cast<EGLint>(mColorTexture->heightAt0());
+        if (width != nullptr)
+        {
+            *width = static_cast<EGLint>(mColorTexture->widthAt0());
+        }
+        if (height != nullptr)
+        {
+            *height = static_cast<EGLint>(mColorTexture->heightAt0());
+        }
+        return egl::NoError();
     }
-    return 0;
+    if (width != nullptr)
+    {
+        *width = 0;
+    }
+    if (height != nullptr)
+    {
+        *height = 0;
+    }
+    return egl::NoError();
 }
 
 EGLint SurfaceMtl::isPostSubBufferSupported() const
@@ -512,15 +527,11 @@ void WindowSurfaceMtl::setSwapInterval(const egl::Display *display, EGLint inter
 #endif
 }
 
-// width and height can change with client window resizing
-EGLint WindowSurfaceMtl::getWidth() const
+// size can change with client window resizing
+gl::Extents WindowSurfaceMtl::getSize() const
 {
-    return static_cast<EGLint>(mCurrentKnownDrawableSize.width);
-}
-
-EGLint WindowSurfaceMtl::getHeight() const
-{
-    return static_cast<EGLint>(mCurrentKnownDrawableSize.height);
+    return gl::Extents(static_cast<EGLint>(mCurrentKnownDrawableSize.width),
+                       static_cast<EGLint>(mCurrentKnownDrawableSize.height), 1);
 }
 
 EGLint WindowSurfaceMtl::getSwapBehavior() const
@@ -750,14 +761,9 @@ void OffscreenSurfaceMtl::destroy(const egl::Display *display)
     SurfaceMtl::destroy(display);
 }
 
-EGLint OffscreenSurfaceMtl::getWidth() const
+gl::Extents OffscreenSurfaceMtl::getSize() const
 {
-    return mSize.width;
-}
-
-EGLint OffscreenSurfaceMtl::getHeight() const
-{
-    return mSize.height;
+    return mSize;
 }
 
 egl::Error OffscreenSurfaceMtl::swap(const gl::Context *context, SurfaceSwapFeedback *feedback)
