@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5139f02_d4c15438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-07-30T02:00:21Z",
+      "side": 1,
+      "message": "Hi @lexa.knyazev@gmail.com, if everything looks good to you, would you mind giving it a +2? Thanks!",
+      "revId": "bc5e9b614201b4c8658d438047360c1362cce720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
