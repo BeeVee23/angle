@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293eef03_2e984226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-30T19:35:51Z",
+      "side": 1,
+      "message": "If you give this its own line, it becomes a clickable link in gerrit.\n```suggestion\nBug: b/434977616\nBug: angleproject:2506\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "d4fdf682904f8edb4340e36478e4a69fc4fca54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb404f91_bb6763cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-07-30T19:35:51Z",
+      "side": 1,
+      "message": "LGTM - it looks like we don\u0027t have any tests for this if you have anything you can send our way.  We can add it to end2end tests.",
+      "revId": "d4fdf682904f8edb4340e36478e4a69fc4fca54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
