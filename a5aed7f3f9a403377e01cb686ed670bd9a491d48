@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e4cc67_05969d8d",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T00:47:33Z",
+      "side": 1,
+      "message": "Sounds good, thanks",
+      "parentUuid": "62fcd542_c8c231f6",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 87
+      },
+      "revId": "a5aed7f3f9a403377e01cb686ed670bd9a491d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7335136_e8c11182",
