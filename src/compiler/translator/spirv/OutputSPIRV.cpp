@@ -892,8 +892,9 @@ void OutputSPIRVTraverser::accessChainPushDynamicComponent(NodeData *data,
             swizzleIds.push_back(mBuilder.getUintConstant(component));
         }
 
-        const spirv::IdRef uintTypeId = mBuilder.getBasicTypeId(EbtUInt, 1);
-        const spirv::IdRef uvecTypeId = mBuilder.getBasicTypeId(EbtUInt, swizzleIds.size());
+        const spirv::IdRef uintTypeId = mBuilder.getBasicTypeId(EbtUInt, 1, EbpHigh);
+        const spirv::IdRef uvecTypeId =
+            mBuilder.getBasicTypeId(EbtUInt, swizzleIds.size(), EbpHigh);
 
         const spirv::IdRef swizzlesId = mBuilder.getNewId({});
         spirv::WriteConstantComposite(mBuilder.getSpirvTypeAndConstantDecls(), uvecTypeId,
@@ -1235,8 +1236,9 @@ void OutputSPIRVTraverser::declareSpecConst(TIntermDeclaration *decl)
     // All spec consts in ANGLE are initialized to 0.
     ASSERT(initializer->isZero(0));
 
-    const spirv::IdRef specConstId = mBuilder.declareSpecConst(
-        type.getBasicType(), type.getLayoutQualifier().location, mBuilder.getName(variable).data());
+    const spirv::IdRef specConstId =
+        mBuilder.declareSpecConst(type.getBasicType(), type.getLayoutQualifier().location,
+                                  mBuilder.getName(variable).data(), type.getPrecision());
 
     // Remember the id of the variable for future look up.
     ASSERT(mSymbolIdMap.count(variable) == 0);
@@ -1358,7 +1360,7 @@ spirv::IdRef OutputSPIRVTraverser::createComplexConstant(const TType &type,
         spirv::IdRefList columnIds;
 
         const spirv::IdRef columnTypeId =
-            mBuilder.getBasicTypeId(type.getBasicType(), type.getRows());
+            mBuilder.getBasicTypeId(type.getBasicType(), type.getRows(), type.getPrecision());
 
         for (uint8_t columnIndex = 0; columnIndex < type.getCols(); ++columnIndex)
         {
@@ -1530,9 +1532,10 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorScalarFromNonScalar(
         indices.push_back(spirv::LiteralInteger(0));
     }
 
-    spirv::WriteCompositeExtract(mBuilder.getSpirvCurrentFunctionBlock(),
-                                 mBuilder.getBasicTypeId(arg0Type.getBasicType(), 1), result,
-                                 parameters[0], indices);
+    spirv::WriteCompositeExtract(
+        mBuilder.getSpirvCurrentFunctionBlock(),
+        mBuilder.getBasicTypeId(arg0Type.getBasicType(), 1, arg0Type.getPrecision()), result,
+        parameters[0], indices);
 
     TType arg0TypeAsScalar(arg0Type);
     arg0TypeAsScalar.toComponentType();
@@ -1689,7 +1692,8 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorMatrixFromScalar(
     spirv::IdRefList componentIds(type.getRows(), zeroId);
     spirv::IdRefList columnIds;
 
-    const spirv::IdRef columnTypeId = mBuilder.getBasicTypeId(type.getBasicType(), type.getRows());
+    const spirv::IdRef columnTypeId =
+        mBuilder.getBasicTypeId(type.getBasicType(), type.getRows(), type.getPrecision());
 
     for (uint8_t columnIndex = 0; columnIndex < type.getCols(); ++columnIndex)
     {
@@ -1737,7 +1741,8 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorMatrixFromVectors(
 
     spirv::IdRefList columnIds;
 
-    const spirv::IdRef columnTypeId = mBuilder.getBasicTypeId(type.getBasicType(), type.getRows());
+    const spirv::IdRef columnTypeId =
+        mBuilder.getBasicTypeId(type.getBasicType(), type.getRows(), type.getPrecision());
 
     // Chunk up the extracted components by column and construct intermediary vectors.
     for (uint8_t columnIndex = 0; columnIndex < type.getCols(); ++columnIndex)
@@ -1791,7 +1796,8 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorMatrixFromMatrix(
 
     spirv::IdRefList columnIds;
 
-    const spirv::IdRef columnTypeId = mBuilder.getBasicTypeId(type.getBasicType(), type.getRows());
+    const spirv::IdRef columnTypeId =
+        mBuilder.getBasicTypeId(type.getBasicType(), type.getRows(), type.getPrecision());
 
     if (parameterType.getCols() >= type.getCols() && parameterType.getRows() >= type.getRows())
     {
@@ -2247,8 +2253,8 @@ void OutputSPIRVTraverser::visitArrayLength(TIntermUnary *node)
     }
 
     // Get the int and uint type ids.
-    const spirv::IdRef intTypeId  = mBuilder.getBasicTypeId(EbtInt, 1);
-    const spirv::IdRef uintTypeId = mBuilder.getBasicTypeId(EbtUInt, 1);
+    const spirv::IdRef intTypeId  = mBuilder.getBasicTypeId(EbtInt, 1, EbpHigh);
+    const spirv::IdRef uintTypeId = mBuilder.getBasicTypeId(EbtUInt, 1, EbpHigh);
 
     // Generate the instruction.
     const spirv::IdRef resultId = mBuilder.getNewId({});
@@ -2962,8 +2968,8 @@ spirv::IdRef OutputSPIRVTraverser::visitOperator(TIntermOperator *node, spirv::I
         const TType &matrixType =
             firstOperandType.isMatrix() ? firstOperandType : secondChild->getType();
 
-        const spirv::IdRef columnTypeId =
-            mBuilder.getBasicTypeId(matrixType.getBasicType(), matrixType.getRows());
+        const spirv::IdRef columnTypeId = mBuilder.getBasicTypeId(
+            matrixType.getBasicType(), matrixType.getRows(), matrixType.getPrecision());
 
         if (binarySwapOperands)
         {
@@ -4093,7 +4099,8 @@ spirv::IdRef OutputSPIRVTraverser::createSubpassLoadBuiltIn(TIntermOperator *nod
 
     // |subpassLoad| is implemented with OpImageRead.  This OP takes a coordinate, which is unused
     // and is set to (0, 0) here.
-    const spirv::IdRef coordId = mBuilder.getNullConstant(mBuilder.getBasicTypeId(EbtUInt, 2));
+    const spirv::IdRef coordId =
+        mBuilder.getNullConstant(mBuilder.getBasicTypeId(EbtUInt, 2, EbpHigh));
 
     const spirv::IdRef result = mBuilder.getNewId(mBuilder.getDecorations(node->getType()));
     spirv::WriteImageRead(mBuilder.getSpirvCurrentFunctionBlock(), resultTypeId, result, image,
@@ -4478,7 +4485,7 @@ spirv::IdRef OutputSPIRVTraverser::reduceBoolVector(TOperator op,
     if (valueIds.size() > 2)
     {
         // If multiple values are given, construct a bool vector out of them first.
-        const spirv::IdRef bvecTypeId = mBuilder.getBasicTypeId(EbtBool, valueIds.size());
+        const spirv::IdRef bvecTypeId = mBuilder.getBasicTypeId(EbtBool, valueIds.size(), EbpHigh);
         valueId                       = {mBuilder.getNewId(decorations)};
 
         spirv::WriteCompositeConstruct(mBuilder.getSpirvCurrentFunctionBlock(), bvecTypeId, valueId,
@@ -4600,8 +4607,8 @@ void OutputSPIRVTraverser::createCompareImpl(TOperator op,
         leftComponentId  = mBuilder.getNewId(operandDecorations);
         rightComponentId = mBuilder.getNewId(operandDecorations);
 
-        const spirv::IdRef componentTypeId =
-            mBuilder.getBasicTypeId(operandType.getBasicType(), operandType.getNominalSize());
+        const spirv::IdRef componentTypeId = mBuilder.getBasicTypeId(
+            operandType.getBasicType(), operandType.getNominalSize(), operandType.getPrecision());
 
         spirv::WriteCompositeExtract(mBuilder.getSpirvCurrentFunctionBlock(), componentTypeId,
                                      leftComponentId, leftId, *currentAccessChain);
@@ -4614,7 +4621,8 @@ void OutputSPIRVTraverser::createCompareImpl(TOperator op,
     spirv::IdRef opResultTypeId = resultTypeId;
     if (reduceResult)
     {
-        opResultTypeId = mBuilder.getBasicTypeId(EbtBool, operandType.getNominalSize());
+        opResultTypeId = mBuilder.getBasicTypeId(EbtBool, operandType.getNominalSize(),
+                                                 operandType.getPrecision());
     }
 
     // Write the comparison operation itself.
@@ -5137,7 +5145,8 @@ bool OutputSPIRVTraverser::visitTernary(Visit visit, TIntermTernary *node)
                 const TType &boolVectorType =
                     *StaticType::GetForVec<EbtBool, EbpUndefined>(EvqGlobal, type.getNominalSize());
                 typeId =
-                    mBuilder.getBasicTypeId(conditionType.getBasicType(), type.getNominalSize());
+                    mBuilder.getBasicTypeId(conditionType.getBasicType(), type.getNominalSize(),
+                                            conditionType.getPrecision());
                 conditionValue = createConstructorVectorFromScalar(conditionType, boolVectorType,
                                                                    typeId, {{conditionValue}});
             }

@@ -58,6 +58,7 @@ constexpr GLenum kFloatGLType[4][4] = {
         GL_FLOAT_MAT4,
     },
 };
+
 // [primarySize-1] is the GL type with a basic type of int.
 constexpr GLenum kIntGLType[4] = {GL_INT, GL_INT_VEC2, GL_INT_VEC3, GL_INT_VEC4};
 // [primarySize-1] is the GL type with a basic type of uint.

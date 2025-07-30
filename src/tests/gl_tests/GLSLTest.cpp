@@ -2966,6 +2966,41 @@ TEST_P(GLSLTest, VerifyMaxFragmentUniformVectors)
     CompileGLSLWithUniformsAndSamplers(0, maxUniforms, 0, 0, true);
 }
 
+// Test to help develop fp16 in spirv
+TEST_P(GLSLTest, MediumpUniformVectorTransformedToFP16)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+uniform vec4 v0;
+uniform vec4 v1;
+uniform vec4 v2;
+out vec4 fragColor;
+void main()
+{
+  fragColor = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+  fragColor += v0;
+  fragColor += v1;
+  fragColor += v2;
+})";
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    glUseProgram(program);
+    GLint uniformV0Location = glGetUniformLocation(program, "v0");
+    ASSERT_NE(uniformV0Location, -1);
+    GLint uniformV1Location = glGetUniformLocation(program, "v1");
+    ASSERT_NE(uniformV1Location, -1);
+    GLint uniformV2Location = glGetUniformLocation(program, "v2");
+    ASSERT_NE(uniformV2Location, -1);
+    std::vector<GLfloat> v0UniformData = {1.0f, 0.0f, 0.0f, 1.0f};
+    glUniform4fv(uniformV0Location, 1, v0UniformData.data());
+    std::vector<GLfloat> v1UniformData = {0.0f, 1.0f, 0.0f, 1.0f};
+    glUniform4fv(uniformV1Location, 1, v1UniformData.data());
+    std::vector<GLfloat> v2UniformData = {0.0f, 0.0f, 1.0f, 1.0f};
+    glUniform4fv(uniformV2Location, 1, v2UniformData.data());
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
 // Tests that the maximum uniforms count returned from querying GL_MAX_FRAGMENT_UNIFORM_VECTORS
 // can actually be used along with the maximum number of texture samplers.
 TEST_P(GLSLTest, VerifyMaxFragmentUniformVectorsWithSamplers)

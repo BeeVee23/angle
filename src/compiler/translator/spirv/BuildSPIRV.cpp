@@ -47,7 +47,8 @@ bool operator==(const SpirvType &a, const SpirvType &b)
            a.isSamplerBaseImage == b.isSamplerBaseImage &&
            a.typeSpec.blockStorage == b.typeSpec.blockStorage &&
            a.typeSpec.isRowMajorQualifiedArray == b.typeSpec.isRowMajorQualifiedArray &&
-           a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock;
+           a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock &&
+           a.isRelaxedPrecision == b.isRelaxedPrecision;
 }
 
 namespace
@@ -520,6 +521,7 @@ SPIRVBuilder::SPIRVBuilder(TCompiler *compiler,
 {
     // The Shader capability is always defined.
     addCapability(spv::CapabilityShader);
+    addCapability(spv::CapabilityFloat16);
 
     // Add Geometry or Tessellation capabilities based on shader type.
     if (mCompiler->getShaderType() == GL_GEOMETRY_SHADER)
@@ -582,6 +584,9 @@ SpirvType SPIRVBuilder::getSpirvType(const TType &type, const SpirvTypeSpec &typ
         // yuvCscStandardEXT is just a uint under the hood.
         case EbtYuvCscStandardEXT:
             spirvType.type = EbtUInt;
+            break;
+        case EbtFloat:
+            spirvType.isRelaxedPrecision = type.getPrecision() < EbpHigh;
             break;
         default:
             break;
@@ -660,11 +665,19 @@ const SpirvTypeData &SPIRVBuilder::getSpirvTypeData(const SpirvType &type, const
     return iter->second;
 }
 
-spirv::IdRef SPIRVBuilder::getBasicTypeId(TBasicType basicType, size_t size)
+spirv::IdRef SPIRVBuilder::getBasicTypeId(TBasicType basicType, size_t size, TPrecision precision)
 {
     SpirvType type;
     type.type        = basicType;
     type.primarySize = static_cast<uint8_t>(size);
+    if (basicType == EbtUInt)
+    {
+        type.isRelaxedPrecision = precision < EbpHigh;
+    }
+    else
+    {
+        type.isRelaxedPrecision = false;
+    }
     return getSpirvTypeData(type, nullptr).id;
 }
 
@@ -792,6 +805,7 @@ void SPIRVBuilder::predefineCommonTypes()
 
     // float, vec and mat types
     type.type = EbtFloat;
+    type.isRelaxedPrecision = false;
     id        = spirv::IdRef(kIdFloat);
     mTypeMap.insert({type, {id}});
     spirv::WriteTypeFloat(&mSpirvTypeAndConstantDecls, id, spirv::LiteralInteger(32), nullptr);
@@ -893,6 +907,39 @@ void SPIRVBuilder::predefineCommonTypes()
                                     typeId);
             mTypePointerIdMap.insert({key, typePointerId});
         }
+    }
+
+    // 16-bit float types
+    type.type               = EbtFloat;
+    type.primarySize        = 1;
+    type.secondarySize      = 1;
+    type.isRelaxedPrecision = true;
+    id                      = spirv::IdRef(kIdFloat16);
+    mTypeMap.insert({type, {id}});
+    spirv::WriteTypeFloat(&mSpirvTypeAndConstantDecls, id, spirv::LiteralInteger(16), nullptr);
+    // vecN ids equal vec2 id + (vec size - 2)
+    static_assert(kIdFloat16Vec3 == kIdFloat16Vec2 + 1);
+    static_assert(kIdFloat16Vec4 == kIdFloat16Vec2 + 2);
+    // mat type ids equal mat2 id + (primary - 2)
+    // Note that only square matrices are needed.
+    static_assert(kIdFloat16Mat3 == kIdFloat16Mat2 + 1);
+    static_assert(kIdFloat16Mat4 == kIdFloat16Mat2 + 2);
+    for (uint8_t vecSize = 2; vecSize <= 4; ++vecSize)
+    {
+        // The base vec type
+        type.primarySize         = vecSize;
+        type.secondarySize       = 1;
+        const spirv::IdRef vecId = spirv::IdRef(kIdFloat16Vec2 + (vecSize - 2));
+        mTypeMap.insert({type, {vecId}});
+        spirv::WriteTypeVector(&mSpirvTypeAndConstantDecls, vecId, spirv::IdRef(kIdFloat16),
+                               spirv::LiteralInteger(vecSize));
+
+        // The matrix types using this vec type
+        type.secondarySize       = vecSize;
+        const spirv::IdRef matId = spirv::IdRef(kIdFloat16Mat2 + (vecSize - 2));
+        mTypeMap.insert({type, {matId}});
+        spirv::WriteTypeMatrix(&mSpirvTypeAndConstantDecls, matId, vecId,
+                               spirv::LiteralInteger(vecSize));
     }
 }
 
@@ -1448,6 +1495,7 @@ spirv::IdRef SPIRVBuilder::getBoolConstant(bool value)
 
 spirv::IdRef SPIRVBuilder::getBasicConstantHelper(uint32_t value,
                                                   TBasicType type,
+                                                  TPrecision precision,
                                                   angle::HashMap<uint32_t, spirv::IdRef> *constants)
 {
     auto iter = constants->find(value);
@@ -1458,6 +1506,14 @@ spirv::IdRef SPIRVBuilder::getBasicConstantHelper(uint32_t value,
 
     SpirvType spirvType;
     spirvType.type = type;
+    if (type == EbtFloat)
+    {
+        spirvType.isRelaxedPrecision = precision < EbpHigh;
+    }
+    else
+    {
+        spirvType.isRelaxedPrecision = false;
+    }
 
     const spirv::IdRef typeId     = getSpirvTypeData(spirvType, nullptr).id;
     const spirv::IdRef constantId = getNewId({});
@@ -1470,13 +1526,13 @@ spirv::IdRef SPIRVBuilder::getBasicConstantHelper(uint32_t value,
 
 spirv::IdRef SPIRVBuilder::getUintConstant(uint32_t value)
 {
-    return getBasicConstantHelper(value, EbtUInt, &mUintConstants);
+    return getBasicConstantHelper(value, EbtUInt, EbpHigh, &mUintConstants);
 }
 
 spirv::IdRef SPIRVBuilder::getIntConstant(int32_t value)
 {
     uint32_t asUint = static_cast<uint32_t>(value);
-    return getBasicConstantHelper(asUint, EbtInt, &mIntConstants);
+    return getBasicConstantHelper(asUint, EbtInt, EbpHigh, &mIntConstants);
 }
 
 spirv::IdRef SPIRVBuilder::getFloatConstant(float value)
@@ -1487,7 +1543,7 @@ spirv::IdRef SPIRVBuilder::getFloatConstant(float value)
         uint32_t u;
     } asUint;
     asUint.f = value;
-    return getBasicConstantHelper(asUint.u, EbtFloat, &mFloatConstants);
+    return getBasicConstantHelper(asUint.u, EbtFloat, EbpHigh, &mFloatConstants);
 }
 
 spirv::IdRef SPIRVBuilder::getNullConstant(spirv::IdRef typeId)
@@ -1508,16 +1564,29 @@ spirv::IdRef SPIRVBuilder::getNullConstant(spirv::IdRef typeId)
     return mNullConstants[typeId];
 }
 
-spirv::IdRef SPIRVBuilder::getNullVectorConstantHelper(TBasicType type, int size)
+spirv::IdRef SPIRVBuilder::getNullVectorConstantHelper(TBasicType type,
+                                                       int size,
+                                                       TPrecision precision)
 {
     SpirvType vecType;
     vecType.type        = type;
     vecType.primarySize = static_cast<uint8_t>(size);
+    if (type == EbtFloat)
+    {
+        vecType.isRelaxedPrecision = precision < EbpHigh;
+    }
+    else
+    {
+        vecType.isRelaxedPrecision = false;
+    }
 
     return getNullConstant(getSpirvTypeData(vecType, nullptr).id);
 }
 
-spirv::IdRef SPIRVBuilder::getVectorConstantHelper(spirv::IdRef valueId, TBasicType type, int size)
+spirv::IdRef SPIRVBuilder::getVectorConstantHelper(spirv::IdRef valueId,
+                                                   TBasicType type,
+                                                   int size,
+                                                   TPrecision precision)
 {
     if (size == 1)
     {
@@ -1527,6 +1596,14 @@ spirv::IdRef SPIRVBuilder::getVectorConstantHelper(spirv::IdRef valueId, TBasicT
     SpirvType vecType;
     vecType.type        = type;
     vecType.primarySize = static_cast<uint8_t>(size);
+    if (type == EbtFloat)
+    {
+        vecType.isRelaxedPrecision = precision < EbpHigh;
+    }
+    else
+    {
+        vecType.isRelaxedPrecision = false;
+    }
 
     const spirv::IdRef typeId = getSpirvTypeData(vecType, nullptr).id;
     const spirv::IdRefList valueIds(size, valueId);
@@ -1538,33 +1615,33 @@ spirv::IdRef SPIRVBuilder::getUvecConstant(uint32_t value, int size)
 {
     if (value == 0)
     {
-        return getNullVectorConstantHelper(EbtUInt, size);
+        return getNullVectorConstantHelper(EbtUInt, size, EbpHigh);
     }
 
     const spirv::IdRef valueId = getUintConstant(value);
-    return getVectorConstantHelper(valueId, EbtUInt, size);
+    return getVectorConstantHelper(valueId, EbtUInt, size, EbpHigh);
 }
 
 spirv::IdRef SPIRVBuilder::getIvecConstant(int32_t value, int size)
 {
     if (value == 0)
     {
-        return getNullVectorConstantHelper(EbtInt, size);
+        return getNullVectorConstantHelper(EbtInt, size, EbpHigh);
     }
 
     const spirv::IdRef valueId = getIntConstant(value);
-    return getVectorConstantHelper(valueId, EbtInt, size);
+    return getVectorConstantHelper(valueId, EbtInt, size, EbpHigh);
 }
 
 spirv::IdRef SPIRVBuilder::getVecConstant(float value, int size)
 {
     if (value == 0)
     {
-        return getNullVectorConstantHelper(EbtFloat, size);
+        return getNullVectorConstantHelper(EbtFloat, size, EbpHigh);
     }
 
     const spirv::IdRef valueId = getFloatConstant(value);
-    return getVectorConstantHelper(valueId, EbtFloat, size);
+    return getVectorConstantHelper(valueId, EbtFloat, size, EbpHigh);
 }
 
 spirv::IdRef SPIRVBuilder::getCompositeConstant(spirv::IdRef typeId, const spirv::IdRefList &values)
@@ -1679,10 +1756,21 @@ spirv::IdRef SPIRVBuilder::declareVariable(spirv::IdRef typeId,
     return variableId;
 }
 
-spirv::IdRef SPIRVBuilder::declareSpecConst(TBasicType type, int id, const char *name)
+spirv::IdRef SPIRVBuilder::declareSpecConst(TBasicType type,
+                                            int id,
+                                            const char *name,
+                                            TPrecision precision)
 {
     SpirvType spirvType;
     spirvType.type = type;
+    if (type == EbtFloat)
+    {
+        spirvType.isRelaxedPrecision = precision < EbpHigh;
+    }
+    else
+    {
+        spirvType.isRelaxedPrecision = false;
+    }
 
     const spirv::IdRef typeId      = getSpirvTypeData(spirvType, nullptr).id;
     const spirv::IdRef specConstId = getNewId({});

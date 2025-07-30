@@ -94,6 +94,8 @@ struct SpirvType
     // - `matrixPacking` only applies to members of a struct
     TBasicType type = EbtFloat;
 
+    bool isRelaxedPrecision = false;
+
     uint8_t primarySize   = 1;
     uint8_t secondarySize = 1;
 
@@ -322,7 +324,7 @@ class SPIRVBuilder : angle::NonCopyable
     const SpirvTypeData &getTypeDataOverrideTypeSpec(const TType &type,
                                                      const SpirvTypeSpec &typeSpec);
     const SpirvTypeData &getSpirvTypeData(const SpirvType &type, const TSymbol *block);
-    spirv::IdRef getBasicTypeId(TBasicType basicType, size_t size);
+    spirv::IdRef getBasicTypeId(TBasicType basicType, size_t size, TPrecision precision);
     spirv::IdRef getTypePointerId(spirv::IdRef typeId, spv::StorageClass storageClass);
     spirv::IdRef getFunctionTypeId(spirv::IdRef returnTypeId, const spirv::IdRefList &paramTypeIds);
 
@@ -417,7 +419,7 @@ class SPIRVBuilder : angle::NonCopyable
                                  const char *name,
                                  const TSymbolUniqueId *uniqueId);
     // Helper to declare specialization constants.
-    spirv::IdRef declareSpecConst(TBasicType type, int id, const char *name);
+    spirv::IdRef declareSpecConst(TBasicType type, int id, const char *name, TPrecision precision);
 
     // Helpers for conditionals.
     void startConditional(size_t blockCount, bool isContinuable, bool isBreakable);
@@ -457,9 +459,13 @@ class SPIRVBuilder : angle::NonCopyable
 
     spirv::IdRef getBasicConstantHelper(uint32_t value,
                                         TBasicType type,
+                                        TPrecision precision,
                                         angle::HashMap<uint32_t, spirv::IdRef> *constants);
-    spirv::IdRef getNullVectorConstantHelper(TBasicType type, int size);
-    spirv::IdRef getVectorConstantHelper(spirv::IdRef valueId, TBasicType type, int size);
+    spirv::IdRef getNullVectorConstantHelper(TBasicType type, int size, TPrecision precision);
+    spirv::IdRef getVectorConstantHelper(spirv::IdRef valueId,
+                                         TBasicType type,
+                                         int size,
+                                         TPrecision precision);
 
     uint32_t nextUnusedBinding();
     uint32_t nextUnusedInputLocation(uint32_t consumedCount);
