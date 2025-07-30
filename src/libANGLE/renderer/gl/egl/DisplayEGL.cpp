@@ -454,8 +454,7 @@ class ExternalSurfaceEGL : public SurfaceEGL
 
     egl::Error initialize(const egl::Display *display) override { return egl::NoError(); }
     EGLint getSwapBehavior() const override { return EGL_BUFFER_DESTROYED; }
-    EGLint getWidth() const override { return mWidth; }
-    EGLint getHeight() const override { return mHeight; }
+    gl::Extents getSize() const override { return gl::Extents(mWidth, mHeight, 1); }
     bool isExternal() const override { return true; }
 
   private:
