@@ -1032,12 +1032,12 @@ deps = {
   },
 
   'third_party/vulkan-deps': {
-    'url': Var('chromium_git') + '/vulkan-deps@03166deacb9d1d66a3749acab0c6122dd5885c26',
+    'url': Var('chromium_git') + '/vulkan-deps@4005175e8753231e0fc78315e7f8d334e7f6f578',
     'condition': 'not build_with_chromium',
   },
 
   'third_party/glslang/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/glslang@f43df42fe69bb38d43625b53e0706bbee43d74b4',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/glslang@8e12361e6be96dee212177e3eeb162d007959ecf',
     'condition': 'not build_with_chromium',
   },
 
@@ -1052,12 +1052,12 @@ deps = {
   },
 
   'third_party/spirv-headers/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Headers@de1807b7cfa8e722979d5ab7b7445b258dbc1836',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Headers@97e96f9e9defeb4bba3cfbd034dec516671dd7a3',
     'condition': 'not build_with_chromium',
   },
 
   'third_party/spirv-tools/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Tools@c8fd10183c2059e3226b1a310e0826b09579155e',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Tools@18f08838c806da14eb78bdab864b078ae30e8b44',
     'condition': 'not build_with_chromium',
   },
 
@@ -1067,7 +1067,7 @@ deps = {
   },
 
   'third_party/vulkan-loader/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-Loader@a1684e4bd23ab130c5e7c37ab72b07dd541897a9',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-Loader@508795c7f1325d1e045038b3d8a5ea764cabdaf5',
     'condition': 'not build_with_chromium',
   },
 
@@ -1082,7 +1082,7 @@ deps = {
   },
 
   'third_party/vulkan-validation-layers/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-ValidationLayers@e41b4bb2ae355fd3119c19ce3d898d0c111a7060',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-ValidationLayers@7d8e7d61669c74ab829bb384729f087ad4caadfe',
     'condition': 'not build_with_chromium',
   },
 
