@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7534d3_076ac345",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2627,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T14:43:04Z",
+      "side": 1,
+      "message": "Can\u0027t set the presentation time of the extension is not exposed.\n\n```suggestion\n    if (mDesiredPresentTime.has_value())\n    {\n        ASSERT(contextVk-\u003egetFeatures().supportsTimestampSurfaceAttribute.enabled);\n```",
+      "range": {
+        "startLine": 2625,
+        "startChar": 0,
+        "endLine": 2627,
+        "endChar": 5
+      },
+      "revId": "445c4de01c8c2df1341db1891ee90b5ac96d31e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
