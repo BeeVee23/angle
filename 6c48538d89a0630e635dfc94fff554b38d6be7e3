@@ -16,6 +16,24 @@
       "message": "How about removing `supportsClipCullDistanceInGSAndTS` and using the `exposeES32ForTesting` feature?",
       "revId": "6c48538d89a0630e635dfc94fff554b38d6be7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd31825_753eda80",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-30T18:21:29Z",
+      "side": 1,
+      "message": "Actually let\u0027s keep it, in case chrome wants to override it.",
+      "parentUuid": "456d15f9_7e6e7212",
+      "revId": "6c48538d89a0630e635dfc94fff554b38d6be7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
