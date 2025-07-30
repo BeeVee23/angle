@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653c8b0a_6520e1b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-30T01:56:39Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f44033_881283e3",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 9931,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-30T01:56:39Z",
+      "side": 1,
+      "message": "Could this block be factored into a function?",
+      "range": {
+        "startLine": 9926,
+        "startChar": 0,
+        "endLine": 9931,
+        "endChar": 5
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a82177e_5478756c",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-30T01:56:39Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 269,
+        "startChar": 90,
+        "endLine": 269,
+        "endChar": 94
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ce077d_6d1e5e85",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-30T01:56:39Z",
+      "side": 1,
+      "message": "nit: `:`",
+      "range": {
+        "startLine": 270,
+        "startChar": 35,
+        "endLine": 270,
+        "endChar": 36
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f853d055_55891650",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-30T01:56:39Z",
+      "side": 1,
+      "message": "nit: Repeated many times?",
+      "range": {
+        "startLine": 271,
+        "startChar": 7,
+        "endLine": 271,
+        "endChar": 17
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5cef5c_95a5ef15",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-30T01:56:39Z",
+      "side": 1,
+      "message": "`setVertexArrayPrivate()`?",
+      "range": {
+        "startLine": 564,
+        "startChar": 9,
+        "endLine": 564,
+        "endChar": 30
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
