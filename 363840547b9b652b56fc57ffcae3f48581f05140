@@ -117,6 +117,30 @@
       },
       "revId": "363840547b9b652b56fc57ffcae3f48581f05140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab5e3b7_91efa3be",
+        "filename": "src/tests/angle_end2end_tests.gni",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-30T16:52:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "011482ad_21222328",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 36
+      },
+      "revId": "363840547b9b652b56fc57ffcae3f48581f05140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
