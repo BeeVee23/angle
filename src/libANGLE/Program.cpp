@@ -886,7 +886,7 @@ void Program::makeNewExecutable(const Context *context)
         context,
         std::make_shared<ProgramExecutable>(context->getImplementation(), &mState.mInfoLog),
         &mState.mExecutable);
-    onStateChange(angle::SubjectMessage::ProgramUnlinked);
+    const_cast<Context *>(context)->onProgramUnlinked(this);
 
     // If caching is disabled, consider it cached!
     mIsBinaryCached = context->getFrontendFeatures().disableProgramCaching.enabled;
@@ -1276,7 +1276,7 @@ void Program::resolveLinkImpl(const Context *context)
     // Notify observers that a new linked executable is available.  If this program is current on a
     // context, the executable is reinstalled.  If it is attached to a PPO, it is installed there
     // and the PPO is marked as needing to be linked again.
-    onStateChange(angle::SubjectMessage::ProgramRelinked);
+    const_cast<Context *>(context)->onProgramRelinked(this);
 
     // Cache the program if:
     //
