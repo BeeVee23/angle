@@ -319,6 +319,11 @@ class OutputSPIRVTraverser : public TIntermTraverser
                                const TType &valueType,
                                const TType &expectedType,
                                spirv::IdRef *resultTypeIdOut);
+    spirv::IdRef castFloatType(spirv::IdRef value,
+                               const TType &valueType,
+                               const bool currentIsRelaxedPrecision,
+                               const bool expectedIsRelaxedPrecision,
+                               spirv::IdRef *resultTypeIdOut);
     spirv::IdRef cast(spirv::IdRef value,
                       const TType &valueType,
                       const SpirvTypeSpec &valueTypeSpec,
@@ -1783,6 +1788,7 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorMatrixFromMatrix(
     //     %m  = OpCompositeConstruct %matNxM %c0 %c1 %c2 %c3
 
     const TType &type          = node->getType();
+    const SpirvType aggregateNodeSpirvType = mBuilder.getSpirvType(type, {});
     const TType &parameterType = (*node->getSequence())[0]->getAsTyped()->getType();
 
     SpirvDecorations decorations = mBuilder.getDecorations(type);
@@ -1799,7 +1805,11 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorMatrixFromMatrix(
         // directly and potentially swizzle them.
         TType paramColumnType(parameterType);
         paramColumnType.toMatrixColumnType();
-        const spirv::IdRef paramColumnTypeId = mBuilder.getTypeData(paramColumnType, {}).id;
+        SpirvType paramColumnSpirvType = mBuilder.getSpirvType(paramColumnType, {});
+        paramColumnSpirvType.typeSpec.isRelaxedPrecisionFloat =
+            aggregateNodeSpirvType.typeSpec.isRelaxedPrecisionFloat;
+        const spirv::IdRef paramColumnTypeId =
+            mBuilder.getSpirvTypeData(paramColumnSpirvType, {}).id;
 
         const bool needsSwizzle           = parameterType.getRows() > type.getRows();
         spirv::LiteralIntegerList swizzle = {spirv::LiteralInteger(0), spirv::LiteralInteger(1),
@@ -1833,7 +1843,18 @@ spirv::IdRef OutputSPIRVTraverser::createConstructorMatrixFromMatrix(
         // given parameter.
         TType paramComponentType(parameterType);
         paramComponentType.toComponentType();
-        const spirv::IdRef paramComponentTypeId = mBuilder.getTypeData(paramComponentType, {}).id;
+        // For below case, paramComponentType is 16-bit float, and we need to convert it to 32-bit
+        // precision mediump float;
+        // uniform mat3 vs_u_0;
+        // void main()
+        // {
+        //     gl_Position += mat4(vs_u_0) * vec4(1.0, 1.0, 1.0, 1.0);
+        // }
+        SpirvType paramComponentSpirvType = mBuilder.getSpirvType(paramComponentType, {});
+        paramComponentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+            aggregateNodeSpirvType.typeSpec.isRelaxedPrecisionFloat;
+        const spirv::IdRef paramComponentTypeId =
+            mBuilder.getSpirvTypeData(paramComponentSpirvType, {}).id;
 
         for (uint8_t columnIndex = 0; columnIndex < type.getCols(); ++columnIndex)
         {
@@ -1927,6 +1948,7 @@ void OutputSPIRVTraverser::extractComponents(TIntermAggregate *node,
 
     const SpirvDecorations decorations = mBuilder.getDecorations(node->getType());
     const TType &expectedType          = node->getType();
+    SpirvType expectedSpirvType        = mBuilder.getSpirvType(expectedType, {});
 
     ASSERT(arguments.size() == parameters.size());
 
@@ -1953,7 +1975,25 @@ void OutputSPIRVTraverser::extractComponents(TIntermAggregate *node,
             TType componentType(argumentType);
             componentType.toComponentType();
             componentType.setBasicType(expectedType.getBasicType());
-            const spirv::IdRef componentTypeId = mBuilder.getTypeData(componentType, {}).id;
+
+            // For this case:
+            // precision mediump float;
+            // uniform vec3 uniVec3;
+            // void main() {
+            //     gl_FragColor = vec4(uniVec3, 0.0);
+            // }
+            // expectedType is 32-bit float vec4, but componentType 16-bit float.
+            // We need to change the componentType to match with the expectedType.
+
+            SpirvType componentSpirvType = mBuilder.getSpirvType(componentType, {});
+            if (expectedSpirvType.typeSpec.isRelaxedPrecisionFloat !=
+                componentSpirvType.typeSpec.isRelaxedPrecisionFloat)
+            {
+                componentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                    expectedSpirvType.typeSpec.isRelaxedPrecisionFloat;
+            }
+            spirv::IdRef componentTypeId =
+                mBuilder.getSpirvTypeData(componentSpirvType, nullptr).id;
 
             // Cast the whole vector parameter in one go.
             const spirv::IdRef castParameterId =
@@ -1980,7 +2020,24 @@ void OutputSPIRVTraverser::extractComponents(TIntermAggregate *node,
 
         TType componentType(argumentType);
         componentType.toComponentType();
-        const spirv::IdRef componentTypeId = mBuilder.getTypeData(componentType, {}).id;
+
+        // For this case:
+        // precision mediump float;
+        // uniform mat2 umat2;
+        // void main()
+        //{
+        // gl_FragColor = vec4(umat2);
+        //}
+        // expectedType is 32-bit float vec4, but componentType 16-bit float.
+        // We need to change the componentType to match with the expectedType.
+        SpirvType componentSpirvType = mBuilder.getSpirvType(componentType, {});
+        if (expectedSpirvType.typeSpec.isRelaxedPrecisionFloat !=
+            componentSpirvType.typeSpec.isRelaxedPrecisionFloat)
+        {
+            componentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                expectedSpirvType.typeSpec.isRelaxedPrecisionFloat;
+        }
+        spirv::IdRef componentTypeId = mBuilder.getSpirvTypeData(componentSpirvType, nullptr).id;
 
         // For matrix parameters, take components out of the matrix one by one in column-major
         // order.  No cast is done here; it would only be required for vector constructors with
@@ -4146,6 +4203,78 @@ spirv::IdRef OutputSPIRVTraverser::createInterpolate(TIntermOperator *node,
     return result;
 }
 
+spirv::IdRef OutputSPIRVTraverser::castFloatType(spirv::IdRef value,
+                                                 const TType &valueType,
+                                                 const bool currentIsRelaxedPrecision,
+                                                 const bool expectedIsRelaxedPrecision,
+                                                 spirv::IdRef *resultTypeIdOut)
+{
+    ASSERT(valueType.getBasicType() == EbtFloat);
+    SpirvType valueSpirvType = mBuilder.getSpirvType(valueType, {});
+    spirv::IdRef castTypeId;  // default to invalid
+    spirv::IdRef castValue;   // default fo invalid
+    // OpFConvert only works for scalar or vector data types
+    // If it is matrix type, we need to first extract each row, convert each row, and composite a
+    // new matrix
+    if (valueType.isMatrix())
+    {
+        const size_t matrixColCount = valueType.getCols();
+        spirv::IdRefList convertedMatrixColId;
+        for (size_t i = 0; i < matrixColCount; ++i)
+        {
+            // First extract each vector from the matrix
+            TType matrixColumnType = valueType;
+            matrixColumnType.toMatrixColumnType();
+            SpirvType valueVectorComponentSpirvType = mBuilder.getSpirvType(matrixColumnType, {});
+            valueVectorComponentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                currentIsRelaxedPrecision;
+            const spirv::IdRef vectorTypeId =
+                mBuilder.getSpirvTypeData(valueVectorComponentSpirvType, nullptr).id;
+            const spirv::IdRef compositeExtractId =
+                mBuilder.getNewId(mBuilder.getDecorations(valueType));
+            spirv::WriteCompositeExtract(mBuilder.getSpirvCurrentFunctionBlock(), vectorTypeId,
+                                         compositeExtractId, value,
+                                         {spirv::LiteralInteger(static_cast<uint32_t>(i))});
+            // Then convert each row
+            valueVectorComponentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                expectedIsRelaxedPrecision;
+            const spirv::IdRef transformedVectorTypeId =
+                mBuilder.getSpirvTypeData(valueVectorComponentSpirvType, nullptr).id;
+            TType transformedComponentType = valueType;
+            transformedComponentType.setPrecision(expectedIsRelaxedPrecision ? EbpMedium : EbpHigh);
+            const spirv::IdRef transformedCompositeExtractId =
+                mBuilder.getNewId(mBuilder.getDecorations(transformedComponentType));
+            spirv::WriteFConvert(mBuilder.getSpirvCurrentFunctionBlock(), transformedVectorTypeId,
+                                 transformedCompositeExtractId, compositeExtractId);
+            convertedMatrixColId.push_back(transformedCompositeExtractId);
+        }
+
+        // Finaly construct the new matrix
+        valueSpirvType.typeSpec.isRelaxedPrecisionFloat = expectedIsRelaxedPrecision;
+        castTypeId            = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
+        TType transformedType = valueType;
+        transformedType.setPrecision(expectedIsRelaxedPrecision ? EbpMedium : EbpHigh);
+        castValue = mBuilder.getNewId(mBuilder.getDecorations(transformedType));
+        spirv::WriteCompositeConstruct(mBuilder.getSpirvCurrentFunctionBlock(), castTypeId,
+                                       castValue, convertedMatrixColId);
+    }
+    else
+    {
+        valueSpirvType.typeSpec.isRelaxedPrecisionFloat = expectedIsRelaxedPrecision;
+
+        castTypeId = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
+        castValue  = mBuilder.getNewId(mBuilder.getDecorations(valueType));
+        spirv::WriteFConvert(mBuilder.getSpirvCurrentFunctionBlock(), castTypeId, castValue, value);
+    }
+
+    if (resultTypeIdOut)
+    {
+        *resultTypeIdOut = castTypeId;
+    }
+
+    return castValue;
+}
+
 spirv::IdRef OutputSPIRVTraverser::castBasicType(spirv::IdRef value,
                                                  const TType &valueType,
                                                  const TType &expectedType,
@@ -4163,6 +4292,7 @@ spirv::IdRef OutputSPIRVTraverser::castBasicType(spirv::IdRef value,
     SpirvType valueSpirvType                            = mBuilder.getSpirvType(valueType, {});
     valueSpirvType.type                                 = expectedBasicType;
     valueSpirvType.typeSpec.isOrHasBoolInInterfaceBlock = false;
+
     const spirv::IdRef castTypeId = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
 
     const spirv::IdRef castValue = mBuilder.getNewId(mBuilder.getDecorations(expectedType));
@@ -4284,7 +4414,8 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
         valueTypeSpec.isRowMajorQualifiedBlock == expectedTypeSpec.isRowMajorQualifiedBlock &&
         valueTypeSpec.isRowMajorQualifiedArray == expectedTypeSpec.isRowMajorQualifiedArray &&
         valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock &&
-        valueTypeSpec.isPatchIOBlock == expectedTypeSpec.isPatchIOBlock)
+        valueTypeSpec.isPatchIOBlock == expectedTypeSpec.isPatchIOBlock &&
+        valueTypeSpec.isRelaxedPrecisionFloat == expectedTypeSpec.isRelaxedPrecisionFloat)
     {
         return value;
     }
@@ -4296,11 +4427,15 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
     //
     // If SPIR-V 1.4 is available, use OpCopyLogical if possible.  OpCopyLogical works on arrays and
     // structs, and only if the types are logically the same.  This means that arrays and structs
-    // can be copied with this instruction despite their SpirvTypeSpec being different.  The only
-    // exception is if there is a mismatch in the isOrHasBoolInInterfaceBlock type specialization
+    // can be copied with this instruction despite their SpirvTypeSpec being different.
+    // The only exceptions are:
+    // 1) If there is a mismatch in the isOrHasBoolInInterfaceBlock type specialization
     // as it actually changes the type of the struct members.
+    // 2) If there is a mismatch in the isRelaxedPrecisionFloat type specialization as it changes
+    // the type of the struct member between 16-bit and 32-bit.
     if (mCompileOptions.emitSPIRV14 && (valueType.isArray() || valueType.getStruct() != nullptr) &&
-        valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock)
+        valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock &&
+        valueTypeSpec.isRelaxedPrecisionFloat == expectedTypeSpec.isRelaxedPrecisionFloat)
     {
         const spirv::IdRef expectedTypeId =
             mBuilder.getTypeDataOverrideTypeSpec(valueType, expectedTypeSpec).id;
@@ -4388,23 +4523,32 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
     else
     {
         // Bool types in interface blocks are emulated with uint.  bool<->uint cast is done here.
-        ASSERT(valueType.getBasicType() == EbtBool);
-        ASSERT(valueTypeSpec.isOrHasBoolInInterfaceBlock ||
-               expectedTypeSpec.isOrHasBoolInInterfaceBlock);
-
-        TType emulatedValueType(valueType);
-        emulatedValueType.setBasicType(EbtUInt);
-        emulatedValueType.setPrecise(EbpLow);
-
-        // If value is loaded as uint, it needs to change to bool.  If it's bool, it needs to change
-        // to uint before storage.
-        if (valueTypeSpec.isOrHasBoolInInterfaceBlock)
+        ASSERT(valueType.getBasicType() == EbtBool || valueType.getBasicType() == EbtFloat);
+        if (valueType.getBasicType() == EbtBool)
         {
-            return castBasicType(value, emulatedValueType, valueType, resultTypeIdOut);
+            ASSERT(valueTypeSpec.isOrHasBoolInInterfaceBlock ||
+                   expectedTypeSpec.isOrHasBoolInInterfaceBlock);
+            TType emulatedValueType(valueType);
+            emulatedValueType.setBasicType(EbtUInt);
+            emulatedValueType.setPrecise(EbpLow);
+
+            // If value is loaded as uint, it needs to change to bool.  If it's bool, it needs to
+            // change to uint before storage.
+            if (valueTypeSpec.isOrHasBoolInInterfaceBlock)
+            {
+                return castBasicType(value, emulatedValueType, valueType, resultTypeIdOut);
+            }
+            else
+            {
+                return castBasicType(value, valueType, emulatedValueType, resultTypeIdOut);
+            }
         }
         else
         {
-            return castBasicType(value, valueType, emulatedValueType, resultTypeIdOut);
+            ASSERT(valueTypeSpec.isRelaxedPrecisionFloat ||
+                   expectedTypeSpec.isRelaxedPrecisionFloat);
+            return castFloatType(value, valueType, valueTypeSpec.isRelaxedPrecisionFloat,
+                                 expectedTypeSpec.isRelaxedPrecisionFloat, resultTypeIdOut);
         }
     }
 
@@ -4780,7 +4924,7 @@ void OutputSPIRVTraverser::visitSymbol(TIntermSymbol *node)
     // They are needed to determine the derived type in an access chain, but are not promoted in
     // intermediate nodes' TTypes.
     SpirvTypeSpec typeSpec;
-    typeSpec.inferDefaults(type, mCompiler);
+    typeSpec.inferDefaults(type, mCompiler, mCompileOptions.transformFloatUniformTo16Bits);
 
     const spirv::IdRef typeId = mBuilder.getTypeData(type, typeSpec).id;
 
