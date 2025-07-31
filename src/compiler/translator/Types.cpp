@@ -185,7 +185,8 @@ TType::TType(const TPublicType &p)
       mStructure(nullptr),
       mIsStructSpecifier(false),
       mInterfaceBlockFieldIndex(0),
-      mMangledName(nullptr)
+      mMangledName(nullptr),
+      mIsDefaultUniform(false)
 {
     ASSERT(primarySize <= 4);
     ASSERT(secondarySize <= 4);
@@ -239,6 +240,7 @@ TType &TType::operator=(const TType &t)
     mIsStructSpecifier        = t.mIsStructSpecifier;
     mInterfaceBlockFieldIndex = t.mInterfaceBlockFieldIndex;
     mMangledName              = t.mMangledName;
+    mIsDefaultUniform         = t.mIsDefaultUniform;
 
     if (t.mArraySizesStorage)
     {
