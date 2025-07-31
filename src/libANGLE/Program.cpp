@@ -886,7 +886,7 @@ void Program::makeNewExecutable(const Context *context)
         context,
         std::make_shared<ProgramExecutable>(context->getImplementation(), &mState.mInfoLog),
         &mState.mExecutable);
-    onStateChange(angle::SubjectMessage::ProgramUnlinked);
+    context->onProgramExecutableChanged();
 
     // If caching is disabled, consider it cached!
     mIsBinaryCached = context->getFrontendFeatures().disableProgramCaching.enabled;

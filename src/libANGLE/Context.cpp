@@ -9303,9 +9303,6 @@ void Context::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
         case kProgramSubjectIndex:
             switch (message)
             {
-                case angle::SubjectMessage::ProgramUnlinked:
-                    mStateCache.onProgramExecutableChange(this);
-                    break;
                 case angle::SubjectMessage::ProgramRelinked:
                 {
                     Program *program = mState.getProgram();
@@ -9329,9 +9326,6 @@ void Context::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
         case kProgramPipelineSubjectIndex:
             switch (message)
             {
-                case angle::SubjectMessage::ProgramUnlinked:
-                    mStateCache.onProgramExecutableChange(this);
-                    break;
                 case angle::SubjectMessage::ProgramRelinked:
                     ANGLE_CONTEXT_TRY(mState.installProgramPipelineExecutable(this));
                     mStateCache.onProgramExecutableChange(this);
@@ -10149,7 +10143,7 @@ StateCache::StateCache()
 
 StateCache::~StateCache() = default;
 
-ANGLE_INLINE void StateCache::updateVertexElementLimits(Context *context)
+ANGLE_INLINE void StateCache::updateVertexElementLimits(const Context *context)
 {
     if (context->isBufferAccessValidationEnabled())
     {
@@ -10168,7 +10162,7 @@ void StateCache::initialize(Context *context)
     updateCanDraw(context);
 }
 
-void StateCache::updateActiveAttribsMask(Context *context)
+void StateCache::updateActiveAttribsMask(const Context *context)
 {
     bool isGLES1         = context->isGLES1();
     const State &glState = context->getState();
@@ -10198,7 +10192,7 @@ void StateCache::updateActiveAttribsMask(Context *context)
     mCachedHasAnyEnabledClientAttrib = (clientAttribs & enabledAttribs).any();
 }
 
-void StateCache::updateVertexElementLimitsImpl(Context *context)
+void StateCache::updateVertexElementLimitsImpl(const Context *context)
 {
     ASSERT(context->isBufferAccessValidationEnabled());
 
@@ -10291,7 +10285,7 @@ void StateCache::onVertexArrayBindingChange(Context *context)
     updateBasicDrawElementsError();
 }
 
-void StateCache::onProgramExecutableChange(Context *context)
+void StateCache::onProgramExecutableChange(const Context *context)
 {
     updateActiveAttribsMask(context);
     updateVertexElementLimits(context);
@@ -10397,7 +10391,7 @@ void StateCache::setValidDrawModes(bool pointsOK,
     mCachedValidDrawModes[PrimitiveMode::Patches]                = patchOK;
 }
 
-void StateCache::updateValidDrawModes(Context *context)
+void StateCache::updateValidDrawModes(const Context *context)
 {
     const State &state = context->getState();
 
@@ -10610,7 +10604,7 @@ void StateCache::updateVertexAttribTypesValidation(Context *context)
     }
 }
 
-void StateCache::updateActiveShaderStorageBufferIndices(Context *context)
+void StateCache::updateActiveShaderStorageBufferIndices(const Context *context)
 {
     mCachedActiveShaderStorageBufferIndices.reset();
     const ProgramExecutable *executable = context->getState().getProgramExecutable();
@@ -10625,7 +10619,7 @@ void StateCache::updateActiveShaderStorageBufferIndices(Context *context)
     }
 }
 
-void StateCache::updateActiveImageUnitIndices(Context *context)
+void StateCache::updateActiveImageUnitIndices(const Context *context)
 {
     mCachedActiveImageUnitIndices.reset();
     const ProgramExecutable *executable = context->getState().getProgramExecutable();
@@ -10641,7 +10635,7 @@ void StateCache::updateActiveImageUnitIndices(Context *context)
     }
 }
 
-void StateCache::updateCanDraw(Context *context)
+void StateCache::updateCanDraw(const Context *context)
 {
     // Can draw if:
     //

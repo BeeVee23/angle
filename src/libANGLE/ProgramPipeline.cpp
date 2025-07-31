@@ -267,7 +267,7 @@ angle::Result ProgramPipeline::useProgramStages(const Context *context,
                             &mProgramExecutableObserverBindings);
 
     mState.mIsLinked = false;
-    onStateChange(angle::SubjectMessage::ProgramUnlinked);
+    context->onProgramExecutableChanged();
 
     return angle::Result::Continue;
 }
@@ -516,7 +516,7 @@ angle::Result ProgramPipeline::link(const Context *context)
         context->getImplementation(), std::move(mState.mExecutable->mPPOProgramExecutables));
 
     InstallExecutable(context, newExecutable, &mState.mExecutable);
-    onStateChange(angle::SubjectMessage::ProgramUnlinked);
+    context->onProgramExecutableChanged();
 
     updateLinkedShaderStages();
 
@@ -805,13 +805,6 @@ void ProgramPipeline::onSubjectStateChange(angle::SubjectIndex index, angle::Sub
         case angle::SubjectMessage::ProgramTextureOrImageBindingChanged:
             mState.mExecutable->mActiveSamplerRefCounts.fill(0);
             mState.updateExecutableTextures();
-            break;
-
-        case angle::SubjectMessage::ProgramUnlinked:
-            // A used program is being relinked.  Ensure next usage of the PPO resolve the program
-            // link and relinks the PPO.
-            mState.mIsLinked = false;
-            onStateChange(angle::SubjectMessage::ProgramUnlinked);
             break;
 
         case angle::SubjectMessage::ProgramRelinked:
