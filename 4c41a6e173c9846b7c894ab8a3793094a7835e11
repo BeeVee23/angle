@@ -22,6 +22,30 @@
       },
       "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9667f8f4_8a047429",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-31T18:48:43Z",
+      "side": 1,
+      "message": "Using `elementArrayBuffer-\u003egetSize()` leads to VVLs in some traces (e.g., `manhattan_10`):\n* `vkCmdBindIndexBuffer2-size-08768`\n* `vkCmdDrawIndexed-robustBufferAccess2-08798`\n\nThe value of offset + size exceeds the buffer size in those cases.\n\n`VK_WHOLE_SIZE` should mean from `offset` until the end of the buffer. However, in this case, it seems that the index buffer is too small for this binding?",
+      "parentUuid": "10835c28_75d38c11",
+      "range": {
+        "startLine": 2726,
+        "startChar": 73,
+        "endLine": 2726,
+        "endChar": 86
+      },
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
