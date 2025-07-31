@@ -319,6 +319,10 @@ class OutputSPIRVTraverser : public TIntermTraverser
                                const TType &valueType,
                                const TType &expectedType,
                                spirv::IdRef *resultTypeIdOut);
+    spirv::IdRef castFloatType(spirv::IdRef value,
+                               const TType &valueType,
+                               const bool expectedIsRelaxedPrecision,
+                               spirv::IdRef *resultTypeIdOut);
     spirv::IdRef cast(spirv::IdRef value,
                       const TType &valueType,
                       const SpirvTypeSpec &valueTypeSpec,
@@ -2312,6 +2316,10 @@ using WriteAtomicOp     = void (*)(spirv::Blob *blob,
                                spirv::IdScope scope,
                                spirv::IdMemorySemantics semantics,
                                spirv::IdRef value);
+using WriteFConvertOp   = void (*)(spirv::Blob *blob,
+                                 spirv::IdResultType idResultType,
+                                 spirv::IdResult idResult,
+                                 spirv::IdRef value);
 
 spirv::IdRef OutputSPIRVTraverser::visitOperator(TIntermOperator *node, spirv::IdRef resultTypeId)
 {
@@ -4146,6 +4154,26 @@ spirv::IdRef OutputSPIRVTraverser::createInterpolate(TIntermOperator *node,
     return result;
 }
 
+spirv::IdRef OutputSPIRVTraverser::castFloatType(spirv::IdRef value,
+                                                 const TType &valueType,
+                                                 const bool expectedIsRelaxedPrecision,
+                                                 spirv::IdRef *resultTypeIdOut)
+{
+    ASSERT(valueType.getBasicType() == EbtFloat);
+    SpirvType valueSpirvType                        = mBuilder.getSpirvType(valueType, {});
+    valueSpirvType.typeSpec.isRelaxedPrecisionFloat = expectedIsRelaxedPrecision;
+    const spirv::IdRef castTypeId   = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
+    const spirv::IdRef castValue    = mBuilder.getNewId(mBuilder.getDecorations(valueType));
+    WriteFConvertOp writeFConvertOp = spirv::WriteFConvert;
+    writeFConvertOp(mBuilder.getSpirvCurrentFunctionBlock(), castTypeId, castValue, value);
+    if (resultTypeIdOut)
+    {
+        *resultTypeIdOut = castTypeId;
+    }
+
+    return castValue;
+}
+
 spirv::IdRef OutputSPIRVTraverser::castBasicType(spirv::IdRef value,
                                                  const TType &valueType,
                                                  const TType &expectedType,
@@ -4163,6 +4191,7 @@ spirv::IdRef OutputSPIRVTraverser::castBasicType(spirv::IdRef value,
     SpirvType valueSpirvType                            = mBuilder.getSpirvType(valueType, {});
     valueSpirvType.type                                 = expectedBasicType;
     valueSpirvType.typeSpec.isOrHasBoolInInterfaceBlock = false;
+
     const spirv::IdRef castTypeId = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
 
     const spirv::IdRef castValue = mBuilder.getNewId(mBuilder.getDecorations(expectedType));
@@ -4284,7 +4313,8 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
         valueTypeSpec.isRowMajorQualifiedBlock == expectedTypeSpec.isRowMajorQualifiedBlock &&
         valueTypeSpec.isRowMajorQualifiedArray == expectedTypeSpec.isRowMajorQualifiedArray &&
         valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock &&
-        valueTypeSpec.isPatchIOBlock == expectedTypeSpec.isPatchIOBlock)
+        valueTypeSpec.isPatchIOBlock == expectedTypeSpec.isPatchIOBlock &&
+        valueTypeSpec.isRelaxedPrecisionFloat == expectedTypeSpec.isRelaxedPrecisionFloat)
     {
         return value;
     }
@@ -4296,11 +4326,15 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
     //
     // If SPIR-V 1.4 is available, use OpCopyLogical if possible.  OpCopyLogical works on arrays and
     // structs, and only if the types are logically the same.  This means that arrays and structs
-    // can be copied with this instruction despite their SpirvTypeSpec being different.  The only
-    // exception is if there is a mismatch in the isOrHasBoolInInterfaceBlock type specialization
+    // can be copied with this instruction despite their SpirvTypeSpec being different.
+    // The only exceptions are:
+    // 1) If there is a mismatch in the isOrHasBoolInInterfaceBlock type specialization
     // as it actually changes the type of the struct members.
+    // 2) If there is a mismatch in the isRelaxedPrecisionFloat type specialization as it changes
+    // the type of the struct member between 16-bit and 32-bit.
     if (mCompileOptions.emitSPIRV14 && (valueType.isArray() || valueType.getStruct() != nullptr) &&
-        valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock)
+        valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock &&
+        valueTypeSpec.isRelaxedPrecisionFloat == expectedTypeSpec.isRelaxedPrecisionFloat)
     {
         const spirv::IdRef expectedTypeId =
             mBuilder.getTypeDataOverrideTypeSpec(valueType, expectedTypeSpec).id;
@@ -4388,23 +4422,32 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
     else
     {
         // Bool types in interface blocks are emulated with uint.  bool<->uint cast is done here.
-        ASSERT(valueType.getBasicType() == EbtBool);
-        ASSERT(valueTypeSpec.isOrHasBoolInInterfaceBlock ||
-               expectedTypeSpec.isOrHasBoolInInterfaceBlock);
-
-        TType emulatedValueType(valueType);
-        emulatedValueType.setBasicType(EbtUInt);
-        emulatedValueType.setPrecise(EbpLow);
-
-        // If value is loaded as uint, it needs to change to bool.  If it's bool, it needs to change
-        // to uint before storage.
-        if (valueTypeSpec.isOrHasBoolInInterfaceBlock)
+        ASSERT(valueType.getBasicType() == EbtBool || valueType.getBasicType() == EbtFloat);
+        if (valueType.getBasicType() == EbtBool)
         {
-            return castBasicType(value, emulatedValueType, valueType, resultTypeIdOut);
+            ASSERT(valueTypeSpec.isOrHasBoolInInterfaceBlock ||
+                   expectedTypeSpec.isOrHasBoolInInterfaceBlock);
+            TType emulatedValueType(valueType);
+            emulatedValueType.setBasicType(EbtUInt);
+            emulatedValueType.setPrecise(EbpLow);
+
+            // If value is loaded as uint, it needs to change to bool.  If it's bool, it needs to
+            // change to uint before storage.
+            if (valueTypeSpec.isOrHasBoolInInterfaceBlock)
+            {
+                return castBasicType(value, emulatedValueType, valueType, resultTypeIdOut);
+            }
+            else
+            {
+                return castBasicType(value, valueType, emulatedValueType, resultTypeIdOut);
+            }
         }
         else
         {
-            return castBasicType(value, valueType, emulatedValueType, resultTypeIdOut);
+            ASSERT(valueTypeSpec.isRelaxedPrecisionFloat ||
+                   expectedTypeSpec.isRelaxedPrecisionFloat);
+            return castFloatType(value, valueType, expectedTypeSpec.isRelaxedPrecisionFloat,
+                                 resultTypeIdOut);
         }
     }
 
@@ -4780,7 +4823,7 @@ void OutputSPIRVTraverser::visitSymbol(TIntermSymbol *node)
     // They are needed to determine the derived type in an access chain, but are not promoted in
     // intermediate nodes' TTypes.
     SpirvTypeSpec typeSpec;
-    typeSpec.inferDefaults(type, mCompiler);
+    typeSpec.inferDefaults(type, mCompiler, mCompileOptions.transformFloatUniformTo16Bits);
 
     const spirv::IdRef typeId = mBuilder.getTypeData(type, typeSpec).id;
 
