@@ -37,7 +37,8 @@ bool operator==(const SpirvType &a, const SpirvType &b)
                a.typeSpec.isInvariantBlock == b.typeSpec.isInvariantBlock &&
                a.typeSpec.isRowMajorQualifiedBlock == b.typeSpec.isRowMajorQualifiedBlock &&
                a.typeSpec.isPatchIOBlock == b.typeSpec.isPatchIOBlock &&
-               a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock;
+               a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock &&
+               a.typeSpec.isRelaxedPrecisionFloat == b.typeSpec.isRelaxedPrecisionFloat;
     }
 
     // Otherwise, match by the type contents.  The AST transformations sometimes recreate types that
@@ -47,7 +48,8 @@ bool operator==(const SpirvType &a, const SpirvType &b)
            a.isSamplerBaseImage == b.isSamplerBaseImage &&
            a.typeSpec.blockStorage == b.typeSpec.blockStorage &&
            a.typeSpec.isRowMajorQualifiedArray == b.typeSpec.isRowMajorQualifiedArray &&
-           a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock;
+           a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock &&
+           a.typeSpec.isRelaxedPrecisionFloat == b.typeSpec.isRelaxedPrecisionFloat;
 }
 
 namespace
@@ -99,13 +101,15 @@ TLayoutBlockStorage GetBlockStorage(const TType &type)
 ShaderVariable ToShaderVariable(const TFieldListCollection *block,
                                 GLenum type,
                                 const angle::Span<const unsigned int> arraySizes,
-                                bool isRowMajor)
+                                bool isRowMajor,
+                                bool isRelaxedPrecisionFloatUniform)
 {
     ShaderVariable var;
 
     var.type             = type;
     var.arraySizes       = {arraySizes.begin(), arraySizes.end()};
     var.isRowMajorLayout = isRowMajor;
+    var.isTransformedFP16FloatUniform = isRelaxedPrecisionFloatUniform;
 
     if (block != nullptr)
     {
@@ -121,7 +125,8 @@ ShaderVariable ToShaderVariable(const TFieldListCollection *block,
                 fieldType.getStruct() != nullptr ? GL_NONE : GLVariableType(fieldType);
 
             var.fields.push_back(ToShaderVariable(fieldType.getStruct(), glType,
-                                                  fieldType.getArraySizes(), isFieldRowMajor));
+                                                  fieldType.getArraySizes(), isFieldRowMajor,
+                                                  isRelaxedPrecisionFloatUniform));
         }
     }
 
@@ -136,8 +141,10 @@ ShaderVariable SpirvTypeToShaderVariable(const SpirvType &type)
         type.block != nullptr
             ? EbtStruct
             : GLVariableType(TType(type.type, type.primarySize, type.secondarySize));
+    const bool isRelaxedPrecisionFloatUniform = type.typeSpec.isRelaxedPrecisionFloat;
 
-    return ToShaderVariable(type.block, glType, type.arraySizes, isRowMajor);
+    return ToShaderVariable(type.block, glType, type.arraySizes, isRowMajor,
+                            isRelaxedPrecisionFloatUniform);
 }
 
 // The following function encodes a variable in a std140 or std430 block.  The variable could be:
@@ -377,7 +384,9 @@ void ApplyDecorations(spirv::IdRef id,
 }
 }  // anonymous namespace
 
-void SpirvTypeSpec::inferDefaults(const TType &type, TCompiler *compiler)
+void SpirvTypeSpec::inferDefaults(const TType &type,
+                                  TCompiler *compiler,
+                                  const bool &transformFloatUniformToFP16)
 {
     // Infer some defaults based on type.  If necessary, this overrides some fields (if not already
     // specified).  Otherwise, it leaves the pre-initialized values as-is.
@@ -418,6 +427,18 @@ void SpirvTypeSpec::inferDefaults(const TType &type, TCompiler *compiler)
                                           type.getBasicType() == EbtBool;
         }
 
+        if (transformFloatUniformToFP16 && !isRelaxedPrecisionFloat)
+        {
+            if ((type.getBasicType() == EbtInterfaceBlock || type.getBasicType() == EbtFloat) &&
+                type.getQualifier() == EvqUniform && type.isDefaultUniform() &&
+                type.getPrecision() < EbpHigh)
+            {
+                INFO() << "Yuxin Debug this is a relaxed precision float in a uniform struct, "
+                          "TType name";
+                isRelaxedPrecisionFloat = true;
+            }
+        }
+
         if (!isPatchIOBlock && type.isInterfaceBlock())
         {
             isPatchIOBlock =
@@ -432,6 +453,17 @@ void SpirvTypeSpec::inferDefaults(const TType &type, TCompiler *compiler)
     {
         isInvariantBlock = isInvariantBlock || IsInvariant(type, compiler);
     }
+
+    // if (transformFloatUniformToFP16 && !isRelaxedPrecisionFloat)
+    // {
+    //     if (type.getBasicType() == EbtFloat && (type.getQualifier() == EvqUniform) &&
+    //         type.getPrecision() < EbpHigh)
+    //     {
+    //         INFO() << "Yuxin Debug this is a relaxed precision float TType name: "
+    //                << type.getMangledName();
+    //         isRelaxedPrecisionFloat = true;
+    //     }
+    // }
 }
 
 void SpirvTypeSpec::onArrayElementSelection(bool isElementTypeBlock, bool isElementTypeArray)
@@ -471,6 +503,13 @@ void SpirvTypeSpec::onBlockFieldSelection(const TType &fieldType)
         if (fieldType.getBasicType() != EbtBool)
         {
             isOrHasBoolInInterfaceBlock = false;
+        }
+
+        // If the entire interface block is marked with RelaxedPrecisionFloat,
+        // but the individual component is not float, reset the isRelaxedPrecisionFloat to false
+        if (isRelaxedPrecisionFloat && fieldType.getBasicType() != EbtFloat)
+        {
+            isRelaxedPrecisionFloat = false;
         }
     }
     else
@@ -520,6 +559,11 @@ SPIRVBuilder::SPIRVBuilder(TCompiler *compiler,
 {
     // The Shader capability is always defined.
     addCapability(spv::CapabilityShader);
+
+    if (mCompileOptions.transformFloatUniformTo16Bits)
+    {
+        addCapability(spv::CapabilityFloat16);
+    }
 
     // Add Geometry or Tessellation capabilities based on shader type.
     if (mCompiler->getShaderType() == GL_GEOMETRY_SHADER)
@@ -598,7 +642,8 @@ SpirvType SPIRVBuilder::getSpirvType(const TType &type, const SpirvTypeSpec &typ
 
     // Automatically inherit or infer the type-specializing properties.
     spirvType.typeSpec = typeSpec;
-    spirvType.typeSpec.inferDefaults(type, mCompiler);
+    spirvType.typeSpec.inferDefaults(type, mCompiler,
+                                     mCompileOptions.transformFloatUniformTo16Bits);
 
     return spirvType;
 }
@@ -892,6 +937,42 @@ void SPIRVBuilder::predefineCommonTypes()
             spirv::WriteTypePointer(&mSpirvTypePointerDecls, typePointerId, info.storageClass,
                                     typeId);
             mTypePointerIdMap.insert({key, typePointerId});
+        }
+    }
+
+    if (mCompileOptions.transformFloatUniformTo16Bits)
+    {
+        // 16-bit float types
+        type.type                             = EbtFloat;
+        type.primarySize                      = 1;
+        type.secondarySize                    = 1;
+        type.typeSpec.isRelaxedPrecisionFloat = true;
+        id                                    = spirv::IdRef(kIdFloat16);
+        mTypeMap.insert({type, {id}});
+        spirv::WriteTypeFloat(&mSpirvTypeAndConstantDecls, id, spirv::LiteralInteger(16), nullptr);
+        // vecN ids equal vec2 id + (vec size - 2)
+        static_assert(kIdFloat16Vec3 == kIdFloat16Vec2 + 1);
+        static_assert(kIdFloat16Vec4 == kIdFloat16Vec2 + 2);
+        // mat type ids equal mat2 id + (primary - 2)
+        // Note that only square matrices are needed.
+        static_assert(kIdFloat16Mat3 == kIdFloat16Mat2 + 1);
+        static_assert(kIdFloat16Mat4 == kIdFloat16Mat2 + 2);
+        for (uint8_t vecSize = 2; vecSize <= 4; ++vecSize)
+        {
+            // The base vec type
+            type.primarySize         = vecSize;
+            type.secondarySize       = 1;
+            const spirv::IdRef vecId = spirv::IdRef(kIdFloat16Vec2 + (vecSize - 2));
+            mTypeMap.insert({type, {vecId}});
+            spirv::WriteTypeVector(&mSpirvTypeAndConstantDecls, vecId, spirv::IdRef(kIdFloat16),
+                                   spirv::LiteralInteger(vecSize));
+
+            // The matrix types using this vec type
+            type.secondarySize       = vecSize;
+            const spirv::IdRef matId = spirv::IdRef(kIdFloat16Mat2 + (vecSize - 2));
+            mTypeMap.insert({type, {matId}});
+            spirv::WriteTypeMatrix(&mSpirvTypeAndConstantDecls, matId, vecId,
+                                   spirv::LiteralInteger(vecSize));
         }
     }
 }
