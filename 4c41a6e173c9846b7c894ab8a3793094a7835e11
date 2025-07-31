@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a940053d_cc8a0842",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-31T23:02:39Z",
+      "side": 1,
+      "message": "Thanks. Done.\nThe bots seem to run without issues.\nHowever, I\u0027m not sure if there are any bots that have `maintenance5` and use robust access?",
+      "parentUuid": "074c4354_e1019c5d",
+      "range": {
+        "startLine": 2726,
+        "startChar": 73,
+        "endLine": 2726,
+        "endChar": 86
+      },
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a4d5ab_6a2e2313",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 8
@@ -108,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4793a381_6be22542",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-31T23:02:39Z",
+      "side": 1,
+      "message": "Thanks.\n`supportsMaintenance5` was added here to prevent calling `getBufferForVertexArray()` when enabled.\nRegarding `vkCmdBindVertexBuffers2EXT()`, do you mean it should be included in this change?",
+      "parentUuid": "96a4d5ab_6a2e2313",
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2db5f26_8906e3ba",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
         "patchSetId": 8
@@ -119,6 +161,24 @@
       "writtenOn": "2025-07-31T19:49:18Z",
       "side": 1,
       "message": "Needs to be initialized with a function similar to `InitHostQueryResetFunctions`. It\u0027ll not work with the `angle_shared_libvulkan` build flag (true or false, whichever mac defaults to).",
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca6a7ff_7d19da7e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-07-31T23:02:39Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "f2db5f26_8906e3ba",
       "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
