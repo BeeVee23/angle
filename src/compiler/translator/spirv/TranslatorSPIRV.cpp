@@ -16,6 +16,7 @@
 #include "common/utilities.h"
 #include "compiler/translator/ImmutableStringBuilder.h"
 #include "compiler/translator/IntermNode.h"
+#include "compiler/translator/OutputTree.h"
 #include "compiler/translator/StaticType.h"
 #include "compiler/translator/spirv/BuiltinsWorkaround.h"
 #include "compiler/translator/spirv/OutputSPIRV.h"
@@ -143,6 +144,7 @@ bool DeclareDefaultUniforms(TranslatorSPIRV *compiler,
         if (IsDefaultUniform(type))
         {
             TType *fieldType = new TType(type);
+            fieldType->setDefaultUniform(true);
 
             uniformList->push_back(new TField(fieldType, symbol->getName(), symbol->getLine(),
                                               symbol->variable().symbolType()));
@@ -167,6 +169,7 @@ bool DeclareDefaultUniforms(TranslatorSPIRV *compiler,
         const TVariable *variable = uniformVars[fieldIndex];
 
         TType *replacementType = new TType(variable->getType());
+        replacementType->setDefaultUniform(true);
         replacementType->setInterfaceBlockField(uniformBlock->getType().getInterfaceBlock(),
                                                 fieldIndex);
 
@@ -1278,6 +1281,10 @@ bool TranslatorSPIRV::translate(TIntermBlock *root,
     {
         return false;
     }
+
+    TInfoSinkBase treeInfo;
+    OutputTree(root, treeInfo);
+    INFO() << "Yuxin Debug after translateImpl() treeInfo: " << treeInfo.c_str();
 
     return OutputSPIRV(this, root, compileOptions, mUniqueToSpirvIdMap, mFirstUnusedSpirvId);
 }

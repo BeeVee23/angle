@@ -2630,7 +2630,7 @@ void ProgramExecutableD3D::getUniformInternal(GLint location, DestT *dataOut) co
     if (gl::IsMatrixType(uniform.getType()))
     {
         GetMatrixUniform(uniform.getType(), dataOut, reinterpret_cast<const DestT *>(srcPointer),
-                         true);
+                         true, false);
     }
     else
     {
