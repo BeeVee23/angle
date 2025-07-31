@@ -5645,6 +5645,9 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
     // Transform the SPIR-V code by assigning location/set/binding values.
     SpirvTransformer transformer(initialSpirvBlob, options, !hasAliasingAttributes, variableInfoMap,
                                  spirvBlobOut);
+
+    // spirv::Print(initialSpirvBlob);
+
     transformer.transform();
 
     // If there are aliasing vertex attributes, transform the SPIR-V again to remove them.
@@ -5663,6 +5666,7 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
     {
         ASSERT(spirv::Validate(*spirvBlobOut));
     }
+    // spirv::Print(*spirvBlobOut);
 
     return angle::Result::Continue;
 }
