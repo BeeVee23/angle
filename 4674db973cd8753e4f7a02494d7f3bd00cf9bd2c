@@ -299,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4163c71f_02f82bcf",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 9931,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-31T22:16:22Z",
+      "side": 1,
+      "message": "Added a helper function.",
+      "parentUuid": "296b1e5d_cf733aec",
+      "range": {
+        "startLine": 9926,
+        "startChar": 0,
+        "endLine": 9931,
+        "endChar": 5
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68dedecc_3eedb2a5",
@@ -336,6 +360,30 @@
       "side": 1,
       "message": "I have moved VertexElementLimits into its own boolean, so now only have two line of code, not sure if still worth another helper function though.",
       "parentUuid": "68dedecc_3eedb2a5",
+      "range": {
+        "startLine": 9935,
+        "startChar": 0,
+        "endLine": 9945,
+        "endChar": 0
+      },
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4545bfd_13da14c4",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 9945,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-31T22:16:22Z",
+      "side": 1,
+      "message": "Added a helper function.",
+      "parentUuid": "3fa6fe69_41300119",
       "range": {
         "startLine": 9935,
         "startChar": 0,
