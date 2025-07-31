@@ -46,6 +46,40 @@
       },
       "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a4d5ab_6a2e2313",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-31T19:49:18Z",
+      "side": 1,
+      "message": "Maint5 adds the entry point for index buffers, but the one for vertex buffers is vkCmdBindVertexBuffers2EXT from VK_EXT_extended_dynamic_state. There\u0027s a TODO to use the size parameter (we currently don\u0027t) in `ContextVk::handleDirtyGraphicsVertexBuffers`, tagged with crbug.com/1310038.\n\nSo these would be _great_ to fix, but they are not a maint5 thing.",
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2db5f26_8906e3ba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-07-31T19:49:18Z",
+      "side": 1,
+      "message": "Needs to be initialized with a function similar to `InitHostQueryResetFunctions`. It\u0027ll not work with the `angle_shared_libvulkan` build flag (true or false, whichever mac defaults to).",
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
