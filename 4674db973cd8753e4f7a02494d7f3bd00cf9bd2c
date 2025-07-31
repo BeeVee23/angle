@@ -545,6 +545,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b8a41e_5540e820",
+        "filename": "src/libANGLE/context_private_call.inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-07-31T22:11:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a59e6a3_e9c183d2",
+      "revId": "4674db973cd8753e4f7a02494d7f3bd00cf9bd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1316a3ef_d5d98b18",
