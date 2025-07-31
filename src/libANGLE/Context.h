@@ -368,7 +368,7 @@ class StateCache final : angle::NonCopyable
 
     // State change notifications.
     void onVertexArrayBindingChange(Context *context);
-    void onProgramExecutableChange(Context *context);
+    void onProgramExecutableChange(const Context *context);
     void onVertexArrayFormatChange(Context *context);
     void onVertexArrayBufferContentsChange(Context *context);
     void onVertexArrayStateChange(Context *context);
@@ -388,10 +388,10 @@ class StateCache final : angle::NonCopyable
     bool isCurrentContext(const Context *context, const PrivateStateCache *privateStateCache) const;
 
     // Cache update functions.
-    void updateActiveAttribsMask(Context *context);
-    void updateVertexElementLimits(Context *context);
-    void updateVertexElementLimitsImpl(Context *context);
-    void updateValidDrawModes(Context *context);
+    void updateActiveAttribsMask(const Context *context);
+    void updateVertexElementLimits(const Context *context);
+    void updateVertexElementLimitsImpl(const Context *context);
+    void updateValidDrawModes(const Context *context);
     void updateValidBindTextureTypes(Context *context);
     void updateValidDrawElementsTypes(Context *context);
     void updateBasicDrawStatesError()
@@ -403,9 +403,9 @@ class StateCache final : angle::NonCopyable
     void updateBasicDrawElementsError() { mCachedBasicDrawElementsError = kInvalidPointer; }
     void updateTransformFeedbackActiveUnpaused(Context *context);
     void updateVertexAttribTypesValidation(Context *context);
-    void updateActiveShaderStorageBufferIndices(Context *context);
-    void updateActiveImageUnitIndices(Context *context);
-    void updateCanDraw(Context *context);
+    void updateActiveShaderStorageBufferIndices(const Context *context);
+    void updateActiveImageUnitIndices(const Context *context);
+    void updateCanDraw(const Context *context);
 
     void setValidDrawModes(bool pointsOK,
                            bool linesOK,
@@ -878,6 +878,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
         }
     }
 
+    void onProgramUnlinked(const Program *program);
+    void onProgramRelinked(const Program *program);
+
   private:
     void initializeDefaultResources();
     void releaseSharedObjects();
@@ -1005,6 +1008,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     state::DirtyObjects mDrawDirtyObjects;
 
+    // Due to we pass "const context" to object APIs, and objects may call back to context with one
+    // of the on***Changed API. This is mutable so that these on***Changed() function could modify
+    // the cache.
     StateCache mStateCache;
     PrivateStateCache mPrivateStateCache;
 

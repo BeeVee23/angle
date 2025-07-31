@@ -267,7 +267,7 @@ angle::Result ProgramPipeline::useProgramStages(const Context *context,
                             &mProgramExecutableObserverBindings);
 
     mState.mIsLinked = false;
-    onStateChange(angle::SubjectMessage::ProgramUnlinked);
+    const_cast<Context *>(context)->onProgramUnlinked(nullptr);
 
     return angle::Result::Continue;
 }
@@ -516,7 +516,7 @@ angle::Result ProgramPipeline::link(const Context *context)
         context->getImplementation(), std::move(mState.mExecutable->mPPOProgramExecutables));
 
     InstallExecutable(context, newExecutable, &mState.mExecutable);
-    onStateChange(angle::SubjectMessage::ProgramUnlinked);
+    const_cast<Context *>(context)->onProgramUnlinked(nullptr);
 
     updateLinkedShaderStages();
 
@@ -646,7 +646,7 @@ angle::Result ProgramPipeline::link(const Context *context)
     }
 
     mState.mIsLinked = true;
-    onStateChange(angle::SubjectMessage::ProgramRelinked);
+    const_cast<Context *>(context)->onProgramRelinked(nullptr);
 
     return angle::Result::Continue;
 }
@@ -798,6 +798,28 @@ void ProgramPipeline::validate(const Context *context)
     }
 }
 
+void ProgramPipeline::onProgramExecutableChange(const Program *program)
+{
+    for (ShaderType shaderType : AllShaderTypes())
+    {
+        if (mState.mPrograms[shaderType] != program)
+        {
+            continue;
+        }
+
+        ASSERT(mState.mPrograms[shaderType] != nullptr);
+        mState.mIsLinked = false;
+
+        if (mState.mExecutable->mPPOProgramExecutables[shaderType])
+        {
+            mState.mProgramExecutablesToDiscard.emplace_back(
+                std::move(mState.mExecutable->mPPOProgramExecutables[shaderType]));
+            mState.mExecutable->mPPOProgramExecutables[shaderType] =
+                mState.mPrograms[shaderType]->getSharedExecutable();
+        }
+    }
+}
+
 void ProgramPipeline::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
 {
     switch (message)
@@ -807,27 +829,6 @@ void ProgramPipeline::onSubjectStateChange(angle::SubjectIndex index, angle::Sub
             mState.updateExecutableTextures();
             break;
 
-        case angle::SubjectMessage::ProgramUnlinked:
-            // A used program is being relinked.  Ensure next usage of the PPO resolve the program
-            // link and relinks the PPO.
-            mState.mIsLinked = false;
-            onStateChange(angle::SubjectMessage::ProgramUnlinked);
-            break;
-
-        case angle::SubjectMessage::ProgramRelinked:
-        {
-            ShaderType shaderType = static_cast<ShaderType>(index);
-            ASSERT(mState.mPrograms[shaderType] != nullptr);
-            ASSERT(mState.mExecutable->mPPOProgramExecutables[shaderType]);
-
-            mState.mIsLinked = false;
-            mState.mProgramExecutablesToDiscard.emplace_back(
-                std::move(mState.mExecutable->mPPOProgramExecutables[shaderType]));
-            mState.mExecutable->mPPOProgramExecutables[shaderType] =
-                mState.mPrograms[shaderType]->getSharedExecutable();
-
-            break;
-        }
         case angle::SubjectMessage::SamplerUniformsUpdated:
             mState.mExecutable->clearSamplerBindings();
             for (ShaderType shaderType : mState.mExecutable->getLinkedShaderStages())

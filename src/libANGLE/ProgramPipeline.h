@@ -160,7 +160,7 @@ class ProgramPipeline final : public RefCountObject<ProgramPipelineID>,
         return mState.getShaderProgramExecutable(shaderType);
     }
 
-    void resetIsLinked() { mState.mIsLinked = false; }
+    void onProgramExecutableChange(const Program *program);
     angle::Result link(const gl::Context *context);
 
     InfoLog &getInfoLog() { return mState.mInfoLog; }
