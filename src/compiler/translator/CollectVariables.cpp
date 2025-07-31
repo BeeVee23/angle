@@ -129,7 +129,8 @@ class CollectVariablesTraverser : public TIntermTraverser
                               GLenum shaderType,
                               const TExtensionBehavior &extensionBehavior,
                               const ShBuiltInResources &resources,
-                              int tessControlShaderOutputVertices);
+                              int tessControlShaderOutputVertices,
+                              const bool transformFloatUniformToFP16);
 
     bool visitGlobalQualifierDeclaration(Visit visit,
                                          TIntermGlobalQualifierDeclaration *node) override;
@@ -246,6 +247,7 @@ class CollectVariablesTraverser : public TIntermTraverser
     bool mBoundingBoxAdded;
     bool mTessCoordAdded;
     const int mTessControlShaderOutputVertices;
+    bool mTransformFloatUniformToFP16;
 
     char mUserVariablePrefix;
     ShHashFunction64 mHashFunction;
@@ -270,7 +272,8 @@ CollectVariablesTraverser::CollectVariablesTraverser(
     GLenum shaderType,
     const TExtensionBehavior &extensionBehavior,
     const ShBuiltInResources &resources,
-    int tessControlShaderOutputVertices)
+    int tessControlShaderOutputVertices,
+    const bool transformFloatUniformToFP16)
     : TIntermTraverser(true, false, false, symbolTable),
       mAttribs(attribs),
       mOutputVariables(outputVariables),
@@ -323,6 +326,7 @@ CollectVariablesTraverser::CollectVariablesTraverser(
       mBoundingBoxAdded(false),
       mTessCoordAdded(false),
       mTessControlShaderOutputVertices(tessControlShaderOutputVertices),
+      mTransformFloatUniformToFP16(transformFloatUniformToFP16),
       mUserVariablePrefix(userVariablePrefix),
       mHashFunction(hashFunction),
       mShaderType(shaderType),
@@ -771,6 +775,13 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
             ShaderVariable fieldVariable;
             setFieldProperties(*field->type(), field->name(), staticUse, isShaderIOBlock, isPatch,
                                field->symbolType(), &fieldVariable);
+            if (mTransformFloatUniformToFP16 &&
+                (field->type()->getBasicType() == EbtFloat ||
+                 field->type()->getBasicType() == EbtStruct) &&
+                field->type()->getPrecision() < TPrecision::EbpHigh)
+            {
+                fieldVariable.isTransformedFP16FloatUniform = true;
+            }
             variableOut->fields.push_back(fieldVariable);
         }
     }
@@ -1096,6 +1107,16 @@ void CollectVariablesTraverser::recordInterfaceBlock(const char *instanceName,
 ShaderVariable CollectVariablesTraverser::recordUniform(const TIntermSymbol &variable) const
 {
     ShaderVariable uniform;
+    // For mediump and lowp float uniforms, if mTransformFloatUniformToFP16 is true, we will change
+    // data type from 32-bit float to 16-bit float later in Spirv. Pass this information to
+    // the ShaderVariable so that the frontend are aware of the data type change and will transform
+    // the data type from 32-bit float to 16-bit float before writing the uniform data to memory.
+    if (mTransformFloatUniformToFP16 &&
+        (variable.getBasicType() == EbtFloat || variable.getBasicType() == EbtStruct) &&
+        variable.getPrecision() < TPrecision::EbpHigh)
+    {
+        uniform.isTransformedFP16FloatUniform = true;
+    }
     setCommonVariableProperties(variable.getType(), variable.variable(), &uniform);
     uniform.binding = variable.getType().getLayoutQualifier().binding;
     uniform.imageUnitFormat =
@@ -1327,12 +1348,14 @@ void CollectVariables(TIntermBlock *root,
                       GLenum shaderType,
                       const TExtensionBehavior &extensionBehavior,
                       const ShBuiltInResources &resources,
-                      int tessControlShaderOutputVertices)
+                      int tessControlShaderOutputVertices,
+                      const bool transformFloatUniformToFP16)
 {
-    CollectVariablesTraverser collect(
-        attributes, outputVariables, uniforms, inputVaryings, outputVaryings, sharedVariables,
-        uniformBlocks, shaderStorageBlocks, userVariablePrefix, hashFunction, symbolTable,
-        shaderType, extensionBehavior, resources, tessControlShaderOutputVertices);
+    CollectVariablesTraverser collect(attributes, outputVariables, uniforms, inputVaryings,
+                                      outputVaryings, sharedVariables, uniformBlocks,
+                                      shaderStorageBlocks, userVariablePrefix, hashFunction,
+                                      symbolTable, shaderType, extensionBehavior, resources,
+                                      tessControlShaderOutputVertices, transformFloatUniformToFP16);
     root->traverse(&collect);
 }
 
