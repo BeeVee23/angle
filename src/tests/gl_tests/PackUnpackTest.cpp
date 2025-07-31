@@ -231,7 +231,8 @@ TEST_P(PackUnpackTest, PackUnpackUnormOverflow)
 TEST_P(PackUnpackTest, PackUnpackSnormOverflow)
 {
     // Expect the shader to clamp the input to [-1, 1]
-    compareBeforeAfter(mSNormProgram, 67000.0f, -67000.0f, 1.0f, -1.0f);
+    // mediump float data range is [2^-14, 2^14]
+    compareBeforeAfter(mSNormProgram, 16384.0f, -16384.0f, 1.0f, -1.0f);
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(PackUnpackTest);
