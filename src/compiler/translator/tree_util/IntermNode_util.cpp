@@ -327,6 +327,10 @@ const TVariable *DeclareInterfaceBlock(TIntermBlock *root,
     {
         interfaceBlockType->makeArray(arraySize);
     }
+    if (blockTypeName == "defaultUniforms")
+    {
+        interfaceBlockType->setDefaultUniform(true);
+    }
 
     TIntermDeclaration *interfaceBlockDecl = new TIntermDeclaration;
     TVariable *interfaceBlockVar =
