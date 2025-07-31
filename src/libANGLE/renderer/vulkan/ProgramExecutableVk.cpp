@@ -45,6 +45,7 @@ bool ValidateTransformedSpirV(vk::ErrorContext *context,
             context->getFeatures().varyingsRequireMatchingPrecisionInSpirv.enabled;
 
         angle::spirv::Blob transformed;
+        INFO() << "Yuxin Debug shaderType: " << shaderType;
         if (SpvTransformSpirvCode(options, variableInfoMap, spirvBlobs[shaderType], &transformed) !=
             angle::Result::Continue)
         {
@@ -1489,6 +1490,7 @@ angle::Result ProgramExecutableVk::initGraphicsShaderPrograms(
 
     for (gl::ShaderType shaderType : linkedShaderStages)
     {
+        INFO() << "Yuxin Debug initGraphicsShaderPrograms: shaderType: " << shaderType;
         ANGLE_TRY(initGraphicsShaderProgram(context, shaderType, shaderType == lastPreFragmentStage,
                                             isTransformFeedbackProgram, transformOptions,
                                             &programInfo, mVariableInfoMap));
@@ -2497,26 +2499,76 @@ angle::Result ProgramExecutableVk::resizeUniformBlockMemory(
 
 void ProgramExecutableVk::setUniform1fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT, &mDefaultUniformBlocks,
-               &mDefaultUniformBlocksDirty);
+    const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    if (linkedUniform.isTransformedFloat())
+    {
+        GLshort lowpv = static_cast<GLshort>(gl::float32ToFloat16(v[0]));
+        SetUniform(mExecutable, location, count, &lowpv, GL_FLOAT, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
+    else
+    {
+        SetUniform(mExecutable, location, count, v, GL_FLOAT, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
 }
 
 void ProgramExecutableVk::setUniform2fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC2, &mDefaultUniformBlocks,
-               &mDefaultUniformBlocksDirty);
+    const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    if (linkedUniform.isTransformedFloat())
+    {
+        GLshort lowpv[2] = {static_cast<GLshort>(gl::float32ToFloat16(v[0])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[1]))};
+        SetUniform(mExecutable, location, count, lowpv, GL_FLOAT_VEC2, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
+    else
+    {
+        SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC2, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
 }
 
 void ProgramExecutableVk::setUniform3fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC3, &mDefaultUniformBlocks,
-               &mDefaultUniformBlocksDirty);
+    const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    if (linkedUniform.isTransformedFloat())
+    {
+        GLshort lowpv[3] = {static_cast<GLshort>(gl::float32ToFloat16(v[0])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[1])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[2]))};
+        SetUniform(mExecutable, location, count, lowpv, GL_FLOAT_VEC3, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
+    else
+    {
+        SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC3, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
 }
 
 void ProgramExecutableVk::setUniform4fv(GLint location, GLsizei count, const GLfloat *v)
 {
-    SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
-               &mDefaultUniformBlocksDirty);
+    const gl::VariableLocation &locationInfo = mExecutable->getUniformLocations()[location];
+    const gl::LinkedUniform &linkedUniform   = mExecutable->getUniforms()[locationInfo.index];
+    if (linkedUniform.isTransformedFloat())
+    {
+        GLshort lowpv[4] = {static_cast<GLshort>(gl::float32ToFloat16(v[0])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[1])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[2])),
+                            static_cast<GLshort>(gl::float32ToFloat16(v[3]))};
+        SetUniform(mExecutable, location, count, lowpv, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
+    else
+    {
+        SetUniform(mExecutable, location, count, v, GL_FLOAT_VEC4, &mDefaultUniformBlocks,
+                   &mDefaultUniformBlocksDirty);
+    }
 }
 
 void ProgramExecutableVk::setUniform1iv(GLint location, GLsizei count, const GLint *v)
