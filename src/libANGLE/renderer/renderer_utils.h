@@ -245,25 +245,25 @@ class IncompleteTextureSet final : angle::NonCopyable
 
 // Helpers to set a matrix uniform value based on GLSL or HLSL semantics.
 // The return value indicate if the data was updated or not.
-template <int cols, int rows>
+template <int cols, int rows, typename T>
 struct SetFloatUniformMatrixGLSL
 {
     static void Run(unsigned int arrayElementOffset,
                     unsigned int elementCount,
                     GLsizei countIn,
                     GLboolean transpose,
-                    const GLfloat *value,
+                    const T *value,
                     uint8_t *targetData);
 };
 
-template <int cols, int rows>
+template <int cols, int rows, typename T>
 struct SetFloatUniformMatrixHLSL
 {
     static void Run(unsigned int arrayElementOffset,
                     unsigned int elementCount,
                     GLsizei countIn,
                     GLboolean transpose,
-                    const GLfloat *value,
+                    const T *value,
                     uint8_t *targetData);
 };
 
@@ -314,12 +314,12 @@ void SetUniform(const gl::ProgramExecutable *executable,
                 DefaultUniformBlockMap *defaultUniformBlocks,
                 gl::ShaderBitSet *defaultUniformBlocksDirty);
 
-template <int cols, int rows>
+template <int cols, int rows, typename T>
 void SetUniformMatrixfv(const gl::ProgramExecutable *executable,
                         GLint location,
                         GLsizei count,
                         GLboolean transpose,
-                        const GLfloat *value,
+                        const T *value,
                         DefaultUniformBlockMap *defaultUniformBlocks,
                         gl::ShaderBitSet *defaultUniformBlocksDirty);
 

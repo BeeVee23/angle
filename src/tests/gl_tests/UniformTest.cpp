@@ -2342,6 +2342,71 @@ void main() {
     glDeleteProgram(program);
 }
 
+// Test to help develop spirv fp16 transformation on matrix uniforms
+TEST_P(UniformTestES31, PackUniformFP16TestMatrix)
+{
+    setWindowWidth(1);
+    setWindowHeight(1);
+    constexpr char kFragShader[] = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+    uvec4 data[];
+};
+precision mediump float;
+uniform mat4 mat4Uniform;
+uniform highp mat4 highpMat4Uniform;
+
+
+out vec4 fragColor;
+
+void main() {
+  vec4 verifyMat4Uniform = vec4(1.0, 1.0, 1.0, 1.0) * mat4Uniform;
+  data[0] = floatBitsToUint(verifyMat4Uniform);
+
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+})";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+    GLint mat4UniformLocation = glGetUniformLocation(program, "mat4Uniform");
+    ASSERT_NE(mat4UniformLocation, -1);
+
+    GLfloat mat4UniformValue[16] = {1.0, 2.0,  3.0,  4.0,  5.0,  6.0,  7.0,  8.0,
+                                    9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0};
+    glUniformMatrix4fv(mat4UniformLocation, 1, GL_FALSE, mat4UniformValue);
+    constexpr GLint kBufferSize = 1 * 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    const EGLWindow *eglWindow = getEGLWindow();
+    EGLDisplay display         = eglWindow->getDisplay();
+    EGLSurface surface         = eglWindow->getSurface();
+    for (int i = 0; i < 16; ++i)
+    {
+        drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+        eglSwapBuffers(display, surface);
+    }
+
+    ASSERT_GL_NO_ERROR();
+
+    // void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    // ASSERT_GL_NO_ERROR();
+    // ASSERT(ptr);
+    // float *data = static_cast<float *>(ptr);
+    // ASSERT_EQ(data[0], 10);
+    // ASSERT_EQ(data[1], 26);
+    // ASSERT_EQ(data[2], 42);
+    // ASSERT_EQ(data[3], 58);
+    // glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    // glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    glDeleteProgram(program);
+}
+
 // Test that TCompiler::sortUniforms() does not break the shader code when there are multiple
 // uniforms of the same struct data type, and one of them is the struct specifier.
 TEST_P(UniformTestES31, UniformReorderDoesNotBreakStructUniforms)
