@@ -1505,6 +1505,10 @@ bool TCompiler::compile(const char *const shaderStrings[],
         if (compileOptions.objectCode)
         {
             PerformanceDiagnostics perfDiagnostics(&mDiagnostics);
+            INFO() << "Yuxin Debug translate shader stage: " << mShaderType << " to SPIRV";
+            TInfoSinkBase treeInfo;
+            OutputTree(root, treeInfo);
+            INFO() << "Yuxin Debug treeInfo: " << treeInfo.c_str();
             if (!translate(root, compileOptions, &perfDiagnostics))
             {
                 return false;
@@ -1709,7 +1713,8 @@ void TCompiler::collectVariables(TIntermBlock *root)
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,
                      mResources.UserVariableNamePrefix, mResources.HashFunction, &mSymbolTable,
-                     mShaderType, mExtensionBehavior, mResources, mTessControlShaderOutputVertices);
+                     mShaderType, mExtensionBehavior, mResources, mTessControlShaderOutputVertices,
+                     mCompileOptions.transformFloatUniformTo16Bits);
     collectInterfaceBlocks();
     mVariablesCollected = true;
 }
