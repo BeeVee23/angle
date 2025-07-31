@@ -147,6 +147,8 @@ class ErrorSet : angle::NonCopyable
     bool mContextLostForced;
     GraphicsResetStatus mResetStatus;
 
+    const bool mIsDebugContext;
+
     // The following are atomic and lockless as they are very frequently accessed.
     std::atomic_int mSkipValidation;
     std::atomic_int mContextLost;

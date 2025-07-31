@@ -172,7 +172,7 @@ class Debug : angle::NonCopyable
 
 namespace
 {
-ANGLE_INLINE bool PerfCounterBelowMaxRepeat(std::atomic<uint32_t> *counter, bool *isLastRepeat)
+ANGLE_INLINE bool MessageCounterBelowMaxRepeat(std::atomic<uint32_t> *counter, bool *isLastRepeat)
 {
     constexpr uint32_t kMaxPerfRepeat = 4;
     // Stop incrementing the counter after max value to avoid unnecessary cache effects
@@ -199,7 +199,7 @@ ANGLE_INLINE bool PerfCounterBelowMaxRepeat(std::atomic<uint32_t> *counter, bool
     {                                                                         \
         static std::atomic<uint32_t> sRepeatCount = 0;                        \
         bool isLastRepeat                         = false;                    \
-        if (PerfCounterBelowMaxRepeat(&sRepeatCount, &isLastRepeat))          \
+        if (MessageCounterBelowMaxRepeat(&sRepeatCount, &isLastRepeat))       \
         {                                                                     \
             char ANGLE_MESSAGE[200];                                          \
             snprintf(ANGLE_MESSAGE, sizeof(ANGLE_MESSAGE), __VA_ARGS__);      \
