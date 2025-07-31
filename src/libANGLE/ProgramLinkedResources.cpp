@@ -32,6 +32,21 @@ UsedUniform *FindUniform(std::vector<UsedUniform> &list, const std::string &name
     return nullptr;
 }
 
+void RemoveExistingUniform(std::vector<UsedUniform> &list, const std::string &name)
+{
+    for (auto it = list.begin(); it != list.end(); ++it)
+    {
+        if (it->name == name)
+        {
+            list.erase(it);
+            return;
+        }
+    }
+    // This function is called to remove an existing item from the list, reaching here means the
+    // item does not exist in the list, which should never happen.
+    UNIMPLEMENTED();
+}
+
 template <typename VarT>
 void SetActive(std::vector<VarT> *list,
                const std::string &name,
@@ -418,6 +433,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
         bool isImage                          = IsImageType(variable.type);
         bool isAtomicCounter                  = IsAtomicCounterType(variable.type);
         bool isFragmentInOut                  = variable.isFragmentInOut;
+        bool isTransformedFP16FloatUniform    = variable.isTransformedFP16FloatUniform;
         std::vector<UsedUniform> *uniformList = mUniforms;
         if (isSampler)
         {
@@ -448,6 +464,17 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
         }
 
         UsedUniform *existingUniform = FindUniform(*uniformList, fullNameWithArrayIndex);
+        if (existingUniform && !existingUniform->isTransformedFP16FloatUniform &&
+            isTransformedFP16FloatUniform)
+        {
+            // If the uniform with the same name was declared in earlier shader stage but not
+            // marked with isTransformedFP16FloatUniform, we should remove the uniform from the
+            // existing list, and re-insert the uniform to the list. This ensures that the frontend
+            // sees the uniform as a transformed  uniform, and will convert data from 32-bit to
+            // 16-bit before writing to the memory
+            existingUniform = nullptr;
+            RemoveExistingUniform(*uniformList, fullNameWithArrayIndex);
+        }
         if (existingUniform)
         {
             if (getBinding() != -1)
@@ -485,6 +512,7 @@ class FlattenUniformVisitor : public sh::VariableNameVisitor
             linkedUniform.id                  = variable.id;
             linkedUniform.imageUnitFormat     = variable.imageUnitFormat;
             linkedUniform.isFragmentInOut     = variable.isFragmentInOut;
+            linkedUniform.isTransformedFP16FloatUniform = variable.isTransformedFP16FloatUniform;
             if (variable.hasParentArrayIndex())
             {
                 linkedUniform.setParentArrayIndex(variable.parentArrayIndex());
