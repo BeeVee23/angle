@@ -74,6 +74,7 @@ void OutputTreeText(TInfoSinkBase &out, TIntermNode *node, const int depth)
 
     for (i = 0; i < depth; ++i)
         out << "  ";
+    out << node << " ";
 }
 
 //

@@ -128,6 +128,7 @@ struct LinkedUniform
     int getBufferIndex() const { return pod.bufferIndex; }
     int getLocation() const { return pod.location; }
     GLenum getImageUnitFormat() const { return pod.imageUnitFormat; }
+    bool isTransformedFloat() const { return pod.flagBits.isTransformedFloat; }
 
     ACTIVE_VARIABLE_COMMON_INTERFACES
 
@@ -166,7 +167,8 @@ struct LinkedUniform
                 uint8_t isArray : 1;
                 uint8_t blockIsRowMajorMatrix : 1;
                 uint8_t isBlock : 1;
-                uint8_t padding : 3;
+                uint8_t isTransformedFloat : 1;
+                uint8_t padding : 2;
             } flagBits;
             uint8_t flagBitsAsUByte;
         };
