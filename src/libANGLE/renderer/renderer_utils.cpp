@@ -262,35 +262,80 @@ constexpr inline int GetFlattenedIndex(int col, int row)
     }
 }
 
-template <typename T,
+template <typename targetType,
           bool IsSrcColumnMajor,
           int colsSrc,
           int rowsSrc,
           bool IsDstColumnMajor,
           int colsDst,
           int rowsDst>
-void ExpandMatrix(T *target, const GLfloat *value)
+void ExpandMatrix(targetType *target, const GLfloat *value, const bool isUniformTransformedToFP16)
 {
     static_assert(colsSrc <= colsDst && rowsSrc <= rowsDst, "Can only expand!");
-
     // Clamp the staging data's size to the last written value so that data packed just after this
     // matrix is not overwritten.
     constexpr int kDstFlatSize =
         GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(colsSrc - 1, rowsSrc - 1) + 1;
-    T staging[kDstFlatSize]    = {0};
 
-    for (int r = 0; r < rowsSrc; r++)
+    if (isUniformTransformedToFP16)
     {
-        for (int c = 0; c < colsSrc; c++)
+        GLushort staging[kDstFlatSize] = {0};
+        // Uniform Buffer Layout Rules: each row/col of the matrix must be aligned to 4 bytes *
+        // number of items in each row/col We need to copy row by row / col by col
+        if (IsDstColumnMajor)
         {
-            int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
-            int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(c, r);
+            constexpr int kDstColSize = rowsDst;
+            // Copy column by column
+            for (int c = 0; c < colsDst; c++)
+            {
+                for (int r = 0; r < rowsDst; r++)
+                {
+                    int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
+                    int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(c, r);
 
-            staging[dstIndex] = static_cast<T>(value[srcIndex]);
+                    staging[dstIndex] = gl::float32ToFloat16(value[srcIndex]);
+                    INFO() << "Yuxin Debug staging[dstIndex]: " << staging[dstIndex];
+                }
+                memcpy(target, staging + c * rowsDst, kDstColSize * sizeof(GLushort));
+                target += kDstColSize * sizeof(GLfloat);
+            }
+        }
+        else
+        {
+            constexpr int kDstRowSize = colsDst;
+            // Copy row by row
+            for (int r = 0; r < rowsDst; r++)
+            {
+                for (int c = 0; c < colsDst; c++)
+                {
+                    int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
+                    int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(c, r);
+
+                    staging[dstIndex] = gl::float32ToFloat16(value[srcIndex]);
+                    INFO() << "Yuxin Debug staging[dstIndex]: " << staging[dstIndex];
+                }
+                memcpy(target, staging + r * colsDst, kDstRowSize * sizeof(GLshort));
+                target += kDstRowSize * sizeof(GLfloat);
+            }
         }
     }
+    else
+    {
+        targetType staging[kDstFlatSize] = {0};
 
-    memcpy(target, staging, kDstFlatSize * sizeof(T));
+        for (int r = 0; r < rowsSrc; r++)
+        {
+            for (int c = 0; c < colsSrc; c++)
+            {
+                int srcIndex = GetFlattenedIndex<colsSrc, rowsSrc, IsSrcColumnMajor>(c, r);
+                int dstIndex = GetFlattenedIndex<colsDst, rowsDst, IsDstColumnMajor>(c, r);
+
+                staging[dstIndex] = static_cast<targetType>(value[srcIndex]);
+            }
+        }
+
+        memcpy(target, staging, kDstFlatSize * sizeof(targetType));
+    }
 }
 
 template <bool IsSrcColumMajor,
@@ -303,7 +348,8 @@ void SetFloatUniformMatrix(unsigned int arrayElementOffset,
                            unsigned int elementCount,
                            GLsizei countIn,
                            const GLfloat *value,
-                           uint8_t *targetData)
+                           uint8_t *targetData,
+                           const bool isUniformTransformedToFP16)
 {
     unsigned int count =
         std::min(elementCount - arrayElementOffset, static_cast<unsigned int>(countIn));
@@ -315,18 +361,19 @@ void SetFloatUniformMatrix(unsigned int arrayElementOffset,
     for (unsigned int i = 0; i < count; i++)
     {
         ExpandMatrix<GLfloat, IsSrcColumMajor, colsSrc, rowsSrc, IsDstColumnMajor, colsDst,
-                     rowsDst>(target, value);
+                     rowsDst>(target, value, isUniformTransformedToFP16);
 
         target += targetMatrixStride;
         value += colsSrc * rowsSrc;
     }
 }
 
+template <typename T>
 void SetFloatUniformMatrixFast(unsigned int arrayElementOffset,
                                unsigned int elementCount,
                                GLsizei countIn,
                                size_t matrixSize,
-                               const GLfloat *value,
+                               const T *value,
                                uint8_t *targetData)
 {
     const unsigned int count =
@@ -854,13 +901,15 @@ angle::Result IncompleteTextureSet::getIncompleteTexture(
     return angle::Result::Continue;
 }
 
-#define ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(api, cols, rows) \
-    template void SetFloatUniformMatrix##api<cols, rows>::Run(     \
-        unsigned int, unsigned int, GLsizei, GLboolean, const GLfloat *, uint8_t *)
+#define ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(api, cols, rows)                  \
+    template void SetFloatUniformMatrix##api<cols, rows>::Run(                      \
+        unsigned int, unsigned int, GLsizei, GLboolean, const GLfloat *, uint8_t *, \
+        const bool isUniformTransformedToFP16)
 
 ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 2, 2);
 ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 3, 3);
 ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 2, 3);
+ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 3, 2);
 ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 3, 2);
 ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 4, 2);
 ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(GLSL, 4, 3);
@@ -874,9 +923,10 @@ ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC(HLSL, 3, 4);
 
 #undef ANGLE_INSTANTIATE_SET_UNIFORM_MATRIX_FUNC
 
-#define ANGLE_SPECIALIZATION_ROWS_SET_UNIFORM_MATRIX_FUNC(api, cols, rows)                      \
-    template void SetFloatUniformMatrix##api<cols, 4>::Run(unsigned int, unsigned int, GLsizei, \
-                                                           GLboolean, const GLfloat *, uint8_t *)
+#define ANGLE_SPECIALIZATION_ROWS_SET_UNIFORM_MATRIX_FUNC(api, cols, rows)                        \
+    template void SetFloatUniformMatrix##api<cols, 4>::Run(unsigned int, unsigned int, GLsizei,   \
+                                                           GLboolean, const GLfloat *, uint8_t *, \
+                                                           bool isUniformTransformedToFP16)
 
 template <int cols>
 struct SetFloatUniformMatrixGLSL<cols, 4>
@@ -886,7 +936,8 @@ struct SetFloatUniformMatrixGLSL<cols, 4>
                     GLsizei countIn,
                     GLboolean transpose,
                     const GLfloat *value,
-                    uint8_t *targetData);
+                    uint8_t *targetData,
+                    bool isUniformTransformedToFP16);
 };
 
 ANGLE_SPECIALIZATION_ROWS_SET_UNIFORM_MATRIX_FUNC(GLSL, 2, 4);
@@ -895,9 +946,10 @@ ANGLE_SPECIALIZATION_ROWS_SET_UNIFORM_MATRIX_FUNC(GLSL, 4, 4);
 
 #undef ANGLE_SPECIALIZATION_ROWS_SET_UNIFORM_MATRIX_FUNC
 
-#define ANGLE_SPECIALIZATION_COLS_SET_UNIFORM_MATRIX_FUNC(api, cols, rows)                      \
-    template void SetFloatUniformMatrix##api<4, rows>::Run(unsigned int, unsigned int, GLsizei, \
-                                                           GLboolean, const GLfloat *, uint8_t *)
+#define ANGLE_SPECIALIZATION_COLS_SET_UNIFORM_MATRIX_FUNC(api, cols, rows)                        \
+    template void SetFloatUniformMatrix##api<4, rows>::Run(unsigned int, unsigned int, GLsizei,   \
+                                                           GLboolean, const GLfloat *, uint8_t *, \
+                                                           const bool isUniformTransformedToFP16)
 
 template <int rows>
 struct SetFloatUniformMatrixHLSL<4, rows>
@@ -907,7 +959,8 @@ struct SetFloatUniformMatrixHLSL<4, rows>
                     GLsizei countIn,
                     GLboolean transpose,
                     const GLfloat *value,
-                    uint8_t *targetData);
+                    uint8_t *targetData,
+                    bool isUniformTransformedToFP16 = false);
 };
 
 ANGLE_SPECIALIZATION_COLS_SET_UNIFORM_MATRIX_FUNC(HLSL, 4, 2);
@@ -922,22 +975,34 @@ void SetFloatUniformMatrixGLSL<cols, 4>::Run(unsigned int arrayElementOffset,
                                              GLsizei countIn,
                                              GLboolean transpose,
                                              const GLfloat *value,
-                                             uint8_t *targetData)
+                                             uint8_t *targetData,
+                                             const bool isUniformTransformedToFP16)
 {
     const bool isSrcColumnMajor = !transpose;
     if (isSrcColumnMajor)
     {
-        // Both src and dst matrixs are has same layout,
-        // a single memcpy updates all the matrices
-        constexpr size_t srcMatrixSize = sizeof(GLfloat) * cols * 4;
-        SetFloatUniformMatrixFast(arrayElementOffset, elementCount, countIn, srcMatrixSize, value,
-                                  targetData);
+        if (isUniformTransformedToFP16)
+        {
+            // fallback to general cases
+            SetFloatUniformMatrix<true, cols, 4, true, cols, 4>(arrayElementOffset, elementCount,
+                                                                countIn, value, targetData,
+                                                                isUniformTransformedToFP16);
+        }
+        else
+        {
+            // Both src and dst matrixs are has same layout,
+            // a single memcpy updates all the matrices
+            constexpr size_t srcMatrixSize = sizeof(GLfloat) * cols * 4;
+            SetFloatUniformMatrixFast<GLfloat>(arrayElementOffset, elementCount, countIn,
+                                               srcMatrixSize, value, targetData);
+        }
     }
     else
     {
         // fallback to general cases
         SetFloatUniformMatrix<false, cols, 4, true, cols, 4>(arrayElementOffset, elementCount,
-                                                             countIn, value, targetData);
+                                                             countIn, value, targetData,
+                                                             isUniformTransformedToFP16);
     }
 }
 
@@ -947,19 +1012,22 @@ void SetFloatUniformMatrixGLSL<cols, rows>::Run(unsigned int arrayElementOffset,
                                                 GLsizei countIn,
                                                 GLboolean transpose,
                                                 const GLfloat *value,
-                                                uint8_t *targetData)
+                                                uint8_t *targetData,
+                                                const bool isUniformTransformedToFP16)
 {
     const bool isSrcColumnMajor = !transpose;
     // GLSL expects matrix uniforms to be column-major, and each column is padded to 4 rows.
     if (isSrcColumnMajor)
     {
         SetFloatUniformMatrix<true, cols, rows, true, cols, 4>(arrayElementOffset, elementCount,
-                                                               countIn, value, targetData);
+                                                               countIn, value, targetData,
+                                                               isUniformTransformedToFP16);
     }
     else
     {
         SetFloatUniformMatrix<false, cols, rows, true, cols, 4>(arrayElementOffset, elementCount,
-                                                                countIn, value, targetData);
+                                                                countIn, value, targetData,
+                                                                isUniformTransformedToFP16);
     }
 }
 
@@ -969,7 +1037,8 @@ void SetFloatUniformMatrixHLSL<4, rows>::Run(unsigned int arrayElementOffset,
                                              GLsizei countIn,
                                              GLboolean transpose,
                                              const GLfloat *value,
-                                             uint8_t *targetData)
+                                             uint8_t *targetData,
+                                             const bool isUniformTransformedToFP16)
 {
     const bool isSrcColumnMajor = !transpose;
     if (!isSrcColumnMajor)
@@ -977,14 +1046,14 @@ void SetFloatUniformMatrixHLSL<4, rows>::Run(unsigned int arrayElementOffset,
         // Both src and dst matrixs are has same layout,
         // a single memcpy updates all the matrices
         constexpr size_t srcMatrixSize = sizeof(GLfloat) * 4 * rows;
-        SetFloatUniformMatrixFast(arrayElementOffset, elementCount, countIn, srcMatrixSize, value,
-                                  targetData);
+        SetFloatUniformMatrixFast<GLfloat>(arrayElementOffset, elementCount, countIn, srcMatrixSize,
+                                           value, targetData);
     }
     else
     {
         // fallback to general cases
         SetFloatUniformMatrix<true, 4, rows, false, 4, rows>(arrayElementOffset, elementCount,
-                                                             countIn, value, targetData);
+                                                             countIn, value, targetData, false);
     }
 }
 
@@ -994,7 +1063,8 @@ void SetFloatUniformMatrixHLSL<cols, rows>::Run(unsigned int arrayElementOffset,
                                                 GLsizei countIn,
                                                 GLboolean transpose,
                                                 const GLfloat *value,
-                                                uint8_t *targetData)
+                                                uint8_t *targetData,
+                                                const bool isUniformTransformedToFP16)
 {
     const bool isSrcColumnMajor = !transpose;
     // Internally store matrices as row-major to accomodate HLSL matrix indexing.  Each row is
@@ -1002,12 +1072,12 @@ void SetFloatUniformMatrixHLSL<cols, rows>::Run(unsigned int arrayElementOffset,
     if (!isSrcColumnMajor)
     {
         SetFloatUniformMatrix<false, cols, rows, false, 4, rows>(arrayElementOffset, elementCount,
-                                                                 countIn, value, targetData);
+                                                                 countIn, value, targetData, false);
     }
     else
     {
         SetFloatUniformMatrix<true, cols, rows, false, 4, rows>(arrayElementOffset, elementCount,
-                                                                countIn, value, targetData);
+                                                                countIn, value, targetData, false);
     }
 }
 
@@ -1219,6 +1289,13 @@ template void SetUniform<GLfloat>(const gl::ProgramExecutable *executable,
                                   GLenum entryPointType,
                                   DefaultUniformBlockMap *defaultUniformBlocks,
                                   gl::ShaderBitSet *defaultUniformBlocksDirty);
+template void SetUniform<GLshort>(const gl::ProgramExecutable *executable,
+                                  GLint location,
+                                  GLsizei count,
+                                  const GLshort *v,
+                                  GLenum entryPointType,
+                                  DefaultUniformBlockMap *defaultUniformBlocks,
+                                  gl::ShaderBitSet *defaultUniformBlocksDirty);
 
 template <int cols, int rows>
 void SetUniformMatrixfv(const gl::ProgramExecutable *executable,
@@ -1245,7 +1322,8 @@ void SetUniformMatrixfv(const gl::ProgramExecutable *executable,
 
         SetFloatUniformMatrixGLSL<cols, rows>::Run(
             locationInfo.arrayIndex, linkedUniform.getBasicTypeElementCount(), count, transpose,
-            value, uniformBlock.uniformData.data() + layoutInfo.offset);
+            value, uniformBlock.uniformData.data() + layoutInfo.offset,
+            linkedUniform.isTransformedFloat());
 
         defaultUniformBlocksDirty->set(shaderType);
     }

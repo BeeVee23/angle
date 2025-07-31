@@ -253,7 +253,8 @@ struct SetFloatUniformMatrixGLSL
                     GLsizei countIn,
                     GLboolean transpose,
                     const GLfloat *value,
-                    uint8_t *targetData);
+                    uint8_t *targetData,
+                    bool isUniformTransformedToFP16);
 };
 
 template <int cols, int rows>
@@ -264,7 +265,8 @@ struct SetFloatUniformMatrixHLSL
                     GLsizei countIn,
                     GLboolean transpose,
                     const GLfloat *value,
-                    uint8_t *targetData);
+                    uint8_t *targetData,
+                    bool isUniformTransformedToFP16 = false);
 };
 
 // Helper method to de-tranpose a matrix uniform for an API query.
