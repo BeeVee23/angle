@@ -36,7 +36,9 @@ class SpirvTypeSpec
     // their fields or basic types.  When extracting fields, array elements, columns or basic types
     // from a type, the following helpers are used to remove any ineffective (and thus incorrect)
     // specialization.
-    void inferDefaults(const TType &type, TCompiler *compiler);
+    void inferDefaults(const TType &type,
+                       TCompiler *compiler,
+                       const bool &transformFloatUniformToFP16);
     void onArrayElementSelection(bool isElementTypeBlock, bool isElementTypeArray);
     void onBlockFieldSelection(const TType &fieldType);
     void onMatrixColumnSelection();
@@ -72,6 +74,8 @@ class SpirvTypeSpec
     // it.  This is not recursively applied, and since each I/O block has a unique type, this
     // doesn't actually result in duplicated types even if it's specializing the type.
     bool isPatchIOBlock = false;
+
+    bool isRelaxedPrecisionFloat = false;
 };
 
 struct SpirvType
@@ -341,6 +345,11 @@ class SPIRVBuilder : angle::NonCopyable
     spirv::Blob *getSpirvFunctionTypeDecls() { return &mSpirvFunctionTypeDecls; }
     spirv::Blob *getSpirvVariableDecls() { return &mSpirvVariableDecls; }
     spirv::Blob *getSpirvFunctions() { return &mSpirvFunctions; }
+    bool isCurrentFunctionBlocksValid()
+    {
+        return !mSpirvCurrentFunctionBlocks.empty() &&
+               !mSpirvCurrentFunctionBlocks.back().isTerminated;
+    }
     spirv::Blob *getSpirvCurrentFunctionBlock()
     {
         ASSERT(!mSpirvCurrentFunctionBlocks.empty() &&

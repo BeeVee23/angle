@@ -127,7 +127,8 @@ class TType
           mStructure(nullptr),
           mIsStructSpecifier(false),
           mInterfaceBlockFieldIndex(0),
-          mMangledName(mangledName)
+          mMangledName(mangledName),
+          mIsDefaultUniform(false)
     {}
 
     constexpr TType(TType &&t)
@@ -147,7 +148,8 @@ class TType
           mStructure(t.mStructure),
           mIsStructSpecifier(t.mIsStructSpecifier),
           mInterfaceBlockFieldIndex(0),
-          mMangledName(t.mMangledName)
+          mMangledName(t.mMangledName),
+          mIsDefaultUniform(t.mIsDefaultUniform)
     {
         t.mArraySizesStorage = nullptr;
     }
@@ -363,6 +365,8 @@ class TType
     bool isSamplerVideoWEBGL() const { return type == EbtSamplerVideoWEBGL; }
     bool isImage() const { return IsImage(type); }
     bool isPixelLocal() const { return IsPixelLocal(type); }
+    bool isDefaultUniform() const { return mIsDefaultUniform; }
+    void setDefaultUniform(const bool &isDefaultUniform) { mIsDefaultUniform = isDefaultUniform; }
 
   private:
     constexpr void invalidateMangledName() { mMangledName = nullptr; }
@@ -409,6 +413,8 @@ class TType
     size_t mInterfaceBlockFieldIndex;
 
     mutable const char *mMangledName;
+
+    bool mIsDefaultUniform;
 };
 
 // TTypeSpecifierNonArray stores all of the necessary fields for type_specifier_nonarray from the

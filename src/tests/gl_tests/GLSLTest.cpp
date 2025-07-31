@@ -2966,6 +2966,28 @@ TEST_P(GLSLTest, VerifyMaxFragmentUniformVectors)
     CompileGLSLWithUniformsAndSamplers(0, maxUniforms, 0, 0, true);
 }
 
+// Test to help develop fp16 in spirv
+TEST_P(GLSLTest, MediumpUniformVectorTransformedToFP16)
+{
+    constexpr char kFS[] = R"(
+precision mediump float;
+uniform vec4 v0;
+void main()
+{
+  gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+  gl_FragColor += v0;
+})";
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    glUseProgram(program);
+    GLint uniformV0Location = glGetUniformLocation(program, "v0");
+    ASSERT_NE(uniformV0Location, -1);
+    std::vector<GLfloat> v0UniformData = {1.0f, 0.0f, 0.0f, 1.0f};
+    glUniform4fv(uniformV0Location, 1, v0UniformData.data());
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+}
+
 // Tests that the maximum uniforms count returned from querying GL_MAX_FRAGMENT_UNIFORM_VECTORS
 // can actually be used along with the maximum number of texture samplers.
 TEST_P(GLSLTest, VerifyMaxFragmentUniformVectorsWithSamplers)
@@ -11943,7 +11965,7 @@ void main()
 TEST_P(GLSLTest_ES3, RowMajorMatrix_ReadMat4Test)
 {
     constexpr char kFS[] = R"(#version 300 es
-precision highp float;
+precision mediump float;
 out vec4 outColor;
 
 layout(std140, row_major) uniform Ubo
@@ -16189,6 +16211,24 @@ void main()
     GLuint shader = CompileShader(GL_FRAGMENT_SHADER, kFS);
     EXPECT_NE(0u, shader);
     glDeleteShader(shader);
+
+    // ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    // glUseProgram(program);
+    //
+    // GLint uloc = glGetUniformLocation(program, "umat2");
+    // ASSERT_NE(uloc, -1);
+    // GLfloat mat2UniformValue[4]      = {1.0, 1.0,  1.0,  1.0};
+    // glUniformMatrix4fv(uloc, 1, GL_FALSE, mat2UniformValue);
+    //
+    // const EGLWindow* eglWindow = getEGLWindow();
+    // EGLDisplay display = eglWindow->getDisplay();
+    // EGLSurface surface = eglWindow->getSurface();
+    //
+    // for (size_t i = 0; i < 10; ++i)
+    // {
+    //     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    //     eglSwapBuffers(display, surface);
+    // }
 }
 
 // Test constructing matrix from vectors

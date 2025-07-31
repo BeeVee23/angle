@@ -38,6 +38,7 @@ namespace sh
 {
 namespace
 {
+
 // A struct to hold either SPIR-V ids or literal constants.   If id is not valid, a literal is
 // assumed.
 struct SpirvIdOrLiteral
@@ -231,7 +232,10 @@ class OutputSPIRVTraverser : public TIntermTraverser
     spirv::IdRef accessChainLoad(NodeData *data,
                                  const TType &valueType,
                                  spirv::IdRef *resultTypeIdOut);
-    void accessChainStore(NodeData *data, spirv::IdRef value, const TType &valueType);
+    void accessChainStore(NodeData *data,
+                          spirv::IdRef value,
+                          const TType &leftValueType,
+                          const TType &rightValueType);
 
     // Access chain helpers.
     void makeAccessChainIdList(NodeData *data, spirv::IdRefList *idsOut);
@@ -319,6 +323,11 @@ class OutputSPIRVTraverser : public TIntermTraverser
                                const TType &valueType,
                                const TType &expectedType,
                                spirv::IdRef *resultTypeIdOut);
+    spirv::IdRef castFloatType(spirv::IdRef value,
+                               const TType &valueType,
+                               const bool currentIsRelaxedPrecision,
+                               const bool expectedIsRelaxedPrecision,
+                               spirv::IdRef *resultTypeIdOut);
     spirv::IdRef cast(spirv::IdRef value,
                       const TType &valueType,
                       const SpirvTypeSpec &valueTypeSpec,
@@ -368,6 +377,8 @@ class OutputSPIRVTraverser : public TIntermTraverser
     void markVertexOutputOnShaderEnd();
     void markVertexOutputOnEmitVertex();
 
+    // void emitDebugComment(Visit visit, const std::string &comment);
+
     TCompiler *mCompiler;
     ANGLE_MAYBE_UNUSED_PRIVATE_FIELD const ShCompileOptions &mCompileOptions;
 
@@ -398,6 +409,31 @@ class OutputSPIRVTraverser : public TIntermTraverser
     // What is the id of the current function being generated.
     spirv::IdRef mCurrentFunctionId;
 };
+
+// void OutputSPIRVTraverser::emitDebugComment(Visit visit, const std::string &comment)
+// {
+//     if (mBuilder.isCurrentFunctionBlocksValid())
+//     {
+//         spirv::Blob* blob = mBuilder.getSpirvCurrentFunctionBlock();
+//         // OpString needs an ID, but it's just for the string itself.
+//         spirv::IdRef stringId = mBuilder.getNewId({});
+//         if (visit == PreVisit)
+//         {
+//             std::string debugMessage = "Yuxin Debug PreVisit: " + comment;
+//             spirv::WriteString(blob, stringId, debugMessage.c_str());
+//         }
+//         if (visit == InVisit)
+//         {
+//             std::string debugMessage = "Yuxin Debug InVisit: " + comment;
+//             spirv::WriteString(blob, stringId, debugMessage.c_str());
+//         }
+//         if (visit == PostVisit)
+//         {
+//             std::string debugMessage = "Yuxin Debug PostVisit: " + comment;
+//             spirv::WriteString(blob, stringId, debugMessage.c_str());
+//         }
+//     }
+// }
 
 spv::StorageClass GetStorageClass(const ShCompileOptions &compileOptions,
                                   const TType &type,
@@ -1008,10 +1044,32 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
                 data->accessChain.storageClass = spv::StorageClassFunction;
 
                 // Load from the temp variable.
+                bool castFloatNeeded         = false;
+                SpirvType valueSpirvType     = mBuilder.getSpirvType(valueType, {});
+                const spirv::IdRef spirvType = mBuilder.getTypeData(valueType, {}).id;
+                if (data->accessChain.typeSpec.isRelaxedPrecisionFloat !=
+                    valueSpirvType.typeSpec.isRelaxedPrecisionFloat)
+                {
+                    // This means we need to cast between 16-bit float and 32-bit float
+                    data->accessChain.preSwizzleTypeId = spirvType;
+                    castFloatNeeded                    = true;
+                }
+
                 const spirv::IdRef accessChainId = accessChainCollapse(data);
                 loadResult                       = mBuilder.getNewId(decorations);
                 spirv::WriteLoad(mBuilder.getSpirvCurrentFunctionBlock(),
                                  accessChain.preSwizzleTypeId, loadResult, accessChainId, nullptr);
+                if (castFloatNeeded)
+                {
+                    valueSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                        data->accessChain.typeSpec.isRelaxedPrecisionFloat;
+
+                    const spirv::IdRef castTypeId =
+                        mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
+                    const spirv::IdRef castValue = mBuilder.getNewId(decorations);
+                    spirv::WriteFConvert(mBuilder.getSpirvCurrentFunctionBlock(), castTypeId,
+                                         castValue, loadResult);
+                }
             }
         }
     }
@@ -1060,9 +1118,10 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
     return castResult;
 }
 
-void OutputSPIRVTraverser::accessChainStore(NodeData *data,
-                                            spirv::IdRef value,
-                                            const TType &valueType)
+void OutputSPIRVTraverser::accessChainStore(NodeData *data,              // left data
+                                            spirv::IdRef value,          // right value Id
+                                            const TType &leftValueType,  // left type
+                                            const TType &rightValueType)
 {
     // Storing through the access chain can generate different instructions based on whether the
     // there's a swizzle.
@@ -1084,7 +1143,12 @@ void OutputSPIRVTraverser::accessChainStore(NodeData *data,
     // Store through the access chain.  The values are always cast to the default SPIR-V type
     // variant when loaded from memory and operated on as such.  When storing, we need to cast the
     // result to the variant specified by the access chain.
-    value = cast(value, valueType, {}, accessChain.typeSpec, nullptr);
+    value = cast(value, leftValueType, {}, accessChain.typeSpec, nullptr);
+
+    // Cast the float between 16-bit and 32-bit if necessary
+    SpirvType rightSpirvType = mBuilder.getSpirvType(rightValueType, {});
+    value = castFloatType(value, leftValueType, rightSpirvType.typeSpec.isRelaxedPrecisionFloat,
+                          accessChain.typeSpec.isRelaxedPrecisionFloat, nullptr);
 
     if (!accessChain.swizzles.empty())
     {
@@ -1982,6 +2046,16 @@ void OutputSPIRVTraverser::extractComponents(TIntermAggregate *node,
         componentType.toComponentType();
         const spirv::IdRef componentTypeId = mBuilder.getTypeData(componentType, {}).id;
 
+        // SpirvType expectedSpirvType  = mBuilder.getSpirvType(expectedType, {});
+        // SpirvType componentSpirvType = mBuilder.getSpirvType(componentType, {});
+        // if (expectedSpirvType.typeSpec.isRelaxedPrecisionFloat !=
+        //     componentSpirvType.typeSpec.isRelaxedPrecisionFloat)
+        // {
+        //     componentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+        //         expectedSpirvType.typeSpec.isRelaxedPrecisionFloat;
+        // }
+        // spirv::IdRef componentTypeId = mBuilder.getSpirvTypeData(componentSpirvType, nullptr).id;
+
         // For matrix parameters, take components out of the matrix one by one in column-major
         // order.  No cast is done here; it would only be required for vector constructors with
         // matrix parameters, in which case the resulting vector is cast in the end.
@@ -2190,7 +2264,7 @@ spirv::IdRef OutputSPIRVTraverser::createFunctionCall(TIntermAggregate *node,
         nodeDataInitLValue(&tempVarData, tempVarIds[paramIndex], tempVarTypeIds[paramIndex],
                            spv::StorageClassFunction, {});
         const spirv::IdRef tempVarValue = accessChainLoad(&tempVarData, argType, nullptr);
-        accessChainStore(&param, tempVarValue, function->getParam(paramIndex)->getType());
+        accessChainStore(&param, tempVarValue, function->getParam(paramIndex)->getType(), argType);
     }
 
     return result;
@@ -2917,6 +2991,11 @@ spirv::IdRef OutputSPIRVTraverser::visitOperator(TIntermOperator *node, spirv::I
     spirv::IdRefList parameterTypeIds;
     spirv::IdRefList parameters = loadAllParams(node, lvalueCount, &parameterTypeIds);
 
+    // if (resultTypeId != parameterTypeIds[0])
+    // {
+    //     resultTypeId = parameterTypeIds[0];
+    // }
+
     if (isIncrementOrDecrement)
     {
         // ++ and -- are implemented with binary add and subtract, so add an implicit parameter with
@@ -3089,7 +3168,7 @@ spirv::IdRef OutputSPIRVTraverser::visitOperator(TIntermOperator *node, spirv::I
     // If it's an assignment, store the calculated value.
     if (IsAssignment(node->getOp()))
     {
-        accessChainStore(&mNodeData[mNodeData.size() - childCount], builtInResult,
+        accessChainStore(&mNodeData[mNodeData.size() - childCount], builtInResult, firstOperandType,
                          firstOperandType);
     }
 
@@ -4146,6 +4225,82 @@ spirv::IdRef OutputSPIRVTraverser::createInterpolate(TIntermOperator *node,
     return result;
 }
 
+spirv::IdRef OutputSPIRVTraverser::castFloatType(spirv::IdRef value,
+                                                 const TType &valueType,
+                                                 const bool currentIsRelaxedPrecision,
+                                                 const bool expectedIsRelaxedPrecision,
+                                                 spirv::IdRef *resultTypeIdOut)
+{
+    ASSERT(valueType.getBasicType() == EbtFloat);
+    if (currentIsRelaxedPrecision == expectedIsRelaxedPrecision)
+    {
+        return value;
+    }
+    SpirvType valueSpirvType = mBuilder.getSpirvType(valueType, {});
+    spirv::IdRef castTypeId;  // default to invalid
+    spirv::IdRef castValue;   // default fo invalid
+    // OpFConvert only works for scalar or vector data types
+    // If it is matrix type, we need to first extract each row, convert each row, and composite a
+    // new matrix
+    if (valueType.isMatrix())
+    {
+        const size_t matrixColCount = valueType.getCols();
+        spirv::IdRefList convertedMatrixColId;
+        for (size_t i = 0; i < matrixColCount; ++i)
+        {
+            // First extract each vector from the matrix
+            TType matrixColumnType = valueType;
+            matrixColumnType.toMatrixColumnType();
+            SpirvType valueVectorComponentSpirvType = mBuilder.getSpirvType(matrixColumnType, {});
+            valueVectorComponentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                currentIsRelaxedPrecision;
+            const spirv::IdRef vectorTypeId =
+                mBuilder.getSpirvTypeData(valueVectorComponentSpirvType, nullptr).id;
+            const spirv::IdRef compositeExtractId =
+                mBuilder.getNewId(mBuilder.getDecorations(valueType));
+            spirv::WriteCompositeExtract(mBuilder.getSpirvCurrentFunctionBlock(), vectorTypeId,
+                                         compositeExtractId, value,
+                                         {spirv::LiteralInteger(static_cast<uint32_t>(i))});
+            // Then convert each row
+            valueVectorComponentSpirvType.typeSpec.isRelaxedPrecisionFloat =
+                expectedIsRelaxedPrecision;
+            const spirv::IdRef transformedVectorTypeId =
+                mBuilder.getSpirvTypeData(valueVectorComponentSpirvType, nullptr).id;
+            TType transformedComponentType = valueType;
+            transformedComponentType.setPrecision(expectedIsRelaxedPrecision ? EbpMedium : EbpHigh);
+            const spirv::IdRef transformedCompositeExtractId =
+                mBuilder.getNewId(mBuilder.getDecorations(transformedComponentType));
+            spirv::WriteFConvert(mBuilder.getSpirvCurrentFunctionBlock(), transformedVectorTypeId,
+                                 transformedCompositeExtractId, compositeExtractId);
+            convertedMatrixColId.push_back(transformedCompositeExtractId);
+        }
+
+        // Finaly construct the new matrix
+        valueSpirvType.typeSpec.isRelaxedPrecisionFloat = expectedIsRelaxedPrecision;
+        castTypeId            = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
+        TType transformedType = valueType;
+        transformedType.setPrecision(expectedIsRelaxedPrecision ? EbpMedium : EbpHigh);
+        castValue = mBuilder.getNewId(mBuilder.getDecorations(transformedType));
+        spirv::WriteCompositeConstruct(mBuilder.getSpirvCurrentFunctionBlock(), castTypeId,
+                                       castValue, convertedMatrixColId);
+    }
+    else
+    {
+        valueSpirvType.typeSpec.isRelaxedPrecisionFloat = expectedIsRelaxedPrecision;
+
+        castTypeId = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
+        castValue  = mBuilder.getNewId(mBuilder.getDecorations(valueType));
+        spirv::WriteFConvert(mBuilder.getSpirvCurrentFunctionBlock(), castTypeId, castValue, value);
+    }
+
+    if (resultTypeIdOut)
+    {
+        *resultTypeIdOut = castTypeId;
+    }
+
+    return castValue;
+}
+
 spirv::IdRef OutputSPIRVTraverser::castBasicType(spirv::IdRef value,
                                                  const TType &valueType,
                                                  const TType &expectedType,
@@ -4161,8 +4316,13 @@ spirv::IdRef OutputSPIRVTraverser::castBasicType(spirv::IdRef value,
     ASSERT(!valueType.isMatrix() || expectedBasicType == EbtFloat);
 
     SpirvType valueSpirvType                            = mBuilder.getSpirvType(valueType, {});
+    SpirvType expectedValueSpirvType                    = mBuilder.getSpirvType(expectedType, {});
     valueSpirvType.type                                 = expectedBasicType;
     valueSpirvType.typeSpec.isOrHasBoolInInterfaceBlock = false;
+    // needed for AggregateNode: uint(gl_FragCoord.x)
+    valueSpirvType.typeSpec.isRelaxedPrecisionFloat =
+        expectedValueSpirvType.typeSpec.isRelaxedPrecisionFloat;
+
     const spirv::IdRef castTypeId = mBuilder.getSpirvTypeData(valueSpirvType, nullptr).id;
 
     const spirv::IdRef castValue = mBuilder.getNewId(mBuilder.getDecorations(expectedType));
@@ -4284,6 +4444,8 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
         valueTypeSpec.isRowMajorQualifiedBlock == expectedTypeSpec.isRowMajorQualifiedBlock &&
         valueTypeSpec.isRowMajorQualifiedArray == expectedTypeSpec.isRowMajorQualifiedArray &&
         valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock &&
+        // valueTypeSpec.isPatchIOBlock == expectedTypeSpec.isPatchIOBlock &&
+        // valueTypeSpec.isRelaxedPrecisionFloat == expectedTypeSpec.isRelaxedPrecisionFloat)
         valueTypeSpec.isPatchIOBlock == expectedTypeSpec.isPatchIOBlock)
     {
         return value;
@@ -4296,10 +4458,16 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
     //
     // If SPIR-V 1.4 is available, use OpCopyLogical if possible.  OpCopyLogical works on arrays and
     // structs, and only if the types are logically the same.  This means that arrays and structs
-    // can be copied with this instruction despite their SpirvTypeSpec being different.  The only
-    // exception is if there is a mismatch in the isOrHasBoolInInterfaceBlock type specialization
+    // can be copied with this instruction despite their SpirvTypeSpec being different.
+    // The only exceptions are:
+    // 1) If there is a mismatch in the isOrHasBoolInInterfaceBlock type specialization
     // as it actually changes the type of the struct members.
+    // 2) If there is a mismatch in the isRelaxedPrecisionFloat type specialization as it changes
+    // the type of the struct member between 16-bit and 32-bit.
     if (mCompileOptions.emitSPIRV14 && (valueType.isArray() || valueType.getStruct() != nullptr) &&
+        // valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock
+        // &&
+        // valueTypeSpec.isRelaxedPrecisionFloat == expectedTypeSpec.isRelaxedPrecisionFloat)
         valueTypeSpec.isOrHasBoolInInterfaceBlock == expectedTypeSpec.isOrHasBoolInInterfaceBlock)
     {
         const spirv::IdRef expectedTypeId =
@@ -4388,24 +4556,34 @@ spirv::IdRef OutputSPIRVTraverser::cast(spirv::IdRef value,
     else
     {
         // Bool types in interface blocks are emulated with uint.  bool<->uint cast is done here.
+        // ASSERT(valueType.getBasicType() == EbtBool || valueType.getBasicType() == EbtFloat);
         ASSERT(valueType.getBasicType() == EbtBool);
-        ASSERT(valueTypeSpec.isOrHasBoolInInterfaceBlock ||
-               expectedTypeSpec.isOrHasBoolInInterfaceBlock);
-
-        TType emulatedValueType(valueType);
-        emulatedValueType.setBasicType(EbtUInt);
-        emulatedValueType.setPrecise(EbpLow);
-
-        // If value is loaded as uint, it needs to change to bool.  If it's bool, it needs to change
-        // to uint before storage.
-        if (valueTypeSpec.isOrHasBoolInInterfaceBlock)
+        if (valueType.getBasicType() == EbtBool)
         {
-            return castBasicType(value, emulatedValueType, valueType, resultTypeIdOut);
+            ASSERT(valueTypeSpec.isOrHasBoolInInterfaceBlock ||
+                   expectedTypeSpec.isOrHasBoolInInterfaceBlock);
+            TType emulatedValueType(valueType);
+            emulatedValueType.setBasicType(EbtUInt);
+            emulatedValueType.setPrecise(EbpLow);
+
+            // If value is loaded as uint, it needs to change to bool.  If it's bool, it needs to
+            // change to uint before storage.
+            if (valueTypeSpec.isOrHasBoolInInterfaceBlock)
+            {
+                return castBasicType(value, emulatedValueType, valueType, resultTypeIdOut);
+            }
+            else
+            {
+                return castBasicType(value, valueType, emulatedValueType, resultTypeIdOut);
+            }
         }
-        else
-        {
-            return castBasicType(value, valueType, emulatedValueType, resultTypeIdOut);
-        }
+        // else
+        // {
+        //     ASSERT(valueTypeSpec.isRelaxedPrecisionFloat ||
+        //            expectedTypeSpec.isRelaxedPrecisionFloat);
+        //     return castFloatType(value, valueType, valueTypeSpec.isRelaxedPrecisionFloat,
+        //                          expectedTypeSpec.isRelaxedPrecisionFloat, resultTypeIdOut);
+        // }
     }
 
     // Construct the value with the expected type from its cast constituents.
@@ -4743,11 +4921,14 @@ void OutputSPIRVTraverser::storeBuiltInStructOutputInParamHelper(NodeData *data,
     spirv::WriteCompositeExtract(mBuilder.getSpirvCurrentFunctionBlock(), fieldTypeId, fieldValueId,
                                  structValue, {spirv::LiteralInteger(fieldIndex)});
 
-    accessChainStore(data, fieldValueId, param->getType());
+    accessChainStore(data, fieldValueId, param->getType(), param->getType());
 }
 
 void OutputSPIRVTraverser::visitSymbol(TIntermSymbol *node)
 {
+    // std::string comment = "visitSymbol, " + std::string(node->variable().name().data());
+    // emitDebugComment(PreVisit, comment);
+
     // No-op visits to symbols that are being declared.  They are handled in visitDeclaration.
     if (mIsSymbolBeingDeclared)
     {
@@ -4780,7 +4961,7 @@ void OutputSPIRVTraverser::visitSymbol(TIntermSymbol *node)
     // They are needed to determine the derived type in an access chain, but are not promoted in
     // intermediate nodes' TTypes.
     SpirvTypeSpec typeSpec;
-    typeSpec.inferDefaults(type, mCompiler);
+    typeSpec.inferDefaults(type, mCompiler, mCompileOptions.transformFloatUniformTo16Bits);
 
     const spirv::IdRef typeId = mBuilder.getTypeData(type, typeSpec).id;
 
@@ -4824,6 +5005,8 @@ void OutputSPIRVTraverser::visitSymbol(TIntermSymbol *node)
 
 void OutputSPIRVTraverser::visitConstantUnion(TIntermConstantUnion *node)
 {
+    // std::string comment = "visitConstantUnion";
+    // emitDebugComment(PreVisit, comment);
     mNodeData.emplace_back();
 
     const TType &type = node->getType();
@@ -4868,6 +5051,20 @@ void OutputSPIRVTraverser::visitConstantUnion(TIntermConstantUnion *node)
         }
     }
 
+    // if (parent->getAsBinaryNode())
+    // {
+    //     TIntermBinary *parentBinary = parent->getAsBinaryNode();
+    //     if (childIndex == 1)
+    //     {
+    //         const TType &leftChildType         = parentBinary->getLeft()->getType();
+    //         const spirv::IdRef leftChildTypeId = mBuilder.getTypeData(leftChildType, {}).id;
+    //         if (leftChildTypeId != typeId)
+    //         {
+    //             typeId = leftChildTypeId;
+    //         }
+    //     }
+    // }
+
     const spirv::IdRef constId = createConstant(
         type, typeId, expectedBasicType, node->getConstantValue(), node->isConstantNullValue());
 
@@ -4876,6 +5073,8 @@ void OutputSPIRVTraverser::visitConstantUnion(TIntermConstantUnion *node)
 
 bool OutputSPIRVTraverser::visitSwizzle(Visit visit, TIntermSwizzle *node)
 {
+    // std::string comment = "visitSwizzle";
+    // emitDebugComment(visit, comment);
     // Constants are expected to be folded.
     ASSERT(!node->hasConstantValue());
 
@@ -4907,6 +5106,11 @@ bool OutputSPIRVTraverser::visitSwizzle(Visit visit, TIntermSwizzle *node)
 
     accessChainOnPush(&mNodeData.back(), vectorType, 0);
 
+    // SpirvType swizzleNodeSpirvType = mBuilder.getSpirvType(node->getType(), {});
+    // swizzleNodeSpirvType.typeSpec.isRelaxedPrecisionFloat =
+    // mNodeData.back().accessChain.typeSpec.isRelaxedPrecisionFloat; const spirv::IdRef typeId =
+    // mBuilder.getSpirvTypeData(swizzleNodeSpirvType, nullptr).id;
+
     const spirv::IdRef typeId =
         mBuilder.getTypeData(node->getType(), mNodeData.back().accessChain.typeSpec).id;
 
@@ -4919,6 +5123,10 @@ bool OutputSPIRVTraverser::visitBinary(Visit visit, TIntermBinary *node)
 {
     // Constants are expected to be folded.
     ASSERT(!node->hasConstantValue());
+
+    // std::string comment = "visitBinary, left type: " +
+    // std::to_string(node->getLeft()->getBasicType()) + " right type: " +
+    // std::to_string(node->getRight()->getBasicType()); emitDebugComment(visit, comment);
 
     if (visit == PreVisit)
     {
@@ -5038,7 +5246,8 @@ bool OutputSPIRVTraverser::visitBinary(Visit visit, TIntermBinary *node)
 
             // Store into the access chain.  Since the result of the (a = b) expression is b, change
             // the access chain to an unindexed rvalue which is |rightValue|.
-            accessChainStore(&mNodeData.back(), rightValue, node->getLeft()->getType());
+            accessChainStore(&mNodeData.back(), rightValue, node->getLeft()->getType(),
+                             node->getRight()->getType());
             nodeDataInitRValue(&mNodeData.back(), rightValue, resultTypeId);
             break;
         }
@@ -5062,6 +5271,8 @@ bool OutputSPIRVTraverser::visitBinary(Visit visit, TIntermBinary *node)
 
 bool OutputSPIRVTraverser::visitUnary(Visit visit, TIntermUnary *node)
 {
+    // std::string comment = "visitUnary";
+    // emitDebugComment(visit, comment);
     // Constants are expected to be folded.
     ASSERT(!node->hasConstantValue());
 
@@ -5097,6 +5308,8 @@ bool OutputSPIRVTraverser::visitUnary(Visit visit, TIntermUnary *node)
 
 bool OutputSPIRVTraverser::visitTernary(Visit visit, TIntermTernary *node)
 {
+    // std::string comment = "visitTernary";
+    // emitDebugComment(visit, comment);
     if (visit == PreVisit)
     {
         // Don't add an entry to the stack.  The condition will create one, which we won't pop.
@@ -5214,6 +5427,8 @@ bool OutputSPIRVTraverser::visitTernary(Visit visit, TIntermTernary *node)
 
 bool OutputSPIRVTraverser::visitIfElse(Visit visit, TIntermIfElse *node)
 {
+    // std::string comment = "visitIfElse";
+    // emitDebugComment(visit, comment);
     // An if condition may or may not have an else block.  When both blocks are present, the
     // translation is as follows:
     //
@@ -5300,6 +5515,8 @@ bool OutputSPIRVTraverser::visitIfElse(Visit visit, TIntermIfElse *node)
 
 bool OutputSPIRVTraverser::visitSwitch(Visit visit, TIntermSwitch *node)
 {
+    // std::string comment = "visitSwitch";
+    // emitDebugComment(visit, comment);
     // Take the following switch:
     //
     //     switch (c)
@@ -5492,6 +5709,8 @@ bool OutputSPIRVTraverser::visitSwitch(Visit visit, TIntermSwitch *node)
 
 bool OutputSPIRVTraverser::visitCase(Visit visit, TIntermCase *node)
 {
+    // std::string comment = "visitCase";
+    // emitDebugComment(visit, comment);
     ASSERT(visit == PreVisit);
 
     mNodeData.emplace_back();
@@ -5759,8 +5978,11 @@ void OutputSPIRVTraverser::visitFunctionPrototype(TIntermFunctionPrototype *node
 
 bool OutputSPIRVTraverser::visitAggregate(Visit visit, TIntermAggregate *node)
 {
-    // Constants are expected to be folded.  However, large constructors (such as arrays) are not
-    // folded and are handled here.
+    // std::stringstream commentStream;
+    // commentStream << "visitAggregate, node type: " << node->getBasicType() << " qualifier: " <<
+    // node->getQualifier() << " precision: " << node->getPrecision(); emitDebugComment(visit,
+    // commentStream.str()); Constants are expected to be folded.  However, large constructors (such
+    // as arrays) are not folded and are handled here.
     ASSERT(node->getOp() == EOpConstruct || !node->hasConstantValue());
 
     if (visit == PreVisit)
