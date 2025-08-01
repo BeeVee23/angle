@@ -46,25 +46,31 @@ angle::CheckedNumeric<GLsizeiptr> GetVerticesNeededForDraw(PrimitiveMode primiti
     }
 }
 
-TransformFeedbackState::TransformFeedbackState(size_t maxIndexedBuffers)
+TransformFeedbackState::TransformFeedbackState(angle::ObserverInterface *observer,
+                                               size_t maxIndexedBuffers)
     : mLabel(),
       mActive(false),
       mPrimitiveMode(PrimitiveMode::InvalidEnum),
       mPaused(false),
       mVerticesDrawn(0),
       mVertexCapacity(0),
-      mProgram(nullptr),
-      mIndexedBuffers(maxIndexedBuffers)
-{}
+      mProgram(nullptr)
+{
+    mIndexedBuffers.reserve(maxIndexedBuffers);
+    for (angle::SubjectIndex bufferIndex = 0; bufferIndex < maxIndexedBuffers; ++bufferIndex)
+    {
+        mIndexedBuffers.emplace_back(observer, bufferIndex);
+    }
+}
 
 TransformFeedbackState::~TransformFeedbackState() {}
 
-const OffsetBindingPointer<Buffer> &TransformFeedbackState::getIndexedBuffer(size_t idx) const
+const TFOffsetBindingPointer<Buffer> &TransformFeedbackState::getIndexedBuffer(size_t idx) const
 {
     return mIndexedBuffers[idx];
 }
 
-const std::vector<OffsetBindingPointer<Buffer>> &TransformFeedbackState::getIndexedBuffers() const
+const std::vector<TFOffsetBindingPointer<Buffer>> &TransformFeedbackState::getIndexedBuffers() const
 {
     return mIndexedBuffers;
 }
@@ -88,7 +94,7 @@ TransformFeedback::TransformFeedback(rx::GLImplFactory *implFactory,
                                      TransformFeedbackID id,
                                      const Caps &caps)
     : RefCountObject(implFactory->generateSerial(), id),
-      mState(caps.maxTransformFeedbackSeparateAttributes),
+      mState(this, caps.maxTransformFeedbackSeparateAttributes),
       mImplementation(implFactory->createTransformFeedback(mState))
 {
     ASSERT(mImplementation != nullptr);
@@ -152,26 +158,7 @@ angle::Result TransformFeedback::begin(const Context *context,
 
     // In one of the angle_unittests - "TransformFeedbackTest.SideEffectsOfStartAndStop"
     // there is a code path where <context> is a nullptr, account for that possiblity.
-    const ProgramExecutable *programExecutable =
-        context ? context->getState().getLinkedProgramExecutable(context) : nullptr;
-    if (programExecutable)
-    {
-        // Compute the number of vertices we can draw before overflowing the bound buffers.
-        auto strides = programExecutable->getTransformFeedbackStrides();
-        ASSERT(strides.size() <= mState.mIndexedBuffers.size() && !strides.empty());
-        GLsizeiptr minCapacity = std::numeric_limits<GLsizeiptr>::max();
-        for (size_t index = 0; index < strides.size(); index++)
-        {
-            GLsizeiptr capacity =
-                GetBoundBufferAvailableSize(mState.mIndexedBuffers[index]) / strides[index];
-            minCapacity = std::min(minCapacity, capacity);
-        }
-        mState.mVertexCapacity = minCapacity;
-    }
-    else
-    {
-        mState.mVertexCapacity = 0;
-    }
+    recomputeVertexCapacity();
     return angle::Result::Continue;
 }
 
@@ -202,6 +189,7 @@ angle::Result TransformFeedback::resume(const Context *context)
 {
     ANGLE_TRY(mImplementation->resume(context));
     mState.mPaused = false;
+    recomputeVertexCapacity();
     return angle::Result::Continue;
 }
 
@@ -255,6 +243,31 @@ void TransformFeedback::bindProgram(const Context *context, Program *program)
     }
 }
 
+void TransformFeedback::recomputeVertexCapacity()
+{
+    const ProgramExecutable *programExecutable =
+        mState.mProgram ? &mState.mProgram->getExecutable() : nullptr;
+    if (programExecutable)
+    {
+        // Compute the number of vertices we can draw before overflowing the bound buffers.
+        auto strides = programExecutable->getTransformFeedbackStrides();
+        ASSERT(strides.size() <= mState.mIndexedBuffers.size() && !strides.empty());
+        GLsizeiptr minCapacity = std::numeric_limits<GLsizeiptr>::max();
+        for (size_t index = 0; index < strides.size(); index++)
+        {
+            GLsizeiptr capacity =
+                GetBoundBufferAvailableSize(mState.mIndexedBuffers[index]) / strides[index];
+            minCapacity = std::min(minCapacity, capacity);
+        }
+        mState.mVertexCapacity = minCapacity;
+    }
+    else
+    {
+        mState.mVertexCapacity = 0;
+    }
+    mState.mVerticesDrawn = std::min(mState.mVerticesDrawn, mState.mVertexCapacity);
+}
+
 bool TransformFeedback::hasBoundProgram(ShaderProgramID program) const
 {
     return mState.mProgram != nullptr && mState.mProgram->id().value == program.value;
@@ -288,9 +301,10 @@ angle::Result TransformFeedback::bindIndexedBuffer(const Context *context,
 {
     ASSERT(index < mState.mIndexedBuffers.size());
     bool isBound = context && context->isCurrentTransformFeedback(this);
-    if (isBound && mState.mIndexedBuffers[index].get())
+    OffsetBindingPointer<Buffer> &indexedBuffer = mState.mIndexedBuffers[index];
+    if (isBound && indexedBuffer.get())
     {
-        mState.mIndexedBuffers[index]->onTFBindingChanged(context, false, true);
+        indexedBuffer->onTFBindingChanged(context, false, true);
     }
     mState.mIndexedBuffers[index].set(context, buffer, offset, size);
     if (isBound && buffer)
@@ -301,7 +315,7 @@ angle::Result TransformFeedback::bindIndexedBuffer(const Context *context,
     return mImplementation->bindIndexedBuffer(context, index, mState.mIndexedBuffers[index]);
 }
 
-const OffsetBindingPointer<Buffer> &TransformFeedback::getIndexedBuffer(size_t index) const
+const TFOffsetBindingPointer<Buffer> &TransformFeedback::getIndexedBuffer(size_t index) const
 {
     ASSERT(index < mState.mIndexedBuffers.size());
     return mState.mIndexedBuffers[index];
@@ -347,7 +361,16 @@ void TransformFeedback::onBindingChanged(const Context *context, bool bound)
     }
 }
 
-const std::vector<OffsetBindingPointer<Buffer>> &TransformFeedback::getIndexedBuffers() const
+void TransformFeedback::onSubjectStateChange(angle::SubjectIndex index,
+                                             angle::SubjectMessage message)
+{
+    if (message == angle::SubjectMessage::SubjectChanged)
+    {
+        recomputeVertexCapacity();
+    }
+}
+
+const std::vector<TFOffsetBindingPointer<Buffer>> &TransformFeedback::getIndexedBuffers() const
 {
     return mState.mIndexedBuffers;
 }

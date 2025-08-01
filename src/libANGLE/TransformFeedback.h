@@ -29,14 +29,37 @@ struct Caps;
 class Context;
 class Program;
 
+template <typename ObjectType>
+class TFOffsetBindingPointer : public OffsetBindingPointer<ObjectType>
+{
+  public:
+    using ContextType = typename BindingPointer<ObjectType>::ContextType;
+
+    TFOffsetBindingPointer(angle::ObserverInterface *observer, angle::SubjectIndex index)
+        : mBinding(observer, index)
+    {}
+    ~TFOffsetBindingPointer() override {}
+    TFOffsetBindingPointer(const TFOffsetBindingPointer &other)            = default;
+    TFOffsetBindingPointer &operator=(const TFOffsetBindingPointer &other) = default;
+
+    void set(const ContextType *context, ObjectType *newObject, GLintptr offset, GLsizeiptr size)
+    {
+        mBinding.reset();
+        OffsetBindingPointer<ObjectType>::set(context, newObject, offset, size);
+        mBinding.bind(newObject);
+    }
+
+    angle::ObserverBinding mBinding;
+};
+
 class TransformFeedbackState final : angle::NonCopyable
 {
   public:
-    TransformFeedbackState(size_t maxIndexedBuffers);
+    TransformFeedbackState(angle::ObserverInterface *observer, size_t maxIndexedBuffers);
     ~TransformFeedbackState();
 
-    const OffsetBindingPointer<Buffer> &getIndexedBuffer(size_t idx) const;
-    const std::vector<OffsetBindingPointer<Buffer>> &getIndexedBuffers() const;
+    const TFOffsetBindingPointer<Buffer> &getIndexedBuffer(size_t idx) const;
+    const std::vector<TFOffsetBindingPointer<Buffer>> &getIndexedBuffers() const;
     const Program *getBoundProgram() const { return mProgram; }
     GLsizeiptr getVerticesDrawn() const { return mVerticesDrawn; }
     GLsizeiptr getPrimitivesDrawn() const;
@@ -54,10 +77,12 @@ class TransformFeedbackState final : angle::NonCopyable
 
     Program *mProgram;
 
-    std::vector<OffsetBindingPointer<Buffer>> mIndexedBuffers;
+    std::vector<TFOffsetBindingPointer<Buffer>> mIndexedBuffers;
 };
 
-class TransformFeedback final : public RefCountObject<TransformFeedbackID>, public LabeledObject
+class TransformFeedback final : public RefCountObject<TransformFeedbackID>,
+                                public LabeledObject,
+                                public angle::ObserverInterface
 {
   public:
     TransformFeedback(rx::GLImplFactory *implFactory, TransformFeedbackID id, const Caps &caps);
@@ -92,9 +117,9 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
                                     Buffer *buffer,
                                     size_t offset,
                                     size_t size);
-    const OffsetBindingPointer<Buffer> &getIndexedBuffer(size_t index) const;
+    const TFOffsetBindingPointer<Buffer> &getIndexedBuffer(size_t index) const;
     size_t getIndexedBufferCount() const;
-    const std::vector<OffsetBindingPointer<Buffer>> &getIndexedBuffers() const;
+    const std::vector<TFOffsetBindingPointer<Buffer>> &getIndexedBuffers() const;
 
     GLsizeiptr getVerticesDrawn() const { return mState.getVerticesDrawn(); }
     GLsizeiptr getPrimitivesDrawn() const { return mState.getPrimitivesDrawn(); }
@@ -111,9 +136,11 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
     rx::TransformFeedbackImpl *getImplementation() const { return mImplementation; }
 
     void onBindingChanged(const Context *context, bool bound);
+    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
   private:
     void bindProgram(const Context *context, Program *program);
+    void recomputeVertexCapacity();
 
     TransformFeedbackState mState;
     rx::TransformFeedbackImpl *mImplementation;
