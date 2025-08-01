@@ -296,6 +296,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9712da32_395dc85a",
+        "filename": "src/libANGLE/renderer/gl/StateManagerGL.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2514,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-08-01T02:10:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08278e89_bdd44277",
+      "range": {
+        "startLine": 2509,
+        "startChar": 0,
+        "endLine": 2514,
+        "endChar": 34
+      },
+      "revId": "4353e62a914d8f595b35bc913a7268fa0b3210ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3986f9c5_aa586ef6",
