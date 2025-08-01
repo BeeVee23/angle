@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df89d118_bf8868ec",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9946,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-01T18:41:23Z",
+      "side": 1,
+      "message": "Does this mean the maximum count of total error messages per context, not the maximum count of each unique error message?",
+      "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
