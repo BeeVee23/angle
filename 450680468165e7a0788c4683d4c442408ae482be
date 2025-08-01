@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa3e451_652f7707",
+        "filename": "src/tests/egl_tests/EGLBackwardsCompatibleContextTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-01T23:45:00Z",
+      "side": 1,
+      "message": "In this line it says: \"All backends support specific context versions:\": https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Display.cpp;l\u003d2273;drc\u003ddcc715eeade05f28752771c7d1d706e1d0b331af.\n\nHow do we end up with a case where `EGL_ANGLE_create_context_backwards_compatible` is not supported?",
+      "revId": "450680468165e7a0788c4683d4c442408ae482be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
