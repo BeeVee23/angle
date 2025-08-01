@@ -43,7 +43,7 @@ vars = {
   'checkout_angle_mesa': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': '67602e695f23abc8d1528fa4c765a2d8b3f52944',
+  'chromium_revision': 'd1d921fdcb2b4c39ef1b8ab7824d9d21fc1402a7',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
@@ -97,7 +97,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling luci-go
   # and whatever else without interference from each other.
-  'luci_go': 'git_revision:f2aee64d8d98e4fe969d433785e969f3effe90c6',
+  'luci_go': 'git_revision:69966f1a4984c4ade24b8e2e1af0bbc51b64d3c0',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -462,12 +462,12 @@ vars = {
 deps = {
 
   'build': {
-    'url': Var('chromium_git') + '/chromium/src/build.git@38265dc9620be22c42da758e534deca1a8af1fbd',
+    'url': Var('chromium_git') + '/chromium/src/build.git@d71f61071f3e9c01bdc3a199c5940b7c0f9bdec8',
     'condition': 'not build_with_chromium',
   },
 
   'buildtools': {
-    'url': Var('chromium_git') + '/chromium/src/buildtools.git@6a6a2b6fd3c37c0624e52cb563d999a3819134f8',
+    'url': Var('chromium_git') + '/chromium/src/buildtools.git@8568004b4e759305f35b88819e04bda3750aa13e',
     'condition': 'not build_with_chromium',
   },
 
@@ -521,7 +521,7 @@ deps = {
   },
 
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@d383bed741641364fe020bfe9eac7a36180e9e6f',
+    'url': '{chromium_git}/chromium/src/testing@5329f2a16119efe05560c88a5b7e4dccb5fdb189',
     'condition': 'not build_with_chromium',
   },
 
@@ -594,7 +594,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/lint',
-               'version': 'aS4jV08o7OzcMeyyL2RcyXM0e8V2feomEKdqh8nowjwC',
+               'version': 'a7lcD6DTdd0SsdsWaWYRA3YtuyQ6lK_sI1AyWsfybAUC',
           },
       ],
       'condition': 'checkout_android and not build_with_chromium',
@@ -605,7 +605,7 @@ deps = {
       'packages': [
           {
                'package': 'chromium/third_party/android_build_tools/manifest_merger',
-               'version': 'XY78mpSqG9c2zsRPfLI2m16ihBltxa3R27qOXhV9WMIC',
+               'version': 'BtwPLnZ4Yj5iZzjKdg7hRenTE46-D94IYZZ9V1M5DK8C',
           },
       ],
       'condition': 'checkout_android and not build_with_chromium',
@@ -736,7 +736,7 @@ deps = {
   },
 
   'third_party/depot_tools': {
-    'url': Var('chromium_git') + '/chromium/tools/depot_tools.git@ba3926011ba1bd617b6f368b59ec5e19647b96f6',
+    'url': Var('chromium_git') + '/chromium/tools/depot_tools.git@d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8',
     'condition': 'not build_with_chromium',
   },
 
@@ -854,7 +854,7 @@ deps = {
    },
 
   'third_party/libc++/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libcxx.git@c105b13e377d3fa5fdf033957f31abc1894a9968',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libcxx.git@1ce2525ae355a30a61bacd896916c3416d1827b1',
     'condition': 'not build_with_chromium',
   },
 
@@ -864,7 +864,7 @@ deps = {
   },
 
   'third_party/llvm-libc/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libc.git@866857ce9ca0e6fc6b37fbd1725c3c70c98b0837',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libc.git@cea0dc141166d386feed85d2fada56dbbf7ca858',
     'condition': 'not build_with_chromium',
   },
 
@@ -1103,12 +1103,12 @@ deps = {
   },
 
   'tools/android': {
-    'url': Var('chromium_git') + '/chromium/src/tools/android@4e1963c57951f8c7f044dbfd0128b80812bbe34b',
+    'url': Var('chromium_git') + '/chromium/src/tools/android@af294a02468ae3b3dd38efaacaa24308b8c2b33f',
     'condition': 'checkout_android and not build_with_chromium',
   },
 
   'tools/clang': {
-    'url': Var('chromium_git') + '/chromium/src/tools/clang.git@094a12c2b1338e4af17d3ebfae8c7206228a3630',
+    'url': Var('chromium_git') + '/chromium/src/tools/clang.git@ef1872e2e1012694ffbeeed668ff2c127517b7f0',
     'condition': 'not build_with_chromium',
   },
 
@@ -1158,7 +1158,7 @@ deps = {
   },
 
   'tools/perf': {
-    'url': Var('chromium_git') + '/chromium/src/tools/perf@1965f749310011bdd3e0e68cd12a64c111ad1d68',
+    'url': Var('chromium_git') + '/chromium/src/tools/perf@6232df6b0e213ae16982821563c505d62411ae71',
     'condition': 'not build_with_chromium',
   },
 
