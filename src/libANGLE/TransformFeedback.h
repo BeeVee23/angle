@@ -114,6 +114,7 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
 
   private:
     void bindProgram(const Context *context, Program *program);
+    void recomputeVertexCapacity();
 
     TransformFeedbackState mState;
     rx::TransformFeedbackImpl *mImplementation;
