@@ -50,6 +50,7 @@ class TransformFeedbackState final : angle::NonCopyable
     PrimitiveMode mPrimitiveMode;
     bool mPaused;
     GLsizeiptr mVerticesDrawn;
+    // Invalid when < 0. Made valid by calling recomputeVertexCapacity()
     GLsizeiptr mVertexCapacity;
 
     Program *mProgram;
@@ -78,7 +79,7 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
     PrimitiveMode getPrimitiveMode() const;
     // Validates that the vertices produced by a draw call will fit in the bound transform feedback
     // buffers.
-    bool checkBufferSpaceForDraw(GLsizei count, GLsizei primcount) const;
+    bool checkBufferSpaceForDraw(GLsizei count, GLsizei primcount);
     // This must be called after each draw call when transform feedback is enabled to keep track of
     // how many vertices have been written to the buffers. This information is needed by
     // checkBufferSpaceForDraw because each draw call appends vertices to the buffers starting just
@@ -111,9 +112,11 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
     rx::TransformFeedbackImpl *getImplementation() const { return mImplementation; }
 
     void onBindingChanged(const Context *context, bool bound);
+    void onBufferChanged(const Context *content, const Buffer *buffer);
 
   private:
     void bindProgram(const Context *context, Program *program);
+    void recomputeVertexCapacity();
 
     TransformFeedbackState mState;
     rx::TransformFeedbackImpl *mImplementation;

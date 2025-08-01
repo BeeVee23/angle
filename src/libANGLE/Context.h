@@ -965,6 +965,12 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
             mState.mVertexArray->onBufferChanged(this, buffer, message,
                                                  vertexArrayBufferBindingMask);
         }
+
+        TransformFeedback *curTransformFeedback = mState.getCurrentTransformFeedback();
+        if (curTransformFeedback)
+        {
+            curTransformFeedback->onBufferChanged(this, buffer);
+        }
     }
 
     AttributesMask getActiveBufferedAttribsMask() const;
