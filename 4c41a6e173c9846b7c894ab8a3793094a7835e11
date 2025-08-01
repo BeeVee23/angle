@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c7a6812_da291ca9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-01T14:16:26Z",
+      "side": 1,
+      "message": "\u003e leads to VVLs in some traces\n\nIt\u0027d be good to check in RenderDoc whether that\u0027s an actual app bug. (Nothing to do if app bug, the current code is good).\n\n\u003e However, I\u0027m not sure if there are any bots that have maintenance5 and use robust access?\n\nProbably not. Hopefully the end2end-tests-on-Android project would catch any issues post submit.",
+      "parentUuid": "a940053d_cc8a0842",
+      "range": {
+        "startLine": 2726,
+        "startChar": 73,
+        "endLine": 2726,
+        "endChar": 86
+      },
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a4d5ab_6a2e2313",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 8
@@ -144,6 +168,24 @@
       "side": 1,
       "message": "Thanks.\n`supportsMaintenance5` was added here to prevent calling `getBufferForVertexArray()` when enabled.\nRegarding `vkCmdBindVertexBuffers2EXT()`, do you mean it should be included in this change?",
       "parentUuid": "96a4d5ab_6a2e2313",
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e3b201_a256ace9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-01T14:16:26Z",
+      "side": 1,
+      "message": "\u003e Thanks.\nsupportsMaintenance5 was added here to prevent calling getBufferForVertexArray() when enabled.\n\nBut that\u0027s not correct, we _do_ want to call `getBufferForVertexArray` for vertex buffers (not index buffer), otherwise since we don\u0027t give the size to `vkCmdBindVertexBuffers2EXT`, robustness doesn\u0027t work correctly with vertex buffers.\n\n\u003e Regarding vkCmdBindVertexBuffers2EXT(), do you mean it should be included in this change?\n\nNo, not in this change.",
+      "parentUuid": "4793a381_6be22542",
       "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
