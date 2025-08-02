@@ -2989,7 +2989,8 @@ angle::Result TextureVk::reinitImageAsRenderable(ContextVk *contextVk, const vk:
     ASSERT(mImage->valid());
     vk::Renderer *renderer = contextVk->getRenderer();
 
-    const uint32_t levelCount = mImage->getLevelCount();
+    const uint32_t currentLevelCount = getMipLevelCount(ImageMipLevels::EnabledLevels);
+    const uint32_t levelCount        = std::min(mImage->getLevelCount(), currentLevelCount);
     const uint32_t layerCount = mImage->getLayerCount();
 
     // Make sure the source is initialized and its staged updates are flushed.

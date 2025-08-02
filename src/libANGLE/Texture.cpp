@@ -626,12 +626,14 @@ GLuint TextureState::getEnabledLevelCount() const
     // The mip chain will have either one or more sequential levels, or max levels,
     // but not a sparse one.
     Optional<Extents> expectedSize;
+    const Format &expectedFormat = mImageDescs[baseLevel].format;
     for (size_t enabledLevel = baseLevel; enabledLevel <= maxLevel; ++enabledLevel, ++levelCount)
     {
         // Note: for cube textures, we only check the first face.
         TextureTarget target     = TextureTypeToTarget(mType, 0);
         size_t descIndex         = GetImageDescIndex(target, enabledLevel);
         const Extents &levelSize = mImageDescs[descIndex].size;
+        const Format &levelFormat = mImageDescs[descIndex].format;
 
         if (levelSize.empty())
         {
@@ -649,6 +651,16 @@ GLuint TextureState::getEnabledLevelCount() const
             }
 
             if (newSize != levelSize)
+            {
+                break;
+            }
+        }
+        if (expectedFormat.valid())
+        {
+            // If the texture is bound without mipmap filtering while respecifying image storage,
+            // the max level could be incompatible with the base level. In this case, we check the
+            // format for the compatibility and enable only the effective level.
+            if (!Format::SameSized(expectedFormat, levelFormat))
             {
                 break;
             }
