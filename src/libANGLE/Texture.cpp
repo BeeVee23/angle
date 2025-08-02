@@ -622,6 +622,7 @@ GLuint TextureState::getEnabledLevelCount() const
     GLuint levelCount      = 0;
     const GLuint baseLevel = getEffectiveBaseLevel();
     GLuint maxLevel        = getMipmapMaxLevel();
+    const gl::ImageDesc &baseLevelDesc = getBaseLevelDesc();
 
     // The mip chain will have either one or more sequential levels, or max levels,
     // but not a sparse one.
@@ -632,6 +633,7 @@ GLuint TextureState::getEnabledLevelCount() const
         TextureTarget target     = TextureTypeToTarget(mType, 0);
         size_t descIndex         = GetImageDescIndex(target, enabledLevel);
         const Extents &levelSize = mImageDescs[descIndex].size;
+        const Format &levelFormat = mImageDescs[descIndex].format;
 
         if (levelSize.empty())
         {
@@ -652,6 +654,14 @@ GLuint TextureState::getEnabledLevelCount() const
             {
                 break;
             }
+        }
+        // If the texture is bound without mipmap filtering, the max level could be incompatible
+        // with the base level while respecifying image storage. In this case, we check the sized
+        // internal format for the compatibility and enable only the effective level when it has
+        // changed compared to the previous image.
+        if (!Format::SameSized(baseLevelDesc.format, levelFormat))
+        {
+            break;
         }
         expectedSize = levelSize;
     }
