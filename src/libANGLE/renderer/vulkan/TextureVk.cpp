@@ -184,6 +184,11 @@ bool CanCopyWithDraw(vk::Renderer *renderer,
     return srcFormatHasNecessaryFeature && dstFormatHasNecessaryFeature;
 }
 
+bool CanCopyWithPixelFunctions(const angle::Format &srcFormat, const angle::Format &dstFormat)
+{
+    return srcFormat.pixelReadFunction != nullptr && dstFormat.pixelWriteFunction != nullptr;
+}
+
 bool CanGenerateMipmapWithCompute(vk::Renderer *renderer,
                                   VkImageType imageType,
                                   angle::FormatID formatID,
@@ -3027,6 +3032,11 @@ angle::Result TextureVk::reinitImageAsRenderable(ContextVk *contextVk, const vk:
         return copySubImageImplWithDraw(contextVk, index, gl::kOffsetZero, format, sourceLevelGL,
                                         sourceBox, false, false, false, false, mImage,
                                         &getCopyImageView(), SurfaceRotation::Identity);
+    }
+
+    if (CanCopyWithPixelFunctions(srcFormat, dstFormat))
+    {
+        return angle::Result::Continue;
     }
 
     for (vk::LevelIndex levelVk(0); levelVk < vk::LevelIndex(levelCount); ++levelVk)
