@@ -34,6 +34,24 @@
       "parentUuid": "2aa3e451_652f7707",
       "revId": "450680468165e7a0788c4683d4c442408ae482be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7007b57a_55af7983",
+        "filename": "src/tests/egl_tests/EGLBackwardsCompatibleContextTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-02T00:17:45Z",
+      "side": 1,
+      "message": "Thank you for the explanations.\n\nQuestion: does that mean apps that need ANGLE specific extensions will not work properly when ANGLE is the system EGL?",
+      "parentUuid": "2b5485cd_e85cadf2",
+      "revId": "450680468165e7a0788c4683d4c442408ae482be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
