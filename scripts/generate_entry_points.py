@@ -154,6 +154,8 @@ CONTEXT_PRIVATE_LIST = [
     'glSampleCoveragex',
     'glShadeModel',
     'glVertexAttribBinding',
+    'glVertexAttribFormat',
+    'glVertexAttribIFormat',
     'glVertexBindingDivisor',
 ]
 CONTEXT_PRIVATE_WILDCARDS = [

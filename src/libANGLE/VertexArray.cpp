@@ -483,12 +483,12 @@ ANGLE_INLINE bool VertexArrayPrivate::setVertexAttribFormatImpl(VertexAttribute 
     return false;
 }
 
-void VertexArray::setVertexAttribFormat(size_t attribIndex,
-                                        GLint size,
-                                        VertexAttribType type,
-                                        bool normalized,
-                                        bool pureInteger,
-                                        GLuint relativeOffset)
+void VertexArrayPrivate::setVertexAttribFormat(size_t attribIndex,
+                                               GLint size,
+                                               VertexAttribType type,
+                                               bool normalized,
+                                               bool pureInteger,
+                                               GLuint relativeOffset)
 {
     VertexAttribute &attrib = mState.mVertexAttributes[attribIndex];
 
