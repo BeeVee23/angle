@@ -254,7 +254,7 @@ class DescriptorSetHelper final : public Resource
     // The frame that it was last used.
     uint32_t mLastUsedFrame;
 };
-using DescriptorSetPointer = SharedPtr<DescriptorSetHelper>;
+using DescriptorSetPointer = AtomicSharedPtr<DescriptorSetHelper>;
 using DescriptorSetList    = std::deque<DescriptorSetPointer>;
 
 // Uses DescriptorPool to allocate descriptor sets as needed. If a descriptor pool becomes full, we
@@ -284,6 +284,7 @@ class DescriptorPoolHelper final : angle::NonCopyable
     void addPendingGarbage(DescriptorSetPointer &&garbage)
     {
         ASSERT(garbage.unique());
+        std::unique_lock<angle::SimpleMutex> lock(mPendingGarbageLock);
         mValidDescriptorSets--;
         mPendingGarbageList.emplace_back(std::move(garbage));
     }
@@ -324,6 +325,10 @@ class DescriptorPoolHelper final : angle::NonCopyable
     // with pooled object destruction. This list is mutually exclusive with mDescriptorSetCache.
     DescriptorSetList mFinishedGarbageList;
     DescriptorSetList mPendingGarbageList;
+
+    // Protects against race condition between addPendingGarbage and recycleFromGarbage
+    // when multiple threads access the same DescriptorSetLayout.
+    angle::SimpleMutex mPendingGarbageLock;
 };
 
 class DynamicDescriptorPool final : angle::NonCopyable
@@ -421,7 +426,7 @@ class DynamicDescriptorPool final : angle::NonCopyable
     // Statistics for the cache.
     CacheStats mCacheStats;
 };
-using DynamicDescriptorPoolPointer = SharedPtr<DynamicDescriptorPool>;
+using DynamicDescriptorPoolPointer = AtomicSharedPtr<DynamicDescriptorPool>;
 
 // Maps from a descriptor set layout (represented by DescriptorSetLayoutDesc) to a set of
 // DynamicDescriptorPools. The purpose of the class is so multiple GL Programs can share descriptor
