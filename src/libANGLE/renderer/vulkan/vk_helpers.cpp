@@ -3508,6 +3508,7 @@ bool DescriptorPoolHelper::allocateVkDescriptorSet(ErrorContext *context,
 
 void DescriptorPoolHelper::cleanupPendingGarbage()
 {
+    std::unique_lock<angle::SimpleMutex> lock(mPendingGarbageLock);
     while (!mPendingGarbageList.empty())
     {
         DescriptorSetPointer &garbage = mPendingGarbageList.front();
