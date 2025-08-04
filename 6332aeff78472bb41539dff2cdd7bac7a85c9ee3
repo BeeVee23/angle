@@ -74,6 +74,30 @@
       },
       "revId": "6332aeff78472bb41539dff2cdd7bac7a85c9ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f3388d_cf684f23",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-04T15:18:35Z",
+      "side": 1,
+      "message": "No, can\u0027t make a context without a display. FWIW, see a few lines below where `mErrors` is similarly passed the front-end features.",
+      "parentUuid": "4baea3f2_084d38e0",
+      "range": {
+        "startLine": 679,
+        "startChar": 22,
+        "endLine": 679,
+        "endChar": 29
+      },
+      "revId": "6332aeff78472bb41539dff2cdd7bac7a85c9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
