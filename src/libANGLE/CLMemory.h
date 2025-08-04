@@ -48,6 +48,8 @@ class Memory : public _cl_mem, public Object
     T &getImpl() const;
 
     static Memory *Cast(cl_mem memobj);
+    angle::Result getCLExtMemObjHandleType(
+        cl_external_memory_handle_type_khr &extMemHandleType) const;
 
   protected:
     using CallbackData = std::pair<MemoryCB, void *>;

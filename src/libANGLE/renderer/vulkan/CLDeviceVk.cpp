@@ -212,6 +212,11 @@ CLDeviceImpl::Info CLDeviceVk::createInfo(cl::DeviceType type) const
     };
 
     // Populate other extensions based on feature support
+    if (populateSupportedExternalMemoryHandleTypes(info))
+    {
+        versionedExtensionList.push_back(
+            cl_name_version{.version = CL_MAKE_VERSION(1, 0, 0), .name = "cl_khr_external_memory"});
+    }
     if (mRenderer->getFeatures().supportsShaderFloat16.enabled)
     {
         versionedExtensionList.push_back(
@@ -304,6 +309,18 @@ angle::Result CLDeviceVk::getInfoString(cl::DeviceInfo name, size_t size, char *
     ANGLE_CL_RETURN_ERROR(CL_INVALID_VALUE);
 }
 
+bool CLDeviceVk::supportsExternalMemoryFd() const
+{
+    ASSERT(mRenderer);
+    return mRenderer->getFeatures().supportsExternalMemoryFd.enabled;
+}
+
+bool CLDeviceVk::supportsExternalMemoryDmaBuf() const
+{
+    ASSERT(mRenderer);
+    return mRenderer->getFeatures().supportsExternalMemoryDmaBuf.enabled;
+}
+
 angle::Result CLDeviceVk::createSubDevices(const cl_device_partition_property *properties,
                                            cl_uint numDevices,
                                            CreateFuncs &subDevices,
@@ -340,6 +357,24 @@ cl::WorkgroupSize CLDeviceVk::selectWorkGroupSize(const cl::NDRange &ndrange) co
     } while (keepIncreasing);
 
     return localSize;
+}
+
+// populates "info" with supported types, returns true if at least one supported type
+bool CLDeviceVk::populateSupportedExternalMemoryHandleTypes(Info &info) const
+{
+    if (supportsExternalMemoryFd())
+    {
+        info.externalMemoryHandleSupport.set(cl::ExternalMemoryHandle::OpaqueFd);
+        info.externalMemoryHandleSupportList[cl::ExternalMemoryHandle::OpaqueFd] =
+            cl::ToCLenum(cl::ExternalMemoryHandle::OpaqueFd);
+    }
+    if (supportsExternalMemoryDmaBuf())
+    {
+        info.externalMemoryHandleSupport.set(cl::ExternalMemoryHandle::DmaBuf);
+        info.externalMemoryHandleSupportList[cl::ExternalMemoryHandle::DmaBuf] =
+            cl::ToCLenum(cl::ExternalMemoryHandle::DmaBuf);
+    }
+    return info.externalMemoryHandleSupport.any();
 }
 
 }  // namespace rx

@@ -33,6 +33,11 @@ struct CLExtensions
     std::string extensions;
     NameVersionVector extensionsWithVersion;
 
+    angle::PackedEnumBitSet<cl::ExternalMemoryHandle> externalMemoryHandleSupport;
+    // keep an "OpenCL list" version of supported external memory types
+    angle::PackedEnumMap<cl::ExternalMemoryHandle, cl_external_memory_handle_type_khr>
+        externalMemoryHandleSupportList = {};
+
     // These Khronos extension names must be returned by all devices that support OpenCL 1.1.
     bool khrByteAddressableStore       = false;  // cl_khr_byte_addressable_store
     bool khrGlobalInt32BaseAtomics     = false;  // cl_khr_global_int32_base_atomics
@@ -53,6 +58,7 @@ struct CLExtensions
     bool khrICD                  = false;  // cl_khr_icd
     bool khrInt64BaseAtomics     = false;  // cl_khr_int64_base_atomics
     bool khrInt64ExtendedAtomics = false;  // cl_khr_int64_extended_atomics
+    bool khrExternalMemory       = false;  // cl_khr_external_memory
 };
 
 }  // namespace rx
