@@ -79,6 +79,10 @@ CLPlatformImpl::Info CLPlatformVk::createInfo() const
     info.version      = GetVersion();
 
     info.initializeVersionedExtensions(std::move(extList));
+    if (populateSupportedExternalMemoryHandleTypes(info))
+    {
+        extList.push_back(cl_name_version{CL_MAKE_VERSION(1, 0, 0), "cl_khr_external_memory"});
+    }
     return info;
 }
 
@@ -257,6 +261,35 @@ const char *CLPlatformVk::getWSIExtension()
 #elif
     UNREACHABLE();
 #endif
+}
+
+// populates "info" with supported types, returns true if at least one supported type across all
+// devices
+bool CLPlatformVk::populateSupportedExternalMemoryHandleTypes(Info &info) const
+{
+    ASSERT(mPlatform.getDevices().size() > 0U);
+
+    bool extMemFdSupport = true, extMemDmaBufSupport = true;
+    for (const cl::DevicePtr &platformDevice : mPlatform.getDevices())
+    {
+        extMemFdSupport &= platformDevice->getImpl<CLDeviceVk>().supportsExternalMemoryFd();
+        extMemDmaBufSupport &= platformDevice->getImpl<CLDeviceVk>().supportsExternalMemoryDmaBuf();
+    }
+
+    if (extMemFdSupport)
+    {
+        info.externalMemoryHandleSupport.set(cl::ExternalMemoryHandle::OpaqueFd);
+        info.externalMemoryHandleSupportList[cl::ExternalMemoryHandle::OpaqueFd] =
+            cl::ToCLenum(cl::ExternalMemoryHandle::OpaqueFd);
+    }
+    if (extMemDmaBufSupport)
+    {
+        info.externalMemoryHandleSupport.set(cl::ExternalMemoryHandle::DmaBuf);
+        info.externalMemoryHandleSupportList[cl::ExternalMemoryHandle::DmaBuf] =
+            cl::ToCLenum(cl::ExternalMemoryHandle::DmaBuf);
+    }
+
+    return info.externalMemoryHandleSupport.any();
 }
 
 // vk::GlobalOps
