@@ -70,6 +70,24 @@
       "parentUuid": "7007b57a_55af7983",
       "revId": "450680468165e7a0788c4683d4c442408ae482be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bee23b0_ccc0a6e2",
+        "filename": "src/tests/egl_tests/EGLBackwardsCompatibleContextTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-04T17:00:52Z",
+      "side": 1,
+      "message": "\u003e Do you know if any apps are using ANGLE extensions?\n\nI do not. It is good that we are aware this issue exists. Thank you for the detailed explanations.",
+      "parentUuid": "aca20526_d7e0d278",
+      "revId": "450680468165e7a0788c4683d4c442408ae482be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
