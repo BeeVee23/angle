@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4cfc45d_d08d9187",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-04T13:51:26Z",
+      "side": 1,
+      "message": "That\u0027s the guard for the alignment filler.\n\nIf the user asks for 15 bytes, we fill the allocation with 16 * 0xcd. We expect that the 16th byte stays 0xcd, user is not permitted to override that.\n\nIf the user asks for 16 bytes, we do not have alignment guard.",
+      "parentUuid": "fb4dae8a_0a41dabd",
+      "revId": "592e119b5d11d370fdedb2d8ef1b57b30fba66dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68cac58f_14840914",
         "filename": "src/common/PoolAlloc.h",
         "patchSetId": 3
