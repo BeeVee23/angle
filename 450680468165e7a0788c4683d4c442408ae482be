@@ -52,6 +52,24 @@
       "parentUuid": "2b5485cd_e85cadf2",
       "revId": "450680468165e7a0788c4683d4c442408ae482be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca20526_d7e0d278",
+        "filename": "src/tests/egl_tests/EGLBackwardsCompatibleContextTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-08-04T15:31:29Z",
+      "side": 1,
+      "message": "\u003e Question: does that mean apps that need ANGLE specific extensions will not work properly when ANGLE is the system EGL?\n\nCorrect, if apps are using ANGLE extensions directly, those extensions will not be available when ANGLE is the system EGL. The Android platform is in control of which extensions are exposed, and that does not include any ANGLE extensions (that I\u0027m aware of anyway).\n\nDo you know if any apps are using ANGLE extensions? If so, it would be good to get a list of those app+extensions so we can see what the impact of losing them is.\n\n----\n\nAlso, let\u0027s continue this offline, so I can resolve this comment and land the CL.",
+      "parentUuid": "7007b57a_55af7983",
+      "revId": "450680468165e7a0788c4683d4c442408ae482be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
