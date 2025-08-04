@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1b75fc_0b86d067",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-04T16:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a401adf0_0c71a1d0",
+      "revId": "b727692074c561e93388f53fff8198927aabc7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd97f282_ed22e5fd",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-04T14:24:12Z",
       "side": 1,
       "message": "Can this also be `std::array`? Then you won\u0027t need the resize above.",
+      "revId": "b727692074c561e93388f53fff8198927aabc7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfe3741_671f9838",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-04T16:58:09Z",
+      "side": 1,
+      "message": "Acknowledged. The reason I keep it vector here is try to avoid wasting extra memory (and less cache friendly as well) here, since it is only used for webGL.",
+      "parentUuid": "bd97f282_ed22e5fd",
       "revId": "b727692074c561e93388f53fff8198927aabc7e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
