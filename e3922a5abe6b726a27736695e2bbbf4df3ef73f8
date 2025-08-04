@@ -176,6 +176,30 @@
       },
       "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b78d57_9c359ae1",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-04T14:56:20Z",
+      "side": 1,
+      "message": "\u003e Or we can add a feature to force contexts into debug mode (which currently affects nothing other than this reporting), how about that?\n\nSounds like a good idea, thanks.  We do need a tool that can be used without the developers input.",
+      "parentUuid": "7cbc2de4_f69a1c92",
+      "range": {
+        "startLine": 9996,
+        "startChar": 0,
+        "endLine": 9996,
+        "endChar": 22
+      },
+      "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
