@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52c0b018_6a42f15d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-04T19:07:28Z",
+      "side": 1,
+      "message": "\u003e Probably not. Hopefully the end2end-tests-on-Android project would catch any issues post submit.\n\nSounds good.\n\n\u003e It\u0027d be good to check in RenderDoc whether that\u0027s an actual app bug. (Nothing to do if app bug, the current code is good).\n\nI checked RenderDoc for `manhattan_10`.\nIn one case, there is a triangle element draw with 84 short points. The element array buffer is `1M`, and the used offset is `~300k` into this buffer. However, the size used for `BindIndexBuffer2KHR()` is the entire `1M`, which added to the offset from the suballocated buffer (which is `~3M`) can surpass the entire buffer block size, leading to the VVL. Shouldn\u0027t the size be the same as the data size used for the draw instead?\nAlso, right after this, for the draw itself, another VVL says that the ending offset is greater than the index buffer size (which is the same as the offset used as arg for `BindIndexBuffer2KHR()`).",
+      "parentUuid": "1c7a6812_da291ca9",
+      "range": {
+        "startLine": 2726,
+        "startChar": 73,
+        "endLine": 2726,
+        "endChar": 86
+      },
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a4d5ab_6a2e2313",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 8
@@ -186,6 +210,24 @@
       "side": 1,
       "message": "\u003e Thanks.\nsupportsMaintenance5 was added here to prevent calling getBufferForVertexArray() when enabled.\n\nBut that\u0027s not correct, we _do_ want to call `getBufferForVertexArray` for vertex buffers (not index buffer), otherwise since we don\u0027t give the size to `vkCmdBindVertexBuffers2EXT`, robustness doesn\u0027t work correctly with vertex buffers.\n\n\u003e Regarding vkCmdBindVertexBuffers2EXT(), do you mean it should be included in this change?\n\nNo, not in this change.",
       "parentUuid": "4793a381_6be22542",
+      "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffe11c7_e4aefd56",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-04T19:07:28Z",
+      "side": 1,
+      "message": "I see. Thanks. Removed the changes in `VertexArrayVk`. Also removed the `maintenance5` assert from `getBufferForVertexArray()`.\n\n`vkCmdBindVertexBuffers2EXT()` will be addressed in another change.",
+      "parentUuid": "b2e3b201_a256ace9",
       "revId": "4c41a6e173c9846b7c894ab8a3793094a7835e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
