@@ -105,6 +105,29 @@
       },
       "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4d1e31_5c2497cb",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-04T13:43:21Z",
+      "side": 1,
+      "message": "Tempting to featurize this in a theoritical case where someone still *wants* to see error messages on frame 10000, but gets too many error messages in the loading menus.  We\u0027d probably just recompile ANGLE with this removed, in that case.",
+      "range": {
+        "startLine": 9996,
+        "startChar": 0,
+        "endLine": 9996,
+        "endChar": 22
+      },
+      "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
