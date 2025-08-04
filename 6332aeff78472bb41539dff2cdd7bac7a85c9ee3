@@ -16,6 +16,64 @@
       "message": "Verified locally that the messages start showing up again when built in release mode and the feature is overriden.",
       "revId": "6332aeff78472bb41539dff2cdd7bac7a85c9ee3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366b357f_5f9fcccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-04T15:15:10Z",
+      "side": 1,
+      "message": "Very nice, thanks Shabi",
+      "revId": "6332aeff78472bb41539dff2cdd7bac7a85c9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f161a2cd_0b5bd3be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-04T15:15:10Z",
+      "side": 1,
+      "message": "/applaud",
+      "parentUuid": "e721d736_1ff9537e",
+      "revId": "6332aeff78472bb41539dff2cdd7bac7a85c9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4baea3f2_084d38e0",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-04T15:15:10Z",
+      "side": 1,
+      "message": "Can display be null here?",
+      "range": {
+        "startLine": 679,
+        "startChar": 22,
+        "endLine": 679,
+        "endChar": 29
+      },
+      "revId": "6332aeff78472bb41539dff2cdd7bac7a85c9ee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
