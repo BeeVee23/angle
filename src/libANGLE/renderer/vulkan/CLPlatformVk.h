@@ -69,6 +69,7 @@ class CLPlatformVk : public CLPlatformImpl, public vk::ErrorContext, public vk::
     angle::NativeWindowSystem getWindowSystem();
     const char *getWSIExtension();
     const char *getWSILayer() { return nullptr; }
+    bool populateSupportedExternalMemoryHandleTypes(Info &info) const;
 
     mutable angle::SimpleMutex mBlobCacheMutex;
     angle::SizedMRUCache<angle::BlobCacheKey, angle::MemoryBuffer> mBlobCache;

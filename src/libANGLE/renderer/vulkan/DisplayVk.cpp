@@ -560,7 +560,8 @@ void DisplayVk::generateExtensions(egl::DisplayExtensions *outExtensions) const
     // the same way; both Vulkan extensions are needed for EGL_EXT_image_dma_buf_import, and with
     // both Vulkan extensions, EGL_EXT_image_dma_buf_import_modifiers is also supportable.
     outExtensions->imageDmaBufImportEXT =
-        getFeatures().supportsExternalMemoryDmaBufAndModifiers.enabled;
+        getRenderer()->getFeatures().supportsExternalMemoryDmaBuf.enabled &&
+        getRenderer()->getFeatures().supportsImageDrmFormatModifier.enabled;
     outExtensions->imageDmaBufImportModifiersEXT = outExtensions->imageDmaBufImportEXT;
 
     // Disable context priority when non-zero memory init is enabled. This enforces a queue order.

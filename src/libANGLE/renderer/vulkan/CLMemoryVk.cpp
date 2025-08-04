@@ -79,6 +79,65 @@ angle::FormatID CLImageFormatToAngleFormat(cl_image_format format)
     }
 }
 
+bool GetExternalMemoryHandleInfo(const cl_mem_properties *properties,
+                                 VkExternalMemoryHandleTypeFlagBits *vkExtMemoryHandleType,
+                                 int32_t *fd)
+{
+    bool status                    = false;
+    const cl::NameValueProperty *p = reinterpret_cast<const cl::NameValueProperty *>(properties);
+    while (p->name != 0)
+    {
+        switch (p->name)
+        {
+            case CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD_BIT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_DMA_BUF_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_WIN32_BIT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KMT_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_WIN32_KMT_BIT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_D3D11_TEXTURE_BIT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D11_TEXTURE_KMT_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_D3D11_TEXTURE_KMT_BIT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D12_HEAP_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_D3D12_HEAP_BIT;
+                break;
+            case CL_EXTERNAL_MEMORY_HANDLE_D3D12_RESOURCE_KHR:
+                status                 = true;
+                *vkExtMemoryHandleType = VK_EXTERNAL_MEMORY_HANDLE_TYPE_D3D12_RESOURCE_BIT;
+                break;
+        }
+
+        if (status)
+        {
+            *fd = *(reinterpret_cast<int32_t *>(p->value));
+            if (*fd < 0)
+            {
+                status = false;
+            }
+            break;
+        }
+        p++;
+    }
+
+    return status;
+}
+
 }  // namespace
 
 CLMemoryVk::CLMemoryVk(const cl::Memory &memory)
@@ -194,6 +253,17 @@ vk::BufferHelper &CLBufferVk::getBuffer()
 
 angle::Result CLBufferVk::create(void *hostPtr)
 {
+    const cl_mem_properties *properties = getFrontendObject().getProperties().data();
+    if (properties)
+    {
+        const cl::NameValueProperty *p =
+            reinterpret_cast<const cl::NameValueProperty *>(properties);
+        if (0u != static_cast<uint32_t>(p->name))
+        {
+            return createWithProperties();
+        }
+    }
+
     if (!isSubBuffer())
     {
         VkBufferCreateInfo createInfo  = mDefaultBufferCreateInfo;
@@ -210,6 +280,79 @@ angle::Result CLBufferVk::create(void *hostPtr)
                                     CL_OUT_OF_RESOURCES);
         }
     }
+    return angle::Result::Continue;
+}
+
+angle::Result CLBufferVk::acquireExternal()
+{
+    ASSERT(!isAcquireExternal);
+    int32_t sharedBufferFD = -1;
+    VkExternalMemoryHandleTypeFlagBits vkExtMemoryHandleType;
+    const cl_mem_properties *properties = getFrontendObject().getProperties().data();
+    if (GetExternalMemoryHandleInfo(properties, &vkExtMemoryHandleType, &sharedBufferFD))
+    {
+        VkBufferCreateInfo createInfo  = mDefaultBufferCreateInfo;
+        createInfo.size                = getSize();
+        VkMemoryPropertyFlags memFlags = getVkMemPropertyFlags();
+
+        ANGLE_CL_IMPL_TRY_ERROR(mBuffer.acquireExternal(mContext, memFlags, createInfo,
+                                                        vkExtMemoryHandleType, sharedBufferFD),
+                                CL_OUT_OF_RESOURCES);
+        isAcquireExternal = true;
+    }
+    else
+    {
+        ERR() << "External memory handle not found";
+        ANGLE_CL_RETURN_ERROR(CL_INVALID_VALUE);
+    }
+
+    return angle::Result::Continue;
+}
+
+angle::Result CLBufferVk::releaseExternal()
+{
+    ASSERT(isAcquireExternal);
+
+    isAcquireExternal = false;
+    return angle::Result::Continue;
+}
+
+angle::Result CLBufferVk::createWithProperties()
+{
+    ASSERT(!isSubBuffer());
+
+    int32_t sharedBufferFD = -1;
+    VkExternalMemoryHandleTypeFlagBits vkExtMemoryHandleType;
+    const cl_mem_properties *properties = getFrontendObject().getProperties().data();
+    if (GetExternalMemoryHandleInfo(properties, &vkExtMemoryHandleType, &sharedBufferFD))
+    {
+        VkBufferCreateInfo createInfo  = mDefaultBufferCreateInfo;
+        createInfo.size                = getSize();
+        VkMemoryPropertyFlags memFlags = getVkMemPropertyFlags();
+
+        if (IsError(mBuffer.initExternal(mContext, memFlags, createInfo, vkExtMemoryHandleType,
+                                         sharedBufferFD)))
+        {
+            ANGLE_CL_RETURN_ERROR(CL_OUT_OF_RESOURCES);
+        }
+
+        // transfer ownership of external memory object from Vulkan to back to the application
+        VkMemoryGetFdInfoKHR info = {};
+        info.sType                = VK_STRUCTURE_TYPE_MEMORY_GET_FD_INFO_KHR;
+        info.memory               = getBuffer().getDeviceMemory();
+        info.handleType           = vkExtMemoryHandleType;
+        int oldSharedBufferFD     = -1;
+        VkResult result =
+            vkGetMemoryFdKHR(mContext->getRenderer()->getDevice(), &info, &oldSharedBufferFD);
+        ASSERT(result == VK_SUCCESS);
+        ASSERT(oldSharedBufferFD >= 0);
+    }
+    else
+    {
+        ERR() << "External memory handle not found";
+        ASSERT(false);
+    }
+
     return angle::Result::Continue;
 }
 
@@ -655,8 +798,10 @@ void CLImageVk::packPixels(const void *fillColor, PixelColor *packedColor)
             else
             {
                 for (unsigned int i = 0; i < channelCount; i++)
+                {
                     packedColor->u8[i] =
                         static_cast<unsigned char>(NormalizeFloatValue(srcVector[i], 255.f));
+                }
             }
             break;
         }
@@ -664,68 +809,86 @@ void CLImageVk::packPixels(const void *fillColor, PixelColor *packedColor)
         {
             int *srcVector = static_cast<int *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->s8[i] = static_cast<char>(std::clamp(srcVector[i], -128, 127));
+            }
             break;
         }
         case CL_UNSIGNED_INT8:
         {
             unsigned int *srcVector = static_cast<unsigned int *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->u8[i] = static_cast<unsigned char>(
                     std::clamp(static_cast<unsigned int>(srcVector[i]),
                                static_cast<unsigned int>(0), static_cast<unsigned int>(255)));
+            }
             break;
         }
         case CL_UNORM_INT16:
         {
             float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->u16[i] =
                     static_cast<unsigned short>(NormalizeFloatValue(srcVector[i], 65535.f));
+            }
             break;
         }
         case CL_SIGNED_INT16:
         {
             int *srcVector = static_cast<int *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->s16[i] = static_cast<short>(std::clamp(srcVector[i], -32768, 32767));
+            }
             break;
         }
         case CL_UNSIGNED_INT16:
         {
             unsigned int *srcVector = static_cast<unsigned int *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->u16[i] = static_cast<unsigned short>(
                     std::clamp(static_cast<unsigned int>(srcVector[i]),
                                static_cast<unsigned int>(0), static_cast<unsigned int>(65535)));
+            }
             break;
         }
         case CL_HALF_FLOAT:
         {
             float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->fp16[i] = cl_half_from_float(srcVector[i], CL_HALF_RTE);
+            }
             break;
         }
         case CL_SIGNED_INT32:
         {
             int *srcVector = static_cast<int *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->s32[i] = static_cast<int>(srcVector[i]);
+            }
             break;
         }
         case CL_UNSIGNED_INT32:
         {
             unsigned int *srcVector = static_cast<unsigned int *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->u32[i] = static_cast<unsigned int>(srcVector[i]);
+            }
             break;
         }
         case CL_FLOAT:
         {
             float *srcVector = static_cast<float *>(const_cast<void *>(fillColor));
             for (unsigned int i = 0; i < channelCount; i++)
+            {
                 packedColor->fp32[i] = srcVector[i];
+            }
             break;
         }
         default:
