@@ -152,6 +152,30 @@
       },
       "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbc2de4_f69a1c92",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9996,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-04T14:42:08Z",
+      "side": 1,
+      "message": "I\u0027m not opposed to this in theory, but we can also tell them to create the context with `EGL_CONTEXT_OPENGL_DEBUG_BIT_KHR` to the same effect. How about that?\n\n_Or_ we can add a feature to force contexts into debug mode (which currently affects nothing other than this reporting), how about that?",
+      "parentUuid": "192770b3_7f8eebba",
+      "range": {
+        "startLine": 9996,
+        "startChar": 0,
+        "endLine": 9996,
+        "endChar": 22
+      },
+      "revId": "e3922a5abe6b726a27736695e2bbbf4df3ef73f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
