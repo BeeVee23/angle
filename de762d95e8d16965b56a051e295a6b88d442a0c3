@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t these tests fail on pixel devices in chromium bots?",
       "revId": "de762d95e8d16965b56a051e295a6b88d442a0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307f31b9_4c4433c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-05T23:20:45Z",
+      "side": 1,
+      "message": "Since the Pixel devices on the bots do not support fragment shading rate, they are reported as `Not Supported` and pass.",
+      "parentUuid": "a25e3de6_a0f4d68d",
+      "revId": "de762d95e8d16965b56a051e295a6b88d442a0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
