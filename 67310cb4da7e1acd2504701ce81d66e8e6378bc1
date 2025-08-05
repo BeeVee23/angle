@@ -39,6 +39,30 @@
       },
       "revId": "67310cb4da7e1acd2504701ce81d66e8e6378bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11305366_6c78bd0d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-05T17:21:07Z",
+      "side": 1,
+      "message": "+1 with roundDown as well.",
+      "parentUuid": "e887b7f5_7831d90d",
+      "range": {
+        "startLine": 2706,
+        "startChar": 12,
+        "endLine": 2706,
+        "endChar": 19
+      },
+      "revId": "67310cb4da7e1acd2504701ce81d66e8e6378bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
