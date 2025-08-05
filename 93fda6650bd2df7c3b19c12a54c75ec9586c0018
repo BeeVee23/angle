@@ -51,6 +51,24 @@
       "message": "why is this modification needed?",
       "revId": "93fda6650bd2df7c3b19c12a54c75ec9586c0018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a1b024_f900c7c6",
+        "filename": "src/tests/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-05T23:05:40Z",
+      "side": 1,
+      "message": "This was done automatically during the formatting.",
+      "parentUuid": "332b1579_8f791066",
+      "revId": "93fda6650bd2df7c3b19c12a54c75ec9586c0018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
