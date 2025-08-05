@@ -16,6 +16,29 @@
       "message": "Thanks",
       "revId": "67310cb4da7e1acd2504701ce81d66e8e6378bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e887b7f5_7831d90d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2706,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-05T14:28:26Z",
+      "side": 1,
+      "message": "Should this be `roundDown`? If uint16 elements are used and the buffer size is say 7, then only 3 indices can be read not 4. You can also tell it should round down by the fact that rounding up could make the size go out of the buffer bounds.",
+      "range": {
+        "startLine": 2706,
+        "startChar": 12,
+        "endLine": 2706,
+        "endChar": 19
+      },
+      "revId": "67310cb4da7e1acd2504701ce81d66e8e6378bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
