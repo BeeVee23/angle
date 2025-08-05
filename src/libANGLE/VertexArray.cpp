@@ -369,14 +369,11 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
     Buffer *oldBuffer = mVertexArrayBuffers[bindingIndex].get();
 
     DirtyBindingBits dirtyBindingBits;
-    dirtyBindingBits.set(DIRTY_BINDING_BUFFER, oldBuffer != boundBuffer);
+    // Even if we are rebinding the same buffer, buffer could have been changed in another context.
+    // We must dirty it so that buffer will be checked again.
+    dirtyBindingBits.set(DIRTY_BINDING_BUFFER, true);
     dirtyBindingBits.set(DIRTY_BINDING_STRIDE, static_cast<GLuint>(stride) != binding->getStride());
     dirtyBindingBits.set(DIRTY_BINDING_OFFSET, offset != binding->getOffset());
-
-    if (dirtyBindingBits.none())
-    {
-        return dirtyBindingBits;
-    }
 
     if (boundBuffer != oldBuffer)
     {
@@ -417,6 +414,12 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
             mCachedBufferPropertyMutableOrImpersistent.set(bindingIndex, false);
             updateCachedArrayBuffersMasks(false, false, false, binding->getBoundAttributesMask());
         }
+    }
+    else
+    {
+        // Rebinding the same buffer. Check cached buffer properties in case it has been modified in
+        // other contexts.
+        updateCachedMappedArrayBuffersBinding(bindingIndex);
     }
 
     binding->setOffset(offset);
