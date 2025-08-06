@@ -1136,11 +1136,20 @@ angle_source_set("libANGLE_no_vulkan") {
     public_deps += [ "src/libANGLE/renderer/cl:angle_cl_backend" ]
   }
 
+<<<<<<< PATCH SET (cb11177ab305879f3e18e371950b7b0d88e6940d Use the chrome plugin in select Angle build recipes)
+||||||| BASE      (f3b4b71643e8576a1f2079fa3c355fcf119a2b56 TracePerfTest: Disable debug callbacks for GLES1 on Android)
+  # Enable extra Chromium style warnings for libANGLE.
+  if (is_clang && angle_has_build && !is_nacl) {
+    suppressed_configs -= [ "//build/config/clang:find_bad_constructs" ]
+  }
+
+=======
   # Enable extra Chromium style warnings for libANGLE.
   if (is_clang && angle_has_build) {
     suppressed_configs -= [ "//build/config/clang:find_bad_constructs" ]
   }
 
+>>>>>>> BASE      (899f3505748e5f7a83994ef774c44a7b1b6a995a TestSuite: Android: Call onCrashOrTimeout() on test crash)
   if (is_apple) {
     sources += libangle_mac_sources
   }
