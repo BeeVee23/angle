@@ -369,54 +369,48 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
     Buffer *oldBuffer = mVertexArrayBuffers[bindingIndex].get();
 
     DirtyBindingBits dirtyBindingBits;
-    dirtyBindingBits.set(DIRTY_BINDING_BUFFER, oldBuffer != boundBuffer);
+    // Even if we are rebinding the same buffer, buffer could have been changed in another context.
+    // We must dirty it so that buffer will be checked again.
+    dirtyBindingBits.set(DIRTY_BINDING_BUFFER, true);
     dirtyBindingBits.set(DIRTY_BINDING_STRIDE, static_cast<GLuint>(stride) != binding->getStride());
     dirtyBindingBits.set(DIRTY_BINDING_OFFSET, offset != binding->getOffset());
 
-    if (dirtyBindingBits.none())
+    // Several nullptr checks are combined here for optimization purposes.
+    if (oldBuffer)
     {
-        return dirtyBindingBits;
+        oldBuffer->onNonTFBindingChanged(-1);
+        oldBuffer->removeVertexArrayBinding(context, bindingIndex);
+        oldBuffer->release(context);
+        mBufferBindingMask.reset(bindingIndex);
     }
 
-    if (boundBuffer != oldBuffer)
+    mVertexArrayBuffers[bindingIndex].assign(boundBuffer);
+
+    // Update client memory attribute pointers. Affects all bound attributes.
+    if (boundBuffer)
     {
-        // Several nullptr checks are combined here for optimization purposes.
-        if (oldBuffer)
+        boundBuffer->addRef();
+        boundBuffer->onNonTFBindingChanged(1);
+        boundBuffer->addVertexArrayBinding(context, bindingIndex);
+        if (context->isWebGL())
         {
-            oldBuffer->onNonTFBindingChanged(-1);
-            oldBuffer->removeVertexArrayBinding(context, bindingIndex);
-            oldBuffer->release(context);
-            mBufferBindingMask.reset(bindingIndex);
+            mCachedTransformFeedbackConflictedBindingsMask.set(
+                bindingIndex, boundBuffer->hasWebGLXFBBindingConflict(true));
         }
-
-        mVertexArrayBuffers[bindingIndex].assign(boundBuffer);
-
-        // Update client memory attribute pointers. Affects all bound attributes.
-        if (boundBuffer)
+        mBufferBindingMask.set(bindingIndex);
+        mState.mClientMemoryAttribsMask &= ~binding->getBoundAttributesMask();
+        updateCachedMappedArrayBuffersBinding(bindingIndex);
+    }
+    else
+    {
+        if (context->isWebGL())
         {
-            boundBuffer->addRef();
-            boundBuffer->onNonTFBindingChanged(1);
-            boundBuffer->addVertexArrayBinding(context, bindingIndex);
-            if (context->isWebGL())
-            {
-                mCachedTransformFeedbackConflictedBindingsMask.set(
-                    bindingIndex, boundBuffer->hasWebGLXFBBindingConflict(true));
-            }
-            mBufferBindingMask.set(bindingIndex);
-            mState.mClientMemoryAttribsMask &= ~binding->getBoundAttributesMask();
-            updateCachedMappedArrayBuffersBinding(bindingIndex);
+            mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, false);
         }
-        else
-        {
-            if (context->isWebGL())
-            {
-                mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, false);
-            }
-            mState.mClientMemoryAttribsMask |= binding->getBoundAttributesMask();
-            mCachedBufferPropertyMapped.set(bindingIndex, false);
-            mCachedBufferPropertyMutableOrImpersistent.set(bindingIndex, false);
-            updateCachedArrayBuffersMasks(false, false, false, binding->getBoundAttributesMask());
-        }
+        mState.mClientMemoryAttribsMask |= binding->getBoundAttributesMask();
+        mCachedBufferPropertyMapped.set(bindingIndex, false);
+        mCachedBufferPropertyMutableOrImpersistent.set(bindingIndex, false);
+        updateCachedArrayBuffersMasks(false, false, false, binding->getBoundAttributesMask());
     }
 
     binding->setOffset(offset);
@@ -689,37 +683,17 @@ void VertexArray::onBind(const Context *context)
         Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
         ASSERT(bufferGL != nullptr);
         ASSERT(bindingIndex != kElementArrayBufferIndex);
-
         bufferGL->addVertexArrayBinding(context, bindingIndex);
-        updateCachedMappedArrayBuffersBinding(bindingIndex);
     }
 
-    if (mBufferAccessValidationEnabled)
+    while (bufferBindingMask.any())
     {
-        for (size_t bindingIndex : bufferBindingMask)
-        {
-            Buffer *bufferGL                = mVertexArrayBuffers[bindingIndex].get();
-            mCachedBufferSize[bindingIndex] = bufferGL->getSize();
-            updateCachedElementLimit(mState.mVertexBindings[bindingIndex],
-                                     mCachedBufferSize[bindingIndex]);
-        }
+        size_t bindingIndex                      = bufferBindingMask.first();
+        const Buffer *buffer                     = mVertexArrayBuffers[bindingIndex].get();
+        VertexArrayBufferBindingMask bindingMask = buffer->getVertexArrayBinding(context);
+        onSharedBufferBind(context, buffer, bindingMask);
+        bufferBindingMask &= ~bindingMask;
     }
-
-    if (context->isWebGL())
-    {
-        for (size_t bindingIndex : bufferBindingMask)
-        {
-            Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
-            updateCachedTransformFeedbackBindingValidation(bindingIndex, bufferGL);
-        }
-    }
-
-    // Buffers may have changed while vertex array was not current, we need to check buffer's
-    // internal storage and set proper dirty bits if buffer has changed since last syncState.
-    mDirtyBits |= mVertexArray->checkBufferForDirtyBits(context, mBufferBindingMask);
-
-    // Always reset mIndexRangeInlineCache since we lost buffer observation while unbind
-    mIndexRangeInlineCache = {};
 
     onStateChange(angle::SubjectMessage::ContentsChanged);
 }
@@ -802,6 +776,49 @@ bool VertexArrayPrivate::hasTransformFeedbackBindingConflict(const Context *cont
     }
 
     return false;
+}
+
+void VertexArray::onSharedBufferBind(const Context *context,
+                                     const Buffer *buffer,
+                                     VertexArrayBufferBindingMask bufferBindingMask)
+{
+    bufferBindingMask &= mBufferBindingMask;
+    ASSERT(bufferBindingMask.any());
+
+    // vertexBufferBindingMask is bufferBindingMask without elementBuffer.
+    VertexArrayBufferBindingMask vertexBufferBindingMask = bufferBindingMask;
+    vertexBufferBindingMask.reset(kElementArrayBufferIndex);
+
+    for (size_t bindingIndex : vertexBufferBindingMask)
+    {
+        updateCachedMappedArrayBuffersBinding(bindingIndex);
+    }
+
+    if (mBufferAccessValidationEnabled)
+    {
+        for (size_t bindingIndex : vertexBufferBindingMask)
+        {
+            ASSERT(buffer == mVertexArrayBuffers[bindingIndex].get());
+            mCachedBufferSize[bindingIndex] = buffer->getSize();
+            updateCachedElementLimit(mState.mVertexBindings[bindingIndex],
+                                     mCachedBufferSize[bindingIndex]);
+        }
+    }
+
+    if (context->isWebGL())
+    {
+        for (size_t bindingIndex : vertexBufferBindingMask)
+        {
+            Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
+            updateCachedTransformFeedbackBindingValidation(bindingIndex, bufferGL);
+        }
+    }
+
+    // Set proper dirty bits on VertexArray
+    mDirtyBits |= mVertexArray->checkBufferForDirtyBits(context, bufferBindingMask);
+
+    // mIndexRangeInlineCache is no longer invalid
+    mIndexRangeInlineCache = {};
 }
 
 void VertexArray::onBufferChanged(const Context *context,
