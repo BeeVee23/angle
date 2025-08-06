@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb69ec1_241cac47",
+        "filename": "src/tests/gl_tests/RendererTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-06T11:12:54Z",
+      "side": 1,
+      "message": "nit: We can assert here that the returned version is \u003e\u003d requested version.",
+      "revId": "349fd7c211cae8791d1b0ba621e8ca0ebff100b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
