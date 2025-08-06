@@ -193,7 +193,21 @@ ANGLE_INLINE void Context::bindBuffer(BufferBinding target, BufferID buffer)
     // Early return if rebinding the same buffer
     if (bufferObject == mState.getTargetBuffer(target))
     {
-        return;
+        if (bufferObject != nullptr && isShared())
+        {
+            VertexArrayBufferBindingMask bindingMask = bufferObject->getVertexArrayBinding(this);
+            if (bindingMask.any())
+            {
+                ASSERT(mState.mVertexArray != nullptr);
+                mState.mVertexArray->onSharedBufferRebind(this, bindingMask);
+                mState.setObjectDirty(GL_VERTEX_ARRAY);
+                mPrivateStateCache.onVertexArrayBufferContentsChange();
+            }
+        }
+        else
+        {
+            return;
+        }
     }
 
     mState.setBufferBinding(this, target, bufferObject);

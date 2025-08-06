@@ -793,6 +793,47 @@ bool VertexArrayPrivate::hasTransformFeedbackBindingConflict(const Context *cont
     return false;
 }
 
+void VertexArray::onSharedBufferRebind(const Context *context,
+                                       VertexArrayBufferBindingMask bufferBindingMask)
+{
+    bufferBindingMask &= mBufferBindingMask;
+    ASSERT(bufferBindingMask.any());
+
+    VertexArrayBufferBindingMask vertexBufferBindingMask = bufferBindingMask;
+    vertexBufferBindingMask.reset(kElementArrayBufferIndex);
+    for (size_t bindingIndex : vertexBufferBindingMask)
+    {
+        updateCachedMappedArrayBuffersBinding(bindingIndex);
+    }
+
+    if (mBufferAccessValidationEnabled)
+    {
+        for (size_t bindingIndex : vertexBufferBindingMask)
+        {
+            const Buffer *buffer            = mVertexArrayBuffers[bindingIndex].get();
+            mCachedBufferSize[bindingIndex] = buffer->getSize();
+            updateCachedElementLimit(mState.mVertexBindings[bindingIndex],
+                                     mCachedBufferSize[bindingIndex]);
+        }
+    }
+
+    if (context->isWebGL())
+    {
+        for (size_t bindingIndex : vertexBufferBindingMask)
+        {
+            updateCachedTransformFeedbackBindingValidation(bindingIndex);
+        }
+    }
+
+    // Set proper dirty bits on VertexArray
+    uint64_t bits = bufferBindingMask.bits();
+    bits <<= gl::VertexArray::DIRTY_BIT_BINDING_0;
+    mDirtyBits |= gl::VertexArray::DirtyBits(bits);
+
+    // mIndexRangeInlineCache is no longer invalid
+    mIndexRangeInlineCache = {};
+}
+
 void VertexArray::onBufferChanged(const Context *context,
                                   angle::SubjectMessage message,
                                   VertexArrayBufferBindingMask vertexArrayBufferBindingMask)

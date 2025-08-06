@@ -385,6 +385,9 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
                          angle::SubjectMessage message,
                          VertexArrayBufferBindingMask vertexArrayBufferBindingMask);
 
+    void onSharedBufferRebind(const Context *context,
+                              VertexArrayBufferBindingMask vertexArrayBufferBindingMask);
+
     const VertexArrayBuffers &getBufferBindingPointers() const { return mVertexArrayBuffers; }
 
   private:
