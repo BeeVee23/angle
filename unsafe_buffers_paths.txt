@@ -1,5 +1,13 @@
-# Enable unsafety checks for angle.
+# Copyright 2025 The PDFium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
 
+# See Chromium's `docs/unsafe_buffers.md`.
+
+# Enable unsafety checks for angle.
 .libc,buffers
 
+# Exempt the following directories (initial set).
+-src/test
+-src/third_party
 -third_party/
