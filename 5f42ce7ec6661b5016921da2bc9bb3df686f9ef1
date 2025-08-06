@@ -16,6 +16,24 @@
       "message": "Checked that the new suite takes 1 minute at most, capacity-wise LGTM.",
       "revId": "5f42ce7ec6661b5016921da2bc9bb3df686f9ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b488fd_bbe49832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-06T18:56:34Z",
+      "side": 1,
+      "message": "Thanks Yuly for checking!",
+      "parentUuid": "3e844d6a_962f62ed",
+      "revId": "5f42ce7ec6661b5016921da2bc9bb3df686f9ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
