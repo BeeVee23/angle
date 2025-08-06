@@ -108,7 +108,7 @@
       'gn_args': 'angle_with_capture_by_default=true',
     },
     'chrome_plugin': {
-      'gn_args': 'clang_use_chrome_plugins = true',
+      'gn_args': 'clang_use_chrome_plugins=true clang_unsafe_buffers_paths="//unsafe_buffers_paths.txt"',
     },
     'cxx17': {
       # Skia does not support C++20 yet: b/330910097
