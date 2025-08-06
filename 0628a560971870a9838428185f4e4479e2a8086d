@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7440ea_943da468",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-06T20:45:39Z",
+      "side": 1,
+      "message": "Suggestion nit: Define via `using`?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 65
+      },
+      "revId": "0628a560971870a9838428185f4e4479e2a8086d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
