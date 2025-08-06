@@ -99,6 +99,9 @@ EXPORTS
     eglQueryDisplayAttribANGLE
     eglQueryStringiANGLE
 
+    ; EGL_ANGLE_frame_boundary
+    eglFrameBoundaryANGLE
+
     ; EGL_ANGLE_metal_shared_event_sync
     eglCopyMetalSharedEventANGLE
 

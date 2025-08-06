@@ -7365,4 +7365,13 @@ bool ValidateSetValidationEnabledANGLE(const ValidationContext *val, EGLBoolean 
     return true;
 }
 
+bool ValidateFrameBoundaryANGLE(const ValidationContext *val,
+                                const egl::Display *display,
+                                egl::SurfaceID surfaceID)
+{
+    ANGLE_VALIDATION_TRY(ValidateSurface(val, display, surfaceID));
+
+    return true;
+}
+
 }  // namespace egl

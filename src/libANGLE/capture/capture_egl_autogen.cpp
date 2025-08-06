@@ -1150,6 +1150,19 @@ CallCapture CaptureQueryDisplayAttribANGLE(egl::Thread *thread,
     return CallCapture(angle::EntryPoint::EGLQueryDisplayAttribANGLE, std::move(paramBuffer));
 }
 
+CallCapture CaptureFrameBoundaryANGLE(egl::Thread *thread,
+                                      bool isCallValid,
+                                      egl::Display *dpyPacked,
+                                      SurfaceID surfacePacked)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+
+    return CallCapture(angle::EntryPoint::EGLFrameBoundaryANGLE, std::move(paramBuffer));
+}
+
 CallCapture CaptureCopyMetalSharedEventANGLE(egl::Thread *thread,
                                              bool isCallValid,
                                              egl::Display *dpyPacked,

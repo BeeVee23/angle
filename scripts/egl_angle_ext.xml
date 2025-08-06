@@ -150,6 +150,11 @@
             <proto>void <name>eglSetValidationEnabledANGLE</name></proto>
             <param><ptype>EGLBoolean</ptype> <name>validationState</name></param>
         </command>
+        <command>
+            <proto>void <name>eglFrameBoundaryANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+        </command>
     </commands>
     <!-- SECTION: ANGLE extension interface definitions -->
     <extensions>
@@ -528,6 +533,11 @@
         <extension name="EGL_ANGLE_memory_usage_report" supported="egl">
             <require>
                 <enum name="EGL_CONTEXT_MEMORY_USAGE_ANGLE"/>
+            </require>
+        </extension>
+        <extension name="EGL_ANGLE_frame_boundary" supported="egl">
+            <require>
+                <command name="eglFrameBoundaryANGLE"/>
             </require>
         </extension>
     </extensions>

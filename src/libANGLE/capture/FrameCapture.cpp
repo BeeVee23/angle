@@ -5664,6 +5664,10 @@ bool SkipCall(EntryPoint entryPoint)
             // - Swap is handled specially by the trace harness.
             return true;
 
+        case EntryPoint::EGLFrameBoundaryANGLE:
+            // This is equivalent to SwapBuffers, from frame capture perspective
+            return true;
+
         default:
             break;
     }

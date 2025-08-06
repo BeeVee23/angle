@@ -9508,6 +9508,15 @@ void Context::onPreSwap()
     getShareGroup()->getFrameCaptureShared()->onEndFrame(this);
 }
 
+void Context::frameBoundary()
+{
+    angle::FrameCaptureShared *frameCaptureShared = getShareGroup()->getFrameCaptureShared();
+    if (frameCaptureShared->enabled())
+    {
+        frameCaptureShared->onEndFrame(this);
+    }
+}
+
 void Context::getTexImage(TextureTarget target,
                           GLint level,
                           GLenum format,

@@ -879,6 +879,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 #endif
 
     void onPreSwap();
+    void frameBoundary();
 
     ANGLE_INLINE Program *getActiveLinkedProgram() const
     {

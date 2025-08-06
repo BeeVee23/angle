@@ -1,16 +1,16 @@
 {
   "scripts/egl_angle_ext.xml":
-    "8389749098fae1d5c832a06b5be51dc1",
+    "4af845165e8a936cde11b9aff606f5d5",
   "scripts/generate_loader.py":
     "93c78a8d11323fa311fed5118fbcf083",
   "scripts/gl_angle_ext.xml":
     "da4ecccdd77635f1b0e9d4664f856706",
   "scripts/registry_xml.py":
-    "15b29345de1215203addd0a2a7af530e",
+    "befd25c2f97117c88e16cfaf0a485d36",
   "src/libEGL/egl_loader_autogen.cpp":
-    "2aca2a57c51fc2b1c7e1da0a7ccf6107",
+    "2364a81efb06e634b53e4594e0827158",
   "src/libEGL/egl_loader_autogen.h":
-    "bde0152d45cd681ab4e416a362a391d8",
+    "263406e58e18ad0e150375e01855a4d4",
   "third_party/EGL-Registry/src/api/egl.xml":
     "2056d54ea07156f1988ca1366bdee21a",
   "third_party/OpenCL-Docs/src/xml/cl.xml":
@@ -22,17 +22,17 @@
   "third_party/OpenGL-Registry/src/xml/wgl.xml":
     "eae784bf4d1b983a42af5671b140b7c4",
   "util/capture/trace_egl_loader_autogen.cpp":
-    "a05c41eb1cc6e24c006cb3f462b694cf",
+    "8bbc9b2a81e29bd8e0b491461aa5763a",
   "util/capture/trace_egl_loader_autogen.h":
-    "9adc81af729078b16b36647f02401342",
+    "cc55be27535251d2a712d0c86317769a",
   "util/capture/trace_gles_loader_autogen.cpp":
     "16cb9f0cdf7ee7dbf4d12085f4a2ae1e",
   "util/capture/trace_gles_loader_autogen.h":
     "1a94e35a444206870daafa18412debe3",
   "util/egl_loader_autogen.cpp":
-    "ae6abfc6c2c0a997ad59258dfc0339ce",
+    "2a32f5ab3ad3ec9154be96e6029f92a2",
   "util/egl_loader_autogen.h":
-    "ea5f73048616a6fc80eaa7e93ef5f0ce",
+    "ed7fc64fb0236a76f9d3e5758a780896",
   "util/gles_loader_autogen.cpp":
     "adef140eeb58bc8d6bde25700d3c23ca",
   "util/gles_loader_autogen.h":

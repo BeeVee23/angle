@@ -81,6 +81,7 @@ const ProcEntry g_procTable[] = {
     {"eglDupNativeFenceFDANDROID", P(EGL_DupNativeFenceFDANDROID)},
     {"eglExportVkImageANGLE", P(EGL_ExportVkImageANGLE)},
     {"eglForceGPUSwitchANGLE", P(EGL_ForceGPUSwitchANGLE)},
+    {"eglFrameBoundaryANGLE", P(EGL_FrameBoundaryANGLE)},
     {"eglGetCompositorTimingANDROID", P(EGL_GetCompositorTimingANDROID)},
     {"eglGetCompositorTimingSupportedANDROID", P(EGL_GetCompositorTimingSupportedANDROID)},
     {"eglGetConfigAttrib", P(EGL_GetConfigAttrib)},

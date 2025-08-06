@@ -322,6 +322,8 @@ const char *GetEntryPointName(EntryPoint ep)
             return "eglExportVkImageANGLE";
         case EntryPoint::EGLForceGPUSwitchANGLE:
             return "eglForceGPUSwitchANGLE";
+        case EntryPoint::EGLFrameBoundaryANGLE:
+            return "eglFrameBoundaryANGLE";
         case EntryPoint::EGLGetCompositorTimingANDROID:
             return "eglGetCompositorTimingANDROID";
         case EntryPoint::EGLGetCompositorTimingSupportedANDROID:

@@ -668,6 +668,39 @@ EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
     return returnValue;
 }
 
+// EGL_ANGLE_frame_boundary
+void EGLAPIENTRY EGL_FrameBoundaryANGLE(EGLDisplay dpy, EGLSurface surface)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(FrameBoundaryANGLE, "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR "",
+                  (uintptr_t)dpy, (uintptr_t)surface);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(FrameBoundaryANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE_VOID(thread, FrameBoundaryANGLE, GetDisplayIfValid(dpyPacked),
+                                        dpyPacked, surfacePacked);
+            }
+            else
+            {
+            }
+
+            FrameBoundaryANGLE(thread, dpyPacked, surfacePacked);
+        }
+
+        ANGLE_CAPTURE_EGL(FrameBoundaryANGLE, true, thread, dpyPacked, surfacePacked);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {

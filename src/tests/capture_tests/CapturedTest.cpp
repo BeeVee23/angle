@@ -587,6 +587,36 @@ void main()
     }
 }
 
+// This is just like MultiFrame but uses eglFrameBoundaryANGLE
+TEST_P(CapturedTest, FrameBoundary)
+{
+    MultiFrame multiFrame;
+    multiFrame.testSetUp();
+
+    // Swap before the first frame so that setup gets its own frame
+    eglFrameBoundaryANGLE(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface());
+    multiFrame.frame1();
+
+    eglFrameBoundaryANGLE(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface());
+    multiFrame.frame2();
+
+    eglFrameBoundaryANGLE(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface());
+    multiFrame.frame3();
+
+    eglFrameBoundaryANGLE(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface());
+    multiFrame.frame4();
+
+    // Empty frames to reach capture end.
+    for (int i = 0; i < 10; i++)
+    {
+        eglFrameBoundaryANGLE(getEGLWindow()->getDisplay(), getEGLWindow()->getSurface());
+    }
+    // Note: test teardown adds an additonal swap in
+    // ANGLETestBase::ANGLETestPreTearDown() when --angle-per-test-capture-label
+
+    multiFrame.testTearDown();
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(CapturedTest);
 // Capture is only supported on the Vulkan backend
 ANGLE_INSTANTIATE_TEST(CapturedTest, ES3_VULKAN());

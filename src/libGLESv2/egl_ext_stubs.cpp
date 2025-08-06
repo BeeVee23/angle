@@ -1107,4 +1107,17 @@ EGLBoolean QuerySupportedCompressionRatesEXT(Thread *thread,
     return EGL_TRUE;
 }
 
+void FrameBoundaryANGLE(Thread *thread, egl::Display *display, SurfaceID surface)
+{
+    (void)surface;
+
+    gl::Context *context = thread->getContext();
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL(thread, display->prepareForCall(), "eglFrameBoundaryANGLE",
+                                   GetDisplayIfValid(display));
+    context->frameBoundary();
+
+    thread->setSuccess();
+}
+
 }  // namespace egl

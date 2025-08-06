@@ -253,6 +253,11 @@ bool ValidateQueryDisplayAttribANGLE(const ValidationContext *val,
                                      EGLint attribute,
                                      const EGLAttrib *value);
 
+// EGL_ANGLE_frame_boundary
+bool ValidateFrameBoundaryANGLE(const ValidationContext *val,
+                                const egl::Display *dpyPacked,
+                                SurfaceID surfacePacked);
+
 // EGL_ANGLE_metal_shared_event_sync
 bool ValidateCopyMetalSharedEventANGLE(const ValidationContext *val,
                                        const egl::Display *dpyPacked,

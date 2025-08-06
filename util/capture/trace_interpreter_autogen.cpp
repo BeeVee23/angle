@@ -253,6 +253,13 @@ CallCapture ParseCallCapture(const Token &nameToken,
                                                                                       strings);
         return CallCapture(EntryPoint::EGLForceGPUSwitchANGLE, std::move(params));
     }
+    if (strcmp(nameToken, "eglFrameBoundaryANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLFRAMEBOUNDARYANGLEPROC>::type>(paramTokens,
+                                                                                     strings);
+        return CallCapture(EntryPoint::EGLFrameBoundaryANGLE, std::move(params));
+    }
     if (strcmp(nameToken, "eglGetCompositorTimingANDROID") == 0)
     {
         ParamBuffer params =

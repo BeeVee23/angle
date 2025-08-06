@@ -798,6 +798,13 @@ ANGLE_INLINE ScopedContextMutexLock GetContextLock_SetValidationEnabledANGLE(Thr
     return {};
 }
 
+// EGL_ANGLE_frame_boundary
+ANGLE_INLINE ScopedContextMutexLock GetContextLock_FrameBoundaryANGLE(Thread *thread,
+                                                                      egl::Display *display)
+{
+    return {};
+}
+
 }  // namespace egl
 
 #endif  // LIBGLESV2_EGL_CONTEXT_LOCK_IMPL_H_

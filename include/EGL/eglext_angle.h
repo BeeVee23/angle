@@ -468,6 +468,19 @@ EGLAPI void EGLAPIENTRY eglSetValidationEnabledANGLE(EGLBoolean validationState)
 #define EGL_CONTEXT_PASSTHROUGH_SHADERS_ANGLE 0x3463
 #endif /* EGL_ANGLE_create_context_passthrough_shaders */
 
+#ifndef EGL_ANGLE_frame_boundary
+#define EGL_ANGLE_frame_boundary 1
+typedef void (EGLAPIENTRYP PFNEGLFRAMEBOUNDARYANGLEPROC)(EGLDisplay dpy, EGLSurface surface);
+#ifdef EGL_EGLEXT_PROTOTYPES
+EGLAPI void EGLAPIENTRY eglFrameBoundaryANGLE(EGLDisplay dpy, EGLSurface surface);
+#endif
+#endif /* EGL_ANGLE_frame_boundary */
+
+typedef void(EGLAPIENTRYP PFNEGLRELEASEHIGHPOWERGPUANGLEPROC) (EGLDisplay dpy, EGLContext ctx);
+#ifdef EGL_EGLEXT_PROTOTYPES
+EGLAPI void EGLAPIENTRY eglReleaseHighPowerGPUANGLE(EGLDisplay dpy, EGLContext ctx);
+#endif
+
 // clang-format on
 
 #endif  // INCLUDE_EGL_EGLEXT_ANGLE_

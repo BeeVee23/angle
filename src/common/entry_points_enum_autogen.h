@@ -167,6 +167,7 @@ enum class EntryPoint
     EGLDupNativeFenceFDANDROID,
     EGLExportVkImageANGLE,
     EGLForceGPUSwitchANGLE,
+    EGLFrameBoundaryANGLE,
     EGLGetCompositorTimingANDROID,
     EGLGetCompositorTimingSupportedANDROID,
     EGLGetConfigAttrib,
