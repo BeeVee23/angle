@@ -1,0 +1,5 @@
+# Enable unsafety checks for angle.
+
+.libc,buffers
+
+-third_party/
