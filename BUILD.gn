@@ -700,7 +700,7 @@ angle_static_library("angle_gpu_info_util") {
 
     if (angle_use_x11 && angle_has_build) {
       sources += libangle_gpu_info_util_x11_sources
-      deps += [ "src/third_party/libXNVCtrl:libXNVCtrl" ]
+      deps += [ "src/third_party/libXNVCtrl" ]
       defines += [ "GPU_INFO_USE_X11" ]
       libs += [
         "X11",
@@ -1134,11 +1134,6 @@ angle_source_set("libANGLE_no_vulkan") {
 
   if (angle_enable_cl_passthrough) {
     public_deps += [ "src/libANGLE/renderer/cl:angle_cl_backend" ]
-  }
-
-  # Enable extra Chromium style warnings for libANGLE.
-  if (is_clang && angle_has_build && !is_nacl) {
-    suppressed_configs -= [ "//build/config/clang:find_bad_constructs" ]
   }
 
   if (is_apple) {
