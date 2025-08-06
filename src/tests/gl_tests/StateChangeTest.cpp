@@ -5702,11 +5702,13 @@ TEST_P(ValidationStateChangeTest, RebindBufferShouldPickupBufferChange)
     glDrawArrays(GL_TRIANGLES, 0, 6);
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
 
+    // Test reattach buffer to vertex array
     // Now switch back to context1 and draw. Since buffer is modified (map) in context2, we need to
-    // rebind the buffer. Rebind should pick up the buffer change and produce GL_INVALID_OPERATION.
+    // rebind/reattach the buffer. Rebind/reattach should pick up the buffer change and produce
+    // GL_INVALID_OPERATION. In this case, we do reattach via glVertexAttribPointer call.
     eglMakeCurrent(display, surface1, surface1, context1);
     EXPECT_EGL_SUCCESS();
-    glBindBuffer(GL_ARRAY_BUFFER, colorBuffer);
+    // glBindBuffer(GL_ARRAY_BUFFER, colorBuffer);
     glVertexAttribPointer(colorLoc, 4, GL_UNSIGNED_BYTE, GL_TRUE, 0, nullptr);
     glDrawArrays(GL_TRIANGLES, 0, 6);
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
@@ -5717,15 +5719,50 @@ TEST_P(ValidationStateChangeTest, RebindBufferShouldPickupBufferChange)
     ASSERT_GL_NO_ERROR();
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
 
-    // Now switch back to context2. Since buffer is modified in context1, we have to rebind the
+    // Now switch back to context2. Since buffer is modified in context1, we have to reattach the
     // buffer to pick up the buffer change. Then draw. Should also succeed.
     eglMakeCurrent(display, surface2, surface2, context2);
     EXPECT_EGL_SUCCESS();
-    glBindBuffer(GL_ARRAY_BUFFER, colorBuffer);
+    // glBindBuffer(GL_ARRAY_BUFFER, colorBuffer);
     glVertexAttribPointer(colorLoc, 4, GL_UNSIGNED_BYTE, GL_TRUE, 0, nullptr);
     glDrawArrays(GL_TRIANGLES, 0, 6);
     ASSERT_GL_NO_ERROR();
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+
+    // Test rebind buffer to context
+    // In context2, map color buffer again and draw, should produce produce GL_INVALID_OPERATION
+    // again.
+    GLColor *bufferPtr =
+        (GLColor *)glMapBufferRange(GL_ARRAY_BUFFER, 0, colorBufferSize, GL_MAP_WRITE_BIT);
+    for (size_t i = 0; i < 6; i++)
+    {
+        bufferPtr[i] = GLColor::red;
+    }
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    // Now switch back to context1 and draw. Since buffer is modified (map) in context2, we need to
+    // rebind the buffer. Rebind should pick up the buffer change and produce GL_INVALID_OPERATION.
+    eglMakeCurrent(display, surface1, surface1, context1);
+    EXPECT_EGL_SUCCESS();
+    glBindBuffer(GL_ARRAY_BUFFER, colorBuffer);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+
+    // Back to context2 and unmap the color buffer without draw
+    eglMakeCurrent(display, surface2, surface2, context2);
+    EXPECT_EGL_SUCCESS();
+    glUnmapBuffer(GL_ARRAY_BUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    // Switch back to context1 and rebind and draw. Rebind should pick up the buffer change and draw
+    // should succeed.
+    eglMakeCurrent(display, surface1, surface1, context1);
+    EXPECT_EGL_SUCCESS();
+    glBindBuffer(GL_ARRAY_BUFFER, colorBuffer);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
 
     // Clean up and destroy context2
     eglMakeCurrent(display, surface1, surface1, context1);
