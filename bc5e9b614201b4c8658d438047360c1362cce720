@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "055eff24_6faf1d6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T02:36:25Z",
+      "side": 1,
+      "message": "The commit message says error should be returned, then the last sentence says no error should be returned.\n\nAnyway the commit message needs to be reworded, since nothing is actually _fixed_ in this CL, just asserted.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "bc5e9b614201b4c8658d438047360c1362cce720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f5139f02_d4c15438",
@@ -31,6 +54,24 @@
       "writtenOn": "2025-08-07T02:10:57Z",
       "side": 1,
       "message": "Hi @syoussefi@chromium.org, if you have no further questions, could you give me a +2? thanks",
+      "revId": "bc5e9b614201b4c8658d438047360c1362cce720",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9898628b_f1c94c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T02:36:25Z",
+      "side": 1,
+      "message": "It needs a second reviewer, I\u0027ll assign someone else.",
+      "parentUuid": "2cc40bc7_d0865380",
       "revId": "bc5e9b614201b4c8658d438047360c1362cce720",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
