@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5029b5_06444701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:50:28Z",
+      "side": 1,
+      "message": "Would definitely be good to add a test for this",
+      "revId": "8983dec1d8b46027bd38a63967c66321b0b01948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe86673_9bd6aeef",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:50:28Z",
+      "side": 1,
+      "message": "Should this be `if (context-\u003eisWebGL())` by the way? It has a loop in it that can probably be improved with some bit op magic, but if it doesn\u0027t run outside webgl there\u0027s no need.",
+      "revId": "8983dec1d8b46027bd38a63967c66321b0b01948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
