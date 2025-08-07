@@ -1013,7 +1013,7 @@ deps = {
   },
 
   'third_party/SwiftShader': {
-    'url': Var('swiftshader_git') + '/SwiftShader@fdb6700ecb04103b658d2e4623d6bc663ba80ea8',
+    'url': Var('swiftshader_git') + '/SwiftShader@84b574d55e6d679158002e19cf24c2c146910c44',
     'condition': 'not build_with_chromium',
   },
 
