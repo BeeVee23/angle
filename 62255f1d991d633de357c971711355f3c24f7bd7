@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99559d74_2a53bbfe",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:01:12Z",
+      "side": 1,
+      "message": "nit: code dedup since the logic is not completely straightforward:\n\n```suggestion\n    Segment(Segment \u0026\u0026other)\n    {\n        *this \u003d std::move(other);\n    }\n```",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c1cb69_360464d7",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:01:12Z",
+      "side": 1,
+      "message": "```suggestion\n        // Make sure `other` is empty so its destructor doesn\u0027t delete the memory.\n        mData \u003d std::exchange(other.mData, nullptr);\n```",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e0f682_cea2deb1",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:01:12Z",
+      "side": 1,
+      "message": "What was the motivation for changing this from Span to uint8_t?",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

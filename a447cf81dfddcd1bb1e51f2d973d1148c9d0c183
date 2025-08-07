@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d05898_7b5269d3",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:01:12Z",
+      "side": 1,
+      "message": "This should be the same?\n\n```suggestion\n    mUnusedSegments \u003d std::move(mPoolSegments);\n```",
+      "revId": "a447cf81dfddcd1bb1e51f2d973d1148c9d0c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
