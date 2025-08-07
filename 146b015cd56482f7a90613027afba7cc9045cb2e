@@ -186,6 +186,30 @@
       },
       "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d12532a_81788169",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-08-07T21:12:04Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "4946865b_e19d803c",
+      "range": {
+        "startLine": 1720,
+        "startChar": 4,
+        "endLine": 1720,
+        "endChar": 23
+      },
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
