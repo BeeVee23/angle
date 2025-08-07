@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e74e4ad_7ad10923",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T13:48:48Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this `if`, it was there for size because it\u0027s an `Optional`.",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451e35a0_3514859a",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T13:48:48Z",
+      "side": 1,
+      "message": "This reveals another bug! That this function shouldn\u0027t have been called to begin with. As you\u0027ve noticed, this function expects all the image levels to be copied. That\u0027s because it doesn\u0027t actually expect to be called because the _application_ has changed formats; rather it\u0027s expected to be called because _internally_ we\u0027ve decided to change the format (hence the name).\n\nThe bug is that the other levels of the texture are lost. I\u0027ll add another comment about how to expose this bug with the current patchset.\n\n---\n\nTo fix this, I think we should do something in `TextureVk::respecifyImageStorage` before calling either `reinitImageAsRenderable` or `stageSelfAsSubresourceUpdates`. Right now, this check is done to know if the format needs to be changed (which can happen because the \"required access\" has changed):\n\n```\n        const vk::Format \u0026format \u003d getBaseLevelFormat(contextVk-\u003egetRenderer());\n        if (mImage-\u003egetActualFormatID() !\u003d format.getActualImageFormatID(getRequiredImageAccess()))\n```\n\nEvidently, that\u0027s not enough, because the format mismatch may also happen, as you\u0027ve discovered, by the application itself not just the \"required access\". So we need to find a way to distinguish between the two.\n\nOne easy check would be to add `\u0026\u0026 mImage-\u003egetLevelCount() \u003d\u003d getMipLevelCount(ImageMipLevels::EnabledLevels)`, so if the level count has changed, we go down the `stageSelfAsSubresourceUpdates` path. I\u0027m not 100% sure that\u0027s enough though, but it can be ok for now.",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cf0b9b_c03b2f10",
+        "filename": "src/tests/gl_tests/DXT1CompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T13:48:48Z",
+      "side": 1,
+      "message": "You can expose the bug where the contents of the other mips are lost in the current CL by adding the code below. If the first VkImage had all the 10 levels, then we recreate it with a single level, the other 9 levels should have been retained instead of thrown away.\n\nIf by any chance the original VkImage has only 1 level (because mipmapping is not originally enabled), we can enhance the test more. Like we could have mipmapping enabled, sample once. Then disable it, sample again. Then change the format so image is recreated, and finally do the operation below.\n\n```suggestion\n    EXPECT_PIXEL_COLOR_EQ(...);\n    ASSERT_GL_NO_ERROR();\n\n    // Restore mip level 0 to compressed format and ensure all levels are included in the texture.\n    glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_COMPRESSED_RGB_S3TC_DXT1_EXT, pixel_0_width,\n                           pixel_0_height, 0, pixel_0_size, pixel_0_data);\n    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);\n    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR_MIPMAP_LINEAR);\n\n    // Verify that all the mips are still correct.\n    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Texture2DLod(), essl3_shaders::fs::Texture2DLod());\n    for (uint32_t i \u003d 0; i \u003c 10; ++i)\n    {\n        // TODO: set lod to i\n        drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);\n        EXPECT_PIXEL_COLOR_EQ(...);\n        ASSERT_GL_NO_ERROR();\n    }\n```",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
