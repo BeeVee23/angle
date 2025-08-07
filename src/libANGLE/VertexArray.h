@@ -261,7 +261,9 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     // These are used to optimize draw call validation.
     void updateCachedElementLimit(const VertexBinding &binding, GLint64 bufferSize);
-    void updateCachedTransformFeedbackBindingValidation(size_t bindingIndex, const Buffer *buffer);
+    void updateCachedTransformFeedbackBindingValidation(
+        VertexArrayBufferBindingMask bufferBindingMask,
+        const Buffer *buffer);
     void updateCachedArrayBuffersMasks(bool isMapped,
                                        bool isImmutable,
                                        bool isPersistent,
@@ -384,6 +386,7 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
                                 IndexRange *indexRangeOut) const;
 
     void onBufferChanged(const Context *context,
+                         const Buffer *buffer,
                          angle::SubjectMessage message,
                          VertexArrayBufferBindingMask bufferBindingMask);
 
@@ -422,6 +425,7 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
     void setDependentDirtyBits(bool contentsChanged,
                                VertexArrayBufferBindingMask bufferBindingMask);
     void updateCachedMappedArrayBuffersBinding(size_t bindingIndex);
+    bool bufferMaskBitsPointToTheSameBuffer(VertexArrayBufferBindingMask bufferBindingMask) const;
 
     VertexArrayBuffers mVertexArrayBuffers;
     rx::VertexArrayImpl *mVertexArray;

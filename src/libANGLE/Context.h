@@ -948,7 +948,8 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     // Only used by vulkan backend.
     void onSwapChainImageChanged() const { mDefaultFramebuffer->onSwapChainImageChanged(); }
-    void onBufferChanged(const angle::SubjectMessage message,
+    void onBufferChanged(const Buffer *buffer,
+                         const angle::SubjectMessage message,
                          VertexArrayBufferBindingMask vertexArrayBufferBindingMask) const
     {
         // Notify current vertex array of the buffer changed. Note that other vertex arrays of this
@@ -957,7 +958,8 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
         if (vertexArrayBufferBindingMask.any())
         {
             ASSERT(mState.mVertexArray != nullptr);
-            mState.mVertexArray->onBufferChanged(this, message, vertexArrayBufferBindingMask);
+            mState.mVertexArray->onBufferChanged(this, buffer, message,
+                                                 vertexArrayBufferBindingMask);
         }
     }
 
