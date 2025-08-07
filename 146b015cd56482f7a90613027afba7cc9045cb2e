@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b634bf_c1bc9a50",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T17:42:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be global, please move to `SignalHandler`.\n\nAlso, for my curiosity, looking at `k*TestString` strings above, the brackets are farther apart here. I think the ones above follow `gtest`, what is this one following?",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e31408d_14c2ec71",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T17:42:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be global, please move to `InstallExceptionHandlers`",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4b536a_973936de",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T17:42:50Z",
+      "side": 1,
+      "message": "```suggestion\nstruct sigaction g_originalSigaction[NSIG];\n```",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664aad74_fafccf34",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T17:42:50Z",
+      "side": 1,
+      "message": "Naming:\n\n```suggestion\nTestSuite *g_thisTestSuite \u003d nullptr;\n```",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
