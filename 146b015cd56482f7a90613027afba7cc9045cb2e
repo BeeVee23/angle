@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7480f335_b3a3283f",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-07T21:36:33Z",
+      "side": 1,
+      "message": "From chat, AngleNativeTest.cpp is higher in the stack, doesn\u0027t have enough info to be useful.  I\u0027m okay with the nested sigaction on Android and removing it later.  Since the string is identical, anything depending on it *should* be okay with the new one.",
+      "parentUuid": "a1a604e9_7407ad7b",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e31408d_14c2ec71",
         "filename": "src/tests/test_utils/runner/TestSuite.cpp",
         "patchSetId": 2
