@@ -316,11 +316,14 @@ ANGLE_INLINE void VertexArray::updateCachedMappedArrayBuffersBinding(size_t bind
 }
 
 ANGLE_INLINE void VertexArrayPrivate::updateCachedTransformFeedbackBindingValidation(
-    size_t bindingIndex,
+    VertexArrayBufferBindingMask bufferBindingMask,
     const Buffer *buffer)
 {
     const bool hasConflict = buffer && buffer->hasWebGLXFBBindingConflict(true);
-    mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, hasConflict);
+    for (size_t bindingIndex : bufferBindingMask)
+    {
+        mCachedTransformFeedbackConflictedBindingsMask.set(bindingIndex, hasConflict);
+    }
 }
 
 void VertexArray::bindElementBuffer(const Context *context, Buffer *boundBuffer)
@@ -658,6 +661,24 @@ angle::Result VertexArray::syncState(const Context *context)
     return angle::Result::Continue;
 }
 
+bool VertexArray::bufferMaskBitsPointToTheSameBuffer(
+    VertexArrayBufferBindingMask bufferBindingMask) const
+{
+    const Buffer *buffer = nullptr;
+    for (size_t bindingIndex : bufferBindingMask)
+    {
+        if (buffer == nullptr)
+        {
+            buffer = mVertexArrayBuffers[bindingIndex].get();
+        }
+        else if (buffer != mVertexArrayBuffers[bindingIndex].get())
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 // This becomes current vertex array on the context
 void VertexArray::onBind(const Context *context)
 {
@@ -807,11 +828,7 @@ void VertexArray::onSharedBufferBind(const Context *context,
 
     if (context->isWebGL())
     {
-        for (size_t bindingIndex : vertexBufferBindingMask)
-        {
-            Buffer *bufferGL = mVertexArrayBuffers[bindingIndex].get();
-            updateCachedTransformFeedbackBindingValidation(bindingIndex, bufferGL);
-        }
+        updateCachedTransformFeedbackBindingValidation(vertexBufferBindingMask, buffer);
     }
 
     // Set proper dirty bits on VertexArray
@@ -822,12 +839,14 @@ void VertexArray::onSharedBufferBind(const Context *context,
 }
 
 void VertexArray::onBufferChanged(const Context *context,
+                                  const Buffer *buffer,
                                   angle::SubjectMessage message,
                                   VertexArrayBufferBindingMask vertexArrayBufferBindingMask)
 {
     VertexArrayBufferBindingMask bufferBindingMask =
         vertexArrayBufferBindingMask & mBufferBindingMask;
     ASSERT(bufferBindingMask.any());
+    ASSERT(bufferMaskBitsPointToTheSameBuffer(bufferBindingMask));
 
     switch (message)
     {
@@ -838,7 +857,6 @@ void VertexArray::onBufferChanged(const Context *context,
                 VertexBufferBindingMask.reset(kElementArrayBufferIndex);
                 for (size_t bindingIndex : VertexBufferBindingMask)
                 {
-                    const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
                     mCachedBufferSize[bindingIndex] = buffer->getSize();
                     updateCachedElementLimit(mState.mVertexBindings[bindingIndex],
                                              mCachedBufferSize[bindingIndex]);
@@ -851,11 +869,7 @@ void VertexArray::onBufferChanged(const Context *context,
 
         case angle::SubjectMessage::BindingChanged:
             bufferBindingMask.reset(kElementArrayBufferIndex);
-            for (size_t bindingIndex : bufferBindingMask)
-            {
-                const Buffer *buffer = mVertexArrayBuffers[bindingIndex].get();
-                updateCachedTransformFeedbackBindingValidation(bindingIndex, buffer);
-            }
+            updateCachedTransformFeedbackBindingValidation(bufferBindingMask, buffer);
             break;
 
         case angle::SubjectMessage::SubjectMapped:
