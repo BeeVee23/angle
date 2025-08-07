@@ -67,6 +67,29 @@
       "message": "Naming:\n\n```suggestion\nTestSuite *g_thisTestSuite \u003d nullptr;\n```",
       "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf091bd_7f151315",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-08-07T20:54:03Z",
+      "side": 1,
+      "message": "Does this nice feature have to be Android only?  Is it because Windows doesn\u0027t support signal handlers?",
+      "range": {
+        "startLine": 1720,
+        "startChar": 4,
+        "endLine": 1720,
+        "endChar": 23
+      },
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
