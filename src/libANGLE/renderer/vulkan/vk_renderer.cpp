@@ -6824,6 +6824,15 @@ angle::Result Renderer::submitCommands(
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
     const QueueSerial &submitQueueSerial)
 {
+    const int kLogChancePercentage = 25;
+
+    // Log a message based on the percentage chance.
+    if ((rand() % 100) < kLogChancePercentage)
+    {
+        WARN() << "========= My Custom ANGLE Build: Renderer::submitCommands called ("
+               << kLogChancePercentage << "%% chance).";
+    }
+
     ASSERT(signalSemaphore == nullptr || signalSemaphore->valid());
     const VkSemaphore signalVkSemaphore =
         signalSemaphore ? signalSemaphore->getHandle() : VK_NULL_HANDLE;
