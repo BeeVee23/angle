@@ -33,6 +33,24 @@
       "message": "Should this be `if (context-\u003eisWebGL())` by the way? It has a loop in it that can probably be improved with some bit op magic, but if it doesn\u0027t run outside webgl there\u0027s no need.",
       "revId": "8983dec1d8b46027bd38a63967c66321b0b01948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3d58b6_52c4f4a6",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-07T22:41:21Z",
+      "side": 1,
+      "message": "Added if (context-\u003eisWebGL()) check.",
+      "parentUuid": "3fe86673_9bd6aeef",
+      "revId": "8983dec1d8b46027bd38a63967c66321b0b01948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
