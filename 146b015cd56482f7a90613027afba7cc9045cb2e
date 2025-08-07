@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a604e9_7407ad7b",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-08-07T21:06:11Z",
+      "side": 1,
+      "message": "\u003e Doesn\u0027t need to be global, please move to SignalHandler.\n\nDone.\n\n\u003e Also, for my curiosity, looking at k*TestString strings above, the brackets are farther apart here. I think the ones above follow gtest, what is this one following?\n\nThis code is copypasta from `AngleNativeTest.cpp`:\n\nhttps://source.corp.google.com/h/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/runner/android/AngleNativeTest.cpp;drc\u003da88635c4981b6acb5b2fdd795a6aa01ba9abbc64;l\u003d27\n\nOne thing I\u0027m not sure about is if we want both signal handlers still, or just this one. With both, we end up with two `[ CRASHED      ]` lines:\n\n\n```\n[ RUN      ] MultiviewRenderDualViewTest.DrawArrays/ES3_Vulkan__multiview2_layered\neglCreateWindowSurface failed: 0x3003\nexternal/angle/src/tests/test_utils/ANGLETest.cpp:844: Failure\nFailed\negl surface init failed.\n[ CRASHED      ]\n\n[ CRASHED      ]\n```\n\nI don\u0027t think it hurts anything, and the `AngleNativeTest.cpp` handler would presumably catch crashes before we\u0027ve set them up here in `TestSuite`, if we really care. If we want to remove the signal handler from `AngleNativeTest.cpp`, I\u0027d prefer to do it with a separate CL, but let me know either way.",
+      "parentUuid": "94b634bf_c1bc9a50",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e31408d_14c2ec71",
         "filename": "src/tests/test_utils/runner/TestSuite.cpp",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-07T17:42:50Z",
       "side": 1,
       "message": "Doesn\u0027t need to be global, please move to `InstallExceptionHandlers`",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9094cbf6_583b6299",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-08-07T21:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e31408d_14c2ec71",
       "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1da4824_e9cdfaee",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-08-07T21:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4b536a_973936de",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "664aad74_fafccf34",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed5be9a_48ebe6de",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-08-07T21:06:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664aad74_fafccf34",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddf091bd_7f151315",
@@ -82,6 +154,30 @@
       "writtenOn": "2025-08-07T20:54:03Z",
       "side": 1,
       "message": "Does this nice feature have to be Android only?  Is it because Windows doesn\u0027t support signal handlers?",
+      "range": {
+        "startLine": 1720,
+        "startChar": 4,
+        "endLine": 1720,
+        "endChar": 23
+      },
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4946865b_e19d803c",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-08-07T21:06:11Z",
+      "side": 1,
+      "message": "\u003e Is it because Windows doesn\u0027t support signal handlers?\n\nYou\u0027re correct that it fails to compile on Windows:\n\nhttps://ci.chromium.org/ui/b/8707180343224515297\n\n\u003e Does this nice feature have to be Android only?\n\nThe existing signal handler is Android-only:\n\nhttps://source.corp.google.com/h/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/runner/android/AngleNativeTest.cpp\n\nI\u0027m not sure we need it anywhere else, since the tests are running directly in the user\u0027s console, so there isn\u0027t anything special that needs to be done when a crash occurs. We already know which test was running, get the full stack, etc. On the other hand, Android is special, since the tests are running on a separate device and the logs/results are being output to files that need to be parsed.\n\nWe can certainly expand this to any other platforms that want it (besides Windows, of course), but I\u0027m not sure there are any others that need it.",
+      "parentUuid": "ddf091bd_7f151315",
       "range": {
         "startLine": 1720,
         "startChar": 4,
