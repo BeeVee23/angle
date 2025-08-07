@@ -55,6 +55,9 @@ class EGLDebugTest : public ANGLETest<>
 // Test that the extension is always available (it is implemented in ANGLE's frontend).
 TEST_P(EGLDebugTest, ExtensionAlwaysAvailable)
 {
+    // The system EGL may not expose ANGLE-specific extensions, which is not a failure.
+    ANGLE_SKIP_TEST_IF(isDriverSystemEgl());
+
     ASSERT_TRUE(hasExtension());
 }
 
