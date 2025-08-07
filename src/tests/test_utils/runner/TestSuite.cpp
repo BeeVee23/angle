@@ -15,6 +15,7 @@
 #include "common/system_utils.h"
 #include "util/Timer.h"
 
+#include <signal.h>
 #include <stdlib.h>
 #include <time.h>
 
@@ -72,6 +73,45 @@ constexpr int kDefaultBatchSize      = 256;
 constexpr double kIdleMessageTimeout = 15.0;
 constexpr int kDefaultMaxProcesses   = 16;
 constexpr int kDefaultMaxFailures    = 100;
+
+const char kCrashedMarker[] = "[ CRASHED      ]\n";
+
+// The list of signals which are considered to be crashes.
+const int kExceptionSignals[] = {SIGSEGV, SIGABRT, SIGFPE, SIGILL, SIGBUS, -1};
+
+struct sigaction g_old_sa[NSIG];
+TestSuite *thisTestSuite = nullptr;
+
+// This function runs in a compromised context. It should not allocate memory.
+void SignalHandler(int sig, siginfo_t *info, void *reserved)
+{
+    // Output the crash marker.
+    std::cerr << kCrashedMarker << std::endl;
+    if (thisTestSuite != nullptr)
+    {
+        thisTestSuite->onCrashOrTimeout(TestResultType::Crash);
+    }
+    else
+    {
+        std::cerr << "SignalHandler: TestSuite not initialized!" << std::endl;
+    }
+
+    g_old_sa[sig].sa_sigaction(sig, info, reserved);
+}
+
+void InstallExceptionHandlers()
+{
+    struct sigaction sa;
+    memset(&sa, 0, sizeof(sa));
+
+    sa.sa_sigaction = SignalHandler;
+    sa.sa_flags     = SA_SIGINFO;
+
+    for (unsigned int i = 0; kExceptionSignals[i] != -1; ++i)
+    {
+        sigaction(kExceptionSignals[i], &sa, &g_old_sa[kExceptionSignals[i]]);
+    }
+}
 
 const char *ResultTypeToString(TestResultType type)
 {
@@ -1674,6 +1714,9 @@ int TestSuite::run()
         GTestListTests(mTestResults.results);
         return EXIT_SUCCESS;
     }
+
+    thisTestSuite = this;
+    InstallExceptionHandlers();
 
     // Run tests serially.
     if (!mBotMode)
