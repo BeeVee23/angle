@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8ae220_41fd1374",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:11:58Z",
+      "side": 1,
+      "message": "Please add a helper in the anonymous namespace at the top, like `IsBlitSameResource(const FramebufferAttachment *read, const FramebufferAttachment *draw)` to deduplicate the code here and below.\n\n```suggestion\n                    if (IsBlitSameResource(readColorBuffer, attachment)\n                    {\n                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);\n                        return false;\n                    }\n```",
+      "range": {
+        "startLine": 1839,
+        "startChar": 0,
+        "endLine": 1859,
+        "endChar": 21
+      },
+      "revId": "02944ae897745e2adceb57cf63ea3f3fe9eeeef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba48b30f_627eb8fe",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-07T14:11:58Z",
+      "side": 1,
+      "message": "`texColor` has only level 0. If you use `glTexStorage2D` instead of `glTexImage2D`, you can get all the levels.",
+      "revId": "02944ae897745e2adceb57cf63ea3f3fe9eeeef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
