@@ -104,6 +104,24 @@
       "parentUuid": "27e0f682_cea2deb1",
       "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1e27e8_8e150c27",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T16:00:28Z",
+      "side": 1,
+      "message": "Ok I see, yeah the size is implicit and single-object allocations aren\u0027t reused...\n\nFine with me either way. I guess the more efficient one (current code) is ok, but it\u0027d be helpful to have a comment explaining what the size is and why it\u0027s not needed.",
+      "parentUuid": "40cf65d8_39c24887",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
