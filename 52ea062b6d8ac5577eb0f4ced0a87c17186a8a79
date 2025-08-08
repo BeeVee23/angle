@@ -22,6 +22,30 @@
       },
       "revId": "52ea062b6d8ac5577eb0f4ced0a87c17186a8a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c90b89_4cf4fd02",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 5702,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-08T18:30:14Z",
+      "side": 1,
+      "message": "Will change it in next CL to avoid have to run over bots again.",
+      "parentUuid": "628550f6_b74cb3c1",
+      "range": {
+        "startLine": 5702,
+        "startChar": 8,
+        "endLine": 5702,
+        "endChar": 19
+      },
+      "revId": "52ea062b6d8ac5577eb0f4ced0a87c17186a8a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
