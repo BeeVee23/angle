@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ad9641_fe01add4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-08T21:32:43Z",
+      "side": 1,
+      "message": "The original fix in https://crrev.com/c/6821923 is incorrect. glBindBuffer should pick up buffer changes made in other contexts, which is fixed in https://crrev.com/c//6825767. But just call glVertexAttribPointer is not required to pick up buffer changes, since itself is not a bind buffer. glBindVertexBuffer itself is a bind buffer call, should also pick up buffer changes. This CL added a test and fix this bug.",
+      "revId": "f826437b237048c8b78e5f4ad393631b61a61f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
