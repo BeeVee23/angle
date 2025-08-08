@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb891f2f_ee6d2189",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-08-08T10:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8ae220_41fd1374",
+      "range": {
+        "startLine": 1839,
+        "startChar": 0,
+        "endLine": 1859,
+        "endChar": 21
+      },
+      "revId": "02944ae897745e2adceb57cf63ea3f3fe9eeeef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba48b30f_627eb8fe",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-07T14:11:58Z",
       "side": 1,
       "message": "`texColor` has only level 0. If you use `glTexStorage2D` instead of `glTexImage2D`, you can get all the levels.",
+      "revId": "02944ae897745e2adceb57cf63ea3f3fe9eeeef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f40a7a3_f225d696",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-08-08T10:09:06Z",
+      "side": 1,
+      "message": "The texture has been executed with a glGenerateMipmap, in this operation invalid?\nIf not, we should have mipmap level 1 here.\nAm I still wrong here?",
+      "parentUuid": "ba48b30f_627eb8fe",
       "revId": "02944ae897745e2adceb57cf63ea3f3fe9eeeef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
