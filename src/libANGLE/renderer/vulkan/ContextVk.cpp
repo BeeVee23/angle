@@ -3384,6 +3384,13 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicFragmentShadingRateEXT(
     const bool shadingRateSupported = mRenderer->isShadingRateSupported(shadingRateEXT);
     ASSERT(shadingRateSupported);
 
+    bool isPerSample = getState().getFetchPerSample();
+    if (isPerSample)
+    {
+        // If FETCH_PER_SAMPLE_ARM is enabled, the fragment shading rate is set to {1,1}
+        shadingRateEXT = gl::ShadingRate::_1x1;
+    }
+
     VkExtent2D fragmentSize = {};
 
     switch (shadingRateEXT)
@@ -6109,6 +6116,13 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                                 mGraphicsPipelineDesc->updateLogicOp(
                                     &mGraphicsPipelineTransition,
                                     gl_vk::GetLogicOp(gl::ToGLenum(glState.getLogicOp())));
+                            }
+                            break;
+                        case gl::state::EXTENDED_DIRTY_BIT_FETCH_PER_SAMPLE_ENABLED:
+                            if (getFeatures().supportsFragmentShadingRate.enabled)
+                            {
+                                extendedIter.setLaterBit(
+                                    gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT);
                             }
                             break;
                         case gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE_QCOM:
