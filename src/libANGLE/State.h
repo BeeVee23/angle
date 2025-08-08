@@ -429,6 +429,7 @@ class PrivateState : angle::NonCopyable
     ShadingRate getShadingRateEXT() const { return mShadingRateEXT; }
     void setShadingRateCombinerOps(CombinerOp combinerOp0, CombinerOp combinerOp1);
     const std::array<CombinerOp, 2> &getShadingRateCombinerOps() const { return mCombinerOps; }
+    bool getFetchPerSample() const { return mFetchPerSample; }
 
     // Pixel pack state manipulation
     void setPackAlignment(GLint alignment);
@@ -1382,6 +1383,7 @@ class State : angle::NonCopyable
     const Rectangle &getViewport() const { return mPrivateState.getViewport(); }
     ShadingRate getShadingRateQCOM() const { return mPrivateState.getShadingRateQCOM(); }
     ShadingRate getShadingRateEXT() const { return mPrivateState.getShadingRateEXT(); }
+    bool getFetchPerSample() const { return mPrivateState.getFetchPerSample(); }
     const std::array<CombinerOp, 2> &getShadingRateCombinerOps() const
     {
         return mPrivateState.getShadingRateCombinerOps();
