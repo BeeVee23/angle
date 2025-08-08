@@ -34,6 +34,24 @@
       "parentUuid": "b271b7ae_23588f96",
       "revId": "36321a0901a04e0b4d13a64e1b87cd3482f2165c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67ef141_ce6500a7",
+        "filename": "src/tests/DIR_METADATA",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T17:30:50Z",
+      "side": 1,
+      "message": "No problem, needs a second reviewer though to satisfy gerrit rules",
+      "parentUuid": "04d6e995_6dcea1b8",
+      "revId": "36321a0901a04e0b4d13a64e1b87cd3482f2165c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
