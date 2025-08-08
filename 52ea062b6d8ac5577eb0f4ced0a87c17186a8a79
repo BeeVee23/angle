@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "628550f6_b74cb3c1",
+        "filename": "src/tests/gl_tests/StateChangeTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 5702,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-08T18:27:04Z",
+      "side": 1,
+      "message": "nit: `static_cast`?",
+      "range": {
+        "startLine": 5702,
+        "startChar": 8,
+        "endLine": 5702,
+        "endChar": 19
+      },
+      "revId": "52ea062b6d8ac5577eb0f4ced0a87c17186a8a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
