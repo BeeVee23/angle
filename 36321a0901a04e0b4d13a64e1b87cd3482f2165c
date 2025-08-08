@@ -16,6 +16,24 @@
       "message": "The component we use in anglebug.com is actually 853171.\n\n```suggestion\n  component_id: 853171  # Public Trackers \u003e ANGLE\n```",
       "revId": "36321a0901a04e0b4d13a64e1b87cd3482f2165c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d6e995_6dcea1b8",
+        "filename": "src/tests/DIR_METADATA",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1449408
+      },
+      "writtenOn": "2025-08-08T17:26:15Z",
+      "side": 1,
+      "message": "Hi Shahbaz,\nThanks for reviewing my CL. \n\nUpdated to 853171.",
+      "parentUuid": "b271b7ae_23588f96",
+      "revId": "36321a0901a04e0b4d13a64e1b87cd3482f2165c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
