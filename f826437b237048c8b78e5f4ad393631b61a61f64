@@ -16,6 +16,24 @@
       "message": "The original fix in https://crrev.com/c/6821923 is incorrect. glBindBuffer should pick up buffer changes made in other contexts, which is fixed in https://crrev.com/c//6825767. But just call glVertexAttribPointer is not required to pick up buffer changes, since itself is not a bind buffer. glBindVertexBuffer itself is a bind buffer call, should also pick up buffer changes. This CL added a test and fix this bug.",
       "revId": "f826437b237048c8b78e5f4ad393631b61a61f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88e3b0c_1fba8ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T21:43:28Z",
+      "side": 1,
+      "message": "\u003e glBindVertexBuffer itself is a bind buffer call\n\nFor posterity, since this came as a surprise to myself (I thought only binds to the context count), from GLES 3.2 spec (emphasis mine):\n\n\u003e Rule 4 If the contents of an object T are changed in a context other than the current context, T must be attached or re-attached to at least one binding point in the current context, **or at least one attachment point of a currently bound container object** C, in order to guarantee that the new contents of T are visible in the current context.\n\nFWIW, this means that binding a buffer to a transform feedback object should _also_ do this work. Any other buffer containers that take buffers?",
+      "parentUuid": "88ad9641_fe01add4",
+      "revId": "f826437b237048c8b78e5f4ad393631b61a61f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
