@@ -16,6 +16,57 @@
       "message": "This is just a first take modelled after eglSwapBuffers.  Likely the parameters don\u0027t make sense, but let\u0027s iterate on it.",
       "revId": "73ec1c2582e2298cbd1d0e817b1677a70428951c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3ee316_c79a103b",
+        "filename": "extensions/EGL_ANGLE_frame_boundary.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T15:45:25Z",
+      "side": 1,
+      "message": "Would be nice to eventually hook this up to the Vulkan backend. Right now, we use the RenderDoc API to start and stop capture around tests, which works but is a little annoying. More importantly it wouldn\u0027t work with other capture tools. If instead we issued frame boundaries in the exact same places, it would have worked everywhere (presumably).",
+      "revId": "73ec1c2582e2298cbd1d0e817b1677a70428951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7412d54_760fa198",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7371,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T15:45:25Z",
+      "side": 1,
+      "message": "Typically these do an extension check at the top.",
+      "revId": "73ec1c2582e2298cbd1d0e817b1677a70428951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e13ec8_3ab28a6e",
+        "filename": "src/tests/capture_tests/CapturedTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T15:45:25Z",
+      "side": 1,
+      "message": "```suggestion\n    // Start a frame at the beginning\n```",
+      "revId": "73ec1c2582e2298cbd1d0e817b1677a70428951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
