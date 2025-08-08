@@ -119,6 +119,7 @@ enum DirtyBitType
     DIRTY_BIT_RASTERIZER_DISCARD_ENABLED,
     DIRTY_BIT_LINE_WIDTH,
     DIRTY_BIT_PRIMITIVE_RESTART_ENABLED,
+    DIRTY_BIT_FETCH_PER_SAMPLE_ENABLED,
     DIRTY_BIT_CLEAR_COLOR,
     DIRTY_BIT_CLEAR_DEPTH,
     DIRTY_BIT_CLEAR_STENCIL,
@@ -157,7 +158,7 @@ enum DirtyBitType
     DIRTY_BIT_INVALID,
     DIRTY_BIT_MAX = DIRTY_BIT_INVALID,
 };
-static_assert(DIRTY_BIT_MAX <= 64, "State dirty bits must be capped at 64");
+static_assert(DIRTY_BIT_MAX <= 65, "State dirty bits must be capped at 65");
 using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
 
 enum ExtendedDirtyBitType
@@ -274,6 +275,9 @@ class PrivateState : angle::NonCopyable
     // Primitive restart
     bool isPrimitiveRestartEnabled() const { return mPrimitiveRestart; }
     void setPrimitiveRestart(bool enabled);
+
+    // FETCH_PER_SAMPLE_ARM
+    void setFetchPerSample(bool enabled);
 
     // Face culling state manipulation
     bool isCullFaceEnabled() const { return mRasterizer.cullFace; }
@@ -429,6 +433,7 @@ class PrivateState : angle::NonCopyable
     ShadingRate getShadingRateEXT() const { return mShadingRateEXT; }
     void setShadingRateCombinerOps(CombinerOp combinerOp0, CombinerOp combinerOp1);
     const std::array<CombinerOp, 2> &getShadingRateCombinerOps() const { return mCombinerOps; }
+    bool getFetchPerSample() const { return mFetchPerSample; }
 
     // Pixel pack state manipulation
     void setPackAlignment(GLint alignment);
@@ -1382,6 +1387,7 @@ class State : angle::NonCopyable
     const Rectangle &getViewport() const { return mPrivateState.getViewport(); }
     ShadingRate getShadingRateQCOM() const { return mPrivateState.getShadingRateQCOM(); }
     ShadingRate getShadingRateEXT() const { return mPrivateState.getShadingRateEXT(); }
+    bool getFetchPerSample() const { return mPrivateState.getFetchPerSample(); }
     const std::array<CombinerOp, 2> &getShadingRateCombinerOps() const
     {
         return mPrivateState.getShadingRateCombinerOps();
