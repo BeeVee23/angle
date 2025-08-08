@@ -22,6 +22,30 @@
       },
       "revId": "8c0290e5025c8bc7972f83065cab9e4085423972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c13e59f_520be4a7",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-08T17:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f0f807b_f2fefc48",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 31
+      },
+      "revId": "8c0290e5025c8bc7972f83065cab9e4085423972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
