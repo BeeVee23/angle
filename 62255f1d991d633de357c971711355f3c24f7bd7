@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f53b589_5f11a5ff",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-08T06:06:19Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "99559d74_2a53bbfe",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5c1cb69_360464d7",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e31e77_ba5d6506",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-08T06:06:19Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d5c1cb69_360464d7",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27e0f682_cea2deb1",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-07T14:01:12Z",
       "side": 1,
       "message": "What was the motivation for changing this from Span to uint8_t?",
+      "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cf65d8_39c24887",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-08T06:06:19Z",
+      "side": 1,
+      "message": "The size is not really needed so I debated inside whether you would prefer having the vector elements 8 bytes smaller or clear visibility of ptr, size pairs flowing through out the code logic. I former, but latter would suit me better.",
+      "parentUuid": "27e0f682_cea2deb1",
       "revId": "62255f1d991d633de357c971711355f3c24f7bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

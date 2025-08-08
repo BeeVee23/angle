@@ -16,6 +16,24 @@
       "message": "This should be the same?\n\n```suggestion\n    mUnusedSegments \u003d std::move(mPoolSegments);\n```",
       "revId": "a447cf81dfddcd1bb1e51f2d973d1148c9d0c183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14af446c_cf6ca107",
+        "filename": "src/common/PoolAlloc.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-08T06:06:19Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c8d05898_7b5269d3",
+      "revId": "a447cf81dfddcd1bb1e51f2d973d1148c9d0c183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
