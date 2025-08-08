@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d493a513_3d774718",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T16:48:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7480f335_b3a3283f",
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e31408d_14c2ec71",
@@ -220,6 +238,30 @@
       "side": 1,
       "message": "Thanks for the explanation.",
       "parentUuid": "4946865b_e19d803c",
+      "range": {
+        "startLine": 1720,
+        "startChar": 4,
+        "endLine": 1720,
+        "endChar": 23
+      },
+      "revId": "146b015cd56482f7a90613027afba7cc9045cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c959a1_367fc68b",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-08T16:48:55Z",
+      "side": 1,
+      "message": "@Solti, this would have worked on Linux too, but we already handle crashes correctly there (and windows has something else, but that also works too AFAIK). I never understood why our solution for Linux wasn\u0027t working properly for Android :shrug:\n\n(Point being, no need for other OSes)",
+      "parentUuid": "6d12532a_81788169",
       "range": {
         "startLine": 1720,
         "startChar": 4,
