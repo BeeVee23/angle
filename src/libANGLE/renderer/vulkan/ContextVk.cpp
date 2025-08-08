@@ -3311,6 +3311,13 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicFragmentShadingRateEXT(
     const bool shadingRateSupported = mRenderer->isShadingRateSupported(shadingRateEXT);
     ASSERT(shadingRateSupported);
 
+    bool isPerSample = getState().getEnableFeature(GL_FETCH_PER_SAMPLE_ARM);
+    if (isPerSample)
+    {
+        // If FETCH_PER_SAMPLE_ARM is enabled, the fragment shading rate is set to {1,1}
+        shadingRateEXT = gl::ShadingRate::_1x1;
+    }
+
     VkExtent2D fragmentSize = {};
 
     switch (shadingRateEXT)

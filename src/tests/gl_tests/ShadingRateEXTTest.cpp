@@ -47,9 +47,12 @@ layout(location = 0) out vec4 fragColor;
 void main(void)
 {
     // Emit red color if ShadingRateEXT == GL_SHADING_RATE_2X2_PIXELS_EXT
+    // Emit blue color if ShadingRateEXT == GL_SHADING_RATE_1X1_PIXELS_EXT
     if (gl_ShadingRateEXT == 5) {
         fragColor = vec4(1.0, 0.0, 0.0, 1.0); // red
-    } else {
+    } else if (gl_ShadingRateEXT == 0) {
+        fragColor = vec4(0.0, 0.0, 1.0, 1.0); // blue
+    }else {
         fragColor = vec4(0.0, 1.0, 0.0, 1.0);
     }
 })";
@@ -135,6 +138,37 @@ TEST_P(ShadingRateEXTTest, Error)
                                     GL_FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_EXT);
         EXPECT_GL_ERROR(GL_INVALID_OPERATION);
     }
+}
+
+// Test that when FETCH_PER_SAMPLE_ARM is enabled, the fragment shading rate
+// is set to GL_SHADING_RATE_1X1_PIXELS_EXT.
+TEST_P(ShadingRateEXTTest, ShadingRateFramebufferFetchPerSample)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_fragment_shading_rate"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ARM_shader_framebuffer_fetch"));
+
+    glShadingRateEXT(GL_SHADING_RATE_2X2_PIXELS_EXT);
+    ASSERT_GL_NO_ERROR();
+
+    ANGLE_GL_PROGRAM(VerifyProgram, simpleShadingRateVS(), simpleShadingRateFS());
+    glUseProgram(VerifyProgram);
+
+    // Check if VRS works well when framebuffer fetch is not enabled.
+    drawQuad(VerifyProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    glEnable(GL_FETCH_PER_SAMPLE_ARM);
+    ASSERT_GL_NO_ERROR();
+
+    // Check if the fragment shading rate is set to GL_SHADING_RATE_1X1_PIXELS_EXT
+    // when FETCH_PER_SAMPLE_ARM is enabled.
+    drawQuad(VerifyProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+
+    glDeleteProgram(VerifyProgram);
+    ASSERT_GL_NO_ERROR();
 }
 
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
