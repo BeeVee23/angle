@@ -52,6 +52,24 @@
       "parentUuid": "b88e3b0c_1fba8ede",
       "revId": "f826437b237048c8b78e5f4ad393631b61a61f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b7f622_0d843860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-11T23:37:59Z",
+      "side": 1,
+      "message": "Might be good to leave a comment somewhere, open an issue, or something so we don\u0027t lose this information. It\u0027s ok to keep it as \"known bug\".",
+      "parentUuid": "621772e3_62646bfe",
+      "revId": "f826437b237048c8b78e5f4ad393631b61a61f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
