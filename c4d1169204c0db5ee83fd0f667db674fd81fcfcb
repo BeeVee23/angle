@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a428373_225d1cb5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13329,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T18:31:35Z",
+      "side": 1,
+      "message": "You can just use the wrapper, then you dont need to call glDeleteTextures as well:\n```\nGLTexture srcCubeArray;\n```",
+      "range": {
+        "startLine": 13328,
+        "startChar": 4,
+        "endLine": 13329,
+        "endChar": 36
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9369243_3d8b8881",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T18:31:35Z",
+      "side": 1,
+      "message": "They area lready predefined in GLColor. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/ANGLETest.cpp;l\u003d45;drc\u003d86871193bab0ed28e205ec0a46d4b2f5c2eb47e9;bpv\u003d1;bpt\u003d1\n\nJust use them `GLColor::red`",
+      "range": {
+        "startLine": 13334,
+        "startChar": 0,
+        "endLine": 13337,
+        "endChar": 0
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71843e21_87b9cd53",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13355,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T18:31:35Z",
+      "side": 1,
+      "message": "`GLTexture dst2DArray;`",
+      "range": {
+        "startLine": 13353,
+        "startChar": 0,
+        "endLine": 13355,
+        "endChar": 0
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23658786_434b67bf",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13388,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T18:31:35Z",
+      "side": 1,
+      "message": "No need if you use `GLTexture`",
+      "range": {
+        "startLine": 13386,
+        "startChar": 0,
+        "endLine": 13388,
+        "endChar": 0
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
