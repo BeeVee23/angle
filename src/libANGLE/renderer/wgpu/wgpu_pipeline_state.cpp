@@ -7,6 +7,7 @@
 #include "libANGLE/renderer/wgpu/wgpu_pipeline_state.h"
 
 #include "common/aligned_memory.h"
+#include "common/angleutils.h"
 #include "common/hash_utils.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/renderer/wgpu/ContextWgpu.h"
@@ -222,6 +223,16 @@ bool RenderPipelineDesc::setDepthFunc(WGPUCompareFunction compareFunc)
         return false;
     }
     SetBitField(mDepthStencilState.depthCompare, compareFunc);
+    return true;
+}
+
+bool RenderPipelineDesc::setDepthWriteEnabled(bool depthWrite)
+{
+    if (mDepthStencilState.depthWriteEnabled != depthWrite)
+    {
+        return false;
+    }
+    SetBitField(mDepthStencilState.depthWriteEnabled, depthWrite);
     return true;
 }
 
