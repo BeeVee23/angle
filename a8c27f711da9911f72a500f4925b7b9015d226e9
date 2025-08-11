@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7eea85_cbfc0dab",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-11T22:18:38Z",
+      "side": 1,
+      "message": "I see. \nAlso I changed to use `getBaseLevelDesc()` to take into account the cubemap case.",
+      "parentUuid": "6e74e4ad_7ad10923",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "451e35a0_3514859a",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6482f1e_8de7d48a",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2992,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-11T22:18:38Z",
+      "side": 1,
+      "message": "I see, Understood your point. As for the test case to expose the bug, let me add another comment below.",
+      "parentUuid": "451e35a0_3514859a",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3cf0b9b_c03b2f10",
         "filename": "src/tests/gl_tests/DXT1CompressedTextureTest.cpp",
         "patchSetId": 7
@@ -48,6 +84,24 @@
       "writtenOn": "2025-08-07T13:48:48Z",
       "side": 1,
       "message": "You can expose the bug where the contents of the other mips are lost in the current CL by adding the code below. If the first VkImage had all the 10 levels, then we recreate it with a single level, the other 9 levels should have been retained instead of thrown away.\n\nIf by any chance the original VkImage has only 1 level (because mipmapping is not originally enabled), we can enhance the test more. Like we could have mipmapping enabled, sample once. Then disable it, sample again. Then change the format so image is recreated, and finally do the operation below.\n\n```suggestion\n    EXPECT_PIXEL_COLOR_EQ(...);\n    ASSERT_GL_NO_ERROR();\n\n    // Restore mip level 0 to compressed format and ensure all levels are included in the texture.\n    glCompressedTexImage2D(GL_TEXTURE_2D, 0, GL_COMPRESSED_RGB_S3TC_DXT1_EXT, pixel_0_width,\n                           pixel_0_height, 0, pixel_0_size, pixel_0_data);\n    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);\n    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR_MIPMAP_LINEAR);\n\n    // Verify that all the mips are still correct.\n    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Texture2DLod(), essl3_shaders::fs::Texture2DLod());\n    for (uint32_t i \u003d 0; i \u003c 10; ++i)\n    {\n        // TODO: set lod to i\n        drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);\n        EXPECT_PIXEL_COLOR_EQ(...);\n        ASSERT_GL_NO_ERROR();\n    }\n```",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c19bfa_588fdbc1",
+        "filename": "src/tests/gl_tests/DXT1CompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-11T22:18:38Z",
+      "side": 1,
+      "message": "I\u0027ve been debugging since the test you suggested keeps failing. What I\u0027m seeing is - \n\nIf we call *glCompressedTexImage2D()* as you suggested in line 283, we are going to call *TextureVk::releaseImage()*.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;drc\u003d65343c4c47cada40074c18a6a0e96dbf36efdc1b;l\u003d702\n-\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;drc\u003d61197364367c9e404c7da6900658f1b16c42d0da;l\u003d2431\n-\u003e since the previous *glTexImage2D()* sets level \u003d 1, mImage-\u003egetLevelCount() is going to be `1` in *TextureRedefineLevel()* function, this sets `shouldReleaseImage` to true.\n-\u003e https://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;drc\u003d61197364367c9e404c7da6900658f1b16c42d0da;l\u003d2435\n-\u003e in *TextureVk::releaseImage()*, we reset `mRedefinedLevels`\n\nIf we reset `mRedefinedLevels`, we are not going to call *respecifyImageStorage()*  from *TextureVk::respecifyImageStorageIfNecessary()* in this case. This makes me think that we would not be able to reinit image. I will keep looking into, just please let me know if I am wrong.\n\nOther than this, all e2e tests are passed on Samsung devices (xclipse and adreno) so far.",
+      "parentUuid": "f3cf0b9b_c03b2f10",
       "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
