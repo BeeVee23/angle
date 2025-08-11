@@ -104,6 +104,24 @@
       "parentUuid": "f3cf0b9b_c03b2f10",
       "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33955ffa_95f61e83",
+        "filename": "src/tests/gl_tests/DXT1CompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-11T23:49:02Z",
+      "side": 1,
+      "message": "The `releaseImage` after going back to compressed for level 0 is ok; the VkImage with RGBA indeed has a single level and it\u0027s being thrown away.\n\nThe compressed texture levels 1+ should have been retained earlier than that. When the test changes level 0 to RGBA and draws, upon sync\u0027ing the texture, `stageSelfAsSubresourceUpdates` should be called to retain levels 1+. The fact that it isn\u0027t called is the bug.",
+      "parentUuid": "04c19bfa_588fdbc1",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
