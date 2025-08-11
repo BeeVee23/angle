@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbdc023_b0aef938",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13329,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-08-11T18:50:22Z",
+      "side": 1,
+      "message": "Thx for the pointer, I replaced with those raii classes",
+      "parentUuid": "6a428373_225d1cb5",
+      "range": {
+        "startLine": 13328,
+        "startChar": 4,
+        "endLine": 13329,
+        "endChar": 36
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9369243_3d8b8881",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-11T18:31:35Z",
       "side": 1,
       "message": "They area lready predefined in GLColor. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/ANGLETest.cpp;l\u003d45;drc\u003d86871193bab0ed28e205ec0a46d4b2f5c2eb47e9;bpv\u003d1;bpt\u003d1\n\nJust use them `GLColor::red`",
+      "range": {
+        "startLine": 13334,
+        "startChar": 0,
+        "endLine": 13337,
+        "endChar": 0
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989c8836_e7314373",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13337,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-08-11T18:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9369243_3d8b8881",
       "range": {
         "startLine": 13334,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08766199_a8e1579f",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13355,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-08-11T18:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71843e21_87b9cd53",
+      "range": {
+        "startLine": 13353,
+        "startChar": 0,
+        "endLine": 13355,
+        "endChar": 0
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23658786_434b67bf",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-11T18:31:35Z",
       "side": 1,
       "message": "No need if you use `GLTexture`",
+      "range": {
+        "startLine": 13386,
+        "startChar": 0,
+        "endLine": 13388,
+        "endChar": 0
+      },
+      "revId": "c4d1169204c0db5ee83fd0f667db674fd81fcfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e36b93a_cbb9c0b0",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13388,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-08-11T18:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23658786_434b67bf",
       "range": {
         "startLine": 13386,
         "startChar": 0,
