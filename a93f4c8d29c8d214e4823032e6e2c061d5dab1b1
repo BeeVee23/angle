@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df2beb0_a66b8417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T17:21:17Z",
+      "side": 1,
+      "message": "There is no direct reland of this CL. But the alternate fix is made in https://chromium-review.googlesource.com/c/angle/angle/+/6830125",
+      "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
