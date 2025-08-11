@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e24c3fc2_0fb26b57",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T18:19:24Z",
+      "side": 1,
+      "message": "Since you are calling recomputeVertexCapacity from begin and resume, I don\u0027t think you need to observe buffer change at all.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "710786bd_982be1a7",
         "filename": "src/libANGLE/TransformFeedback.cpp",
         "patchSetId": 2
@@ -48,6 +71,29 @@
       "writtenOn": "2025-08-11T07:51:08Z",
       "side": 1,
       "message": "Is there a possibility to hook into \"prepare for draw\" type of event?\nThis being here is better than not having anything, but otoh the obvious problem is that if 7 buffers are being updated, then it will recompute 7 times..",
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a464babe_bb9944dc",
+        "filename": "src/libANGLE/TransformFeedback.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T18:19:24Z",
+      "side": 1,
+      "message": "FYI, I have been try to remove observer usages in vertex array (and other objects too in future). Since you are call recomputeVertexCapacity from both regin/resume, I don\u0027t think you need to observe buffer changes. If any concern on overhead, you can optimize recomputeVertexCapacity.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 64
+      },
       "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
