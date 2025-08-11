@@ -49,7 +49,7 @@ vars = {
   'dummy_checkout_chromium': False,
 
   # Current revision of VK-GL-CTS (a.k.a dEQP).
-  'vk_gl_cts_revision': 'ad59a18f2ce08e60c9f4ab0aaf9b62679ab8c626',
+  'vk_gl_cts_revision': 'b1a0258dd558934120bc37e62de0d13b3dc95a41',
 
   # Current revision of googletest.
   # Note: this dep cannot be auto-rolled b/c of nesting.
