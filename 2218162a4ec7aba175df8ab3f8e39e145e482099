@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb61a94_d100a68f",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-11T07:51:08Z",
+      "side": 1,
+      "message": "Need to move the comment too.",
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710786bd_982be1a7",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-08-11T07:51:08Z",
+      "side": 1,
+      "message": "Is there a possibility to hook into \"prepare for draw\" type of event?\nThis being here is better than not having anything, but otoh the obvious problem is that if 7 buffers are being updated, then it will recompute 7 times..",
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
