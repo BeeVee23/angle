@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1909fab_f1d485fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-11T20:52:39Z",
+      "side": 1,
+      "message": "You dont need to list command here, just the test is enough\n```\nTextureCubeTestES32.CopyImageSubDataCubeMapArray\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "94d99805fce520ac703cd1fbb4acf834dac76141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5ff8cda5_79e66e4a",
