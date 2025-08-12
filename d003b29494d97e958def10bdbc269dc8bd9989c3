@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c598f104_43a46dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449408
+      },
+      "writtenOn": "2025-08-12T23:07:45Z",
+      "side": 1,
+      "message": "Hi Shahbaz,\nWould you please re-approve this CL based on the latest patch set? \n\nThanks!",
+      "revId": "d003b29494d97e958def10bdbc269dc8bd9989c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
