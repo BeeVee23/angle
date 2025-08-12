@@ -237,12 +237,16 @@ struct UniformSortComparator
                                       ->getAsSymbolNode()
                                       ->variable()
                                       .getType();
+        // If both uniforms are structs, do not reorder them
+        if (firstType.getStruct() != nullptr && secondType.getStruct() != nullptr)
+        {
+            return false;
+        }
         // First, sort by precision: lowp and mediump are smaller than highp
         if (firstType.getPrecision() != secondType.getPrecision())
         {
             return firstType.getPrecision() != TPrecision::EbpHigh;
         }
-
         // We don't sort highp uniforms. If both uniforms are highp, consider them as equivalent
         if (firstType.getPrecision() == TPrecision::EbpHigh &&
             secondType.getPrecision() == TPrecision::EbpHigh)
@@ -262,10 +266,27 @@ struct UniformSortComparator
         {
             return firstType.getStruct() == nullptr;
         }
+<<<<<<< HEAD   (96492b317e27ba4106ed00f5faa4534cfeaa0b8f [M139] Do not sort ANGLE internal uniforms or built-in unifo)
         // If both are struct, place the one that has specifier in the front
         if (firstType.getStruct() != nullptr && secondType.getStruct() != nullptr)
         {
             return firstType.isStructSpecifier();
+||||||| BASE   (60e3f72af6be32126406cedf8eb9fe95772bde6d Revert "Roll Chromium from a7c02b33f4fa to 62e63b840dcd (617)
+        // If both are struct, place the one that has specifier in the front
+        if (firstType.getStruct() != nullptr && secondType.getStruct() != nullptr)
+        {
+            return firstType.isStructSpecifier();
+        }
+        // criteria 2: sort by arrayness. Non-array element is smaller.
+        if (firstType.isArray() != secondType.isArray())
+        {
+            return !firstType.isArray();
+=======
+        // criteria 2: sort by arrayness. Non-array element is smaller.
+        if (firstType.isArray() != secondType.isArray())
+        {
+            return !firstType.isArray();
+>>>>>>> CHANGE (edb056272fd29a776f599348658ce356a67612fb Fix sort uniform bug)
         }
         // criteria 3, non-matrix is smaller than matrix
         if (firstType.isMatrix() != secondType.isMatrix())

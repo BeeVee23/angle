@@ -2342,6 +2342,58 @@ void main() {
     glDeleteProgram(program);
 }
 
+<<<<<<< HEAD   (96492b317e27ba4106ed00f5faa4534cfeaa0b8f [M139] Do not sort ANGLE internal uniforms or built-in unifo)
+||||||| BASE   (60e3f72af6be32126406cedf8eb9fe95772bde6d Revert "Roll Chromium from a7c02b33f4fa to 62e63b840dcd (617)
+// Test that TCompiler::sortUniforms() does not break the shader code when there are multiple
+// uniforms of the same struct data type, and one of them is the struct specifier.
+TEST_P(UniformTestES31, UniformReorderDoesNotBreakStructUniforms)
+{
+    constexpr char kFS[] =
+        "#version 310 es\n"
+        "precision mediump float;\n"
+        "out highp vec4 my_FragColor;\n"
+        "uniform struct{vec3 b;}G[1],S;\n"
+        "void main()\n"
+        "{}";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFS);
+    ASSERT_NE(program, 0u);
+}
+
+=======
+// Test that TCompiler::sortUniforms() does not break the shader code when there are multiple
+// uniforms of the same struct data type, and one of them is the struct specifier.
+TEST_P(UniformTestES31, UniformReorderDoesNotBreakStructUniforms)
+{
+    constexpr char kFS[] =
+        "#version 310 es\n"
+        "precision mediump float;\n"
+        "out highp vec4 my_FragColor;\n"
+        "uniform struct{vec3 b;}G[1],S;\n"
+        "void main()\n"
+        "{}";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFS);
+    ASSERT_NE(program, 0u);
+}
+
+// That that TCompiler::sortUniforms() does not break the shader code when there are multiple
+// uniforms of the struct data type, and both of them are struct specifiers, and one struct
+// references the other struct.
+TEST_P(UniformTestES31, UniformReorderDoesNotBreakStructUniformsV2)
+{
+    constexpr char kFS[] =
+        "#version 310 es\n"
+        "precision mediump float;\n"
+        "uniform struct S1 { samplerCube ar; } a1;\n"
+        "uniform struct S2 { S1 s; } a2;\n"
+        "void main (void)\n"
+        "{}";
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFS);
+    ASSERT_NE(program, 0u);
+}
+
+>>>>>>> CHANGE (edb056272fd29a776f599348658ce356a67612fb Fix sort uniform bug)
 // Test a uniform struct containing a non-square matrix and a boolean.
 // Minimal test case for a bug revealed by dEQP tests.
 TEST_P(UniformTestES3, StructWithNonSquareMatrixAndBool)
