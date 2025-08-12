@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "213c6c23_318a217e",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-08-12T03:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8203dd03_4dc6c3f3",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710786bd_982be1a7",
@@ -131,6 +155,24 @@
       "side": 1,
       "message": "I\u0027ll change to a \"cache invalidation\" strategy when buffer is changed.",
       "parentUuid": "710786bd_982be1a7",
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b460cf3_eac3d023",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-08-12T03:34:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0259e3_f45a6812",
       "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
