@@ -39,6 +39,30 @@
       },
       "revId": "0c234ee96177aa31c5bf0ae6fd2c5a20e147310f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f220188_715561d9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13347,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-08-12T22:59:07Z",
+      "side": 1,
+      "message": "Oh good call! Somehow the AI cleanup tool changed this and removed my test for GL_RENDER_BUFFER as well, I recovered the full test.\n\nHere is the logs that showed all three asserts will be covered (fail) by this test if they were reverted https://paste.googleplex.com/6651964657762304",
+      "parentUuid": "352a334b_5be2c1bb",
+      "range": {
+        "startLine": 13347,
+        "startChar": 39,
+        "endLine": 13347,
+        "endChar": 49
+      },
+      "revId": "0c234ee96177aa31c5bf0ae6fd2c5a20e147310f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
