@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "281d0e1f_d99682a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:48:57Z",
+      "side": 1,
+      "message": "No worries - this commit was due for a scrub.\nSplit it into two commits (frontend gen w/ stubs + backend impl).\nWill continue the cleanup.",
+      "parentUuid": "2394005f_9cc5541a",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c409b6_b26ac21e",
