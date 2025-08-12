@@ -22,6 +22,23 @@
       },
       "revId": "2b9f5f9bf8e26a13ebd2d4b58576ef40a30045c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3701e5ed_b5d78155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-12T21:19:34Z",
+      "side": 1,
+      "message": "-1 because I am proposing to revert the offending changes instead: https://chromium-review.googlesource.com/c/angle/angle/+/6842219.",
+      "revId": "2b9f5f9bf8e26a13ebd2d4b58576ef40a30045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
