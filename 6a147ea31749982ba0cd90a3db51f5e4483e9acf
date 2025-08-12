@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73d9ba0_5f899790",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-12T17:53:40Z",
+      "side": 1,
+      "message": "Note: This is not an `else if` on purpose. A driver could support EXT for surface and swapchain, while the loader supports KHR for surface only. So if we don\u0027t enable EXT for surface here because KHR exists, we cannot later enable EXT for swapchains.\n\nEnabling both surface extensions is harmless since they are the same thing.",
+      "revId": "6a147ea31749982ba0cd90a3db51f5e4483e9acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
