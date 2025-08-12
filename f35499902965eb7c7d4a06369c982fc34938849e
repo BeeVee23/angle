@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c1c2e9_80ab19f2",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c409b6_b26ac21e",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e85b887_55a7aa3d",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479e11b3_a7c85359",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e85b887_55a7aa3d",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4104aa6_3054f0fa",
+        "filename": "src/libANGLE/CLMemory.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a77501_f39e3a7b",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c722898_784d3d05",
@@ -105,6 +159,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "See Ref.\n\nOr maybe just address the TODO. It doesn\u0027t look like you need this vector at all. Just use an std::array, and in the `else` block below iterate over it, skipping `name`.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe18390a_5089585b",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c722898_784d3d05",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "335917af_eaddd922",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62cc7fc_bf0104c1",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56065aa7_70939c6c",
@@ -139,6 +229,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "```suggestion\n    size_t otherPropertiesCount  \u003d 0u;\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21083094_e2c982a9",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56065aa7_70939c6c",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +268,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5f8c20_b0f01a61",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf96cd1_35d20d96",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cfea87a_1fe8edc8",
@@ -173,6 +299,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "```suggestion\n        if (p-\u003ename \u003d\u003d static_cast\u003cintptr_t\u003e(name))\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f595bba_3b02c57d",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cfea87a_1fe8edc8",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +338,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce36c5b_4fd2eb9c",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05372a69_65c6d59f",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962c3672_683a9f0d",
@@ -207,6 +369,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "```suggestion\n                if (p-\u003ename \u003d\u003d static_cast\u003cintptr_t\u003e(otherExtMemHandleTypesList[i]))\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76331286_2ca4c6b9",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962c3672_683a9f0d",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -234,6 +414,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2fc24e_ae94bf2c",
+        "filename": "src/libANGLE/cl_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d35be4ad_ee4bb8de",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53c0c821_a7c23d97",
@@ -247,6 +451,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efbbdd2_fafec110",
+        "filename": "src/libANGLE/renderer/CLExtensions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c0c821_a7c23d97",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -592,6 +814,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4c0162_99bebfcf",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6245fbf4_68376712",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5cdf922_7a4c5192",
@@ -605,6 +845,30 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "nits:\n\n* Please move to near where the variables are needed.\n* Use memoryHandle, property, etc instead of pFoo\n* Avoid cryptic names like `p`, how about `allProperties` or something?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 24
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e08da9_b5d5b28a",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5cdf922_7a4c5192",
       "range": {
         "startLine": 178,
         "startChar": 0,
@@ -632,6 +896,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bd78f5_512c0b4b",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889fee92_e512793a",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "623f846d_eb395d8c",
@@ -645,6 +927,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "(continued from previous comment) Actually given that `extMemHandleTypesList` is only used once here, you might as well merge the loop in the previous comment with this and remove `extMemHandleTypesList` altogether (i.e. call this for every handle type directly).",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7b7b9c_edc55ac7",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "623f846d_eb395d8c",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -666,6 +966,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5c80f7_1ef3af5b",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be683087_5784e9bb",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0946db29_a46310f7",
@@ -679,6 +997,30 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "```suggestion\n        WARN() \u003c\u003c \"CL_MEM_USE_HOST_PTR, CL_MEM_ALLOC_HOST_PTR, or CL_MEM_COPY_HOST_PTR \"\n            \"is not allowed in flags when properties is defined\";\n```",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 64
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389d337d_c43086fc",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0946db29_a46310f7",
       "range": {
         "startLine": 244,
         "startChar": 0,
@@ -729,6 +1071,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1587060b_1847760e",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7e3b2b_b4f6fb72",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 73
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6301792_2f7ccf14",
@@ -742,6 +1108,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "Is the maximum size known? Could this turn into a bitset?",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb30f6b_8a72fab9",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6301792_2f7ccf14",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -797,6 +1181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4506d2d0_6279255d",
+        "filename": "src/libOpenCL/dispatch.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ae367825_0ee3f444",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b30e456_60a32704",
@@ -810,6 +1212,30 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "(Ref) nit: If you\u0027d like to keep the TODO, please open a public ANGLE issue to associate it with. You can put your internal tracker reference in that issue.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a689b95e_9367d373",
+        "filename": "src/libOpenCL/dispatch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T22:42:46Z",
+      "side": 1,
+      "message": "Sorry @syoussefi@chromium.org - did not get a chance to scrub these larger PRs.\n\nYep, will convert.",
+      "parentUuid": "0b30e456_60a32704",
       "range": {
         "startLine": 24,
         "startChar": 0,
