@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a2cdc2_c1d2b074",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-08-12T03:04:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9bb61a94_d100a68f",
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e24c3fc2_0fb26b57",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-08-11T18:19:24Z",
       "side": 1,
       "message": "Since you are calling recomputeVertexCapacity from begin and resume, I don\u0027t think you need to observe buffer change at all.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8203dd03_4dc6c3f3",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-08-12T03:04:43Z",
+      "side": 1,
+      "message": "Calling `recomputeVertexCapacity` from begin and resume works for the WebGL case where it\u0027s an error to call glBufferData while TF is not paused. In the general GL cases, this is not so. If you\u0027re trying to remove observer usage, I\u0027ll look at trying to invoke the recomputation another way, perhaps by marking the values as needing update and doing the work during prepare for draw?",
+      "parentUuid": "e24c3fc2_0fb26b57",
       "range": {
         "startLine": 364,
         "startChar": 0,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d0259e3_f45a6812",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-08-12T03:04:43Z",
+      "side": 1,
+      "message": "I\u0027ll change to a \"cache invalidation\" strategy when buffer is changed.",
+      "parentUuid": "710786bd_982be1a7",
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a464babe_bb9944dc",
         "filename": "src/libANGLE/TransformFeedback.h",
         "patchSetId": 2
@@ -88,6 +148,30 @@
       "writtenOn": "2025-08-11T18:19:24Z",
       "side": 1,
       "message": "FYI, I have been try to remove observer usages in vertex array (and other objects too in future). Since you are call recomputeVertexCapacity from both regin/resume, I don\u0027t think you need to observe buffer changes. If any concern on overhead, you can optimize recomputeVertexCapacity.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 64
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815b5803_0dca2485",
+        "filename": "src/libANGLE/TransformFeedback.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-08-12T03:04:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a464babe_bb9944dc",
       "range": {
         "startLine": 80,
         "startChar": 0,
