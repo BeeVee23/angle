@@ -154,12 +154,14 @@ struct BindDescriptorSetParams
 {
     CommandHeader header;
 
-    VkPipelineBindPoint pipelineBindPoint : 8;
-    uint32_t firstSet : 8;
-    uint32_t descriptorSetCount : 8;
-    uint32_t dynamicOffsetCount : 8;
-
+    VkPipelineBindPoint pipelineBindPoint;
     VkPipelineLayout layout;
+
+    uint32_t firstSet : 8;
+    uint32_t descriptorSetCount : 12;
+    uint32_t dynamicOffsetCount : 12;
+
+    uint32_t padding;
 };
 VERIFY_8_BYTE_ALIGNMENT(BindDescriptorSetParams)
 
@@ -1351,8 +1353,8 @@ ANGLE_INLINE void SecondaryCommandBuffer::bindDescriptorSets(const PipelineLayou
         CommandID::BindDescriptorSets, descSize.allocateBytes + offsetSize.allocateBytes,
         &writePtr);
     // Copy params into memory
-    paramStruct->layout = layout.getHandle();
-    SetBitField(paramStruct->pipelineBindPoint, pipelineBindPoint);
+    paramStruct->layout            = layout.getHandle();
+    paramStruct->pipelineBindPoint = pipelineBindPoint;
     SetBitField(paramStruct->firstSet, ToUnderlying(firstSet));
     SetBitField(paramStruct->descriptorSetCount, descriptorSetCount);
     SetBitField(paramStruct->dynamicOffsetCount, dynamicOffsetCount);
