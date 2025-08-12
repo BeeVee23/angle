@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b2267c_66c2fd38",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-12T14:38:08Z",
+      "side": 1,
+      "message": "Please add a getter in `State` to directly return this value instead of calling this `switch`-based function.",
+      "revId": "da307a978fd1e6d88793e551a66c872df1f97603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f3d95c_32fd839a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-12T14:38:08Z",
+      "side": 1,
+      "message": "There\u0027s a bug here. If FETCH_PER_SAMPLE is disabled, then fragment shading rate is not restored. This means the fix is going to be a little more involved:\n\n* In the front-end, a new dirty bit should be added for FETCH_PER_SAMPLE\n* In the backend, upon seeing the dirty bit, the fragment shading rate dirty bit (`EXTENDED_DIRTY_BIT_SHADING_RATE_QCOM`) should be set with `setLaterBit`.\n\nAnd the following state change test should be added to verify this (in StateChangeTest.cpp (see for example `PolygonOffsetFill` or `PrimitiveRestart` regarding the idea of testing state change):\n\n* Enable fragment shading say 2x2, issue a draw call\n* Enable fetch per sample, issue another draw call\n* Disable fetch per sample, issue another draw call\n* Verify that the first and last draw have fragment shading 2x2, but the middle draw has 1x1\n\nYou could various methods to be able to draw everything at the end; one is to enable blending and have each draw write to a different channel. Another is to use scissors to write to different portions. I guess the trickier part is to have an output that can verify fragment shading is or isn\u0027t enabled; like draw a gradient but 2x2 shading would have 2x2 blocks of same color.",
+      "revId": "da307a978fd1e6d88793e551a66c872df1f97603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
