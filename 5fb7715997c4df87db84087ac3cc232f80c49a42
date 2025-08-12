@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ffba46_9e913f81",
+        "filename": "src/tests/capture_tests/CapturedTestCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-12T23:18:12Z",
+      "side": 0,
+      "message": "@a.dean1@samsung.com - I\u0027m assuming the other change went in, and if we just did a revert it would break that test? If so, ignore my comment - otherwise, I would make this its own change.",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "5fb7715997c4df87db84087ac3cc232f80c49a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
