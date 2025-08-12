@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3d44d4_a1d7e9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-12T00:35:31Z",
+      "side": 1,
+      "message": "Nice work Xiang - how have we never hit this code path in debug before?",
+      "revId": "0c234ee96177aa31c5bf0ae6fd2c5a20e147310f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352a334b_5be2c1bb",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 13347,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-12T00:35:31Z",
+      "side": 1,
+      "message": "Are you using 2DArray here because it matched an app pattern?  If so, can you mention that detail in the comment, along with \"CubeArray to 2DArray copy\" or similar. Otherwise I expected to see a CubeArray to CubeArray copy here.",
+      "range": {
+        "startLine": 13347,
+        "startChar": 39,
+        "endLine": 13347,
+        "endChar": 49
+      },
+      "revId": "0c234ee96177aa31c5bf0ae6fd2c5a20e147310f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
