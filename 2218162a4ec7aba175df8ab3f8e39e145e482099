@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ffa3fdc_c86ff49d",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-12T19:23:02Z",
+      "side": 1,
+      "message": "\u003e In the general GL cases, this is not so.\n\nhttps://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf\nSection 12.2, page 344\n\n```\nBuffers should not be simultaneously used for both transform feedback and\nother purposes in the GL. Specifically, if a buffer object is bound to any of the\nbinding points in an active and not paused transform feedback object, only writes\nto that binding point are supported, and any other writes to or reads from the buffer\ngenerate undefined values. This includes writes to another transform feedback\nbinding point when the same buffer is bound to more than one binding point in the\nsame transform feedback object. Other examples of reads or writes that could generate undefined values include ReadPixels to a pixel buffer object binding point\nand client access to a buffer mapped with MapBuffer. Commands that attempt to\nread or write to an active and unpaused transform feedback buffer will have undefined results. Generating an INVALID_OPERATION error is recommended in this\ncase.\n```\n\nMy understanding of this paragraph is that calling glBufferData while tranformFeedback is active and not paused is undefined behavior.",
+      "parentUuid": "213c6c23_318a217e",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "710786bd_982be1a7",
         "filename": "src/libANGLE/TransformFeedback.cpp",
         "patchSetId": 2

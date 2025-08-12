@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48b72d4_bd69c320",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-12T19:23:02Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"renabled\" is a possible misspelling of \"re-enabled\".\n\nTo bypass Spellchecker, a...\n\n\"renabled\" is a possible misspelling of \"re-enabled\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "566473a7a9ce4af80ab6a0a2d9e5e5843747011b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b081b9d_e1a635c8",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-12T19:23:02Z",
+      "side": 1,
+      "message": "To be consistent, you could:\n```\nif(curTransformFeedback)\n{\n    curTransformFeedback-\u003eonBufferChanged(this, buffer);\n}\n```\n\nAnd then \n```\nTransformFeedback::onBufferChanged(const Context *context, const Buffer * buffer)\n{\n       if(isBufferBound())\n       {\n    \t\tmState.mVertexCapacity \u003d -1;\n       }       \n}\n```",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 0
+      },
+      "revId": "566473a7a9ce4af80ab6a0a2d9e5e5843747011b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9102a5_cabd1a55",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-12T19:23:02Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"possiblity\" is a possible misspelling of \"possibility\".\n\nTo bypass Spellchecker...\n\n\"possiblity\" is a possible misspelling of \"possibility\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 249,
+        "startChar": 75,
+        "endLine": 249,
+        "endChar": 85
+      },
+      "revId": "566473a7a9ce4af80ab6a0a2d9e5e5843747011b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
