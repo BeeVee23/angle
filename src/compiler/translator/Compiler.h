@@ -304,8 +304,6 @@ class TCompiler : public TShHandleBase
     void collectVariables(TIntermBlock *root);
     void collectInterfaceBlocks();
 
-    bool sortUniforms(TIntermBlock *root);
-
     bool mVariablesCollected;
 
     bool mGLPositionInitialized;
