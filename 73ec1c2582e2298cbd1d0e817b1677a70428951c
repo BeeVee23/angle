@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cfcb959_555794c1",
+        "filename": "extensions/EGL_ANGLE_frame_boundary.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-12T19:35:34Z",
+      "side": 1,
+      "message": "I think we want to omit the surface parameter. We want this to boundary to work in surfaceless situations.\n\nWe could say that it functions on the current context. At that point I wonder if this would be better as a GL extension. It doesn\u0027t make sense to have it function on non-current contexts (and makes threading hard).",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "73ec1c2582e2298cbd1d0e817b1677a70428951c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7412d54_760fa198",
         "filename": "src/libANGLE/validationEGL.cpp",
         "patchSetId": 1
