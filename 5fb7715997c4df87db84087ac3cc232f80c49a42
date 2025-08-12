@@ -22,6 +22,30 @@
       },
       "revId": "5fb7715997c4df87db84087ac3cc232f80c49a42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e980035_16b66b90",
+        "filename": "src/tests/capture_tests/CapturedTestCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-08-12T23:19:58Z",
+      "side": 0,
+      "message": "Yup that\u0027s right",
+      "parentUuid": "b7ffba46_9e913f81",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "5fb7715997c4df87db84087ac3cc232f80c49a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
