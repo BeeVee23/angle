@@ -16,6 +16,52 @@
       "message": "Unless you expect this to be a risky change, might as well squash with the CL that added support for VL_KHR_external_memory since it\u0027s mostly removing what was added there.",
       "revId": "7ff239c60b61298568f9320ab0c8ae4db36f4de6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e9dcd8_0988da58",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-12T19:16:47Z",
+      "side": 1,
+      "message": "Can this whole block be deleted? It\u0027s just asserts now, do they add value?",
+      "range": {
+        "startLine": 1463,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 5
+      },
+      "revId": "7ff239c60b61298568f9320ab0c8ae4db36f4de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cba04b0_64258bcb",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-12T19:16:47Z",
+      "side": 1,
+      "message": "Same question for this block.",
+      "range": {
+        "startLine": 1492,
+        "startChar": 0,
+        "endLine": 1507,
+        "endChar": 5
+      },
+      "revId": "7ff239c60b61298568f9320ab0c8ae4db36f4de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
