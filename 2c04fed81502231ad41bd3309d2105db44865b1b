@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5780ed4_0c862924",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-13T17:52:00Z",
+      "side": 1,
+      "message": "I guess the reason you want this is because you moved to the model that `recomputeVertexCapacity()` call is deferred until needed, versus always called from begin before this CL. IMO, given that transform feedback usage is rare, I personally willing to take a bit extra cost in begin/resume by always calling recomputeVertexCapacity so that you don\u0027t need to add any extra instruction here, which used by all applications. And for apps that actually use transform feedback, recomputeVertexCapacity overhead is even not that bad.",
+      "parentUuid": "7cb63892_a4f0fa72",
+      "range": {
+        "startLine": 969,
+        "startChar": 9,
+        "endLine": 973,
+        "endChar": 9
+      },
+      "revId": "2c04fed81502231ad41bd3309d2105db44865b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fdd1519_86eafd9c",
         "filename": "src/tests/gl_tests/TransformFeedbackTest.cpp",
         "patchSetId": 4
