@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb63892_a4f0fa72",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-13T17:41:51Z",
+      "side": 1,
+      "message": "Based on discussion in https://chromium-review.googlesource.com/c/angle/angle/+/6830709/comment/e24c3fc2_0fb26b57/\n\nI don\u0027t think this is needed. Try to access buffer while transform feedback is active is undefined.",
+      "range": {
+        "startLine": 969,
+        "startChar": 9,
+        "endLine": 973,
+        "endChar": 9
+      },
+      "revId": "2c04fed81502231ad41bd3309d2105db44865b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdd1519_86eafd9c",
+        "filename": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-13T17:41:51Z",
+      "side": 1,
+      "message": "This is incorrect based on discussion in https://chromium-review.googlesource.com/c/angle/angle/+/6830709/comment/e24c3fc2_0fb26b57/\n\nThis is testing undefined behavior, since you are calling glBufferData while transform feedback is active.",
+      "range": {
+        "startLine": 831,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 0
+      },
+      "revId": "2c04fed81502231ad41bd3309d2105db44865b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
