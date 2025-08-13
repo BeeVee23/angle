@@ -7,7 +7,7 @@
 #ifndef SAMPLE_UTIL_KEYBOARD_H
 #define SAMPLE_UTIL_KEYBOARD_H
 
-enum Key
+enum class KeyType
 {
     KEY_UNKNOWN,
     KEY_A,          // The A key

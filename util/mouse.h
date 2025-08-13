@@ -7,7 +7,7 @@
 #ifndef SAMPLE_UTIL_MOUSE_H
 #define SAMPLE_UTIL_MOUSE_H
 
-enum MouseButton
+enum class MouseButtonType
 {
     MOUSEBUTTON_UNKNOWN,
     MOUSEBUTTON_LEFT,

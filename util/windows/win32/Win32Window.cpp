@@ -13,7 +13,7 @@
 
 #include "common/debug.h"
 
-Key VirtualKeyCodeToKey(WPARAM key, LPARAM flags)
+KeyType VirtualKeyCodeToKey(WPARAM key, LPARAM flags)
 {
     switch (key)
     {
@@ -22,211 +22,211 @@ Key VirtualKeyCodeToKey(WPARAM key, LPARAM flags)
         {
             static unsigned int lShift = MapVirtualKey(VK_LSHIFT, MAPVK_VK_TO_VSC);
             unsigned int scancode      = static_cast<unsigned int>((flags & (0xFF << 16)) >> 16);
-            return scancode == lShift ? KEY_LSHIFT : KEY_RSHIFT;
+            return scancode == lShift ? KeyType::KEY_LSHIFT : KeyType::KEY_RSHIFT;
         }
 
         // Check the "extended" flag to distinguish between left and right alt
         case VK_MENU:
-            return (HIWORD(flags) & KF_EXTENDED) ? KEY_RALT : KEY_LALT;
+            return (HIWORD(flags) & KF_EXTENDED) ? KeyType::KEY_RALT : KeyType::KEY_LALT;
 
         // Check the "extended" flag to distinguish between left and right control
         case VK_CONTROL:
-            return (HIWORD(flags) & KF_EXTENDED) ? KEY_RCONTROL : KEY_LCONTROL;
+            return (HIWORD(flags) & KF_EXTENDED) ? KeyType::KEY_RCONTROL : KeyType::KEY_LCONTROL;
 
         // Other keys are reported properly
         case VK_LWIN:
-            return KEY_LSYSTEM;
+            return KeyType::KEY_LSYSTEM;
         case VK_RWIN:
-            return KEY_RSYSTEM;
+            return KeyType::KEY_RSYSTEM;
         case VK_APPS:
-            return KEY_MENU;
+            return KeyType::KEY_MENU;
         case VK_OEM_1:
-            return KEY_SEMICOLON;
+            return KeyType::KEY_SEMICOLON;
         case VK_OEM_2:
-            return KEY_SLASH;
+            return KeyType::KEY_SLASH;
         case VK_OEM_PLUS:
-            return KEY_EQUAL;
+            return KeyType::KEY_EQUAL;
         case VK_OEM_MINUS:
-            return KEY_DASH;
+            return KeyType::KEY_DASH;
         case VK_OEM_4:
-            return KEY_LBRACKET;
+            return KeyType::KEY_LBRACKET;
         case VK_OEM_6:
-            return KEY_RBRACKET;
+            return KeyType::KEY_RBRACKET;
         case VK_OEM_COMMA:
-            return KEY_COMMA;
+            return KeyType::KEY_COMMA;
         case VK_OEM_PERIOD:
-            return KEY_PERIOD;
+            return KeyType::KEY_PERIOD;
         case VK_OEM_7:
-            return KEY_QUOTE;
+            return KeyType::KEY_QUOTE;
         case VK_OEM_5:
-            return KEY_BACKSLASH;
+            return KeyType::KEY_BACKSLASH;
         case VK_OEM_3:
-            return KEY_TILDE;
+            return KeyType::KEY_TILDE;
         case VK_ESCAPE:
-            return KEY_ESCAPE;
+            return KeyType::KEY_ESCAPE;
         case VK_SPACE:
-            return KEY_SPACE;
+            return KeyType::KEY_SPACE;
         case VK_RETURN:
-            return KEY_RETURN;
+            return KeyType::KEY_RETURN;
         case VK_BACK:
-            return KEY_BACK;
+            return KeyType::KEY_BACK;
         case VK_TAB:
-            return KEY_TAB;
+            return KeyType::KEY_TAB;
         case VK_PRIOR:
-            return KEY_PAGEUP;
+            return KeyType::KEY_PAGEUP;
         case VK_NEXT:
-            return KEY_PAGEDOWN;
+            return KeyType::KEY_PAGEDOWN;
         case VK_END:
-            return KEY_END;
+            return KeyType::KEY_END;
         case VK_HOME:
-            return KEY_HOME;
+            return KeyType::KEY_HOME;
         case VK_INSERT:
-            return KEY_INSERT;
+            return KeyType::KEY_INSERT;
         case VK_DELETE:
-            return KEY_DELETE;
+            return KeyType::KEY_DELETE;
         case VK_ADD:
-            return KEY_ADD;
+            return KeyType::KEY_ADD;
         case VK_SUBTRACT:
-            return KEY_SUBTRACT;
+            return KeyType::KEY_SUBTRACT;
         case VK_MULTIPLY:
-            return KEY_MULTIPLY;
+            return KeyType::KEY_MULTIPLY;
         case VK_DIVIDE:
-            return KEY_DIVIDE;
+            return KeyType::KEY_DIVIDE;
         case VK_PAUSE:
-            return KEY_PAUSE;
+            return KeyType::KEY_PAUSE;
         case VK_F1:
-            return KEY_F1;
+            return KeyType::KEY_F1;
         case VK_F2:
-            return KEY_F2;
+            return KeyType::KEY_F2;
         case VK_F3:
-            return KEY_F3;
+            return KeyType::KEY_F3;
         case VK_F4:
-            return KEY_F4;
+            return KeyType::KEY_F4;
         case VK_F5:
-            return KEY_F5;
+            return KeyType::KEY_F5;
         case VK_F6:
-            return KEY_F6;
+            return KeyType::KEY_F6;
         case VK_F7:
-            return KEY_F7;
+            return KeyType::KEY_F7;
         case VK_F8:
-            return KEY_F8;
+            return KeyType::KEY_F8;
         case VK_F9:
-            return KEY_F9;
+            return KeyType::KEY_F9;
         case VK_F10:
-            return KEY_F10;
+            return KeyType::KEY_F10;
         case VK_F11:
-            return KEY_F11;
+            return KeyType::KEY_F11;
         case VK_F12:
-            return KEY_F12;
+            return KeyType::KEY_F12;
         case VK_F13:
-            return KEY_F13;
+            return KeyType::KEY_F13;
         case VK_F14:
-            return KEY_F14;
+            return KeyType::KEY_F14;
         case VK_F15:
-            return KEY_F15;
+            return KeyType::KEY_F15;
         case VK_LEFT:
-            return KEY_LEFT;
+            return KeyType::KEY_LEFT;
         case VK_RIGHT:
-            return KEY_RIGHT;
+            return KeyType::KEY_RIGHT;
         case VK_UP:
-            return KEY_UP;
+            return KeyType::KEY_UP;
         case VK_DOWN:
-            return KEY_DOWN;
+            return KeyType::KEY_DOWN;
         case VK_NUMPAD0:
-            return KEY_NUMPAD0;
+            return KeyType::KEY_NUMPAD0;
         case VK_NUMPAD1:
-            return KEY_NUMPAD1;
+            return KeyType::KEY_NUMPAD1;
         case VK_NUMPAD2:
-            return KEY_NUMPAD2;
+            return KeyType::KEY_NUMPAD2;
         case VK_NUMPAD3:
-            return KEY_NUMPAD3;
+            return KeyType::KEY_NUMPAD3;
         case VK_NUMPAD4:
-            return KEY_NUMPAD4;
+            return KeyType::KEY_NUMPAD4;
         case VK_NUMPAD5:
-            return KEY_NUMPAD5;
+            return KeyType::KEY_NUMPAD5;
         case VK_NUMPAD6:
-            return KEY_NUMPAD6;
+            return KeyType::KEY_NUMPAD6;
         case VK_NUMPAD7:
-            return KEY_NUMPAD7;
+            return KeyType::KEY_NUMPAD7;
         case VK_NUMPAD8:
-            return KEY_NUMPAD8;
+            return KeyType::KEY_NUMPAD8;
         case VK_NUMPAD9:
-            return KEY_NUMPAD9;
+            return KeyType::KEY_NUMPAD9;
         case 'A':
-            return KEY_A;
+            return KeyType::KEY_A;
         case 'Z':
-            return KEY_Z;
+            return KeyType::KEY_Z;
         case 'E':
-            return KEY_E;
+            return KeyType::KEY_E;
         case 'R':
-            return KEY_R;
+            return KeyType::KEY_R;
         case 'T':
-            return KEY_T;
+            return KeyType::KEY_T;
         case 'Y':
-            return KEY_Y;
+            return KeyType::KEY_Y;
         case 'U':
-            return KEY_U;
+            return KeyType::KEY_U;
         case 'I':
-            return KEY_I;
+            return KeyType::KEY_I;
         case 'O':
-            return KEY_O;
+            return KeyType::KEY_O;
         case 'P':
-            return KEY_P;
+            return KeyType::KEY_P;
         case 'Q':
-            return KEY_Q;
+            return KeyType::KEY_Q;
         case 'S':
-            return KEY_S;
+            return KeyType::KEY_S;
         case 'D':
-            return KEY_D;
+            return KeyType::KEY_D;
         case 'F':
-            return KEY_F;
+            return KeyType::KEY_F;
         case 'G':
-            return KEY_G;
+            return KeyType::KEY_G;
         case 'H':
-            return KEY_H;
+            return KeyType::KEY_H;
         case 'J':
-            return KEY_J;
+            return KeyType::KEY_J;
         case 'K':
-            return KEY_K;
+            return KeyType::KEY_K;
         case 'L':
-            return KEY_L;
+            return KeyType::KEY_L;
         case 'M':
-            return KEY_M;
+            return KeyType::KEY_M;
         case 'W':
-            return KEY_W;
+            return KeyType::KEY_W;
         case 'X':
-            return KEY_X;
+            return KeyType::KEY_X;
         case 'C':
-            return KEY_C;
+            return KeyType::KEY_C;
         case 'V':
-            return KEY_V;
+            return KeyType::KEY_V;
         case 'B':
-            return KEY_B;
+            return KeyType::KEY_B;
         case 'N':
-            return KEY_N;
+            return KeyType::KEY_N;
         case '0':
-            return KEY_NUM0;
+            return KeyType::KEY_NUM0;
         case '1':
-            return KEY_NUM1;
+            return KeyType::KEY_NUM1;
         case '2':
-            return KEY_NUM2;
+            return KeyType::KEY_NUM2;
         case '3':
-            return KEY_NUM3;
+            return KeyType::KEY_NUM3;
         case '4':
-            return KEY_NUM4;
+            return KeyType::KEY_NUM4;
         case '5':
-            return KEY_NUM5;
+            return KeyType::KEY_NUM5;
         case '6':
-            return KEY_NUM6;
+            return KeyType::KEY_NUM6;
         case '7':
-            return KEY_NUM7;
+            return KeyType::KEY_NUM7;
         case '8':
-            return KEY_NUM8;
+            return KeyType::KEY_NUM8;
         case '9':
-            return KEY_NUM9;
+            return KeyType::KEY_NUM9;
     }
 
-    return Key(0);
+    return KeyType(0);
 }
 
 LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
@@ -352,7 +352,7 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             {
                 Event event;
                 event.Type               = Event::EVENT_MOUSE_BUTTON_PRESSED;
-                event.MouseButton.Button = MOUSEBUTTON_LEFT;
+                event.MouseButton.Button = MouseButtonType::MOUSEBUTTON_LEFT;
                 event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
                 event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
@@ -363,7 +363,7 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             {
                 Event event;
                 event.Type               = Event::EVENT_MOUSE_BUTTON_RELEASED;
-                event.MouseButton.Button = MOUSEBUTTON_LEFT;
+                event.MouseButton.Button = MouseButtonType::MOUSEBUTTON_LEFT;
                 event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
                 event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
@@ -375,7 +375,7 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             {
                 Event event;
                 event.Type               = Event::EVENT_MOUSE_BUTTON_PRESSED;
-                event.MouseButton.Button = MOUSEBUTTON_RIGHT;
+                event.MouseButton.Button = MouseButtonType::MOUSEBUTTON_RIGHT;
                 event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
                 event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
@@ -387,7 +387,7 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             {
                 Event event;
                 event.Type               = Event::EVENT_MOUSE_BUTTON_RELEASED;
-                event.MouseButton.Button = MOUSEBUTTON_RIGHT;
+                event.MouseButton.Button = MouseButtonType::MOUSEBUTTON_RIGHT;
                 event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
                 event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
@@ -400,7 +400,7 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             {
                 Event event;
                 event.Type               = Event::EVENT_MOUSE_BUTTON_PRESSED;
-                event.MouseButton.Button = MOUSEBUTTON_MIDDLE;
+                event.MouseButton.Button = MouseButtonType::MOUSEBUTTON_MIDDLE;
                 event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
                 event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
@@ -412,7 +412,7 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             {
                 Event event;
                 event.Type               = Event::EVENT_MOUSE_BUTTON_RELEASED;
-                event.MouseButton.Button = MOUSEBUTTON_MIDDLE;
+                event.MouseButton.Button = MouseButtonType::MOUSEBUTTON_MIDDLE;
                 event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
                 event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
@@ -424,11 +424,12 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             case WM_XBUTTONDBLCLK:
             {
                 Event event;
-                event.Type = Event::EVENT_MOUSE_BUTTON_PRESSED;
-                event.MouseButton.Button =
-                    (HIWORD(wParam) == XBUTTON1) ? MOUSEBUTTON_BUTTON4 : MOUSEBUTTON_BUTTON5;
-                event.MouseButton.X = static_cast<short>(LOWORD(lParam));
-                event.MouseButton.Y = static_cast<short>(HIWORD(lParam));
+                event.Type               = Event::EVENT_MOUSE_BUTTON_PRESSED;
+                event.MouseButton.Button = (HIWORD(wParam) == XBUTTON1)
+                                               ? MouseButtonType::MOUSEBUTTON_BUTTON4
+                                               : MouseButtonType::MOUSEBUTTON_BUTTON5;
+                event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
+                event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
                 break;
             }
@@ -437,11 +438,12 @@ LRESULT CALLBACK Win32Window::WndProc(HWND hWnd, UINT message, WPARAM wParam, LP
             case WM_XBUTTONUP:
             {
                 Event event;
-                event.Type = Event::EVENT_MOUSE_BUTTON_RELEASED;
-                event.MouseButton.Button =
-                    (HIWORD(wParam) == XBUTTON1) ? MOUSEBUTTON_BUTTON4 : MOUSEBUTTON_BUTTON5;
-                event.MouseButton.X = static_cast<short>(LOWORD(lParam));
-                event.MouseButton.Y = static_cast<short>(HIWORD(lParam));
+                event.Type               = Event::EVENT_MOUSE_BUTTON_RELEASED;
+                event.MouseButton.Button = (HIWORD(wParam) == XBUTTON1)
+                                               ? MouseButtonType::MOUSEBUTTON_BUTTON4
+                                               : MouseButtonType::MOUSEBUTTON_BUTTON5;
+                event.MouseButton.X      = static_cast<short>(LOWORD(lParam));
+                event.MouseButton.Y      = static_cast<short>(HIWORD(lParam));
                 window->pushEvent(event);
                 break;
             }
