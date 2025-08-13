@@ -24,7 +24,7 @@ Bool WaitForMapNotify(Display *dpy, XEvent *event, XPointer window)
     return event->type == MapNotify && event->xmap.window == reinterpret_cast<Window>(window);
 }
 
-static Key X11CodeToKey(Display *display, unsigned int scancode)
+static KeyType X11CodeToKey(Display *display, unsigned int scancode)
 {
     int temp;
     KeySym *keySymbols;
@@ -591,8 +591,8 @@ void X11Window::processEvent(const XEvent &xEvent)
         case ButtonPress:
         {
             Event event;
-            MouseButton button = MOUSEBUTTON_UNKNOWN;
-            int wheelY         = 0;
+            MouseButtonType button = MOUSEBUTTON_UNKNOWN;
+            int wheelY             = 0;
 
             // The mouse wheel updates are sent via button events.
             switch (xEvent.xbutton.button)
@@ -649,7 +649,7 @@ void X11Window::processEvent(const XEvent &xEvent)
         case ButtonRelease:
         {
             Event event;
-            MouseButton button = MOUSEBUTTON_UNKNOWN;
+            MouseButtonType button = MOUSEBUTTON_UNKNOWN;
 
             switch (xEvent.xbutton.button)
             {

@@ -13,7 +13,7 @@
 
 #include "common/debug.h"
 
-Key VirtualKeyCodeToKey(WPARAM key, LPARAM flags)
+KeyType VirtualKeyCodeToKey(WPARAM key, LPARAM flags)
 {
     switch (key)
     {

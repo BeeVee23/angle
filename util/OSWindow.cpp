@@ -23,7 +23,7 @@
 #endif
 
 #if DEBUG_EVENTS
-static const char *MouseButtonName(MouseButton button)
+static const char *MouseButtonName(MouseButtonType button)
 {
     switch (button)
     {
@@ -45,7 +45,7 @@ static const char *MouseButtonName(MouseButton button)
     }
 }
 
-static const char *KeyName(Key key)
+static const char *KeyName(KeyType key)
 {
     switch (key)
     {

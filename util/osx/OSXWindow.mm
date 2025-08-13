@@ -181,7 +181,7 @@ static float YCoordToFromCG(float y)
 }
 @end
 
-static Key NSCodeToKey(int keyCode)
+static KeyType NSCodeToKey(int keyCode)
 {
     // Missing KEY_PAUSE
     switch (keyCode)
@@ -404,7 +404,7 @@ static void AddNSKeyStateToEvent(Event *event, NSEventModifierFlags state)
     event->Key.System  = state & NSCommandKeyMask;
 }
 
-static MouseButton TranslateMouseButton(NSInteger button)
+static MouseButtonType TranslateMouseButton(NSInteger button)
 {
     switch (button)
     {
