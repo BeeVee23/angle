@@ -1143,6 +1143,17 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         }
     }
 
+    // https://crbug.com/437678149:
+    // On Mac, if ANGLE internal uniforms are not placed on the top of ANGLE_UserUniforms struct,
+    // the other user-defined uniforms are not intercepted correctly by the shader code.
+    // Sort user-defined uniforms first before adding ANGLE internal uniforms like
+    // angle_DrawID on top of them, so that the sort doesn't reorder the ANGLE internal uniforms
+    // and trigger the bug on Mac.
+    if (!sortUniforms(root))
+    {
+        return false;
+    }
+
     if (mShaderType == GL_VERTEX_SHADER &&
         IsExtensionEnabled(mExtensionBehavior, TExtension::ANGLE_multi_draw))
     {
@@ -1306,6 +1317,7 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         }
     }
 
+<<<<<<< HEAD   (5f3636345f1d8afd495e2fcc474fd81e91c4866b [M139] Translator: Fix location validation for inout)
     ASSERT(!mVariablesCollected);
     if (!sortUniforms(root))
     {
@@ -1317,6 +1329,18 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
                      mResources, mTessControlShaderOutputVertices);
     collectInterfaceBlocks();
     mVariablesCollected = true;
+||||||| BASE   (9034e29b411738b8d7104ad7c79d16bda7fb0703 Vulkan: add a feature flag controlling float uniforms 16-bit)
+    if (!sortUniforms(root))
+    {
+        return false;
+    }
+
+    collectVariables(root);
+
+=======
+    collectVariables(root);
+
+>>>>>>> CHANGE (1d8279a2b7b6ce99ec7697d97db4eee3268bc52a Do not sort ANGLE internal uniforms or built-in uniforms)
     if (compileOptions.useUnusedStandardSharedBlocks)
     {
         if (!useAllMembersInUnusedStandardAndSharedBlocks(root))
