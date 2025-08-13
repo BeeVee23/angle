@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820a7d47_e7111df4",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T16:09:17Z",
+      "side": 1,
+      "message": "This is a little problematic, every access to the same field looks like a different variable which can trip up other transformations. It\u0027s better to create the TVariable\u0027s in the transformer directly, where it\u0027s more obvious that only one is created per field.\n\nThen please remove this helper, since it\u0027s dangerous.",
+      "revId": "437edfac1aee71cc569c03d6e9e160bc15ebbb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
