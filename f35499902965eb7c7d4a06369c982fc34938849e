@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ace31bb_c380b09e",
+        "filename": "src/libANGLE/CLMemory.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9cbb992_7224d7b5",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71a77501_f39e3a7b",
@@ -508,6 +532,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43400b99_79515852",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be26fc8_05ba8575",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20ea2778_b1d5e2aa",
@@ -521,6 +563,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "This is suspicious, it looks like CL is already giving you the mechanisms to synchronize this operation, do you need to stall the GPU?",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1982d795_7c098d4c",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ea2778_b1d5e2aa",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -542,6 +602,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d70bc88_a9ddb3cf",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd37f73f_0e66c40d",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cfeb61_eefbbebb",
@@ -559,6 +637,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e59ed43_5348e838",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Yep - was not needed.\nDone.",
+      "parentUuid": "56cfeb61_eefbbebb",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b617c60_610604d1",
@@ -572,6 +668,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b292a200_3a8c8ecc",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b617c60_610604d1",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -599,6 +713,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71debf73_6e4d31ba",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b007052_689b262b",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 1
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d21fb6_d7f9c231",
@@ -612,6 +750,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "150fca87_5f7167cc",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d21fb6_d7f9c231",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -633,6 +789,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fb2bbf_14f1b284",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d76522_c5d75947",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aec58d7_fe87ee0b",
@@ -646,6 +820,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "nit: To avoid repetition a bit, you can consider adding a `bool propertyStatus \u003d true;` and then add a `default:` case that sets it to `false`.",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08429dce_4d67a325",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aec58d7_fe87ee0b",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -667,6 +859,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133207ca_b187e760",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325e9f0e_d7b384c0",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a467b0cc_95ddd3a8",
@@ -680,6 +890,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "Nit: we don\u0027t do Yoda conditions\n\n```suggestion\n        if (static_cast\u003cuint32_t\u003e(p-\u003ename) !\u003d 0)\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b818bf2_a1e90e34",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a467b0cc_95ddd3a8",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -701,6 +929,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "048d5ab5_bde09a17",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Removed after squashing with (dup fd commit) up in the relation-chain\nDone.",
+      "parentUuid": "88ae733d_67354158",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0db9801_da3067dc",
@@ -714,6 +960,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "```suggestion\n    bool mIsAcquireExternal \u003d false;\n```",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86f7635_536c948c",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0db9801_da3067dc",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -735,6 +999,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab7bc1c_28c31f84",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5530db2_7016483e",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b67d51b_9c9adbc0",
@@ -748,6 +1030,30 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "```suggestion\n        getFeatures().supportsExternalMemoryDmaBuf.enabled \u0026\u0026\n        getFeatures().supportsImageDrmFormatModifier.enabled;\n```",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 564,
+        "endChar": 76
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58dce40_f7e83713",
+        "filename": "src/libANGLE/renderer/vulkan/DisplayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b67d51b_9c9adbc0",
       "range": {
         "startLine": 563,
         "startChar": 0,
@@ -781,6 +1087,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94bdaf9_07283e42",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01436dca_997b57dd",
+      "range": {
+        "startLine": 5595,
+        "startChar": 0,
+        "endLine": 5616,
+        "endChar": 97
+      },
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e98f962_4dd8c756",
@@ -798,6 +1128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf51c10_e6e57dea",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1e98f962_4dd8c756",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "018a50d7_540d8dff",
@@ -811,6 +1159,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "Please move below next to `acquireFromExternal` and rename it to something like `acquireFromExternalMemory`",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31420e0_34014a8e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018a50d7_540d8dff",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1066,6 +1432,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "109c3367_16d3e70f",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f78d34_fb486866",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e7e3b2b_b4f6fb72",
@@ -1165,6 +1549,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d13b874_d25ddae3",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e541e8d4_50ba68d7",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7226b3a_dd6a779c",
@@ -1178,6 +1580,24 @@
       "writtenOn": "2025-07-28T18:33:34Z",
       "side": 1,
       "message": "See Ref",
+      "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42497be1_3d993c77",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7226b3a_dd6a779c",
       "revId": "f35499902965eb7c7d4a06369c982fc34938849e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
