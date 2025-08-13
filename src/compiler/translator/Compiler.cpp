@@ -241,6 +241,28 @@ struct UniformSortComparator
         {
             return false;
         }
+        const SymbolType firstSymbolType = first->getAsDeclarationNode()
+                                               ->getSequence()
+                                               ->front()
+                                               ->getAsSymbolNode()
+                                               ->variable()
+                                               .symbolType();
+        const SymbolType secondSymbolType = second->getAsDeclarationNode()
+                                                ->getSequence()
+                                                ->front()
+                                                ->getAsSymbolNode()
+                                                ->variable()
+                                                .symbolType();
+
+        // If any of them is a BuiltIn or AngleInternal uniform, do not reorder
+        if (firstSymbolType == SymbolType::BuiltIn ||
+            firstSymbolType == SymbolType::AngleInternal ||
+            secondSymbolType == SymbolType::BuiltIn ||
+            secondSymbolType == SymbolType::AngleInternal)
+        {
+            return false;
+        }
+
         // First, sort by precision: lowp and mediump are smaller than highp
         if (firstType.getPrecision() != secondType.getPrecision())
         {
