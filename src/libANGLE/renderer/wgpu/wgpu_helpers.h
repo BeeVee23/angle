@@ -63,7 +63,8 @@ struct SubresourceUpdate
                       uint32_t newLayerIndex,
                       uint32_t newLayerCount,
                       BufferHandle targetBuffer,
-                      const WGPUTexelCopyBufferLayout &targetBufferLayout)
+                      const WGPUTexelCopyBufferLayout &targetBufferLayout,
+                      const WGPUExtent3D &newLevelSize)
     {
         updateSource      = targetUpdateSource;
         textureData       = targetBuffer;
@@ -71,6 +72,7 @@ struct SubresourceUpdate
         targetLevel       = newTargetLevel;
         layerIndex        = newLayerIndex;
         layerCount        = newLayerCount;
+        levelSize         = newLevelSize;
     }
 
     SubresourceUpdate(UpdateSource targetUpdateSource,
@@ -90,6 +92,7 @@ struct SubresourceUpdate
     ClearUpdate clearData;
     BufferHandle textureData;
     WGPUTexelCopyBufferLayout textureDataLayout;
+    WGPUExtent3D levelSize;
 
     gl::LevelIndex targetLevel;
     uint32_t layerIndex = 0;
@@ -151,6 +154,23 @@ class ImageHelper : public angle::Subject
                                               uint32_t layerCount);
 
     void resetImage();
+
+    angle::Result CopyImage(ContextWgpu *contextWgpu,
+                            ImageHelper *srcImage,
+                            const gl::ImageIndex &dstIndex,
+                            const gl::Offset &dstOffset,
+                            gl::LevelIndex sourceLevelGL,
+                            uint32_t sourceLayer,
+                            const gl::Box &sourceBox);
+
+    angle::Result copyImageCpuReadback(const gl::Context *context,
+                                       const gl::ImageIndex &index,
+                                       const gl::Rectangle &sourceArea,
+                                       const gl::Offset &dstOffset,
+                                       const gl::Extents &dstExtent,
+                                       const gl::InternalFormat &formatInfo,
+                                       ImageHelper *srcImage,
+                                       const gl::Extents &srcExtents);
 
     static angle::Result getReadPixelsParams(rx::ContextWgpu *contextWgpu,
                                              const gl::PixelPackState &packState,

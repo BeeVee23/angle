@@ -329,6 +329,7 @@ enum class RenderPassClosureReason
     VertexArrayStreaming,
     VertexArrayLineLoop,
     CopyBufferToTexture,
+    CopyTextureToTexture,
 
     InvalidEnum,
     EnumCount = InvalidEnum,
@@ -490,10 +491,10 @@ gl::Extents GetExtents(WGPUExtent3D wgpuExtent);
 
 namespace gl_wgpu
 {
+WGPUExtent3D GetExtent3D(const gl::Extents &glExtent);
 webgpu::LevelIndex getLevelIndex(gl::LevelIndex levelGl, gl::LevelIndex baseLevel);
 WGPUTextureViewDimension GetWgpuTextureViewDimension(gl::TextureType textureType);
 WGPUTextureDimension GetWgpuTextureDimension(gl::TextureType glTextureType);
-WGPUExtent3D GetExtent3D(const gl::Extents &glExtent);
 
 WGPUPrimitiveTopology GetPrimitiveTopology(gl::PrimitiveMode mode);
 

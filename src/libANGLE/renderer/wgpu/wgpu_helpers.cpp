@@ -7,8 +7,10 @@
 #include "libANGLE/renderer/wgpu/wgpu_helpers.h"
 
 #include <algorithm>
+#include <cstdio>
 
 #include "common/PackedGLEnums_autogen.h"
+#include "common/debug.h"
 #include "dawn/dawn_proc_table.h"
 #include "libANGLE/formatutils.h"
 #include "libANGLE/renderer/wgpu/ContextWgpu.h"
@@ -154,7 +156,7 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
             {
                 LevelIndex wgpuLevel    = toWgpuLevel(srcUpdate.targetLevel);
                 dst.mipLevel            = wgpuLevel.get();
-                WGPUExtent3D copyExtent = getLevelSize(wgpuLevel);
+                WGPUExtent3D copyExtent = srcUpdate.levelSize;
 
                 // TODO(anglebug.com/389145696): copyExtent just always copies to the whole level.
                 // Should support smaller regions.
@@ -270,7 +272,11 @@ angle::Result ImageHelper::stageTextureUpload(ContextWgpu *contextWgpu,
     ANGLE_TRY(
         bufferHelper.initBuffer(mProcTable, device, allocationSize, usage, MapAtCreation::Yes));
     LoadImageFunctionInfo loadFunctionInfo = webgpuFormat.getTextureLoadFunction(type);
-    uint8_t *data                          = bufferHelper.getMapWritePointer(0, allocationSize);
+    if (loadFunctionInfo.loadFunction == nullptr)
+    {
+        return angle::Result::Stop;
+    }
+    uint8_t *data = bufferHelper.getMapWritePointer(0, allocationSize);
     loadFunctionInfo.loadFunction(contextWgpu->getImageLoadContext(), glExtents.width,
                                   glExtents.height, glExtents.depth, pixels, inputRowPitch,
                                   inputDepthPitch, data, outputRowPitch, outputDepthPitch);
@@ -282,10 +288,10 @@ angle::Result ImageHelper::stageTextureUpload(ContextWgpu *contextWgpu,
 
     GLint layerIndex = index.hasLayer() ? index.getLayerIndex() : 0;
 
-    appendSubresourceUpdate(
-        levelGL,
-        SubresourceUpdate(UpdateSource::Texture, levelGL, layerIndex, index.getLayerCount(),
-                          bufferHelper.getBuffer(), textureDataLayout));
+    appendSubresourceUpdate(levelGL,
+                            SubresourceUpdate(UpdateSource::Texture, levelGL, layerIndex,
+                                              index.getLayerCount(), bufferHelper.getBuffer(),
+                                              textureDataLayout, gl_wgpu::GetExtent3D(glExtents)));
     return angle::Result::Continue;
 }
 
@@ -341,6 +347,137 @@ void ImageHelper::resetImage()
     mInitialized         = false;
     mFirstAllocatedLevel = gl::LevelIndex(0);
 }
+
+angle::Result ImageHelper::CopyImage(ContextWgpu *contextWgpu,
+                                     ImageHelper *srcImage,
+                                     const gl::ImageIndex &dstIndex,
+                                     const gl::Offset &dstOffset,
+                                     gl::LevelIndex sourceLevelGL,
+                                     uint32_t sourceLayer,
+                                     const gl::Box &sourceBox)
+{
+    gl::LevelIndex dstLevel(dstIndex.getLevelIndex());
+    uint32_t dstLayerOrZOffset = dstIndex.hasLayer() ? dstIndex.getLayerIndex() : dstOffset.z;
+
+    WGPUTexelCopyTextureInfo src = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+    src.texture                  = srcImage->getTexture().get();
+    src.mipLevel                 = srcImage->toWgpuLevel(sourceLevelGL).get();
+    src.origin.x                 = static_cast<uint32_t>(sourceBox.x);
+    src.origin.y                 = static_cast<uint32_t>(sourceBox.y);
+    src.origin.z                 = sourceLayer;
+
+    WGPUTexelCopyTextureInfo dst = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
+    dst.texture                  = mTexture.get();
+    dst.mipLevel                 = toWgpuLevel(dstLevel).get();
+    dst.origin.x                 = static_cast<uint32_t>(dstOffset.x);
+    dst.origin.y                 = static_cast<uint32_t>(dstOffset.y);
+    dst.origin.z                 = dstLayerOrZOffset;
+
+    WGPUExtent3D copySize = {static_cast<uint32_t>(sourceBox.width),
+                             static_cast<uint32_t>(sourceBox.height),
+                             static_cast<uint32_t>(sourceBox.depth)};
+
+    ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::CopyTextureToTexture));
+    contextWgpu->ensureCommandEncoderCreated();
+    CommandEncoderHandle encoder = contextWgpu->getCurrentCommandEncoder();
+    mProcTable->commandEncoderCopyTextureToTexture(encoder.get(), &src, &dst, &copySize);
+
+    return angle::Result::Continue;
+}
+
+angle::Result ImageHelper::copyImageCpuReadback(const gl::Context *context,
+                                                const gl::ImageIndex &index,
+                                                const gl::Rectangle &sourceArea,
+                                                const gl::Offset &dstOffset,
+                                                const gl::Extents &dstExtent,
+                                                const gl::InternalFormat &formatInfo,
+                                                ImageHelper *srcImage,
+                                                const gl::Extents &srcExtents)
+{
+    ContextWgpu *contextWgpu = GetImpl(context);
+    mProcTable               = webgpu::GetProcs(contextWgpu);
+
+    gl::Rectangle clippedRectangle;
+    if (!ClipRectangle(sourceArea, gl::Rectangle(0, 0, srcExtents.width, srcExtents.height),
+                       &clippedRectangle))
+    {
+        // Empty source area, nothing to do.
+        return angle::Result::Continue;
+    }
+
+    const webgpu::Format &dstWebgpuFormat = contextWgpu->getFormat(formatInfo.sizedInternalFormat);
+    const angle::Format &storageFormat    = dstWebgpuFormat.getActualImageFormat();
+    LoadImageFunctionInfo loadFunctionInfo =
+        dstWebgpuFormat.getTextureLoadFunction(formatInfo.type);
+
+    uint32_t outputRowPitch = roundUp(storageFormat.pixelBytes * clippedRectangle.width,
+                                      static_cast<uint32_t>(webgpu::kTextureRowSizeAlignment));
+    uint32_t allocationSize =
+        rx::roundUpPow2(outputRowPitch * (clippedRectangle.height - 1) +
+                            (clippedRectangle.width * storageFormat.pixelBytes),
+                        static_cast<uint32_t>(kBufferSizeAlignment));
+
+    BufferHelper stagingBuffer;
+    ANGLE_TRY(stagingBuffer.initBuffer(mProcTable, contextWgpu->getDevice(), allocationSize,
+                                       WGPUBufferUsage_CopySrc | WGPUBufferUsage_CopyDst,
+                                       MapAtCreation::Yes));
+
+    uint8_t *stagingPointer = stagingBuffer.getMapWritePointer(0, allocationSize);
+    const angle::Format &copyFormat =
+        GetFormatFromFormatType(formatInfo.internalFormat, formatInfo.type);
+    PackPixelsParams packPixelsParams(clippedRectangle, copyFormat,
+                                      static_cast<GLuint>(outputRowPitch), false, nullptr, 0);
+
+    if (loadFunctionInfo.requiresConversion)
+    {
+        // When a conversion is required, we need to use the loadFunction to read from a temporary
+        // buffer instead so its an even slower path.
+        size_t bufferSize = packPixelsParams.outputPitch * clippedRectangle.height;
+
+        angle::MemoryBuffer memoryBuffer;
+        if (!memoryBuffer.resize(bufferSize))
+        {
+            return angle::Result::Stop;
+        }
+
+        // Read into the scratch buffer
+        ANGLE_TRY(srcImage->readPixels(contextWgpu, clippedRectangle, packPixelsParams,
+                                       srcImage->toWgpuLevel(gl::LevelIndex(0)), 0,
+                                       memoryBuffer.data()));
+
+        // Load from scratch buffer to our pixel buffer
+        loadFunctionInfo.loadFunction(contextWgpu->getImageLoadContext(), clippedRectangle.width,
+                                      clippedRectangle.height, 1, memoryBuffer.data(),
+                                      packPixelsParams.outputPitch, 0, stagingPointer,
+                                      outputRowPitch, 0);
+    }
+    else
+    {
+        // We read directly from the framebuffer into our pixel buffer.
+        ANGLE_TRY(srcImage->readPixels(contextWgpu, clippedRectangle, packPixelsParams,
+                                       srcImage->toWgpuLevel(gl::LevelIndex(0)), 0,
+                                       stagingPointer));
+    }
+
+    ANGLE_TRY(stagingBuffer.unmap());
+
+    WGPUTexelCopyBufferLayout textureDataLayout = WGPU_TEXEL_COPY_BUFFER_LAYOUT_INIT;
+    textureDataLayout.bytesPerRow               = outputRowPitch;
+    textureDataLayout.rowsPerImage              = clippedRectangle.height;
+    textureDataLayout.offset =
+        dstOffset.x * storageFormat.pixelBytes + dstOffset.y * outputRowPitch;
+
+    gl::LevelIndex levelGL(index.getLevelIndex());
+    GLint layerIndex = index.hasLayer() ? index.getLayerIndex() : 0;
+
+    appendSubresourceUpdate(levelGL,
+                            SubresourceUpdate(UpdateSource::Texture, levelGL, layerIndex,
+                                              index.getLayerCount(), stagingBuffer.getBuffer(),
+                                              textureDataLayout, gl_wgpu::GetExtent3D(dstExtent)));
+
+    return angle::Result::Continue;
+}
+
 // static
 angle::Result ImageHelper::getReadPixelsParams(rx::ContextWgpu *contextWgpu,
                                                const gl::PixelPackState &packState,
@@ -380,12 +517,14 @@ angle::Result ImageHelper::readPixels(rx::ContextWgpu *contextWgpu,
         return angle::Result::Stop;
     }
 
-    DeviceHandle device          = contextWgpu->getDisplay()->getDevice();
+    DeviceHandle device = contextWgpu->getDisplay()->getDevice();
+    QueueHandle queue   = contextWgpu->getDisplay()->getQueue();
+
     CommandEncoderHandle encoder = CommandEncoderHandle::Acquire(
         mProcTable, mProcTable->deviceCreateCommandEncoder(device.get(), nullptr));
-    QueueHandle queue = contextWgpu->getDisplay()->getQueue();
 
     const angle::Format &actualFormat = angle::Format::Get(mActualFormatID);
+
     uint32_t textureBytesPerRow =
         roundUp(actualFormat.pixelBytes * area.width, kCopyBufferAlignment);
     WGPUTexelCopyBufferLayout textureDataLayout = WGPU_TEXEL_COPY_BUFFER_LAYOUT_INIT;
@@ -414,6 +553,8 @@ angle::Result ImageHelper::readPixels(rx::ContextWgpu *contextWgpu,
     copySize.height = area.height;
     mProcTable->commandEncoderCopyTextureToBuffer(encoder.get(), &copyTexture, &copyBuffer,
                                                   &copySize);
+
+    ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::GLReadPixels));
 
     CommandBufferHandle commandBuffer = CommandBufferHandle::Acquire(
         mProcTable, mProcTable->commandEncoderFinish(encoder.get(), nullptr));
