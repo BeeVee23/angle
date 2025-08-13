@@ -303,6 +303,59 @@ template void WriteWgslSamplerType<TStringStream>(TStringStream &output,
                                                   const TType &type,
                                                   WgslSamplerTypeConfig samplerType);
 
+ImmutableString WgslMangledTypeName(const TType &type)
+{
+    TStringStream mangledName;
+    mangledName << "T";
+
+    TStringStream typeNameAlphanumeric;
+    if (type.isArray())
+    {
+        mangledName << "array" << type.getOutermostArraySize() << "sz";
+        TType elementType(type);
+        elementType.toArrayElementType();
+        typeNameAlphanumeric << WgslMangledTypeName(elementType);
+    }
+    else
+    {
+        if (type.isSampler())
+        {
+            UNIMPLEMENTED();
+            typeNameAlphanumeric << "TODO_SAMPLER";
+        }
+        else if (type.isVector() || type.isMatrix())
+        {
+            // The WGSL type aliases (vec2f, mat2x2f) are alphanumeric but there is no alias for
+            // bvec, so just use the GLSL type name for simplicity.
+            typeNameAlphanumeric << type.getBuiltInTypeNameString();
+        }
+        else
+        {
+            // Should be structs, interface blocks.
+            WriteWgslType(typeNameAlphanumeric, type, {});
+        }
+    }
+
+    mangledName << typeNameAlphanumeric.str().size() << typeNameAlphanumeric.str();
+
+    return ImmutableString(
+        AllocatePoolCharArray(mangledName.str().c_str(), mangledName.str().size()));
+}
+
+ImmutableString WgslMangledFunctionName(const TFunction &func)
+{
+    TStringStream mangledName;
+    mangledName << "_F" << func.name();
+
+    for (size_t i = 0; i < func.getParamCount(); i++)
+    {
+        mangledName << "_" << WgslMangledTypeName(func.getParam(i)->getType());
+    }
+
+    return ImmutableString(
+        AllocatePoolCharArray(mangledName.str().c_str(), mangledName.str().size()));
+}
+
 ImmutableString MakeUniformWrapperStructName(const TType *type)
 {
     TType typeToOutput(*type);

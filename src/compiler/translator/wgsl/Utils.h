@@ -8,14 +8,16 @@
 #define COMPILER_TRANSLATOR_WGSL_UTILS_H_
 
 #include "compiler/translator/Common.h"
+#include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/InfoSink.h"
 #include "compiler/translator/IntermNode.h"
+#include "compiler/translator/Symbol.h"
 #include "compiler/translator/Types.h"
 
 namespace sh
 {
 
-// Can be used with TSymbol or TField or TFunc.
+// Can be used with TSymbol or TField or TFunction.
 template <typename StringStreamType, typename Object>
 void WriteNameOf(StringStreamType &output, const Object &namedObject)
 {
@@ -59,6 +61,10 @@ template <typename StringStreamType>
 void WriteWgslSamplerType(StringStreamType &output,
                           const TType &type,
                           WgslSamplerTypeConfig samplerType);
+
+// Mangle the function name so that overloaded GLSL functions cannot translate to functions with the
+// same name--overloading is not allowed in WGSL.
+ImmutableString WgslMangledFunctionName(const TFunction &func);
 
 // From the type, creates a legal WGSL name for a struct that wraps it.
 ImmutableString MakeUniformWrapperStructName(const TType *type);
