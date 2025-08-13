@@ -3790,6 +3790,7 @@ cl_int ValidateCreateCommandQueueWithProperties(cl_context context,
     {
         bool isQueueOnDevice = false;
         bool hasQueueSize    = false;
+        bool hasQueuePriority = false;
         while (*properties != 0)
         {
             switch (*properties++)
@@ -3824,6 +3825,18 @@ cl_int ValidateCreateCommandQueueWithProperties(cl_context context,
                     hasQueueSize = true;
                     break;
                 }
+                case CL_QUEUE_PRIORITY_KHR:
+                {
+                    if (*properties != CL_QUEUE_PRIORITY_HIGH_KHR &&
+                        *properties != CL_QUEUE_PRIORITY_MED_KHR &&
+                        *properties != CL_QUEUE_PRIORITY_LOW_KHR)
+                    {
+                        return CL_INVALID_VALUE;
+                    }
+                    hasQueuePriority = true;
+                    properties++;
+                    break;
+                }
                 default:
                     return CL_INVALID_VALUE;
             }
@@ -3833,6 +3846,10 @@ cl_int ValidateCreateCommandQueueWithProperties(cl_context context,
         if (hasQueueSize && !isQueueOnDevice)
         {
             return CL_INVALID_VALUE;
+        }
+        if (hasQueuePriority && isQueueOnDevice)
+        {
+            return CL_INVALID_QUEUE_PROPERTIES;
         }
     }
 
