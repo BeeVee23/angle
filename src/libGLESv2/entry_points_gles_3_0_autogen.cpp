@@ -1653,7 +1653,6 @@ void GL_APIENTRY GL_GenVertexArrays(GLsizei n, GLuint *arrays)
     if (ANGLE_LIKELY(context != nullptr))
     {
         VertexArrayID *arraysPacked = PackParam<VertexArrayID *>(arrays);
-        SCOPED_SHARE_CONTEXT_LOCK(context);
         bool isCallValid = context->skipValidation();
         if (!isCallValid)
         {
@@ -1662,10 +1661,11 @@ void GL_APIENTRY GL_GenVertexArrays(GLsizei n, GLuint *arrays)
 #if defined(ANGLE_ENABLE_ASSERTS)
                 const uint32_t errorCount = context->getPushedErrorCount();
 #endif
-                isCallValid = ValidateGenVertexArrays(context, angle::EntryPoint::GLGenVertexArrays,
-                                                      n, arraysPacked);
+                isCallValid = ValidateGenVertexArrays(
+                    context->getPrivateState(), context->getMutableErrorSetForValidation(),
+                    angle::EntryPoint::GLGenVertexArrays, n, arraysPacked);
 #if defined(ANGLE_ENABLE_ASSERTS)
-                ASSERT(context->getPushedErrorCount() - errorCount == (isCallValid ? 0 : 1));
+                ASSERT(isCallValid || context->getPushedErrorCount() != errorCount);
 #endif
             }
             else
@@ -1675,7 +1675,8 @@ void GL_APIENTRY GL_GenVertexArrays(GLsizei n, GLuint *arrays)
         }
         if (ANGLE_LIKELY(isCallValid))
         {
-            context->genVertexArrays(n, arraysPacked);
+            ContextPrivateGenVertexArrays(context->getMutablePrivateState(),
+                                          context->getMutablePrivateStateCache(), n, arraysPacked);
         }
         ANGLE_CAPTURE_GL(GenVertexArrays, isCallValid, context, n, arraysPacked);
     }

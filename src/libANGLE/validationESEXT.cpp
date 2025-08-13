@@ -1150,20 +1150,20 @@ bool ValidateBufferStorageMemEXT(const Context *context,
     return false;
 }
 
-bool ValidateCreateMemoryObjectsEXT(const Context *context,
+bool ValidateCreateMemoryObjectsEXT(ErrorSet *errors,
                                     angle::EntryPoint entryPoint,
                                     GLsizei n,
                                     const MemoryObjectID *memoryObjects)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, memoryObjects);
+    return ValidateGenOrDelete(errors, entryPoint, n, memoryObjects);
 }
 
-bool ValidateDeleteMemoryObjectsEXT(const Context *context,
+bool ValidateDeleteMemoryObjectsEXT(ErrorSet *errors,
                                     angle::EntryPoint entryPoint,
                                     GLsizei n,
                                     const MemoryObjectID *memoryObjects)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, memoryObjects);
+    return ValidateGenOrDelete(errors, entryPoint, n, memoryObjects);
 }
 
 bool ValidateGetMemoryObjectParameterivEXT(const Context *context,
@@ -1315,20 +1315,20 @@ bool ValidateImportMemoryZirconHandleANGLE(const Context *context,
     return true;
 }
 
-bool ValidateDeleteSemaphoresEXT(const Context *context,
+bool ValidateDeleteSemaphoresEXT(ErrorSet *errors,
                                  angle::EntryPoint entryPoint,
                                  GLsizei n,
                                  const SemaphoreID *semaphores)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, semaphores);
+    return ValidateGenOrDelete(errors, entryPoint, n, semaphores);
 }
 
-bool ValidateGenSemaphoresEXT(const Context *context,
+bool ValidateGenSemaphoresEXT(ErrorSet *errors,
                               angle::EntryPoint entryPoint,
                               GLsizei n,
                               const SemaphoreID *semaphores)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, semaphores);
+    return ValidateGenOrDelete(errors, entryPoint, n, semaphores);
 }
 
 bool ValidateGetSemaphoreParameterui64vEXT(const Context *context,

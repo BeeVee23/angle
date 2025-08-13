@@ -1927,20 +1927,20 @@ bool ValidateBindVertexArrayOES(const Context *context,
     return ValidateBindVertexArrayBase(context, entryPoint, array);
 }
 
-bool ValidateDeleteVertexArraysOES(const Context *context,
+bool ValidateDeleteVertexArraysOES(ErrorSet *errors,
                                    angle::EntryPoint entryPoint,
                                    GLsizei n,
                                    const VertexArrayID *arrays)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, arrays);
+    return ValidateGenOrDelete(errors, entryPoint, n, arrays);
 }
 
-bool ValidateGenVertexArraysOES(const Context *context,
+bool ValidateGenVertexArraysOES(ErrorSet *errors,
                                 angle::EntryPoint entryPoint,
                                 GLsizei n,
                                 const VertexArrayID *arrays)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, arrays);
+    return ValidateGenOrDelete(errors, entryPoint, n, arrays);
 }
 
 bool ValidateIsVertexArrayOES(const Context *context,
@@ -5291,36 +5291,36 @@ bool ValidateCopyTexSubImage3DOES(const Context *context,
                                      x, y, width, height);
 }
 
-bool ValidateDeleteBuffers(const Context *context,
+bool ValidateDeleteBuffers(ErrorSet *errors,
                            angle::EntryPoint entryPoint,
                            GLint n,
                            const BufferID *buffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, buffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, buffers);
 }
 
-bool ValidateDeleteFramebuffers(const Context *context,
+bool ValidateDeleteFramebuffers(ErrorSet *errors,
                                 angle::EntryPoint entryPoint,
                                 GLint n,
                                 const FramebufferID *framebuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, framebuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, framebuffers);
 }
 
-bool ValidateDeleteRenderbuffers(const Context *context,
+bool ValidateDeleteRenderbuffers(ErrorSet *errors,
                                  angle::EntryPoint entryPoint,
                                  GLint n,
                                  const RenderbufferID *renderbuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, renderbuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, renderbuffers);
 }
 
-bool ValidateDeleteTextures(const Context *context,
+bool ValidateDeleteTextures(ErrorSet *errors,
                             angle::EntryPoint entryPoint,
                             GLint n,
                             const TextureID *textures)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, textures);
+    return ValidateGenOrDelete(errors, entryPoint, n, textures);
 }
 
 bool ValidateDisable(const PrivateState &state,

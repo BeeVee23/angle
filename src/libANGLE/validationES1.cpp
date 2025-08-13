@@ -1765,36 +1765,36 @@ bool ValidateQueryMatrixxOES(const Context *context,
     return true;
 }
 
-bool ValidateGenFramebuffersOES(const Context *context,
+bool ValidateGenFramebuffersOES(ErrorSet *errors,
                                 angle::EntryPoint entryPoint,
                                 GLsizei n,
                                 const FramebufferID *framebuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, framebuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, framebuffers);
 }
 
-bool ValidateDeleteFramebuffersOES(const Context *context,
+bool ValidateDeleteFramebuffersOES(ErrorSet *errors,
                                    angle::EntryPoint entryPoint,
                                    GLsizei n,
                                    const FramebufferID *framebuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, framebuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, framebuffers);
 }
 
-bool ValidateGenRenderbuffersOES(const Context *context,
+bool ValidateGenRenderbuffersOES(ErrorSet *errors,
                                  angle::EntryPoint entryPoint,
                                  GLsizei n,
                                  const RenderbufferID *renderbuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, renderbuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, renderbuffers);
 }
 
-bool ValidateDeleteRenderbuffersOES(const Context *context,
+bool ValidateDeleteRenderbuffersOES(ErrorSet *errors,
                                     angle::EntryPoint entryPoint,
                                     GLsizei n,
                                     const RenderbufferID *renderbuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, renderbuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, renderbuffers);
 }
 
 bool ValidateBindFramebufferOES(const Context *context,

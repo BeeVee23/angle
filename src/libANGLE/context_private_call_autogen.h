@@ -188,6 +188,10 @@ void ContextPrivateViewport(PrivateState *privateState,
                             GLint y,
                             GLsizei width,
                             GLsizei height);
+void ContextPrivateGenVertexArrays(PrivateState *privateState,
+                                   PrivateStateCache *privateStateCache,
+                                   GLsizei n,
+                                   VertexArrayID *arraysPacked);
 void ContextPrivateVertexAttribDivisor(PrivateState *privateState,
                                        PrivateStateCache *privateStateCache,
                                        GLuint index,

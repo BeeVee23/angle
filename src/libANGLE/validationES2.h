@@ -340,36 +340,36 @@ ANGLE_INLINE bool ValidateVertexAttrib4fv(const PrivateState &state,
     return ValidateVertexAttribIndex(state, errors, entryPoint, index);
 }
 
-ANGLE_INLINE bool ValidateGenBuffers(const Context *context,
+ANGLE_INLINE bool ValidateGenBuffers(ErrorSet *errors,
                                      angle::EntryPoint entryPoint,
                                      GLint n,
                                      const BufferID *buffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, buffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, buffers);
 }
 
-ANGLE_INLINE bool ValidateGenFramebuffers(const Context *context,
+ANGLE_INLINE bool ValidateGenFramebuffers(ErrorSet *errors,
                                           angle::EntryPoint entryPoint,
                                           GLint n,
                                           const FramebufferID *framebuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, framebuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, framebuffers);
 }
 
-ANGLE_INLINE bool ValidateGenRenderbuffers(const Context *context,
+ANGLE_INLINE bool ValidateGenRenderbuffers(ErrorSet *errors,
                                            angle::EntryPoint entryPoint,
                                            GLint n,
                                            const RenderbufferID *renderbuffers)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, renderbuffers);
+    return ValidateGenOrDelete(errors, entryPoint, n, renderbuffers);
 }
 
-ANGLE_INLINE bool ValidateGenTextures(const Context *context,
+ANGLE_INLINE bool ValidateGenTextures(ErrorSet *errors,
                                       angle::EntryPoint entryPoint,
                                       GLint n,
                                       const TextureID *textures)
 {
-    return ValidateGenOrDelete(context, entryPoint, n, textures);
+    return ValidateGenOrDelete(errors, entryPoint, n, textures);
 }
 
 ANGLE_INLINE bool ValidateGenerateMipmap(const Context *context,
