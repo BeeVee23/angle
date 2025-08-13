@@ -224,6 +224,29 @@ struct UniformSortComparator
     // returns true if the first < second, returns false otherwise
     bool operator()(TIntermNode *first, TIntermNode *second)
     {
+        const SymbolType firstSymbolType = first->getAsDeclarationNode()
+                                               ->getSequence()
+                                               ->front()
+                                               ->getAsSymbolNode()
+                                               ->variable()
+                                               .symbolType();
+        const SymbolType secondSymbolType = second->getAsDeclarationNode()
+                                                ->getSequence()
+                                                ->front()
+                                                ->getAsSymbolNode()
+                                                ->variable()
+                                                .symbolType();
+        // https://g-issues.chromium.org/issues/437678149:
+        // On Mac, if ANGLE internal uniforms or BuiltIn uniforms are not placed on the top of
+        // ANGLE_UserUniforms struct, the other user-defined uniforms are not intercepted correctly
+        // by shader code. Do not reorder these uniforms.
+        if (firstSymbolType == SymbolType::BuiltIn ||
+            firstSymbolType == SymbolType::AngleInternal ||
+            secondSymbolType == SymbolType::BuiltIn ||
+            secondSymbolType == SymbolType::AngleInternal)
+        {
+            return false;
+        }
         const TType &firstType = first->getAsDeclarationNode()
                                      ->getSequence()
                                      ->front()
