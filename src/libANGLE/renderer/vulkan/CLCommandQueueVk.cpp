@@ -168,6 +168,20 @@ angle::Result DispatchWorkThread::finishLoop()
     return angle::Result::Continue;
 }
 
+egl::ContextPriority convertClToEglPriority(cl_queue_priority_khr priority)
+{
+    egl::ContextPriority eglPriority = egl::ContextPriority::Medium;
+    if (priority == CL_QUEUE_PRIORITY_HIGH_KHR)
+    {
+        eglPriority = egl::ContextPriority::High;
+    }
+    else if (priority == CL_QUEUE_PRIORITY_LOW_KHR)
+    {
+        eglPriority = egl::ContextPriority::Low;
+    }
+    return eglPriority;
+}
+
 }  // namespace
 
 CLCommandQueueVk::CLCommandQueueVk(const cl::CommandQueue &commandQueue)
@@ -1989,7 +2003,8 @@ angle::Result CLCommandQueueVk::flushComputePassCommands()
     mLastFlushedQueueSerial = mComputePassCommands->getQueueSerial();
     // Here, we flush our compute cmds to RendererVk's primary command buffer
     ANGLE_TRY(mContext->getRenderer()->flushOutsideRPCommands(
-        mContext, getProtectionType(), egl::ContextPriority::Medium, &mComputePassCommands));
+        mContext, getProtectionType(), convertClToEglPriority(mCommandQueue.getPriority()),
+        &mComputePassCommands));
 
     mContext->getPerfCounters().flushedOutsideRenderPassCommandBuffers++;
 
@@ -2036,9 +2051,9 @@ angle::Result CLCommandQueueVk::submitCommands()
     ASSERT(hasCommandsPendingSubmission());
 
     // Kick off renderer submit
-    ANGLE_TRY(mContext->getRenderer()->submitCommands(mContext, getProtectionType(),
-                                                      egl::ContextPriority::Medium, nullptr,
-                                                      nullptr, {}, mLastFlushedQueueSerial));
+    ANGLE_TRY(mContext->getRenderer()->submitCommands(
+        mContext, getProtectionType(), convertClToEglPriority(mCommandQueue.getPriority()), nullptr,
+        nullptr, {}, mLastFlushedQueueSerial));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
 
