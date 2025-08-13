@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51bc7b2_bc2f6c6c",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T14:48:16Z",
+      "side": 1,
+      "message": "```suggestion\n        // Fail with static_assert if any handler is missing.\n```",
+      "revId": "2169e7f0d2ff40b69ceaca179f91fe2228c92242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
