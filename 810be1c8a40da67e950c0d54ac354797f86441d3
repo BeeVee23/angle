@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893f367c_ffd814bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T16:14:59Z",
+      "side": 1,
+      "message": "Thank you so much for working through this with me 😊",
+      "revId": "810be1c8a40da67e950c0d54ac354797f86441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a52ef4_7757e2aa",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 14679,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T16:14:59Z",
+      "side": 1,
+      "message": "Different colors to be sure:\n\n```suggestion\n    const std::vector\u003cstd::vector\u003cGLColor\u003e\u003e kMipLevelData \u003d {\n        std::vector\u003cGLColor\u003e(8 * 8, GLColor::red), std::vector\u003cGLColor\u003e(4 * 4, GLColor::green),\n        std::vector\u003cGLColor\u003e(2 * 2, GLColor::blue), std::vector\u003cGLColor\u003e(1 * 1, GLColor::yellow)};\n```",
+      "range": {
+        "startLine": 14677,
+        "startChar": 0,
+        "endLine": 14679,
+        "endChar": 94
+      },
+      "revId": "810be1c8a40da67e950c0d54ac354797f86441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935bd62a_a1f1d3b4",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 14689,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T16:14:59Z",
+      "side": 1,
+      "message": "To be extra super duper sure, we can do this before disabling mipmaps:\n\n* Enable mipmaps\n* Draw (this ensures the image really does cover all levels)\n\nThen continue with disabling mipmaps, draw, change level 0 etc.",
+      "revId": "810be1c8a40da67e950c0d54ac354797f86441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
