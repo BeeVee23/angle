@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5596f1ff_665a5a5c",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T15:46:42Z",
+      "side": 1,
+      "message": "nit: _Vk_ device cannot support _GL_ extension, please reword",
+      "revId": "a2048cea7cd937aba0fe050418cad315284620f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7cb9cfd_db9e4e58",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T15:46:42Z",
+      "side": 1,
+      "message": "This looks incorrect, this built-in is not core in 3.2",
+      "revId": "a2048cea7cd937aba0fe050418cad315284620f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4547695b_40659248",
+        "filename": "src/libANGLE/Compiler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T15:46:42Z",
+      "side": 1,
+      "message": "FYI this is not set so it\u0027s always false. If there\u0027s nothing to do on the API side, you might as well enable the extension in this change (and add tests).\n\nOtherwise if more work is needed, ok to land the compiler change first.",
+      "revId": "a2048cea7cd937aba0fe050418cad315284620f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
