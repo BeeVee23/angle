@@ -44,9 +44,8 @@ class MixedTypeMathExprTraverser : public TIntermTraverser
         TType *retType = new TType(matrixType);
         retType->setQualifier(EvqTemporary);
 
-        TFunction *helper =
-            new TFunction(mSymbolTable, kEmptyImmutableString, SymbolType::AngleInternal,
-                          retType, true);
+        TFunction *helper = new TFunction(mSymbolTable, kEmptyImmutableString,
+                                          SymbolType::AngleInternal, retType, true);
 
         TType *argType = new TType(matrixType);
         argType->toComponentType();
