@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c763d24a_1c257716",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:49:42Z",
+      "side": 1,
+      "message": "agreed - fixed it up to have frontend capture priority and introduced getter.\nDone.",
+      "parentUuid": "c06dae12_af0b33fa",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea750711_83b3ba23",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T18:41:20Z",
       "side": 1,
       "message": "If you can\u0027t just reference `mPropArray`, the name `propertyCount` is misleading, it\u0027s like `propertyArraySize`.",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aabd6ee_f03f59fd",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea750711_83b3ba23",
       "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d971a8ff_f3241671",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e693d698_3885de77",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142edc1c_712d7247",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-28T18:41:20Z",
       "side": 1,
       "message": "This could be a global function in an anonymous namespace at the top of the file.",
+      "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e9029b_cbc1e5e5",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142edc1c_712d7247",
       "revId": "5014f23f987c38cba317623fa3a3c16a230c77e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
