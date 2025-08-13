@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "279b2c34_724a63ad",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:43:52Z",
+      "side": 1,
+      "message": "Yup - I also squashed this with the cl_khr_external_memory (pt.2) CL\nDone.",
+      "parentUuid": "55e9dcd8_0988da58",
+      "range": {
+        "startLine": 1463,
+        "startChar": 0,
+        "endLine": 1478,
+        "endChar": 5
+      },
+      "revId": "7ff239c60b61298568f9320ab0c8ae4db36f4de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cba04b0_64258bcb",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-12T19:16:47Z",
       "side": 1,
       "message": "Same question for this block.",
+      "range": {
+        "startLine": 1492,
+        "startChar": 0,
+        "endLine": 1507,
+        "endChar": 5
+      },
+      "revId": "7ff239c60b61298568f9320ab0c8ae4db36f4de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae44700_a826a9e7",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:43:52Z",
+      "side": 1,
+      "message": "Yup - I also squashed this with the cl_khr_external_memory (pt.2) CL\nDone.",
+      "parentUuid": "3cba04b0_64258bcb",
       "range": {
         "startLine": 1492,
         "startChar": 0,
