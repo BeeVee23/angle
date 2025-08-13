@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345f1575_c26cd97f",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:50:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ecaeec2_95a98a22",
+      "revId": "effc40527f98047a12aaf578c825e70e2997d1f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8b72e1c_bcaf8171",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T18:44:51Z",
       "side": 1,
       "message": "Please update this list too for book keeping.",
+      "revId": "effc40527f98047a12aaf578c825e70e2997d1f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6bcfa0_8aedd448",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3040,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-13T21:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b72e1c_bcaf8171",
       "revId": "effc40527f98047a12aaf578c825e70e2997d1f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
