@@ -11,10 +11,11 @@
 #include <condition_variable>
 #include <mutex>
 
+#include "libANGLE/CLEvent.h"
+#include "libANGLE/CLSampler.h"
+
 #include "libANGLE/renderer/CLEventImpl.h"
 #include "libANGLE/renderer/serial_utils.h"
-
-#include "libANGLE/CLEvent.h"
 
 namespace rx
 {

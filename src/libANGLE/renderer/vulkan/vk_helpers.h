@@ -990,7 +990,7 @@ class BufferHelper : public ReadWriteResource
 
     void fillWithPattern(const void *pattern, size_t patternSize, size_t offset, size_t size);
 
-    VkDeviceAddress getDeviceAddress(Context *context);
+    VkDeviceAddress getDeviceAddress(const Context *context);
 
     // Special handling for VertexArray code so that we can create a dedicated VkBuffer for the
     // sub-range of memory of the actual buffer data size that user requested (i.e, excluding extra

@@ -5357,7 +5357,7 @@ void BufferHelper::fillWithPattern(const void *pattern,
     return;
 }
 
-VkDeviceAddress BufferHelper::getDeviceAddress(Context *context)
+VkDeviceAddress BufferHelper::getDeviceAddress(const Context *context)
 {
     ASSERT(context->getFeatures().supportsBufferDeviceAddress.enabled);
     ASSERT(valid());
