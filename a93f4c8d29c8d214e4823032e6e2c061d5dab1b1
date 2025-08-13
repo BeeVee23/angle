@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bec6ed2_01e9b6d2",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T14:37:04Z",
+      "side": 0,
+      "message": "It\u0027s a little awkward that `priv::kDefaultBitSetSize` is being used on a member function of the class itself. Maybe the template could have used `std::enable_if_t\u003c(priv::kDefaultBitSetSize \u003c 64)` directly and avoid the template?\n\nAnyway, one other thing you could try is instead to use `if constexpr (...)` here and see if gcc is ok with that instead of this change.",
+      "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
