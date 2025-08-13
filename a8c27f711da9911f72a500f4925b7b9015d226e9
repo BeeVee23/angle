@@ -122,6 +122,24 @@
       "parentUuid": "04c19bfa_588fdbc1",
       "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3db515_4b1b10ce",
+        "filename": "src/tests/gl_tests/DXT1CompressedTextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-13T11:58:35Z",
+      "side": 1,
+      "message": "I see. \nIn fact, in the tests, we go into *stageSelfAsSubresourceUpdates()* as expected and all mips other than 1 are retained. \nThe reason why I mentioned that the test keeps failing is because I set *data* in glTexImage2D incorrectly. It was my bad not because of this patch.  Also, I think reading pixel data from the compressed format makes the test complicated.\n\nSo I would like to use rgb/rgba formats to verify what you suggested and add a test in *src/tests/gl_tests/TextureTest.cpp*. Could you please take a look to see if I reflected your suggestion well?",
+      "parentUuid": "33955ffa_95f61e83",
+      "revId": "a8c27f711da9911f72a500f4925b7b9015d226e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
