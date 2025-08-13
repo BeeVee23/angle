@@ -10,12 +10,19 @@
 #include "compiler/translator/Common.h"
 #include "compiler/translator/InfoSink.h"
 #include "compiler/translator/IntermNode.h"
+#include "compiler/translator/Symbol.h"
 #include "compiler/translator/Types.h"
 
 namespace sh
 {
 
-// Can be used with TSymbol or TField or TFunc.
+template <typename StringStreamType>
+void WriteNameOf(StringStreamType &output, const TFunction &namedObject)
+{
+    WriteNameOf(output, namedObject.symbolType(), namedObject.name());
+}
+
+// Can be used with TSymbol or TField or TFunction.
 template <typename StringStreamType, typename Object>
 void WriteNameOf(StringStreamType &output, const Object &namedObject)
 {
