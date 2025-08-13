@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5dba3a_f051d3d1",
+        "filename": "src/compiler/translator/IntermRebuild.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-13T14:45:15Z",
+      "side": 1,
+      "message": "I don\u0027t quite like the added inefficiency to silence an incorrect warning, but I don\u0027t have a good idea to rework this weird implementation either.\n\nI\u0027m inclined to take this, with the assumption that all this gets deleted after https://chromium-review.googlesource.com/c/angle/angle/+/5898761",
+      "revId": "9ef4f271706bfda1ace042dbb5548b4977d8c23d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
