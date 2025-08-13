@@ -56,4 +56,11 @@ angle::Result RenderTargetWgpu::flushImageStagedUpdates(ContextWgpu *contextWgpu
                                               deferredClearIndex));
     return angle::Result::Continue;
 }
+
+gl::Extents RenderTargetWgpu::getExtents() const
+{
+    ASSERT(mImage && mImage->isInitialized());
+    webgpu::LevelIndex wgpuLevel = mImage->toWgpuLevel(gl::LevelIndex(mLevelIndex.get()));
+    return mImage->getLevelExtents2D(wgpuLevel);
+}
 }  // namespace rx

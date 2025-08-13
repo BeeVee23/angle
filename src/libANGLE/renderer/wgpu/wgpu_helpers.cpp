@@ -672,6 +672,12 @@ WGPUExtent3D ImageHelper::getLevelSize(LevelIndex wgpuLevel) const
     return copyExtent;
 }
 
+gl::Extents ImageHelper::getLevelExtents2D(LevelIndex wgpuLevel) const
+{
+    WGPUExtent3D wgpuExtents = getLevelSize(wgpuLevel);
+    return gl::Extents(wgpuExtents.width, wgpuExtents.height, 1);
+}
+
 void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
 {
     if (mSubresourceQueue.size() <= static_cast<size_t>(level.get()))
