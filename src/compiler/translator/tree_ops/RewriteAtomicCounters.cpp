@@ -47,9 +47,13 @@ const TVariable *DeclareAtomicCountersBuffers(TIntermBlock *root, TSymbolTable *
     TLayoutQualifier layoutQualifier = TLayoutQualifier::Create();
     layoutQualifier.blockStorage     = EbsStd430;
 
-    return DeclareInterfaceBlock(root, symbolTable, fieldList, EvqBuffer, layoutQualifier,
-                                 coherentMemory, kMaxAtomicCounterBuffers, kAtomicCountersBlockName,
-                                 kAtomicCountersVarName);
+    TInterfaceBlock *interfaceBlock =
+        new TInterfaceBlock(symbolTable, kAtomicCountersBlockName, fieldList, layoutQualifier,
+                            SymbolType::AngleInternal);
+    interfaceBlock->setDefaultUniformBlock(false);
+    return DeclareInterfaceBlockVariable(root, symbolTable, EvqBuffer, interfaceBlock,
+                                         layoutQualifier, coherentMemory, kMaxAtomicCounterBuffers,
+                                         kAtomicCountersVarName);
 }
 
 TIntermTyped *CreateUniformBufferOffset(const TIntermTyped *uniformBufferOffsets, int binding)
