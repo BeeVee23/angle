@@ -135,21 +135,15 @@ class CopyTexImageTest : public ANGLETest<>
 
     void runCopyTexImageTest(GLenum format, GLubyte expected[3][4], double errorBounds = 1.0)
     {
-        GLTexture tex;
-        glBindTexture(GL_TEXTURE_2D, tex);
-
-        // Disable mipmapping
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-
         // Perform the copy multiple times.
-        //
-        // - The first time, a new texture is created
-        // - The second time, as the fbo size is the same as previous, the texture storage is not
-        //   recreated.
-        // - The third time, the fbo size is different, so a new texture is created.
         for (size_t i = 0; i < kFboCount; ++i)
         {
+            GLTexture tex;
+            glBindTexture(GL_TEXTURE_2D, tex);
+
+            // Disable mipmapping
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
             glBindFramebuffer(GL_FRAMEBUFFER, mFbos[i]);
 
             glCopyTexImage2D(GL_TEXTURE_2D, 0, format, 0, 0, kFboSizes[i], kFboSizes[i], 0);
@@ -1669,6 +1663,7 @@ ANGLE_INSTANTIATE_TEST_ES2_AND(
     CopyTexImageTest,
     ES2_D3D11_PRESENT_PATH_FAST(),
     ES3_VULKAN(),
+    ES2_WEBGPU(),
     ES2_OPENGL().enable(Feature::EmulateCopyTexImage2D),
     ES2_OPENGLES().enable(Feature::EmulateCopyTexImage2D),
     ES2_OPENGL().enable(Feature::EmulateCopyTexImage2DFromRenderbuffers),
