@@ -153,6 +153,52 @@ void main() {
     ASSERT_EQ(floats, expected);
 }
 
+// Test that we can get and set a vec4 uniform arrays successfully.
+TEST_P(SimpleUniformTest, FloatVec4UniformArrayStateQuery)
+{
+    constexpr char kFragShader[] = R"(precision mediump float;
+uniform vec4 uniVec4[2];
+void main() {
+    // Use the uniforms to prevent them from being optimized out.
+    gl_FragColor = uniVec4[0] + uniVec4[1];
+})";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Zero(), kFragShader);
+    glUseProgram(program);
+
+    GLint uniformLocation = glGetUniformLocation(program, "uniVec4");
+    ASSERT_NE(uniformLocation, -1);
+
+    // Define data for an array of two vec4 uniforms
+    std::vector<GLfloat> expected = {
+        1.0f,  0.5f, 0.2f, -0.8f,  // First vec4: uniVec4[0]
+        -0.1f, 0.3f, 0.7f, -0.9f   // Second vec4: uniVec4[1]
+    };
+
+    // Set both uniforms in the array with a single API call
+    glUniform4fv(uniformLocation, 2, expected.data());
+    ASSERT_GL_NO_ERROR();
+
+    // Query and verify the first uniform in the array
+    std::vector<GLfloat> actual1(4, 0);
+    glGetUniformfv(program, uniformLocation, actual1.data());
+    ASSERT_GL_NO_ERROR();
+    for (size_t i = 0; i < 4; ++i)
+    {
+        EXPECT_NEAR(actual1[i], expected[i], std::abs(expected[i]) * std::pow(2.0, -10.0));
+    }
+
+    // Query and verify the second uniform in the array.
+    // The location of subsequent array elements is found by incrementing the base location.
+    std::vector<GLfloat> actual2(4, 0);
+    glGetUniformfv(program, uniformLocation + 1, actual2.data());
+    ASSERT_GL_NO_ERROR();
+    for (size_t i = 0; i < 4; ++i)
+    {
+        EXPECT_NEAR(actual2[i], expected[i + 4], std::abs(expected[i + 4]) * std::pow(2.0, -10.0));
+    }
+}
+
 // Test that we can get and set a 2x2 float Matrix uniform successfully.
 TEST_P(SimpleUniformTest, FloatMatrix2UniformStateQuery)
 {
