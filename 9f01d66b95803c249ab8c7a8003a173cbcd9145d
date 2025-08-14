@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54060f90_0db8eea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-14T23:59:17Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "9f01d66b95803c249ab8c7a8003a173cbcd9145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7733475f_8743e523",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-14T23:59:17Z",
+      "side": 1,
+      "message": "nit: https://crbug.com/437678149",
+      "range": {
+        "startLine": 1126,
+        "startChar": 7,
+        "endLine": 1126,
+        "endChar": 53
+      },
+      "revId": "9f01d66b95803c249ab8c7a8003a173cbcd9145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
