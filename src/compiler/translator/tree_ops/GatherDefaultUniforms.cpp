@@ -170,7 +170,7 @@ bool GatherDefaultUniforms(TCompiler *compiler,
         layoutQualifier.blockStorage     = EbsStd140;
         *outUniformBlock = DeclareInterfaceBlock(root, symbolTable, uniformList, EvqUniform,
                                                  layoutQualifier, TMemoryQualifier::Create(), 0,
-                                                 uniformBlockType, uniformBlockVarName);
+                                                 true, uniformBlockType, uniformBlockVarName);
 
         // Create a map from the uniform variables to new variables that reference the fields of the
         // block.

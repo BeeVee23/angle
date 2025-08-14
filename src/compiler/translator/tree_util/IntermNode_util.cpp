@@ -314,7 +314,8 @@ const TVariable *DeclareInterfaceBlock(TIntermBlock *root,
                                        TQualifier qualifier,
                                        const TLayoutQualifier &layoutQualifier,
                                        const TMemoryQualifier &memoryQualifier,
-                                       uint32_t arraySize,
+                                       const uint32_t arraySize,
+                                       const bool isDefaultUniformBlock,
                                        const ImmutableString &blockTypeName,
                                        const ImmutableString &blockVariableName)
 {
@@ -322,7 +323,30 @@ const TVariable *DeclareInterfaceBlock(TIntermBlock *root,
     TInterfaceBlock *interfaceBlock = new TInterfaceBlock(
         symbolTable, blockTypeName, fieldList, layoutQualifier, SymbolType::AngleInternal);
 
-    // Turn the inteface block into a declaration.
+    // Set the mIsDefaultUniformBlock bit if the interfaceBlock represents default uniforms.
+    // Later when traversing the AST and output SPIRV, we will rely on this bit to decide if we
+    // want to transform FP32 to FP16 for floats based on if the float vars is inside the default
+    // uniform block.
+    if (isDefaultUniformBlock)
+    {
+        interfaceBlock->setDefaultUniformBlock();
+    }
+
+    // Turn the interface block into a declaration
+    return DeclareInterfaceBlockVariable(root, symbolTable, qualifier, interfaceBlock,
+                                         layoutQualifier, memoryQualifier, arraySize,
+                                         blockVariableName);
+}
+
+const TVariable *DeclareInterfaceBlockVariable(TIntermBlock *root,
+                                               TSymbolTable *symbolTable,
+                                               TQualifier qualifier,
+                                               const TInterfaceBlock *interfaceBlock,
+                                               const TLayoutQualifier &layoutQualifier,
+                                               const TMemoryQualifier &memoryQualifier,
+                                               const uint32_t arraySize,
+                                               const ImmutableString &blockVariableName)
+{
     TType *interfaceBlockType = new TType(interfaceBlock, qualifier, layoutQualifier);
     interfaceBlockType->setMemoryQualifier(memoryQualifier);
     if (arraySize > 0)

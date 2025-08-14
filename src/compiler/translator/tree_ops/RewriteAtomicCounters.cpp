@@ -48,8 +48,8 @@ const TVariable *DeclareAtomicCountersBuffers(TIntermBlock *root, TSymbolTable *
     layoutQualifier.blockStorage     = EbsStd430;
 
     return DeclareInterfaceBlock(root, symbolTable, fieldList, EvqBuffer, layoutQualifier,
-                                 coherentMemory, kMaxAtomicCounterBuffers, kAtomicCountersBlockName,
-                                 kAtomicCountersVarName);
+                                 coherentMemory, kMaxAtomicCounterBuffers, false,
+                                 kAtomicCountersBlockName, kAtomicCountersVarName);
 }
 
 TIntermTyped *CreateUniformBufferOffset(const TIntermTyped *uniformBufferOffsets, int binding)

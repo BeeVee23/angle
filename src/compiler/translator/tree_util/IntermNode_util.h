@@ -72,8 +72,18 @@ const TVariable *DeclareInterfaceBlock(TIntermBlock *root,
                                        const TLayoutQualifier &layoutQualifier,
                                        const TMemoryQualifier &memoryQualifier,
                                        uint32_t arraySize,
+                                       bool isDefaultUniformBlock,
                                        const ImmutableString &blockTypeName,
                                        const ImmutableString &blockVariableName);
+
+const TVariable *DeclareInterfaceBlockVariable(TIntermBlock *root,
+                                               TSymbolTable *symbolTable,
+                                               TQualifier qualifier,
+                                               const TInterfaceBlock *interfaceBlock,
+                                               const TLayoutQualifier &layoutQualifier,
+                                               const TMemoryQualifier &memoryQualifier,
+                                               const uint32_t arraySize,
+                                               const ImmutableString &blockVariableName);
 
 // Creates a variable for a struct type.
 const TVariable &CreateStructTypeVariable(TSymbolTable &symbolTable, const TStructure &structure);
