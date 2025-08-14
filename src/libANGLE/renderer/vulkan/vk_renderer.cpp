@@ -6351,7 +6351,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsGlobalPriorityQuery,
         mFeatures.supportsGlobalPriority.enabled &&
-            (mPhysicalDeviceGlobalPriorityQueryFeatures.globalPriorityQuery == VK_TRUE));
+            (mPhysicalDeviceGlobalPriorityQueryFeatures.globalPriorityQuery == VK_TRUE &&
+             IsAndroid()));
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
