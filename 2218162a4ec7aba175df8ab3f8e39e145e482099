@@ -222,6 +222,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92b11146_9ee352bf",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-14T22:06:57Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "parentUuid": "e653c242_f80a9a8c",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "710786bd_982be1a7",
         "filename": "src/libANGLE/TransformFeedback.cpp",
         "patchSetId": 2
