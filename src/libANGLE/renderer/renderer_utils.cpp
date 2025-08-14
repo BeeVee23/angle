@@ -1329,24 +1329,24 @@ void ReadFromBufferWithLayout<GLfloat>(int componentCount,
     const int elementSize = sizeof(GLfloat) * componentCount;
     const uint8_t *source = uniformData->data() + layoutInfo.offset;
 
-        const uint8_t *readPtr = source + arrayIndex * layoutInfo.arrayStride;
-        if (isFloat16)
+    const uint8_t *readPtr = source + arrayIndex * layoutInfo.arrayStride;
+    if (isFloat16)
+    {
+        // If we are expected to read back 4 GLfloat, we will first get back 8 GLushort,
+        // We transform the first 4 GLushort.
+        // The rest 4 GLushort is garbage value we don't care.
+        std::vector<GLushort> transformedValues(componentCount * 2, 0);
+        memcpy(transformedValues.data(), readPtr, elementSize);
+        for (size_t index = 0; index < static_cast<size_t>(componentCount); ++index)
         {
-            // If we are expected to read back 4 GLfloat, we will first get back 8 GLushort,
-            // We transform the first 4 GLushort.
-            // The rest 4 GLushort is garbage value we don't care.
-            std::vector<GLushort> transformedValues(componentCount * 2, 0);
-            memcpy(transformedValues.data(), readPtr, elementSize);
-            for (size_t index = 0; index < static_cast<size_t>(componentCount); ++index)
-            {
-                *dst = gl::float16ToFloat32(transformedValues[index]);
-                ++dst;
-            }
+            *dst = gl::float16ToFloat32(transformedValues[index]);
+            ++dst;
         }
-        else
-        {
-            memcpy(dst, readPtr, elementSize);
-        }
+    }
+    else
+    {
+        memcpy(dst, readPtr, elementSize);
+    }
 }
 
 template <typename T>
