@@ -86,6 +86,7 @@ TIntermSymbol *CreateVariableForFieldOfNamelessInterfaceBlock(const TVariable *o
     ASSERT(object->symbolType() == SymbolType::Empty);
 
     TType *replacementType = new TType(*fieldList[index]->type());
+    replacementType->setDefaultUniform(true);
     replacementType->setInterfaceBlockField(object->getType().getInterfaceBlock(), index);
 
     TVariable *replacementVariable = new TVariable(symbolTable, fieldList[index]->name(),
@@ -151,6 +152,7 @@ bool GatherDefaultUniforms(TCompiler *compiler,
         if (IsDefaultUniform(type) && activeUniforms->count(symbol->getName()) != 0)
         {
             TType *fieldType = new TType(type);
+            fieldType->setDefaultUniform(true);
 
             uniformList->push_back(new TField(fieldType, symbol->getName(), symbol->getLine(),
                                               symbol->variable().symbolType()));
