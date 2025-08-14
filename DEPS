@@ -43,7 +43,7 @@ vars = {
   'checkout_angle_mesa': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': '62e63b840dcdef63f346e97f0b5a6051fc956811',
+  'chromium_revision': '01381c2ffdf43433d375026d0190f748449996a2',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
@@ -88,7 +88,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling catapult
   # and whatever else without interference from each other.
-  'catapult_revision': '1988bb48412f63d6989782f0321d091a653a06a8',
+  'catapult_revision': 'e80ed586cbf42721b9140b1226bf67860dd47d32',
 
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
@@ -97,7 +97,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling luci-go
   # and whatever else without interference from each other.
-  'luci_go': 'git_revision:29cc373045f98f684026b780492e5008bff2b84e',
+  'luci_go': 'git_revision:8632ce442e14c7f3559e12452cd24caecc9eba6c',
 
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
@@ -467,12 +467,12 @@ vars = {
 deps = {
 
   'build': {
-    'url': Var('chromium_git') + '/chromium/src/build.git@e26806d941738f633db8150ad8cb422fe81931d7',
+    'url': Var('chromium_git') + '/chromium/src/build.git@a482a0786ec01b877b1487841760a87540e6fe02',
     'condition': 'not build_with_chromium',
   },
 
   'buildtools': {
-    'url': Var('chromium_git') + '/chromium/src/buildtools.git@7b1e40ac7fc3927563b056fb293b9e9cd0c2cfcd',
+    'url': Var('chromium_git') + '/chromium/src/buildtools.git@10e55b734d5e2a86de9a8d8a1b840158bd5337c0',
     'condition': 'not build_with_chromium',
   },
 
@@ -485,7 +485,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/linux-${{arch}}',
-        'version': 'git_revision:c15bfa41e5266dcce4161968ab4eb0387cae7a7a',
+        'version': 'git_revision:ee5b7e32b961a9da1933e9f46a018ba6cac8ef60',
       }
     ],
     'dep_type': 'cipd',
@@ -496,7 +496,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/mac-${{arch}}',
-        'version': 'git_revision:c15bfa41e5266dcce4161968ab4eb0387cae7a7a',
+        'version': 'git_revision:ee5b7e32b961a9da1933e9f46a018ba6cac8ef60',
       }
     ],
     'dep_type': 'cipd',
@@ -518,7 +518,7 @@ deps = {
     'packages': [
       {
         'package': 'gn/gn/windows-amd64',
-        'version': 'git_revision:c15bfa41e5266dcce4161968ab4eb0387cae7a7a',
+        'version': 'git_revision:ee5b7e32b961a9da1933e9f46a018ba6cac8ef60',
       }
     ],
     'dep_type': 'cipd',
@@ -526,12 +526,12 @@ deps = {
   },
 
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@cc7f7eaea118ceb1ce88d60ff84d801c8cc567a6',
+    'url': '{chromium_git}/chromium/src/testing@baeb57caaf6097abba1affafd97714024dc0abcb',
     'condition': 'not build_with_chromium',
   },
 
   'third_party/abseil-cpp': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/abseil-cpp@1e18dc54a045a632de52d420e9636072662841b4',
+    'url': Var('chromium_git') + '/chromium/src/third_party/abseil-cpp@0de777f9f15340ffc2e6787fa0aaa70bf86675ec',
     'condition': 'not build_with_chromium',
   },
 
@@ -629,7 +629,7 @@ deps = {
   },
 
   'third_party/android_deps': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/android_deps@13878d879fb59e8dc38d32b2f304218c40b2d3e5',
+    'url': Var('chromium_git') + '/chromium/src/third_party/android_deps@db4313398856287f9c2ffd81975ef2eea7fb4911',
     'condition': 'checkout_android and not build_with_chromium',
   },
 
@@ -741,7 +741,7 @@ deps = {
   },
 
   'third_party/depot_tools': {
-    'url': Var('chromium_git') + '/chromium/tools/depot_tools.git@ae986eff19b3f33a4fc014b89a4d8f92066ecfdc',
+    'url': Var('chromium_git') + '/chromium/tools/depot_tools.git@b12a6cc03cf7838d3ea320a5a8b0c2c8d4a6151e',
     'condition': 'not build_with_chromium',
   },
 
@@ -869,7 +869,7 @@ deps = {
   },
 
   'third_party/llvm-libc/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libc.git@56fffe72d25df7488c9a5f127cb3d482267974fc',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libc.git@786febf7a58820e6a2cb83829f34bfa251840ea6',
     'condition': 'not build_with_chromium',
   },
 
@@ -975,7 +975,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/r8',
-              'version': 'qD5apdNjxRv3dBblf27nEZYf7r_pbLEgfN7hWyXvP_UC',
+              'version': 'pBaBgtFdvclLMBwz1H7s88bhc3ioF8iEyFh6rZ81054C',
           },
       ],
       'condition': 'checkout_android and not build_with_chromium',
@@ -987,7 +987,7 @@ deps = {
   },
 
   'third_party/re2/src': {
-    'url': Var('chromium_git') + '/external/github.com/google/re2.git@a4b2aeed3a1c1c5df854aabfccad852008add45e',
+    'url': Var('chromium_git') + '/external/github.com/google/re2.git@6569a9a3df256f4c0c3813cb8ee2f8eef6e2c1fb',
     'condition': 'not build_with_chromium',
   },
 
@@ -997,7 +997,7 @@ deps = {
   },
 
   'third_party/rust': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/rust@a6fcae88ae3bf37793d289ef5cedd7a6a69370d2',
+    'url': Var('chromium_git') + '/chromium/src/third_party/rust@b89024ac09738774cb209f22b9425a5544beb79f',
     'condition': 'not build_with_chromium',
   },
 
@@ -1108,12 +1108,12 @@ deps = {
   },
 
   'tools/android': {
-    'url': Var('chromium_git') + '/chromium/src/tools/android@b44ad70ef52b7bcc3942b460dd64eca186023607',
+    'url': Var('chromium_git') + '/chromium/src/tools/android@9d3a9c7210b299f06a44c59f513139389637bf8b',
     'condition': 'checkout_android and not build_with_chromium',
   },
 
   'tools/clang': {
-    'url': Var('chromium_git') + '/chromium/src/tools/clang.git@9d91ec919b70e38c877744345b83ea7b4b4d6490',
+    'url': Var('chromium_git') + '/chromium/src/tools/clang.git@9f3fcae83075cc8fa93289ac8799a08f0abb834e',
     'condition': 'not build_with_chromium',
   },
 
@@ -1163,7 +1163,7 @@ deps = {
   },
 
   'tools/perf': {
-    'url': Var('chromium_git') + '/chromium/src/tools/perf@8377324335737d73874cf709dab873bfe0e1e137',
+    'url': Var('chromium_git') + '/chromium/src/tools/perf@f6112f592b2a0ec584533a22c37bf27082920b7e',
     'condition': 'not build_with_chromium',
   },
 
@@ -1186,7 +1186,7 @@ deps = {
       'packages': [
         {
           'package': 'skia/tools/goldctl/linux-amd64',
-          'version': 'rs4kNy3WxYX8RF95dArFDycOQpLdkegUSAvjqlQnVnQC',
+          'version': 'P_AKr4p9sSz7qOsdVPnNop6YN39N4OcLqZyDOwVUYkgC',
         },
       ],
       'dep_type': 'cipd',
@@ -1197,7 +1197,7 @@ deps = {
       'packages': [
         {
           'package': 'skia/tools/goldctl/windows-amd64',
-          'version': 'xJAKZtm5N9Q92_wReRzapzXG_dTJ0T5zzcPjzuKl4ioC',
+          'version': '-uITA2OHpcmsLoz1U_A45uQ0zZzv4VLbqDbeWNJx5F0C',
         },
       ],
       'dep_type': 'cipd',
@@ -1208,7 +1208,7 @@ deps = {
       'packages': [
         {
           'package': 'skia/tools/goldctl/mac-amd64',
-          'version': 'vH133SLPYqFW6LGzMTKIOdPlUZrpdikqcAfjufZMqLIC',
+          'version': '7aluYfPieJDEyB078izqX8sXQVhbdAWrhCT3XaY9UsIC',
         },
       ],
       'dep_type': 'cipd',
@@ -1219,7 +1219,7 @@ deps = {
       'packages': [
         {
           'package': 'skia/tools/goldctl/mac-arm64',
-          'version': 'xPhqMsRJuxnknusAGo0SB26j6d5VOZUPTBLPioC0WVUC',
+          'version': 'HqPeck1YeqhgLEBFMf-3JxGrPrK0mTDeJRYwxLLyrFUC',
         },
       ],
       'dep_type': 'cipd',
