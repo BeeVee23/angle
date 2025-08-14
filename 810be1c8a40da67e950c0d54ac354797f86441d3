@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72303df_31cbb8ce",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 14679,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-14T00:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53a52ef4_7757e2aa",
+      "range": {
+        "startLine": 14677,
+        "startChar": 0,
+        "endLine": 14679,
+        "endChar": 94
+      },
+      "revId": "810be1c8a40da67e950c0d54ac354797f86441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "935bd62a_a1f1d3b4",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-08-13T16:14:59Z",
       "side": 1,
       "message": "To be extra super duper sure, we can do this before disabling mipmaps:\n\n* Enable mipmaps\n* Draw (this ensures the image really does cover all levels)\n\nThen continue with disabling mipmaps, draw, change level 0 etc.",
+      "revId": "810be1c8a40da67e950c0d54ac354797f86441d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61873907_990073de",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 14689,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-14T00:40:34Z",
+      "side": 1,
+      "message": "Updated the patchset #10.",
+      "parentUuid": "935bd62a_a1f1d3b4",
       "revId": "810be1c8a40da67e950c0d54ac354797f86441d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
