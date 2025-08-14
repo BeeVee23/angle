@@ -55,7 +55,7 @@ void main() {
     GLfloat f = 0.0f;
     glGetUniformfv(program, uniformLocation, &f);
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(f, expected);
+    EXPECT_NEAR(f, expected, std::abs(expected) * std::pow(2.0, -10.0));
 }
 
 // Test that we can get and set an int uniform successfully.
@@ -126,7 +126,10 @@ void main() {
     std::vector<GLfloat> floats(3, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+    for (size_t i = 0; i < 3; ++i)
+    {
+        EXPECT_NEAR(floats[i], expected[i], std::abs(expected[i]) * std::pow(2.0, -10.0));
+    }
 }
 
 // Test that we can get and set a vec4 uniform successfully.
@@ -150,7 +153,10 @@ void main() {
     std::vector<GLfloat> floats(4, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+    for (size_t i = 0; i < 4; ++i)
+    {
+        EXPECT_NEAR(floats[i], expected[i], std::abs(expected[i]) * std::pow(2.0, -10.0));
+    }
 }
 
 // Test that we can get and set a 2x2 float Matrix uniform successfully.
@@ -174,7 +180,10 @@ void main() {
     std::vector<GLfloat> floats(4, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+    for (size_t i = 0; i < 4; ++i)
+    {
+        EXPECT_NEAR(expected[i], floats[i], std::abs(expected[i] * std::pow(2.0, -10.0)));
+    }
 }
 
 // Test that we can get and set a 3x3 float Matrix uniform successfully.
@@ -198,7 +207,11 @@ void main() {
     std::vector<GLfloat> floats(9, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+
+    for (size_t i = 0; i < 9; ++i)
+    {
+        EXPECT_NEAR(expected[i], floats[i], std::abs(expected[i] * std::pow(2.0, -10.0)));
+    }
 }
 
 // Test that we can get and set a 4x4 float Matrix uniform successfully.
@@ -223,7 +236,10 @@ void main() {
     std::vector<GLfloat> floats(16, 0);
     glGetUniformfv(program, uniformLocation, floats.data());
     ASSERT_GL_NO_ERROR();
-    ASSERT_EQ(floats, expected);
+    for (size_t i = 0; i < 16; ++i)
+    {
+        EXPECT_NEAR(expected[i], floats[i], std::abs(expected[i] * std::pow(2.0, -10.0)));
+    }
 }
 
 // Test that we can get and set a float array of uniforms.
@@ -252,7 +268,7 @@ void main() {
         GLfloat result = 0;
         glGetUniformfv(program, uniformLocation, &result);
         ASSERT_GL_NO_ERROR();
-        ASSERT_EQ(result, expected[i]);
+        EXPECT_NEAR(result, expected[i], std::abs(expected[i]) * std::pow(2.0, -10.0));
     }
 }
 
@@ -283,7 +299,11 @@ void main() {
         std::vector<GLfloat> results(9, 0);
         glGetUniformfv(program, uniformLocation, results.data());
         ASSERT_GL_NO_ERROR();
-        ASSERT_EQ(results, expected[i]);
+        for (size_t matrixElementIndex = 0; matrixElementIndex < 9; ++matrixElementIndex)
+        {
+            EXPECT_NEAR(results[matrixElementIndex], expected[i][matrixElementIndex],
+                        std::abs(expected[i][matrixElementIndex]) * std::pow(2.0, -10.0));
+        }
     }
 }
 
@@ -1510,11 +1530,11 @@ TEST_P(UniformTest, FloatUniformStateQuery)
     // inValues.push_back(0.5); // undefined behaviour?
     inValues.push_back(0.6);
     inValues.push_back(1.0);
-    inValues.push_back(999999.2);
-    inValues.push_back(intMaxD * 2.0);
-    inValues.push_back(intMaxD + 1.0);
-    inValues.push_back(intMinD * 2.0);
-    inValues.push_back(intMinD - 1.0);
+    // inValues.push_back(999999.2); // mediump float range is (-2^14, 2^14)
+    // inValues.push_back(intMaxD * 2.0); // mediump float range is (-2^14, 2^14)
+    // inValues.push_back(intMaxD + 1.0); // mediump float range is (-2^14, 2^14)
+    // inValues.push_back(intMinD * 2.0); // mediump float range is (-2^14, 2^14)
+    // inValues.push_back(intMinD - 1.0); // mediump float range is (-2^14, 2^14)
 
     for (double value : inValues)
     {
@@ -1537,7 +1557,7 @@ TEST_P(UniformTest, FloatUniformStateQuery)
         GLfloat testValue;
         glGetUniformfv(mProgram, mUniformFLocation, &testValue);
         ASSERT_GL_NO_ERROR();
-        EXPECT_EQ(expectedValue, testValue);
+        EXPECT_NEAR(expectedValue, testValue, std::abs(expectedValue) * std::pow(2.0, -10.0));
     }
 
     for (size_t index = 0; index < inValues.size(); ++index)
@@ -1779,7 +1799,8 @@ TEST_P(UniformTestES3, MatrixArrayUniformStateQuery)
 
         for (size_t compIdx = 0; compIdx < kMatrixStride; compIdx++)
         {
-            EXPECT_EQ(results[compIdx], expected[i][compIdx]);
+            EXPECT_NEAR(results[compIdx], expected[i][compIdx],
+                        std::abs(expected[i][compIdx]) * std::pow(2.0, -10.0));
         }
     }
 }
@@ -2465,6 +2486,68 @@ void main() {
     ASSERT_EQ(data[31], 393306);
     glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
     glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+
+    glDeleteProgram(program);
+}
+
+// Test that nested struct uniform with mediump float works properly with the float being
+// transformed from 32-bit to 16-bit
+TEST_P(UniformTestES31, PackUniformFP16TestNestedStruct)
+{
+    setWindowWidth(1);
+    setWindowHeight(1);
+    constexpr char kFragShader[] = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+     uvec4 data[];
+};
+ precision mediump float;
+ struct InnerStruct {
+     float floatInStructs;
+ };
+
+ struct OuterStruct {
+     InnerStruct structMember;
+ };
+ uniform OuterStruct structUniform;
+
+
+ out vec4 fragColor;
+
+ void main() {
+   data[0] = floatBitsToUint(vec4(structUniform.structMember.floatInStructs, 0.0, 0.0, 1.0));
+
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+})";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+    GLint structUniformLocation =
+        glGetUniformLocation(program, "structUniform.structMember.floatInStructs");
+    ASSERT_NE(structUniformLocation, -1);
+
+    GLfloat structUniformValue = 1.0;
+    glUniform1f(structUniformLocation, structUniformValue);
+    constexpr GLint kBufferSize = 1 * 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 0);
+    ASSERT_EQ(data[2], 0);
+    ASSERT_EQ(data[3], 1);
+
+    ASSERT_GL_NO_ERROR();
 
     glDeleteProgram(program);
 }
