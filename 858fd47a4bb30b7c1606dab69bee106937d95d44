@@ -16,6 +16,24 @@
       "message": "@geofflang@google.com, would you please help check if patch 3 fixes the bug https://g-issues.chromium.org/issues/437678149 on Mac, too? Thank you very much.",
       "revId": "858fd47a4bb30b7c1606dab69bee106937d95d44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3393a0_33a21aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-14T17:51:31Z",
+      "side": 1,
+      "message": "I talked to Geoff offline. Geoff has verified this change fixes the problem on Mac.",
+      "parentUuid": "6fcdb7e5_af76134a",
+      "revId": "858fd47a4bb30b7c1606dab69bee106937d95d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
