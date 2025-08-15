@@ -16,6 +16,24 @@
       "message": "This change breaks builds ahgans linux system vulkan.h and should be reverted:\n\n[   19s] In file included from ../../third_party/angle/src/common/PackedEnums.h:21,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/vk_command_buffer_utils.h:13,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/SecondaryCommandPool.h:15,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/SecondaryCommandPool.cpp:10:\n[   19s] ../../third_party/angle/src/common/bitset_utils.h: In constructor ‘constexpr angle::BitSetArray\u003cN\u003e::BitSetArray(uint64_t)’:\n[   19s] ../../third_party/angle/src/common/bitset_utils.h:742:19: warning: right shift count \u003e\u003d width of type [-Wshift-count-overflow]\n[   19s]   742 |             value \u003e\u003e\u003d priv::kDefaultBitSetSize;\n[   19s]       |             ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n[   19s] In file included from ../../third_party/angle/src/libANGLE/renderer/vulkan/vk_utils.h:29,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/PersistentCommandPool.h:15,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/CommandQueue.h:21,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.h:27,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/SecondaryCommandPool.cpp:13:\n[   19s] ../../third_party/angle/src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h: At global scope:\n[   19s] ../../third_party/angle/src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h:156:25: warning: ‘rx::vk::priv::BindDescriptorSetParams::pipelineBindPoint’ is too small to hold all values of ‘VkPipelineBindPoint’ {aka ‘enum VkPipelineBindPoint’}\n[   19s]   156 |     VkPipelineBindPoint pipelineBindPoint : 8;\n[   19s]       |                         ^~~~~~~~~~~~~~~~~\n[   19s] In file included from /usr/include/X11/Xlib.h:44,\n[   19s]                  from /usr/include/vulkan/vulkan.h:58,\n[   19s]                  from ../../third_party/angle/src/common/vulkan/vk_headers.h:16,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/vk_wrapper.h:14,\n[   19s]                  from ../../third_party/angle/src/libANGLE/renderer/vulkan/SecondaryCommandPool.h:16:\n[   19s] ../../third_party/angle/src/libANGLE/BlobCache.h:34:5: error: expected identifier before numeric constant\n[   19s]    34 |     Success,\n[   19s]       |     ^~~~~~~\n[   19s] ../../third_party/angle/src/libANGLE/BlobCache.h:34:5: error: expected ‘}’ before numeric constant",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe0cdc2_a451028a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547629
+      },
+      "writtenOn": "2025-08-15T19:40:58Z",
+      "side": 1,
+      "message": "That is without ANGLE_SHARED_LIBVULKAN defined",
+      "parentUuid": "2be943b3_6c0ba543",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
