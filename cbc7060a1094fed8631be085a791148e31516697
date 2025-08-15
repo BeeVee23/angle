@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f834c96_48cbf7a1",
+        "filename": "src/compiler/translator/Types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T01:46:03Z",
+      "side": 1,
+      "message": "Every `TType` is paying the storage cost of this bool, but it really only applies to interface blocks. I suggest putting the flag in `TInterfaceBlock` instead. It can default to false, and when creating the default uniforms TInterfaceBlock, you can set it to true.",
+      "revId": "cbc7060a1094fed8631be085a791148e31516697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a434ee_47a08062",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T01:46:03Z",
+      "side": 1,
+      "message": "```suggestion\n\n```\nIt\u0027s awkward to use some (debug) name here, especially since it\u0027s assuming the name is the same as defined in some other file.\n\nHow about creating helper like `DeclareInterfaceBlockVariable` that takes a `const TInterfaceBlock *`, and have this function call that:\n\n```suggestion\n                                       const ImmutableString \u0026blockVariableName)\n{\n    // Define an interface block.\n    TInterfaceBlock *interfaceBlock \u003d new TInterfaceBlock(\n        symbolTable, blockTypeName, fieldList, layoutQualifier, SymbolType::AngleInternal);\n\n    return DeclareInterfaceBlockVariable(..., interfaceBlock, ...);\n}\n\nconst TVariable *DeclareInterfaceBlockVariable(...}\n{\n    // Turn the inteface block into a declaration.\n```\n\nThis way, you can also address the other comment, where the default uniform flag is set on TInterfaceBlock instead of TType by creating the interface block before calling `DeclareInterfaceBlockVariable` (so it\u0027s mutable and you can set the flag on it).",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 50
+      },
+      "revId": "cbc7060a1094fed8631be085a791148e31516697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
