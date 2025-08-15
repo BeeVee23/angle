@@ -33,6 +33,24 @@
       "message": "This is enabled on the bots, but not in local builds. If something fails on the bots because of it, it\u0027ll surprise people when they don\u0027t get why local build passes.\n\nHow about instead we set the gn arg automatically in `BUILD.gn` to `is_clang \u0026\u0026 is_debug` for example, so that local builds use it (and the change to this file would also be unnecessary)?",
       "revId": "99b4f3457e595c2fd7e9e1d6a37f8e070bc96014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41242dfb_f5777f1c",
+        "filename": "infra/specs/angle_mb_config.pyl",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-15T16:22:09Z",
+      "side": 1,
+      "message": "We\u0027ve done a similar thing for PDFium\u0027s standalone builds, the upshot is that we would need to document e.g. https://source.chromium.org/chromium/chromium/src/+/main:third_party/pdfium/README.md;drc\u003d3d8aaf4460d8141f064acdbed71925d0e2a3389e;l\u003d109",
+      "parentUuid": "8b31aba1_2da15cc5",
+      "revId": "99b4f3457e595c2fd7e9e1d6a37f8e070bc96014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
