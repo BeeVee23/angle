@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1ae49a_f9a19ce9",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T01:52:11Z",
+      "side": 1,
+      "message": "Drive by: Curious why this change?\n\nBy rebinding and re-setting some state, the texture is marked dirty now where previously it wasn\u0027t, usually that masks subtle bugs (where _something_ should have dirtied the texture but it didn\u0027t, and it gets masked because the texture is always dirty anyway). This is changing what\u0027s getting tested in some ways.\n\nIf this change is needed to increase test coverage, perhaps you could add variations of the test to do the loop this way instead and keep the original tests.",
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
