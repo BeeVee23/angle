@@ -22,6 +22,30 @@
       },
       "revId": "a3e4dc341e625feec99ced4e34a951d183f06f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9a3ad2_e777eb04",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-15T01:20:09Z",
+      "side": 1,
+      "message": "Yes, because this change modifies the `ShaderVars.h` file. The presubmit requires us to update `ANGLE_SH_VERSION` if `ShaderVars.h` is changed: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/PRESUBMIT.py;l\u003d527;drc\u003d6bdbe9ccf7c77b2283c3d715684deb9ae965bd41.",
+      "parentUuid": "7818aeee_88218d46",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "a3e4dc341e625feec99ced4e34a951d183f06f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
