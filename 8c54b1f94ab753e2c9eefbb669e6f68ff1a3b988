@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74063da_fdc01350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T17:06:04Z",
+      "side": 1,
+      "message": "(Auto-Submit+1 does nothing if you set it after code review is done)",
+      "revId": "8c54b1f94ab753e2c9eefbb669e6f68ff1a3b988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
