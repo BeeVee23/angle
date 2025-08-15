@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc577429_1ca8878b",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3228,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-15T14:52:42Z",
+      "side": 1,
+      "message": "This comment only makes sense when looking at the diff (pod what?).  The change LGTM.",
+      "range": {
+        "startLine": 3228,
+        "startChar": 0,
+        "endLine": 3228,
+        "endChar": 69
+      },
+      "revId": "c24d7b8c6b1fc7f1e32f8d8b422f966df9698f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
