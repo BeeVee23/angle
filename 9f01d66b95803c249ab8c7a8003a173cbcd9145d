@@ -87,6 +87,30 @@
       },
       "revId": "9f01d66b95803c249ab8c7a8003a173cbcd9145d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37799b7b_848f6688",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T01:47:24Z",
+      "side": 1,
+      "message": "`g-issues` is a Googler link, so in the very least it should have been `issues.chromium.org`. `crbug.com` is preferred because it\u0027s shorter.",
+      "parentUuid": "073d8b07_d614c6f2",
+      "range": {
+        "startLine": 1126,
+        "startChar": 7,
+        "endLine": 1126,
+        "endChar": 53
+      },
+      "revId": "9f01d66b95803c249ab8c7a8003a173cbcd9145d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
