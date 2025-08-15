@@ -46,6 +46,30 @@
       },
       "revId": "a3e4dc341e625feec99ced4e34a951d183f06f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9ebdd7_3f65d232",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-15T01:21:13Z",
+      "side": 1,
+      "message": "I see. Thanks for the clarification.",
+      "parentUuid": "af9a3ad2_e777eb04",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "a3e4dc341e625feec99ced4e34a951d183f06f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
