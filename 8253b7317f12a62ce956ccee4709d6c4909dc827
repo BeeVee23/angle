@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b7668e_97cfc902",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6222,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-15T00:48:12Z",
+      "side": 1,
+      "message": "Question: Should the new feature flag be initialized as `false` in this change and set to this value in the change that uses it?",
+      "range": {
+        "startLine": 6222,
+        "startChar": 28,
+        "endLine": 6222,
+        "endChar": 95
+      },
+      "revId": "8253b7317f12a62ce956ccee4709d6c4909dc827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
