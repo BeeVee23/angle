@@ -16,6 +16,23 @@
       "message": "Hi, this should be good to go since it compiled -- are your bots noisy?  Otherwise I\u0027m not sure about the red bots.",
       "revId": "99b4f3457e595c2fd7e9e1d6a37f8e070bc96014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b31aba1_2da15cc5",
+        "filename": "infra/specs/angle_mb_config.pyl",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T00:01:30Z",
+      "side": 1,
+      "message": "This is enabled on the bots, but not in local builds. If something fails on the bots because of it, it\u0027ll surprise people when they don\u0027t get why local build passes.\n\nHow about instead we set the gn arg automatically in `BUILD.gn` to `is_clang \u0026\u0026 is_debug` for example, so that local builds use it (and the change to this file would also be unnecessary)?",
+      "revId": "99b4f3457e595c2fd7e9e1d6a37f8e070bc96014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
