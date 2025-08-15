@@ -16,6 +16,24 @@
       "message": "Nit: this can be more generic:\n\n```suggestion\n    bool isFloat16;\n```",
       "revId": "b036677a0881158bb7984b2ed7c7177c8c2b5da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992e8076_b9da8496",
+        "filename": "include/GLSLANG/ShaderVars.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-15T04:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e277ff_89d0c7a3",
+      "revId": "b036677a0881158bb7984b2ed7c7177c8c2b5da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
