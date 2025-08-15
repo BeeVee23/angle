@@ -51,6 +51,24 @@
       "parentUuid": "8b31aba1_2da15cc5",
       "revId": "99b4f3457e595c2fd7e9e1d6a37f8e070bc96014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2aa527f_eed76f71",
+        "filename": "infra/specs/angle_mb_config.pyl",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-15T17:09:50Z",
+      "side": 1,
+      "message": "I think we should do the same. Almost (or entirely?) every one builds ANGLE the same we build it. The projects that vendor ANGLE have their own build scripts so are unaffected by this.",
+      "parentUuid": "41242dfb_f5777f1c",
+      "revId": "99b4f3457e595c2fd7e9e1d6a37f8e070bc96014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
