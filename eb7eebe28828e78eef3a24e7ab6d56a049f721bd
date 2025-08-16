@@ -16,6 +16,24 @@
       "message": "Sorry, had to recreate patch, there is something weird about my gerrit setup for a standalone checkout that is making updates fail.",
       "revId": "eb7eebe28828e78eef3a24e7ab6d56a049f721bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1b45fa_d16d010d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-16T00:13:10Z",
+      "side": 1,
+      "message": "We default to `--no-squash` with `git cl upload`, that could be the reason. That\u0027s also why you need the commit-msg hook mentioned here: https://chromium.googlesource.com/angle/angle.git/+/HEAD/doc/DevSetup.md#getting-the-source\n\nYou can use `--squash` to get chromium\u0027s behavior, or embrace the ANGLE way 😊",
+      "parentUuid": "82d55e4f_41cc2bd3",
+      "revId": "eb7eebe28828e78eef3a24e7ab6d56a049f721bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
