@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923eafd2_f92b64ed",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-16T21:54:02Z",
+      "side": 1,
+      "message": "missed this one, will update",
+      "range": {
+        "startLine": 848,
+        "startChar": 4,
+        "endLine": 849,
+        "endChar": 24
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
