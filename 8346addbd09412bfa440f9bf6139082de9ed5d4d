@@ -52,6 +52,24 @@
       "parentUuid": "7fe0cdc2_a451028a",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ab14da_49cd473f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547629
+      },
+      "writtenOn": "2025-08-17T16:08:24Z",
+      "side": 1,
+      "message": "they are completely related as Success is a numeric constant from the X11 header.\n\nAdding this in vk_headers.h after the \u003cvulkan/vulkan.h\u003e include works around this:\n\n#undef Success\n#undef None\n#undef Always",
+      "parentUuid": "fb3c1d11_9d43f0c7",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
