@@ -70,6 +70,24 @@
       "parentUuid": "fb3c1d11_9d43f0c7",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1a96be_773d6a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T19:22:36Z",
+      "side": 1,
+      "message": "Without `ANGLE_SHARED_LIBVULKAN`, `vk_headers.h` includes `src/third_party/volk/volk.h`, which has this:\n\n```\n#    else\n#        include \u003cvulkan/vulkan.h\u003e\n         /* vulkan.h includes \u003cX11/Xlib.h\u003e when VK_USE_PLATFORM_XLIB_KHR is defined\n          * after https://github.com/KhronosGroup/Vulkan-Headers/pull/534.\n          * This defines some macros which break build, so undefine them here.\n          */\n#        undef Always\n#        undef Bool\n#        undef None\n#        undef Status\n#        undef Success\n#    endif\n```\n\nCould you please check if that `#else` is being built or something else? We don\u0027t define `VK_USE_PLATFORM_XLIB_KHR` anywhere FWIW, so `vulkan.h` shouldn\u0027t have been pulling X headers anyway.",
+      "parentUuid": "49ab14da_49cd473f",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
