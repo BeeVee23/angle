@@ -88,6 +88,24 @@
       "parentUuid": "49ab14da_49cd473f",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da913a00_a7ad57ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547629
+      },
+      "writtenOn": "2025-08-17T19:28:03Z",
+      "side": 1,
+      "message": "volk.h is used *with* ANGLE_SHARED_LIBVULKAN. I include the *system* \u003cvulkan/vulkan.h\u003e header instead whose contents i do not control, which includes some X11 headers transitively.",
+      "parentUuid": "9c1a96be_773d6a27",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
