@@ -3,6 +3,143 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4531e06_775ca62e",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "nit: a more common `for (index \u003d 0; index \u003c numMemObjects; ++index)` loop is more obviously correct.",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 64
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa8e954_51fb7084",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9887bb_52783d21",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "super nit: future-proof, if type changes:\n\n```suggestion\n                       sizeof(*mInfo.externalMemoryHandleSupportList.data());\n```",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d851818_14c4c658",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3790e8a_f516e655",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "FYI, this works too:\n\n```suggestion\n    return createEvent(eventCreateFunc, cl::ExecutionStatus::Complete);\n```",
+      "range": {
+        "startLine": 1462,
+        "startChar": 0,
+        "endLine": 1464,
+        "endChar": 35
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1cd767_41461716",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "Cast is unnecessary if I\u0027m not mistaken\n\n```suggestion\n        if (property-\u003ename !\u003d 0)\n```",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a49aab0_2484d3f1",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "This is a duplicate of `CLDeviceVk::populateSupportedExternalMemoryHandleTypes`, any reuse possible?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 50
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "923eafd2_f92b64ed",
         "filename": "src/libANGLE/validationCL.cpp",
         "patchSetId": 5
@@ -20,6 +157,47 @@
         "endLine": 849,
         "endChar": 24
       },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c50b36_998a9921",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "(There\u0027s another one in the hunk above)",
+      "parentUuid": "923eafd2_f92b64ed",
+      "range": {
+        "startLine": 848,
+        "startChar": 4,
+        "endLine": 849,
+        "endChar": 24
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09775ec_f7bed4e3",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4201,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:22:20Z",
+      "side": 1,
+      "message": "```suggestion\n        const NameValueProperty *property \u003d reinterpret_cast\u003cconst NameValueProperty *\u003e(properties);\n```",
       "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
