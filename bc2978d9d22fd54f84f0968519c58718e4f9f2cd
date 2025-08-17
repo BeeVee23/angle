@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ba658f_dde1c19f",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:26:38Z",
+      "side": 1,
+      "message": "IIUC, this is just an enum?\n\n```suggestion\n                           Priority priority,\n```",
+      "revId": "bc2978d9d22fd54f84f0968519c58718e4f9f2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53851be9_adeb9211",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-17T16:26:38Z",
+      "side": 1,
+      "message": "If you feel like going the extra mile (in a separate CL), we should have our own `vk::ContextPriority` so CL doesn\u0027t use EGL enums.",
+      "revId": "bc2978d9d22fd54f84f0968519c58718e4f9f2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
