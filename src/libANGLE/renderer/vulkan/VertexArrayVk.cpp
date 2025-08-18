@@ -787,6 +787,8 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                                        gl::VertexArray::DirtyBindingBitsArray *bindingBits)
 {
     ASSERT(dirtyBits.any());
+    // ALOG("VertexArrayVk::syncState dirtyBits=0x%lx", dirtyBits.bits());
+    ANGLE_TRACE_EVENT0("gpu.angle", "VertexArrayVk::syncState");
 
     ContextVk *contextVk = vk::GetImpl(context);
     contextVk->getPerfCounters().vertexArraySyncStateCalls++;
@@ -926,6 +928,24 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                                              size_t attribIndex,
                                              bool bufferOnly)
 {
+    gl::AttribArray<VkBuffer> before_mCurrentArrayBufferHandles;
+    gl::AttribArray<VkDeviceSize> before_mCurrentArrayBufferOffsets;
+    gl::AttribArray<GLuint> before_mCurrentArrayBufferRelativeOffsets;
+    gl::AttribArray<angle::FormatID> before_mCurrentArrayBufferFormats;
+    gl::AttribArray<GLuint> before_mCurrentArrayBufferStrides;
+    gl::AttribArray<GLuint> before_mCurrentArrayBufferDivisors;
+
+    gl::AttributesMask before_mCurrentArrayBufferCompressed = mCurrentArrayBufferCompressed;
+    for (size_t i = 0; i < gl::MAX_VERTEX_ATTRIBS; i++)
+    {
+        before_mCurrentArrayBufferHandles[i]         = mCurrentArrayBufferHandles[i];
+        before_mCurrentArrayBufferOffsets[i]         = mCurrentArrayBufferOffsets[i];
+        before_mCurrentArrayBufferRelativeOffsets[i] = mCurrentArrayBufferRelativeOffsets[i];
+        before_mCurrentArrayBufferFormats[i]         = mCurrentArrayBufferFormats[i];
+        before_mCurrentArrayBufferStrides[i]         = mCurrentArrayBufferStrides[i];
+        before_mCurrentArrayBufferDivisors[i]        = mCurrentArrayBufferDivisors[i];
+    }
+
     vk::Renderer *renderer = contextVk->getRenderer();
     if (attrib.enabled)
     {
@@ -1150,6 +1170,43 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
 
         ANGLE_TRY(setDefaultPackedInput(contextVk, attribIndex,
                                         &mCurrentArrayBufferFormats[attribIndex]));
+    }
+
+    bool VertexArrayPropertyChanged = false;
+    if (before_mCurrentArrayBufferCompressed != mCurrentArrayBufferCompressed)
+    {
+        VertexArrayPropertyChanged = true;
+    }
+    for (size_t i = 0; i < gl::MAX_VERTEX_ATTRIBS; i++)
+    {
+        if (before_mCurrentArrayBufferHandles[i] != mCurrentArrayBufferHandles[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (before_mCurrentArrayBufferOffsets[i] != mCurrentArrayBufferOffsets[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (before_mCurrentArrayBufferRelativeOffsets[i] != mCurrentArrayBufferRelativeOffsets[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (before_mCurrentArrayBufferFormats[i] != mCurrentArrayBufferFormats[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (before_mCurrentArrayBufferStrides[i] != mCurrentArrayBufferStrides[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (before_mCurrentArrayBufferDivisors[i] != mCurrentArrayBufferDivisors[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+    }
+    if (VertexArrayPropertyChanged == false)
+    {
+        ALOG("VertexArray property did not change.");
     }
 
     return angle::Result::Continue;
