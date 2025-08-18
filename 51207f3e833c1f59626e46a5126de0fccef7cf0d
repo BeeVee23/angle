@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52db6996_cf9e75c6",
+        "filename": "util/keyboard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T17:58:30Z",
+      "side": 1,
+      "message": "Looks like `DELETE` is `#define`d by some windows header, please rename it to something else with a little comment.",
+      "parentUuid": "e65ec1e6_d90e113c",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76dce924_617e6cd0",
         "filename": "util/mouse.h",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "76dce924_617e6cd0",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65dfc37_266ebe73",
+        "filename": "util/mouse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T17:58:30Z",
+      "side": 1,
+      "message": "A build error from mac shows util/angle_util/OSXWindow.mm has a `MOUSEBUTTON_...` name still",
+      "parentUuid": "6b1bbb1e_01eac084",
       "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
