@@ -16,6 +16,24 @@
       "message": "This will affect the performance of our command buffer for no good reason. Instead, how about changing this to `uint32_t .. : 8` with a comment that it\u0027s really VkPipelineBindPoint that\u0027s either GRAPHICS or COMPUTE, and add the appropriate cast when we read from it?",
       "revId": "fdbe776eec091592f5760c6ec894ae2441529a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0c43ee_814e477f",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-18T02:06:52Z",
+      "side": 0,
+      "message": "Thank you for the suggestion. Done.",
+      "parentUuid": "3db674a7_313815af",
+      "revId": "fdbe776eec091592f5760c6ec894ae2441529a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
