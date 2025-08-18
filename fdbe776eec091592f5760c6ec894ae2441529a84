@@ -34,6 +34,24 @@
       "parentUuid": "3db674a7_313815af",
       "revId": "fdbe776eec091592f5760c6ec894ae2441529a84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5238be37_7f25a316",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:17:56Z",
+      "side": 0,
+      "message": "Thanks (Marking resolved)",
+      "parentUuid": "ce0c43ee_814e477f",
+      "revId": "fdbe776eec091592f5760c6ec894ae2441529a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
