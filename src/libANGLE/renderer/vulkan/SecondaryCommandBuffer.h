@@ -664,7 +664,8 @@ struct SetFragmentShadingRateParams
 
     uint32_t fragmentWidth : 8;
     uint32_t fragmentHeight : 8;
-    uint32_t vkFragmentShadingRateCombinerOp1 : 16;
+    uint32_t vkFragmentShadingRateCombinerOp0 : 8;
+    uint32_t vkFragmentShadingRateCombinerOp1 : 8;
 };
 VERIFY_8_BYTE_ALIGNMENT(SetFragmentShadingRateParams)
 
@@ -2090,10 +2091,7 @@ ANGLE_INLINE void SecondaryCommandBuffer::setFragmentShadingRate(
     ASSERT(fragmentSize != nullptr);
 
     // Supported parameter values -
-    // 1. CombinerOp for ops[0] needs to be VK_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_KHR
-    //    as there are no current usecases in ANGLE to use primitive fragment shading rates
-    // 2. The largest fragment size supported is 4x4
-    ASSERT(ops[0] == VK_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_KHR);
+    // The largest fragment size supported is 4x4
     ASSERT(fragmentSize->width <= 4);
     ASSERT(fragmentSize->height <= 4);
 
@@ -2101,6 +2099,7 @@ ANGLE_INLINE void SecondaryCommandBuffer::setFragmentShadingRate(
         initCommand<SetFragmentShadingRateParams>(CommandID::SetFragmentShadingRate);
     paramStruct->fragmentWidth                    = static_cast<uint16_t>(fragmentSize->width);
     paramStruct->fragmentHeight                   = static_cast<uint16_t>(fragmentSize->height);
+    paramStruct->vkFragmentShadingRateCombinerOp0 = static_cast<uint16_t>(ops[0]);
     paramStruct->vkFragmentShadingRateCombinerOp1 = static_cast<uint16_t>(ops[1]);
 }
 
