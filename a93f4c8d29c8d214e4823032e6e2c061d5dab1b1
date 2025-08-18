@@ -34,6 +34,24 @@
       "parentUuid": "8bec6ed2_01e9b6d2",
       "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cce8572_af13b917",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:16:13Z",
+      "side": 0,
+      "message": "Ok, one more try: does the suggested code work?",
+      "parentUuid": "fc2d0815_c0af36d9",
+      "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

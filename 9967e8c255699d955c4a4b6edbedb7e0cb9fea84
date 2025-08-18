@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4756a8a2_1a88d66a",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:16:13Z",
+      "side": 1,
+      "message": "```suggestion\n    template \u003cstd::enable_if_t\u003c(priv::kDefaultBitSetSize \u003c 64), int\u003e \u003d 0\u003e\n    constexpr void initFromValue(uint64_t value);\n    template \u003cstd::enable_if_t\u003c(priv::kDefaultBitSetSize \u003e\u003d 64), int\u003e \u003d 0\u003e\n    constexpr void initFromValue(uint64_t value);\n```",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 49
+      },
+      "revId": "9967e8c255699d955c4a4b6edbedb7e0cb9fea84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb596bce_e19fa9f6",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:16:13Z",
+      "side": 1,
+      "message": "```suggestion\n    initFromValue(value);\n```",
+      "revId": "9967e8c255699d955c4a4b6edbedb7e0cb9fea84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21551135_d32ba9de",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:16:13Z",
+      "side": 1,
+      "message": "```suggestion\ntemplate \u003cstd::enable_if_t\u003c(priv::kDefaultBitSetSize \u003c 64), int\u003e\u003e\n```",
+      "revId": "9967e8c255699d955c4a4b6edbedb7e0cb9fea84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61df0d2_d02970e3",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:16:13Z",
+      "side": 1,
+      "message": "```suggestion\ntemplate \u003cstd::enable_if_t\u003c(priv::kDefaultBitSetSize \u003e\u003d 64), int\u003e\u003e\n```",
+      "revId": "9967e8c255699d955c4a4b6edbedb7e0cb9fea84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
