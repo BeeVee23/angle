@@ -142,6 +142,24 @@
       "parentUuid": "0b8dbb9d_57a7a1a6",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b289845b_58e7881c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T02:55:50Z",
+      "side": 1,
+      "message": "This should be fixed by https://github.com/KhronosGroup/Vulkan-Headers/pull/561 and when that rolls into ANGLE, by https://chromium-review.googlesource.com/c/angle/angle/+/6856878\n\nPlease verify.",
+      "parentUuid": "02edccaf_b3b296fa",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
