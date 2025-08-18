@@ -52,6 +52,24 @@
       "parentUuid": "fc2d0815_c0af36d9",
       "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b86a0b_b3a6ca0c",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-18T08:48:43Z",
+      "side": 0,
+      "message": "The suggested code didn\u0027t work for me. I guess it\u0027s because there\u0027s no name for for the type.\n\u003e src/common/bitset_utils.h:697:70: error: expected identifier before ‘\u003d’ token",
+      "parentUuid": "9cce8572_af13b917",
+      "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
