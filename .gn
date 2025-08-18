@@ -57,6 +57,9 @@ default_args = {
 
   # Use Siso instead of Ninja.
   use_siso = true
+
+  # llvm and Dawn need to fix includes
+  use_clang_modules = false
 }
 
 no_check_targets = [ "third_party/dawn/*" ]
