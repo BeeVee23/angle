@@ -788,6 +788,8 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                                        gl::VertexArray::DirtyBindingBitsArray *bindingBits)
 {
     ASSERT(dirtyBits.any());
+    ALOG("VertexArrayVk::syncState dirtyBits=0x%lx\n", dirtyBits.bits());
+    ANGLE_TRACE_EVENT0("gpu.angle", "VertexArrayVk::syncState");
 
     ContextVk *contextVk = vk::GetImpl(context);
     contextVk->getPerfCounters().vertexArraySyncStateCalls++;
@@ -825,16 +827,17 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                 break;
             }
 
-#define ANGLE_VERTEX_DIRTY_ATTRIB_FUNC(INDEX)                                                 \
-    case gl::VertexArray::DIRTY_BIT_ATTRIB_0 + INDEX:                                         \
-    {                                                                                         \
-        gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =              \
-            (*attribBits)[INDEX] & mAttribDirtyBitsRequiresPipelineUpdate;                    \
-        const bool bufferOnly = dirtyAttribBitsRequiresPipelineUpdate.none();                 \
-        ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[INDEX],                                  \
-                                  bindings[attribs[INDEX].bindingIndex], INDEX, bufferOnly)); \
-        (*attribBits)[INDEX].reset();                                                         \
-        break;                                                                                \
+#define ANGLE_VERTEX_DIRTY_ATTRIB_FUNC(INDEX)                                               \
+    case gl::VertexArray::DIRTY_BIT_ATTRIB_0 + INDEX:                                       \
+    {                                                                                       \
+        gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =            \
+            (*attribBits)[INDEX] & mAttribDirtyBitsRequiresPipelineUpdate;                  \
+        const bool bufferOnly = dirtyAttribBitsRequiresPipelineUpdate.none();               \
+        ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[INDEX],                                \
+                                  bindings[attribs[INDEX].bindingIndex], INDEX, bufferOnly, \
+                                  dirtyBit));                                               \
+        (*attribBits)[INDEX].reset();                                                       \
+        break;                                                                              \
     }
 
                 ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_ATTRIB_FUNC)
@@ -856,7 +859,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
             const bool bufferOnly = dirtyBindingBitsRequirePipelineUpdate.none() &&        \
                                     dirtyAttribBitsRequiresPipelineUpdate.none();          \
             ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[attribIndex], bindings[INDEX],    \
-                                      attribIndex, bufferOnly));                           \
+                                      attribIndex, bufferOnly, dirtyBit));                 \
             (*attribBits)[attribIndex].reset();                                            \
         }                                                                                  \
         uint64_t bits = bindings[INDEX].getBoundAttributesMask().bits();                   \
@@ -870,12 +873,12 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
 
                 ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_BINDING_FUNC)
 
-#define ANGLE_VERTEX_DIRTY_BUFFER_DATA_FUNC(INDEX)                                       \
-    case gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0 + INDEX:                               \
-        ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[INDEX],                             \
-                                  bindings[attribs[INDEX].bindingIndex], INDEX, false)); \
-        iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_ATTRIB_0 + INDEX);                 \
-        (*attribBits)[INDEX].reset();                                                    \
+#define ANGLE_VERTEX_DIRTY_BUFFER_DATA_FUNC(INDEX)                                                 \
+    case gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0 + INDEX:                                         \
+        ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[INDEX],                                       \
+                                  bindings[attribs[INDEX].bindingIndex], INDEX, false, dirtyBit)); \
+        iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_ATTRIB_0 + INDEX);                           \
+        (*attribBits)[INDEX].reset();                                                              \
         break;
 
                 ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_BUFFER_DATA_FUNC)
@@ -929,12 +932,72 @@ angle::Result VertexArrayVk::updateActiveAttribInfo(ContextVk *contextVk)
     return angle::Result::Continue;
 }
 
+void VertexArrayVk::saveVertexArrayInfo(VertexArrayInfo *vertexArrayInfo) const
+{
+    vertexArrayInfo->currentArrayBufferCompressed = mCurrentArrayBufferCompressed;
+
+    for (size_t i = 0; i < gl::MAX_VERTEX_ATTRIBS; i++)
+    {
+        vertexArrayInfo->currentArrayBufferHandles[i] = mCurrentArrayBufferHandles[i];
+        vertexArrayInfo->currentArrayBufferOffsets[i] = mCurrentArrayBufferOffsets[i];
+        vertexArrayInfo->currentArrayBufferRelativeOffsets[i] =
+            mCurrentArrayBufferRelativeOffsets[i];
+        vertexArrayInfo->currentArrayBufferFormats[i]  = mCurrentArrayBufferFormats[i];
+        vertexArrayInfo->currentArrayBufferStrides[i]  = mCurrentArrayBufferStrides[i];
+        vertexArrayInfo->currentArrayBufferDivisors[i] = mCurrentArrayBufferDivisors[i];
+    }
+}
+
+bool VertexArrayVk::verifyVertexArrayInfoHaveChanged(const VertexArrayInfo &vertexArrayInfo) const
+{
+    bool VertexArrayPropertyChanged = false;
+
+    if (vertexArrayInfo.currentArrayBufferCompressed != mCurrentArrayBufferCompressed)
+    {
+        VertexArrayPropertyChanged = true;
+    }
+
+    for (size_t i = 0; i < gl::MAX_VERTEX_ATTRIBS; i++)
+    {
+        if (vertexArrayInfo.currentArrayBufferHandles[i] != mCurrentArrayBufferHandles[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (vertexArrayInfo.currentArrayBufferOffsets[i] != mCurrentArrayBufferOffsets[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (vertexArrayInfo.currentArrayBufferRelativeOffsets[i] !=
+            mCurrentArrayBufferRelativeOffsets[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (vertexArrayInfo.currentArrayBufferFormats[i] != mCurrentArrayBufferFormats[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (vertexArrayInfo.currentArrayBufferStrides[i] != mCurrentArrayBufferStrides[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+        if (vertexArrayInfo.currentArrayBufferDivisors[i] != mCurrentArrayBufferDivisors[i])
+        {
+            VertexArrayPropertyChanged = true;
+        }
+    }
+    return VertexArrayPropertyChanged;
+}
+
 angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                                              const gl::VertexAttribute &attrib,
                                              const gl::VertexBinding &binding,
                                              size_t attribIndex,
-                                             bool bufferOnly)
+                                             bool bufferOnly,
+                                             size_t dirtyBit)
 {
+    VertexArrayInfo vertexArrayInfo;
+    saveVertexArrayInfo(&vertexArrayInfo);
+
     vk::Renderer *renderer = contextVk->getRenderer();
 #if defined(ANGLE_ENABLE_ASSERTS)
     ASSERT(!mSyncedAttributesMask.test(attribIndex));
@@ -1164,6 +1227,13 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
 
         ANGLE_TRY(setDefaultPackedInput(contextVk, attribIndex,
                                         &mCurrentArrayBufferFormats[attribIndex]));
+    }
+
+    // If we get here, something about vertexArray must have changed. Otherwise we may have set the
+    // dirty bits unnecessarily.
+    if (!verifyVertexArrayInfoHaveChanged(vertexArrayInfo))
+    {
+        WARN() << "unnecessary dirtyBits at: " << dirtyBit;
     }
 
     return angle::Result::Continue;
