@@ -16,6 +16,24 @@
       "message": "It\u0027s a little awkward that `priv::kDefaultBitSetSize` is being used on a member function of the class itself. Maybe the template could have used `std::enable_if_t\u003c(priv::kDefaultBitSetSize \u003c 64)` directly and avoid the template?\n\nAnyway, one other thing you could try is instead to use `if constexpr (...)` here and see if gcc is ok with that instead of this change.",
       "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2d0815_c0af36d9",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-18T02:13:46Z",
+      "side": 0,
+      "message": "Even though I changed it as `if constexpr (...)`, same errors are emitted.\n\n\u003e../../src/common/bitset_utils.h: In constructor ‘constexpr angle::BitSetArray\u003cN\u003e::BitSetArray(uint64_t)’:\n../../src/common/bitset_utils.h:732:19: error: right shift count \u003e\u003d width of type [-Werror\u003dshift-count-overflow]\n  732 |             value \u003e\u003e\u003d priv::kDefaultBitSetSize;\n      |             ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1plus: all warnings being treated as errors",
+      "parentUuid": "8bec6ed2_01e9b6d2",
+      "revId": "a93f4c8d29c8d214e4823032e6e2c061d5dab1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
