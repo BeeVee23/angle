@@ -106,6 +106,24 @@
       "parentUuid": "9c1a96be_773d6a27",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8dbb9d_57a7a1a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T02:44:26Z",
+      "side": 1,
+      "message": "Oh yes, sorry I misread what was in `vk_headers.h`. I finally found where `VK_USE_PLATFORM_XLIB_KHR` is coming from, which is unfortunately the Vulkan-Headers repo itself (from BUILD.gn):\n\n```\n  if (defined(vulkan_use_x11) \u0026\u0026 vulkan_use_x11) {\n    defines +\u003d [\n      \"VK_USE_PLATFORM_XCB_KHR\",\n      \"VK_USE_PLATFORM_XLIB_KHR\",\n    ]\n  }\n```\n\nI\u0027ll put up a fix in Vulkan-Headers for this. In the meantime, feel free to either add the undefs as you suggested, or comment out the line with `\"VK_USE_PLATFORM_XLIB_KHR\",` in `angle/third_party/vulkan-headers/src/BUILD.gn` to get the build going.",
+      "parentUuid": "da913a00_a7ad57ad",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
