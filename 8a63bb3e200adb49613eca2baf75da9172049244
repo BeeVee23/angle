@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12789aab_34236ad6",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "yep - fixed.",
+      "parentUuid": "b4531e06_775ca62e",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 64
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daa8e954_51fb7084",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-17T16:22:20Z",
       "side": 1,
       "message": "ditto",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e71b617f_d8545c8b",
+        "filename": "src/libANGLE/CLCommandQueue.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa8e954_51fb7084",
       "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5269dae9_014bc90d",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e9887bb_52783d21",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d851818_14c4c658",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-08-17T16:22:20Z",
       "side": 1,
       "message": "ditto",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e19040_a57f4cd8",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d851818_14c4c658",
       "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f7aec4_3c0ae574",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad1cd767_41461716",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a49aab0_2484d3f1",
@@ -128,6 +224,30 @@
       "writtenOn": "2025-08-17T16:22:20Z",
       "side": 1,
       "message": "This is a duplicate of `CLDeviceVk::populateSupportedExternalMemoryHandleTypes`, any reuse possible?",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 50
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ceb881_729ce5fb",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a49aab0_2484d3f1",
       "range": {
         "startLine": 279,
         "startChar": 0,
@@ -185,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cdb6f5_6e784886",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49c50b36_998a9921",
+      "range": {
+        "startLine": 848,
+        "startChar": 4,
+        "endLine": 849,
+        "endChar": 24
+      },
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09775ec_f7bed4e3",
@@ -198,6 +342,24 @@
       "writtenOn": "2025-08-17T16:22:20Z",
       "side": 1,
       "message": "```suggestion\n        const NameValueProperty *property \u003d reinterpret_cast\u003cconst NameValueProperty *\u003e(properties);\n```",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd03a89_43d15f87",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4201,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-18T19:47:00Z",
+      "side": 1,
+      "message": "Ack, - going with `propertiesIterator` since it was used in above hunks.",
+      "parentUuid": "b09775ec_f7bed4e3",
       "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
