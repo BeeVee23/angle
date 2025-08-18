@@ -308,21 +308,15 @@ std::pair<const TVariable *, const TVariable *> DeclareStructure(
     return {typeVar, instanceVar};
 }
 
-const TVariable *DeclareInterfaceBlock(TIntermBlock *root,
-                                       TSymbolTable *symbolTable,
-                                       TFieldList *fieldList,
-                                       TQualifier qualifier,
-                                       const TLayoutQualifier &layoutQualifier,
-                                       const TMemoryQualifier &memoryQualifier,
-                                       uint32_t arraySize,
-                                       const ImmutableString &blockTypeName,
-                                       const ImmutableString &blockVariableName)
+const TVariable *DeclareInterfaceBlockVariable(TIntermBlock *root,
+                                               TSymbolTable *symbolTable,
+                                               TQualifier qualifier,
+                                               const TInterfaceBlock *interfaceBlock,
+                                               const TLayoutQualifier &layoutQualifier,
+                                               const TMemoryQualifier &memoryQualifier,
+                                               uint32_t arraySize,
+                                               const ImmutableString &blockVariableName)
 {
-    // Define an interface block.
-    TInterfaceBlock *interfaceBlock = new TInterfaceBlock(
-        symbolTable, blockTypeName, fieldList, layoutQualifier, SymbolType::AngleInternal);
-
-    // Turn the inteface block into a declaration.
     TType *interfaceBlockType = new TType(interfaceBlock, qualifier, layoutQualifier);
     interfaceBlockType->setMemoryQualifier(memoryQualifier);
     if (arraySize > 0)
