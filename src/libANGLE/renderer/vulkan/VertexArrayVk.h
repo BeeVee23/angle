@@ -189,7 +189,21 @@ class VertexArrayVk : public VertexArrayImpl
                                   const gl::VertexAttribute &attrib,
                                   const gl::VertexBinding &binding,
                                   size_t attribIndex,
-                                  bool bufferOnly);
+                                  bool bufferOnly,
+                                  size_t dirtyBit);
+
+    struct VertexArrayInfo
+    {
+        gl::AttribArray<VkBuffer> currentArrayBufferHandles;
+        gl::AttribArray<VkDeviceSize> currentArrayBufferOffsets;
+        gl::AttribArray<GLuint> currentArrayBufferRelativeOffsets;
+        gl::AttribArray<angle::FormatID> currentArrayBufferFormats;
+        gl::AttribArray<GLuint> currentArrayBufferStrides;
+        gl::AttribArray<GLuint> currentArrayBufferDivisors;
+        gl::AttributesMask currentArrayBufferCompressed;
+    };
+    void saveVertexArrayInfo(VertexArrayInfo *vertexArrayInfo) const;
+    bool verifyVertexArrayInfoHaveChanged(const VertexArrayInfo &vertexArrayInfo) const;
 
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
