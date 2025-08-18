@@ -27,7 +27,7 @@ class ShadingRateEXTTest : public ANGLETest<>
     }
 };
 
-const char *simpleShadingRateVS()
+const char *kSimpleShadingRateVS()
 {
     return R"(#version 310 es
 in vec4 a_position;
@@ -37,16 +37,46 @@ void main()
 })";
 }
 
-const char *simpleShadingRateFS()
+const char *kSimplePrimitiveShadingRateVS()
 {
     return R"(#version 310 es
-#extension GL_EXT_fragment_shading_rate : enable
+#extension GL_EXT_fragment_shading_rate : require
+in vec4 a_position;
+void main()
+{
+    gl_Position = a_position;
+    gl_PrimitiveShadingRateEXT = gl_ShadingRateFlag2VerticalPixelsEXT | gl_ShadingRateFlag2HorizontalPixelsEXT;
+})";
+}
+
+const char *kSimplePrimitiveShadingRateGS()
+{
+    return R"(#version 310 es
+#extension GL_EXT_geometry_shader : require
+#extension GL_EXT_fragment_shading_rate : require
+layout (triangles) in;
+layout (triangle_strip, max_vertices = 3) out;
+void main()
+{
+    gl_PrimitiveShadingRateEXT = gl_ShadingRateFlag2VerticalPixelsEXT | gl_ShadingRateFlag2HorizontalPixelsEXT;
+    for (int i = 0; i < 3; i++) 
+    {
+        gl_Position = gl_in[i].gl_Position;
+        EmitVertex();
+    }
+    EndPrimitive();
+})";
+}
+
+const char *kSimpleShadingRateFS()
+{
+    return R"(#version 310 es
+#extension GL_EXT_fragment_shading_rate : require
 precision highp float;
-uniform mediump vec4 u_color;
 layout(location = 0) out vec4 fragColor;
 void main(void)
 {
-    // Emit red color if ShadingRateEXT == GL_SHADING_RATE_2X2_PIXELS_EXT
+    // Emit red color if ShadingRateEXT == gl_ShadingRateFlag2VerticalPixelsEXT | gl_ShadingRateFlag2HorizontalPixelsEXT
     if (gl_ShadingRateEXT == 5) {
         fragColor = vec4(1.0, 0.0, 0.0, 1.0); // red
     } else {
@@ -56,7 +86,7 @@ void main(void)
 }
 
 // Test basic functionality of EXT_fragment_shading_rate
-TEST_P(ShadingRateEXTTest, Basic)
+TEST_P(ShadingRateEXTTest, Fragment_shading_rate)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_fragment_shading_rate"));
 
@@ -77,17 +107,63 @@ TEST_P(ShadingRateEXTTest, Basic)
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    ANGLE_GL_PROGRAM(uniformColorProgram, simpleShadingRateVS(), simpleShadingRateFS());
-    glUseProgram(uniformColorProgram);
+    ANGLE_GL_PROGRAM(drawShadingRateProgram, kSimpleShadingRateVS(), kSimpleShadingRateFS());
+    glUseProgram(drawShadingRateProgram);
 
     // Set and query shading rate.
     glShadingRateEXT(GL_SHADING_RATE_2X2_PIXELS_EXT);
+    glShadingRateCombinerOpsEXT(GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT,
+                                GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT);
     GLint shadingRate = 0;
     glGetIntegerv(GL_SHADING_RATE_EXT, &shadingRate);
     ASSERT(shadingRate == GL_SHADING_RATE_2X2_PIXELS_EXT);
 
     // Verify draw call with 2x2 shading rate.
-    drawQuad(uniformColorProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    drawQuad(drawShadingRateProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+}
+
+// Test basic functionality of EXT_fragment_shading_rate_primitive
+TEST_P(ShadingRateEXTTest, Fragment_shading_rate_primitive)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_fragment_shading_rate_primitive"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_geometry_shader"));
+
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    ANGLE_GL_PROGRAM(drawShadingRateProgram, kSimpleShadingRateVS(), kSimpleShadingRateFS());
+    glUseProgram(drawShadingRateProgram);
+    // Set 1x1 shading rate and KEEP combinerOps.
+    glShadingRateEXT(GL_SHADING_RATE_1X1_PIXELS_EXT);
+    glShadingRateCombinerOpsEXT(GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT,
+                                GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT);
+    // Verify draw call with 1x1 shading rate.
+    drawQuad(drawShadingRateProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+
+    // Compile PrimitiveShadingRateVS + FS and use this program
+    ANGLE_GL_PROGRAM(primitiveShadingRateVSProgram, kSimplePrimitiveShadingRateVS(),
+                     kSimpleShadingRateFS());
+    glUseProgram(primitiveShadingRateVSProgram);
+    // Set REPLACE combinerOp0.
+    glShadingRateCombinerOpsEXT(GL_FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_EXT,
+                                GL_FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT);
+    // Verify draw call with 2x2 primitive shading rate.
+    drawQuad(primitiveShadingRateVSProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    // Compile VS + PrimitiveShadingRateGS + FS and use this program
+    ANGLE_GL_PROGRAM_WITH_GS(primitiveShadingRateGSProgram, kSimpleShadingRateVS(),
+                             kSimplePrimitiveShadingRateGS(), kSimpleShadingRateFS());
+    glUseProgram(primitiveShadingRateGSProgram);
+
+    // Verify draw call with 2x2 primitive shading rate with GS.
+    drawQuad(primitiveShadingRateGSProgram, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
 }
