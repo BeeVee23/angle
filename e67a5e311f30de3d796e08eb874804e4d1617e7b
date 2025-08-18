@@ -37,6 +37,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9708f581_f61a71e6",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-18T21:45:11Z",
+      "side": 1,
+      "message": "Question, is this always GL_UNSIGNED_BYTE?",
+      "range": {
+        "startLine": 189,
+        "startChar": 50,
+        "endLine": 189,
+        "endChar": 66
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f992d99f_bd696170",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-18T21:45:11Z",
+      "side": 1,
+      "message": "Will we ever have two different ImageHelpers wrapping the same WGPUTexture? That would be incompatible with comparing pointers here. ImageHelper could have an operator\u003d\u003d. This is probably fine for now.",
+      "range": {
+        "startLine": 205,
+        "startChar": 35,
+        "endLine": 205,
+        "endChar": 53
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76db9fa0_5cd0e7bd",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-18T21:45:11Z",
+      "side": 1,
+      "message": "nit: unused",
+      "range": {
+        "startLine": 289,
+        "startChar": 16,
+        "endLine": 289,
+        "endChar": 30
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e74d6a_a8abd565",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-18T21:45:11Z",
+      "side": 1,
+      "message": "nit: combine with last if, unless this is for future CLs in the chain",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 6
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be1ae49a_f9a19ce9",
         "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
         "patchSetId": 4
