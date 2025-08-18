@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adae216d_0093e603",
+        "filename": "util/keyboard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:21:03Z",
+      "side": 1,
+      "message": "Since these are now `enum class`, the `KEY_` prefix is unnecessary. Our style also says these shouldn\u0027t be UPPERCASE, but that\u0027s a more complicated change I wouldn\u0027t ask you.\n\nSo, please just `sed` away the `KEY_`.",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dce924_617e6cd0",
+        "filename": "util/mouse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T03:21:03Z",
+      "side": 1,
+      "message": "Similarly, `sed` away `MOUSEBUTTON_`.",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
