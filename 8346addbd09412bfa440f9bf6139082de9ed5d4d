@@ -124,6 +124,24 @@
       "parentUuid": "da913a00_a7ad57ad",
       "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02edccaf_b3b296fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T02:46:21Z",
+      "side": 1,
+      "message": "And FWIW, this build breakage is not due to this ANGLE CL, but rather this much more recent change in Vulkan-Headers: https://github.com/KhronosGroup/Vulkan-Headers/commit/0f0cfd88d7e6ece3ca6456df692f0055bde94be7",
+      "parentUuid": "0b8dbb9d_57a7a1a6",
+      "revId": "8346addbd09412bfa440f9bf6139082de9ed5d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
