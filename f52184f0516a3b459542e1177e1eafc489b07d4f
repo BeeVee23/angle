@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350c2e9a_bc981101",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T15:03:19Z",
+      "side": 1,
+      "message": "Is it correct that `combinerOps[1]` is not taken into account?",
+      "range": {
+        "startLine": 3401,
+        "startChar": 23,
+        "endLine": 3401,
+        "endChar": 68
+      },
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13dd27b9_f00064c6",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T15:03:19Z",
+      "side": 1,
+      "message": "`SetBitField` includes an assertion to make sure the value is not truncated:\n\n```suggestion\n    SetBitField(paramStruct-\u003efragmentWidth, fragmentSize-\u003ewidth);\n    SetBitField(paramStruct-\u003efragmentHeight, fragmentSize-\u003eheight);\n    SetBitField(paramStruct-\u003evkFragmentShadingRateCombinerOp0, ops[0]);\n    SetBitField(paramStruct-\u003evkFragmentShadingRateCombinerOp1, ops[1]);\n```",
+      "range": {
+        "startLine": 2100,
+        "startChar": 0,
+        "endLine": 2103,
+        "endChar": 82
+      },
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61888daa_02b4e662",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T15:03:19Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80fb202_72ba25de",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T15:03:19Z",
+      "side": 1,
+      "message": "Super nit: `_` in test names usually separates different configs, so better avoid that\n\n```suggestion\nTEST_P(ShadingRateEXTTest, FragmentShadingRate)\n```",
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95ae7f3_7b5563a3",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T15:03:19Z",
+      "side": 1,
+      "message": "```suggestion\nTEST_P(ShadingRateEXTTest, FragmentShadingRatePrimitive)\n```",
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2b8f70_d120e866",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-18T15:03:19Z",
+      "side": 1,
+      "message": "For completeness, please continue the test by making the shading rate go back to 1x1 and draw again.\n\nAnother test to add would be something similar to this one, but have the shaders use a uniform color (instead of fixed red / green), have the draw calls use additive blend, then issue them back to back with only the fragment shading rate state change (+ uniform color change). You can verify that all the draws succeeded with EXPECT_PIXEL_COLOR_EQ at the very end. This test ensures that FSR state change is correctly applied even if the render pass is not broken (which syncs a lot of state as a side effect).",
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
