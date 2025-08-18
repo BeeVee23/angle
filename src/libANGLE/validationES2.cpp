@@ -5265,6 +5265,7 @@ bool ValidateCopyTexSubImage2D(const Context *context,
                                GLsizei width,
                                GLsizei height)
 {
+    // TODO: Regarding CopyTex for RGB565?
     if (context->getClientVersion() < ES_3_0)
     {
         return ValidateES2CopyTexImageParameters(context, entryPoint, target, level, GL_NONE, true,
