@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65ec1e6_d90e113c",
+        "filename": "util/keyboard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-18T08:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adae216d_0093e603",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76dce924_617e6cd0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-18T03:21:03Z",
       "side": 1,
       "message": "Similarly, `sed` away `MOUSEBUTTON_`.",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1bbb1e_01eac084",
+        "filename": "util/mouse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-18T08:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76dce924_617e6cd0",
       "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
