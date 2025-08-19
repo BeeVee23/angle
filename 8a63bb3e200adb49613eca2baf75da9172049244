@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a906e991_99a4fc9b",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-19T16:53:17Z",
+      "side": 1,
+      "message": "Still not future-proof? The suggestion I had was to derive the type from `.data()` automatically, so no matter what the type of `externalMemoryHandleSupportList` is, it\u0027s correct.",
+      "parentUuid": "5269dae9_014bc90d",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d851818_14c4c658",
         "filename": "src/libANGLE/CLPlatform.cpp",
         "patchSetId": 5
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "6d851818_14c4c658",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdce99bd_5ff3fa05",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-19T16:53:17Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "06e19040_a57f4cd8",
       "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
