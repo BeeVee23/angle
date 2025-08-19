@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a680e0f4_31cbaed1",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Yeah that\u0027s where I got it from, I think it\u0027s because it\u0027s a safe enough default to get the gl::InternalFormat since copyImage doesn\u0027t get a type passed in? \n\nI\u0027m not sure if I can use `gl::GetSizedInternalFormatInfo` \u0027cause I don\u0027t think it\u0027s a guarantee that every format passed into CopyImage is sized?",
+      "parentUuid": "9708f581_f61a71e6",
+      "range": {
+        "startLine": 189,
+        "startChar": 50,
+        "endLine": 189,
+        "endChar": 66
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f992d99f_bd696170",
         "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
         "patchSetId": 4
@@ -131,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52fed443_cde6fd05",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "This is shamelessly stolen from Vulkan but I\u0027m realizing now that was added as part of a fix for a UAF (crbug.com/40942112)(https://chromium-review.googlesource.com/c/angle/angle/+/5089150). It seemed like a compromised renderer could possibly force two different ImageHelpers to wrap the same WGPUTexture. \n\nI don\u0027t _think_ the webgpu backend is vulnerable in quite the same way vulkan was for this bug, but we do release the image when redefining the texture for setting or now copying a texture, so the general check to confirm they\u0027re not the same wouldn\u0027t hurt.\n\nI agree it would be better to compare the textures directly, I changed this to compare the handles directly.",
+      "parentUuid": "f992d99f_bd696170",
+      "range": {
+        "startLine": 205,
+        "startChar": 35,
+        "endLine": 205,
+        "endChar": 53
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd75736a_335f308b",
         "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
         "patchSetId": 4
@@ -142,6 +190,30 @@
       "writtenOn": "2025-08-19T19:50:19Z",
       "side": 1,
       "message": "The subImage call does not redefine the texture, this can be skipped.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea90795_71024537",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd75736a_335f308b",
       "range": {
         "startLine": 249,
         "startChar": 0,
@@ -175,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8f406c_7df7f3c1",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76db9fa0_5cd0e7bd",
+      "range": {
+        "startLine": 289,
+        "startChar": 16,
+        "endLine": 289,
+        "endChar": 30
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24e74d6a_a8abd565",
@@ -198,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5571be_0bc2ced5",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24e74d6a_a8abd565",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 6
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7413ac93_d51f170a",
@@ -211,6 +331,30 @@
       "writtenOn": "2025-08-19T19:50:19Z",
       "side": 1,
       "message": "I think these should be either an ASSERT or UNIMPLEMENTED.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d5fe52_71e84d04",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7413ac93_d51f170a",
       "range": {
         "startLine": 292,
         "startChar": 0,
@@ -246,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78becfb0_399148a0",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Hmm, I tried looking over my notes for debugging and could not find what triggered this. I\u0027ll remove it for now as it\u0027s more likely I encountered it when I was debugging the CPU readback functionality.",
+      "parentUuid": "41716fee_2b487e82",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 5
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be1ae49a_f9a19ce9",
         "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
         "patchSetId": 4
@@ -257,6 +425,24 @@
       "writtenOn": "2025-08-15T01:52:11Z",
       "side": 1,
       "message": "Drive by: Curious why this change?\n\nBy rebinding and re-setting some state, the texture is marked dirty now where previously it wasn\u0027t, usually that masks subtle bugs (where _something_ should have dirtied the texture but it didn\u0027t, and it gets masked because the texture is always dirty anyway). This is changing what\u0027s getting tested in some ways.\n\nIf this change is needed to increase test coverage, perhaps you could add variations of the test to do the loop this way instead and keep the original tests.",
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b773906_c90c56f9",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-19T20:32:23Z",
+      "side": 1,
+      "message": "Ah, Geoff suggested this change after I mentioned that because the test resizes a texture, it will actually take more work to implement that for webgpu \u0027cause we have to make a new webgpu texture if a texture is resized or the mip levels are changed.\n\nI reverted this test and just added a test that doesn\u0027t resize the texture, I\u0027m just having an RGBAToRGBA test use this new method now, but if it looks good to you I\u0027ll add more tests.",
+      "parentUuid": "be1ae49a_f9a19ce9",
       "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
