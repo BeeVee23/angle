@@ -45,8 +45,7 @@ declare_args() {
   # infrastructure (e.g. windowing helper functions) in place to run them.
   # Also don't build them with MSVC, because tests and unused dependencies
   # often have problems building with it, e.g. for C++20.
-  angle_build_all = !build_with_chromium && !angle_is_winuwp &&
-                    !angle_is_msvc && angle_has_build && angle_build_tests
+  angle_build_extra = !angle_is_winuwp && !angle_is_msvc && angle_build_tests
 
   # Enable generating current commit information using git
   angle_enable_commit_id = true
@@ -101,17 +100,22 @@ declare_args() {
   angle_enable_context_mutex_recursion = angle_enable_global_mutex_recursion
 }
 
-if (angle_build_all) {
+if (!build_with_chromium && angle_has_build) {
   group("all") {
     testonly = true
     deps = [
       ":angle",
-      ":angle_shader_translator",
-      ":translator_fuzzer",
-      ":xxhash_fuzzer",
-      "$angle_root/samples:angle_samples",
-      "$angle_root/src/tests:angle_tests",
+      ":angle_static",
     ]
+    if (angle_build_extra) {
+      deps += [
+        ":angle_shader_translator",
+        ":translator_fuzzer",
+        ":xxhash_fuzzer",
+        "$angle_root/samples:angle_samples",
+        "$angle_root/src/tests:angle_tests",
+      ]
+    }
     if (angle_enable_cl) {
       deps += [ "$angle_root/src/libOpenCL:angle_cl" ]
     }
