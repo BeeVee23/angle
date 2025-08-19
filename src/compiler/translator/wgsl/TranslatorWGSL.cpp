@@ -35,6 +35,7 @@
 #include "compiler/translator/tree_ops/RewriteStructSamplers.h"
 #include "compiler/translator/tree_ops/SeparateDeclarations.h"
 #include "compiler/translator/tree_ops/SeparateStructFromUniformDeclarations.h"
+#include "compiler/translator/tree_ops/wgsl/RewriteMixedTypeMathExprs.h"
 #include "compiler/translator/tree_ops/wgsl/RewriteMultielementSwizzleAssignment.h"
 #include "compiler/translator/tree_util/BuiltIn_autogen.h"
 #include "compiler/translator/tree_util/DriverUniform.h"
@@ -2462,6 +2463,14 @@ TranslatorWGSL::TranslatorWGSL(sh::GLenum type, ShShaderSpec spec, ShShaderOutpu
 bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root,
                                                    const TVariable **defaultUniformBlockOut)
 {
+    // TODO XXX in the future this will also rewrite ++ and -- as += 1 and -= 1. This should be done
+    // before RewriteMultielementSwizzleAssignment(), which will not handle increments and
+    // decrements of multielement swizzles.
+    if (!RewriteMixedTypeMathExprs(this, root))
+    {
+        return false;
+    }
+
     if (!RewriteMultielementSwizzleAssignment(this, root))
     {
         return false;
