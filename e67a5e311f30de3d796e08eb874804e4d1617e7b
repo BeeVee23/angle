@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7440acb7_9ff7b364",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-19T21:06:08Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "52fed443_cde6fd05",
+      "range": {
+        "startLine": 205,
+        "startChar": 35,
+        "endLine": 205,
+        "endChar": 53
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd75736a_335f308b",
