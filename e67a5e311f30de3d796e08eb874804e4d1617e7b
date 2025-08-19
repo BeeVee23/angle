@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6dffc89_bd26bce2",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-19T19:50:19Z",
+      "side": 1,
+      "message": "Looks like it comes from `Texture::copyImage` which I\u0027m going to assume is correct but I would have to dig to figure out why.",
+      "parentUuid": "9708f581_f61a71e6",
+      "range": {
+        "startLine": 189,
+        "startChar": 50,
+        "endLine": 189,
+        "endChar": 66
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f992d99f_bd696170",
         "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
         "patchSetId": 4
@@ -76,6 +100,53 @@
         "startChar": 35,
         "endLine": 205,
         "endChar": 53
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2de3f4_870e9467",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-19T19:50:19Z",
+      "side": 1,
+      "message": "We shouldn\u0027t since the ImageHelper is supposed to wrap the WGPUTexture. Although it does seem like a good idea to compare the WGPUTexture directly.",
+      "parentUuid": "f992d99f_bd696170",
+      "range": {
+        "startLine": 205,
+        "startChar": 35,
+        "endLine": 205,
+        "endChar": 53
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd75736a_335f308b",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-19T19:50:19Z",
+      "side": 1,
+      "message": "The subImage call does not redefine the texture, this can be skipped.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 5
       },
       "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -122,6 +193,52 @@
         "startChar": 4,
         "endLine": 296,
         "endChar": 6
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7413ac93_d51f170a",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-19T19:50:19Z",
+      "side": 1,
+      "message": "I think these should be either an ASSERT or UNIMPLEMENTED.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41716fee_2b487e82",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-19T19:50:19Z",
+      "side": 1,
+      "message": "It seems like a bug if this is hit, do you remember the format/type combo? Might be a result of the GL_UNSIGNED_BYTE in TextureWgpu::copyImage.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 5
       },
       "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
