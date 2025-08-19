@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcdbfb1_36904e47",
+        "filename": "util/keyboard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-19T02:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52db6996_cf9e75c6",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76dce924_617e6cd0",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "A build error from mac shows util/angle_util/OSXWindow.mm has a `MOUSEBUTTON_...` name still",
       "parentUuid": "6b1bbb1e_01eac084",
+      "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ac9690_ac9ecfe5",
+        "filename": "util/mouse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-19T02:54:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e65dfc37_266ebe73",
       "revId": "51207f3e833c1f59626e46a5126de0fccef7cf0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
