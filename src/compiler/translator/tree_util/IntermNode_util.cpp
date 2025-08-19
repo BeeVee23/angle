@@ -6,6 +6,7 @@
 // IntermNode_util.cpp: High-level utilities for creating AST nodes and node hierarchies. Mostly
 // meant to be used in AST transforms.
 
+#include "compiler/translator/util.h"
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -532,6 +533,41 @@ bool EndsInBranch(TIntermBlock *block)
     }
 
     return false;
+}
+
+const TType *GetHelperType(const TType &type, std::optional<TQualifier> qualifier)
+{
+    // If the type does not have a precision, it typically means that none of the values that
+    // comprise the typed expression have precision (for example because they are constants, or
+    // bool), and there isn't any precision propagation happening from nearby operands.  In that
+    // case, assign a highp precision to them; the driver will probably inline and eliminate the
+    // call anyway, and the precision does not affect anything.
+    constexpr TPrecision kDefaultPrecision = EbpHigh;
+
+    TType *newType = new TType(type);
+    if (IsPrecisionApplicableToType(type.getBasicType()))
+    {
+        newType->setPrecision(type.getPrecision() != EbpUndefined ? type.getPrecision()
+                                                                  : kDefaultPrecision);
+    }
+    if (qualifier.has_value())
+    {
+        newType->setQualifier(qualifier.value());
+    }
+
+    return newType;
+}
+
+TIntermNode *CastScalar(const TType &type, TIntermTyped *scalar)
+{
+    const TBasicType basicType = type.getBasicType();
+    if (scalar->getType().getBasicType() == basicType)
+    {
+        return scalar;
+    }
+
+    TType castDestType(basicType, type.getPrecision());
+    return TIntermAggregate::CreateConstructor(castDestType, {scalar});
 }
 
 }  // namespace sh
