@@ -136,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71ab735_eb9d0cfd",
+        "filename": "src/libANGLE/CLDevice.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-19T18:59:58Z",
+      "side": 1,
+      "message": "I had an initial concern that List could be empty and we try to deref. So I aliased it (if underlying type changed) to `rx::CLExtensions::ExternalMemoryHandleType`. I believe this should be future-proof?\n\nOn second glance, since we are using FastVector with set size, I\u0027ll take back my first comment. I can go with your original suggestion.\n\nDone.",
+      "parentUuid": "a906e991_99a4fc9b",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d851818_14c4c658",
@@ -185,6 +203,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "06e19040_a57f4cd8",
+      "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe5f69d_b2d524dc",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-19T18:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdce99bd_5ff3fa05",
       "revId": "8a63bb3e200adb49613eca2baf75da9172049244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
