@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef09dc4_d35b05bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-19T16:57:48Z",
+      "side": 1,
+      "message": "I forgot to ask, could you please add a test for this? A test where the shader has 3 uniforms, the middle one is inactive, and the output is a function of the first and last uniforms. Then set values for those two uniforms, draw, and make sure the output is correct.\n\nIf this is not a no-op, then I think the test should fail after this change because the uniform buffer memory is calculated based on the uniform ShaderVariable\u0027s, which should match the UBO layout this transformation comes up with. This layout is changed here by removing some uniforms, but the front-end/back-end\u0027s calculation of memory offsets isn\u0027t.",
+      "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
