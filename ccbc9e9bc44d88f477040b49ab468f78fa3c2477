@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b780dc3_f24f12eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-20T12:30:24Z",
+      "side": 1,
+      "message": "When you reland, please add ios-angle-try-intel to the list of bots to test with.\nCan also use this footer in commit message:\nCq-Include-Trybots: luci.chromium.try:ios-angle-try-intel",
+      "revId": "ccbc9e9bc44d88f477040b49ab468f78fa3c2477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
