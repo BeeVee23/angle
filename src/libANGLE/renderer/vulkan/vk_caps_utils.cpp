@@ -643,8 +643,9 @@ void Renderer::ensureCapsInitialized() const
         mNativeExtensions.textureCompressionAstcLdrKHR &&
         getFeatures().supportsAstcDecodeModeRgb9e5.enabled;
 
+    mNativeCaps.maxElementIndex = (1 << 30) - 1;
+
     // https://vulkan.lunarg.com/doc/view/1.0.30.0/linux/vkspec.chunked/ch31s02.html
-    mNativeCaps.maxElementIndex  = std::numeric_limits<GLuint>::max() - 1;
     mNativeCaps.max3DTextureSize = rx::LimitToInt(limitsVk.maxImageDimension3D);
     mNativeCaps.max2DTextureSize =
         std::min(limitsVk.maxFramebufferWidth, limitsVk.maxImageDimension2D);
