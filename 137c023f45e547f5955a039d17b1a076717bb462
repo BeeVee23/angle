@@ -112,6 +112,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e265a9a_ce0d5c4a",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-20T21:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98df3187_d57cc829",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 60
+      },
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a3888c_1dc2991c",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-20T21:31:19Z",
+      "side": 1,
+      "message": "Thank you for the suggestions. Hope the latest patchset passes the tests.",
+      "parentUuid": "0efccc3a_292ba808",
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9755cf57_6fbcc92c",
@@ -135,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "582f5a32_3f5516b2",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-20T21:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9755cf57_6fbcc92c",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 65
+      },
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9ea7871_e82d32de",
@@ -148,6 +214,24 @@
       "writtenOn": "2025-08-20T17:49:30Z",
       "side": 1,
       "message": "```suggestion\n        if (!Format::SameSized(expectedFormat, levelFormat))\n```",
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7526e9b2_94c4872d",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-20T21:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ea7871_e82d32de",
       "revId": "137c023f45e547f5955a039d17b1a076717bb462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
