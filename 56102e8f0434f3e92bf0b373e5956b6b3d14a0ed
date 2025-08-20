@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f91a27_a5042130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-08-20T10:03:33Z",
+      "side": 1,
+      "message": "There are many CQ run failures for this patch but no failures for other patches in the relation chain. Could you help look at the failures? Thanks.",
+      "revId": "56102e8f0434f3e92bf0b373e5956b6b3d14a0ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
