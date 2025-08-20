@@ -16,6 +16,69 @@
       "message": "```suggestion\n        // If only 2 queues, Realtime uses queue of High priority\n```",
       "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ea863a_722a51ca",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4303,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T19:39:42Z",
+      "side": 1,
+      "message": "Query depends on base feature:\n\n```suggestion\n    if (mFeatures.supportsGlobalPriorityQuery.enabled)\n```",
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2439970_0a307f84",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T19:39:42Z",
+      "side": 1,
+      "message": "```suggestion\n            globalPriorityProperties[i] \u003d {};\n            globalPriorityProperties[i].sType \u003d\n                VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES_EXT;\n```",
+      "range": {
+        "startLine": 4313,
+        "startChar": 0,
+        "endLine": 4315,
+        "endChar": 56
+      },
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdba74ee_1f355a52",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T19:39:42Z",
+      "side": 1,
+      "message": "```suggestion\n            queueFamilyProperties2[i] \u003d {};\n            queueFamilyProperties2[i].sType   \u003d VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2;\n            vk::AddToPNextChain(\u0026queueFamilyProperties2[i], \u0026globalPriorityProperties[i]);\n```",
+      "range": {
+        "startLine": 4316,
+        "startChar": 0,
+        "endLine": 4317,
+        "endChar": 77
+      },
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
