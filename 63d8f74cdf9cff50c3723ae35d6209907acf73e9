@@ -16,6 +16,24 @@
       "message": "I forgot to ask, could you please add a test for this? A test where the shader has 3 uniforms, the middle one is inactive, and the output is a function of the first and last uniforms. Then set values for those two uniforms, draw, and make sure the output is correct.\n\nIf this is not a no-op, then I think the test should fail after this change because the uniform buffer memory is calculated based on the uniform ShaderVariable\u0027s, which should match the UBO layout this transformation comes up with. This layout is changed here by removing some uniforms, but the front-end/back-end\u0027s calculation of memory offsets isn\u0027t.",
       "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dd246b_e6a3ec53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-20T00:54:32Z",
+      "side": 1,
+      "message": "Vk, WGPU, MTL all use [sh::GetActiveUniformBlockInfo()](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/blocklayout.cpp?q\u003dsymbol%3A%5Cbsh%3A%3AGetActiveUniformBlockInfo%5Cb%20case%3Ayes) for laying out their default uniform blocks, so the test does pass. I\u0027ve added it in the next CL.\n\nIt makes me wonder why Vk was working before, though. Or was it?",
+      "parentUuid": "9ef09dc4_d35b05bd",
+      "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
