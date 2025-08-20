@@ -70,6 +70,24 @@
       "parentUuid": "bf0fa87d_c36a74ff",
       "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f837b8_21181e2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T19:10:51Z",
+      "side": 1,
+      "message": "Ack, FWIW I think you\u0027ll have a better time running the same transformation for wgsl and removing dealing with inactive uniforms here.",
+      "parentUuid": "02746784_41d29c9d",
+      "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
