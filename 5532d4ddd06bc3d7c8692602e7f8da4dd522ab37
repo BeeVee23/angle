@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8537a50d_cc85216a",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-20T16:50:12Z",
+      "side": 1,
+      "message": "Can we skip the initializeImageImpl call here? If the current image is not initialized already then we can go down another path which stages the upload instead. CanCopyWithTransferForTexImage can check if the dest image is initialized.\n\nIf it needs to stay, I think the redefineLevel should happen before the initializeImageImpl call since initializeImageImpl would create a new image just for redefineLevel to destroy it (sometimes).",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 87
+      },
+      "revId": "5532d4ddd06bc3d7c8692602e7f8da4dd522ab37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f445150_a60e6baa",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-20T16:50:12Z",
+      "side": 1,
+      "message": "This bool pointer being a in/out parameter feels error prone, it should probably be split into a bool input + bool* output. Given that `TextureWgpu::copyImage` early exits with UNIMPLEMENTED in this case, do we need to skip the resetImage below?",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 17
+      },
+      "revId": "5532d4ddd06bc3d7c8692602e7f8da4dd522ab37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
