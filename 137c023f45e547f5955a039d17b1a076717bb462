@@ -51,6 +51,24 @@
       "message": "The webgl crash is here. I believe it\u0027s the assertion in that function that\u0027s failing. From the looks of the assertion, we must be getting here with a cubemap that\u0027s not complete.\n\nI can debug this tomorrow to get more information. In the meantime, perhaps you can take an educated guess based on the stack trace from the bot:\n\n```\nRetAddr               : Args to Child                                                           : Call Site\n00007ffc`b8a1a28d     : 00000000`000004b0 00007ffc`b961f230 00005a88`00826d20 000036fd`974c46f5 : libglesv2!gl::LogMessage::~LogMessage+0x1ce\n00007ffc`b8a1ae8e     : 00005a88`00826ae0 00007ffc`b87705c3 000036fd`974c4005 00000000`00000007 : libglesv2!gl::TextureState::getBaseLevelDesc+0x11d\n00007ffc`b876f979     : 00005a88`000bb1c8 00000000`00000000 000036fd`974c4395 00000000`00000007 : libglesv2!gl::TextureState::getEnabledLevelCount+0x4e\n00007ffc`b876c76f     : 00005a88`00b00010 00000000`00000000 00005a88`000bb1c8 00000000`00000000 : libglesv2!rx::TextureVk::ensureRenderableWithFormat+0x399\n00007ffc`b876d0e2     : 00000081`147fc290 00000081`147fc290 00000081`147fc474 00007ffc`b8a217cb : libglesv2!rx::TextureVk::ensureRenderableIfCopyTextureCannotTransfer+0xcf\n00007ffc`b8a1fb54     : 00000081`00000000 00000081`00000000 00000000`00000010 00007ffc`a0f7b1b0 : libglesv2!rx::TextureVk::copySubTexture+0xb2\n00007ffc`b892c9c9     : 00000000`00000000 00000000`00000007 00005a88`000bb100 00007ffc`b8b4158a : libglesv2!gl::Texture::copySubTexture+0x284\n00007ffc`b8649b6b     : 00000000`00000000 00008f41`c2879437 0000208c`00000000 00007ffc`a0f335d7 : libglesv2!gl::Context::copySubTexture+0x3c9\n```",
       "revId": "137c023f45e547f5955a039d17b1a076717bb462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f308fd0_5980d926",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-08-20T02:46:48Z",
+      "side": 1,
+      "message": "Sorry for the late reply.\n\nFrom a quick look, it seems there would be no reason to cause this issue. \nThis is because in `getMipmapMaxLevel()` on 624 line, we do the same thing `const ImageDesc \u0026baseImageDesc \u003d getImageDesc(getBaseImageTarget(), getEffectiveBaseLevel());` but it does not have the assertion. \n\nI will look into further and update more. Thank you for the detailed comment.",
+      "parentUuid": "c4ce1ebc_44e177f6",
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
