@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9568bdf5_428148b7",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T19:36:03Z",
+      "side": 1,
+      "message": "```suggestion\n        // If only 2 queues, Realtime uses queue of High priority\n```",
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
