@@ -16,6 +16,24 @@
       "message": "This change is fine, but I commented on the previous change with a potential bug.",
       "revId": "27834184a108ab8519e544fe04abb137778d3d88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89c334f_17431656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-20T18:58:09Z",
+      "side": 1,
+      "message": "Added test.",
+      "parentUuid": "1b30eef9_a7fb4f42",
+      "revId": "27834184a108ab8519e544fe04abb137778d3d88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
