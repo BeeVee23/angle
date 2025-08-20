@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fa338e6_058ca6f9",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-20T16:50:15Z",
+      "side": 1,
+      "message": "If `setDefaultUniformBlock()` is never used to reset the parameter, the input arg could also be removed.",
+      "parentUuid": "3b7b9758_4d99db81",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cad8662_b4f71b95",
         "filename": "src/compiler/translator/tree_ops/RewriteAtomicCounters.cpp",
         "patchSetId": 8
@@ -71,6 +95,29 @@
       "writtenOn": "2025-08-20T16:13:23Z",
       "side": 1,
       "message": "ditto",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190f5b07_e6906c46",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-20T16:50:15Z",
+      "side": 1,
+      "message": "nit: `const uint32_t`? (if possible)",
+      "range": {
+        "startLine": 75,
+        "startChar": 47,
+        "endLine": 75,
+        "endChar": 55
+      },
       "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
