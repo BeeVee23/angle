@@ -69,6 +69,87 @@
       "parentUuid": "c4ce1ebc_44e177f6",
       "revId": "137c023f45e547f5955a039d17b1a076717bb462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98df3187_d57cc829",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T17:49:30Z",
+      "side": 1,
+      "message": "```suggestion\n    GLuint maxLevel        \u003d getMipmapMaxLevel();\n```",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 625,
+        "endChar": 60
+      },
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efccc3a_292ba808",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T17:49:30Z",
+      "side": 1,
+      "message": "I don\u0027t hit this assertion failure on Linux/AMD, weird. `getMipmapMaxLevel` calls `getImageDesc` which by itself does not have that assertion.\n\nThat said, we can avoid this call by doing something similar to what `expectedSize` is doing. Let me add some suggestions.",
+      "parentUuid": "3f308fd0_5980d926",
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9755cf57_6fbcc92c",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T17:49:30Z",
+      "side": 1,
+      "message": "```suggestion\n    // Note: for cube textures, we only check the first face.\n    TextureTarget target     \u003d TextureTypeToTarget(mType, 0);\n    const Format \u0026expectedFormat \u003d mImageDescs[GetImageDescIndex(target, baseLevel)].format;\n\n    // The mip chain will have either one or more sequential levels, or max levels,\n    // but not a sparse one.\n    Optional\u003cExtents\u003e expectedSize;\n    for (size_t enabledLevel \u003d baseLevel; enabledLevel \u003c\u003d maxLevel; ++enabledLevel, ++levelCount)\n    {\n```",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 65
+      },
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ea7871_e82d32de",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T17:49:30Z",
+      "side": 1,
+      "message": "```suggestion\n        if (!Format::SameSized(expectedFormat, levelFormat))\n```",
+      "revId": "137c023f45e547f5955a039d17b1a076717bb462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
