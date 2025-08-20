@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f642f09_781c45e9",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-20T21:11:15Z",
+      "side": 1,
+      "message": "Should this be `\u003c (3, 1)`?",
+      "range": {
+        "startLine": 529,
+        "startChar": 63,
+        "endLine": 529,
+        "endChar": 90
+      },
+      "revId": "263f8983d90fbd987d20952f39eefc8c0513e13c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
