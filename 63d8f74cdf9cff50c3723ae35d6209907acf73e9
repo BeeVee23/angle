@@ -34,6 +34,24 @@
       "parentUuid": "9ef09dc4_d35b05bd",
       "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0fa87d_c36a74ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T16:16:32Z",
+      "side": 1,
+      "message": "I suspect that means this part of the change is a no-op. You can try turning the `if (inactive) remove()` bit to `ASSERT(active)` and see if anything fails.\n\nFor SPIR-V, we run this transformation that removes inactive interface variables from the AST altogether: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/tree_ops/RemoveInactiveInterfaceVariables.cpp",
+      "parentUuid": "d3dd246b_e6a3ec53",
+      "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
