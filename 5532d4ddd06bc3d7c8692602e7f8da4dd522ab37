@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9913c8_9db41bf9",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-20T21:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b4783f_754ed9dc",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 87
+      },
+      "revId": "5532d4ddd06bc3d7c8692602e7f8da4dd522ab37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f445150_a60e6baa",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Hmm yeah I initially chose to skip it \u0027cause for sub image copies I\u0027ll need to restage the state of the current texture instead of just resetting it, but I think for now it makes more sense to call `resetImage`.\n\nI can get rid of this bool entirely and instead rely on whether the image is already initialized. Long term it still won\u0027t quite work when CopySubImage redefines a texture, I think I\u0027ll want a new helper for redefineLevel that CopySubImage uses but that can go in a later CL.",
       "parentUuid": "5f445150_a60e6baa",
+      "range": {
+        "startLine": 685,
+        "startChar": 0,
+        "endLine": 688,
+        "endChar": 17
+      },
+      "revId": "5532d4ddd06bc3d7c8692602e7f8da4dd522ab37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d958ae58_17ae82fb",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-20T21:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ec2254_3639f836",
       "range": {
         "startLine": 685,
         "startChar": 0,

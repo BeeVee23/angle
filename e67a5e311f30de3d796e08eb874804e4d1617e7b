@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a14cca_47069d05",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-20T21:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a680e0f4_31cbaed1",
+      "range": {
+        "startLine": 189,
+        "startChar": 50,
+        "endLine": 189,
+        "endChar": 66
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f992d99f_bd696170",
@@ -436,6 +460,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7da104_7852b3f3",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-20T21:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78becfb0_399148a0",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 5
+      },
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1ae49a_f9a19ce9",
@@ -467,6 +515,24 @@
       "side": 1,
       "message": "Ah, Geoff suggested this change after I mentioned that because the test resizes a texture, it will actually take more work to implement that for webgpu \u0027cause we have to make a new webgpu texture if a texture is resized or the mip levels are changed.\n\nI reverted this test and just added a test that doesn\u0027t resize the texture, I\u0027m just having an RGBAToRGBA test use this new method now, but if it looks good to you I\u0027ll add more tests.",
       "parentUuid": "be1ae49a_f9a19ce9",
+      "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c01d124_2bb5f18f",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-20T21:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b773906_c90c56f9",
       "revId": "e67a5e311f30de3d796e08eb874804e4d1617e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
