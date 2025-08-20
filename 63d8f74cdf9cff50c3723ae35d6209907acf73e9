@@ -52,6 +52,24 @@
       "parentUuid": "d3dd246b_e6a3ec53",
       "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02746784_41d29c9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-20T18:57:45Z",
+      "side": 1,
+      "message": "Ohhhh I didn\u0027t know that existed. So far I\u0027ve just accounted for inactive variables. If they give me more trouble I\u0027ll just enable this option.\n\nYes so this commit message is misleading, though technically correct, as it does remove inactive variables, there just won\u0027t be any in SPIR-V.",
+      "parentUuid": "bf0fa87d_c36a74ff",
+      "revId": "63d8f74cdf9cff50c3723ae35d6209907acf73e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
