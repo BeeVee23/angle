@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7b9758_4d99db81",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T16:13:23Z",
+      "side": 1,
+      "message": "No need to set to false, that\u0027s the default (you can probably just revert this hunk).\n\n```suggestion\n        TInterfaceBlock *interfaceBlock \u003d new TInterfaceBlock(\n            symbolTable, blockName, fieldList, layoutQualifier, SymbolType::AngleInternal);\n```",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cad8662_b4f71b95",
+        "filename": "src/compiler/translator/tree_ops/RewriteAtomicCounters.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T16:13:23Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05550dc_29acd256",
+        "filename": "src/compiler/translator/tree_util/DriverUniform.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T16:13:23Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398c0ad2_4a1f2723",
+        "filename": "src/compiler/translator/tree_util/DriverUniform.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T16:13:23Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
