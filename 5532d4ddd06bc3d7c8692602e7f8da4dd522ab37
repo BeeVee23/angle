@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b4783f_754ed9dc",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-20T20:03:57Z",
+      "side": 1,
+      "message": "Based on the chat in our weekly: Let\u0027s keep the `initializeImageImpl` call but add a TODO to remove it and handle the path where the destination image is not initialized yet.",
+      "parentUuid": "a67c93c1_9d0e91eb",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 87
+      },
+      "revId": "5532d4ddd06bc3d7c8692602e7f8da4dd522ab37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f445150_a60e6baa",
         "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
         "patchSetId": 6
