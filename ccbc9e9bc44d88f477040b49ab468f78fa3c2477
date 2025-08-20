@@ -16,6 +16,24 @@
       "message": "When you reland, please add ios-angle-try-intel to the list of bots to test with.\nCan also use this footer in commit message:\nCq-Include-Trybots: luci.chromium.try:ios-angle-try-intel",
       "revId": "ccbc9e9bc44d88f477040b49ab468f78fa3c2477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95547cd4_045614c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-20T17:56:36Z",
+      "side": 1,
+      "message": "Also, reland instructions here: https://chromium.googlesource.com/angle/angle/+/main/doc/ContributingCode.md#relanding-a-reverted-cl (mainly that PS#1 should be the exact change relanded, so diff with PS1 can tell us what\u0027s changed in reland).\n\nI wonder since Key and KeyType are both hitting some system name, maybe the right thing to do is to wrap these in a namespace?",
+      "parentUuid": "4b780dc3_f24f12eb",
+      "revId": "ccbc9e9bc44d88f477040b49ab468f78fa3c2477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
