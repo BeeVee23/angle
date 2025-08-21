@@ -4243,14 +4243,14 @@ const char *ValidateDrawStates(const Context *context, GLenum *outErrorCode)
             return kInvalidBlendStateForYUV;
         }
     }
-    else
-    {
-        if (ANGLE_UNLIKELY(framebuffer->hasExternalTextureAttachment()))
-        {
-            // It is an error to render into an external texture that is not YUV.
-            return kExternalTextureAttachmentNotYUV;
-        }
-    }
+    // else
+    //{
+    //     if (ANGLE_UNLIKELY(framebuffer->hasExternalTextureAttachment()))
+    //     {
+    //         // It is an error to render into an external texture that is not YUV.
+    //         return kExternalTextureAttachmentNotYUV;
+    //     }
+    // }
 
     // Advanced blend equation can only be enabled for a single render target.
     const BlendStateExt &blendStateExt = state.getBlendStateExt();
