@@ -4,6 +4,10 @@
 // found in the LICENSE file.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 // system_utils_linux.cpp: Implementation of OS-specific functions for Linux
 
 #include "common/debug.h"
