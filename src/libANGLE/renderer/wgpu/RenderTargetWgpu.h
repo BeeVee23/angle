@@ -41,6 +41,7 @@ class RenderTargetWgpu final : public FramebufferAttachmentRenderTarget
                                           uint32_t deferredClearIndex);
 
     webgpu::TextureViewHandle getTextureView() { return mTextureView; }
+    gl::Extents getExtents() const;
     webgpu::ImageHelper *getImage() { return mImage; }
     webgpu::LevelIndex getLevelIndex() const { return mLevelIndex; }
     uint32_t getLayer() const { return mLayerIndex; }

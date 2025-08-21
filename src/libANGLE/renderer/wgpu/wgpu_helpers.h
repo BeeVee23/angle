@@ -160,6 +160,15 @@ class ImageHelper : public angle::Subject
                             uint32_t sourceLayer,
                             const gl::Box &sourceBox);
 
+    ImageHelper::copyImageCpuReadback(const gl::Context *context,
+                                      const gl::ImageIndex &index,
+                                      const gl::Rectangle &sourceArea,
+                                      const gl::Offset &dstOffset,
+                                      const gl::Extents &dstExtent,
+                                      const gl::InternalFormat &formatInfo,
+                                      ImageHelper *srcImage,
+                                      const gl::Extents &srcExtents);
+
     static angle::Result getReadPixelsParams(rx::ContextWgpu *contextWgpu,
                                              const gl::PixelPackState &packState,
                                              gl::Buffer *packBuffer,
@@ -201,6 +210,7 @@ class ImageHelper : public angle::Subject
     uint32_t getLevelCount() const { return mTextureDescriptor.mipLevelCount; }
     WGPUExtent3D getSize() const { return mTextureDescriptor.size; }
     WGPUExtent3D getLevelSize(LevelIndex wgpuLevel) const;
+    gl::Extents getLevelExtents2D(LevelIndex wgpuLevel) const;
     uint32_t getSamples() const { return mTextureDescriptor.sampleCount; }
     WGPUTextureUsage getUsage() const { return mTextureDescriptor.usage; }
     bool isInitialized() const { return mInitialized; }
