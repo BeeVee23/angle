@@ -2006,6 +2006,13 @@
                 "transform lowp and mediump float uniforms into 16 bits"
             ],
             "issue": "http://anglebug.com/405795981"
+        },
+        {
+            "name": "force_refresh_image_view_for_external_yuv_format",
+            "category": "AppWorkarounds",
+            "description": [
+                "Force refresh vulkan image views for external texture objects with external yuv formats"
+            ]
         }
     ]
 }

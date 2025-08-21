@@ -193,6 +193,7 @@ enum class Feature
     ForceNearestMipFiltering,
     ForceNonCSBaseMipmapGeneration,
     ForcePassthroughShaders,
+    ForceRefreshImageViewForExternalYuvFormat,
     ForceRobustResourceInit,
     ForceSampleUsageForAhbBackedImages,
     ForceSubmitImmutableTextureUpdates,
