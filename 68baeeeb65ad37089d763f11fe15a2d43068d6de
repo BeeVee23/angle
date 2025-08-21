@@ -16,6 +16,24 @@
       "message": "FWIW, for the sake of the reset of the code, you can keep the `DeclareInterfaceBlock` helper, which creates the interface blocks and calls `DeclareInterfaceBlockVariable`.",
       "revId": "68baeeeb65ad37089d763f11fe15a2d43068d6de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9564d7_71b32e1a",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-21T17:41:21Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "23b30d60_4c597b39",
+      "revId": "68baeeeb65ad37089d763f11fe15a2d43068d6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

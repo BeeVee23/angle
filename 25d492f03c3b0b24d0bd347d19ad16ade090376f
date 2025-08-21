@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "755d1cac_a807ba6a",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-21T17:41:21Z",
+      "side": 1,
+      "message": "\u003e If setDefaultUniformBlock() is never used to reset the parameter, the input arg could also be removed.\n\nDone.\n\n\u003e No need to set to false, that\u0027s the default (you can probably just revert this hunk).\n\nI added back the `DeclareInterfaceBlock()` helper, to address another comment. Now that I need a way to pass if the interface block is \"defaultUniform\", I added a boolean parameter to `DeclareInterfaceBlock()` function. In GatherDefaultUniforms, I am calling `DeclareInterfaceBlock(true)`. In all other caller places, I am calling `DeclareInterfaceBlock(false)`.",
+      "parentUuid": "4fa338e6_058ca6f9",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cad8662_b4f71b95",
@@ -61,6 +85,24 @@
       "writtenOn": "2025-08-20T16:13:23Z",
       "side": 1,
       "message": "ditto",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa791304_6d723d41",
+        "filename": "src/compiler/translator/tree_ops/RewriteAtomicCounters.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-21T17:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cad8662_b4f71b95",
       "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f352a8_e59848f6",
+        "filename": "src/compiler/translator/tree_util/DriverUniform.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-21T17:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05550dc_29acd256",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398c0ad2_4a1f2723",
@@ -99,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20cd908_7553973d",
+        "filename": "src/compiler/translator/tree_util/DriverUniform.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-21T17:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398c0ad2_4a1f2723",
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "190f5b07_e6906c46",
@@ -112,6 +190,30 @@
       "writtenOn": "2025-08-20T16:50:15Z",
       "side": 1,
       "message": "nit: `const uint32_t`? (if possible)",
+      "range": {
+        "startLine": 75,
+        "startChar": 47,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "25d492f03c3b0b24d0bd347d19ad16ade090376f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bff9c0f_7f580bbb",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-21T17:41:21Z",
+      "side": 1,
+      "message": "Done. Added const qualifier in the function definition https://chromium-review.googlesource.com/c/angle/angle/+/6852398/8..9/src/compiler/translator/tree_util/IntermNode_util.cpp#318, as per best practice go/totw/109#rules-of-thumb",
+      "parentUuid": "190f5b07_e6906c46",
       "range": {
         "startLine": 75,
         "startChar": 47,
