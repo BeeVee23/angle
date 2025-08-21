@@ -30,6 +30,7 @@ class MixedTypeMathExprTraverser : public TIntermTraverser
         : TIntermTraverser(true, false, false, symbolTable)
     {}
 
+    bool visitUnary(Visit vist, TIntermUnary *unaryNode) override;
     bool visitBinary(Visit visit, TIntermBinary *node) override;
 
     bool update(TCompiler *compiler, TIntermBlock *root);
@@ -76,7 +77,7 @@ class MixedTypeMathExprTraverser : public TIntermTraverser
     // This guarantees that `scalar` is added as a child of the returned node, so
     // queueReplacementWithParent() can use BECOMES_CHILD and it will automatically be traversed by
     // this traverser.
-    TIntermNode *convertScalarToNonScalar(const TType &nonScalarType, TIntermTyped *scalar)
+    TIntermTyped *convertScalarToNonScalar(const TType &nonScalarType, TIntermTyped *scalar)
     {
         ASSERT(!nonScalarType.isScalar());
         ASSERT(scalar->isScalar());
@@ -136,6 +137,91 @@ bool IsMixedTypeOkayInWgsl(const TType &nonScalarType, TOperator op)
     }
 
     return false;
+}
+
+bool MixedTypeMathExprTraverser::visitUnary(Visit vist, TIntermUnary *unaryNode)
+{
+    // TODO XXX possibly here, switch increments and decrements into += 1.
+
+    // case EOpNegative:
+    // case EOpPositive:
+    // case EOpBitwiseNot:
+
+    // TODO XXX what do i do with
+    // -(-(x)). Do I want BECOMES_CHILD or IS_DROPPED.
+    // previsit to first:
+    // replacements = (parent = block, original = first - (with operand as direct child),
+    // replacement = func call (with operand as direct child)) Then previsit to second -:
+    // replacements += (parent = first - (with operand as direct child), original = second - (with x
+    // operand as direct child), replacement = second func call (with x operand as direct child))
+    //
+    // Looping through replacements:
+    // After first:
+    // -(-(x)) -> negate(-(x))
+    // which is a func call with operand as direct child.
+    // Then looking at second replacement: the first - is gone. So the original node IS dropped. But
+    // if we fix up parents with IS_DROPPED: we change the second replacement into (parent = func
+    // call (with operand as direct child) (first replacement), original = second - (with x operand
+    // as direct child), replacement = second func call (with x operand as direct child)) This
+    // works, but ONLY because the direct child still exists. Otherwise we could not continue to
+    // recurse. Sort of strange.
+
+    // TODO XXX do I really want this here? I will need to write separate functions that yield
+    // values and I will probably do that in the WGSL generator. I suppose it shouldn't have to
+    // handle increments/decrements specifically, especially since WGSL doesn't support them on
+    // matrices or vectors. However, if I move all of the functionality of the AST traverser into
+    // the WGSL generator.... E.g. any mixed type arithmetic can be handled by wrapping the correct
+    // operand in a constructor or a generated WGSL functions. And then increments can be handled
+    // with a similar generated WGSL thing. I might leave this as a TODO to convert this AST
+    // traverser into a WGSL-generator thing. But for now this is probably useful.
+    switch (unaryNode->getOp())
+    {
+
+        case EOpPostIncrement:
+        case EOpPostDecrement:
+        case EOpPreIncrement:
+        case EOpPreDecrement:
+        {
+            const TType &operandType = unaryNode->getOperand()->getType();
+
+            // TODO XXX maybe just rewrite all increments/decrements as += 1 so I don't need to
+            // generate functions for ++ as an expression.
+            if (operandType.isScalar())
+            {
+                // Works in WGSL.
+                break;
+            }
+
+            TType componentType = operandType;
+            componentType.toComponentType();
+
+            if (getParentNode()->getAsBlock() != getParentBlock())
+            {
+                // WGSL does not allow increments/decrements as expressions, nor does it allow
+                // assignment modifiers (+=, etc.) as expressions. So in a pre-pass,
+                // increments/decrements should be pulled into their own statement.
+                // TODO XXX(comment): switch this to UNREACHABLE(); or perhaps just let the WGSL
+                // generator handle this.
+                UNIMPLEMENTED();
+                return false;
+            }
+
+            TIntermTyped *one = convertScalarToNonScalar(operandType, CreateOneNode(componentType));
+
+            bool isIncrement =
+                unaryNode->getOp() == EOpPostIncrement || unaryNode->getOp() == EOpPreIncrement;
+            TIntermBinary *newBinNode = new TIntermBinary(isIncrement ? EOpAddAssign : EOpSubAssign,
+                                                          unaryNode->getOperand(), one);
+
+            // Replace this unaryNode with a binary node that does something similar.
+            queueReplacement(newBinNode, OriginalNode::IS_DROPPED);
+        }
+        break;
+
+        default:
+            break;
+    }
+    return true;
 }
 
 bool MixedTypeMathExprTraverser::visitBinary(Visit visit, TIntermBinary *binNode)

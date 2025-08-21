@@ -24,6 +24,7 @@ TIntermFunctionDefinition *CreateInternalFunctionDefinitionNode(const TFunction 
                                                                 TIntermBlock *functionBody);
 
 TIntermTyped *CreateZeroNode(const TType &type);
+TIntermTyped *CreateOneNode(const TType &type);
 TIntermConstantUnion *CreateFloatNode(float value, TPrecision precision);
 TIntermConstantUnion *CreateVecNode(const float values[],
                                     unsigned int vecSize,
