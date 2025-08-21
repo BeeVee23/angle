@@ -1,3 +1,7 @@
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma allow_unsafe_buffers
+#endif
+
 #include "angle_trace_gl.h"
 #include "CapturedTest_ActiveTextures_ES3_Vulkan.h"
 
