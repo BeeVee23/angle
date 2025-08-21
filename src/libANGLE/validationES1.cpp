@@ -4,6 +4,10 @@
 // found in the LICENSE file.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma	allow_unsafe_buffers
+#endif
+
 // validationES1.cpp: Validation functions for OpenGL ES 1.0 entry point parameters
 
 #include "libANGLE/validationES1_autogen.h"

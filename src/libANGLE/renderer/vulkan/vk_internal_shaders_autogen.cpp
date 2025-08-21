@@ -8,6 +8,10 @@
 // vk_internal_shaders_autogen.cpp:
 //   Pre-generated shader library for the ANGLE Vulkan back-end.
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma	allow_unsafe_buffers
+#endif
+
 #include "libANGLE/renderer/vulkan/vk_internal_shaders_autogen.h"
 
 #define USE_SYSTEM_ZLIB

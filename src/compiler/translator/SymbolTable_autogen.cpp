@@ -9,6 +9,10 @@
 // SymbolTable_autogen.cpp:
 //   Compile-time initialized built-ins.
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma	allow_unsafe_buffers
+#endif
+
 #include "compiler/translator/SymbolTable.h"
 
 #include "angle_gl.h"

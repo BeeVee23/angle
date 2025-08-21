@@ -10,6 +10,10 @@
 //   Mapping from a string entry point name to function address.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#pragma	allow_unsafe_libc_calls
+#endif
+
 #include "libANGLE/Thread.h"
 #include "libGLESv2/entry_points_egl_autogen.h"
 #include "libGLESv2/entry_points_egl_ext_autogen.h"
