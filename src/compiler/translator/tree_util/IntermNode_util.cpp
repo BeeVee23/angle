@@ -131,6 +131,77 @@ TIntermTyped *CreateZeroNode(const TType &type)
     return TIntermAggregate::CreateConstructor(constType, &arguments);
 }
 
+TIntermTyped *CreateOneNode(const TType &type)
+{
+    TType constType(type);
+    constType.setQualifier(EvqConst);
+
+    // Make sure as a constructor, the type does not inherit qualifiers that are otherwise specified
+    // on interface blocks and varyings.
+    constType.setInvariant(false);
+    constType.setPrecise(false);
+    constType.setInterpolant(false);
+    constType.setMemoryQualifier(TMemoryQualifier::Create());
+    constType.setLayoutQualifier(TLayoutQualifier::Create());
+    constType.setInterfaceBlock(nullptr);
+
+    if (!type.isArray() && type.getBasicType() != EbtStruct)
+    {
+        size_t size       = constType.getObjectSize();
+        TConstantUnion *u = new TConstantUnion[size];
+        for (size_t i = 0; i < size; ++i)
+        {
+            switch (type.getBasicType())
+            {
+                case EbtFloat:
+                    u[i].setFConst(1.0f);
+                    break;
+                case EbtInt:
+                    u[i].setIConst(1);
+                    break;
+                case EbtUInt:
+                    u[i].setUConst(1u);
+                    break;
+                case EbtBool:
+                    u[i].setBConst(true);
+                    break;
+                default:
+                    UNREACHABLE();
+                    break;
+            }
+        }
+
+        TIntermConstantUnion *node = new TIntermConstantUnion(u, constType);
+        return node;
+    }
+
+    TIntermSequence arguments;
+
+    if (type.isArray())
+    {
+        TType elementType(type);
+        elementType.toArrayElementType();
+
+        size_t arraySize = type.getOutermostArraySize();
+        for (size_t i = 0; i < arraySize; ++i)
+        {
+            arguments.push_back(CreateOneNode(elementType));
+        }
+    }
+    else
+    {
+        ASSERT(type.getBasicType() == EbtStruct);
+
+        const TStructure *structure = type.getStruct();
+        for (const auto &field : structure->fields())
+        {
+            arguments.push_back(CreateOneNode(*field->type()));
+        }
+    }
+
+    return TIntermAggregate::CreateConstructor(constType, &arguments);
+}
+
 TIntermConstantUnion *CreateFloatNode(float value, TPrecision precision)
 {
     TConstantUnion *u = new TConstantUnion[1];
