@@ -1,3 +1,7 @@
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 //
 // Copyright 2016 The ANGLE Project Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
@@ -5,6 +9,14 @@
 //
 
 // Color.h : Defines the Color type used throughout the ANGLE libraries
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
 
 #ifndef COMMON_COLOR_H_
 #define COMMON_COLOR_H_
