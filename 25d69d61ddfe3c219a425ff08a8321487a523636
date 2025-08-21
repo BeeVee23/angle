@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cd9564_0493ac20",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-08-21T06:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9568bdf5_428148b7",
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ea863a_722a51ca",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-20T19:39:42Z",
       "side": 1,
       "message": "Query depends on base feature:\n\n```suggestion\n    if (mFeatures.supportsGlobalPriorityQuery.enabled)\n```",
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aeca900_34587ee1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4303,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-08-21T06:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ea863a_722a51ca",
       "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0946dfab_384746c1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4315,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-08-21T06:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2439970_0a307f84",
+      "range": {
+        "startLine": 4313,
+        "startChar": 0,
+        "endLine": 4315,
+        "endChar": 56
+      },
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdba74ee_1f355a52",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-08-20T19:39:42Z",
       "side": 1,
       "message": "```suggestion\n            queueFamilyProperties2[i] \u003d {};\n            queueFamilyProperties2[i].sType   \u003d VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2;\n            vk::AddToPNextChain(\u0026queueFamilyProperties2[i], \u0026globalPriorityProperties[i]);\n```",
+      "range": {
+        "startLine": 4316,
+        "startChar": 0,
+        "endLine": 4317,
+        "endChar": 77
+      },
+      "revId": "25d69d61ddfe3c219a425ff08a8321487a523636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b796a49c_98e2889a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-08-21T06:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdba74ee_1f355a52",
       "range": {
         "startLine": 4316,
         "startChar": 0,
