@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35eba9b_a924d51b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3401,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-21T13:48:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45eb94d0_78d9ccc8",
+      "range": {
+        "startLine": 3401,
+        "startChar": 23,
+        "endLine": 3401,
+        "endChar": 68
+      },
+      "revId": "f52184f0516a3b459542e1177e1eafc489b07d4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13dd27b9_f00064c6",
