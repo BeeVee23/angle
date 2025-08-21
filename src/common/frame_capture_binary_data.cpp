@@ -2,7 +2,11 @@
 // Copyright 2025 The ANGLE Project Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-//
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 // frame_capture_binary_data.cpp:
 //   Common code for the ANGLE trace replay large trace binary data definition.
 //
