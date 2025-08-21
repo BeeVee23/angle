@@ -1544,6 +1544,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo forceRefreshImageViewForExternalYuvFormat = {
+        "forceRefreshImageViewForExternalYuvFormat",
+        FeatureCategory::VulkanAppWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;

@@ -2030,6 +2030,14 @@
                 "VkDevice supports VK_EXT_global_priority_query"
             ],
             "issue": "https://anglebug.com/397474813"
+        },
+        {
+            "name": "force_refresh_image_view_for_external_yuv_format",
+            "category": "AppWorkarounds",
+            "description": [
+                "Force refresh vulkan image views for external texture objects with external yuv formats"
+            ],
+            "issue": "b/440376869"
         }
     ]
 }
