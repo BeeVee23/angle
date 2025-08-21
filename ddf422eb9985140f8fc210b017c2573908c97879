@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9326b492_29542f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-21T17:59:56Z",
+      "side": 1,
+      "message": "Shabi or Geoff, PTAL.\nPretty massive roll, covers at least a week.\nMost interesting view:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6870430/2..5",
+      "revId": "ddf422eb9985140f8fc210b017c2573908c97879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
