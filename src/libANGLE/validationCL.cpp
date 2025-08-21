@@ -6,6 +6,11 @@
 // validationCL.cpp: Validation functions for generic CL entry point parameters
 // based on the OpenCL Specification V3.0.7, see https://www.khronos.org/registry/OpenCL/
 // Each used CL error code is preceeded by a citation of the relevant rule in the spec.
+//
+
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
 
 #include "libANGLE/cl_utils.h"
 #include "libANGLE/validationCL_autogen.h"
@@ -4006,6 +4011,29 @@ cl_int ValidateCreateImageWithProperties(cl_context context,
         return CL_INVALID_PROPERTY;
     }
 
+    return CL_SUCCESS;
+}
+
+// cl_khr_external_memory
+cl_int ValidateEnqueueAcquireExternalMemObjectsKHR(cl_command_queue command_queue,
+                                                   cl_uint num_mem_objects,
+                                                   const cl_mem *mem_objects,
+                                                   cl_uint num_events_in_wait_list,
+                                                   const cl_event *event_wait_list,
+                                                   const cl_event *event)
+{
+    UNIMPLEMENTED();
+    return CL_SUCCESS;
+}
+
+cl_int ValidateEnqueueReleaseExternalMemObjectsKHR(cl_command_queue command_queue,
+                                                   cl_uint num_mem_objects,
+                                                   const cl_mem *mem_objects,
+                                                   cl_uint num_events_in_wait_list,
+                                                   const cl_event *event_wait_list,
+                                                   const cl_event *event)
+{
+    UNIMPLEMENTED();
     return CL_SUCCESS;
 }
 

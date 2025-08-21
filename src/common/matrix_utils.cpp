@@ -4,6 +4,10 @@
 // found in the LICENSE file.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 // matrix_utils.cpp: Contains implementations for Mat4 methods.
 
 #include "common/matrix_utils.h"
