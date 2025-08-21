@@ -7,6 +7,10 @@
 //    Implements the class methods for ContextWgpu.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_libc_calls
+#endif
+
 #include "libANGLE/renderer/wgpu/ContextWgpu.h"
 
 #include "common/PackedEnums.h"
@@ -63,6 +67,8 @@ constexpr angle::PackedEnumMap<webgpu::RenderPassClosureReason, const char *>
          "Render pass closed for line loop emulation"},
         {webgpu::RenderPassClosureReason::CopyBufferToTexture,
          "Render pass closed to update texture"},
+        {webgpu::RenderPassClosureReason::CopyTextureToTexture,
+         "Render pass closed to copy texture"},
     }};
 
 }  // namespace
