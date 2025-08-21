@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28d379a_19953501",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-21T14:20:27Z",
+      "side": 1,
+      "message": "nit: Comment on the magic number. Did I find the Vulkan limit correctly? Is it `maxDrawIndexedIndexValue`?\n\n```suggestion\n    // The Vulkan limit maxDrawIndexedIndexValue has a minimum required value of 2^32-1.\n    // OpenGL ES 3.2 requires a minimum value of 2^24-1 for GL_MAX_ELEMENT_INDEX.\n    // 2^30-1 is chosen as an arbitrary value larger than the minimum requirement, but\n    // avoiding integer limits and overflows in math.\n    mNativeCaps.maxElementIndex \u003d (1 \u003c\u003c 30) - 1;\n```",
+      "revId": "1fed09812d0aec74cc60c9c95873ec055b243819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f876b9_cb0e3d97",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-21T14:20:27Z",
+      "side": 1,
+      "message": "While you\u0027re at it, please remove this old link. I believe it was there to say that max element index meets the minimum requirements in Vulkan.",
+      "revId": "1fed09812d0aec74cc60c9c95873ec055b243819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
