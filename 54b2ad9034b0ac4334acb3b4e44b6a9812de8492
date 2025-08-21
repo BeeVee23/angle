@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65c3302_4f08fd55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-21T18:10:47Z",
+      "side": 1,
+      "message": "Hello,\nPlease note that re-enabling `fragmentShadingRateEXT` (temporarily disabled in [this change](https://chromium-review.googlesource.com/c/angle/angle/+/6820702)) at this time would cause the 4 `KHR-GLESEXT` test failures from before (mentioned in the expectation file in [this change](https://chromium-review.googlesource.com/c/angle/angle/+/6821642)); unless the underlying issue has already been resolved?",
+      "revId": "54b2ad9034b0ac4334acb3b4e44b6a9812de8492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
