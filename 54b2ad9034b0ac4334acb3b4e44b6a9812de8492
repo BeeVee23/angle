@@ -16,6 +16,29 @@
       "message": "Hello,\nPlease note that re-enabling `fragmentShadingRateEXT` (temporarily disabled in [this change](https://chromium-review.googlesource.com/c/angle/angle/+/6820702)) at this time would cause the 4 `KHR-GLESEXT` test failures from before (mentioned in the expectation file in [this change](https://chromium-review.googlesource.com/c/angle/angle/+/6821642)); unless the underlying issue has already been resolved?",
       "revId": "54b2ad9034b0ac4334acb3b4e44b6a9812de8492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a236c1_bb5e363d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3374,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-21T18:57:13Z",
+      "side": 1,
+      "message": "`const std::array\u003cgl::CombinerOp, 2\u003e \u0026combinerOps \u003d`",
+      "range": {
+        "startLine": 3374,
+        "startChar": 4,
+        "endLine": 3374,
+        "endChar": 46
+      },
+      "revId": "54b2ad9034b0ac4334acb3b4e44b6a9812de8492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
