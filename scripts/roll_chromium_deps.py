@@ -61,6 +61,7 @@ ANGLE_CHROMIUM_DEPS = [
     'third_party/depot_tools',
     'third_party/flatbuffers/src',
     'third_party/fuchsia-sdk/sdk',
+    'third_party/googletest/src',
     'third_party/ijar',
     'third_party/jdk',
     'third_party/jdk/extras',
