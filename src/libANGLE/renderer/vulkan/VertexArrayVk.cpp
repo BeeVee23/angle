@@ -765,11 +765,12 @@ gl::VertexArray::DirtyBits VertexArrayVk::checkBufferForDirtyBits(
         {
             const gl::Buffer *bufferGL    = getVertexArrayBuffer(bindingIndex);
             vk::BufferSerial bufferSerial = vk::GetImpl(bufferGL)->getBufferSerial();
-            for (size_t attribIndex : bindings[bindingIndex].getBoundAttributesMask())
+            gl::AttributesMask enabledAttributeMask =
+                bindings[bindingIndex].getBoundAttributesMask() & mState.getEnabledAttributesMask();
+            for (size_t attribIndex : enabledAttributeMask)
             {
-                if (attribs[attribIndex].enabled &&
-                    (!bufferSerial.valid() ||
-                     bufferSerial != mCurrentArrayBufferSerial[attribIndex]))
+                ASSERT(attribs[attribIndex].enabled);
+                if (!bufferSerial.valid() || bufferSerial != mCurrentArrayBufferSerial[attribIndex])
                 {
                     dirtyBits.set(gl::VertexArray::DIRTY_BIT_BINDING_0 + bindingIndex);
                     break;
@@ -837,26 +838,28 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
 
 // Since BINDING already implies DATA and ATTRIB change, we remove these here to avoid redundant
 // processing.
-#define ANGLE_VERTEX_DIRTY_BINDING_FUNC(INDEX)                                          \
-    case gl::VertexArray::DIRTY_BIT_BINDING_0 + INDEX:                                  \
-    {                                                                                   \
-        gl::VertexArray::DirtyBindingBits dirtyBindingBitsRequirePipelineUpdate =       \
-            (*bindingBits)[INDEX] & mBindingDirtyBitsRequiresPipelineUpdate;            \
-                                                                                        \
-        for (size_t attribIndex : bindings[INDEX].getBoundAttributesMask())             \
-        {                                                                               \
-            gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =    \
-                (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;    \
-            const bool bufferOnly = dirtyBindingBitsRequirePipelineUpdate.none() &&     \
-                                    dirtyAttribBitsRequiresPipelineUpdate.none();       \
-            ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[attribIndex], bindings[INDEX], \
-                                      attribIndex, bufferOnly));                        \
-            iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0 + attribIndex); \
-            iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_ATTRIB_0 + attribIndex);      \
-            (*attribBits)[attribIndex].reset();                                         \
-        }                                                                               \
-        (*bindingBits)[INDEX].reset();                                                  \
-        break;                                                                          \
+#define ANGLE_VERTEX_DIRTY_BINDING_FUNC(INDEX)                                            \
+    case gl::VertexArray::DIRTY_BIT_BINDING_0 + INDEX:                                    \
+    {                                                                                     \
+        gl::VertexArray::DirtyBindingBits dirtyBindingBitsRequirePipelineUpdate =         \
+            (*bindingBits)[INDEX] & mBindingDirtyBitsRequiresPipelineUpdate;              \
+        gl::AttributesMask enabledAttributeMask =                                         \
+            bindings[INDEX].getBoundAttributesMask() & mState.getEnabledAttributesMask(); \
+                                                                                          \
+        for (size_t attribIndex : enabledAttributeMask)                                   \
+        {                                                                                 \
+            gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =      \
+                (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;      \
+            const bool bufferOnly = dirtyBindingBitsRequirePipelineUpdate.none() &&       \
+                                    dirtyAttribBitsRequiresPipelineUpdate.none();         \
+            ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[attribIndex], bindings[INDEX],   \
+                                      attribIndex, bufferOnly));                          \
+            iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0 + attribIndex);   \
+            iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_ATTRIB_0 + attribIndex);        \
+            (*attribBits)[attribIndex].reset();                                           \
+        }                                                                                 \
+        (*bindingBits)[INDEX].reset();                                                    \
+        break;                                                                            \
     }
 
                 ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_BINDING_FUNC)
