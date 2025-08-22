@@ -180,6 +180,8 @@ void ShareGroupVk::onDestroy(const egl::Display *display)
     mMetaDescriptorPools[DescriptorSetIndex::ShaderResource].destroy(mRenderer);
 
     mFramebufferCache.destroy(mRenderer);
+    mSamplerCache.destroy(mRenderer);
+    mYuvConversionCache.destroy(mRenderer);
     resetPrevTexture();
 }
 
