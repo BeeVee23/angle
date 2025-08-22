@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9635bfc_45593abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-22T19:34:43Z",
+      "side": 1,
+      "message": "PTAL, I\u0027ve applied this in ag/35235296, and looks like the resulting Android.bp builds.",
+      "revId": "a12ca7c31c7f09927e2a2f02d0f7bf74b2f0e3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
