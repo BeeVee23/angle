@@ -765,11 +765,12 @@ gl::VertexArray::DirtyBits VertexArrayVk::checkBufferForDirtyBits(
         {
             const gl::Buffer *bufferGL    = getVertexArrayBuffer(bindingIndex);
             vk::BufferSerial bufferSerial = vk::GetImpl(bufferGL)->getBufferSerial();
-            for (size_t attribIndex : bindings[bindingIndex].getBoundAttributesMask())
+            gl::AttributesMask enabledAttributeMask =
+                bindings[bindingIndex].getBoundAttributesMask() & mState.getEnabledAttributesMask();
+            for (size_t attribIndex : enabledAttributeMask)
             {
-                if (attribs[attribIndex].enabled &&
-                    (!bufferSerial.valid() ||
-                     bufferSerial != mCurrentArrayBufferSerial[attribIndex]))
+                ASSERT(attribs[attribIndex].enabled);
+                if (!bufferSerial.valid() || bufferSerial != mCurrentArrayBufferSerial[attribIndex])
                 {
                     dirtyBits.set(gl::VertexArray::DIRTY_BIT_BINDING_0 + bindingIndex);
                     break;
@@ -793,89 +794,90 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
 
     const std::vector<gl::VertexAttribute> &attribs = mState.getVertexAttributes();
     const std::vector<gl::VertexBinding> &bindings  = mState.getVertexBindings();
+#if defined(ANGLE_ENABLE_ASSERTS)
+    mSyncedAttributesMask.reset();
+#endif
 
-    for (auto iter = dirtyBits.begin(), endIter = dirtyBits.end(); iter != endIter; ++iter)
+    // Split out dirtyBits into bindingBits and attributeBits
+    gl::BufferBindingMask bufferBindingDirtyBits(dirtyBits.bits() >>
+                                                 gl::VertexArray::DIRTY_BIT_BINDING_0);
+    gl::BufferBindingMask bufferDataDirtyBits(dirtyBits.bits() >>
+                                              gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0);
+    gl::AttributesMask attribDirtyBits(dirtyBits.bits() >> gl::VertexArray::DIRTY_BIT_ATTRIB_0);
+
+    // Tracks which attribute needs full update
+    gl::AttributesMask fullAttribUpdate;
+
+    // Fold DIRTY_BIT_BUFFER_DATA_n into DIRTY_BIT_BINDING_n, since we do not treat them
+    // differently other than bufferOnly bit.
+    bufferBindingDirtyBits |= bufferDataDirtyBits;
+    fullAttribUpdate |= bufferDataDirtyBits;
+
+    // Fold DIRTY_BIT_BINDING_n into DIRTY_BIT_ATTRIB_n
+    if (bufferBindingDirtyBits.any())
     {
-        size_t dirtyBit = *iter;
-        switch (dirtyBit)
+        for (size_t bindingIndex : bufferBindingDirtyBits)
         {
-            case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER:
-            case gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA:
+            attribDirtyBits |= bindings[bindingIndex].getBoundAttributesMask();
+
+            gl::VertexArray::DirtyBindingBits dirtyBindingBitsRequirePipelineUpdate =
+                (*bindingBits)[bindingIndex] & mBindingDirtyBitsRequiresPipelineUpdate;
+            if (dirtyBindingBitsRequirePipelineUpdate.any())
             {
-                gl::Buffer *bufferGL = getElementArrayBuffer();
-                if (bufferGL && bufferGL->getSize() > 0)
-                {
-                    // Note that just updating buffer data may still result in a new
-                    // vk::BufferHelper allocation.
-                    updateCurrentElementArrayBuffer();
-                }
-                else
-                {
-                    mCurrentElementArrayBuffer = nullptr;
-                }
-
-                mLineLoopBufferFirstIndex.reset();
-                mLineLoopBufferLastIndex.reset();
-                ANGLE_TRY(contextVk->onIndexBufferChange(mCurrentElementArrayBuffer));
-                mDirtyLineLoopTranslation = true;
-                break;
+                fullAttribUpdate |= bindings[bindingIndex].getBoundAttributesMask();
             }
-
-#define ANGLE_VERTEX_DIRTY_ATTRIB_FUNC(INDEX)                                                 \
-    case gl::VertexArray::DIRTY_BIT_ATTRIB_0 + INDEX:                                         \
-    {                                                                                         \
-        gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =              \
-            (*attribBits)[INDEX] & mAttribDirtyBitsRequiresPipelineUpdate;                    \
-        const bool bufferOnly = dirtyAttribBitsRequiresPipelineUpdate.none();                 \
-        ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[INDEX],                                  \
-                                  bindings[attribs[INDEX].bindingIndex], INDEX, bufferOnly)); \
-        (*attribBits)[INDEX].reset();                                                         \
-        break;                                                                                \
-    }
-
-                ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_ATTRIB_FUNC)
-
-// Since BINDING already implies DATA and ATTRIB change, we remove these here to avoid redundant
-// processing.
-#define ANGLE_VERTEX_DIRTY_BINDING_FUNC(INDEX)                                          \
-    case gl::VertexArray::DIRTY_BIT_BINDING_0 + INDEX:                                  \
-    {                                                                                   \
-        gl::VertexArray::DirtyBindingBits dirtyBindingBitsRequirePipelineUpdate =       \
-            (*bindingBits)[INDEX] & mBindingDirtyBitsRequiresPipelineUpdate;            \
-                                                                                        \
-        for (size_t attribIndex : bindings[INDEX].getBoundAttributesMask())             \
-        {                                                                               \
-            gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =    \
-                (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;    \
-            const bool bufferOnly = dirtyBindingBitsRequirePipelineUpdate.none() &&     \
-                                    dirtyAttribBitsRequiresPipelineUpdate.none();       \
-            ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[attribIndex], bindings[INDEX], \
-                                      attribIndex, bufferOnly));                        \
-            iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0 + attribIndex); \
-            iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_ATTRIB_0 + attribIndex);      \
-            (*attribBits)[attribIndex].reset();                                         \
-        }                                                                               \
-        (*bindingBits)[INDEX].reset();                                                  \
-        break;                                                                          \
-    }
-
-                ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_BINDING_FUNC)
-
-#define ANGLE_VERTEX_DIRTY_BUFFER_DATA_FUNC(INDEX)                                       \
-    case gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0 + INDEX:                               \
-        ANGLE_TRY(syncDirtyAttrib(contextVk, attribs[INDEX],                             \
-                                  bindings[attribs[INDEX].bindingIndex], INDEX, false)); \
-        iter.resetLaterBit(gl::VertexArray::DIRTY_BIT_ATTRIB_0 + INDEX);                 \
-        (*attribBits)[INDEX].reset();                                                    \
-        break;
-
-                ANGLE_VERTEX_INDEX_CASES(ANGLE_VERTEX_DIRTY_BUFFER_DATA_FUNC)
-
-            default:
-                UNREACHABLE();
-                break;
         }
     }
+
+    bool elementBufferDirty = dirtyBits[gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER] ||
+                              dirtyBits[gl::VertexArray::DIRTY_BIT_ELEMENT_ARRAY_BUFFER_DATA];
+    if (elementBufferDirty)
+    {
+        gl::Buffer *bufferGL = getElementArrayBuffer();
+        if (bufferGL && bufferGL->getSize() > 0)
+        {
+            // Note that just updating buffer data may still result in a new
+            // vk::BufferHelper allocation.
+            updateCurrentElementArrayBuffer();
+        }
+        else
+        {
+            mCurrentElementArrayBuffer = nullptr;
+        }
+
+        mLineLoopBufferFirstIndex.reset();
+        mLineLoopBufferLastIndex.reset();
+        ANGLE_TRY(contextVk->onIndexBufferChange(mCurrentElementArrayBuffer));
+        mDirtyLineLoopTranslation = true;
+    }
+
+    // Sync all enabled attributes that are dirty
+    gl::AttributesMask enabledAttribDirtyBits = attribDirtyBits & mState.getEnabledAttributesMask();
+    for (size_t attribIndex : enabledAttribDirtyBits)
+    {
+        gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =
+            (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;
+
+        const bool bufferOnly =
+            !fullAttribUpdate[attribIndex] && dirtyAttribBitsRequiresPipelineUpdate.none();
+
+        ANGLE_TRY(syncDirtyEnabledAttrib(contextVk, attribs[attribIndex],
+                                         bindings[attribs[attribIndex].bindingIndex], attribIndex,
+                                         bufferOnly));
+    }
+
+    // Sync all disabled attributes that are dirty. We only need to handle attributes that was
+    // previously enabled
+    gl::AttributesMask disabledAttribDirtyBits =
+        attribDirtyBits & ~mState.getEnabledAttributesMask();
+    disabledAttribDirtyBits &= mCurrentEnabledAttributesMask;
+    for (size_t attribIndex : disabledAttribDirtyBits)
+    {
+        ANGLE_TRY(syncDirtyDisabledAttrib(contextVk, attribs[attribIndex], attribIndex));
+    }
+
+    attribBits->fill(gl::VertexArray::DirtyAttribBits());
+    bindingBits->fill(gl::VertexArray::DirtyBindingBits());
 
     return angle::Result::Continue;
 }  // namespace rx
@@ -920,238 +922,247 @@ angle::Result VertexArrayVk::updateActiveAttribInfo(ContextVk *contextVk)
     return angle::Result::Continue;
 }
 
-angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
-                                             const gl::VertexAttribute &attrib,
-                                             const gl::VertexBinding &binding,
-                                             size_t attribIndex,
-                                             bool bufferOnly)
+angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
+                                                    const gl::VertexAttribute &attrib,
+                                                    const gl::VertexBinding &binding,
+                                                    size_t attribIndex,
+                                                    bool bufferOnly)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
-    if (attrib.enabled)
+#if defined(ANGLE_ENABLE_ASSERTS)
+    ASSERT(!mSyncedAttributesMask.test(attribIndex));
+    mSyncedAttributesMask.set(attribIndex);
+#endif
+    ASSERT(attrib.enabled);
+
+    const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
+
+    // Init attribute offset to the front-end value
+    mCurrentArrayBufferRelativeOffsets[attribIndex] = attrib.relativeOffset;
+    gl::Buffer *bufferGL                            = getVertexArrayBuffer(attrib.bindingIndex);
+    // Emulated and/or client-side attribs will be streamed
+    bool isStreamingVertexAttrib =
+        (binding.getDivisor() > renderer->getMaxVertexAttribDivisor()) || (bufferGL == nullptr);
+    // If we sre switching between streaming and buffer mode, set bufferOnly to false since we
+    // are actually changing the buffer.
+    if (bufferOnly && isStreamingVertexAttrib != mStreamingVertexAttribsMask.test(attribIndex))
     {
-        const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
+        bufferOnly = false;
+    }
+    mStreamingVertexAttribsMask.set(attribIndex, isStreamingVertexAttrib);
+    bool compressed = false;
 
-        // Init attribute offset to the front-end value
-        mCurrentArrayBufferRelativeOffsets[attribIndex] = attrib.relativeOffset;
-        gl::Buffer *bufferGL                            = getVertexArrayBuffer(attrib.bindingIndex);
-        // Emulated and/or client-side attribs will be streamed
-        bool isStreamingVertexAttrib =
-            (binding.getDivisor() > renderer->getMaxVertexAttribDivisor()) || (bufferGL == nullptr);
-        // If we sre switching between streaming and buffer mode, set bufferOnly to false since we
-        // are actually changing the buffer.
-        if (bufferOnly && isStreamingVertexAttrib != mStreamingVertexAttribsMask.test(attribIndex))
+    if (bufferGL)
+    {
+        mContentsObserverBindingsMask.reset(attrib.bindingIndex);
+    }
+
+    if (!isStreamingVertexAttrib && bufferGL->getSize() > 0)
+    {
+        BufferVk *bufferVk             = vk::GetImpl(bufferGL);
+        const angle::Format &srcFormat = vertexFormat.getIntendedFormat();
+        unsigned srcFormatSize         = srcFormat.pixelBytes;
+        uint32_t srcStride = binding.getStride() == 0 ? srcFormatSize : binding.getStride();
+        size_t numVertices = GetVertexCount(bufferVk, binding, srcFormatSize);
+        bool bindingIsAligned =
+            BindingIsAligned(srcFormat, binding.getOffset() + attrib.relativeOffset, srcStride);
+
+        if (renderer->getFeatures().compressVertexData.enabled &&
+            gl::IsStaticBufferUsage(bufferGL->getUsage()) && vertexFormat.canCompressBufferData())
         {
-            bufferOnly = false;
+            compressed = true;
         }
-        mStreamingVertexAttribsMask.set(attribIndex, isStreamingVertexAttrib);
-        bool compressed = false;
 
-        if (bufferGL)
+        bool needsConversion =
+            numVertices > 0 &&
+            (vertexFormat.getVertexLoadRequiresConversion(compressed) || !bindingIsAligned);
+
+        if (needsConversion)
         {
-            mContentsObserverBindingsMask.reset(attrib.bindingIndex);
-        }
+            const angle::Format &dstFormat = vertexFormat.getActualBufferFormat(compressed);
+            // Converted buffer is tightly packed
+            uint32_t dstStride = dstFormat.pixelBytes;
 
-        if (!isStreamingVertexAttrib && bufferGL->getSize() > 0)
-        {
-            BufferVk *bufferVk                  = vk::GetImpl(bufferGL);
-            const angle::Format &srcFormat      = vertexFormat.getIntendedFormat();
-            unsigned srcFormatSize              = srcFormat.pixelBytes;
-            uint32_t srcStride    = binding.getStride() == 0 ? srcFormatSize : binding.getStride();
-            size_t numVertices    = GetVertexCount(bufferVk, binding, srcFormatSize);
-            bool bindingIsAligned =
-                BindingIsAligned(srcFormat, binding.getOffset() + attrib.relativeOffset, srcStride);
+            ASSERT(vertexFormat.getVertexInputAlignment(compressed) <= vk::kVertexBufferAlignment);
 
-            if (renderer->getFeatures().compressVertexData.enabled &&
-                gl::IsStaticBufferUsage(bufferGL->getUsage()) &&
-                vertexFormat.canCompressBufferData())
+            mContentsObserverBindingsMask.set(attrib.bindingIndex);
+
+            WarnOnVertexFormatConversion(contextVk, vertexFormat, compressed, true);
+
+            const VertexConversionBuffer::CacheKey cacheKey{
+                srcFormat.id, srcStride,
+                static_cast<size_t>(binding.getOffset()) + attrib.relativeOffset, !bindingIsAligned,
+                false};
+
+            VertexConversionBuffer *conversion =
+                bufferVk->getVertexConversionBuffer(renderer, cacheKey);
+
+            // Converted attribs are packed in their own VK buffer so offset is relative to the
+            // binding and coversion's offset. The conversion buffer try to reuse the existing
+            // buffer as much as possible to reduce the amount of data that has to be converted.
+            // When binding's offset changes, it will check if new offset and existing buffer's
+            // offset are multiple of strides apart. It yes it will reuse. If new offset is
+            // larger, all existing data are still valid. If the new offset is smaller it will
+            // mark the newly exposed range dirty and then rely on
+            // ContextVk::initBufferForVertexConversion to decide buffer's size is big enough or
+            // not and reallocate (and mark entire buffer dirty) if needed.
+            //
+            // bufferVk:-----------------------------------------------------------------------
+            //                 |                   |
+            //                 |                bingding.offset + attrib.relativeOffset.
+            //          conversion->getCacheKey().offset
+            //
+            // conversion.buffer: --------------------------------------------------------------
+            //                                     |
+            //                                   dstRelativeOffset
+            size_t srcRelativeOffset =
+                binding.getOffset() + attrib.relativeOffset - conversion->getCacheKey().offset;
+            size_t numberOfVerticesToSkip = srcRelativeOffset / srcStride;
+            size_t dstRelativeOffset      = numberOfVerticesToSkip * dstStride;
+
+            if (conversion->dirty())
             {
-                compressed = true;
-            }
-
-            bool needsConversion =
-                numVertices > 0 &&
-                (vertexFormat.getVertexLoadRequiresConversion(compressed) || !bindingIsAligned);
-
-            if (needsConversion)
-            {
-                const angle::Format &dstFormat = vertexFormat.getActualBufferFormat(compressed);
-                // Converted buffer is tightly packed
-                uint32_t dstStride = dstFormat.pixelBytes;
-
-                ASSERT(vertexFormat.getVertexInputAlignment(compressed) <=
-                       vk::kVertexBufferAlignment);
-
-                mContentsObserverBindingsMask.set(attrib.bindingIndex);
-
-                WarnOnVertexFormatConversion(contextVk, vertexFormat, compressed, true);
-
-                const VertexConversionBuffer::CacheKey cacheKey{
-                    srcFormat.id, srcStride,
-                    static_cast<size_t>(binding.getOffset()) + attrib.relativeOffset,
-                    !bindingIsAligned, false};
-
-                VertexConversionBuffer *conversion =
-                    bufferVk->getVertexConversionBuffer(renderer, cacheKey);
-
-                // Converted attribs are packed in their own VK buffer so offset is relative to the
-                // binding and coversion's offset. The conversion buffer try to reuse the existing
-                // buffer as much as possible to reduce the amount of data that has to be converted.
-                // When binding's offset changes, it will check if new offset and existing buffer's
-                // offset are multiple of strides apart. It yes it will reuse. If new offset is
-                // larger, all existing data are still valid. If the new offset is smaller it will
-                // mark the newly exposed range dirty and then rely on
-                // ContextVk::initBufferForVertexConversion to decide buffer's size is big enough or
-                // not and reallocate (and mark entire buffer dirty) if needed.
-                //
-                // bufferVk:-----------------------------------------------------------------------
-                //                 |                   |
-                //                 |                bingding.offset + attrib.relativeOffset.
-                //          conversion->getCacheKey().offset
-                //
-                // conversion.buffer: --------------------------------------------------------------
-                //                                     |
-                //                                   dstRelativeOffset
-                size_t srcRelativeOffset =
-                    binding.getOffset() + attrib.relativeOffset - conversion->getCacheKey().offset;
-                size_t numberOfVerticesToSkip = srcRelativeOffset / srcStride;
-                size_t dstRelativeOffset      = numberOfVerticesToSkip * dstStride;
-
-                if (conversion->dirty())
+                if (compressed)
                 {
-                    if (compressed)
-                    {
-                        INFO() << "Compressing vertex data in buffer " << bufferGL->id().value
-                               << " from " << ToUnderlying(srcFormat.id) << " to "
-                               << ToUnderlying(dstFormat.id) << ".";
-                    }
-
-                    if (bindingIsAligned)
-                    {
-                        ANGLE_TRY(convertVertexBufferGPU(contextVk, bufferVk, conversion, srcFormat,
-                                                         dstFormat));
-                    }
-                    else
-                    {
-                        ANGLE_VK_PERF_WARNING(
-                            contextVk, GL_DEBUG_SEVERITY_HIGH,
-                            "GPU stall due to vertex format conversion of unaligned data");
-
-                        ANGLE_TRY(convertVertexBufferCPU(
-                            contextVk, bufferVk, conversion, srcFormat, dstFormat,
-                            vertexFormat.getVertexLoadFunction(compressed)));
-                    }
-
-                    // If conversion happens, the destination buffer stride may be changed,
-                    // therefore an attribute change needs to be called. Note that it may trigger
-                    // unnecessary vulkan PSO update when the destination buffer stride does not
-                    // change, but for simplicity just make it conservative
-                    bufferOnly = false;
+                    INFO() << "Compressing vertex data in buffer " << bufferGL->id().value
+                           << " from " << ToUnderlying(srcFormat.id) << " to "
+                           << ToUnderlying(dstFormat.id) << ".";
                 }
 
-                vk::BufferHelper *bufferHelper         = conversion->getBuffer();
-                mCurrentArrayBuffers[attribIndex]      = bufferHelper;
-                mCurrentArrayBufferSerial[attribIndex] = bufferHelper->getBufferSerial();
-                VkDeviceSize bufferOffset;
-                mCurrentArrayBufferHandles[attribIndex] =
-                    bufferHelper
-                        ->getBufferForVertexArray(contextVk, bufferHelper->getSize(), &bufferOffset)
-                        .getHandle();
-                ASSERT(BindingIsAligned(dstFormat, bufferOffset + dstRelativeOffset, dstStride));
-                mCurrentArrayBufferOffsets[attribIndex]         = bufferOffset + dstRelativeOffset;
-                mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
-                mCurrentArrayBufferStrides[attribIndex]         = dstStride;
-            }
-            else
-            {
-                if (numVertices == 0)
+                if (bindingIsAligned)
                 {
-                    vk::BufferHelper &emptyBuffer = contextVk->getEmptyBuffer();
-
-                    mCurrentArrayBuffers[attribIndex]       = &emptyBuffer;
-                    mCurrentArrayBufferSerial[attribIndex]  = emptyBuffer.getBufferSerial();
-                    mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
-                    mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
-                    mCurrentArrayBufferStrides[attribIndex] = 0;
+                    ANGLE_TRY(convertVertexBufferGPU(contextVk, bufferVk, conversion, srcFormat,
+                                                     dstFormat));
                 }
                 else
                 {
-                    vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
-                    mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
-                    mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
-                    VkDeviceSize bufferOffset;
-                    mCurrentArrayBufferHandles[attribIndex] =
-                        bufferHelper
-                            .getBufferForVertexArray(contextVk, bufferVk->getSize(), &bufferOffset)
-                            .getHandle();
+                    ANGLE_VK_PERF_WARNING(
+                        contextVk, GL_DEBUG_SEVERITY_HIGH,
+                        "GPU stall due to vertex format conversion of unaligned data");
 
-                    // Vulkan requires the offset is within the buffer. We use robust access
-                    // behaviour to reset the offset if it starts outside the buffer.
-                    mCurrentArrayBufferOffsets[attribIndex] =
-                        binding.getOffset() < static_cast<GLint64>(bufferVk->getSize())
-                            ? binding.getOffset() + bufferOffset
-                            : bufferOffset;
-
-                    mCurrentArrayBufferStrides[attribIndex] = binding.getStride();
+                    ANGLE_TRY(convertVertexBufferCPU(
+                        contextVk, bufferVk, conversion, srcFormat, dstFormat,
+                        vertexFormat.getVertexLoadFunction(compressed)));
                 }
+
+                // If conversion happens, the destination buffer stride may be changed,
+                // therefore an attribute change needs to be called. Note that it may trigger
+                // unnecessary vulkan PSO update when the destination buffer stride does not
+                // change, but for simplicity just make it conservative
+                bufferOnly = false;
             }
+
+            vk::BufferHelper *bufferHelper         = conversion->getBuffer();
+            mCurrentArrayBuffers[attribIndex]      = bufferHelper;
+            mCurrentArrayBufferSerial[attribIndex] = bufferHelper->getBufferSerial();
+            VkDeviceSize bufferOffset;
+            mCurrentArrayBufferHandles[attribIndex] =
+                bufferHelper
+                    ->getBufferForVertexArray(contextVk, bufferHelper->getSize(), &bufferOffset)
+                    .getHandle();
+            ASSERT(BindingIsAligned(dstFormat, bufferOffset + dstRelativeOffset, dstStride));
+            mCurrentArrayBufferOffsets[attribIndex]         = bufferOffset + dstRelativeOffset;
+            mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
+            mCurrentArrayBufferStrides[attribIndex]         = dstStride;
         }
         else
         {
-            vk::BufferHelper &emptyBuffer           = contextVk->getEmptyBuffer();
-            mCurrentArrayBuffers[attribIndex]       = &emptyBuffer;
-            mCurrentArrayBufferSerial[attribIndex]  = emptyBuffer.getBufferSerial();
-            mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
-            mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
-
-            if (isStreamingVertexAttrib)
+            if (numVertices == 0)
             {
-                bool combined = ShouldCombineAttributes(renderer, attrib, binding);
-                mCurrentArrayBufferStrides[attribIndex] =
-                    combined ? binding.getStride()
-                             : vertexFormat.getActualBufferFormat(compressed).pixelBytes;
+                vk::BufferHelper &emptyBuffer = contextVk->getEmptyBuffer();
+
+                mCurrentArrayBuffers[attribIndex]       = &emptyBuffer;
+                mCurrentArrayBufferSerial[attribIndex]  = emptyBuffer.getBufferSerial();
+                mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
+                mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
+                mCurrentArrayBufferStrides[attribIndex] = 0;
             }
             else
             {
-                mCurrentArrayBufferStrides[attribIndex] = 0;
+                vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
+                mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
+                mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
+                VkDeviceSize bufferOffset;
+                mCurrentArrayBufferHandles[attribIndex] =
+                    bufferHelper
+                        .getBufferForVertexArray(contextVk, bufferVk->getSize(), &bufferOffset)
+                        .getHandle();
+
+                // Vulkan requires the offset is within the buffer. We use robust access
+                // behaviour to reset the offset if it starts outside the buffer.
+                mCurrentArrayBufferOffsets[attribIndex] =
+                    binding.getOffset() < static_cast<GLint64>(bufferVk->getSize())
+                        ? binding.getOffset() + bufferOffset
+                        : bufferOffset;
+
+                mCurrentArrayBufferStrides[attribIndex] = binding.getStride();
             }
-        }
-
-        if (bufferOnly)
-        {
-            ANGLE_TRY(contextVk->onVertexBufferChange(mCurrentArrayBuffers[attribIndex]));
-        }
-        else
-        {
-            const angle::FormatID format = attrib.format->id;
-            ANGLE_TRY(contextVk->onVertexAttributeChange(
-                attribIndex, mCurrentArrayBufferStrides[attribIndex], binding.getDivisor(), format,
-                compressed, mCurrentArrayBufferRelativeOffsets[attribIndex],
-                mCurrentArrayBuffers[attribIndex]));
-
-            mCurrentArrayBufferFormats[attribIndex]    = format;
-            mCurrentArrayBufferCompressed[attribIndex] = compressed;
-            mCurrentArrayBufferDivisors[attribIndex]   = binding.getDivisor();
         }
     }
     else
     {
-        contextVk->invalidateDefaultAttribute(attribIndex);
+        vk::BufferHelper &emptyBuffer           = contextVk->getEmptyBuffer();
+        mCurrentArrayBuffers[attribIndex]       = &emptyBuffer;
+        mCurrentArrayBufferSerial[attribIndex]  = emptyBuffer.getBufferSerial();
+        mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
+        mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
 
-        // These will be filled out by the ContextVk.
-        vk::BufferHelper &emptyBuffer                   = contextVk->getEmptyBuffer();
-        mCurrentArrayBuffers[attribIndex]               = &emptyBuffer;
-        mCurrentArrayBufferSerial[attribIndex]          = emptyBuffer.getBufferSerial();
-        mCurrentArrayBufferHandles[attribIndex]         = emptyBuffer.getBuffer().getHandle();
-        mCurrentArrayBufferOffsets[attribIndex]         = emptyBuffer.getOffset();
-        mCurrentArrayBufferStrides[attribIndex]         = 0;
-        mCurrentArrayBufferDivisors[attribIndex]        = 0;
-        mCurrentArrayBufferCompressed[attribIndex]      = false;
-        mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
-
-        ANGLE_TRY(setDefaultPackedInput(contextVk, attribIndex,
-                                        &mCurrentArrayBufferFormats[attribIndex]));
+        if (isStreamingVertexAttrib)
+        {
+            bool combined = ShouldCombineAttributes(renderer, attrib, binding);
+            mCurrentArrayBufferStrides[attribIndex] =
+                combined ? binding.getStride()
+                         : vertexFormat.getActualBufferFormat(compressed).pixelBytes;
+        }
+        else
+        {
+            mCurrentArrayBufferStrides[attribIndex] = 0;
+        }
     }
 
+    if (bufferOnly)
+    {
+        ANGLE_TRY(contextVk->onVertexBufferChange(mCurrentArrayBuffers[attribIndex]));
+    }
+    else
+    {
+        const angle::FormatID format = attrib.format->id;
+        ANGLE_TRY(contextVk->onVertexAttributeChange(
+            attribIndex, mCurrentArrayBufferStrides[attribIndex], binding.getDivisor(), format,
+            compressed, mCurrentArrayBufferRelativeOffsets[attribIndex],
+            mCurrentArrayBuffers[attribIndex]));
+
+        mCurrentArrayBufferFormats[attribIndex]    = format;
+        mCurrentArrayBufferCompressed[attribIndex] = compressed;
+        mCurrentArrayBufferDivisors[attribIndex]   = binding.getDivisor();
+    }
+
+    mCurrentEnabledAttributesMask.set(attribIndex);
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayVk::syncDirtyDisabledAttrib(ContextVk *contextVk,
+                                                     const gl::VertexAttribute &attrib,
+                                                     size_t attribIndex)
+{
+    ASSERT(!attrib.enabled);
+    contextVk->invalidateDefaultAttribute(attribIndex);
+
+    // These will be filled out by the ContextVk.
+    vk::BufferHelper &emptyBuffer                   = contextVk->getEmptyBuffer();
+    mCurrentArrayBuffers[attribIndex]               = &emptyBuffer;
+    mCurrentArrayBufferSerial[attribIndex]          = emptyBuffer.getBufferSerial();
+    mCurrentArrayBufferHandles[attribIndex]         = emptyBuffer.getBuffer().getHandle();
+    mCurrentArrayBufferOffsets[attribIndex]         = emptyBuffer.getOffset();
+    mCurrentArrayBufferStrides[attribIndex]         = 0;
+    mCurrentArrayBufferDivisors[attribIndex]        = 0;
+    mCurrentArrayBufferCompressed[attribIndex]      = false;
+    mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
+
+    ANGLE_TRY(
+        setDefaultPackedInput(contextVk, attribIndex, &mCurrentArrayBufferFormats[attribIndex]));
+
+    mCurrentEnabledAttributesMask.reset(attribIndex);
     return angle::Result::Continue;
 }
 

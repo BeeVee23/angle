@@ -185,11 +185,14 @@ class VertexArrayVk : public VertexArrayImpl
                                          const angle::Format &dstFormat,
                                          const VertexCopyFunction vertexLoadFunction);
 
-    angle::Result syncDirtyAttrib(ContextVk *contextVk,
-                                  const gl::VertexAttribute &attrib,
-                                  const gl::VertexBinding &binding,
-                                  size_t attribIndex,
-                                  bool bufferOnly);
+    angle::Result syncDirtyEnabledAttrib(ContextVk *contextVk,
+                                         const gl::VertexAttribute &attrib,
+                                         const gl::VertexBinding &binding,
+                                         size_t attribIndex,
+                                         bool bufferOnly);
+    angle::Result syncDirtyDisabledAttrib(ContextVk *contextVk,
+                                          const gl::VertexAttribute &attrib,
+                                          size_t attribIndex);
 
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
@@ -219,10 +222,16 @@ class VertexArrayVk : public VertexArrayImpl
 
     // Track client and/or emulated attribs that we have to stream their buffer contents
     gl::AttributesMask mStreamingVertexAttribsMask;
+    gl::AttributesMask mCurrentEnabledAttributesMask;
 
     // The attrib/binding dirty bits that requires graphics pipeline update
     gl::VertexArray::DirtyBindingBits mBindingDirtyBitsRequiresPipelineUpdate;
     gl::VertexArray::DirtyAttribBits mAttribDirtyBitsRequiresPipelineUpdate;
+
+#if defined(ANGLE_ENABLE_ASSERTS)
+    // Try to catch redundant syncDirtyAttrib calls
+    gl::AttributesMask mSyncedAttributesMask;
+#endif
 };
 }  // namespace rx
 
