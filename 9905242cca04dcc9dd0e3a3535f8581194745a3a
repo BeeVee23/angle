@@ -36,6 +36,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "740f47f7_5bb4f830",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-22T18:32:33Z",
+      "side": 1,
+      "message": "I bet the bots failure is due to the same problem I ran into with buffer suballocator. When display shared group is enabled, a texture could outlive the share group, which means you will need to keep the cache around. You can do similar things like I did at line 170, when hasAnyContextWithDisplayTextureShareGroup() is true, instead of destroy cache, you move the cache to renderer and let renderer to destroy it.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "71fb8906_3a1f7098",
