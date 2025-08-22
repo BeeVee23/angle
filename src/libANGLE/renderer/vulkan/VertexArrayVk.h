@@ -223,6 +223,11 @@ class VertexArrayVk : public VertexArrayImpl
     // The attrib/binding dirty bits that requires graphics pipeline update
     gl::VertexArray::DirtyBindingBits mBindingDirtyBitsRequiresPipelineUpdate;
     gl::VertexArray::DirtyAttribBits mAttribDirtyBitsRequiresPipelineUpdate;
+
+#if defined(ANGLE_ENABLE_ASSERTS)
+    // Try to catch redundant syncDirtyAttrib calls
+    gl::AttributesMask mSyncedAttributesMask;
+#endif
 };
 }  // namespace rx
 
