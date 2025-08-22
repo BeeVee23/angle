@@ -16,6 +16,24 @@
       "message": "Looks like there are a number of failures that will need to be addressed, but the tests are actually running now.",
       "revId": "cb194ad317dbccbc2ffa7330598340a35821a7b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b20b1be_edb3c850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-22T18:30:56Z",
+      "side": 1,
+      "message": "Wow, thanks a lot!\nI\u0027ll get someone from A4A to suppress the failures.",
+      "parentUuid": "4935c9c7_2c65c5f2",
+      "revId": "cb194ad317dbccbc2ffa7330598340a35821a7b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
