@@ -16,6 +16,24 @@
       "message": "`isFloat16` is more meaningful. \"Transformed\" could have any number of meanings.",
       "revId": "21de03f09a0b41272f718f0a5733b93f8afcb4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0c3184_56791fb5",
+        "filename": "src/libANGLE/Uniform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-22T01:34:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0920557f_733b929e",
+      "revId": "21de03f09a0b41272f718f0a5733b93f8afcb4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
