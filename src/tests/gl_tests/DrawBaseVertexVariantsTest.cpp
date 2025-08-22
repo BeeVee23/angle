@@ -67,7 +67,14 @@ enum class DrawCallVariants
     DrawElementsInstancedBaseVertexBaseInstanceANGLE
 };
 
-using DrawBaseVertexVariantsTestParams = std::tuple<angle::PlatformParameters, GLenum>;
+enum class DataInputType
+{
+    BufferedData,
+    ClientData,
+};
+
+using DrawBaseVertexVariantsTestParams =
+    std::tuple<angle::PlatformParameters, GLenum, DataInputType, DataInputType>;
 
 std::string DrawBaseVertexVariantsTestPrint(
     const ::testing::TestParamInfo<DrawBaseVertexVariantsTestParams> &paramsInfo)
@@ -90,6 +97,36 @@ std::string DrawBaseVertexVariantsTestPrint(
             break;
         default:
             out << "UPDATE_THIS_SWITCH";
+            break;
+    }
+
+    out << "__";
+
+    switch (std::get<2>(params))
+    {
+        case DataInputType::BufferedData:
+            out << "BufferedIndices";
+            break;
+        case DataInputType::ClientData:
+            out << "ClientIndices";
+            break;
+        default:
+            ASSERT(false);
+            break;
+    }
+
+    out << "__";
+
+    switch (std::get<3>(params))
+    {
+        case DataInputType::BufferedData:
+            out << "BufferedVertices";
+            break;
+        case DataInputType::ClientData:
+            out << "ClientVertices";
+            break;
+        default:
+            ASSERT(false);
             break;
     }
 
@@ -209,23 +246,43 @@ void main()
                              GLBuffer &indexBuffer)
     {
         GLenum usage = std::get<1>(GetParam());
-
-        glBindBuffer(GL_ARRAY_BUFFER, vertexColorBuffer);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(GLubyte) * mVertexColors.size(), mVertexColors.data(),
-                     usage);
+        DataInputType indexType  = std::get<2>(GetParam());
+        DataInputType vertexType = std::get<3>(GetParam());
 
         glEnableVertexAttribArray(mColorLoc);
-        glVertexAttribPointer(mColorLoc, 4, GL_UNSIGNED_BYTE, GL_TRUE, 0, 0);
+        if (vertexType == DataInputType::BufferedData)
+        {
+            glBindBuffer(GL_ARRAY_BUFFER, vertexColorBuffer);
+            glBufferData(GL_ARRAY_BUFFER, sizeof(GLubyte) * mVertexColors.size(),
+                         mVertexColors.data(), usage);
 
-        glBindBuffer(GL_ARRAY_BUFFER, vertexPositionBuffer);
-        glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * mVertices.size(), mVertices.data(), usage);
+            glVertexAttribPointer(mColorLoc, 4, GL_UNSIGNED_BYTE, GL_TRUE, 0, 0);
+        }
+        else
+        {
+            glVertexAttribPointer(mColorLoc, 4, GL_UNSIGNED_BYTE, GL_TRUE, 0, mVertexColors.data());
+        }
 
         glEnableVertexAttribArray(mPositionLoc);
-        glVertexAttribPointer(mPositionLoc, 2, GL_FLOAT, GL_FALSE, 0, 0);
+        if (vertexType == DataInputType::BufferedData)
+        {
+            glBindBuffer(GL_ARRAY_BUFFER, vertexPositionBuffer);
+            glBufferData(GL_ARRAY_BUFFER, sizeof(GLfloat) * mVertices.size(), mVertices.data(),
+                         usage);
 
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(GLushort) * mIndices.size(), mIndices.data(),
-                     usage);
+            glVertexAttribPointer(mPositionLoc, 2, GL_FLOAT, GL_FALSE, 0, 0);
+        }
+        else
+        {
+            glVertexAttribPointer(mPositionLoc, 2, GL_FLOAT, GL_FALSE, 0, mVertices.data());
+        }
+
+        if (indexType == DataInputType::BufferedData)
+        {
+            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
+            glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(GLushort) * mIndices.size(),
+                         mIndices.data(), usage);
+        }
 
         ASSERT_GL_NO_ERROR();
     }
@@ -332,6 +389,12 @@ void main()
         int baseRepetition = 0;
         int i              = 0;
 
+        uintptr_t baseIndex = 0;
+        if (std::get<2>(GetParam()) == DataInputType::ClientData)
+        {
+            baseIndex = reinterpret_cast<uintptr_t>(mIndices.data());
+        }
+
         // Start at various repetitions within the patterned index buffer to exercise base
         // index.
 
@@ -350,6 +413,7 @@ void main()
                     doDrawElementsInstancedBaseVertexBaseInstance(
                         drawCallType, GL_TRIANGLES, repetitionCount * 6, GL_UNSIGNED_SHORT,
                         reinterpret_cast<GLvoid *>(
+                            baseIndex +
                             static_cast<uintptr_t>(baseRepetition * 6 * sizeof(GLushort))),
                         1, (i - baseRepetition) * 4, 0);
                     break;
@@ -358,6 +422,7 @@ void main()
                     doDrawElementsBaseVertex(
                         drawCallType, GL_TRIANGLES, repetitionCount * 6, GL_UNSIGNED_SHORT,
                         reinterpret_cast<GLvoid *>(
+                            baseIndex +
                             static_cast<uintptr_t>(baseRepetition * 6 * sizeof(GLushort))),
                         (i - baseRepetition) * 4);
                     break;
@@ -366,17 +431,20 @@ void main()
                     doDrawElementsInstancedBaseVertex(
                         drawCallType, GL_TRIANGLES, repetitionCount * 6, GL_UNSIGNED_SHORT,
                         reinterpret_cast<GLvoid *>(
+                            baseIndex +
                             static_cast<uintptr_t>(baseRepetition * 6 * sizeof(GLushort))),
                         1, (i - baseRepetition) * 4);
                     break;
                 case DrawCallVariants::DrawRangeElementsBaseVertexEXT:
                 case DrawCallVariants::DrawRangeElementsBaseVertexOES:
-                    doDrawRangeElementsBaseVertex(drawCallType, GL_TRIANGLES, baseRepetition * 4,
-                                                  (baseRepetition + repetitionCount) * 4 - 1,
-                                                  repetitionCount * 6, GL_UNSIGNED_SHORT,
-                                                  reinterpret_cast<GLvoid *>(static_cast<uintptr_t>(
-                                                      baseRepetition * 6 * sizeof(GLushort))),
-                                                  (i - baseRepetition) * 4);
+                    doDrawRangeElementsBaseVertex(
+                        drawCallType, GL_TRIANGLES, baseRepetition * 4,
+                        (baseRepetition + repetitionCount) * 4 - 1, repetitionCount * 6,
+                        GL_UNSIGNED_SHORT,
+                        reinterpret_cast<GLvoid *>(
+                            baseIndex +
+                            static_cast<uintptr_t>(baseRepetition * 6 * sizeof(GLushort))),
+                        (i - baseRepetition) * 4);
                     break;
                 default:
                     EXPECT_TRUE(false);
@@ -616,10 +684,12 @@ TEST_P(DrawBaseVertexVariantsTest, DrawElementsInstancedBaseVertexBaseInstanceAN
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(DrawBaseVertexVariantsTest);
-ANGLE_INSTANTIATE_TEST_COMBINE_1(
+ANGLE_INSTANTIATE_TEST_COMBINE_3(
     DrawBaseVertexVariantsTest,
     DrawBaseVertexVariantsTestPrint,
     testing::ValuesIn(kBufferDataUsage),
+    testing::Values(DataInputType::BufferedData, DataInputType::ClientData),
+    testing::Values(DataInputType::BufferedData, DataInputType::ClientData),
     ES3_D3D11(),
     ES3_METAL(),
     ES3_OPENGL().enable(Feature::AlwaysEnableEmulatedMultidrawExtensions),
