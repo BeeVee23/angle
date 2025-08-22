@@ -6345,7 +6345,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, convertLowpAndMediumpFloatUniformsTo16Bits,
-        m16BitStorageFeatures.uniformAndStorageBuffer16BitAccess == VK_TRUE && false);
+        m16BitStorageFeatures.uniformAndStorageBuffer16BitAccess == VK_TRUE && !isIntel);
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsGlobalPriority,
