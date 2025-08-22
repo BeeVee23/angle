@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b076da9_0a935e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-22T15:42:52Z",
+      "side": 1,
+      "message": "LGTM with a couple nits.",
+      "revId": "e3c73b46f6834eef5b00189aa6ca14c946a772b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824fef49_bac5f1d0",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-22T15:42:52Z",
+      "side": 1,
+      "message": "We typically switch on all known values and break loudly if something unrecognized comes in, just to prevent future land mines.",
+      "range": {
+        "startLine": 174,
+        "startChar": 20,
+        "endLine": 174,
+        "endChar": 46
+      },
+      "revId": "e3c73b46f6834eef5b00189aa6ca14c946a772b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72bc6268_c6ef971c",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3850,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-22T15:42:52Z",
+      "side": 1,
+      "message": "I don\u0027t follow the CL development as much as I should, but is this condition correct?  Could use a comment like the above check.",
+      "range": {
+        "startLine": 3850,
+        "startChar": 32,
+        "endLine": 3850,
+        "endChar": 47
+      },
+      "revId": "e3c73b46f6834eef5b00189aa6ca14c946a772b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
