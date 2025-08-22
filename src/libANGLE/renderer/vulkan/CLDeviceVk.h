@@ -52,6 +52,16 @@ class CLDeviceVk : public CLDeviceImpl
     static cl::WorkgroupSize CalculateUniformFitWGS(const cl::NDRange &ndrange,
                                                     const uint32_t maxSize);
 
+  public:
+    uint32_t getWorkGroupSizeMultiple() const;  // Need this query from kernel
+
+  private:
+    uint32_t getNumComputeUnits() const;
+    cl_ulong getSingleFpConfig() const;
+    cl_ulong getHalfFpConfig() const;
+    cl_ulong getDoubleFpConfig() const;
+    cl_ulong getCacheSize() const;
+
   private:
     vk::Renderer *mRenderer;
     spv_target_env mSpirvVersion;
