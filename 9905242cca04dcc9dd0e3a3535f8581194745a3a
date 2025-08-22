@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5a71f9a7_c76f30a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-22T02:56:53Z",
+      "side": 1,
+      "message": "\u003e Infectious contextVk passing aside\n\nThe alternative would have been to:\n\n* Make the cache thread-safe, but single-threaded apps would pay the cost for no reason\n* Pass the yuv conversion info cache to the \"get view\" functions as a separate argument, but that would have been equally infectious",
+      "parentUuid": "1727961f_62d9b757",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71fb8906_3a1f7098",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.h",
         "patchSetId": 1
