@@ -2231,6 +2231,13 @@
                 "VkDevice supports the VK_EXT_shader_demote_to_helper_invocation extension"
             ],
             "issue": "http://anglebug.com/490910899"
+        },
+        {
+            "name": "supports_amd_shader_core_properties",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_AMD_shader_core_properties extension"
+            ]
         }
     ]
 }
