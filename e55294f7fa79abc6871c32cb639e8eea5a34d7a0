@@ -16,6 +16,24 @@
       "message": "The change is almost good, and this is a small nit, but I think it\u0027s cleaner to not have this flag here; let `DeclareInterfaceBlock` make a \"normal\" interface block, and don\u0027t bother every call site with passing a `false`.\n\nThen the transformation that creates the default uniform interface block can do `new TInterfaceBlock, setDefaultuniformBlock, DeclareInterfaceBlockVariable` itself, since that\u0027s the only place where something special is happening.",
       "revId": "e55294f7fa79abc6871c32cb639e8eea5a34d7a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79e2b13_db261212",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-22T01:26:18Z",
+      "side": 1,
+      "message": "Done. Thank you Shabi.",
+      "parentUuid": "9e455d11_f5717c07",
+      "revId": "e55294f7fa79abc6871c32cb639e8eea5a34d7a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
