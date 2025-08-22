@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1727961f_62d9b757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-22T02:54:58Z",
+      "side": 1,
+      "message": "Infectious contextVk passing aside, the change is extremely simple. I did manage to hit various crashes with the added test, even with the one in PS1 that actually really only ever creates one sampler.\n\nNo crashes after the change.",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fb8906_3a1f7098",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-22T02:54:58Z",
+      "side": 1,
+      "message": "This is the real change",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
