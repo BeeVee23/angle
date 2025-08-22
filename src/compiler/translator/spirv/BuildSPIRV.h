@@ -29,6 +29,14 @@ namespace sh
 // This type contains the pieces of information that differentiate SPIR-V types derived from the
 // same GLSL type.  This is referred to as "SPIR-V type specialization" henceforth.
 struct SpirvType;
+enum class SPIRVFloatTypeChoice
+{
+    Unset       = 0,
+    UseFP16     = 1,
+    UseFP32     = 2,
+    InvalidEnum = 3,
+    EnumCount   = 3,
+};
 class SpirvTypeSpec
 {
   public:
@@ -36,7 +44,7 @@ class SpirvTypeSpec
     // their fields or basic types.  When extracting fields, array elements, columns or basic types
     // from a type, the following helpers are used to remove any ineffective (and thus incorrect)
     // specialization.
-    void inferDefaults(const TType &type, TCompiler *compiler);
+    void inferDefaults(const TType &type, TCompiler *compiler, bool transformFloatUniformToFP16);
     void onArrayElementSelection(bool isElementTypeBlock, bool isElementTypeArray);
     void onBlockFieldSelection(const TType &fieldType);
     void onMatrixColumnSelection();
@@ -72,6 +80,12 @@ class SpirvTypeSpec
     // it.  This is not recursively applied, and since each I/O block has a unique type, this
     // doesn't actually result in duplicated types even if it's specializing the type.
     bool isPatchIOBlock = false;
+
+    // This bit represents what type of float we want to use.
+    // Unset: 32-bit
+    // UseFP16: 16-bit
+    // UseFP32: 32-bit
+    SPIRVFloatTypeChoice isRelaxedPrecisionFloat = SPIRVFloatTypeChoice::Unset;
 };
 
 struct SpirvType
