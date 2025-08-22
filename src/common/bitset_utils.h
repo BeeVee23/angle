@@ -573,6 +573,13 @@ class BitSetArray final
             updateIteratorBit(pos, true);
         }
 
+        void resetLaterBits(const BitSetArray &bits)
+        {
+            prepareCopy();
+            mParentCopy &= ~bits;
+            updateIteratorBits(bits);
+        }
+
         void setLaterBits(const BitSetArray &bits)
         {
             prepareCopy();
@@ -690,6 +697,12 @@ class BitSetArray final
 
     constexpr value_type bits(size_t index) const;
     constexpr static size_t ArraySize() { return kArraySize; }
+
+    constexpr uint64_t bits() const
+    {
+        static_assert(N < 64);
+        return (mBaseBitSetArray[1] << 32) | mBaseBitSetArray[0];
+    }
 
     // Produces a mask of ones up to the "x"th bit.
     constexpr static BitSetArray Mask(std::size_t x);
