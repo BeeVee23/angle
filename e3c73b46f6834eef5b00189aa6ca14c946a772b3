@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c95898_625f818e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-22T20:24:38Z",
+      "side": 1,
+      "message": "Agreed/Acknowledged",
+      "parentUuid": "824fef49_bac5f1d0",
+      "range": {
+        "startLine": 174,
+        "startChar": 20,
+        "endLine": 174,
+        "endChar": 46
+      },
+      "revId": "e3c73b46f6834eef5b00189aa6ca14c946a772b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72bc6268_c6ef971c",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-22T15:42:52Z",
       "side": 1,
       "message": "I don\u0027t follow the CL development as much as I should, but is this condition correct?  Could use a comment like the above check.",
+      "range": {
+        "startLine": 3850,
+        "startChar": 32,
+        "endLine": 3850,
+        "endChar": 47
+      },
+      "revId": "e3c73b46f6834eef5b00189aa6ca14c946a772b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17f9775_549128f8",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3850,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-22T20:24:38Z",
+      "side": 1,
+      "message": "Yep, this is correct for this `cl_khr_priority_hints` one:\n```\nCL_INVALID_QUEUE_PROPERTIES if the cl_khr_priority_hints extension \nis supported, the CL_QUEUE_PRIORITY_KHR property is specified, \nand the queue is a CL_QUEUE_ON_DEVICE.\n```\nAgreed on the comment, I also added cl_khr_priority_hints extension\ncheck - looks like that was missing here.\n\nDone.",
+      "parentUuid": "72bc6268_c6ef971c",
       "range": {
         "startLine": 3850,
         "startChar": 32,
