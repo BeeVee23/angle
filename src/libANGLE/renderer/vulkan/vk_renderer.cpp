@@ -6343,9 +6343,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                             mPhysicalDeviceAstcDecodeFeatures.decodeModeSharedExponent == VK_TRUE &&
                                 mFeatures.supportsAstcDecodeMode.enabled);
 
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, convertLowpAndMediumpFloatUniformsTo16Bits,
-        m16BitStorageFeatures.uniformAndStorageBuffer16BitAccess == VK_TRUE && false);
+    ANGLE_FEATURE_CONDITION(&mFeatures, convertLowpAndMediumpFloatUniformsTo16Bits,
+                            m16BitStorageFeatures.uniformAndStorageBuffer16BitAccess == VK_TRUE);
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsGlobalPriority,
