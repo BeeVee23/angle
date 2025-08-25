@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622b4394_cad2e05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:22:27Z",
+      "side": 1,
+      "message": "Re-LGTM. Please remember to mark comments as resolved to indicate that the work is done and the CL is good for review again.",
+      "revId": "6e41145310154eeeff6353c8748ced9d95f2d484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
