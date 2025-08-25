@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "664d38f0_504b4712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T19:17:08Z",
+      "side": 1,
+      "message": "Honestly the best contribution here would be a test so we don\u0027t leave it to guesses.",
+      "parentUuid": "b02b7e03_225ff0e9",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
