@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90889437_64c50d3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-25T12:07:00Z",
+      "side": 1,
+      "message": "nit: angleproject:",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 7
+      },
+      "revId": "df98ce870d4be150e73d718f4e6d6f40278b10a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91009c5_883cfc03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-25T12:07:00Z",
+      "side": 1,
+      "message": "Do we care about which device gets removed?\nIf yes, is there a guarantee that the real device will be the first in the list?",
+      "revId": "df98ce870d4be150e73d718f4e6d6f40278b10a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
