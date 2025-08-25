@@ -8510,6 +8510,8 @@ SamplerYcbcrConversionCache::~SamplerYcbcrConversionCache()
 
 void SamplerYcbcrConversionCache::destroy(vk::Renderer *renderer)
 {
+    std::unique_lock<angle::SimpleMutex> lock(mPayloadMutex);
+
     renderer->accumulateCacheStats(VulkanCacheType::SamplerYcbcrConversion, mCacheStats);
 
     VkDevice device = renderer->getDevice();
@@ -8542,6 +8544,8 @@ angle::Result SamplerYcbcrConversionCache::getSamplerYcbcrConversion(
     ASSERT(ycbcrConversionDesc.valid());
     ASSERT(vkSamplerYcbcrConversionOut);
 
+    std::unique_lock<angle::SimpleMutex> lock(mPayloadMutex);
+
     SamplerYcbcrConversionMap &payload =
         (ycbcrConversionDesc.getExternalFormat() != 0) ? mExternalFormatPayload : mVkFormatPayload;
     const auto iter = payload.find(ycbcrConversionDesc);
@@ -8564,6 +8568,9 @@ angle::Result SamplerYcbcrConversionCache::getSamplerYcbcrConversion(
     vk::SamplerYcbcrConversion &insertedSamplerYcbcrConversion = insertedItem.first->second;
     *vkSamplerYcbcrConversionOut = insertedSamplerYcbcrConversion.getHandle();
 
+    // Early unlock
+    lock.unlock();
+
     context->getRenderer()->onAllocateHandle(vk::HandleType::SamplerYcbcrConversion);
 
     return angle::Result::Continue;
@@ -8579,6 +8586,8 @@ SamplerCache::~SamplerCache()
 
 void SamplerCache::destroy(vk::Renderer *renderer)
 {
+    std::unique_lock<angle::SimpleMutex> lock(mPayloadMutex);
+
     renderer->accumulateCacheStats(VulkanCacheType::Sampler, mCacheStats);
 
     uint32_t count = static_cast<uint32_t>(mPayload.size());
@@ -8591,6 +8600,8 @@ angle::Result SamplerCache::getSampler(ContextVk *contextVk,
                                        const vk::SamplerDesc &desc,
                                        vk::SharedSamplerPtr *samplerOut)
 {
+    std::unique_lock<angle::SimpleMutex> lock(mPayloadMutex);
+
     auto iter = mPayload.find(desc);
     if (iter != mPayload.end())
     {
@@ -8605,6 +8616,9 @@ angle::Result SamplerCache::getSampler(ContextVk *contextVk,
 
     (*samplerOut) = newSampler;
     mPayload.emplace(desc, std::move(newSampler));
+
+    // Early unlock
+    lock.unlock();
 
     contextVk->getRenderer()->onAllocateHandle(vk::HandleType::Sampler);
 

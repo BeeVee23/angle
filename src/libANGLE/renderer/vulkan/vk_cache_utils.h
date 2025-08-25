@@ -2890,6 +2890,7 @@ class SamplerCache final : public HasCacheStats<VulkanCacheType::Sampler>
 
   private:
     std::unordered_map<vk::SamplerDesc, vk::SharedSamplerPtr> mPayload;
+    angle::SimpleMutex mPayloadMutex;
 };
 
 // YuvConversion Cache
@@ -2911,6 +2912,7 @@ class SamplerYcbcrConversionCache final
         std::unordered_map<vk::YcbcrConversionDesc, vk::SamplerYcbcrConversion>;
     SamplerYcbcrConversionMap mExternalFormatPayload;
     SamplerYcbcrConversionMap mVkFormatPayload;
+    angle::SimpleMutex mPayloadMutex;
 };
 
 // Descriptor Set Cache
