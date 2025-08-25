@@ -33,6 +33,24 @@
       "message": "The failure on mac does not look to be caused by this patch.\n```\n[ RUN      ] dEQP-GLES2.functional.fragment_ops.blend.equation_src_func_dst_func.reverse_subtract_one_minus_dst_color_one_minus_src_alpha\n2025-08-20 19:45:42.608 angle_deqp_gles2_tests[2088:24415] WARNING: Secure coding is automatically enabled for restorable state! However, not on all supported macOS versions of this application. Opt-in to secure coding explicitly by implementing NSApplicationDelegate.applicationSupportsSecureRestorableState:.\n../../src/tests/deqp_support/angle_deqp_gtest.cpp:765: Failure\nValue of: testSucceeded\n  Actual: false\nExpected: true\n\n[  FAILED  ] dEQP-GLES2.functional.fragment_ops.blend.equation_src_func_dst_func.reverse_subtract_one_minus_dst_color_one_minus_src_alpha (2390 ms)\nRunning 2016 tests in 8 processes, longest for 24 seconds.\n```\nCould you please help me submit the patch? Sorry for bothering you.",
       "revId": "a47218cd98c4c6097f4d03291aca4481b0db45b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6090a19d_70a54663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:31:45Z",
+      "side": 1,
+      "message": "That was a flake, it happens sometimes unfortunately. It\u0027s no bother, thank you for your persistence.",
+      "parentUuid": "7020fa21_48422549",
+      "revId": "a47218cd98c4c6097f4d03291aca4481b0db45b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
