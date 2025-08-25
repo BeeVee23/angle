@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df8e281_1351559a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T23:33:17Z",
+      "side": 1,
+      "message": "Just curious, why can\u0027t we fix it by changing this line https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/renderer_utils.cpp;l\u003d1336;drc\u003dd4d423569c4376626650e88febb6952d4c340bd9\n\n```\nANGLE_CHECK_GL_MATH(contextImpl, startVertexInt64 \u003c\u003d std::numeric_limits\u003cGLuint\u003e::max());\n```\n\nto\n\n```\nANGLE_CHECK_GL_MATH(contextImpl, startVertexInt64 \u003c\u003d std::numeric_limits\u003cGLint\u003e::max());\n```",
+      "revId": "89a69424efeada815a8f5620f5cbccf2fdaf3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
