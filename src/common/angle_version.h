@@ -27,9 +27,15 @@
 #    define ANGLE_REVISION_SUFFIX ""
 #endif
 
+#if ANGLE_CAPTURE_ENABLED
+#    define DRIVER_CAPTURE "-capture"
+#else
+#    define DRIVER_CAPTURE ""
+#endif
+
 #define ANGLE_VERSION_STRING                                             \
     ANGLE_MACRO_STRINGIFY(ANGLE_MAJOR_VERSION)                           \
     "." ANGLE_MACRO_STRINGIFY(ANGLE_MINOR_VERSION) ANGLE_REVISION_SUFFIX \
-        " git hash: " ANGLE_COMMIT_HASH
+        " git hash: " ANGLE_COMMIT_HASH DRIVER_CAPTURE
 
 #endif  // COMMON_ANGLE_VERSION_H_
