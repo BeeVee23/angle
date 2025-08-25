@@ -16,6 +16,24 @@
       "message": "I\u0027ll let Cody do the real first pass at this, but in the meantime, this looks definitely out of place. `angle_version_info` may be a dep of many things, but it\u0027s not the right place to include capture info.",
       "revId": "5db05add5db47fbcaa9b69ca758f04702a9b2997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b9c109_cd877ce2",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-08-25T18:03:08Z",
+      "side": 1,
+      "message": "Looks like this patch is missing something from our internal repo. Will upload a new patchset soon.",
+      "parentUuid": "ec03cdd1_95f5dcf0",
+      "revId": "5db05add5db47fbcaa9b69ca758f04702a9b2997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
