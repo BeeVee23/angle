@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "095b368c_364b7dee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-08-25T17:55:18Z",
+      "side": 1,
+      "message": "looks like the upstreaming of the fix fell through the cracks -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/5338530\n\nwill rebase in a bit",
+      "parentUuid": "b0ad88e9_142dba33",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
