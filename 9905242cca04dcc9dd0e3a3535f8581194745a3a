@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2059bb9b_b4213235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-08-25T12:58:39Z",
+      "side": 1,
+      "message": "shabi - i recall running into a similar problem with ycbcr conversion cache. I think we just added `angle::SimpleMutex` to `class SamplerCache` and `class SamplerYcbcrConversionCache` and that fixed things",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
