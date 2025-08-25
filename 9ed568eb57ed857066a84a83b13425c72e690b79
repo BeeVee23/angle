@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d589e8b6_316728f4",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b3d1bf_32de1970",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be83149_368f75c2",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "We should probably memset this to 0. Otherwise the shader technically has access to uninitialized memory, which is a security risk.",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069549af_98b466c5",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "I added the code to pad the remaining of current column / current row with 0. However, I leave the last column / last row untouched, because we might pack other uniform data right after where we write to the last column / last row, see https://chromium-review.googlesource.com/c/angle/angle/+/5796631. Though that is D3D specific, but I am playing safe here so that in case we turn on isFloat16 for D3D backend in the future, we don\u0027t accidentally break the fix added in https://chromium-review.googlesource.com/c/angle/angle/+/5796631.",
+      "parentUuid": "8be83149_368f75c2",
       "range": {
         "startLine": 301,
         "startChar": 19,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "196a85c4_d6e96a03",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385a3c53_5b733e8f",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f310d67_787ccc50",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 28
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "947721d3_f03f485a",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f310d67_787ccc50",
       "range": {
         "startLine": 324,
         "startChar": 19,
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb91134a_ec5d39a9",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bbd5e5_1c149fd6",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b28bd95_11358c5f",
@@ -111,6 +213,24 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "This diagram is off, it shows a 4x3 matrix. Also looks like it\u0027s column major, which is good, but best to point out in parenthesis in the line above it.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea3a822_550d45ac",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "The matrix is indeed a 4x4 matrix. I added some more graph to make it look more like a 4x4 matrix.",
+      "parentUuid": "5b28bd95_11358c5f",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -134,6 +254,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef18a518_dcc195fe",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Did you miss your comment here 😊",
+      "parentUuid": "e335f3ed_5e2719ad",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4349bea_633fdfcd",
         "filename": "src/libANGLE/renderer/renderer_utils.cpp",
         "patchSetId": 21
@@ -145,6 +283,24 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "The assert is the only difference, right? You can deduplicate this code by removing this specialization, and then inside `UpdateBufferWithLayoutStrided` use something like this as a multiplier inside the assert:\n\n```\n    constexpr int kPackedElements \u003d std::is_same_v\u003cT, GLshort\u003e::value ? 2 : 1;\n```",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a1d33a_9ac1cffe",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4349bea_633fdfcd",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +318,24 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "Same comment about `memset`ting the padding.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a01026_fb1241d6",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cc03107_c4cc7bf9",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5255850_324dad55",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d209e9_091f5798",
+      "range": {
+        "startLine": 1333,
+        "startChar": 0,
+        "endLine": 1349,
+        "endChar": 5
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f14c50_3186b6b8",
@@ -202,6 +400,24 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "Same trick in this function with `if constexpr` to deduplicate.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9df4af1_05e485bf",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f14c50_3186b6b8",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +441,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a5471c1_addbba53",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Will we ever do FP16 transform for HLSL uniforms? I set a default `false` value here so that we don\u0027t have to change code in backends that work for HLSL shader code: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/d3d/ProgramExecutableD3D.cpp;l\u003d2613;drc\u003d48f660fbabd7ec824f280cbdf7f33dac87ef37dc. Is that not preferred?",
+      "parentUuid": "05d76f8d_47febbb8",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d973cf_772cd36e",
         "filename": "src/tests/gl_tests/UniformTest.cpp",
         "patchSetId": 21
@@ -236,6 +470,24 @@
       "writtenOn": "2025-08-25T12:27:29Z",
       "side": 1,
       "message": "Maybe mention `mediump` here? That\u0027s important to the test given this change.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69d90b4_c8ce37a3",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-25T22:40:58Z",
+      "side": 1,
+      "message": "Sounds good! I moved this test to the next change where we actually alter the behavior of set and get mediump float uniforms. In this change, none of the new code path is executed because the feature that turns on `linkedUniform.isFloat()` bit is not enabled yet.",
+      "parentUuid": "f8d973cf_772cd36e",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
