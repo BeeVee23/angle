@@ -16,6 +16,29 @@
       "message": "Hi, PTAL, I think there is a diff in tests due to some textual format changes of these files, could you please advise?  Thanks!",
       "revId": "f6dde9155305ca58d720cfac3c3764b23cddc269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b018c99_eec123d6",
+        "filename": "src/common/Color.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-25T17:02:43Z",
+      "side": 1,
+      "message": "Oops, will fix.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "f6dde9155305ca58d720cfac3c3764b23cddc269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
