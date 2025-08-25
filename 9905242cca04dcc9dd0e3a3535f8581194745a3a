@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b02b7e03_225ff0e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-08-25T18:54:06Z",
+      "side": 1,
+      "message": "hmmm, is moving `mYuvConversionCache` to sharegroup right? that cache can be accessed by 2 non-shared contexts via EGL images with the same ycbcr createinfo and i recall there being some VUID talking about immutable sampler being unique per-device (need to confirm this though)",
+      "parentUuid": "76f2d1b3_bec3e1aa",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
