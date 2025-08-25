@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a15852_29ba723d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-08-25T21:32:51Z",
+      "side": 1,
+      "message": "\u003e \"Immutable\" sampler ... doesn\u0027t have to be ycbcr either\n\nim not aware of any other usage of \"immutable sampler\" outside `VK_KHR_sampler_ycbcr_conversion`\n\n\u003e contribute a test where two unrelated contexts do the exact same ycbcr thing\n\nyeah, i cant seem to find that test right now but i have updated https://chromium-review.googlesource.com/c/angle/angle/+/5338530 with the test i had in internal commit",
+      "parentUuid": "793c5cfd_cb1be828",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
