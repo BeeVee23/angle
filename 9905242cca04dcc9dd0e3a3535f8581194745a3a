@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3ab34aa_ef41a538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T15:14:14Z",
+      "side": 1,
+      "message": "Thanks. Please consider reporting these bugs in the future, would have saved some Chrome users some random crashes 😊",
+      "parentUuid": "2059bb9b_b4213235",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
