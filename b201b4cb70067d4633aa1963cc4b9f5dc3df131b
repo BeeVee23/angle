@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade54f90_7e739c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-25T01:58:28Z",
+      "side": 1,
+      "message": "There was name collision with `ios-angle-try-intel`.\nTo resolve, I wrapped the `MouseButtonType` and `KeyType` with `angle` namespace.\nCould you please take a look ?",
+      "revId": "b201b4cb70067d4633aa1963cc4b9f5dc3df131b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
