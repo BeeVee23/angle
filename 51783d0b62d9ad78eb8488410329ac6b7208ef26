@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc16213_9a595e13",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T15:09:32Z",
+      "side": 1,
+      "message": "`colorImagelayout \u003d colorImagelayout`?",
+      "revId": "51783d0b62d9ad78eb8488410329ac6b7208ef26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcec5be1_47cdd32f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 12979,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T15:09:32Z",
+      "side": 1,
+      "message": "This is likely the reason for the test failures:\n\n```\n[ VUID-VkImageViewCreateInfo-imageViewType-04973 ] vkCreateImageView(): pCreateInfo-\u003esubresourceRange.layerCount (4) must be 1 when using viewType VK_IMAGE_VIEW_TYPE_2D (try looking into VK_IMAGE_VIEW_TYPE_*_ARRAY).\nThe Vulkan spec states: If viewType is VK_IMAGE_VIEW_TYPE_1D, VK_IMAGE_VIEW_TYPE_2D, or VK_IMAGE_VIEW_TYPE_3D; and subresourceRange.layerCount is not VK_REMAINING_ARRAY_LAYERS, then subresourceRange.layerCount must be 1\n```\n\nIf the image is 2D array but the view is only for a single layer, it should use a 2D type here not 2D array.",
+      "revId": "51783d0b62d9ad78eb8488410329ac6b7208ef26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
