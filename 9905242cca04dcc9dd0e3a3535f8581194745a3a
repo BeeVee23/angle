@@ -252,6 +252,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72e5d313_9f7fd0e9",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T20:40:26Z",
+      "side": 1,
+      "message": "Horrible, but done",
+      "parentUuid": "1ce5f981_bbde162f",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 0
+      },
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71fb8906_3a1f7098",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.h",
         "patchSetId": 1
