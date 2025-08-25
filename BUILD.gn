@@ -927,6 +927,11 @@ angle_source_set("angle_version") {
 }
 
 angle_source_set("angle_version_info") {
+  if (angle_has_frame_capture && angle_with_capture_by_default) {
+    public_configs = [ ":angle_frame_capture_enabled" ]
+  } else {
+    public_configs = [ ":angle_frame_capture_disabled" ]
+  }
   sources = [
     "src/common/angle_version_info.cpp",
     "src/common/angle_version_info.h",
@@ -1301,7 +1306,7 @@ template("libANGLE_template") {
     }
   }
 
-  if (angle_has_frame_capture) {
+  if (angle_has_frame_capture && angle_with_capture_by_default) {
     angle_source_set("${target_name}_with_capture") {
       public_deps = invoker.public_deps + [
                       ":angle_gl_enum_utils",
@@ -1452,19 +1457,6 @@ if (angle_enable_vulkan) {
   }
 }
 
-# Output capture lib when `angle_with_capture_by_default` disabled, vice versa.
-if (angle_has_frame_capture) {
-  angle_libGLESv2("libGLESv2_capture_complement") {
-    if (angle_with_capture_by_default) {
-      deps = [ ":libANGLE" ]
-      output_name += "_no_capture"
-    } else {
-      deps = [ ":libANGLE_with_capture" ]
-      output_name += "_with_capture"
-    }
-  }
-}
-
 angle_static_library("libGLESv2_thin_static") {
   sources = libglesv2_entry_point_sources
   if (angle_enable_cl) {
@@ -1474,7 +1466,11 @@ angle_static_library("libGLESv2_thin_static") {
 
   public_configs += [ ":angle_static_config" ]
   deps = [ ":includes" ]
-  public_deps = [ ":libANGLE" ]
+  if (angle_with_capture_by_default) {
+    public_deps = [ ":libANGLE_with_capture" ]
+  } else {
+    public_deps = [ ":libANGLE" ]
+  }
 }
 
 angle_static_library("libGLESv2_static") {
