@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba96852_2e65ccee",
+        "filename": "src/libANGLE/renderer/gl/egl/DisplayEGL.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-25T19:04:18Z",
+      "side": 1,
+      "message": "Two forms of the pragma are supported by the plugin (owing mostly to how the functionality in the compiler evolved over time): allow_unsafe_buffers and allow_unsafe_libc_calls.  The unsafe_libc_calls pragma only suppresses warnings on calls to memset() and the like. The allow_unsafe_buffers pragma suppresses everything e.g. warnings about both pointer arithmetic and calls to memset(). As I built these, I noticed some files only needed the first form and used it where appropriate",
+      "parentUuid": "4d4e0d6b_58695721",
+      "revId": "59db0118e012583b07b2b60bb4727226036c113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4e19cc_8cc23fe4",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-25T18:37:16Z",
       "side": 1,
       "message": "This is an expectation file. If you add this to the expectation, you should also add this to the _generator_ of capture files. That\u0027s the reason for the test failures.",
+      "revId": "59db0118e012583b07b2b60bb4727226036c113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f4f3e7_28815376",
+        "filename": "src/tests/capture_tests/expected/CapturedTest_ActiveTextures_ES3_Vulkan_shared.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-25T19:04:18Z",
+      "side": 1,
+      "message": "Ah. ok, I\u0027ll revert for now and we\u0027ll deal with this on the next iteration.",
+      "parentUuid": "5e4e19cc_8cc23fe4",
       "revId": "59db0118e012583b07b2b60bb4727226036c113a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
