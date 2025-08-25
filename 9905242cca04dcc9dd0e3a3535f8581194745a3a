@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "793c5cfd_cb1be828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T19:38:41Z",
+      "side": 1,
+      "message": "\"Immutable\" sampler is a property of the pipeline by the way, it doesn\u0027t have to be ycbcr either; that can\u0027t be unique per device.\n\nRequiring ycbcr conversions to be unique per device would also be unexpected, that sort of thing doesn\u0027t play well with layers (which don\u0027t know about each other and can\u0027t guarantee uniqueness).\n\nLike I said, the best thing you could do is contribute a test where two unrelated contexts do the exact same ycbcr thing 😊",
+      "parentUuid": "664d38f0_504b4712",
+      "revId": "9905242cca04dcc9dd0e3a3535f8581194745a3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "740f47f7_5bb4f830",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 1
