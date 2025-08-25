@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b3d1bf_32de1970",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "```suggestion\n            static_assert(rowsDst \u003d\u003d 4);\n            constexpr int kDstMatrixComponentSize \u003d rowsDst;\n```",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be83149_368f75c2",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "We should probably memset this to 0. Otherwise the shader technically has access to uninitialized memory, which is a security risk.",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385a3c53_5b733e8f",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "```suggestion\n            // If (IsDstColumnMajor \u003d\u003d false), then colsDst \u003d\u003d 4. Copy row by row\n            static_assert(colsDst \u003d\u003d 4);\n```",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f310d67_787ccc50",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 324,
+        "startChar": 19,
+        "endLine": 324,
+        "endChar": 28
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bbd5e5_1c149fd6",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "```suggestion\n            // SetFloatUniformMatrixFast(). because we need to:\n```",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b28bd95_11358c5f",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "This diagram is off, it shows a 4x3 matrix. Also looks like it\u0027s column major, which is good, but best to point out in parenthesis in the line above it.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e335f3ed_5e2719ad",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "Please",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4349bea_633fdfcd",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "The assert is the only difference, right? You can deduplicate this code by removing this specialization, and then inside `UpdateBufferWithLayoutStrided` use something like this as a multiplier inside the assert:\n\n```\n    constexpr int kPackedElements \u003d std::is_same_v\u003cT, GLshort\u003e::value ? 2 : 1;\n```",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc03107_c4cc7bf9",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "Same comment about `memset`ting the padding.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d209e9_091f5798",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "Similarly, you can deduplicate this function by using `if constexpr (std::is_same_v\u003cT, GLfloat\u003e::value)`:\n\n```suggestion\n    if constexpr (std::is_same_v\u003cT, GLfloat\u003e::value)\n    {\n        if (isFloat16)\n        {\n            ...\n            return;\n        }\n    }\n\n    memcpy(dst, readPtr, elementSize);\n```",
+      "range": {
+        "startLine": 1333,
+        "startChar": 0,
+        "endLine": 1349,
+        "endChar": 5
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f14c50_3186b6b8",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "Same trick in this function with `if constexpr` to deduplicate.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d76f8d_47febbb8",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "```suggestion\n                    bool isFloat16);\n```",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d973cf_772cd36e",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T12:27:29Z",
+      "side": 1,
+      "message": "Maybe mention `mediump` here? That\u0027s important to the test given this change.",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
