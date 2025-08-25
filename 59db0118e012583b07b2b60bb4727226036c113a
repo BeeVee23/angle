@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d4e0d6b_58695721",
+        "filename": "src/libANGLE/renderer/gl/egl/DisplayEGL.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T18:47:25Z",
+      "side": 1,
+      "message": "Copy-paste error from some place else? I see a couple other files also have this pragma instead too.",
+      "revId": "59db0118e012583b07b2b60bb4727226036c113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4e19cc_8cc23fe4",
         "filename": "src/tests/capture_tests/expected/CapturedTest_ActiveTextures_ES3_Vulkan_shared.cpp",
         "patchSetId": 28

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da9125f_3bcec01b",
+        "filename": "src/compiler/translator/SymbolTable_autogen.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 24220,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-25T18:47:25Z",
+      "side": 0,
+      "message": "(unusual change!)",
+      "revId": "d4d423569c4376626650e88febb6952d4c340bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
