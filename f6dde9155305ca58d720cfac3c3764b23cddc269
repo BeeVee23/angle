@@ -39,6 +39,29 @@
       },
       "revId": "f6dde9155305ca58d720cfac3c3764b23cddc269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33dfd32_aba7b217",
+        "filename": "src/image_util/generatemip.inc",
+        "patchSetId": 23
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-25T17:54:37Z",
+      "side": 1,
+      "message": "Will fix.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "f6dde9155305ca58d720cfac3c3764b23cddc269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
