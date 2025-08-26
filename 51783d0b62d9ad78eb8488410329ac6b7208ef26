@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41caf293_2e5a2f19",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-08-26T02:26:28Z",
+      "side": 1,
+      "message": "will correct it later.",
+      "parentUuid": "acc16213_9a595e13",
+      "revId": "51783d0b62d9ad78eb8488410329ac6b7208ef26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcec5be1_47cdd32f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-25T15:09:32Z",
       "side": 1,
       "message": "This is likely the reason for the test failures:\n\n```\n[ VUID-VkImageViewCreateInfo-imageViewType-04973 ] vkCreateImageView(): pCreateInfo-\u003esubresourceRange.layerCount (4) must be 1 when using viewType VK_IMAGE_VIEW_TYPE_2D (try looking into VK_IMAGE_VIEW_TYPE_*_ARRAY).\nThe Vulkan spec states: If viewType is VK_IMAGE_VIEW_TYPE_1D, VK_IMAGE_VIEW_TYPE_2D, or VK_IMAGE_VIEW_TYPE_3D; and subresourceRange.layerCount is not VK_REMAINING_ARRAY_LAYERS, then subresourceRange.layerCount must be 1\n```\n\nIf the image is 2D array but the view is only for a single layer, it should use a 2D type here not 2D array.",
+      "revId": "51783d0b62d9ad78eb8488410329ac6b7208ef26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57617bdb_50c109bf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 12979,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-08-26T02:26:28Z",
+      "side": 1,
+      "message": "But if the layer count is 1, the texture is 2D array/3D, Get2DTextureType will return 2D view type, then vulkan will report the following errors:\n```../../src/tests/test_utils/ANGLETest.cpp:69: Failure\nvk_renderer.cpp:844 (DebugUtilsMessenger): [ VUID-vkCmdDraw-viewType-07752 ] vkCmdDraw(): the sampled image descriptor [VkDescriptorSet 0x240000000024, Set 0, Binding 0, Index 0] ImageView type is VK_IMAGE_VIEW_TYPE_2D but the OpTypeImage has (Dim \u003d 2D) and (Arrayed \u003d 1).\nThe Vulkan spec states: If a VkImageView is accessed as a result of this command, then the image view\u0027s viewType must match the Dim operand of the OpTypeImage as described in Compatibility Between SPIR-V Image Dimensions and Vulkan ImageView Types (https://docs.vulkan.org/spec/latest/chapters/drawing.html#VUID-vkCmdDraw-viewType-07752)\n                            \u003cCommand Buffer Label Hierarchy:\u003e\n                             Inefficient BlitFramebuffer operation on the stencil aspect due to lack of shader stencil export support\n                              Object: 0x62037bc3bc10 (type \u003d Command Buffer(6))\n                              Object: 0x290000000029 (type \u003d Pipeline(19))\n                              Object: 0x240000000024 (type \u003d Descriptor Set(23))\n                              Object: 0x1c000000001c (type \u003d Image View(14))```",
+      "parentUuid": "dcec5be1_47cdd32f",
       "revId": "51783d0b62d9ad78eb8488410329ac6b7208ef26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
