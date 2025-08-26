@@ -6567,18 +6567,23 @@ TTypeSpecifierNonArray TParseContext::addStructure(const TSourceLoc &structLine,
     }
 
     // To simplify pulling samplers out of structs, reorder the struct fields to put the samplers at
-    // the end.
+    // the end. This includes structs that contain samplers.
     TFieldList *reorderedFields = new TFieldList;
+
+    auto containsSampler = [](const TType *type) {
+        return IsSampler(type->getBasicType()) || type->isStructureContainingSamplers();
+    };
+
     for (TField *field : *fieldList)
     {
-        if (!IsSampler(field->type()->getBasicType()))
+        if (!containsSampler(field->type()))
         {
             reorderedFields->push_back(field);
         }
     }
     for (TField *field : *fieldList)
     {
-        if (IsSampler(field->type()->getBasicType()))
+        if (containsSampler(field->type()))
         {
             reorderedFields->push_back(field);
         }
