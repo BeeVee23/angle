@@ -27,6 +27,10 @@
 #include "spirv-tools/libspirv.h"
 #include "spirv-tools/libspirv.hpp"
 
+#if defined(ANDROID)
+#    include <android/log.h>
+#endif
+
 namespace rx
 {
 constexpr std::string_view kPrintfConversionSpecifiers = "diouxXfFeEgGaAcsp";
@@ -98,30 +102,44 @@ std::string PrintFormattedString(const std::string &formatString,
             {
                 // all floats with same convention as snprintf
                 if (size == 2)
+                {
                     bytesWritten = snprintf(out.data(), outSize, formatString.c_str(),
                                             cl_half_to_float(ReadPtrAs<cl_half>(data)));
+                }
                 else if (size == 4)
+                {
                     bytesWritten =
                         snprintf(out.data(), outSize, formatString.c_str(), ReadPtrAs<float>(data));
+                }
                 else
+                {
                     bytesWritten = snprintf(out.data(), outSize, formatString.c_str(),
                                             ReadPtrAs<double>(data));
+                }
                 break;
             }
             default:
             {
                 if (size == 1)
+                {
                     bytesWritten = snprintf(out.data(), outSize, formatString.c_str(),
                                             ReadPtrAs<uint8_t>(data));
+                }
                 else if (size == 2)
+                {
                     bytesWritten = snprintf(out.data(), outSize, formatString.c_str(),
                                             ReadPtrAs<uint16_t>(data));
+                }
                 else if (size == 4)
+                {
                     bytesWritten = snprintf(out.data(), outSize, formatString.c_str(),
                                             ReadPtrAs<uint32_t>(data));
+                }
                 else
+                {
                     bytesWritten = snprintf(out.data(), outSize, formatString.c_str(),
                                             ReadPtrAs<uint64_t>(data));
+                }
                 break;
             }
         }
@@ -292,6 +310,10 @@ void ProcessPrintfStatement(unsigned char *&data,
     }
 
     std::printf("%s", printfOutput.c_str());
+
+#if defined(ANDROID)
+    __android_log_write(ANDROID_LOG_INFO, "ANGLE-CL.Kernel", printfOutput.c_str());
+#endif
 }
 
 std::string GetSpvVersionAsClspvString(spv_target_env spvVersion)
