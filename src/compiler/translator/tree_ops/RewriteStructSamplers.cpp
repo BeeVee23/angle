@@ -28,11 +28,18 @@ struct StructureData
 {
     // The structure this was replaced with.  If nullptr, it means the structure is removed (because
     // it had all samplers).
-    //
-    // ParseContext reorders the samplers to the end of the struct, so the EOpIndexDirectStruct
-    // expressions that select non-sampler members don't have to change when they are moved out of
-    // the struct.
     const TStructure *modified;
+
+    // The indices of the fields in the rewritten structure corresponding to the fields in the
+    // original structure.  If a field is removed (i.e. it's a sampler or an empty struct), the
+    // index is kInvalid.
+    //
+    // Note that even though ParseContext reorders samplers to the end of the struct, this is not
+    // sufficient when a struct contains another struct that's entirely made up of samplers; that
+    // inner struct is removed entirely, shifting the indices of the subsequent fields.
+    TVector<size_t> fieldIndexMap;
+
+    static constexpr size_t kInvalid = static_cast<size_t>(-1);
 };
 
 using StructureMap        = angle::HashMap<const TStructure *, StructureData>;
@@ -245,8 +252,39 @@ TIntermTyped *RewriteModifiedStructFieldSelectionExpression(
             case EOpIndexDirectStruct:
                 if (!isSampler)
                 {
-                    rewritten =
-                        new TIntermBinary(EOpIndexDirectStruct, rewritten, indexNode->getRight());
+                    // If the struct definition was modified, the field index might have changed.
+                    const TStructure *originalStruct = indexNode->getLeft()->getType().getStruct();
+                    ASSERT(originalStruct);
+
+                    TIntermTyped *indexExpression = indexNode->getRight();
+
+                    auto structureDataIt = structureMap.find(originalStruct);
+                    if (structureDataIt != structureMap.end())
+                    {
+                        // 1. Get the original field index.
+                        TIntermConstantUnion *indexConstant = indexExpression->getAsConstantUnion();
+                        ASSERT(indexConstant);
+                        // Note: EOpIndexDirectStruct is only used with constant indices.
+                        int originalIndex = indexConstant->getIConst(0);
+
+                        // 2. Get the new field index.
+                        const StructureData &data = structureDataIt->second;
+                        ASSERT(originalIndex >= 0 &&
+                               static_cast<size_t>(originalIndex) < data.fieldIndexMap.size());
+                        size_t newIndex = data.fieldIndexMap[originalIndex];
+
+                        // The field should not have been removed if we are accessing it and it's
+                        // not a sampler.
+                        ASSERT(newIndex != StructureData::kInvalid);
+
+                        // 3. Create the new index node if the index changed.
+                        if (static_cast<int>(newIndex) != originalIndex)
+                        {
+                            indexExpression = CreateIndexNode(static_cast<int>(newIndex));
+                        }
+                    }
+
+                    rewritten = new TIntermBinary(EOpIndexDirectStruct, rewritten, indexExpression);
                 }
                 break;
 
@@ -399,6 +437,8 @@ class RewriteStructSamplersTraverser final : public TIntermTraverser
 
         modifiedData->modified = nullptr;
 
+        size_t newFieldIndex = 0;
+
         for (size_t fieldIndex = 0; fieldIndex < structure->fields().size(); ++fieldIndex)
         {
             const TField *field    = structure->fields()[fieldIndex];
@@ -407,6 +447,9 @@ class RewriteStructSamplersTraverser final : public TIntermTraverser
             // If the field is a sampler, or a struct that's entirely removed, skip it.
             if (!fieldType.isSampler() && !isRemovedStructType(fieldType))
             {
+                modifiedData->fieldIndexMap.push_back(newFieldIndex);
+                ++newFieldIndex;
+
                 TType *newType = nullptr;
 
                 // Otherwise, if it's a struct that's replaced, create a new field of the replaced
@@ -434,6 +477,10 @@ class RewriteStructSamplersTraverser final : public TIntermTraverser
                 TField *newField =
                     new TField(newType, field->name(), field->line(), field->symbolType());
                 newFieldList->push_back(newField);
+            }
+            else
+            {
+                modifiedData->fieldIndexMap.push_back(StructureData::kInvalid);
             }
         }
 
