@@ -86,6 +86,24 @@
       "parentUuid": "5e4e19cc_8cc23fe4",
       "revId": "59db0118e012583b07b2b60bb4727226036c113a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a0156a_4788f129",
+        "filename": "src/tests/capture_tests/expected/CapturedTest_ActiveTextures_ES3_Vulkan_shared.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-26T03:36:11Z",
+      "side": 1,
+      "message": "I believe this is the diff causing the test to fail:\n```\n+++ CapturedTest_ActiveTextures_ES3_Vulkan_shared.cpp\n\n@@ -1,7 +1,3 @@\n\n-#ifdef UNSAFE_BUFFERS_BUILD\n-#pragma allow_unsafe_buffers\n-#endif\n-\n #include \"angle_trace_gl.h\"\n #include \"CapturedTest_ActiveTextures_ES3_Vulkan.h\"\n ```\nThat means we need to update the golden output.  To do that, you must run the `capture_tests.py` script with `--overwrite-expected`.  I think you also need `angle_with_capture_by_default \u003d true` in your GN args, and a CL build.  I can help with these if needed.",
+      "parentUuid": "e5f4f3e7_28815376",
+      "revId": "59db0118e012583b07b2b60bb4727226036c113a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
