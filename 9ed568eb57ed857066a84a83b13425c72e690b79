@@ -270,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f63a66c_f3f213b7",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-26T01:57:10Z",
+      "side": 1,
+      "message": "Ah no, just needed to beg a little, feeling all better now 😂",
+      "parentUuid": "ef18a518_dcc195fe",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4349bea_633fdfcd",
@@ -453,6 +471,24 @@
       "side": 1,
       "message": "Will we ever do FP16 transform for HLSL uniforms? I set a default `false` value here so that we don\u0027t have to change code in backends that work for HLSL shader code: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/d3d/ProgramExecutableD3D.cpp;l\u003d2613;drc\u003d48f660fbabd7ec824f280cbdf7f33dac87ef37dc. Is that not preferred?",
       "parentUuid": "05d76f8d_47febbb8",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db2de643_38a60a63",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-26T01:57:10Z",
+      "side": 1,
+      "message": "We tend to avoid default value arguments since they tend to make code less readable. In this case, if I\u0027m not mistaken this is just a few extra places that take a parameter, so it\u0027s not too onerous to be explicit.",
+      "parentUuid": "9a5471c1_addbba53",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
