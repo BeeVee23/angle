@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14101525_906f2910",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 16
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-26T20:29:42Z",
+      "side": 1,
+      "message": "It seems that Windows/SwS will also use this path. Is there a way to separate the D3D11 path completely?",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "909a8322c5bcf2fae984d63522c62314948b80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
