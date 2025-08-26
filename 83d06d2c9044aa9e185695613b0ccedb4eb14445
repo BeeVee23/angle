@@ -46,6 +46,30 @@
       },
       "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce804bb_a93365d1",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-26T18:11:03Z",
+      "side": 0,
+      "message": "This is probably something that will need to remain downstream.  If the tracer was broken every time we tried to use it... it would kind of kill the tracer.\n\nWe autogenerate most of the code needed, can you provide an example of something that breaks?  I know the captures themselves don\u0027t work unless you populate pointer handling, but otherwise should be good.",
+      "parentUuid": "fdfd80dd_8566c95b",
+      "range": {
+        "startLine": 1456,
+        "startChar": 4,
+        "endLine": 1456,
+        "endChar": 27
+      },
+      "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
