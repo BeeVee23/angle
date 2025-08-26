@@ -21388,6 +21388,37 @@ void main() {
 
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::transparentBlack);
 }
+
+// Test for a bug where a nested struct containing a sampler caused an OOB
+// read.
+TEST_P(GLSLTest_ES3, NestedStructWithSampler)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+
+struct Inner {
+    sampler2D tex;
+};
+
+uniform struct Outer {
+    Inner i;
+    float f;
+} u_o;
+
+out vec4 my_FragColor;
+
+void main()
+{
+    // Access a member of the uniform to ensure it's not optimized away
+    // by the compiler, which could hide the bug.
+    my_FragColor = vec4(u_o.f);
+})";
+
+    GLuint shader = CompileShader(GL_VERTEX_SHADER, kFS);
+    EXPECT_NE(0u, shader);
+    glDeleteShader(shader);
+}
+
 }  // anonymous namespace
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32(
