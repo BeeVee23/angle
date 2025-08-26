@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229fbd56_08e00661",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-08-26T03:58:40Z",
+      "side": 0,
+      "message": "The original intent with this stuff was that ANGLE\u0027s capture code would be built no matter what, to ensure it doesn\u0027t get broken, even if not in use.  I know Mohan updated it at some point to not be included in libraries or distributions, but is this change to prevent it from building at all?",
+      "range": {
+        "startLine": 1456,
+        "startChar": 4,
+        "endLine": 1456,
+        "endChar": 27
+      },
+      "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
