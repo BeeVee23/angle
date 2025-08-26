@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c37eff_2eba8c79",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-26T17:42:17Z",
+      "side": 1,
+      "message": "FYI, style-wise we try not to add methods to structs. It deviates from the `mMember` notation where in the implementation of these methods it\u0027s not obvious what variables are members.\n\nI\u0027m not opposed to having an inline method, like `isReadOnly` can be. For the more complicated one, you can consider an out-of-struct helper like `GetKernelArgumentMemoryHandle(...)`.",
+      "revId": "f046cfa48901c32a9d8e704294df9d4841e66947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
