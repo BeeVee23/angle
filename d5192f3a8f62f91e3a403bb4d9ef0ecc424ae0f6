@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a98049_a95d3775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-08-26T05:20:34Z",
+      "side": 1,
+      "message": "Could you please take a look ? This change is almost same with the previous change,\nhttps://chromium-review.googlesource.com/c/angle/angle/+/4022963, but postponed the setting a value to `checkConfigSupport` to avoid many build issues occurred previously.\n\nConfirmed self build on `linux64-clang`, `yocto64-gcc`, `android64-clang`, `windows64-clang`.\nConfirmed functionalities on ANGLE with Weston compositor.",
+      "revId": "d5192f3a8f62f91e3a403bb4d9ef0ecc424ae0f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
