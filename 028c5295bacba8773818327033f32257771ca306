@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff23976_36c117c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-26T21:17:21Z",
+      "side": 1,
+      "message": "Thanks for the patch.  I guess this is a configuration not tested by the Angle commit queue?",
+      "revId": "028c5295bacba8773818327033f32257771ca306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071a7ccb_92912f15",
