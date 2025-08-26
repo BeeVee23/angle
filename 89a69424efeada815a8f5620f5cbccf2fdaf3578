@@ -16,6 +16,24 @@
       "message": "Just curious, why can\u0027t we fix it by changing this line https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/renderer_utils.cpp;l\u003d1336;drc\u003dd4d423569c4376626650e88febb6952d4c340bd9\n\n```\nANGLE_CHECK_GL_MATH(contextImpl, startVertexInt64 \u003c\u003d std::numeric_limits\u003cGLuint\u003e::max());\n```\n\nto\n\n```\nANGLE_CHECK_GL_MATH(contextImpl, startVertexInt64 \u003c\u003d std::numeric_limits\u003cGLint\u003e::max());\n```",
       "revId": "89a69424efeada815a8f5620f5cbccf2fdaf3578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ff801f_fb686713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-08-26T03:27:36Z",
+      "side": 1,
+      "message": "It is std::numeric_limits\u003cGLint\u003e::max() now. You may mean change int max to uint max. The thing is that all vertex indices are stored in int in ANGLE. If the vertex index is greater than int max (2^31-1), ANGLE would not upconvert it to 32-bit\nunsigned integer, resulting in overflow.",
+      "parentUuid": "8df8e281_1351559a",
+      "revId": "89a69424efeada815a8f5620f5cbccf2fdaf3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
