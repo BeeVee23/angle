@@ -16,6 +16,24 @@
       "message": "Bear with us on these clspv bitcode blob updates @syoussefi@chromium.org, I am working on a GN script to generate these. This CL should be the last update to these blobs, will remove blobs once I finish.",
       "revId": "8a205ae5a1f4c788b37cb7f4673f4e7b2ebe23ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e08ebae_8ac9f09c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-26T17:49:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4f0a011_2c81a65f",
+      "revId": "8a205ae5a1f4c788b37cb7f4673f4e7b2ebe23ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
