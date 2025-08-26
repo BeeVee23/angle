@@ -34,6 +34,24 @@
       "parentUuid": "8df8e281_1351559a",
       "revId": "89a69424efeada815a8f5620f5cbccf2fdaf3578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcc617d_6d5475b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-26T17:17:06Z",
+      "side": 1,
+      "message": "Oh yes, I meant the other way, sorry for the typo.\n\nThank you for the explanations.",
+      "parentUuid": "96ff801f_fb686713",
+      "revId": "89a69424efeada815a8f5620f5cbccf2fdaf3578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
