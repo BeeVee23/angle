@@ -9,6 +9,7 @@
 #include "libANGLE/renderer/d3d/ShaderD3D.h"
 
 #include "common/system_utils.h"
+#include "common/unsafe_buffers.h"
 #include "common/utilities.h"
 #include "libANGLE/Caps.h"
 #include "libANGLE/Compiler.h"
@@ -303,7 +304,7 @@ std::shared_ptr<ShaderTranslateTask> ShaderD3D::compile(const gl::Context *conte
     if (gl::DebugAnnotationsActive(context))
     {
         sourcePath = angle::CreateTemporaryFile().value();
-        writeFile(sourcePath.c_str(), source.c_str(), source.length());
+        ANGLE_UNSAFE_TODO(writeFile(sourcePath.c_str(), source.c_str(), source.length()));
         options->lineDirectives = true;
         options->sourcePath     = true;
     }
