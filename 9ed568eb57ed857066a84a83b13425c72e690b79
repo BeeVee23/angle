@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9907294_827a95ce",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-26T18:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069549af_98b466c5",
+      "range": {
+        "startLine": 301,
+        "startChar": 19,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385a3c53_5b733e8f",
@@ -489,6 +513,24 @@
       "side": 1,
       "message": "We tend to avoid default value arguments since they tend to make code less readable. In this case, if I\u0027m not mistaken this is just a few extra places that take a parameter, so it\u0027s not too onerous to be explicit.",
       "parentUuid": "9a5471c1_addbba53",
+      "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404287a0_c5dcf8c7",
+        "filename": "src/libANGLE/renderer/renderer_utils.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-26T18:27:36Z",
+      "side": 1,
+      "message": "Thank you for the explanations.",
+      "parentUuid": "db2de643_38a60a63",
       "revId": "9ed568eb57ed857066a84a83b13425c72e690b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
