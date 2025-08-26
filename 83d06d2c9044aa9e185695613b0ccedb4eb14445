@@ -22,6 +22,30 @@
       },
       "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfd80dd_8566c95b",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 3723387
+      },
+      "writtenOn": "2025-08-26T17:02:20Z",
+      "side": 0,
+      "message": "Yeah this change makes it so that the complement isn\u0027t built.\n\nRequested internally. As new API calls are being added, build failures spawn on the capture side (missing function definitions). Because most didn\u0027t know where to put the new functions or how to implement them, this is a sort of band-aid to minimize the effects of a missing function definition in capture.\n\nAn upcoming effort of mine will be to autogenerate temporary function definitions so we won\u0027t have these issues. But until then, this seems to be the best option.",
+      "parentUuid": "229fbd56_08e00661",
+      "range": {
+        "startLine": 1456,
+        "startChar": 4,
+        "endLine": 1456,
+        "endChar": 27
+      },
+      "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
