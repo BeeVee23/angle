@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071a7ccb_92912f15",
+        "filename": "unsafe_buffers_paths.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-26T21:16:21Z",
+      "side": 1,
+      "message": "This is an not the preferred way of suppressing an individual file unless is is generated (and even then we\u0027ll someday get to working through templates).\nInstead, place the following into the trace_event.h file (right after the include guard):\n\n```\n#ifdef UNSAFE_BUFFERS_BUILD\n#    pragma allow_unsafe_buffers\n#endif\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "028c5295bacba8773818327033f32257771ca306",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
