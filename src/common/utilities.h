@@ -19,14 +19,14 @@
 
 #include <math.h>
 #include <string>
-#include <vector>
+#    include <string_view>
+#    include <vector>
 
-#include "angle_gl.h"
+#    include "angle_gl.h"
 
-#include "common/PackedEnums.h"
-#include "common/mathutil.h"
-#include "common/platform.h"
-#    include "common/unsafe_buffers.h"
+#    include "common/PackedEnums.h"
+#    include "common/mathutil.h"
+#    include "common/platform.h"
 
 namespace sh
 {
@@ -389,7 +389,7 @@ void FillWithNullptr(T *array)
 }
 }  // namespace angle
 
-ANGLE_UNSAFE_BUFFER_USAGE void writeFile(const char *path, const void *data, size_t size);
+void writeFile(const char *path, std::string_view content);
 
 // Get the underlying type. Useful for indexing into arrays with enum values by avoiding the clutter
 // of the extraneous static_cast<>() calls.
