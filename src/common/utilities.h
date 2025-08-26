@@ -26,6 +26,7 @@
 #include "common/PackedEnums.h"
 #include "common/mathutil.h"
 #include "common/platform.h"
+#include "common/unsafe_buffers.h"
 
 namespace sh
 {
@@ -388,7 +389,7 @@ void FillWithNullptr(T *array)
 }
 }  // namespace angle
 
-void writeFile(const char *path, const void *data, size_t size);
+ANGLE_UNSAFE_BUFFER_USAGE void writeFile(const char *path, const void *data, size_t size);
 
 // Get the underlying type. Useful for indexing into arrays with enum values by avoiding the clutter
 // of the extraneous static_cast<>() calls.
