@@ -4,6 +4,10 @@
 // found in the LICENSE file.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 // utilities.cpp: Conversion functions and other utility routines.
 
 #include "common/utilities.h"
@@ -11,7 +15,6 @@
 #include "common/mathutil.h"
 #include "common/platform.h"
 #include "common/string_utils.h"
-#include "common/unsafe_buffers.h"
 
 #include <set>
 
@@ -39,7 +42,7 @@ gl::IndexRange ComputeTypedIndexRange(const IndexType *indices,
     {
         for (size_t i = 0; i < count; i++)
         {
-            IndexType index = ANGLE_UNSAFE_TODO(indices[i]);
+            IndexType index = indices[i];
             if (index == primitiveRestartIndex)
             {
                 continue;
@@ -53,7 +56,7 @@ gl::IndexRange ComputeTypedIndexRange(const IndexType *indices,
     {
         for (size_t i = 0; i < count; i++)
         {
-            IndexType index = ANGLE_UNSAFE_TODO(indices[i]);
+            IndexType index = indices[i];
             minIndex        = std::min(minIndex, index);
             maxIndex        = std::max(maxIndex, index);
         }
@@ -996,8 +999,8 @@ unsigned int ParseArrayIndex(const std::string &name, size_t *nameLengthWithoutA
         if (indexIsValidDecimalNumber)
         {
             errno = 0;  // reset global error flag.
-            unsigned long subscript = ANGLE_UNSAFE_TODO(
-                strtoul(name.c_str() + open + 1, /*endptr*/ nullptr, /*radix*/ 10));
+            unsigned long subscript =
+                strtoul(name.c_str() + open + 1, /*endptr*/ nullptr, /*radix*/ 10);
 
             // Check if resulting integer is out-of-range or conversion error.
             if (angle::base::IsValueInRangeForNumericType<uint32_t>(subscript) &&
@@ -1449,7 +1452,7 @@ bool IsQueryEntryPoint(EntryPoint entryPoint)
 }
 }  // namespace angle
 
-void writeFile(const char *path, const void *content, size_t size)
+void writeFile(const char *path, std::string_view content)
 {
 #if !defined(ANGLE_ENABLE_WINDOWS_UWP)
     FILE *file = fopen(path, "w");
@@ -1459,8 +1462,7 @@ void writeFile(const char *path, const void *content, size_t size)
         return;
     }
 
-    // SAFETY: required from caller, enforced by ANGLE_UNSAFE_BUFFER_USAGE in header.
-    ANGLE_UNSAFE_BUFFERS(fwrite(content, sizeof(char), size, file));
+    fwrite(content.data(), sizeof(char), content.size(), file);
     fclose(file);
 #else
     UNREACHABLE();
