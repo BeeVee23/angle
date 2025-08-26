@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e8ec0a_7e9d1d05",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-26T17:49:08Z",
+      "side": 1,
+      "message": "```suggestion\n    else if (isWritable \u0026\u0026\n```",
+      "revId": "3b426edaa07171194ba66e8fea879e7c333db513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f24af91_62e39cc7",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-26T17:49:08Z",
+      "side": 1,
+      "message": "This is only valid because `insertBarrier` is a full everything-\u003eeverything barrier, right?",
+      "revId": "3b426edaa07171194ba66e8fea879e7c333db513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
