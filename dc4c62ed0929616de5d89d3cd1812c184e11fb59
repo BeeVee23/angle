@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13a390c_4b188110",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-27T18:55:31Z",
+      "side": 1,
+      "message": "Would you mind fixing this I assume it\u0027s supposed to be\n```suggestion\n    gl::DrawElementsType dstIndexTypeOrInvalid \u003d indexTypeOrInvalid;\n```",
+      "range": {
+        "startLine": 1115,
+        "startChar": 25,
+        "endLine": 1115,
+        "endChar": 46
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fec0d94_c039c048",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-27T18:55:31Z",
+      "side": 1,
+      "message": "unimplemented?\n```suggestion\n    \n```",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 41
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

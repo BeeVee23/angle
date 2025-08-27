@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c565610_6a262c37",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-27T18:55:31Z",
+      "side": 0,
+      "message": "These are technically still unimplemented right, maybe just remove ContextWgpu.cpp changes from this CL?",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 21
+      },
+      "revId": "5d9d9b9bd7b8c92d54f84d258c75c2d52a96d367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
