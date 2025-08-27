@@ -94,6 +94,30 @@
       },
       "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939e055d_956388d6",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-27T20:15:12Z",
+      "side": 0,
+      "message": "Let\u0027s go ahead and abandon this for now then.\n\nWill close the thread and Abandon.",
+      "parentUuid": "2a77770c_b682f698",
+      "range": {
+        "startLine": 1456,
+        "startChar": 4,
+        "endLine": 1456,
+        "endChar": 27
+      },
+      "revId": "83d06d2c9044aa9e185695613b0ccedb4eb14445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
