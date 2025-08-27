@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1cd8fa_9fcb20ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-27T15:57:11Z",
+      "side": 1,
+      "message": "Thanks for writing so many tests for RGB565 format.",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
