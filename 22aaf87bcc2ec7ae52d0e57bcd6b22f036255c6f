@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157f6358_f274b2b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T00:27:01Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a4e318_9f0335b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T00:27:01Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedad5a3_e02993e7",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T00:27:01Z",
+      "side": 1,
+      "message": "Suggestion: We could keep the non-float16 code here (`if (!isFloat16)`; since it is shorter) and return after `memcpy()` to reduce braces?",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 18
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7717112_07f70584",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T00:27:01Z",
+      "side": 1,
+      "message": "nit: Does it work without `isFloat16` here? (Same for the others below)",
+      "range": {
+        "startLine": 947,
+        "startChar": 73,
+        "endLine": 947,
+        "endChar": 87
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
