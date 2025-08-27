@@ -16,6 +16,57 @@
       "message": "An alternative would be to put this in some pre-existing file like platform.h, but I think that combining these would be less desirable.",
       "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cd9501_0e0fd204",
+        "filename": "src/common/unsafe_buffers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T22:07:26Z",
+      "side": 1,
+      "message": "I\u0027m not particularly keen on this one. Looking at usage, it looks like lots of noise.\n\nWhat if we don\u0027t sprinkle TODOs for now and try to annotate (or better yet, remove) all unsafe stuff from a file before dropping `pragma allow_unsafe_buffers`? Maybe once we are close to the end of the work, and only gnarly stuff remain, we can add TODO on whatever\u0027s left. Right now, there should be enough low hanging fruit to simply fix instead of marking TODO.\n\nIf you\u0027re worried about a risk of more unsafe stuff added in the meantime, there\u0027s little risk of that in most areas of the code as the project is pretty mature at this point.\n\n---\n\nFWIW the comment also holds for sprinkling `ANGLE_UNSAFE_BUFFERS`; you might find you can fix many of these just as easily as annotating them.",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0fbb23_1ea52ff8",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T22:07:26Z",
+      "side": 1,
+      "message": "What\u0027s the bar for these comments? This is devoid of information, really. It doesn\u0027t say what\u0027s required by caller (that `content` has at least `size` bytes).",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dd2cad_4de47711",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T22:07:26Z",
+      "side": 1,
+      "message": "What exactly is _enforced_ by `ANGLE_UNSAFE_BUFFER_USAGE`? Doesn\u0027t the header\u0027s attribute just say \"danger, this is unsafe\"?\n\nOr rather, is this trying to say that because of `ANGLE_UNSAFE_BUFFER_USAGE` on `writeFile` the caller _promised_ this is safe, so this is transitively safe based on the same promise? That makes sense, but I\u0027m not sure \"enforced\" is the right way to convey this.",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
