@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "632c55e1_e23089c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129734
+      },
+      "writtenOn": "2025-08-27T05:07:36Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/6880512 (alternate patch) passes CQ.",
+      "revId": "9894a93e8912a053d8c7eb7697fa49bd0b6842d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
