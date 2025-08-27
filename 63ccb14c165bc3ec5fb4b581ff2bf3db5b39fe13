@@ -45,6 +45,30 @@
       },
       "revId": "63ccb14c165bc3ec5fb4b581ff2bf3db5b39fe13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84db1b3c_3ba975a5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 35
+      },
+      "lineNbr": 5723,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T23:32:08Z",
+      "side": 1,
+      "message": "I have added the setting to a few test suites to force-enable the flag on SwS (run on Linux). However, we could extend it to more test suites (or bots if they support renderable BGR565?).",
+      "parentUuid": "3ebd2f3a_165dfb67",
+      "range": {
+        "startLine": 5723,
+        "startChar": 20,
+        "endLine": 5723,
+        "endChar": 40
+      },
+      "revId": "63ccb14c165bc3ec5fb4b581ff2bf3db5b39fe13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
