@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c503e5c0_b0008ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-27T16:36:32Z",
+      "side": 1,
+      "message": "An alternative would be to put this in some pre-existing file like platform.h, but I think that combining these would be less desirable.",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
