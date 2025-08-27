@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10f6f528_05d2b61d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T16:18:05Z",
+      "side": 1,
+      "message": "This feels like there\u0027s a separate bug. There\u0027s a map that says if you\u0027re reading from format X implemented as Y, use the XToY function. Some configuration in that map seems off, either in d3d or in your change.",
+      "revId": "909a8322c5bcf2fae984d63522c62314948b80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14101525_906f2910",
         "filename": "src/libGLESv2.gni",
         "patchSetId": 16
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Is there no #if to use?",
       "parentUuid": "14101525_906f2910",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "909a8322c5bcf2fae984d63522c62314948b80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d9dee0_d882c6fa",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 16
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T16:18:05Z",
+      "side": 1,
+      "message": "There can\u0027t be a build-time decision for this. The same build on windows may use d3d or vulkan and the decision is runtime.",
+      "parentUuid": "0cabe3d1_af26e75b",
       "range": {
         "startLine": 175,
         "startChar": 0,
