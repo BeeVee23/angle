@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ab0d6e_339eafae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129734
+      },
+      "writtenOn": "2025-08-27T05:06:57Z",
+      "side": 1,
+      "message": "Apologies for the noise here (I should\u0027ve run CQ earlier), but it looks like this alternate patch actually passes all the CQ. \n\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6880511 seems to cause some other failures. It appears there\u0027s some other invariants/assumptions being broken by that approach.\n\nThis patch passes CQ.",
+      "revId": "27631b781ede6876bb43343b4b3e56ae475c7958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
