@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13befd9_02e79abf",
+        "filename": "src/common/unsafe_buffers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-27T23:10:06Z",
+      "side": 1,
+      "message": "The idea is to ensure that new code is written in a safe manner. New files should start off without the pragma, so that unsafety can be flagged.  But for existing files, without the ability to localize to an expressions, unsafe code can be added but be hidden by the unsafe pragma.",
+      "parentUuid": "b1cd9501_0e0fd204",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0fbb23_1ea52ff8",
@@ -65,6 +83,42 @@
       "writtenOn": "2025-08-27T22:07:26Z",
       "side": 1,
       "message": "What exactly is _enforced_ by `ANGLE_UNSAFE_BUFFER_USAGE`? Doesn\u0027t the header\u0027s attribute just say \"danger, this is unsafe\"?\n\nOr rather, is this trying to say that because of `ANGLE_UNSAFE_BUFFER_USAGE` on `writeFile` the caller _promised_ this is safe, so this is transitively safe based on the same promise? That makes sense, but I\u0027m not sure \"enforced\" is the right way to convey this.",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697ad765_bebe5b2e",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-27T23:10:06Z",
+      "side": 1,
+      "message": "That should be in the header. Should say something like: // PRECONDITION: content must be valid for at least size bytes.",
+      "parentUuid": "ae0fbb23_1ea52ff8",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a06591_2393c093",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-27T23:10:06Z",
+      "side": 1,
+      "message": "Angle_unsafe_buffer_usage marks the function as unsafe, so that calling it will trigger an unsafe buffer warning exactly as would occur when calling memset() et al. So the caller needs to wrap those calls in UNSAFE_BUFFERS() or propagate the unsafety to its caller via UNSAFE_BUFFER_USAGE() until we reach something that is safe.",
+      "parentUuid": "b1dd2cad_4de47711",
       "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
