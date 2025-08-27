@@ -134,6 +134,30 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
     {
         return angle::Result::Continue;
     }
+
+    bool hasTextureUpdates = false;
+    for (const SubresourceUpdate &srcUpdate : *currentLevelQueue)
+    {
+        if (srcUpdate.updateSource == UpdateSource::Texture &&
+            isTextureLevelInAllocatedImage(srcUpdate.targetLevel))
+        {
+            hasTextureUpdates = true;
+            break;
+        }
+    }
+
+    std::optional<CommandEncoderHandle> encoder;
+    if (hasTextureUpdates)
+    {
+        if (contextWgpu->hasActiveRenderPass())
+        {
+            ANGLE_TRY(
+                contextWgpu->endRenderPass(webgpu::RenderPassClosureReason::CopyBufferToTexture));
+        }
+        contextWgpu->ensureCommandEncoderCreated();
+        encoder.emplace(contextWgpu->getCurrentCommandEncoder());
+    }
+
     WGPUTexelCopyTextureInfo dst = WGPU_TEXEL_COPY_TEXTURE_INFO_INIT;
     dst.texture                  = mTexture.get();
     std::vector<PackedRenderPassColorAttachment> colorAttachments;
@@ -167,15 +191,13 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
                 ASSERT(srcUpdate.layerCount == 1);
                 copyExtent.depthOrArrayLayers = srcUpdate.layerCount;
 
-                ANGLE_TRY(contextWgpu->flush(webgpu::RenderPassClosureReason::CopyBufferToTexture));
-                contextWgpu->ensureCommandEncoderCreated();
-                CommandEncoderHandle encoder = contextWgpu->getCurrentCommandEncoder();
+                ASSERT(encoder.has_value());
 
                 WGPUTexelCopyBufferInfo copyInfo = WGPU_TEXEL_COPY_BUFFER_INFO_INIT;
                 copyInfo.layout                  = srcUpdate.textureDataLayout;
                 copyInfo.buffer                  = srcUpdate.textureData.get();
-                mProcTable->commandEncoderCopyBufferToTexture(encoder.get(), &copyInfo, &dst,
-                                                              &copyExtent);
+                mProcTable->commandEncoderCopyBufferToTexture(encoder.value().get(), &copyInfo,
+                                                              &dst, &copyExtent);
             }
             break;
 
@@ -227,6 +249,7 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
         frameBuffer->updateDepthStencilAttachment(CreateNewDepthStencilAttachment(
             depthValue, stencilValue, textureView, updateDepth, updateStencil));
     }
+
     currentLevelQueue->clear();
 
     return angle::Result::Continue;
