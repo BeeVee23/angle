@@ -16,6 +16,24 @@
       "message": "Please remove this, there\u0027s no reason this wouldn\u0027t run on non-Vulkan",
       "revId": "55a1dc18d2a5f618a7c278bb019c703e96d887e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95eb3f9d_9e3dc020",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21396,
+      "author": {
+        "id": 1129734
+      },
+      "writtenOn": "2025-08-27T02:31:53Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9dd1fc16_6d71cc33",
+      "revId": "55a1dc18d2a5f618a7c278bb019c703e96d887e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
