@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fc2cf0_58fdb99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T22:41:22Z",
+      "side": 1,
+      "message": "@yuxinhu@google.com I lost your +1",
+      "revId": "609b4ebcefa10fbe75aeb8c516eae372acd5a9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
