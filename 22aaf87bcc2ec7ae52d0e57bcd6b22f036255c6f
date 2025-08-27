@@ -181,6 +181,30 @@
       },
       "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6995c3c_0517ef99",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-27T20:21:16Z",
+      "side": 1,
+      "message": "I see! That makes sense. Thank you. I have removed the `isFloat16`.",
+      "parentUuid": "9a279d4a_74eeb957",
+      "range": {
+        "startLine": 947,
+        "startChar": 73,
+        "endLine": 947,
+        "endChar": 87
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
