@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7036437_ae61c270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-27T01:09:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157f6358_f274b2b2",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "98a4e318_9f0335b2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 24
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abe3b99_8d43e98f",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-27T01:09:54Z",
+      "side": 1,
+      "message": "That\u0027s a good idea.",
+      "parentUuid": "eedad5a3_e02993e7",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 18
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7717112_07f70584",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-08-27T00:27:01Z",
       "side": 1,
       "message": "nit: Does it work without `isFloat16` here? (Same for the others below)",
+      "range": {
+        "startLine": 947,
+        "startChar": 73,
+        "endLine": 947,
+        "endChar": 87
+      },
+      "revId": "22aaf87bcc2ec7ae52d0e57bcd6b22f036255c6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5f4c24_6aabd57d",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-27T01:09:54Z",
+      "side": 1,
+      "message": "Not really, we need this bit to tell the final function that writes data to memory:  \"this GLfloat data will be interpreted by shader code as 16-bit, please transform the data before storing into memory, and make sure the transformed data is still aligned with the layout requirement\". We can\u0027t pack this bit in any other existing function parameters.",
+      "parentUuid": "c7717112_07f70584",
       "range": {
         "startLine": 947,
         "startChar": 73,
