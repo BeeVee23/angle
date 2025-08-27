@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e15660_b81b4948",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-27T22:55:26Z",
+      "side": 1,
+      "message": "IMO this is brittle because we have to exactly match the conditions that lead to a texture update, right? Can we just do the endRenderPass() + encoder.emplace() lazily instead. Then we can get rid of the loop.",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 66
+      },
+      "revId": "56e9636e9c172b0b4a106d9d60d79766811312d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
