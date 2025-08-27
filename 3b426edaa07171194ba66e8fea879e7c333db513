@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b545530_04934f84",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-27T20:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e8ec0a_7e9d1d05",
+      "revId": "3b426edaa07171194ba66e8fea879e7c333db513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f24af91_62e39cc7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-26T17:49:08Z",
       "side": 1,
       "message": "This is only valid because `insertBarrier` is a full everything-\u003eeverything barrier, right?",
+      "revId": "3b426edaa07171194ba66e8fea879e7c333db513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783f9227_17940a24",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-27T20:12:39Z",
+      "side": 1,
+      "message": "yeah, kinda - it\u0027s a compute-compute barrier with RAW memory barrier. it should be okay in this case because `addMemoryDependencies` is only used with compute-compute dispatches at the moment.\n\nhowever, I did have a discussion with @g.tammana@samsung.com on this one, we are looking into reworking this to make use of `CommandBufferAccess` instead in a future change.",
+      "parentUuid": "2f24af91_62e39cc7",
       "revId": "3b426edaa07171194ba66e8fea879e7c333db513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
