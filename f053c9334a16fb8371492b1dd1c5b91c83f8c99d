@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "409757b3_878b19ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-27T23:13:03Z",
+      "side": 1,
+      "message": "Let me know if any of my responses make sense to you. Thanks!",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1cd9501_0e0fd204",
@@ -119,6 +136,24 @@
       "side": 1,
       "message": "Angle_unsafe_buffer_usage marks the function as unsafe, so that calling it will trigger an unsafe buffer warning exactly as would occur when calling memset() et al. So the caller needs to wrap those calls in UNSAFE_BUFFERS() or propagate the unsafety to its caller via UNSAFE_BUFFER_USAGE() until we reach something that is safe.",
       "parentUuid": "b1dd2cad_4de47711",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4914922d_29e6b490",
+        "filename": "src/common/utilities.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-27T23:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697ad765_bebe5b2e",
       "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
