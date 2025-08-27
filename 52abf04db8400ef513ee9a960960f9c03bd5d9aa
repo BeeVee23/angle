@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d95d79e_fdad3584",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T23:55:55Z",
+      "side": 1,
+      "message": "Thanks. Done.\nI also expanded the two basic tests in the beginning to cover multiple size combos. (The pack/unpack alignment needed to be set to 1 since the upload data is not aligned to 4).",
+      "parentUuid": "00ff349b_b5d94c44",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d29ba49_1a964d6d",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-27T16:14:30Z",
       "side": 1,
       "message": "If RGBA8 is allowed as readback format for RGB565, that could be a good test too. It\u0027s the difference between vkCopyImageToBuffer vs UtilsVk",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187d0c51_c016d8ed",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3982,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T23:55:55Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "5d29ba49_1a964d6d",
       "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a7be51_7ea3ca73",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4065,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T23:55:55Z",
+      "side": 1,
+      "message": "The test is blitting from RGBA to RGB565. The test name has been updated.",
+      "parentUuid": "f2b4c691_8c23aa96",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c9bb9a_d866f8ab",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-08-27T16:14:30Z",
       "side": 1,
       "message": "Another good test would be RGBA blit to RGB565",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f57999_d751fd71",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-27T23:55:55Z",
+      "side": 1,
+      "message": "Added a test to blit RGB565 to RGBA.",
+      "parentUuid": "e7c9bb9a_d866f8ab",
       "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
