@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff276599_6ef184ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-27T18:14:36Z",
+      "side": 1,
+      "message": "The trace tests fail due to the precision change causes trace render results different from golden images: https://angle-gold.skia.org/search?issue\u003d6851560\u0026crs\u003dgerrit\u0026patchsets\u003d31\u0026corpus\u003dangle.\n\nI compared with the native results, with this change, the diff between ANGLE and NATIVE is actually smaller: https://docs.google.com/spreadsheets/d/15Qziuhfdxa4EPE_aHak6hnpSc7XsrCkzTFNuVXWqoTU/edit?usp\u003dsharing\u0026resourcekey\u003d0-uhHL8ViOCXD3Dj8ruTIRag.\n\nI will triage all the trace images when we are happy with the code change.",
+      "revId": "29fe62e47d80a80bd298959051f11747ba94695d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
