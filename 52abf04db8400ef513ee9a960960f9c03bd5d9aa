@@ -16,6 +16,74 @@
       "message": "Thanks for writing so many tests for RGB565 format.",
       "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ff349b_b5d94c44",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T16:14:30Z",
+      "side": 1,
+      "message": "This is going to be a little annoying, but if you use `constexpr uint32_t kWidth \u003d 4, kHeight \u003d 4;` in every test, then you could use different width and heights per test to cover more area. Like using non-square sizes, odd sizes, width \u003e height vs width \u003c height etc.",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d29ba49_1a964d6d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3982,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T16:14:30Z",
+      "side": 1,
+      "message": "If RGBA8 is allowed as readback format for RGB565, that could be a good test too. It\u0027s the difference between vkCopyImageToBuffer vs UtilsVk",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b4c691_8c23aa96",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4065,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T16:14:30Z",
+      "side": 1,
+      "message": "According to the test name:\n\n```suggestion\n// RGBA image.\n```\n\nBut that said, it looks like this is doing the opposite. `fbo1` is the read FBO which RGBA.",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c9bb9a_d866f8ab",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-27T16:14:30Z",
+      "side": 1,
+      "message": "Another good test would be RGBA blit to RGB565",
+      "revId": "52abf04db8400ef513ee9a960960f9c03bd5d9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
