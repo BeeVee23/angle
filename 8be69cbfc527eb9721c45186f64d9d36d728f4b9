@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c37c97_805f3740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-08-27T14:48:56Z",
+      "side": 1,
+      "message": "Cody, PTAL as this week\u0027s Wrangler.",
+      "revId": "8be69cbfc527eb9721c45186f64d9d36d728f4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
