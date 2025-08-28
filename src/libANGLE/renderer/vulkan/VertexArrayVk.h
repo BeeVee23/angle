@@ -105,9 +105,9 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBufferOffsets;
     }
 
-    const gl::AttribArray<GLuint> &getCurrentArrayBufferRelativeOffsets() const
+    GLuint getCurrentArrayBufferRelativeOffset(size_t attribIndex) const
     {
-        return mCurrentArrayBufferRelativeOffsets;
+        return mVertexInputAttribDesc[attribIndex].offset;
     }
 
     const gl::AttribArray<vk::BufferHelper *> &getCurrentArrayBuffers() const
@@ -120,19 +120,31 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBufferFormats;
     }
 
-    const gl::AttribArray<GLuint> &getCurrentArrayBufferStrides() const
+    GLuint getCurrentArrayBufferStride(size_t attribIndex) const
     {
-        return mCurrentArrayBufferStrides;
+        return mVertexInputBindingDesc[attribIndex].stride;
     }
 
-    const gl::AttribArray<GLuint> &getCurrentArrayBufferDivisors() const
+    GLuint getCurrentArrayBufferDivisor(size_t attribIndex) const
     {
-        return mCurrentArrayBufferDivisors;
+        return mVertexInputBindingDesc[attribIndex].divisor;
     }
 
     const gl::AttributesMask &getCurrentArrayBufferCompressed() const
     {
         return mCurrentArrayBufferCompressed;
+    }
+
+    const VkVertexInputBindingDescription2EXT &getCurrentVertexInputBindingDesc(
+        size_t attribIndex) const
+    {
+        return mVertexInputBindingDesc[attribIndex];
+    }
+
+    const VkVertexInputAttributeDescription2EXT &getCurrentVertexInputAttribDesc(
+        size_t attribIndex) const
+    {
+        return mVertexInputAttribDesc[attribIndex];
     }
 
     // Update mCurrentElementArrayBuffer based on the vertex array state
@@ -202,15 +214,14 @@ class VertexArrayVk : public VertexArrayImpl
 
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
-    // The offset into the buffer to the first attrib
-    gl::AttribArray<GLuint> mCurrentArrayBufferRelativeOffsets;
     gl::AttribArray<vk::BufferHelper *> mCurrentArrayBuffers;
+    gl::AttribArray<angle::FormatID> mCurrentArrayBufferFormats;
     // Tracks BufferSerial of mCurrentArrayBuffers since they are always valid to access.
     gl::AttribArray<vk::BufferSerial> mCurrentArrayBufferSerial;
-    // Cache strides of attributes for a fast pipeline cache update when VAOs are changed
-    gl::AttribArray<angle::FormatID> mCurrentArrayBufferFormats;
-    gl::AttribArray<GLuint> mCurrentArrayBufferStrides;
-    gl::AttribArray<GLuint> mCurrentArrayBufferDivisors;
+
+    gl::AttribArray<VkVertexInputBindingDescription2EXT> mVertexInputBindingDesc;
+    gl::AttribArray<VkVertexInputAttributeDescription2EXT> mVertexInputAttribDesc;
+
     vk::BufferHelper *mCurrentElementArrayBuffer;
 
     // Cached element array buffers for improving performance.
