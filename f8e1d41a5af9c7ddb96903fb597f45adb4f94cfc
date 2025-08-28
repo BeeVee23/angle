@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2db69655_77d9eebd",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-28T20:51:42Z",
+      "side": 1,
+      "message": "Thank you, I updated the test code `ExpandedFloatMatrix3Packing` to incorporate 3 additional float uniforms.\n\nI ran this updated test on Both D3D Backend and Vulkan Backend and checked the buffer memory content in RenderDoc.\n\nOn D3D Backends, mat3 uniform data occupies first 11 slots, and float1, float2, float3 uniform data occupy the next 3 slots.\n\n```\nElement, data.x, data.y, data.z, data.w\n0,      00000000, 00000000, 00000000, 00000000\n1,      00000000, 00000000, 00000000, 00000000\n2,      00000000, 00000000, 00000000, 3F800000\n3,      3F800000, 3F800000, 00000000, 00000000\n```\n\nOn Vulkan Backends, mat3 uniform data occupies first 12 slots, and float1, float2, and float3 uniform data occupy the next 3 slots.\n\n```\nElement, data.x, data.y, data.z, data.w\n0,      00000000, 00000000, 00000000, 00000000\n1,      00000000, 00000000, 00000000, 00000000\n2,      00000000, 00000000, 00000000, 00000000\n3,      3F800000, 3F800000, 3F800000, 00000000\n```\n\nOn D3D Backend, mat3 data will occupy a full mat2x4 size of memory, plus 3 additional float on the last row, and the other float uniform data is added right after 3rd slot in the last row.\n\nOn Vulkan Backend, mat3 data will occupy full mat3x4 size of memory, and the other float uniform data is added after the mat3x4 size of memory.\n\nThe existing logic also suggests we don\u0027t pack any data in non-last row / column. The **last written value** only applies to last row / last column.\n```\n        // Clamp the staging data\u0027s size to the last written value so that data packed just after\n        // this matrix is not overwritten.\n        constexpr int kDstFlatSize \u003d\n            GetFlattenedIndex\u003ccolsDst, rowsDst, IsDstColumnMajor\u003e(colsSrc - 1, rowsSrc - 1) + 1;\n```\n\nThat being said, I think the current memset logic you proposed is valid: memset 0 for non-last column / row, because we are not packing any data in those slots, and that also keeps what existing logic does.",
+      "parentUuid": "549ad448_9ad979eb",
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a3b12b0_0df6b58d",
         "filename": "src/libANGLE/renderer/renderer_utils.cpp",
         "patchSetId": 26
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-28T19:39:25Z",
       "side": 1,
       "message": "Clickable link:\n\n```suggestion\n            // http://anglebug.com/42266878\n```",
+      "range": {
+        "startLine": 325,
+        "startChar": 15,
+        "endLine": 325,
+        "endChar": 36
+      },
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d86de60_31682b05",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-28T20:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3b12b0_0df6b58d",
       "range": {
         "startLine": 325,
         "startChar": 15,
@@ -54,6 +96,24 @@
       "writtenOn": "2025-08-28T19:39:25Z",
       "side": 1,
       "message": "nit: Still looks incorrect here, the original matrix has 4x4 floats, the new matrix has 3x4 halfs.",
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1f8bdc_82ae1fbc",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-08-28T20:51:42Z",
+      "side": 1,
+      "message": "Oops, I completely missed this. Thank you.",
+      "parentUuid": "47b44e83_ba97e8e5",
       "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
