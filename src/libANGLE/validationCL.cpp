@@ -1559,7 +1559,7 @@ cl_int ValidateCreateKernel(cl_program program, const char *kernel_name)
         return CL_INVALID_PROGRAM;
     }
     std::vector<std::string> tokenizedKernelNames =
-        angle::SplitString(kernelNames.c_str(), ";", angle::WhitespaceHandling::TRIM_WHITESPACE,
+        angle::SplitString(kernelNames, ";", angle::WhitespaceHandling::TRIM_WHITESPACE,
                            angle::SplitResult::SPLIT_WANT_NONEMPTY);
     if (std::find(tokenizedKernelNames.begin(), tokenizedKernelNames.end(), kernel_name) ==
         tokenizedKernelNames.end())
