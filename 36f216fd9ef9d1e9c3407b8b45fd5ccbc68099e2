@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24809cc_f41314e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bd308c_f2f147f3",
+      "revId": "36f216fd9ef9d1e9c3407b8b45fd5ccbc68099e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c0555f5_f5de304e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-27T22:28:31Z",
       "side": 1,
       "message": "Are the arguments swapped? `getRowOffset` takes slice, then row.",
+      "revId": "36f216fd9ef9d1e9c3407b8b45fd5ccbc68099e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef057766_b2ed2f39",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:59:13Z",
+      "side": 1,
+      "message": "Yep, looks like it.\n\nDone",
+      "parentUuid": "4c0555f5_f5de304e",
       "revId": "36f216fd9ef9d1e9c3407b8b45fd5ccbc68099e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f3f7a0_2c3a9469",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:59:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a85c553_e462cee7",
+      "revId": "36f216fd9ef9d1e9c3407b8b45fd5ccbc68099e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26138597_3e8562b0",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-27T22:28:31Z",
       "side": 1,
       "message": "This needs a better explanation. What coherency issues?",
+      "revId": "36f216fd9ef9d1e9c3407b8b45fd5ccbc68099e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db58545_e9a40004",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:59:13Z",
+      "side": 1,
+      "message": "Our mistake here, disregard the comment.",
+      "parentUuid": "26138597_3e8562b0",
       "revId": "36f216fd9ef9d1e9c3407b8b45fd5ccbc68099e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
