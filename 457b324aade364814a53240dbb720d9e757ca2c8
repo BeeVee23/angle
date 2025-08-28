@@ -22,6 +22,30 @@
       },
       "revId": "457b324aade364814a53240dbb720d9e757ca2c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d982f8_bea20a7e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T19:50:20Z",
+      "side": 1,
+      "message": "Agreed - changed to an enum.\n\nDone.",
+      "parentUuid": "220fccdc_dbd95e69",
+      "range": {
+        "startLine": 399,
+        "startChar": 57,
+        "endLine": 399,
+        "endChar": 72
+      },
+      "revId": "457b324aade364814a53240dbb720d9e757ca2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
