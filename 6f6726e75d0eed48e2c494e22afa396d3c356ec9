@@ -16,6 +16,24 @@
       "message": "Possible simplification, your choice:\n\n```\nauto\u0026 dependencyTracker \u003d isWritable ? mWriteDependencyTracker : mReadDependencyTracker;\n\nif (dependencyTracker.contains(clMem) || dependencyTracker.contains(parentMem) ||\n    dependencyTracker.size() \u003d\u003d kMaxDependencyTrackerSize)\n{\n    needsBarrier \u003d true;\n}\n\n...\n\ndependencyTracker.insert(clMem);\nif (parentMem)\n{\n    dependencyTracker.insert(parentMem);\n}\n```",
       "revId": "6f6726e75d0eed48e2c494e22afa396d3c356ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf6443a_914218b7",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T19:50:05Z",
+      "side": 1,
+      "message": "Acknowledged - will leave it as the author has it.",
+      "parentUuid": "b12d9d17_b68ddc89",
+      "revId": "6f6726e75d0eed48e2c494e22afa396d3c356ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
