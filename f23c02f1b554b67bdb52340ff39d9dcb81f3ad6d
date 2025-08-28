@@ -81,6 +81,24 @@
       "parentUuid": "c9505b57_6bf13e50",
       "revId": "f23c02f1b554b67bdb52340ff39d9dcb81f3ad6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b877bfe_7e82b0b1",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:05:54Z",
+      "side": 1,
+      "message": "Ack, unfortunate that it doesn\u0027t show it to you directly",
+      "parentUuid": "002fafc2_c123c352",
+      "revId": "f23c02f1b554b67bdb52340ff39d9dcb81f3ad6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
