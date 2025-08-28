@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f62c69_d6cedc96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-28T02:01:49Z",
+      "side": 1,
+      "message": "LGTM % nits and 1 question",
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a13a390c_4b188110",
@@ -19,6 +36,52 @@
         "startChar": 25,
         "endLine": 1115,
         "endChar": 46
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fa20cb_930fb251",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-28T02:01:49Z",
+      "side": 1,
+      "message": "extraneous ASSERT",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8923008_c70b1ebe",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-08-28T02:01:49Z",
+      "side": 1,
+      "message": "Does primitive restart always mean line loop? https://www.khronos.org/opengl/wiki/vertex_Rendering#Primitive_Restart:~:text\u003dThis%20allows%20you%20to%20have%20an%20element%20buffer%20that%20contains%20multiple%20triangle%20strips%20or%20fans indicates otherwise.",
+      "range": {
+        "startLine": 550,
+        "startChar": 12,
+        "endLine": 550,
+        "endChar": 44
       },
       "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
