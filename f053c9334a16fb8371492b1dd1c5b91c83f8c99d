@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c605443_1d1cc6ac",
+        "filename": "src/common/unsafe_buffers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:24:33Z",
+      "side": 1,
+      "message": "Right, I don\u0027t see much of a risk in that. We don\u0027t really go around adding such APIs anymore. If I notice any in review, I\u0027ll try to flag them.\n\nAnyway, the macro being here is fine, but I\u0027d rather we focus on fixing the worst offenders first (usually stuff in src/common/), and leave these markings for when there isn\u0027t that many of them.",
+      "parentUuid": "a13befd9_02e79abf",
+      "revId": "f053c9334a16fb8371492b1dd1c5b91c83f8c99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0fbb23_1ea52ff8",

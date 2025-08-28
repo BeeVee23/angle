@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98943410_c9ec3440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:24:33Z",
+      "side": 1,
+      "message": "LGTM, minus like I said, I have a slight preference that the example TODOs are dropped in this CL.",
+      "revId": "3fa0a3853652d4f21d4da7d22c0f21ceae365fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
