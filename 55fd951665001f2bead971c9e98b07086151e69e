@@ -16,6 +16,24 @@
       "message": "naming nit:\n\n```suggestion\n    bool supportsZeroCopy() const;\n```",
       "revId": "55fd951665001f2bead971c9e98b07086151e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d6f7e1_bc0d80fd",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae96697_c50b5c9f",
+      "revId": "55fd951665001f2bead971c9e98b07086151e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
