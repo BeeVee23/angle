@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c938d5c_bb18860d",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:59:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c59d4f_464c7f14",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "f23c02f1b554b67bdb52340ff39d9dcb81f3ad6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9505b57_6bf13e50",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-08-27T22:36:38Z",
       "side": 1,
       "message": "Quick tool check, I see an automatic message from \"Spellchecker\" here regarding the typo in enqueing. Is that visible to you? I have the option to turn that into a (wordy, autogened) comment, but I\u0027m wondering if there\u0027s any point if you can already see that message!",
+      "revId": "f23c02f1b554b67bdb52340ff39d9dcb81f3ad6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002fafc2_c123c352",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T00:59:29Z",
+      "side": 1,
+      "message": "Great catch - no, I don\u0027t think I see that? Rings a bell though, I do remember some kind of \"Spellchecker\", IIRC it was here in the Gerrit Web-UI? Yeah, I would say why not, feel free to enable.",
+      "parentUuid": "c9505b57_6bf13e50",
       "revId": "f23c02f1b554b67bdb52340ff39d9dcb81f3ad6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
