@@ -89,6 +89,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38ef360a_28477531",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T14:02:09Z",
+      "side": 1,
+      "message": "Could you name this adjustedCountForStreamedIndices to make it super clear that it\u0027s only valid in that case?",
+      "range": {
+        "startLine": 569,
+        "startChar": 12,
+        "endLine": 569,
+        "endChar": 25
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b475f0f2_dad2042b",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T14:02:09Z",
+      "side": 1,
+      "message": "nit: make this the return value",
+      "range": {
+        "startLine": 626,
+        "startChar": 4,
+        "endLine": 626,
+        "endChar": 58
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2002941d_7ea8d1a8",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T14:02:09Z",
+      "side": 1,
+      "message": "Looks like this is only referenced by VertexArrayWgpu functions, it can be a private struct.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fec0d94_c039c048",
         "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.h",
         "patchSetId": 6
@@ -105,6 +174,52 @@
         "startChar": 4,
         "endLine": 124,
         "endChar": 41
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49c3b58_62f2db84",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T14:02:09Z",
+      "side": 1,
+      "message": "Please pass this by pointer to make it clear that\u0027s an in/out parameter.",
+      "range": {
+        "startLine": 134,
+        "startChar": 40,
+        "endLine": 134,
+        "endChar": 75
+      },
+      "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81dab66_65b8edcf",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T14:02:09Z",
+      "side": 1,
+      "message": "Same for this",
+      "range": {
+        "startLine": 148,
+        "startChar": 39,
+        "endLine": 148,
+        "endChar": 74
       },
       "revId": "dc4c62ed0929616de5d89d3cd1812c184e11fb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
