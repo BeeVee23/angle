@@ -945,6 +945,8 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
         ANGLE_TRY(syncDirtyDisabledAttrib(contextVk, attribs[attribIndex], attribIndex));
     }
 
+    ANGLE_TRY(contextVk->onVertexArrayChange(enabledAttribDirtyBits, disabledAttribDirtyBits));
+
     attribBits->fill(gl::VertexArray::DirtyAttribBits());
     bindingBits->fill(gl::VertexArray::DirtyBindingBits());
 
@@ -1077,19 +1079,9 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
         }
     }
 
-    if (bufferOnly)
+    if (!bufferOnly)
     {
-        ANGLE_TRY(contextVk->onVertexBufferChange(mCurrentArrayBuffers[attribIndex]));
-    }
-    else
-    {
-        const angle::FormatID format = attrib.format->id;
-        ANGLE_TRY(contextVk->onVertexAttributeChange(
-            attribIndex, mCurrentArrayBufferStrides[attribIndex], binding.getDivisor(), format,
-            compressed, mCurrentArrayBufferRelativeOffsets[attribIndex],
-            mCurrentArrayBuffers[attribIndex]));
-
-        mCurrentArrayBufferFormats[attribIndex]  = format;
+        mCurrentArrayBufferFormats[attribIndex]  = attrib.format->id;
         mCurrentArrayBufferDivisors[attribIndex] = binding.getDivisor();
     }
 
@@ -1115,8 +1107,10 @@ angle::Result VertexArrayVk::syncDirtyDisabledAttrib(ContextVk *contextVk,
     mCurrentArrayBufferDivisors[attribIndex]        = 0;
     mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
 
-    ANGLE_TRY(
-        setDefaultPackedInput(contextVk, attribIndex, &mCurrentArrayBufferFormats[attribIndex]));
+    const gl::State &glState = contextVk->getState();
+    const gl::VertexAttribCurrentValueData &defaultValue =
+        glState.getVertexAttribCurrentValues()[attribIndex];
+    mCurrentArrayBufferFormats[attribIndex] = GetCurrentValueFormatID(defaultValue.Type);
 
     mCurrentEnabledAttributesMask.reset(attribIndex);
     return angle::Result::Continue;
@@ -1226,13 +1220,7 @@ angle::Result VertexArrayVk::syncNeedsConversionAttrib(ContextVk *contextVk,
     mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
     mCurrentArrayBufferStrides[attribIndex]         = dstStride;
 
-    const angle::FormatID format = attrib.format->id;
-    ANGLE_TRY(contextVk->onVertexAttributeChange(
-        attribIndex, mCurrentArrayBufferStrides[attribIndex], binding.getDivisor(), format,
-        compressed, mCurrentArrayBufferRelativeOffsets[attribIndex],
-        mCurrentArrayBuffers[attribIndex]));
-
-    mCurrentArrayBufferFormats[attribIndex]  = format;
+    mCurrentArrayBufferFormats[attribIndex]  = attrib.format->id;
     mCurrentArrayBufferDivisors[attribIndex] = binding.getDivisor();
 
     mCurrentEnabledAttributesMask.set(attribIndex);
