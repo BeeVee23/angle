@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549ad448_9ad979eb",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:39:25Z",
+      "side": 1,
+      "message": "Ok I regret saying this. The issue you mentioned is real, but also means we shouldn\u0027t just avoid clearing the last column. You can enhance the test in https://chromium-review.googlesource.com/c/angle/angle/+/5796631 to have three floats, which should all fit in the last component of each column.\n\nSo, basically I think you can just drop this.",
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3b12b0_0df6b58d",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:39:25Z",
+      "side": 1,
+      "message": "Clickable link:\n\n```suggestion\n            // http://anglebug.com/42266878\n```",
+      "range": {
+        "startLine": 325,
+        "startChar": 15,
+        "endLine": 325,
+        "endChar": 36
+      },
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b44e83_ba97e8e5",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:39:25Z",
+      "side": 1,
+      "message": "nit: Still looks incorrect here, the original matrix has 4x4 floats, the new matrix has 3x4 halfs.",
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
