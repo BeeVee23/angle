@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ad2ba6_1ccc21b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:07:16Z",
+      "side": 1,
+      "message": "I could use a quick chat about this over GVC, I\u0027m pretty lost",
+      "revId": "07ae1b2666e3757fb2c8fbaa7df70c89f4731c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7591ec1_62235ced",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:07:16Z",
+      "side": 1,
+      "message": "Please add some ASSERT here to make sure `bits` doesn\u0027t include any earlier bits.",
+      "revId": "07ae1b2666e3757fb2c8fbaa7df70c89f4731c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7c92ec_78a58d15",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T19:07:16Z",
+      "side": 1,
+      "message": "While you\u0027re at it, same assert could be added here.",
+      "revId": "07ae1b2666e3757fb2c8fbaa7df70c89f4731c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
