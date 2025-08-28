@@ -703,11 +703,9 @@ angle::Result GLES1Renderer::linkProgram(Context *context,
     programObject->attachShader(context, getShader(vertexShader));
     programObject->attachShader(context, getShader(fragmentShader));
 
-    for (auto it : attribLocs)
+    for (const auto &it : attribLocs)
     {
-        GLint index             = it.first;
-        const std::string &name = it.second;
-        programObject->bindAttributeLocation(context, index, name.c_str());
+        programObject->bindAttributeLocation(context, it.first, it.second.c_str());
     }
 
     ANGLE_TRY(programObject->link(context, angle::JobResultExpectancy::Immediate));
