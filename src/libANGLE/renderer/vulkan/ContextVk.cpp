@@ -2621,10 +2621,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
                 bindingDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT;
                 bindingDesc.binding = static_cast<uint32_t>(attribIndex);
                 bindingDesc.stride  = static_cast<uint32_t>(strides[attribIndex]);
-                bindingDesc.divisor =
-                    bufferDivisors[attribIndex] > mRenderer->getMaxVertexAttribDivisor()
-                        ? 1
-                        : bufferDivisors[attribIndex];
+                bindingDesc.divisor = bufferDivisors[attribIndex];
                 if (bindingDesc.divisor != 0)
                 {
                     bindingDesc.inputRate =

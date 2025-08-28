@@ -1081,8 +1081,9 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
 
     if (!bufferOnly)
     {
-        mCurrentArrayBufferFormats[attribIndex]  = attrib.format->id;
-        mCurrentArrayBufferDivisors[attribIndex] = binding.getDivisor();
+        mCurrentArrayBufferFormats[attribIndex] = attrib.format->id;
+        mCurrentArrayBufferDivisors[attribIndex] =
+            binding.getDivisor() > renderer->getMaxVertexAttribDivisor() ? 1 : binding.getDivisor();
     }
 
     mCurrentEnabledAttributesMask.set(attribIndex);
@@ -1220,8 +1221,9 @@ angle::Result VertexArrayVk::syncNeedsConversionAttrib(ContextVk *contextVk,
     mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
     mCurrentArrayBufferStrides[attribIndex]         = dstStride;
 
-    mCurrentArrayBufferFormats[attribIndex]  = attrib.format->id;
-    mCurrentArrayBufferDivisors[attribIndex] = binding.getDivisor();
+    mCurrentArrayBufferFormats[attribIndex] = attrib.format->id;
+    mCurrentArrayBufferDivisors[attribIndex] =
+        binding.getDivisor() > renderer->getMaxVertexAttribDivisor() ? 1 : binding.getDivisor();
 
     mCurrentEnabledAttributesMask.set(attribIndex);
     return angle::Result::Continue;
@@ -1355,7 +1357,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
 
         vk::BufferHelper *vertexDataBuffer = nullptr;
         const uint8_t *src                 = static_cast<const uint8_t *>(attrib.pointer);
-        const uint32_t divisor             = binding.getDivisor();
+        uint32_t divisor                   = binding.getDivisor();
 
         bool combined            = mergeAttribMask.test(attribIndex);
         GLuint stride            = combined ? binding.getStride() : pixelBytes;
@@ -1411,6 +1413,8 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                         stride, vertexFormat.getVertexLoadFunction(compressed), divisor,
                         numVertices));
                 }
+
+                divisor = 1;
             }
             else
             {
