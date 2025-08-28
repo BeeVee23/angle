@@ -2577,96 +2577,103 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
     if (mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled ||
         getFeatures().supportsVertexInputDynamicState.enabled)
     {
-        const gl::AttribArray<GLuint> &bufferStrides =
-            vertexArrayVk->getCurrentArrayBufferStrides();
         const gl::AttribArray<angle::FormatID> &bufferFormats =
             vertexArrayVk->getCurrentArrayBufferFormats();
-        gl::AttribArray<VkDeviceSize> strides = {};
-        const gl::AttribArray<GLuint> &bufferDivisors =
-            vertexArrayVk->getCurrentArrayBufferDivisors();
-        const gl::AttribArray<GLuint> &bufferRelativeOffsets =
-            vertexArrayVk->getCurrentArrayBufferRelativeOffsets();
-        const gl::AttributesMask &bufferCompressed =
-            vertexArrayVk->getCurrentArrayBufferCompressed();
 
-        gl::AttribVector<VkVertexInputBindingDescription2EXT> bindingDescs;
-        gl::AttribVector<VkVertexInputAttributeDescription2EXT> attributeDescs;
-
-        // Set stride to 0 for mismatching formats between the program's declared attribute and that
-        // which is specified in glVertexAttribPointer.  See comment in vk_cache_utils.cpp
+        // Set stride to 0 for mismatching formats between the program's declared attribute and
+        // that which is specified in glVertexAttribPointer.  See comment in vk_cache_utils.cpp
         // (initializePipeline) for more details.
         const gl::AttributesMask &activeAttribLocations =
             executable->getNonBuiltinAttribLocationsMask();
         const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
-
-        for (size_t attribIndex : activeAttribLocations)
-        {
-            const angle::Format &intendedFormat =
-                mRenderer->getFormat(bufferFormats[attribIndex]).getIntendedFormat();
-
-            const gl::ComponentType attribType = GetVertexAttributeComponentType(
-                intendedFormat.isPureInt(), intendedFormat.vertexAttribType);
-            const gl::ComponentType programAttribType =
-                gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
-
-            const bool mismatchingType =
-                attribType != programAttribType && (programAttribType == gl::ComponentType::Float ||
-                                                    attribType == gl::ComponentType::Float);
-            strides[attribIndex] = mismatchingType ? 0 : bufferStrides[attribIndex];
-
-            if (getFeatures().supportsVertexInputDynamicState.enabled)
-            {
-                VkVertexInputBindingDescription2EXT bindingDesc  = {};
-                VkVertexInputAttributeDescription2EXT attribDesc = {};
-                bindingDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT;
-                bindingDesc.binding = static_cast<uint32_t>(attribIndex);
-                bindingDesc.stride  = static_cast<uint32_t>(strides[attribIndex]);
-                bindingDesc.divisor =
-                    bufferDivisors[attribIndex] > mRenderer->getMaxVertexAttribDivisor()
-                        ? 1
-                        : bufferDivisors[attribIndex];
-                if (bindingDesc.divisor != 0)
-                {
-                    bindingDesc.inputRate =
-                        static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_INSTANCE);
-                }
-                else
-                {
-                    bindingDesc.inputRate =
-                        static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
-                    // Divisor value is ignored by the implementation when using
-                    // VK_VERTEX_INPUT_RATE_VERTEX, but it is set to 1 to avoid a validation error
-                    // due to a validation layer issue.
-                    bindingDesc.divisor = 1;
-                }
-
-                attribDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT;
-                attribDesc.binding = static_cast<uint32_t>(attribIndex);
-                attribDesc.format  = vk::GraphicsPipelineDesc::getPipelineVertexInputStateFormat(
-                    this, bufferFormats[attribIndex], bufferCompressed[attribIndex],
-                    programAttribType, static_cast<uint32_t>(attribIndex));
-                attribDesc.location = static_cast<uint32_t>(attribIndex);
-                attribDesc.offset   = bufferRelativeOffsets[attribIndex];
-
-                bindingDescs.push_back(bindingDesc);
-                attributeDescs.push_back(attribDesc);
-            }
-        }
+        const gl::ComponentTypeMask &vertexAttribsTypeMask = vertexArrayVk->getAttributesTypeMask();
 
         if (getFeatures().supportsVertexInputDynamicState.enabled)
         {
-            mRenderPassCommandBuffer->setVertexInput(
-                static_cast<uint32_t>(bindingDescs.size()), bindingDescs.data(),
-                static_cast<uint32_t>(attributeDescs.size()), attributeDescs.data());
-            if (bindingDescs.size() != 0)
-            {
+            const gl::AttributesMask &bufferCompressed =
+                vertexArrayVk->getCurrentArrayBufferCompressed();
 
+            const gl::AttribArray<VkVertexInputBindingDescription2EXT> *pBindingDescs =
+                &vertexArrayVk->getVertexInputBindingDesc();
+            const gl::AttribArray<VkVertexInputAttributeDescription2EXT> *pAttribDescs =
+                &vertexArrayVk->getVertexInputAttribDesc();
+
+            // Patch stride and format if there is any mismatched type
+            gl::AttribArray<VkVertexInputBindingDescription2EXT> localBindingDescs;
+            gl::AttribArray<VkVertexInputAttributeDescription2EXT> localAttribDescs;
+            if (programAttribsTypeMask != vertexAttribsTypeMask)
+            {
+                pBindingDescs = &localBindingDescs;
+                pAttribDescs  = &localAttribDescs;
+
+                memcpy(localBindingDescs.data(), vertexArrayVk->getVertexInputBindingDesc().data(),
+                       maxAttrib * sizeof(VkVertexInputBindingDescription2EXT));
+                memcpy(localAttribDescs.data(), vertexArrayVk->getVertexInputAttribDesc().data(),
+                       maxAttrib * sizeof(VkVertexInputAttributeDescription2EXT));
+
+                for (size_t attribIndex : activeAttribLocations)
+                {
+                    const angle::Format &intendedFormat =
+                        mRenderer->getFormat(bufferFormats[attribIndex]).getIntendedFormat();
+
+                    const gl::ComponentType attribType = GetVertexAttributeComponentType(
+                        intendedFormat.isPureInt(), intendedFormat.vertexAttribType);
+                    const gl::ComponentType programAttribType =
+                        gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
+
+                    const bool mismatchingType = attribType != programAttribType &&
+                                                 (programAttribType == gl::ComponentType::Float ||
+                                                  attribType == gl::ComponentType::Float);
+                    if (mismatchingType)
+                    {
+                        localBindingDescs[attribIndex].stride = 0;
+                    }
+                    localAttribDescs[attribIndex].format =
+                        vk::GraphicsPipelineDesc::getPipelineVertexInputStateFormat(
+                            this, bufferFormats[attribIndex], bufferCompressed[attribIndex],
+                            programAttribType, static_cast<uint32_t>(attribIndex));
+                }
+            }
+
+            mRenderPassCommandBuffer->setVertexInput(maxAttrib, pBindingDescs->data(), maxAttrib,
+                                                     pAttribDescs->data());
+            if (maxAttrib != 0)
+            {
                 mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
                                                             bufferOffsets.data());
             }
         }
         else
         {
+            gl::AttribArray<VkDeviceSize> strides = {};
+            for (size_t attribIndex : activeAttribLocations)
+            {
+                strides[attribIndex] = vertexArrayVk->getCurrentArrayBufferStride(attribIndex);
+            }
+
+            // patch stride
+            if (programAttribsTypeMask != vertexAttribsTypeMask)
+            {
+                for (size_t attribIndex : activeAttribLocations)
+                {
+                    const angle::Format &intendedFormat =
+                        mRenderer->getFormat(bufferFormats[attribIndex]).getIntendedFormat();
+
+                    const gl::ComponentType attribType = GetVertexAttributeComponentType(
+                        intendedFormat.isPureInt(), intendedFormat.vertexAttribType);
+                    const gl::ComponentType programAttribType =
+                        gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
+
+                    const bool mismatchingType = attribType != programAttribType &&
+                                                 (programAttribType == gl::ComponentType::Float ||
+                                                  attribType == gl::ComponentType::Float);
+                    if (mismatchingType)
+                    {
+                        strides[attribIndex] = 0;
+                    }
+                }
+            }
+
             // TODO: Use the sizes parameters here to fix the robustness issue worked around in
             // crbug.com/1310038
             mRenderPassCommandBuffer->bindVertexBuffers2(
@@ -9275,20 +9282,17 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAtt
             const GLuint staticStride =
                 mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled
                     ? 0
-                    : vertexArray.getCurrentArrayBufferStrides()[attribIndex];
+                    : vertexArray.getCurrentArrayBufferStride(attribIndex);
 
-            GLuint divisor = vertexArray.getCurrentArrayBufferDivisors()[attribIndex];
-            // Set divisor to 1 for attribs with emulated divisor
-            if (divisor > mRenderer->getMaxVertexAttribDivisor())
-            {
-                divisor = 1;
-            }
+            ASSERT(vertexArray.getCurrentArrayBufferDivisor(attribIndex) <=
+                   mRenderer->getMaxVertexAttribDivisor());
 
             mGraphicsPipelineDesc->updateVertexInput(
                 this, &mGraphicsPipelineTransition, static_cast<uint32_t>(attribIndex),
-                staticStride, divisor, vertexArray.getCurrentArrayBufferFormats()[attribIndex],
+                staticStride, vertexArray.getCurrentArrayBufferDivisor(attribIndex),
+                vertexArray.getCurrentArrayBufferFormats()[attribIndex],
                 vertexArray.getCurrentArrayBufferCompressed()[attribIndex],
-                vertexArray.getCurrentArrayBufferRelativeOffsets()[attribIndex]);
+                vertexArray.getCurrentArrayBufferRelativeOffset(attribIndex));
         }
     }
 
