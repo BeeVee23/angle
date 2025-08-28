@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75710b5_c3e985e3",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:32:56Z",
+      "side": 1,
+      "message": "When calling glReadPixels through this macro, the render pass is closed and every state is forcibly sync\u0027ed. This means that if a dirty bit is missing due to some state change, the test is not catching that.\n\nInstead, the test should make draw calls with _nothing_ but the desired state change, and then verification is done once at the end. My favorite way of doing this is by enabling additive blend. See the `StateChangeTestES3.PrimitiveRestart` test for an example.\n\nYou\u0027d also need to make at least the blue color be controlled by a uniform, so that you can have each draw produce a different color, like output `(0, 0, 1, 1)` in the first draw, `(1, 0, 0, 1)` in the second, and `(0, 0.5, 0, 0)` in the third. In all cases, the draw call could output `(0.1, 0.1, 0.1, 0.1)` in the unexpected case for example.",
+      "revId": "9a35858fa3d28523bbd79b27a8d548b5db191141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

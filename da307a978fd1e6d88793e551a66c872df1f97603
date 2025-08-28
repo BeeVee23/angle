@@ -69,6 +69,24 @@
       "parentUuid": "95f3d95c_32fd839a",
       "revId": "da307a978fd1e6d88793e551a66c872df1f97603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b207d8_91f021b3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3318,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:32:56Z",
+      "side": 1,
+      "message": "Let\u0027s improve the test to expose this bug. I\u0027ve left some comments on the test.",
+      "parentUuid": "fbc2848b_f16718bc",
+      "revId": "da307a978fd1e6d88793e551a66c872df1f97603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
