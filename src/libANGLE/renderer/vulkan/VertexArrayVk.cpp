@@ -302,6 +302,29 @@ void CalculateOffsetAndVertexCountForDirtyRange(BufferVk *bufferVk,
     *srcOffsetOut   = static_cast<uint32_t>(srcOffset);
     *dstOffsetOut   = static_cast<uint32_t>(dstOffset);
 }
+
+void SetVertexInputBindingDescDivisor(vk::Renderer *renderer,
+                                      VkVertexInputBindingDescription2EXT *bindingDesc,
+                                      GLuint divisor)
+{
+    bindingDesc->divisor = divisor > renderer->getMaxVertexAttribDivisor() ? 1 : divisor;
+
+    if (renderer->getFeatures().supportsVertexInputDynamicState.enabled)
+    {
+        if (divisor != 0)
+        {
+            bindingDesc->inputRate = static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_INSTANCE);
+        }
+        else
+        {
+            bindingDesc->inputRate = static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
+            // Divisor value is ignored by the implementation when using
+            // VK_VERTEX_INPUT_RATE_VERTEX, but it is set to 1 to avoid a validation error
+            // due to a validation layer issue.
+            bindingDesc->divisor = 1;
+        }
+    }
+}
 }  // anonymous namespace
 
 VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
@@ -323,11 +346,11 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
     mCurrentArrayBufferOffsets.fill(0);
     mCurrentArrayBuffers.fill(&emptyBuffer);
 
-    for (uint32_t attribIndex = 0; attribIndex < mVertexInputBindingDesc.size(); attribIndex++)
+    for (uint32_t bindingIndex = 0; bindingIndex < mVertexInputBindingDesc.size(); bindingIndex++)
     {
-        mVertexInputBindingDesc[attribIndex] = VkVertexInputBindingDescription2EXT{
-            VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT,    nullptr, attribIndex, 0,
-            static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX), 0};
+        mVertexInputBindingDesc[bindingIndex] = VkVertexInputBindingDescription2EXT{
+            VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT,    nullptr, bindingIndex, 0,
+            static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX), 1};
     }
     for (uint32_t attribIndex = 0; attribIndex < mVertexInputAttribDesc.size(); attribIndex++)
     {
@@ -981,22 +1004,28 @@ ANGLE_INLINE void VertexArrayVk::setDefaultPackedInput(ContextVk *contextVk,
 
 angle::Result VertexArrayVk::updateActiveAttribInfo(ContextVk *contextVk)
 {
+    vk::Renderer *renderer                          = contextVk->getRenderer();
     const std::vector<gl::VertexAttribute> &attribs = mState.getVertexAttributes();
     const std::vector<gl::VertexBinding> &bindings  = mState.getVertexBindings();
 
     // Update pipeline cache with current active attribute info
     for (size_t attribIndex : mState.getEnabledAttributesMask())
     {
+        VkVertexInputBindingDescription2EXT &bindingDesc  = mVertexInputBindingDesc[attribIndex];
+        VkVertexInputAttributeDescription2EXT &attribDesc = mVertexInputAttribDesc[attribIndex];
         const gl::VertexAttribute &attrib = attribs[attribIndex];
         const gl::VertexBinding &binding  = bindings[attribs[attribIndex].bindingIndex];
-        const angle::FormatID format      = attrib.format->id;
+        const angle::FormatID formatID    = attrib.format->id;
 
         ANGLE_TRY(contextVk->onVertexAttributeChange(
-            attribIndex, getCurrentArrayBufferStride(attribIndex), binding.getDivisor(), format,
-            mCurrentArrayBufferCompressed.test(attribIndex),
-            getCurrentArrayBufferRelativeOffset(attribIndex), mCurrentArrayBuffers[attribIndex]));
+            attribIndex, bindingDesc.stride, binding.getDivisor(), formatID,
+            mCurrentArrayBufferCompressed.test(attribIndex), attribDesc.offset,
+            mCurrentArrayBuffers[attribIndex]));
 
-        mCurrentArrayBufferFormats[attribIndex] = format;
+        mCurrentArrayBufferFormats[attribIndex] = formatID;
+        const vk::Format &format = renderer->getFormat(mCurrentArrayBufferFormats[attribIndex]);
+        attribDesc.format        = format.getActualBufferVkFormat(
+            renderer, mCurrentArrayBufferCompressed.test(attribIndex));
     }
 
     return angle::Result::Continue;
@@ -1010,6 +1039,9 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
 {
     vk::Renderer *renderer = contextVk->getRenderer();
     ASSERT(attrib.enabled);
+
+    VkVertexInputBindingDescription2EXT &bindingDesc  = mVertexInputBindingDesc[attribIndex];
+    VkVertexInputAttributeDescription2EXT &attribDesc = mVertexInputAttribDesc[attribIndex];
 
     const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
 
@@ -1041,7 +1073,8 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
             mNeedsConversionAttribMask.set(attribIndex);
             return angle::Result::Continue;
         }
-        else if (ANGLE_LIKELY(hasAtLeastOneVertex))
+
+        if (ANGLE_LIKELY(hasAtLeastOneVertex))
         {
             vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
             mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
@@ -1095,7 +1128,8 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
     if (!bufferOnly)
     {
         mCurrentArrayBufferFormats[attribIndex]  = attrib.format->id;
-        mVertexInputBindingDesc[attribIndex].divisor = binding.getDivisor();
+        attribDesc.format = vertexFormat.getActualBufferVkFormat(renderer, compressed);
+        SetVertexInputBindingDescDivisor(renderer, &bindingDesc, binding.getDivisor());
     }
 
     mCurrentEnabledAttributesMask.set(attribIndex);
@@ -1106,9 +1140,13 @@ angle::Result VertexArrayVk::syncDirtyDisabledAttrib(ContextVk *contextVk,
                                                      const gl::VertexAttribute &attrib,
                                                      size_t attribIndex)
 {
+    vk::Renderer *renderer = contextVk->getRenderer();
     ASSERT(!attrib.enabled);
     ASSERT(mCurrentEnabledAttributesMask.test(attribIndex));
     contextVk->invalidateDefaultAttribute(attribIndex);
+
+    VkVertexInputBindingDescription2EXT &bindingDesc  = mVertexInputBindingDesc[attribIndex];
+    VkVertexInputAttributeDescription2EXT &attribDesc = mVertexInputAttribDesc[attribIndex];
 
     // These will be filled out by the ContextVk.
     vk::BufferHelper &emptyBuffer                   = contextVk->getEmptyBuffer();
@@ -1117,10 +1155,16 @@ angle::Result VertexArrayVk::syncDirtyDisabledAttrib(ContextVk *contextVk,
     mCurrentArrayBufferHandles[attribIndex]         = emptyBuffer.getBuffer().getHandle();
     mCurrentArrayBufferOffsets[attribIndex]         = emptyBuffer.getOffset();
     mVertexInputBindingDesc[attribIndex].stride     = 0;
-    mVertexInputBindingDesc[attribIndex].divisor    = 0;
-    mVertexInputAttribDesc[attribIndex].offset      = 0;
+    mVertexInputBindingDesc[attribIndex].divisor    = 1;
+    mVertexInputBindingDesc[attribIndex].inputRate =
+        static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
+    mVertexInputAttribDesc[attribIndex].offset = 0;
 
     setDefaultPackedInput(contextVk, attribIndex, &mCurrentArrayBufferFormats[attribIndex]);
+
+    const vk::Format &format = renderer->getFormat(mCurrentArrayBufferFormats[attribIndex]);
+    attribDesc.format =
+        format.getActualBufferVkFormat(renderer, mCurrentArrayBufferCompressed.test(attribIndex));
 
     mCurrentEnabledAttributesMask.reset(attribIndex);
     return angle::Result::Continue;
@@ -1137,6 +1181,9 @@ angle::Result VertexArrayVk::syncNeedsConversionAttrib(ContextVk *contextVk,
     ASSERT(!mStreamingVertexAttribsMask.test(attribIndex));
     ASSERT(mVertexInputAttribDesc[attribIndex].offset == attrib.relativeOffset);
     ASSERT(mContentsObserverBindingsMask.test(attrib.bindingIndex));
+
+    VkVertexInputBindingDescription2EXT &bindingDesc  = mVertexInputBindingDesc[attribIndex];
+    VkVertexInputAttributeDescription2EXT &attribDesc = mVertexInputAttribDesc[attribIndex];
 
     const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
 
@@ -1231,7 +1278,9 @@ angle::Result VertexArrayVk::syncNeedsConversionAttrib(ContextVk *contextVk,
     mVertexInputBindingDesc[attribIndex].stride     = dstStride;
 
     mCurrentArrayBufferFormats[attribIndex]  = attrib.format->id;
-    mVertexInputBindingDesc[attribIndex].divisor = binding.getDivisor();
+    SetVertexInputBindingDescDivisor(renderer, &bindingDesc, binding.getDivisor());
+    mVertexInputAttribDesc[attribIndex].format = vertexFormat.getActualBufferVkFormat(
+        renderer, mCurrentArrayBufferCompressed.test(attribIndex));
 
     mCurrentEnabledAttributesMask.set(attribIndex);
     return angle::Result::Continue;
@@ -1363,9 +1412,11 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         const bool compressed = false;
         ASSERT(vertexFormat.getVertexInputAlignment(false) <= vk::kVertexBufferAlignment);
 
+        VkVertexInputBindingDescription2EXT &bindingDesc = mVertexInputBindingDesc[attribIndex];
+
         vk::BufferHelper *vertexDataBuffer = nullptr;
         const uint8_t *src                 = static_cast<const uint8_t *>(attrib.pointer);
-        const uint32_t divisor             = binding.getDivisor();
+        uint32_t divisor                   = binding.getDivisor();
 
         bool combined            = mergeAttribMask.test(attribIndex);
         GLuint stride            = combined ? binding.getStride() : pixelBytes;
@@ -1421,6 +1472,8 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                         stride, vertexFormat.getVertexLoadFunction(compressed), divisor,
                         numVertices));
                 }
+
+                divisor = 1;
             }
             else
             {
@@ -1445,7 +1498,9 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             mCurrentArrayBufferHandles[attribIndex]  = emptyBuffer.getBuffer().getHandle();
             mCurrentArrayBufferOffsets[attribIndex]  = 0;
             mVertexInputBindingDesc[attribIndex].stride  = 0;
-            mVertexInputBindingDesc[attribIndex].divisor = 0;
+            mVertexInputBindingDesc[attribIndex].divisor = 1;
+            mVertexInputBindingDesc[attribIndex].inputRate =
+                static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
             continue;
         }
         else
@@ -1478,8 +1533,8 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                 ->getBufferForVertexArray(contextVk, vertexDataBuffer->getSize(), &bufferOffset)
                 .getHandle();
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset + startOffset;
-        mVertexInputBindingDesc[attribIndex].stride  = stride;
-        mVertexInputBindingDesc[attribIndex].divisor = divisor;
+        mVertexInputBindingDesc[attribIndex].stride = stride;
+        SetVertexInputBindingDescDivisor(renderer, &bindingDesc, divisor);
         ASSERT(BindingIsAligned(dstFormat, mCurrentArrayBufferOffsets[attribIndex],
                                 mVertexInputBindingDesc[attribIndex].stride));
     }
@@ -1554,6 +1609,7 @@ angle::Result VertexArrayVk::updateDefaultAttrib(ContextVk *contextVk, size_t at
 {
     if (!mState.getEnabledAttributesMask().test(attribIndex))
     {
+        vk::Renderer *renderer = contextVk->getRenderer();
         vk::BufferHelper *bufferHelper;
         ANGLE_TRY(
             contextVk->allocateStreamedVertexBuffer(attribIndex, kDefaultValueSize, &bufferHelper));
@@ -1571,10 +1627,16 @@ angle::Result VertexArrayVk::updateDefaultAttrib(ContextVk *contextVk, size_t at
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset;
         mCurrentArrayBuffers[attribIndex]        = bufferHelper;
         mCurrentArrayBufferSerial[attribIndex]   = bufferHelper->getBufferSerial();
-        mVertexInputBindingDesc[attribIndex].stride  = 0;
-        mVertexInputBindingDesc[attribIndex].divisor = 0;
+        mVertexInputBindingDesc[attribIndex].stride = 0;
+        mVertexInputBindingDesc[attribIndex].inputRate =
+            static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
+        mVertexInputBindingDesc[attribIndex].divisor = 1;
 
         setDefaultPackedInput(contextVk, attribIndex, &mCurrentArrayBufferFormats[attribIndex]);
+
+        const vk::Format &format = renderer->getFormat(mCurrentArrayBufferFormats[attribIndex]);
+        mVertexInputAttribDesc[attribIndex].format = format.getActualBufferVkFormat(
+            renderer, mCurrentArrayBufferCompressed.test(attribIndex));
 
         ANGLE_TRY(contextVk->onVertexAttributeChange(
             attribIndex, 0, 0, mCurrentArrayBufferFormats[attribIndex], false, 0, nullptr));
