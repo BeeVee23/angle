@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b382df0_f40553a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:11:52Z",
+      "side": 1,
+      "message": "Is it? They forward to `angle::LoggingAnnotator::endEvent` which does:\n\n```\n    ANGLE_TRACE_EVENT_END0(\"gpu.angle\", eventName);\n```\n\nThe change itself is good, thanks for the fix.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "675edd30da8a921af8852e2d5e93091095d05e1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
