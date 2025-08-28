@@ -414,7 +414,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     }
 
     angle::Result onVertexBufferChange(const vk::BufferHelper *vertexBuffer);
-
+    angle::Result onVertexArrayChange(const gl::AttributesMask enabledAttribDirtyBits,
+                                      const gl::AttributesMask disabledAttribDirtyBits);
     angle::Result onVertexAttributeChange(size_t attribIndex,
                                           GLuint stride,
                                           GLuint divisor,
