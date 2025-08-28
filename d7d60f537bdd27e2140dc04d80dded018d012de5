@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7291c5e0_3b0055a8",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:58:28Z",
+      "side": 1,
+      "message": "This is the view of the _read_ render target, so it\u0027s the source of blit, not destination.",
+      "range": {
+        "startLine": 1574,
+        "startChar": 33,
+        "endLine": 1574,
+        "endChar": 41
+      },
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa0f156_87d723fe",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:58:28Z",
+      "side": 1,
+      "message": "`layerCount` comes from the render target, and is almost always going to be 1. This means the shader is going to use a 2D image instead of 2DArray, and ignores `srcLayer`.\n\nPreviously, the \"copy view\" was used, which was viewing the entire 2D array. Now the \"sample view\" views only the layers in the render target, right? That means `srcLayer` is going to be wrong because it doesn\u0027t take the render target\u0027s base layer into account. I added a comment in the tests to cover this.\n\nMaybe not for 3D images, but I have a feeling that srcLayer should just be 0 after this change?",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32a7baf_4712770f",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:58:28Z",
+      "side": 1,
+      "message": "So as you discovered, this is a problem. Could you please restore the tests that blit from 3D textures, they were pointing this bug out.\n\nThe issue is not really that `sampler2DViewOf3D` is missing. It\u0027s that these shaders were written in a special way to handle 2D array and 3D images correctly. That\u0027s what the \"copy view\" logic in RenderTargetVk is about.\n\nMay I ask what the motivation for adding the `layerCount` parameter is? What was wrong with the original way of binding the entire 2D array or 3D image as src?",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d383bc4c_d03cebba",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:58:28Z",
+      "side": 1,
+      "message": "Nit: this is 2D array now, but please restore the 3D textures test too, we shouldn\u0027t need to rely on sampler2DViewOf3D to implement the blit.",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee63be9_13f91343",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T18:58:28Z",
+      "side": 1,
+      "message": "Could you please add a variant of this test that uses non-zero base layers?\n\nAlso, is it possible for the src fbo to have layerCount \u003e 1? Or is that illegal with blit?",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
