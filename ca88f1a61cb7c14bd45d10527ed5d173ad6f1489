@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb64d7c1_01f16c74",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:23:11Z",
+      "side": 1,
+      "message": "Naming style nit:\n\n```suggestion\n        ReadOnly,\n        Writeable,\n```",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 18
+      },
+      "revId": "ca88f1a61cb7c14bd45d10527ed5d173ad6f1489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
