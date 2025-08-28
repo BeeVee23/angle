@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b494b4_56fd0c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "Super nice! I have mostly clean up comments.",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd8d904_adf2aee3",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "```suggestion\n                                  const bool transformFloatUniformToFP16)\n```",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71af663_07bfe50e",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "This pattern is repeated a few times, it\u0027s a good candidate for a helper. Also, isn\u0027t `aggregateNodeSpirvType.typeSpec.isRelaxedPrecisionFloat` always false? Is there anywhere in this file where the `isRelaxedPrecisionFloat` value being propagated is true?\n\nBecause if the goal is to instantly turn the value to fp32 on load, then there might not be any reason to have any intermediate id have this bit set in their typespec.\n\nThat said, I\u0027m also wondering why you need this at all... if the cast is done right after `OpLoad`, doesn\u0027t that mean you only need to write this code in a single place?\n\n---\n\nAbout the helper, we could maybe have a quick chat on GVC. Right now, `getSpirvType` does:\n\n```\n    // Automatically inherit or infer the type-specializing properties.\n    spirvType.typeSpec \u003d typeSpec;\n    spirvType.typeSpec.inferDefaults(type, mCompiler);\n```\n\nWhich means it\u0027s treating 0/false as \"please infer it yourself\", but we might want to add a way to say \"this is intentionally false, don\u0027t override\". That could be done with an enum instead of bool, but you might also just put these two lines in a helper and call it a day. I can explain better in person.",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8585e3f7_f991eff1",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 2007,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "No need for `if`; it\u0027s probably cheaper to always assign the value even if they are the same.",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d2dfc8_761b1343",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41543eb3_c3d839c3",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4226,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "Again, I think `expectedIsRelaxedPrecision` is always false, right? And `currentIsRelaxedPrecision` is always true? You could simplify the code a little by adding ASSERTs at the call site and assume that in the function.",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995ab41d_5f1d06fc",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "This whole part is independent of `i`, you can move them out of `for`.",
+      "range": {
+        "startLine": 4242,
+        "startChar": 0,
+        "endLine": 4255,
+        "endChar": 84
+      },
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d087c5_29ba933d",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "Note: glsl matrices are column major.\n\n```suggestion\n            // Then convert each column\n```",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfff0e79_6bb72994",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "This too can be moved out of `for`.",
+      "range": {
+        "startLine": 4262,
+        "startChar": 0,
+        "endLine": 4266,
+        "endChar": 85
+      },
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498f6744_cac49020",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "No need to repeat the whole comment from above:\n\n```suggestion\n        // Decorate the converted matrix with \"RelaxedPrecision\" too\n```",
+      "range": {
+        "startLine": 4281,
+        "startChar": 0,
+        "endLine": 4283,
+        "endChar": 35
+      },
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2357cf71_5f86b67d",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4295,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "```suggestion\n        // Decorate the converted variable with \"RelaxedPrecision\"\n```",
+      "range": {
+        "startLine": 4293,
+        "startChar": 0,
+        "endLine": 4295,
+        "endChar": 37
+      },
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858fd5fe_77962ec2",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "You could consider duplicating the test and have the values be tested on a shader that uses highp float.",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55738324_6a78feb7",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-28T20:17:18Z",
+      "side": 1,
+      "message": "For completeness, you could also add a `highp float someOtherFloat; uint anInteger;` to make sure those aren\u0027t affected by the float16 typespec bit.\n\nAnother thing you could test is adding another `highp StructWithFloatInIt s;` member where `StructWithFloatInIt` has a (mediump-by-default) float in it. I\u0027m not actually sure if `highp` applies to a struct; if it does, we have to make sure the float16 typespec bit is dropped when accessing that field. If it\u0027s illegal, then nothing to do :)",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
