@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df934cb_68485ef7",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T19:45:16Z",
+      "side": 1,
+      "message": "This returns the start of the next row after the rect. The value could be smaller, `getRowOffset(mSize.depth, mSize.height - 1) + /* size of that row */`. It really depends on how you\u0027re using the data if this is the correct value or not.",
+      "range": {
+        "startLine": 127,
+        "startChar": 40,
+        "endLine": 127,
+        "endChar": 79
+      },
+      "revId": "5721aa08df71cd727d1a127b6e68d34962efa12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
