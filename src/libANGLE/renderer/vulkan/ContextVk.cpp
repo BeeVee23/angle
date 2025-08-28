@@ -2621,10 +2621,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
                 bindingDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT;
                 bindingDesc.binding = static_cast<uint32_t>(attribIndex);
                 bindingDesc.stride  = static_cast<uint32_t>(strides[attribIndex]);
-                bindingDesc.divisor =
-                    bufferDivisors[attribIndex] > mRenderer->getMaxVertexAttribDivisor()
-                        ? 1
-                        : bufferDivisors[attribIndex];
+                bindingDesc.divisor = bufferDivisors[attribIndex];
                 if (bindingDesc.divisor != 0)
                 {
                     bindingDesc.inputRate =
@@ -5517,7 +5514,6 @@ angle::Result ContextVk::syncState(const gl::Context *context,
     }
 
     FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-    VertexArrayVk *vertexArrayVk     = getVertexArray();
 
     for (auto iter = dirtyBits.begin(), endIter = dirtyBits.end(); iter != endIter; ++iter)
     {
@@ -5834,8 +5830,6 @@ angle::Result ContextVk::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
             {
                 invalidateDefaultAttributes(context->getActiveDefaultAttribsMask());
-                ANGLE_TRY(vertexArrayVk->updateActiveAttribInfo(this));
-                ANGLE_TRY(onIndexBufferChange(vertexArrayVk->getCurrentElementArrayBuffer()));
                 break;
             }
             case gl::state::DIRTY_BIT_DRAW_INDIRECT_BUFFER_BINDING:
