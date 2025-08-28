@@ -46,6 +46,30 @@
       },
       "revId": "56e9636e9c172b0b4a106d9d60d79766811312d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65daaedc_cd609b62",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-08-28T19:56:55Z",
+      "side": 1,
+      "message": "Went with your `ensureEncoder` lambda suggestion",
+      "parentUuid": "193ae1e3_c311f979",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 66
+      },
+      "revId": "56e9636e9c172b0b4a106d9d60d79766811312d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
