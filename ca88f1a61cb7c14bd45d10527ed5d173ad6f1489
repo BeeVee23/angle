@@ -22,6 +22,30 @@
       },
       "revId": "ca88f1a61cb7c14bd45d10527ed5d173ad6f1489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3766e8ee_548b183a",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-08-28T21:04:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb64d7c1_01f16c74",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 18
+      },
+      "revId": "ca88f1a61cb7c14bd45d10527ed5d173ad6f1489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
