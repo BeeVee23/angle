@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fa754e_334100aa",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-28T20:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7591ec1_62235ced",
+      "revId": "07ae1b2666e3757fb2c8fbaa7df70c89f4731c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c7c92ec_78a58d15",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-28T19:07:16Z",
       "side": 1,
       "message": "While you\u0027re at it, same assert could be added here.",
+      "revId": "07ae1b2666e3757fb2c8fbaa7df70c89f4731c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a366a70e_917894f3",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-28T20:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c7c92ec_78a58d15",
       "revId": "07ae1b2666e3757fb2c8fbaa7df70c89f4731c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
