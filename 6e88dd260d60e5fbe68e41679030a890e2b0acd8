@@ -16,6 +16,29 @@
       "message": "Happened to notice this while looking for uses of strings that might be made safer.  Looks like this isn\u0027t used much ...",
       "revId": "6e88dd260d60e5fbe68e41679030a890e2b0acd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d583a3_1a2e6752",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-08-28T14:17:46Z",
+      "side": 1,
+      "message": "Ugh, would have been totally possible for us to do this without the copy... (not asking you to do this)",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 25
+      },
+      "revId": "6e88dd260d60e5fbe68e41679030a890e2b0acd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
