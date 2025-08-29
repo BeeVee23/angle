@@ -573,55 +573,6 @@ enum class DebugMessageReport
     Print,
 };
 
-bool IsMessageInSkipList(const char *messageId,
-                         const char *message,
-                         const char *const skippedList[],
-                         size_t skippedListSize)
-{
-    for (size_t index = 0; index < skippedListSize; ++index)
-    {
-        if (strstr(messageId, skippedList[index]) != nullptr)
-        {
-            return true;
-        }
-        if (strstr(message, skippedList[index]) != nullptr)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-bool SyncvalMessageMatchesSkip(const char *messageId,
-                               const char *message,
-                               const vk::SkippedSyncvalMessage &skip)
-{
-    // TODO(http://angleproject:391284743): Ongoing transition: textual matches -> extraProperties.
-    // The skip should include at least one extraProperty
-    ASSERT(skip.extraProperties[0]);
-
-    if (strstr(messageId, skip.messageId) == nullptr)
-    {
-        return false;
-    }
-    // Check that all extraProperties entries are present in the message
-    bool mismatch = false;
-    for (uint32_t i = 0; i < kMaxSyncValExtraProperties; i++)
-    {
-        if (skip.extraProperties[i] == nullptr)
-        {
-            break;
-        }
-        if (strstr(message, skip.extraProperties[i]) == nullptr)
-        {
-            mismatch = true;
-            break;
-        }
-    }
-    return !mismatch;
-}
-
 // Suppress validation errors that are known.  Returns DebugMessageReport::Ignore in that case.
 DebugMessageReport ShouldReportDebugMessage(Renderer *renderer,
                                             const char *messageId,
@@ -630,46 +581,6 @@ DebugMessageReport ShouldReportDebugMessage(Renderer *renderer,
     if (message == nullptr || messageId == nullptr)
     {
         return DebugMessageReport::Print;
-    }
-
-    // Check with non-syncval messages:
-    const std::vector<const char *> &skippedMessages = renderer->getSkippedValidationMessages();
-    if (IsMessageInSkipList(messageId, message, skippedMessages.data(), skippedMessages.size()))
-    {
-        return DebugMessageReport::Ignore;
-    }
-
-    // Then check with syncval messages:
-    const bool isColorFramebufferFetchUsed = renderer->isColorFramebufferFetchUsed();
-
-    for (const vk::SkippedSyncvalMessage &skip : renderer->getSkippedSyncvalMessages())
-    {
-        if (!SyncvalMessageMatchesSkip(messageId, message, skip))
-        {
-            continue;
-        }
-
-        if (skip.isDueToNonConformantCoherentColorFramebufferFetch)
-        {
-            // If the error is due to exposing coherent framebuffer fetch (without
-            // VK_EXT_rasterization_order_attachment_access), but framebuffer fetch has not been
-            // used by the application, report it.
-            //
-            // Note that currently syncval doesn't support the
-            // VK_EXT_rasterization_order_attachment_access extension, so the syncval messages would
-            // continue to be produced despite the extension.
-            constexpr bool kSyncValSupportsRasterizationOrderExtension = false;
-            const bool hasRasterizationOrderExtension =
-                renderer->getFeatures().supportsRasterizationOrderAttachmentAccess.enabled &&
-                kSyncValSupportsRasterizationOrderExtension;
-            if (!isColorFramebufferFetchUsed || hasRasterizationOrderExtension)
-            {
-                return DebugMessageReport::Print;
-            }
-        }
-
-        // Ignore the message as it matched one the the skips
-        return DebugMessageReport::Ignore;
     }
 
     // Message didn't match any skips, report
