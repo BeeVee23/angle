@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35acbcd_71849e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 41
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T14:40:48Z",
+      "side": 1,
+      "message": "Should we still wait for this?",
+      "revId": "b8b8ec3e7b4da5ae6aae3d3eb7504f8e69b377e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
