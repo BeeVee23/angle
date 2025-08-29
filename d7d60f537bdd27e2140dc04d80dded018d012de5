@@ -191,6 +191,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a269b950_646e92b2",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T14:02:05Z",
+      "side": 1,
+      "message": "As long as the GLES spec considers it valid, we have to find a way to implement it (now, or later). Avoiding a test does not absolve us of the responsibility. If you don\u0027t believe the test can be made to run, you can always add the test and suppress it for Vulkan.",
+      "parentUuid": "3ae3acf3_3bad0a2f",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dee63be9_13f91343",
         "filename": "src/tests/gl_tests/FramebufferTest.cpp",
         "patchSetId": 27
@@ -220,6 +238,24 @@
       "side": 1,
       "message": "The last parameter is layer and it\u0027s already 1, not 0, I don\u0027t know if it\u0027s illegal the blit within same texture with more than 1 layers, but glFramebufferTextureLayer doesn\u0027t have an option of layer count parameter for us to realize this.\nPlease correct me if there are something wrong in my understanding.",
       "parentUuid": "dee63be9_13f91343",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf948ab_62ee4d2c",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T14:02:05Z",
+      "side": 1,
+      "message": "Oh sorry, my bad. Layered framebuffers exist with multiview I believe, do you think you can add a multiview test too?\n\nI see only the `MultiviewLayeredRenderTest.RenderToSubrangeOfLayers` test uses a non-zero base layer, you could base the test on that.\n\nHere\u0027s what OVR_multiview says about blitting to multiview framebuffers:\n\n```\nModifications to Chapter 16 of the OpenGL ES 3.2 Specification (Reading and\nCopying Pixels)\n\n    Add the following paragraph to the end of the description of\n    BlitFramebuffer in section 16.2.1 (Blitting Pixel Rectangles):\n\n    \"If the draw framebuffer has multiple views (see section 9.2.8,\n    FramebufferTextureMultiviewOVR), values taken from the read buffer are\n    only written to draw buffers in the first view of the draw framebuffer.\"\n```",
+      "parentUuid": "a3b99874_f2b871bc",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
