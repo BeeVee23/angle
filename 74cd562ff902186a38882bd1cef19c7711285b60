@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390a75f6_27e98950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-29T18:51:48Z",
+      "side": 1,
+      "message": "Will need re-stamp following revert of file.",
+      "revId": "74cd562ff902186a38882bd1cef19c7711285b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
