@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1df47e7_29f79778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-29T21:11:52Z",
+      "side": 1,
+      "message": "The latest patch set adds the macros only; we can avoid using the _TODO() form as you like.  Needs re-stamps.",
+      "revId": "6dace9241a8f7f8ef68cebca5f18037e1c55eb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
