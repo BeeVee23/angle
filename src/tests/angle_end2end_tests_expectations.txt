@@ -251,6 +251,15 @@ b/390710636 LINUX NVIDIA VULKAN : TextureBorderClampTestES32.CustomBorderColorWi
 379758210 LINUX INTEL OPENGL : GLSLTest_ES3.SwizzledToBoolCoercion/* = SKIP
 437259106 LINUX INTEL : EGLDisplayTest.ContextLeakAfterTerminate/* = SKIP
 
+// Ubuntu 24.04.3 Mesa 25.0.7 Lunar Lake
+422192766 LINUX INTEL OPENGL : ComputeShaderTest.ImageBufferMapWrite/* = SKIP
+422192766 LINUX INTEL OPENGL : FramebufferTest_ES31.ClearTextureEXT2DArrayMS/* = SKIP
+422192766 LINUX INTEL OPENGL : SampleMultisampleInterpolationTest31.SampleShadingThenComputeThenSampleShading/* = SKIP
+422192766 LINUX INTEL OPENGL : SampleMultisampleInterpolationTest31.SampleShadingThenSimpleDraw/* = SKIP
+422192766 LINUX INTEL OPENGL : SampleMultisampleInterpolationTest31.SimpleDrawThenComputeThenSampleShading/* = SKIP
+422192766 LINUX INTEL OPENGL : TextureMultisampleArrayTest.SimpleTexelFetch/* = SKIP
+422192766 LINUX INTEL OPENGL : UniformTestES31.PackUniformFP16Test/* = SKIP
+
 //Angle has bugs for sampler validation
 401546698 : TextureCubeTest.CubeMapBug2/* = SKIP
 
@@ -327,6 +336,26 @@ b/390710636 LINUX NVIDIA VULKAN : TextureBorderClampTestES32.CustomBorderColorWi
 // vk_icdNegotiateLoaderICDInterfaceVersion crashes (possibly Mesa bug?)
 40096893 LINUX INTEL VULKAN : RGBTextureBufferTestES31.* = SKIP
 40096893 LINUX INTEL VULKAN : TextureBufferTestES31.TexBufferFormatMismatch/* = SKIP
+
+// Ubuntu 24.04.3 Mesa 25.0.7 Lunar Lake
+422192766 LINUX INTEL VULKAN : ClearTestES3.DrawAfterClearWithGaps/* = SKIP
+422192766 LINUX INTEL VULKAN : ClearTestES3.MidRenderPassClearWithGaps/* = SKIP
+422192766 LINUX INTEL VULKAN : CopyCompressedTextureTestES31.CopyFromUncompressedToCompressed/* = SKIP
+422192766 LINUX INTEL VULKAN : DrawBuffersTest.BlendWithGaps/* = SKIP
+422192766 LINUX INTEL VULKAN : DrawBuffersTest.FirstAndLast/* = SKIP
+422192766 LINUX INTEL VULKAN : DrawBuffersTest.FirstHalfNULL/* = SKIP
+422192766 LINUX INTEL VULKAN : DrawBuffersTest.Gaps/* = SKIP
+422192766 LINUX INTEL VULKAN : FramebufferTest_ES31.MultisampleResolveBothAttachments/* = SKIP
+422192766 LINUX INTEL VULKAN : MultiDrawIndirectTest.MultiDrawArraysIndirect/* = SKIP
+422192766 LINUX INTEL VULKAN : MultiDrawIndirectTest.MultiDrawElementsIndirect/* = SKIP
+422192766 LINUX INTEL VULKAN : MultiDrawIndirectTest.MultiDrawElementsIndirectInstancedUshort/* = SKIP
+422192766 LINUX INTEL VULKAN : PixelLocalStorageTest.*/ES3_Vulkan_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock = SKIP
+422192766 LINUX INTEL VULKAN : PixelLocalStorageTestES31.*/ES3_1_Vulkan_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock = SKIP
+422192766 LINUX INTEL VULKAN : RobustFragmentShaderOutputTest.ChangingFramebufferAttachments/* = SKIP
+422192766 LINUX INTEL VULKAN : RobustFragmentShaderOutputTest.ChangingFramebuffers/* = SKIP
+422192766 LINUX INTEL VULKAN : RobustFragmentShaderOutputTest.ChangingProgramOutputs/* = SKIP
+422192766 LINUX INTEL VULKAN : StateChangeTestES3.RasterizerDiscard/ES3_Vulkan_NoSupportsExtendedDynamicState* = SKIP
+422192766 LINUX INTEL VULKAN : VulkanPerformanceCounterTest_ES31.MultisampleResolveBothAttachments/* = SKIP
 
 // Advanced blend tests fail on Intel (ES 3.2)
 340942999 WIN INTEL VULKAN : AdvancedBlendTestES32.* = SKIP
