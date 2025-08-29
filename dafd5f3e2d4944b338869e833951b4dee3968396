@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24971ab_2eeea86b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T14:38:58Z",
+      "side": 1,
+      "message": "For posterity, [GLES 3.2](https://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf) Figure 8.3 shows that the first component is placed in the highest bits.\n\nVulkan matches that (first component is B in this case):\n\n\u003e `VK_FORMAT_B5G6R5_UNORM_PACK16` specifies a three-component, 16-bit packed unsigned normalized format that has a 5-bit B component in bits 11..15, a 6-bit G component in bits 5..10, and a 5-bit R component in bits 0..4.\n\nSo this change to `imageformats.cpp` is correct. I have no idea what the deal is with d3d/ though.",
+      "revId": "dafd5f3e2d4944b338869e833951b4dee3968396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
