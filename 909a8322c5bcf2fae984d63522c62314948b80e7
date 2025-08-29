@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aeef261e_03b86018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-29T18:22:55Z",
+      "side": 1,
+      "message": "Filed a new bug.\nIt looks like a bug affecting D3D due to going through the current BGR565 path. Although the tests are passing, there still seems to be more issues.\n* Some of the loading function mappings still seem incorrect. For example in `load_functions_data.json`, the loading function under `GL_RGB565 -\u003e B5G6R5_UNORM, 565` is stated as `LoadToNative\u003cGLushort, 1\u003e`, whereas it should be `LoadRGB565ToBGR565`.\n* In addition, some loading function definitions also seem incorrect. For example, `LoadRGB565ToBGR565` seems to be just copying the same data in the same order (similar to `LoadToNative\u003cGLushort, 1\u003e`).",
+      "parentUuid": "10f6f528_05d2b61d",
+      "revId": "909a8322c5bcf2fae984d63522c62314948b80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14101525_906f2910",
         "filename": "src/libGLESv2.gni",
         "patchSetId": 16
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "There can\u0027t be a build-time decision for this. The same build on windows may use d3d or vulkan and the decision is runtime.",
       "parentUuid": "0cabe3d1_af26e75b",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "909a8322c5bcf2fae984d63522c62314948b80e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff065f21_498b5469",
+        "filename": "src/libGLESv2.gni",
+        "patchSetId": 16
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-08-29T18:22:55Z",
+      "side": 1,
+      "message": "Acknowledged. Removed the added files.",
+      "parentUuid": "38d9dee0_d882c6fa",
       "range": {
         "startLine": 175,
         "startChar": 0,
