@@ -16,6 +16,23 @@
       "message": "From some work from the spring, feel free to discard as you like.",
       "revId": "6af65907ebce7b7ff154aeb5be9c5125c5c37d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1ced4f_e3782be2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-29T20:42:37Z",
+      "side": 1,
+      "message": "Probably needs manual submit not autosubmit after the fact.",
+      "revId": "6af65907ebce7b7ff154aeb5be9c5125c5c37d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
