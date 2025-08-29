@@ -16,6 +16,24 @@
       "message": "For posterity, [GLES 3.2](https://registry.khronos.org/OpenGL/specs/es/3.2/es_spec_3.2.pdf) Figure 8.3 shows that the first component is placed in the highest bits.\n\nVulkan matches that (first component is B in this case):\n\n\u003e `VK_FORMAT_B5G6R5_UNORM_PACK16` specifies a three-component, 16-bit packed unsigned normalized format that has a 5-bit B component in bits 11..15, a 6-bit G component in bits 5..10, and a 5-bit R component in bits 0..4.\n\nSo this change to `imageformats.cpp` is correct. I have no idea what the deal is with d3d/ though.",
       "revId": "dafd5f3e2d4944b338869e833951b4dee3968396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e068c2_ef87eb5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-08-29T16:34:49Z",
+      "side": 1,
+      "message": "D3D also have the exact same order. See https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb153349(v\u003dvs.85)\n\n```\nAll formats are listed from left to right, most significant bit (MSB) to least significant bit (LSB). For example, ARGB is ordered from the MSB channel A (alpha) to the LSB channel B (blue). During traversal of surface data, the data is stored in memory from LSB to MSB, which means that the channel order in memory is from LSB (blue) to MSB (alpha).\n```",
+      "parentUuid": "d24971ab_2eeea86b",
+      "revId": "dafd5f3e2d4944b338869e833951b4dee3968396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
