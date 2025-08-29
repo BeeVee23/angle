@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e364d9_e7ab2eed",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T14:47:56Z",
+      "side": 1,
+      "message": "It\u0027s strange what d3d does, but ok. I was mistakenly thinking of the packing in `Chapter 11. Counting of Inputs and Outputs` (in GLES3.2), which was not actually correct. For the uniforms, it\u0027s the rules of std140 that apply, so what you\u0027ve found for Vulkan is correct. I guess d3d rules are different :shrug:\n\nAnyway, the code is good then.",
+      "parentUuid": "2db69655_77d9eebd",
+      "revId": "f8e1d41a5af9c7ddb96903fb597f45adb4f94cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a3b12b0_0df6b58d",
