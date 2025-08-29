@@ -96,9 +96,11 @@
       'linux-exp-intel': {
         'os_type': 'linux',
         'mixins': [
-          'linux_intel_uhd_630_experimental',
+          'linux_intel_arc_140v_experimental',
         ],
         'test_suites': {
+          'gtest_tests': 'linux_intel_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'linux-exp-nvidia': {
@@ -107,8 +109,6 @@
           'linux_nvidia_gtx_1660_experimental',
         ],
         'test_suites': {
-          'gtest_tests': 'linux_nvidia_gtests',
-          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'linux-exp-swiftshader': {
