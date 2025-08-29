@@ -33,6 +33,24 @@
       "message": "I\u0027d revert this part. `std::pair`\u0027s `first` and `second` make code harder to understand. It shouldn\u0027t affect performance.\n\n```suggestion\n        const GLint index       \u003d it.first;\n        const std::string \u0026name \u003d it.second;\n        programObject-\u003ebindAttributeLocation(context, index, name.c_str());\n```",
       "revId": "4d60ff7204b5de63b9fb0d75ea2e19b90573642b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad14bae5_4711c9f1",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-08-29T18:55:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b57530ce_91ecb3d8",
+      "revId": "4d60ff7204b5de63b9fb0d75ea2e19b90573642b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
