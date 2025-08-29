@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13b12d62_59703259",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T13:53:50Z",
+      "side": 1,
+      "message": "Because the VkImageView only views the layers in the render target. Like, if the RenderTarget is viewing layers 2 to 5, then if the shader loads from layer 0, in reality that would load from layer 2, right?\n\nSo the view already starts from srcLayer, adding srcLayer to it in the shader means we\u0027re sampling from srcLayer*2. In this case you\u0027ve worked around it by returning a 2D view, so srcLayer is unused.",
+      "parentUuid": "5714ad5b_aca2619e",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c32a7baf_4712770f",
         "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
         "patchSetId": 27
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "The reason why we change \"copy view\" to current implementation is that copy view is the whole image, if the base layer is not 0, e.g. 1 in my following test, vulkan will not read the correct layer where we draw before, so the expect color is wrong.\nThe reason why we use layerCount is that when the layer count is 1, Get2DTextureType will return 2D, if sampler2DViewOf3D is not implemented, such type will conflict with 3D texture, vulkan validation layer will report it. Without this feature, we think we can create another imageView with 3D type here, but I didn\u0027t try it, maybe other validation issue will occur.",
       "parentUuid": "c32a7baf_4712770f",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088c662f_57b49f1f",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-08-29T13:53:50Z",
+      "side": 1,
+      "message": "Right, except we shouldn\u0027t need to depend on sampler2DViewOf3D to implement this feature, practically no vendor supports it. The copy image view is intentionally returning the view of the whole image exactly to solve this problem. The srcLayer parameter is there to choose the correct slice.\n\n\u003e if the base layer is not 0, e.g. 1 in my following test, vulkan will not read the correct layer where we draw before, so the expect color is wrong.\n\nWhatever the bug is, it sounds like the solution is to fix srcLayer instead.",
+      "parentUuid": "3f27baa6_eb3fede2",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
