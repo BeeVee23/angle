@@ -332,7 +332,6 @@ angle::Result GetAllocateInfo(const egl::AttributeMap &attribs,
 DmaBufImageSiblingVkLinux::DmaBufImageSiblingVkLinux(const egl::AttributeMap &attribs)
     : mAttribs(attribs),
       mFormat(GL_NONE),
-      mVkFormats(),
       mRenderable(false),
       mTextureable(false),
       mYUV(false),
@@ -347,8 +346,6 @@ DmaBufImageSiblingVkLinux::DmaBufImageSiblingVkLinux(const egl::AttributeMap &at
 
     int fourCCFormat = mAttribs.getAsInt(EGL_LINUX_DRM_FOURCC_EXT);
     mFormat          = gl::Format(angle::DrmFourCCFormatToGLInternalFormat(fourCCFormat, &mYUV));
-    mVkFormats       = angle::DrmFourCCFormatToVkFormats(fourCCFormat);
-
     mHasProtectedContent = mAttribs.getAsInt(EGL_PROTECTED_CONTENT_EXT, false);
 }
 
@@ -403,15 +400,13 @@ bool FindSupportedFlagsForFormat(vk::Renderer *renderer,
     return *outUsageFlags != 0;
 }
 
-angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
-                                                        const angle::Format &format,
-                                                        VkFormat vulkanFormat,
-                                                        MutableFormat mutableFormat,
-                                                        InitResult *initResultOut)
+angle::Result DmaBufImageSiblingVkLinux::initImpl(DisplayVk *displayVk)
 {
-    *initResultOut         = InitResult::Success;
     vk::Renderer *renderer = displayVk->getRenderer();
 
+    const vk::Format &vkFormat  = renderer->getFormat(mFormat.info->sizedInternalFormat);
+    const angle::Format &format = vkFormat.getActualImageFormat(vk::ImageAccess::SampleOnly);
+    VkFormat vulkanFormat = vkFormat.getActualImageVkFormat(renderer, vk::ImageAccess::SampleOnly);
     const angle::FormatID intendedFormatID    = vk::GetFormatIDFromVkFormat(vulkanFormat);
     const angle::FormatID actualImageFormatID = vk::GetFormatIDFromVkFormat(vulkanFormat);
 
@@ -434,9 +429,7 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     VkDrmFormatModifierPropertiesEXT modifierProperties = {};
     if (!GetFormatModifierProperties(displayVk, vulkanFormat, plane0Modifier, &modifierProperties))
     {
-        // Format is incompatible
-        *initResultOut = InitResult::Failed;
-        return angle::Result::Continue;
+        return angle::Result::Stop;
     }
 
     VkImageUsageFlags usageFlags =
@@ -478,27 +471,24 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     externalMemoryImageCreateInfo.handleTypes = VK_EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT;
 
     VkImageFormatListCreateInfoKHR imageFormatListCreateInfo;
+    imageFormatListCreateInfo.sType           = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO;
+    imageFormatListCreateInfo.pNext           = nullptr;
+    imageFormatListCreateInfo.viewFormatCount = 0;
+    imageFormatListCreateInfo.pViewFormats    = nullptr;
+
     vk::ImageHelper::ImageListFormats imageListFormatsStorage;
     const void *imageCreateInfoPNext = vk::ImageHelper::DeriveCreateInfoPNext(
         displayVk, usageFlags, actualImageFormatID, &externalMemoryImageCreateInfo,
         &imageFormatListCreateInfo, &imageListFormatsStorage, &createFlags);
-
-    if (mutableFormat == MutableFormat::NotAllowed)
-    {
-        createFlags &= ~VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
-        // When mutable format bit is not set, viewFormatCount must be 0 or 1.
-        imageFormatListCreateInfo.viewFormatCount =
-            std::min(imageFormatListCreateInfo.viewFormatCount, 1u);
-    }
 
     if (!FindSupportedFlagsForFormat(renderer, vulkanFormat, plane0Modifier,
                                      imageFormatListCreateInfo, &usageFlags, createFlags,
                                      &imageFormatProperties))
     {
         // The image is not unusable with current flags.
-        *initResultOut = InitResult::Failed;
-        return angle::Result::Continue;
+        return angle::Result::Stop;
     }
+
     mRenderable  = usageFlags & kRenderUsage;
     mTextureable = usageFlags & kTextureUsage;
 
@@ -578,40 +568,6 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     return mImage->initExternalMemory(
         displayVk, renderer->getMemoryProperties(), externalMemoryRequirements, allocateInfoCount,
         allocateInfo.allocateInfoPtr.data(), vk::kForeignDeviceQueueIndex, flags);
-}
-
-angle::Result DmaBufImageSiblingVkLinux::initImpl(DisplayVk *displayVk)
-{
-    vk::Renderer *renderer = displayVk->getRenderer();
-
-    const vk::Format &vkFormat  = renderer->getFormat(mFormat.info->sizedInternalFormat);
-    const angle::Format &format = vkFormat.getActualImageFormat(rx::vk::ImageAccess::SampleOnly);
-
-    InitResult initResult;
-
-    for (VkFormat vkFmt : mVkFormats)
-    {
-        // Try all formats with mutable format bit first
-        ANGLE_TRY(initWithFormat(displayVk, format, vkFmt, MutableFormat::Allowed, &initResult));
-        if (initResult == InitResult::Success)
-        {
-            return angle::Result::Continue;
-        }
-    }
-
-    for (VkFormat vkFmt : mVkFormats)
-    {
-        // Then try without mutable format bit
-        ANGLE_TRY(initWithFormat(displayVk, format, vkFmt, MutableFormat::NotAllowed, &initResult));
-        if (initResult == InitResult::Success)
-        {
-            return angle::Result::Continue;
-        }
-    }
-
-    // Failed to find any suitable format
-    ANGLE_VK_UNREACHABLE(displayVk);
-    return angle::Result::Stop;
 }
 
 void DmaBufImageSiblingVkLinux::onDestroy(const egl::Display *display)
