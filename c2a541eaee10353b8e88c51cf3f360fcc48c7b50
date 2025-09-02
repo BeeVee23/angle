@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619a5420_7dbba5c7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2025-09-02T22:16:35Z",
+      "side": 1,
+      "message": "What flag(s) is this supposed to map to in https://registry.khronos.org/vulkan/specs/latest/man/html/VkAccessFlagBits.html?",
+      "range": {
+        "startLine": 38,
+        "startChar": 91,
+        "endLine": 38,
+        "endChar": 102
+      },
+      "revId": "c2a541eaee10353b8e88c51cf3f360fcc48c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
