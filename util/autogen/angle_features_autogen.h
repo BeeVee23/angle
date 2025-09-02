@@ -428,6 +428,7 @@ enum class Feature
     SupportsTimestampSurfaceAttribute,
     SupportsTransformFeedbackExtension,
     SupportsUniformBufferStandardLayout,
+    SupportsVertexAttributeInstanceRateZeroDivisor,
     SupportsVertexInputDynamicState,
     SupportsYUVSamplerConversion,
     SupportsYuvTarget,
