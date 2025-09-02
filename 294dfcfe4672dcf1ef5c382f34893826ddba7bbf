@@ -62,6 +62,30 @@
       },
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f971750_06dc9f74",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-02T20:27:27Z",
+      "side": 1,
+      "message": "SHould be. See the assertion at line 706\n        static_assert(priv::kDefaultBitSetSize \u003d\u003d 32);",
+      "parentUuid": "4749c9a5_be020f82",
+      "range": {
+        "startLine": 708,
+        "startChar": 32,
+        "endLine": 708,
+        "endChar": 58
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
