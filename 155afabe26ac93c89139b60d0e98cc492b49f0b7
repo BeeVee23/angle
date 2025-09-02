@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f510f97_372a5a49",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 4454,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-02T21:32:27Z",
+      "side": 1,
+      "message": "The precision value passed in could be `Unset`. For example, at https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/spirv/OutputSPIRV.cpp;l\u003d1069;drc\u003d25390156aefd6991c268c6c2c1477e9bb1d4a6f1, we passed a default `SpirvTypeSpec` by `{}`, the precision is `Unset`.\n\nI made some code change to make sure neither `valueTypeSpec.precision` or `expectedTypeSpec.precision` is `Unset`.",
+      "parentUuid": "cabc82e2_a344dc11",
+      "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943f356a_ef4d8109",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "befb3873_8cf1e0a7",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 4478,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-02T21:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "943f356a_ef4d8109",
+      "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d7ef60e_dd92b41c",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-09-02T20:49:14Z",
       "side": 1,
       "message": "ditto",
+      "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cad2a3_2c728436",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 4592,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-02T21:32:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7ef60e_dd92b41c",
       "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
