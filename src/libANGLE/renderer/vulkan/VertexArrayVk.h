@@ -240,6 +240,7 @@ class VertexArrayVk : public VertexArrayImpl
     bool mDirtyLineLoopTranslation;
 
     gl::BufferBindingMask mDivisorExceedMaxSupportedValueBindingMask;
+    gl::BufferBindingMask mDivisorZeroValueBindingMask;
 
     gl::AttributesMask mCurrentEnabledAttributesMask;
     gl::AttributesMask mCurrentArrayBufferCompressed;

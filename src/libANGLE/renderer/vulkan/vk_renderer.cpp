@@ -5834,6 +5834,11 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             !(isARM && driverVersion < angle::VersionTriple(48, 0, 0)) &&
             !(isQualcommProprietary && driverVersion < angle::VersionTriple(512, 777, 0)));
 
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsVertexAttributeInstanceRateZeroDivisor,
+        mFeatures.supportsVertexInputDynamicState.enabled &&
+            mVertexAttributeDivisorFeatures.vertexAttributeInstanceRateZeroDivisor == VK_TRUE);
+
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsExtendedDynamicState,
                             mExtendedDynamicStateFeatures.extendedDynamicState == VK_TRUE &&
                                 !isExtendedDynamicStateBuggy);
