@@ -152,6 +152,10 @@
 413358136 WIN INTEL VULKAN : black_beacon = SKIP
 445419190 WIN INTEL VULKAN : lineage_2m = SKIP
 
+422192766 WIN INTEL VULKAN : minecraft = SKIP
+422192766 WIN INTEL VULKAN : nier_reincarnation = SKIP
+422192766 WIN INTEL VULKAN : tower_of_fantasy = SKIP
+
 42264147 LINUX NVIDIA NATIVE : car_parking_multiplayer = SKIP
 42264759 LINUX NVIDIA NATIVE : pubg_mobile_battle_royale = SKIP
 40644857 LINUX NVIDIA NATIVE : pubg_mobile_launch = SKIP
