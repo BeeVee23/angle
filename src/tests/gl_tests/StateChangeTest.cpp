@@ -6121,11 +6121,19 @@ TEST_P(WebGLComputeValidationStateChangeTest, DrawPastEndOfBufferWithDivisor)
     ASSERT_GL_NO_ERROR();
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
 
-    // Change divisor with VertexAttribDivisor. Should fail.
+    // Change divisor with VertexAttribDivisor. Should fail if GL_KHR_robust_buffer_access_behavior
+    // is not supported.
     glVertexAttribDivisor(colorLoc, 0);
     ASSERT_GL_NO_ERROR();
     glDrawArrays(GL_TRIANGLES, 0, 6);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION) << "draw with small buffer should fail.";
+    if (!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"))
+    {
+        EXPECT_GL_ERROR(GL_INVALID_OPERATION) << "draw with small buffer should fail.";
+    }
+    else
+    {
+        ASSERT_GL_NO_ERROR();
+    }
 
     // Do a small draw. Should succeed.
     glDrawArrays(GL_TRIANGLES, 0, 3);
