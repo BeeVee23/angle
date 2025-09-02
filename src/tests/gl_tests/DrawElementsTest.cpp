@@ -841,8 +841,15 @@ TEST_P(WebGLDrawElementsTest3, TwoVertexArraysWithSameElementBuffer)
     glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT,
                    reinterpret_cast<const void *>(elementBufferOffset1));
 
-    // This should alsop clear the context error code.
-    ASSERT_TRUE(glGetError() == GL_INVALID_OPERATION);
+    if (!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"))
+    {
+        // This should also clear the context error code.
+        ASSERT_TRUE(glGetError() == GL_INVALID_OPERATION);
+    }
+    else
+    {
+        ASSERT_GL_NO_ERROR();
+    }
 
     // Use vertexArray[0] and update elementBuffer and draw
     const std::array<GLuint, 6> &indices = {0, 1, 2, 0, 2, 3};
