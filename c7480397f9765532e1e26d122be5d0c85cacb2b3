@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66ec943_e4a214e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-02T19:06:03Z",
+      "side": 1,
+      "message": "Looks like there are some test failures to look into. One test is failing like this:\n\n```\n[ RUN      ] WebGL2CompatibilityTest.DrawArraysBufferOutOfBoundsInstanced/ES3_Vulkan_SwiftShader\n../../src/tests/gl_tests/WebGLCompatibilityTest.cpp:1735: Failure\nExpected equality of these values:\n  static_cast\u003cGLenum\u003e(0x0502)\n    Which is: 1282\n  l_glGetError()\n    Which is: 0\n```\n\nSo the test expected an OOB draw to fail, but it\u0027s succeeding. It\u0027s a webgl test... I suspect it has something to do with this line:\n\n```\n    // We need to validate buffer bounds if we are in a WebGL or robust access context and the\n    // back-end does not support robust buffer access behaviour.\n    mBufferAccessValidationEnabled \u003d (!mSupportedExtensions.robustBufferAccessBehaviorKHR \u0026\u0026\n                                      (mState.isWebGL() || mState.hasRobustAccess()));\n```\n\nnow that `mSupportedExtensions.robustBufferAccessBehaviorKHR` has changed its value.",
+      "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
