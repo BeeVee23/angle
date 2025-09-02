@@ -428,6 +428,7 @@ constexpr PackedEnumMap<Feature, const char *> kFeatureNames = {{
     {Feature::SupportsTimestampSurfaceAttribute, "supportsTimestampSurfaceAttribute"},
     {Feature::SupportsTransformFeedbackExtension, "supportsTransformFeedbackExtension"},
     {Feature::SupportsUniformBufferStandardLayout, "supportsUniformBufferStandardLayout"},
+    {Feature::SupportsVertexAttributeInstanceRateZeroDivisor, "supportsVertexAttributeInstanceRateZeroDivisor"},
     {Feature::SupportsVertexInputDynamicState, "supportsVertexInputDynamicState"},
     {Feature::SupportsYUVSamplerConversion, "supportsYUVSamplerConversion"},
     {Feature::SupportsYuvTarget, "supportsYuvTarget"},
