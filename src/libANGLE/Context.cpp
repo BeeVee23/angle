@@ -4027,10 +4027,10 @@ Extensions Context::generateSupportedExtensions() const
     // Determine robust resource init availability from EGL.
     supportedExtensions.robustResourceInitializationANGLE = mState.isRobustResourceInitEnabled();
 
-    // mState.getExtensions().robustBufferAccessBehaviorKHR is true only if robust access is true
-    // and the backend supports it.
-    supportedExtensions.robustBufferAccessBehaviorKHR =
-        mState.hasRobustAccess() && supportedExtensions.robustBufferAccessBehaviorKHR;
+    WARN() << " JISUN: robustnessKHR: " << supportedExtensions.robustnessKHR
+           << ", robustBufferAccessBehaviorKHR: "
+           << supportedExtensions.robustBufferAccessBehaviorKHR
+           << ", mState hasRobustAccess: " << mState.hasRobustAccess();
 
     // Enable the cache control query unconditionally.
     supportedExtensions.programCacheControlANGLE = true;
@@ -4719,6 +4719,12 @@ void Context::updateCaps()
     // back-end does not support robust buffer access behaviour.
     mBufferAccessValidationEnabled = (!mSupportedExtensions.robustBufferAccessBehaviorKHR &&
                                       (mState.isWebGL() || mState.hasRobustAccess()));
+
+    WARN() << " JISUN: robustBufferAccessBehaviorKHR: "
+           << mSupportedExtensions.robustBufferAccessBehaviorKHR
+           << ", isWebGL: " << mState.isWebGL()
+           << ", mState hasRobustAccess: " << mState.hasRobustAccess()
+           << ", mBufferAccessValidationEnabled: " << mBufferAccessValidationEnabled;
 
     // Cache this in the VertexArrays. They need to check it in state change notifications.
     // Note: vertex array objects are private to context and so the map doesn't need locking
