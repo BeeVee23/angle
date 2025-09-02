@@ -46,6 +46,30 @@
       },
       "revId": "c15b543d55eb6998b94cdc7a5c4cb4a8cf8915a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6554bfa2_4fae12ad",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-02T20:15:15Z",
+      "side": 1,
+      "message": "Oof, yes it would be a really helpful clang tidy error",
+      "parentUuid": "7d5d1079_76bfabf6",
+      "range": {
+        "startLine": 555,
+        "startChar": 15,
+        "endLine": 555,
+        "endChar": 22
+      },
+      "revId": "c15b543d55eb6998b94cdc7a5c4cb4a8cf8915a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
