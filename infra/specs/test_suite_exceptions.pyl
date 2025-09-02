@@ -57,6 +57,15 @@
       },
     },
   },
+  'angle_gles1_conformance_tests': {
+    'replacements': {
+      'win-exp-intel': {
+        'args': {
+          '--test-timeout': '600',
+        },
+      },
+    },
+  },
   'angle_perftests': {
     'modifications': {
       'android-arm64-pixel6-perf': {
