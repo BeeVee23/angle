@@ -16,6 +16,23 @@
       "message": "The latest patch set adds the macros only; we can avoid using the _TODO() form as you like.  Needs re-stamps.",
       "revId": "6dace9241a8f7f8ef68cebca5f18037e1c55eb8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa135999_e502c9ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-09-02T16:21:05Z",
+      "side": 1,
+      "message": "Ping Geoff for second +1, thanks as always.",
+      "revId": "6dace9241a8f7f8ef68cebca5f18037e1c55eb8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
