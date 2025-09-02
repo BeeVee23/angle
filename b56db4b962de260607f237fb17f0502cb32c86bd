@@ -211,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06358eb3_7a4c1157",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 4226,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-02T00:28:57Z",
+      "side": 1,
+      "message": "I removed the parameters `currentIsRelaxedPrecision` and `expectedIsRelaxedPrecision` from the function `castFloatType()`, and added an ASSERT() at the caller: https://chromium-review.googlesource.com/c/angle/angle/+/6851560/45/src/compiler/translator/spirv/OutputSPIRV.cpp#4590.",
+      "parentUuid": "6dd95619_38b5f6ac",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995ab41d_5f1d06fc",
