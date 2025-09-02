@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3abc5781_ea3d916a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-02T22:11:02Z",
+      "side": 1,
+      "message": "We actually have very good test coverage here though, I have seen many deqp tests and end2end as well as white_box tests fail while making these CLs. Will see if I can create said test in separate CL.",
+      "parentUuid": "29d67b3a_84507aea",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4749c9a5_be020f82",
         "filename": "src/common/bitset_utils.h",
         "patchSetId": 14
