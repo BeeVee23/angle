@@ -1206,6 +1206,14 @@
             "issue": "https://anglebug.com/42265637"
         },
         {
+            "name": "supports_vertex_attribute_instance_rate_zero_divisor",
+            "category": "Features",
+            "description": [
+                "VkDevice supports vertex attribute instance rate with zero divisor"
+            ],
+            "issue": "https://anglebug.com/42265637"
+        },
+        {
             "name": "supports_color_write_enable",
             "category": "Features",
             "description": [

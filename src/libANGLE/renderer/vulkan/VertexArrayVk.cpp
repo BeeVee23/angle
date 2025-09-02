@@ -318,10 +318,11 @@ void SetVertexInputBindingDescDivisor(vk::Renderer *renderer,
         else
         {
             bindingDesc->inputRate = static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX);
-            // Divisor value is ignored by the implementation when using
-            // VK_VERTEX_INPUT_RATE_VERTEX, but it is set to 1 to avoid a validation error
-            // due to a validation layer issue.
-            bindingDesc->divisor = 1;
+
+            if (!renderer->getFeatures().supportsVertexAttributeInstanceRateZeroDivisor.enabled)
+            {
+                bindingDesc->divisor = 1;
+            }
         }
     }
 }
@@ -346,11 +347,13 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
     mCurrentArrayBufferOffsets.fill(0);
     mCurrentArrayBuffers.fill(&emptyBuffer);
 
+    uint32_t divisor =
+        contextVk->getFeatures().supportsVertexAttributeInstanceRateZeroDivisor.enabled ? 0 : 1;
     for (uint32_t bindingIndex = 0; bindingIndex < mVertexInputBindingDesc.size(); bindingIndex++)
     {
         mVertexInputBindingDesc[bindingIndex] = VkVertexInputBindingDescription2EXT{
             VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT,    nullptr, bindingIndex, 0,
-            static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX), 1};
+            static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX), divisor};
     }
     for (uint32_t attribIndex = 0; attribIndex < mVertexInputAttribDesc.size(); attribIndex++)
     {

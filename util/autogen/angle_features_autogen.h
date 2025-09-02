@@ -430,6 +430,7 @@ enum class Feature
     SupportsTransformFeedbackExtension,
     SupportsUnifiedImageLayouts,
     SupportsUniformBufferStandardLayout,
+    SupportsVertexAttributeInstanceRateZeroDivisor,
     SupportsVertexInputDynamicState,
     SupportsYUVSamplerConversion,
     SupportsYuvTarget,

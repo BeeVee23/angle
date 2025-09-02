@@ -926,6 +926,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo supportsVertexAttributeInstanceRateZeroDivisor = {
+        "supportsVertexAttributeInstanceRateZeroDivisor",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
     FeatureInfo supportsColorWriteEnable = {
         "supportsColorWriteEnable",
         FeatureCategory::VulkanFeatures,
