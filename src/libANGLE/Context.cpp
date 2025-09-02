@@ -4036,10 +4036,10 @@ Extensions Context::generateSupportedExtensions() const
     // Determine robust resource init availability from EGL.
     supportedExtensions.robustResourceInitializationANGLE = mState.isRobustResourceInitEnabled();
 
-    // mState.getExtensions().robustBufferAccessBehaviorKHR is true only if robust access is true
+    // mState.getExtensions().robustBufferAccessBehaviorKHR is true when GL_KHR_robustness is true
     // and the backend supports it.
     supportedExtensions.robustBufferAccessBehaviorKHR =
-        mState.hasRobustAccess() && supportedExtensions.robustBufferAccessBehaviorKHR;
+        supportedExtensions.robustnessKHR && supportedExtensions.robustBufferAccessBehaviorKHR;
 
     // Enable the cache control query unconditionally.
     supportedExtensions.programCacheControlANGLE = true;
@@ -4720,10 +4720,11 @@ void Context::updateCaps()
         mTilingDirtyObjects.set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS);
     }
 
-    // We need to validate buffer bounds if we are in a WebGL or robust access context and the
-    // back-end does not support robust buffer access behaviour.
-    mBufferAccessValidationEnabled = (!mSupportedExtensions.robustBufferAccessBehaviorKHR &&
-                                      (mState.isWebGL() || mState.hasRobustAccess()));
+    // We need to validate buffer bounds if we are in WebGL and the robust buffer access is not
+    // supported.
+    mBufferAccessValidationEnabled =
+        !(mSupportedExtensions.robustBufferAccessBehaviorKHR && mState.hasRobustAccess()) &&
+        mState.isWebGL();
 
     // Cache this in the VertexArrays. They need to check it in state change notifications.
     // Note: vertex array objects are private to context and so the map doesn't need locking
