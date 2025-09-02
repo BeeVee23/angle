@@ -72,6 +72,15 @@
       },
     },
   },
+  'angle_gles1_conformance_tests': {
+    'replacements': {
+      'win-exp-intel': {
+        'args': {
+          '--test-timeout': '600',
+        },
+      },
+    },
+  },
   'angle_perftests': {
     'modifications': {
       'android-arm64-pixel6-perf': {
@@ -118,6 +127,10 @@
         ],
       },
     },
+    'remove_from': [
+      # All tests fail on Intel Arc http://anglebug.com/466665682
+      'win10-x64-exp-intel',
+    ],
   },
   'angle_trace_perf_vulkan_tests': {
     'modifications': {

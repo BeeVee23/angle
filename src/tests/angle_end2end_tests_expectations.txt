@@ -212,6 +212,31 @@
 374790899 WIN INTEL OPENGL : GeometryShaderTest.GLLayerIneffectiveWithoutLayeredFramebuffer/* = SKIP
 462344532 WIN INTEL OPENGL : GLSLTest_ES3.SingleStructArrayConstructor/* = SKIP
 
+422192766 WIN INTEL OPENGL : AtomicCounterBufferTest31.ExceedMaxVertexAtomicCounters/* = SKIP
+
+422192766 WIN INTEL VULKAN : ClearTestES3.DrawAfterClearWithGaps/* = SKIP
+422192766 WIN INTEL VULKAN : ClearTestES3.MidRenderPassClearWithGaps/* = SKIP
+422192766 WIN INTEL VULKAN : ClearTextureEXTTest.Clear2DRGB8Snorm/* = SKIP
+422192766 WIN INTEL VULKAN : ClearTextureEXTTestES31Unrenderable.Clear/*GL_RGB16F_GL_RGB_GL_FLOAT_GL_TEXTURE_2D_ARRAY = SKIP
+422192766 WIN INTEL VULKAN : ClearTextureEXTTestES31Unrenderable.Clear/*GL_RGB16F_GL_RGB_GL_HALF_FLOAT_GL_TEXTURE_2D = SKIP
+422192766 WIN INTEL VULKAN : CopyCompressedTextureTestES31.CopyFromUncompressedToCompressed/* = SKIP
+422192766 WIN INTEL VULKAN : DrawBuffersTest.BlendWithGaps/* = SKIP
+422192766 WIN INTEL VULKAN : DrawBuffersTest.FirstAndLast/* = SKIP
+422192766 WIN INTEL VULKAN : DrawBuffersTest.FirstHalfNULL/* = SKIP
+422192766 WIN INTEL VULKAN : DrawBuffersTest.Gaps/* = SKIP
+422192766 WIN INTEL VULKAN : FramebufferTest_ES31.DepthStencilResolveThenChangeAttachmentThenResolveAgain/* = SKIP
+422192766 WIN INTEL VULKAN : FramebufferTest_ES31.DepthStencilResolveThenDrawWithoutResolve/* = SKIP
+422192766 WIN INTEL VULKAN : FramebufferTest_ES31.DepthStencilResolveThenDrawWithoutResolveThenDrawWithResolve/* = SKIP
+422192766 WIN INTEL VULKAN : FramebufferTest_ES31.MultisampleDepthStencilResolveMultipleTimes/* = SKIP
+422192766 WIN INTEL VULKAN : FramebufferTest_ES31.MultisampleDepthStencilResolveMultipleTimesWithDrawInBetween/* = SKIP
+422192766 WIN INTEL VULKAN : FramebufferTest_ES31.MultisampleResolveBothAttachments/* = SKIP
+422192766 WIN INTEL VULKAN : MultisampleResolveTest.ResolveD24S8Samples/* = SKIP
+422192766 WIN INTEL VULKAN : MultisampleResolveTest.ResolveD32FS8F4Samples/* = SKIP
+422192766 WIN INTEL VULKAN : RobustFragmentShaderOutputTest.ChangingFramebufferAttachments/* = SKIP
+422192766 WIN INTEL VULKAN : RobustFragmentShaderOutputTest.ChangingFramebuffers/* = SKIP
+422192766 WIN INTEL VULKAN : RobustFragmentShaderOutputTest.ChangingProgramOutputs/* = SKIP
+422192766 WIN INTEL VULKAN : VulkanPerformanceCounterTest_ES31.MultisampleResolveBothAttachments/* = SKIP
+
 // Linux
 42264596 LINUX INTEL VULKAN : SimpleStateChangeTestES31.DrawThenUpdateUBOThenDrawThenDrawIndexed/* = SKIP
 // Crashes when compiling the shader

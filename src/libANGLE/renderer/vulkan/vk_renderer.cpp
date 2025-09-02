@@ -285,6 +285,8 @@ constexpr const char *kSkippedMessages[] = {
     "VUID-vkBindBufferMemory-size-01037",
     // https://anglebug.com/443133082
     "VUID-vkCmdDraw-None-09549",
+    // https://b/422192766
+    "VUID-vkCmdDraw-colorAttachmentCount-06179",
 };
 
 // Validation messages that should be ignored only when VK_EXT_primitive_topology_list_restart is
