@@ -37,6 +37,18 @@ void CheckBlendFunctions(GLenum src, GLenum dst)
     }
 }
 
+void CheckRobustBufferAccessBehaviorKHR()
+{
+    if (!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"))
+    {
+        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    }
+    else
+    {
+        ASSERT_GL_NO_ERROR();
+    }
+}
+
 // Extensions that affect the ability to use floating point textures
 constexpr const char *FloatingPointTextureExtensions[] = {
     "",
@@ -1598,7 +1610,7 @@ void main()
     glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0,
                           reinterpret_cast<const void *>(13));
     glDrawArrays(GL_POINTS, 0, 4);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test touching the last element is valid, using a stride.
     glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 2,
@@ -1610,7 +1622,7 @@ void main()
     glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 2,
                           reinterpret_cast<const void *>(10));
     glDrawArrays(GL_POINTS, 0, 4);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test any offset is valid if no vertices are drawn.
     glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0,
@@ -1619,10 +1631,13 @@ void main()
     ASSERT_GL_NO_ERROR();
 
     // Test a case of overflow that could give a max vertex that's negative
-    constexpr GLint kIntMax = std::numeric_limits<GLint>::max();
-    glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0, nullptr);
-    glDrawArrays(GL_POINTS, kIntMax, kIntMax);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    if (!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"))
+    {
+        constexpr GLint kIntMax = std::numeric_limits<GLint>::max();
+        glVertexAttribPointer(posLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0, nullptr);
+        glDrawArrays(GL_POINTS, kIntMax, kIntMax);
+        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    }
 }
 
 // Test that index values outside of the 32-bit integer range do not read out of bounds
@@ -1732,7 +1747,7 @@ void main()
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0,
                           reinterpret_cast<const void *>(13));
     glDrawArraysInstanced(GL_POINTS, 0, 1, 4);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test touching the last element is valid, using a stride.
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 2,
@@ -1744,7 +1759,7 @@ void main()
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 2,
                           reinterpret_cast<const void *>(10));
     glDrawArraysInstanced(GL_POINTS, 0, 1, 4);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test any offset is valid if no vertices are drawn.
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0,
@@ -1802,7 +1817,7 @@ void main()
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0,
                           reinterpret_cast<const void *>(13));
     glDrawArraysInstancedANGLE(GL_POINTS, 0, 1, 4);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION) << "touching the last element + 1.";
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test touching the last element is valid, using a stride.
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 2,
@@ -1814,7 +1829,7 @@ void main()
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 2,
                           reinterpret_cast<const void *>(10));
     glDrawArraysInstancedANGLE(GL_POINTS, 0, 1, 4);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION) << "touching the last element + 1 using a stride.";
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test any offset is valid if no vertices are drawn.
     glVertexAttribPointer(wLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0,
@@ -1917,7 +1932,7 @@ void main()
 
     // Test touching just after the end of the vertex buffer is invalid
     glDrawElements(GL_POINTS, 1, GL_UNSIGNED_BYTE, reinterpret_cast<const void *>(8));
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 
     // Test touching the whole vertex buffer is valid
     glDrawElements(GL_POINTS, 8, GL_UNSIGNED_BYTE, nullptr);
@@ -1925,7 +1940,7 @@ void main()
 
     // Test an index that would be negative
     glDrawElements(GL_POINTS, 1, GL_UNSIGNED_BYTE, reinterpret_cast<const void *>(9));
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 }
 
 // Test depth range with 'near' more or less than 'far.'
@@ -6572,8 +6587,9 @@ TEST_P(WebGL2CompatibilityTest, DrawWithZeroSizedBuffer)
     ASSERT_GL_NO_ERROR();
 
     glDrawArrays(GL_TRIANGLES, 0, 6);
-    // This should be caught as an invalid draw
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    // This should be caught as an invalid draw, if GL_KHR_robust_buffer_access_behavior is not
+    // supported.
+    CheckRobustBufferAccessBehaviorKHR();
 }
 
 // Test that draw calls exceeding the vertex attribute range are caught in the presence of both
@@ -6701,38 +6717,38 @@ void main()
     glDrawArrays(GL_POINTS, 0, 5);
     EXPECT_GL_NO_ERROR();
     glDrawArrays(GL_POINTS, 0, 6);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArrays(GL_POINTS, 1, 5);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArrays(GL_POINTS, 1, 4);
     EXPECT_GL_NO_ERROR();
     glDrawArrays(GL_POINTS, 4, 1);
     EXPECT_GL_NO_ERROR();
     glDrawArrays(GL_POINTS, 4, 2);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArrays(GL_POINTS, 5, 1);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArrays(GL_POINTS, 200, 1);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // Same with instanced draws.
     glDrawArraysInstanced(GL_POINTS, 0, 4, 10);
     EXPECT_GL_NO_ERROR();
     glDrawArraysInstanced(GL_POINTS, 0, 5, 1);
     EXPECT_GL_NO_ERROR();
     glDrawArraysInstanced(GL_POINTS, 0, 6, 5);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArraysInstanced(GL_POINTS, 1, 5, 1);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArraysInstanced(GL_POINTS, 1, 4, 22);
     EXPECT_GL_NO_ERROR();
     glDrawArraysInstanced(GL_POINTS, 4, 1, 1240);
     EXPECT_GL_NO_ERROR();
     glDrawArraysInstanced(GL_POINTS, 4, 2, 1);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArraysInstanced(GL_POINTS, 5, 1, 6);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArraysInstanced(GL_POINTS, 200, 1, 100);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 
     // With a divisor on attribute 1, that attribute can reference up to vertex #5 (as first
     // attribute), while the rest are limited to min(8, 6, 12) as their maximum vertex attribute.
@@ -6743,13 +6759,13 @@ void main()
     glDrawArrays(GL_POINTS, 0, 6);
     EXPECT_GL_NO_ERROR();
     glDrawArrays(GL_POINTS, 0, 7);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following passes because attribute 1 only accesses index 0 regardless of first
     glDrawArrays(GL_POINTS, 4, 2);
     EXPECT_GL_NO_ERROR();
     // The following fails because attribute 3 accesses vertices [4, 7)
     glDrawArrays(GL_POINTS, 4, 3);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArrays(GL_POINTS, 5, 1);
     EXPECT_GL_NO_ERROR();
 
@@ -6764,10 +6780,10 @@ void main()
     EXPECT_GL_NO_ERROR();
     // The following fails because of the limit on non-instanced attributes
     glDrawArraysInstanced(GL_POINTS, 0, 7, 1);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following fails because attribute 1 accesses vertices [0, 6)
     glDrawArraysInstanced(GL_POINTS, 0, 4, 26);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following passes because attribute 1 accesses vertices [0, 2).  Recall that first vertex
     // is ignored for instanced attributes.
     glDrawArraysInstanced(GL_POINTS, 3, 3, 9);
@@ -6795,10 +6811,10 @@ void main()
         EXPECT_GL_NO_ERROR();
         // The following fails because attribute 1 accesses vertices [3, 6)
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 2, 4, 11, 15);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
         // The following fails because attribute 1 accesses vertex 6
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 2, 4, 1, 25);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
     }
 
     // With a divisor on attribute 3, that attribute can reference up to vertex #6 (as first
@@ -6810,14 +6826,14 @@ void main()
     glDrawArrays(GL_POINTS, 0, 8);
     EXPECT_GL_NO_ERROR();
     glDrawArrays(GL_POINTS, 0, 9);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following passes because attribute 1 and 3 only access index 0 regardless of first and
     // count
     glDrawArrays(GL_POINTS, 4, 4);
     EXPECT_GL_NO_ERROR();
     // The following fails because attribute 2 accesses vertices [4, 9)
     glDrawArrays(GL_POINTS, 4, 5);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     glDrawArrays(GL_POINTS, 5, 1);
     EXPECT_GL_NO_ERROR();
     glDrawArrays(GL_POINTS, 6, 1);
@@ -6833,10 +6849,10 @@ void main()
     EXPECT_GL_NO_ERROR();
     // The following fails because attribute 3 accesses vertices [0, 7)
     glDrawArraysInstanced(GL_POINTS, 0, 5, 19);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following fails because of the limit on non-instanced attributes
     glDrawArraysInstanced(GL_POINTS, 0, 9, 1);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following passes because attribute 1 accesses vertices [0, 3), and attribute 3 accesses
     // vertices [0, 4)
     glDrawArraysInstanced(GL_POINTS, 2, 4, 11);
@@ -6858,16 +6874,16 @@ void main()
         EXPECT_GL_NO_ERROR();
         // The following fails because attribute 3 accesses vertices [0, 7)
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 2, 4, 19, 0);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
         // The following fails because attribute 3 accesses vertices [1, 7)
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 2, 4, 18, 1);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
         // The following passes because attribute 3 accesses vertices [3, 6)
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 2, 4, 7, 11);
         EXPECT_GL_NO_ERROR();
         // The following fails because attribute 3 accesses vertices [3, 7)
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 2, 4, 8, 11);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
     }
 
     // With a divisor on attribute 2, that attribute can reference up to vertex #8 (as first
@@ -6904,7 +6920,7 @@ void main()
     // [0, 3), [0, 5), [0, 5), [0, 13)
     //                              \-- overflow
     glDrawArraysInstanced(GL_POINTS, 0, 123, 13);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following passes because attributes accessed are:
     // [0, 2), [0, 3), [0, 3), [0, 9)
     glDrawArraysInstanced(GL_POINTS, 3, 359, 9);
@@ -6913,7 +6929,7 @@ void main()
     // [0, 3), [0, 5), [0, 5), [0, 13)
     //                              \-- overflow
     glDrawArraysInstanced(GL_POINTS, 3, 359, 13);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
     // The following passes because attributes accessed are:
     // [0, 1), [0, 2), [0, 2), [0, 5)
     glDrawArraysInstanced(GL_POINTS, 120, 359, 5);
@@ -6928,9 +6944,9 @@ void main()
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 120, 359, 1, 11);
         EXPECT_GL_NO_ERROR();
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 120, 359, 2, 11);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
         glDrawArraysInstancedBaseInstanceANGLE(GL_POINTS, 120, 359, 1, 14);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        CheckRobustBufferAccessBehaviorKHR();
     }
 }
 
@@ -6959,7 +6975,7 @@ TEST_P(WebGL2CompatibilityTest, PrimitiveRestartIndexAfterToggleIsError)
     // This is being tested: ensure that any cached state keys on PRIMITIVE_RESTART_FIXED_INDEX.
     glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
     glDrawElements(GL_POINTS, indices.size(), GL_UNSIGNED_INT, 0);
-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+    CheckRobustBufferAccessBehaviorKHR();
 }
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(WebGLCompatibilityTest);
