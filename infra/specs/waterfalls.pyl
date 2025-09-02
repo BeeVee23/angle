@@ -368,7 +368,8 @@
       'win10-x64-exp-intel': {
         'os_type': 'win',
         'mixins': [
-          'win10_intel_uhd_770_stable',
+          'win_intel_arc_140v_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
           'gtest_tests': 'win10_intel_gtests',
