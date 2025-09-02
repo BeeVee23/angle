@@ -5010,6 +5010,263 @@ void main(void) {
     EXPECT_GL_NO_ERROR();
 }
 
+// Test vertex array state change
+TEST_P(VertexAttributeTestES31, stateChange)
+{
+    constexpr char kVS[] = R"(#version 300 es
+in vec4 position;
+in ivec2 intAttrib0;
+in ivec2 intAttrib1;
+in ivec2 intAttrib2;
+in ivec2 intAttrib3;
+in ivec2 intAttrib4;
+in ivec2 intAttrib5;
+uniform int expectedAttrib0;
+uniform int expectedAttrib1;
+uniform int expectedAttrib2;
+uniform int expectedAttrib3;
+uniform int expectedAttrib4;
+uniform int expectedAttrib5;
+out vec4 colorVarying;
+void main()
+{
+    gl_Position = position;
+
+    if (intAttrib0 == ivec2(expectedAttrib0 + gl_VertexID*2, expectedAttrib0 + 1 + gl_VertexID*2))
+    {
+        colorVarying = vec4(0, 1, 0, 1); // green
+    }
+    else
+    {
+        colorVarying = vec4(1, 0, 0, 1); // red
+    }
+
+    if (intAttrib1 == ivec2(expectedAttrib1 + gl_VertexID*2, expectedAttrib1 + 1 + gl_VertexID*2))
+    {
+        colorVarying = vec4(0, 1, 0, 1); // green
+    }
+    else
+    {
+        colorVarying = vec4(1, 0, 0, 1); // red
+    }
+
+    if (intAttrib2 == ivec2(expectedAttrib2 + gl_VertexID*2, expectedAttrib2 + 1 + gl_VertexID*2))
+    {
+        colorVarying = vec4(0, 1, 0, 1); // green
+    }
+    else
+    {
+        colorVarying = vec4(1, 0, 0, 1); // red
+    }
+
+    if (intAttrib3 == ivec2(expectedAttrib3 + gl_VertexID*2, expectedAttrib3 + 1 + gl_VertexID*2))
+    {
+        colorVarying = vec4(0, 1, 0, 1); // green
+    }
+    else
+    {
+        colorVarying = vec4(1, 0, 0, 1); // red
+    }
+
+    if (intAttrib4 == ivec2(expectedAttrib4 + gl_VertexID*2, expectedAttrib4 + 1 + gl_VertexID*2))
+    {
+        colorVarying = vec4(0, 1, 0, 1); // green
+    }
+    else
+    {
+        colorVarying = vec4(1, 0, 0, 1); // red
+    }
+
+    if (intAttrib5 == ivec2(expectedAttrib5 + gl_VertexID*2, expectedAttrib5 + 1 + gl_VertexID*2))
+    {
+        colorVarying = vec4(0, 1, 0, 1); // green
+    }
+    else
+    {
+        colorVarying = vec4(1, 0, 0, 1); // red
+    }
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+in vec4 colorVarying;
+out vec4 fragColor;
+void main()
+{
+    fragColor = colorVarying;
+})";
+
+    ANGLE_GL_PROGRAM(testProgram, kVS, kFS);
+    glUseProgram(testProgram);
+
+    GLint intAttrib0Loc = glGetAttribLocation(testProgram, "intAttrib0");
+    ASSERT_NE(intAttrib0Loc, -1);
+    glVertexAttribIPointer(intAttrib0Loc, /*size*/ 2, GL_BYTE, /*stride*/ 2, /*offset*/ nullptr);
+    glEnableVertexAttribArray(intAttrib0Loc);
+
+    GLint intAttrib1Loc = glGetAttribLocation(testProgram, "intAttrib1");
+    ASSERT_NE(intAttrib1Loc, -1);
+    glVertexAttribIPointer(intAttrib1Loc, 2, GL_BYTE, 2, nullptr);
+    glEnableVertexAttribArray(intAttrib1Loc);
+
+    GLint intAttrib2Loc = glGetAttribLocation(testProgram, "intAttrib2");
+    ASSERT_NE(intAttrib2Loc, -1);
+    glVertexAttribIPointer(intAttrib2Loc, 2, GL_BYTE, 2, nullptr);
+    glEnableVertexAttribArray(intAttrib2Loc);
+
+    GLint intAttrib3Loc = glGetAttribLocation(testProgram, "intAttrib3");
+    ASSERT_NE(intAttrib3Loc, -1);
+    glVertexAttribIPointer(intAttrib3Loc, 2, GL_BYTE, 2, nullptr);
+    glEnableVertexAttribArray(intAttrib3Loc);
+
+    GLint intAttrib4Loc = glGetAttribLocation(testProgram, "intAttrib4");
+    ASSERT_NE(intAttrib4Loc, -1);
+    glVertexAttribIPointer(intAttrib4Loc, 2, GL_BYTE, 2, nullptr);
+    glEnableVertexAttribArray(intAttrib4Loc);
+
+    GLint intAttrib5Loc = glGetAttribLocation(testProgram, "intAttrib5");
+    ASSERT_NE(intAttrib5Loc, -1);
+    glVertexAttribIPointer(intAttrib5Loc, 2, GL_BYTE, 2, nullptr);
+    glEnableVertexAttribArray(intAttrib5Loc);
+
+    GLint uniform0Loc = glGetUniformLocation(testProgram, "expectedAttrib0");
+    ASSERT_NE(-1, uniform0Loc);
+    GLint uniform1Loc = glGetUniformLocation(testProgram, "expectedAttrib1");
+    ASSERT_NE(-1, uniform1Loc);
+    GLint uniform2Loc = glGetUniformLocation(testProgram, "expectedAttrib2");
+    ASSERT_NE(-1, uniform2Loc);
+    GLint uniform3Loc = glGetUniformLocation(testProgram, "expectedAttrib3");
+    ASSERT_NE(-1, uniform3Loc);
+    GLint uniform4Loc = glGetUniformLocation(testProgram, "expectedAttrib4");
+    ASSERT_NE(-1, uniform4Loc);
+    GLint uniform5Loc = glGetUniformLocation(testProgram, "expectedAttrib5");
+    ASSERT_NE(-1, uniform5Loc);
+
+    GLVertexArray vertexArray;
+    glBindVertexArray(vertexArray);
+
+    GLBuffer positionBuffer;
+    {
+        const std::array<Vector3, 6> &quadVerts = GetQuadVertices();
+
+        glBindBuffer(GL_ARRAY_BUFFER, positionBuffer);
+        glBufferData(GL_ARRAY_BUFFER, quadVerts.size() * sizeof(quadVerts[0]), quadVerts.data(),
+                     GL_STATIC_DRAW);
+
+        GLint posLoc = glGetAttribLocation(testProgram, "position");
+        ASSERT_NE(posLoc, -1);
+        glVertexAttribPointer(posLoc, 3, GL_FLOAT, GL_FALSE, 0, nullptr);
+        glEnableVertexAttribArray(posLoc);
+    }
+
+    // Binding 1 has a buffer, attributes 0, 2, 5 attached to it
+    GLBuffer intBuffer1;
+    std::array<GLbyte, 12> intData1;
+    for (size_t i = 0; i < intData1.size(); i++)
+    {
+        intData1[i] = i;
+    }
+    constexpr GLint kBufferBinding1 = 1;
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, intBuffer1);
+        glBufferData(GL_ARRAY_BUFFER, intData1.size() * sizeof(intData1[0]), intData1.data(),
+                     GL_STATIC_DRAW);
+        glBindVertexBuffer(kBufferBinding1, intBuffer1, /*offset*/ 0, /*stride*/ 2);
+
+        glVertexAttribBinding(intAttrib0Loc, kBufferBinding1);
+        glVertexAttribBinding(intAttrib2Loc, kBufferBinding1);
+        glVertexAttribBinding(intAttrib5Loc, kBufferBinding1);
+
+        glUniform1i(uniform0Loc, intData1[0]);
+        glUniform1i(uniform2Loc, intData1[0]);
+        glUniform1i(uniform5Loc, intData1[0]);
+    }
+
+    // Binding 3 has a buffer, attributes 1, 4 attached to it
+    GLBuffer intBuffer3;
+    std::array<GLbyte, 12> intData3;
+    for (size_t i = 0; i < intData3.size(); i++)
+    {
+        intData3[i] = i + 20;
+    }
+    constexpr GLint kBufferBinding3 = 1;
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, intBuffer3);
+        glBufferData(GL_ARRAY_BUFFER, intData3.size() * sizeof(intData3[0]), intData3.data(),
+                     GL_STATIC_DRAW);
+        glBindVertexBuffer(kBufferBinding3, intBuffer3, /*offset*/ 0, /*stride*/ 2);
+
+        glVertexAttribBinding(intAttrib1Loc, kBufferBinding3);
+        glVertexAttribBinding(intAttrib4Loc, kBufferBinding3);
+
+        glUniform1i(uniform1Loc, intData3[0]);
+        glUniform1i(uniform4Loc, intData3[0]);
+    }
+
+    // Binding 4 has a buffer, attribute 3 is attached to it
+    GLBuffer intBuffer4;
+    constexpr GLint kBufferBinding4 = 1;
+    std::array<GLbyte, 12> intData4;
+    for (size_t i = 0; i < intData4.size(); i++)
+    {
+        intData4[i] = i + 40;
+    }
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, intBuffer4);
+        glBufferData(GL_ARRAY_BUFFER, intData4.size() * sizeof(intData4[0]), intData4.data(),
+                     GL_STATIC_DRAW);
+        glBindVertexBuffer(kBufferBinding4, intBuffer4, 0, 2);
+
+        glVertexAttribBinding(intAttrib3Loc, kBufferBinding4);
+
+        glUniform1i(uniform3Loc, intData4[0]);
+    }
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    // Change binding offset of attribute 2, which is kBufferBinding1
+    glVertexAttribIPointer(intAttrib2Loc, /*size*/ 2, GL_BYTE, /*stride*/ 2,
+                           /*offset*/ reinterpret_cast<const void *>(12));
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    // Change format of attribute 4
+    glVertexAttribIPointer(intAttrb4Loc, /*size*/ 2, GL_INT, /*stride*/ 2, /*offset*/ nullptr);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    // Change binding of attribute 5 to binding 3
+    glVertexAttribBinding(intAttrib5Loc, kBufferBinding3);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    // Upload data to buffer at binding 3
+    glBindBuffer(GL_ARRAY_BUFFER, intBuffer3);
+    glBufferData(GL_ARRAY_BUFFER, intData.size() * sizeof(intData[0]), intData.data(),
+                 GL_STATIC_DRAW);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    // Upload data to buffer at binding 4
+    glBindBuffer(GL_ARRAY_BUFFER, intBuffer4);
+    glBufferData(GL_ARRAY_BUFFER, intData.size() * sizeof(intData[0]), intData.data(),
+                 GL_STATIC_DRAW);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    // Bind a different buffer at binding 1
+    GLBuffer intBuffer5;
+    glBindBuffer(GL_ARRAY_BUFFER, intBuffer5);
+    glBufferData(GL_ARRAY_BUFFER, intData.size() * sizeof(intData[0]), intData.data(),
+                 GL_STATIC_DRAW);
+    glBindVertexBuffer(kBufferBinding1, intBuffer5, /*offset*/ 0, /*stride*/ 2);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    ASSERT_GL_NO_ERROR();
+
+    EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
+}
+
 // Create a vertex array with an empty array buffer and attribute offsets.
 // This succeded in the end2end and capture/replay tests, but resulted in a trace
 // producing a GL error when using MEC.
