@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29d67b3a_84507aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-02T21:05:47Z",
+      "side": 1,
+      "message": "I promise I\u0027ll get to this soon. In the meantime, I don\u0027t actually trust we have complete coverage of everything that can happen with these dirty bits, do you think you could add a single very targeted test so we know we have every angle covered? I\u0027m thinking of something like this:\n\n* A program with say 6 attributes\n* Binding 0 is unused\n* Binding 1 has a buffer, attributes 0, 2, 5 attached to it\n* Binding 2 is unused\n* Binding 3 has a buffer, attributes 1, 4 attached to it\n* Binding 4 has a buffer, attribute 3 is attached to it\n* Have attributes 2 and 3 use a format that is emulated and some hardware (but not others, to cover both paths)\n* Use scissor to select a pixel, draw green/red (based on whether attributes are as expected in the shader)\n* Change binding offset of attribute 2\n* Scissor to next pixel, draw\n* Change format of attribute 4\n* Scissor to next pixel, draw\n* Change binding of attribute 5 to binding 3\n* Scissor to next pixel, draw\n* Upload data to buffer at binding 3\n* Scissor to next pixel, draw\n* Upload data to buffer at binding 4\n* Scissor to next pixel, draw\n* Bind a different buffer at binding 1\n* Scissor to next pixel, draw\n* etc\n* Verify at the end that all pixels are green\n\nBasically the test is just setting one of these bits at a time in between draws with nothing else that could accidentally sync the vertex attributes, and just torture ANGLE with it 🔥",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4749c9a5_be020f82",
         "filename": "src/common/bitset_utils.h",
         "patchSetId": 14
