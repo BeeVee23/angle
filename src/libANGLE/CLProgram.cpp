@@ -185,6 +185,10 @@ angle::Result Program::createKernels(cl_uint numKernels, cl_kernel *kernels, cl_
     while (!createFuncs.empty())
     {
         krnls.emplace_back(new Kernel(*this, createFuncs.front()));
+
+        // Release initialization reference, lifetime controlled by RefPointer.
+        krnls.back()->release();
+
         if (krnls.back()->mImpl == nullptr)
         {
             return angle::Result::Stop;
@@ -193,6 +197,7 @@ angle::Result Program::createKernels(cl_uint numKernels, cl_kernel *kernels, cl_
     }
     for (KernelPtr &kernel : krnls)
     {
+        // we release/transfer the ownership to "kernels" here (does not impact refcount)
         *kernels++ = kernel.release();
     }
     return angle::Result::Continue;
