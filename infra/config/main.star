@@ -313,6 +313,8 @@ def angle_builder(name, cpu):
 
     if is_perf:
         timeout_hours = 5
+    elif name == "win-exp-test":
+        timeout_hours = 12
     else:
         timeout_hours = 3
 
@@ -394,6 +396,7 @@ def angle_builder(name, cpu):
                 grouping_keys = ["status", "v.test_suite"],
             ),
             max_concurrent_builds = max_concurrent_builds,
+            execution_timeout = timeout_hours * time.hour,
         )
 
         # Don't add experimental bots to CQ.
