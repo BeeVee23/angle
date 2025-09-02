@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3670d983_3a73df22",
+        "filename": "src/tests/gl_tests/MultiDrawTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-02T20:39:22Z",
+      "side": 1,
+      "message": "nit",
+      "revId": "104d2798b5fd62e51a8704678ee20512cb18df11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19119b3c_689b94d6",
+        "filename": "src/tests/gl_tests/MultiDrawTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-02T20:39:22Z",
+      "side": 1,
+      "message": "nit: Extra space?",
+      "revId": "104d2798b5fd62e51a8704678ee20512cb18df11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a4ddeb_039189c4",
+        "filename": "src/tests/gl_tests/MultiDrawTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-02T20:39:22Z",
+      "side": 1,
+      "message": "Same nit",
+      "revId": "104d2798b5fd62e51a8704678ee20512cb18df11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
