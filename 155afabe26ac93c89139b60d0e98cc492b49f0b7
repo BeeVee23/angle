@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabc82e2_a344dc11",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 4454,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-02T20:49:14Z",
+      "side": 1,
+      "message": "`Unset` shouldn\u0027t be used right? Could it be asserted?",
+      "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943f356a_ef4d8109",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 4478,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-02T20:49:14Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7ef60e_dd92b41c",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 45
+      },
+      "lineNbr": 4592,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-02T20:49:14Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "155afabe26ac93c89139b60d0e98cc492b49f0b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
