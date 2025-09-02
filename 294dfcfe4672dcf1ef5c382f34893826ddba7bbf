@@ -86,6 +86,30 @@
       },
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8182741_6feaf392",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-02T20:34:34Z",
+      "side": 1,
+      "message": "I see. The size of `BaseBitSet` (`priv::BaseBitSetType`) is based on `kDefaultBitSetSize`.\nHowever, that in turn depends on `ANGLE_IS_64_BIT_CPU` (line 495).",
+      "parentUuid": "0f971750_06dc9f74",
+      "range": {
+        "startLine": 708,
+        "startChar": 32,
+        "endLine": 708,
+        "endChar": 58
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
