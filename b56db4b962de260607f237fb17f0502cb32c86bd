@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f9710e_1fc19638",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 36
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-02T00:25:56Z",
+      "side": 1,
+      "message": "I changed the data type of SpirvTypeSpec\u0027s new member(also rename the member to \"precision\") to enum `SPIRVPrecisionChoice`.\n\nIt is initialized with `Unset` by default. All the `SpirvType` saved to the `SPIRVBuilder.mTypeMap` must have this member set to either `UseFP16` or `Default`. \n\nWhen the `inferDefault()` is called, if the `SpirvTypeSpec.precision` is not `Unset`, the `precision` value is preserved and unchanged. If the `SpirvTypeSpec.precision` is `Unset`, its\u0027 value is changed to either `UseFP16` or `Default`.",
+      "parentUuid": "4e9f0874_f7a062d6",
+      "revId": "b56db4b962de260607f237fb17f0502cb32c86bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8585e3f7_f991eff1",
