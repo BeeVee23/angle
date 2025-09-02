@@ -43,6 +43,16 @@ ADDITIONAL_MIXINS = {
             '--use-permissive-pixel-comparison=${use_permissive_angle_pixel_comparison}',
         ],
     },
+    'win_intel_arc_140v_experimental': {
+        'swarming': {
+            'dimensions': {
+                'display_attached': '1',
+                'gpu': '8086:64a0',
+                'os': 'Windows-11',
+                'pool': 'chromium.tests.gpu.experimental'
+            }
+        }
+    },
     'no_tombstones': {
         'args': ['--do-not-store-tombstones',],
     },
