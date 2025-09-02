@@ -257,7 +257,7 @@ void AdvancedBlendTest::testAdvancedBlendEnabledAndThenDisabled(APIExtensionVers
 {
     ASSERT(usedExtension == APIExtensionVersion::Core || usedExtension == APIExtensionVersion::KHR);
 
-    constexpr char kGLSLVersion30[] = R"(#version 300 es
+    constexpr char kGLSLVersion30[] = R"(#version 310 es
 )";
     constexpr char kGLSLVersion32[] = R"(#version 320 es
 )";
@@ -269,8 +269,8 @@ void AdvancedBlendTest::testAdvancedBlendEnabledAndThenDisabled(APIExtensionVers
 
     if (usedExtension == APIExtensionVersion::KHR)
     {
-        vertSrc.append(kGLSLVersion30);
-        fragSrc.append(kGLSLVersion30);
+        vertSrc.append(kGLSLVersion31);
+        fragSrc.append(kGLSLVersion31);
         fragSrc.append(kBlendKHR);
     }
     else

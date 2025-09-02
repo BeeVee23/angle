@@ -69,11 +69,13 @@ TEST_P(AlphaFuncTest, SetFuncGetFloat)
     glAlphaFunc(GL_ALWAYS, 0.0f);
     glGetFloatv(GL_ALPHA_TEST_REF, &alphaTestVal);
     EXPECT_GL_NO_ERROR();
+    WARN() << "JISUN: 1. alphaTestVal: " << alphaTestVal;
     EXPECT_EQ(0.0f, alphaTestVal);
 
     glAlphaFunc(GL_ALWAYS, 0.4f);
     glGetFloatv(GL_ALPHA_TEST_REF, &alphaTestVal);
     EXPECT_GL_NO_ERROR();
+    WARN() << "JISUN: 2. alphaTestVal: " << alphaTestVal;
     EXPECT_EQ(0.4f, alphaTestVal);
 }
 
@@ -85,11 +87,13 @@ TEST_P(AlphaFuncTest, SetFuncGetInt)
     glAlphaFunc(GL_ALWAYS, 0.0f);
     glGetIntegerv(GL_ALPHA_TEST_REF, &alphaTestVal);
     EXPECT_GL_NO_ERROR();
+    WARN() << "JISUN: 1. alphaTestVal: " << alphaTestVal;
     EXPECT_EQ(0, alphaTestVal);
 
     glAlphaFunc(GL_ALWAYS, 1.0f);
     glGetIntegerv(GL_ALPHA_TEST_REF, &alphaTestVal);
     EXPECT_GL_NO_ERROR();
+    WARN() << "JISUN: 2. alphaTestVal: " << alphaTestVal;
     EXPECT_EQ(std::numeric_limits<GLint>::max(), alphaTestVal);
 }
 
