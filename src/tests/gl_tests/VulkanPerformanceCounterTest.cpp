@@ -16,6 +16,8 @@
 #include "test_utils/ANGLETest.h"
 #include "test_utils/angle_test_instantiate.h"
 #include "test_utils/gl_raii.h"
+#include "util/EGLWindow.h"
+#include "util/OSWindow.h"
 #include "util/random_utils.h"
 #include "util/shader_utils.h"
 #include "util/test_utils.h"
@@ -8542,6 +8544,90 @@ TEST_P(VulkanPerformanceCounterTest, TextureOverwriteDoesNotBreakRenderPass)
 
     // For completeness, verify rendering results.
     EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::red);
+}
+
+// Verifies whether, when GL_RASTERIZER_DISCARD is enabled and no glClear is issued,
+// the Vulkan color attachment uses VK_ATTACHMENT_LOAD_OP_NONE and VK_ATTACHMENT_STORE_OP_NONE,
+// as no actual rendering or clearing is expected.
+TEST_P(VulkanPerformanceCounterTest, UnrenderedSurfaceWithEmulatedAlphaShouldNotClear)
+{
+
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(!hasLoadOpNoneSupport());
+
+    // Initialize EGL display and configuration.
+    EGLWindow *window = getEGLWindow();
+    EGLDisplay dpy    = window->getDisplay();
+
+    const EGLint attribs[] = {EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE};
+
+    // Request an EGL config.
+    const EGLint configAttribs[] = {EGL_RENDERABLE_TYPE,
+                                    EGL_OPENGL_ES3_BIT,
+                                    EGL_RED_SIZE,
+                                    8,
+                                    EGL_GREEN_SIZE,
+                                    8,
+                                    EGL_BLUE_SIZE,
+                                    8,
+                                    EGL_ALPHA_SIZE,
+                                    0,
+                                    EGL_DEPTH_SIZE,
+                                    0,
+                                    EGL_STENCIL_SIZE,
+                                    8,
+                                    EGL_SURFACE_TYPE,
+                                    EGL_WINDOW_BIT,
+                                    EGL_NONE};
+
+    EGLint numConfigs = 0;
+    EGLConfig config  = nullptr;
+    EXPECT_TRUE(eglChooseConfig(dpy, configAttribs, &config, 1, &numConfigs));
+    ASSERT_EGL_SUCCESS() << "eglChooseConfig failed.";
+    ASSERT_TRUE(numConfigs > 0);
+
+    // Create native window and EGL surface.
+    OSWindow *osWindow = OSWindow::New();
+    osWindow->initialize("Test", 32, 32);
+    EGLNativeWindowType nativeWin = osWindow->getNativeWindow();
+    EGLSurface surface            = eglCreateWindowSurface(dpy, config, nativeWin, nullptr);
+    ASSERT_EGL_SUCCESS() << "eglCreateWindowSurface failed.";
+
+    // Create and bind EGL context.
+    EGLContext context = eglCreateContext(dpy, config, EGL_NO_CONTEXT, attribs);
+    ASSERT_EGL_SUCCESS() << "eglCreateContext failed.";
+    ASSERT_NE(context, EGL_NO_CONTEXT);
+    EXPECT_TRUE(eglMakeCurrent(dpy, surface, surface, context));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent failed.";
+
+    // Start performance monitoring.
+    testSetUp();
+
+    angle::VulkanPerfCounters expected;
+    // Expect rpCount+1, color(Clears+0, Loads+0, LoadNones+1, Stores+0, StoreNones+1)
+    setExpectedCountersForColorOps(getPerfCounters(), 1, 0, 0, 1, 0, 1, &expected);
+
+    glEnable(GL_RASTERIZER_DISCARD);
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    glDisable(GL_RASTERIZER_DISCARD);
+
+    // Validate no GL errors and check performance counters.
+    ASSERT_GL_NO_ERROR();
+    EXPECT_EQ(expected.renderPasses, getPerfCounters().renderPasses);
+    glFinish();
+    EXPECT_COLOR_OP_COUNTERS(getPerfCounters(), expected);
+
+    // Cleanup EGL and native resources.
+    eglDestroySurface(dpy, surface);
+    surface = EGL_NO_SURFACE;
+    osWindow->destroy();
+    OSWindow::Delete(&osWindow);
+    eglDestroyContext(dpy, context);
+    context = EGL_NO_CONTEXT;
+
+    // Restore original context.
+    eglMakeCurrent(dpy, window->getSurface(), window->getSurface(), window->getContext());
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest);
