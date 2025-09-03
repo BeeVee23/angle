@@ -195,6 +195,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a73cd9_d6d397be",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-03T18:13:03Z",
+      "side": 1,
+      "message": "Acknowledged. Thanks.",
+      "parentUuid": "06b15ccd_bea44c9e",
+      "range": {
+        "startLine": 708,
+        "startChar": 32,
+        "endLine": 708,
+        "endChar": 58
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1239fd1c_8e8878c2",
