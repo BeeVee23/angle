@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35ca17c_cfe8d841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T01:50:38Z",
+      "side": 1,
+      "message": "LGTM, great job Yuxin!",
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00bf3dc3_31b7c5f5",
@@ -94,6 +111,30 @@
       "writtenOn": "2025-09-03T01:06:44Z",
       "side": 1,
       "message": "Question: If the overflow limit changes with the feature flag, should there be different limits for each case?",
+      "range": {
+        "startLine": 227,
+        "startChar": 38,
+        "endLine": 227,
+        "endChar": 46
+      },
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2910a973_8dc094ec",
+        "filename": "src/tests/gl_tests/PackUnpackTest.cpp",
+        "patchSetId": 46
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T01:50:38Z",
+      "side": 1,
+      "message": "Not really, the test should follow the spec, not what the implementation does.",
+      "parentUuid": "973194c6_06afd960",
       "range": {
         "startLine": 227,
         "startChar": 38,
