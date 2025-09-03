@@ -145,6 +145,80 @@
       },
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1239fd1c_8e8878c2",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T15:50:19Z",
+      "side": 1,
+      "message": "Isn\u0027t `previousStreamingVertexAttribsMask ^ mStreamingVertexAttribsMask` always 0?",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f838747a_b32d7600",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T15:50:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be done _before_ `mCurrentArrayBufferCompressed` sets some bits?\n\nLooks like there\u0027s a testing gap, we should add a variant of the vertex array tests that enable `Feature::CompressVertexData`.\n\n---\n\nIt\u0027s an old experiment by the way [1], maybe we should just delete it instead? (Assuming B* doesn\u0027t use it)\n\n[1]: https://chromium-review.googlesource.com/c/angle/angle/+/2342285",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9be7aa1_76b0582a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T15:50:19Z",
+      "side": 1,
+      "message": "This is a little hard to follow. The comment makes it sound like `mCurrentEnabledAttributesMask` is the previously enabled bits, but it includes all the newly enabled bits too. Maybe this makes it clearer?\n\n```suggestion\n    const gl::AttributesMask previouslyEnabledAttribDirtyBits \u003d\n        mCurrentEnabledAttributesMask \u0026 ~mState.getEnabledAttributesMask();\n    const gl::AttributesMask disabledAttribDirtyBits \u003d\n        attribDirtyBits \u0026 previouslyEnabledAttribDirtyBits;\n```",
+      "range": {
+        "startLine": 940,
+        "startChar": 0,
+        "endLine": 942,
+        "endChar": 61
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf6ce72_6f93a759",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T15:50:19Z",
+      "side": 1,
+      "message": "```suggestion\n        bool hasAtLeastOneVertex \u003d (bufferGL-\u003egetSize() - binding.getOffset()) \u003e\u003d srcFormatSize;\n```",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
