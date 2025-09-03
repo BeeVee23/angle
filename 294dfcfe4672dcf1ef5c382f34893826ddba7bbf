@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eccd566_6fa7c95a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T17:55:36Z",
+      "side": 1,
+      "message": "If you think it can be caught be a test, please add one!",
+      "parentUuid": "2276e952_32e9a832",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f838747a_b32d7600",
@@ -261,6 +279,24 @@
       "side": 1,
       "message": "I was also thinking deleting the compressed vertex data since it is not used any more. But that should be done in separate evaluation\n\nI think this is correct though. I am not seeing a bug here.",
       "parentUuid": "f838747a_b32d7600",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419a4ec9_e5e93950",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T17:55:36Z",
+      "side": 1,
+      "message": "The way it is now, **all** enabled attributes are masked out of `mCurrentArrayBufferCompressed`... so basically it only tracks disabled attributes?",
+      "parentUuid": "b7747b66_d61771ce",
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
