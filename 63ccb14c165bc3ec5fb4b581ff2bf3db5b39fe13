@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4592cb8e_17bb298d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 35
+      },
+      "lineNbr": 8999,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-03T23:30:24Z",
+      "side": 1,
+      "message": "Thanks! To apply a new function map when this flag is enabled, I added `RGB565_to_B5G6R5_UNORM_PREFER_BGR565_OVERRIDE()` in `vk_format_utils.cpp` to replace the changes in `vk_helpers.cpp`.",
+      "parentUuid": "e51fb929_886bd757",
+      "range": {
+        "startLine": 8991,
+        "startChar": 4,
+        "endLine": 8999,
+        "endChar": 5
+      },
+      "revId": "63ccb14c165bc3ec5fb4b581ff2bf3db5b39fe13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ebd2f3a_165dfb67",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 35

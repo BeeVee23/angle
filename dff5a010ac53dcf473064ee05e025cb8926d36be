@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38fdb25_4f5f27fc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 9785,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-03T23:30:24Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "aee49018_c66b3eda",
+      "range": {
+        "startLine": 9785,
+        "startChar": 4,
+        "endLine": 9785,
+        "endChar": 62
+      },
+      "revId": "dff5a010ac53dcf473064ee05e025cb8926d36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4713f0_1a02c124",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "8c4713f0_1a02c124",
+      "range": {
+        "startLine": 9954,
+        "startChar": 4,
+        "endLine": 9954,
+        "endChar": 62
+      },
+      "revId": "dff5a010ac53dcf473064ee05e025cb8926d36be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b8df5d_87d7a37c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 9954,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-03T23:30:24Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d670cef6_0d0535c2",
       "range": {
         "startLine": 9954,
         "startChar": 4,
