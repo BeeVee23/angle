@@ -33,6 +33,29 @@
       "message": "The change makes sense, given `DrmFourCCFormatToVkFormats` just returns srgb/non-srgb variants of the format. It\u0027d be nice to add a comment to that function about how the callers expect the formats to be compatible and that the list is provided in `VkImageFormatListCreateInfo`.\n\nMohan, please +2",
       "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6e8c05_d8c4ba9e",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-03T19:02:28Z",
+      "side": 1,
+      "message": "does the spec guarantee that this image will be read-only and never be rendered to?",
+      "range": {
+        "startLine": 408,
+        "startChar": 81,
+        "endLine": 408,
+        "endChar": 91
+      },
+      "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
