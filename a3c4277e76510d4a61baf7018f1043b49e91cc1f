@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a0c270_bd6ba93d",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T15:55:31Z",
+      "side": 1,
+      "message": "Instead, it\u0027s probably better to keep calling `setDefaultPackedInput` and instead move the `onVertexAttributeChange` out of it to the only other caller.",
+      "revId": "a3c4277e76510d4a61baf7018f1043b49e91cc1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
