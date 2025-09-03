@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db004670_31a07b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-09-03T18:17:16Z",
+      "side": 1,
+      "message": "Amirali, PTAL.\nI\u0027m not sure that CQ can test this properly, so please watch CI after it lands.",
+      "revId": "52459738a0b58b6db38bd7b19e3b96b6a675f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
