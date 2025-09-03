@@ -80,6 +80,30 @@
       },
       "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca21132c_051761d5",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-03T20:12:12Z",
+      "side": 1,
+      "message": "\u003e didn\u0027t we already talk about this somewhere?\n\nhmmm, my memory is failing me. i need an IRL git to version my thoughts",
+      "parentUuid": "3b6732f0_f8741c95",
+      "range": {
+        "startLine": 408,
+        "startChar": 81,
+        "endLine": 408,
+        "endChar": 91
+      },
+      "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
