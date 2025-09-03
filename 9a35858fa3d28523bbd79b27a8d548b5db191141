@@ -34,6 +34,24 @@
       "parentUuid": "f75710b5_c3e985e3",
       "revId": "9a35858fa3d28523bbd79b27a8d548b5db191141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce2121a_bb07aedc",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-09-03T02:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3148ce_926e2399",
+      "revId": "9a35858fa3d28523bbd79b27a8d548b5db191141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

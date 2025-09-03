@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0861d2f2_82f7e8f8",
+        "filename": "src/libANGLE/State.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-09-03T02:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aaa537a_84d3865f",
+      "revId": "083fa63741a3e5152acd51e9db180e7a821cca50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "290da76b_96b8c2ee",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-02T16:57:10Z",
       "side": 1,
       "message": "Instead of this, once the dirty bit is moved to the extended dirty bits, here we should instead do:\n\n```\nextendedIter.setLaterBit(gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT);\n```\n\n(this also means this dirty bit should go before the shading rate one in the enum)",
+      "revId": "083fa63741a3e5152acd51e9db180e7a821cca50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04bd2f1_43f1ce38",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5705,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-09-03T02:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290da76b_96b8c2ee",
       "revId": "083fa63741a3e5152acd51e9db180e7a821cca50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
