@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "511e839c_3788abf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-03T00:19:18Z",
+      "side": 1,
+      "message": "I looked into D3D further and ran more tests on both D3D11 and Vulkan.\n\nIt seems that there are some differences between the naming conventions between Vulkan and D3D. (Note the suffix `PACK16` in Vulkan.)\n\n* D3D: ([Source](https://learn.microsoft.com/en-us/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format#byte-order--lsb-msb-))\n```\nMost formats have byte-aligned components, and the components are in C-array order (the least address comes first). For those formats that don\u0027t have power-of-2-aligned components, the first named component is in the least-significant bits.\n```\n* Vulkan: ([Source](https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#texel-block-size))\n```\nPacked formats store multiple components within one underlying type. The bit representation is that the first component specified in the name of the format is in the most-significant bits and the last component specified is in the least-significant bits of the underlying type. The in-memory ordering of bytes comprising the underlying type is determined by the host endianness.\n```\n\nBased on the information above:\n* For `DXGI_FORMAT_B5G6R5_UNORM`, B is in the lower address and R is in the higher address.\n* For `VK_FORMAT_B5G6R5_UNORM_PACK16`, if the system is little-endian, R is in the lower address and B is in the higher address.\n  * Similarly, for `VK_FORMAT_R5G6B5_UNORM_PACK16` on little-endian, B is in the lower address and R is in the higher address.\n  \n**This means that the byte order for `DXGI_FORMAT_B5G6R5_UNORM` is actually the same as the byte order in `VK_FORMAT_R5G6B5_UNORM_PACK16` on memory of a little-endian system.**\n* This was also observed on local Windows running the test `Texture2DTestES3.RGB565RenderToFBO/ES3_*` on both D3D and Vulkan. Although the formats used are different, the extracted data from both textures using each backend are identical.\n  * (Data from the input arg `sourceIn` in `PackPixels()` in `renderer_utils.cpp`)\n* This also explains why the original pixel read function was working on D3D (as it was basically the same as the RGB565 one) as well as some of the loading functions as observed before (which seemed incorrect).",
+      "parentUuid": "84b5e8b9_676faa3f",
+      "revId": "dafd5f3e2d4944b338869e833951b4dee3968396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0d52a2c4_b1b3ced7",
