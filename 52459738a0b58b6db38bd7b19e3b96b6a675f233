@@ -16,6 +16,23 @@
       "message": "Amirali, PTAL.\nI\u0027m not sure that CQ can test this properly, so please watch CI after it lands.",
       "revId": "52459738a0b58b6db38bd7b19e3b96b6a675f233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8704cbd_c8fb2084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-09-03T18:19:39Z",
+      "side": 1,
+      "message": "Actually, I see it\u0027s also updated in https://chromium-review.googlesource.com/c/angle/angle/+/6909333, so let\u0027s just land it to avoid conflicts and rebasing.",
+      "revId": "52459738a0b58b6db38bd7b19e3b96b6a675f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
