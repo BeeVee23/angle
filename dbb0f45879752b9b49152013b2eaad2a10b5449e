@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fc9418_8ae7bb99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-03T15:58:03Z",
+      "side": 1,
+      "message": "Thank you, the change is shaping up nicely. There are lots of failures, but that should be pretty much all because of the other backends. They have a `switch` on the extended dirty bits too, and they should just add the new bit and do nothing about it (since they don\u0027t expose the extension).",
+      "revId": "dbb0f45879752b9b49152013b2eaad2a10b5449e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
