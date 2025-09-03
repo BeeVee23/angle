@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d6e2d62_ee6034a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-03T16:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44249219_39ed301d",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a2bf4054_07bdeffd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
@@ -149,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06b15ccd_bea44c9e",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-03T16:55:45Z",
+      "side": 1,
+      "message": "Right, but if N is \u003c 64, it will not using BitSetArray, it will choose BitSet64 instead. See line 499. \n\nThis function as it stands will only work if used on N\u003c\u003d64, which is our usage cae anyway. \n\nIn latest PS, this actually no longer used, but since I already have it, we can land it as well.",
+      "parentUuid": "c8182741_6feaf392",
+      "range": {
+        "startLine": 708,
+        "startChar": 32,
+        "endLine": 708,
+        "endChar": 58
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1239fd1c_8e8878c2",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 14
@@ -160,6 +208,24 @@
       "writtenOn": "2025-09-03T15:50:19Z",
       "side": 1,
       "message": "Isn\u0027t `previousStreamingVertexAttribsMask ^ mStreamingVertexAttribsMask` always 0?",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2276e952_32e9a832",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-03T16:55:45Z",
+      "side": 1,
+      "message": "Good catch. This needs to move to later point after mStreamingVertexAttribsMask being updated.",
+      "parentUuid": "1239fd1c_8e8878c2",
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +243,24 @@
       "writtenOn": "2025-09-03T15:50:19Z",
       "side": 1,
       "message": "Shouldn\u0027t this be done _before_ `mCurrentArrayBufferCompressed` sets some bits?\n\nLooks like there\u0027s a testing gap, we should add a variant of the vertex array tests that enable `Feature::CompressVertexData`.\n\n---\n\nIt\u0027s an old experiment by the way [1], maybe we should just delete it instead? (Assuming B* doesn\u0027t use it)\n\n[1]: https://chromium-review.googlesource.com/c/angle/angle/+/2342285",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7747b66_d61771ce",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-03T16:55:45Z",
+      "side": 1,
+      "message": "I was also thinking deleting the compressed vertex data since it is not used any more. But that should be done in separate evaluation\n\nI think this is correct though. I am not seeing a bug here.",
+      "parentUuid": "f838747a_b32d7600",
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -204,6 +288,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c45967_755c72f5",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-03T16:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9be7aa1_76b0582a",
+      "range": {
+        "startLine": 940,
+        "startChar": 0,
+        "endLine": 942,
+        "endChar": 61
+      },
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf6ce72_6f93a759",
@@ -217,6 +325,24 @@
       "writtenOn": "2025-09-03T15:50:19Z",
       "side": 1,
       "message": "```suggestion\n        bool hasAtLeastOneVertex \u003d (bufferGL-\u003egetSize() - binding.getOffset()) \u003e\u003d srcFormatSize;\n```",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7cde0c_1326faa6",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-03T16:55:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf6ce72_6f93a759",
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
