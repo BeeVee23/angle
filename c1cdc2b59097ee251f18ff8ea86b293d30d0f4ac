@@ -16,6 +16,24 @@
       "message": "I just rebased and this change seems causing GLSL test failures on my linux desktop with AMD GPU, maybe we want to skip it?",
       "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3403f1a_bad12cd9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 48
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T20:47:50Z",
+      "side": 1,
+      "message": "Thank you for the report. Can I ask which tests are failing?",
+      "parentUuid": "85f0d84d_451b8770",
+      "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
