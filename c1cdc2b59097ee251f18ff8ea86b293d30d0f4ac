@@ -52,6 +52,24 @@
       "parentUuid": "e3403f1a_bad12cd9",
       "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfb0d62_bc26bd56",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 48
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-04T20:55:34Z",
+      "side": 1,
+      "message": "It seems a lot of them are failing, I stopped the execution. Say `GLSLTest.SwizzledChainedAssignIncrement/ES3_2_Vulkan`",
+      "parentUuid": "a734d121_65b6fe89",
+      "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
