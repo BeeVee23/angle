@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f290bc_00f06b64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-04T15:06:38Z",
+      "side": 1,
+      "message": "```suggestion\nFix README.chromium for llvm\n```",
+      "revId": "28cf77ea8a446b0230dc0d396e95095a9e58e623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
