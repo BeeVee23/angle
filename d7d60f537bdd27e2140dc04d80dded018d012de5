@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8059866_01424d5a",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-04T08:31:21Z",
+      "side": 1,
+      "message": "got it, thank you.",
+      "parentUuid": "13b12d62_59703259",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c32a7baf_4712770f",
         "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
         "patchSetId": 27
@@ -150,6 +168,24 @@
       "side": 1,
       "message": "Right, except we shouldn\u0027t need to depend on sampler2DViewOf3D to implement this feature, practically no vendor supports it. The copy image view is intentionally returning the view of the whole image exactly to solve this problem. The srcLayer parameter is there to choose the correct slice.\n\n\u003e if the base layer is not 0, e.g. 1 in my following test, vulkan will not read the correct layer where we draw before, so the expect color is wrong.\n\nWhatever the bug is, it sounds like the solution is to fix srcLayer instead.",
       "parentUuid": "3f27baa6_eb3fede2",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0eab75_e4c58209",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-04T08:31:21Z",
+      "side": 1,
+      "message": "Sorry, I made a mistake in my memory. The bug is not layer, it\u0027s level mismatch. If you revert the getSampleImageView related changes in src/libANGLE/renderer/vulkan/FramebufferVk.cpp, then run BlitWithin2DTexture test, you will find the color draw before was not the right level that will be sampled here. because the sampler\u0027s Lod is 0 and vkImageView\u0027s subrange is from level 0 to level 2.\nThe layer related setting is right for color path, but still wrong for depth/stencil, because blit/stencil image view is not the entire vkImage, it\u0027s with level/layer range in render target.",
+      "parentUuid": "088c662f_57b49f1f",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +245,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8f532f8_74d78e48",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-04T08:31:21Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "a269b950_646e92b2",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dee63be9_13f91343",
         "filename": "src/tests/gl_tests/FramebufferTest.cpp",
         "patchSetId": 27
@@ -256,6 +310,24 @@
       "side": 1,
       "message": "Oh sorry, my bad. Layered framebuffers exist with multiview I believe, do you think you can add a multiview test too?\n\nI see only the `MultiviewLayeredRenderTest.RenderToSubrangeOfLayers` test uses a non-zero base layer, you could base the test on that.\n\nHere\u0027s what OVR_multiview says about blitting to multiview framebuffers:\n\n```\nModifications to Chapter 16 of the OpenGL ES 3.2 Specification (Reading and\nCopying Pixels)\n\n    Add the following paragraph to the end of the description of\n    BlitFramebuffer in section 16.2.1 (Blitting Pixel Rectangles):\n\n    \"If the draw framebuffer has multiple views (see section 9.2.8,\n    FramebufferTextureMultiviewOVR), values taken from the read buffer are\n    only written to draw buffers in the first view of the draw framebuffer.\"\n```",
       "parentUuid": "a3b99874_f2b871bc",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f318cc_73561e67",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-04T08:31:21Z",
+      "side": 1,
+      "message": "From the description in the extension, it seems that it\u0027s invalid to use multiviews for the src framebuffers attachment, spec only describe the behavior of dst/draw buffers. If so, I think there is no need to add such test",
+      "parentUuid": "4cf948ab_62ee4d2c",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
