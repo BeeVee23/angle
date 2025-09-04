@@ -9,6 +9,8 @@
 #    pragma allow_unsafe_libc_calls
 #endif
 
+#include "absl/types/span.h"
+
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
@@ -28,6 +30,16 @@ using namespace angle;
 
 namespace
 {
+
+// Test that absl is acceptable on all platforms
+TEST(SystemUtils, AbslSpan)
+{
+    int vec[10];
+    auto span = absl::Span(vec);
+    span[4]   = 100;
+    EXPECT_EQ(vec[4], 100);
+}
+
 // Test getting the executable path
 TEST(SystemUtils, ExecutablePath)
 {
