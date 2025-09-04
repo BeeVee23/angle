@@ -646,7 +646,7 @@ fn _uwhileLoopDemo()
     {
       (_ui)++;
     }
-    if (!((_ui) < (5i)) { break; }
+    if (!((_ui) < (5i))) { break; }
   }
 }
 
