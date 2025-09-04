@@ -106,6 +106,24 @@
       "parentUuid": "bbafbcbd_71f136f5",
       "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aecf122_b116e116",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 48
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T23:50:56Z",
+      "side": 1,
+      "message": "Thank you. The test runs fine on my machine (also has AMD). I wonder if it is because I am not enabling VVL. I will keep looking. Meanwhile, you can disable the feature flag `convertLowpAndMediumpFloatUniformsTo16Bits` on your local checkout.",
+      "parentUuid": "1dd6b660_5b9ab3e0",
+      "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
