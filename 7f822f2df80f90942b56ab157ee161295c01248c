@@ -39,6 +39,30 @@
       },
       "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3331bd_ab926351",
+        "filename": "tools/flex-bison/third_party/skeletons/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-04T17:12:41Z",
+      "side": 1,
+      "message": "Yes, that\u0027s how it is with dependencies with manual roll.",
+      "parentUuid": "af581a28_4191423e",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 50
+      },
+      "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
