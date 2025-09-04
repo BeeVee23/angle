@@ -34,6 +34,24 @@
       "parentUuid": "f66ec943_e4a214e4",
       "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835dbff0_e8e0e368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-04T16:06:31Z",
+      "side": 1,
+      "message": "It does look odd. Let me talk this over with Geoff later today. I\u0027m wondering if robustness is supported by the backend and the context is webgl, should `mBufferAccessValidationEnabled` still be true and the draw calls report an error?\n\n---\n\nTo wrap my own head around this, the truth table for the state of things before your change is this:\n\n```\n r.B.A.B.KHR | hasRobustness | WebGL || mBufferAccessValidationEnabled\n-------------+---------------+-------++--------------------------------\n      F      |       F       |   F   ||        F\n      F      |       F       |   T   ||        T\n      F      |       T       |   F   ||        T\n      F      |       T       |   T   ||        T\n      T      |       F       |   F   ||        F\n      T      |       F       |   T   ||        T\n      T      |       T       |   F   ||        F\n      T      |       T       |   T   ||        F\n```\n\nWith *PS#2* (i.e. same expression for `mBufferAccessValidationEnabled`) it is this:\n\n```\n robustnessKHR | r.B.A.B.KHR | hasRobustness | WebGL || mBufferAccessValidationEnabled\n---------------+-------------+---------------+-------++--------------------------------\n      F        |      F      |       F       |   F   ||        F\n      F        |      F      |       F       |   T   ||        T\n      F        |      F      |       T       |   F   ||        T\n      F        |      F      |       T       |   T   ||        T\n      F        |      T      |       F       |   F   ||        F\n      F        |      T      |       F       |   T   ||        T\n      F        |      T      |       T       |   F   ||        T\n      F        |      T      |       T       |   T   ||        T\n      T        |      F      |       F       |   F   ||        F\n      T        |      F      |       F       |   T   ||        T\n      T        |      F      |       T       |   F   ||        T\n      T        |      F      |       T       |   T   ||        T\n      T        |      T      |       F       |   F   ||        F\n      T        |      T      |       F       |   T   ||        F\n      T        |      T      |       T       |   F   ||        F\n      T        |      T      |       T       |   T   ||        F\n```\n\nSo when `robustnessKHR` is false (which is practically nowhere), the difference is that validation is applied more often. That\u0027s fine IMO. But when `robustnessKHR` is true, only this line is different, which is what the test must be hitting:\n\n```\n      T        |      T      |       F       |   T   ||        F\n```",
+      "parentUuid": "41f15ac9_a3eb7044",
+      "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
