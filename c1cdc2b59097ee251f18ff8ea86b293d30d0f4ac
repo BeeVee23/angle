@@ -70,6 +70,24 @@
       "parentUuid": "a734d121_65b6fe89",
       "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbafbcbd_71f136f5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 48
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-04T20:57:58Z",
+      "side": 1,
+      "message": "They share the same error log:\n\n```\nEVENT: glDeleteShader(context \u003d 1, shader \u003d 2)\nEVENT: glAttachShader(context \u003d 1, program \u003d 1, shader \u003d 3)\nEVENT: glDeleteShader(context \u003d 1, shader \u003d 3)\nEVENT: glLinkProgram(context \u003d 1, program \u003d 1)\n\n_start at ??:?\nERR: vk_renderer.cpp:848 (DebugUtilsMessenger): [ VUID-VkShaderModuleCreateInfo-pCode-08740 ] vkCreateShaderModule(): SPIR-V Capability Float16 was declared, but one of the following requirements is required (VkPhysicalDeviceVulkan12Features::shaderFloat16 OR VK_AMD_gpu_shader_half_float).\nThe Vulkan spec states: If pCode is a pointer to SPIR-V code, and pCode declares any of the capabilities listed in the SPIR-V Environment appendix, one of the corresponding requirements must be satisfied (https://docs.vulkan.org/spec/latest/chapters/shaders.html#VUID-VkShaderModuleCreateInfo-pCode-08740)\n\n../../src/tests/test_utils/ANGLETest.cpp:73: Failure\nvk_renderer.cpp:848 (DebugUtilsMessenger): [ VUID-VkShaderModuleCreateInfo-pCode-08740 ] vkCreateShaderModule(): SPIR-V Capability Float16 was declared, but one of the following requirements is required (VkPhysicalDeviceVulkan12Features::shaderFloat16 OR VK_AMD_gpu_shader_half_float).\nThe Vulkan spec states: If pCode is a pointer to SPIR-V code, and pCode declares any of the capabilities listed in the SPIR-V Environment appendix, one of the corresponding requirements must be satisfied (https://docs.vulkan.org/spec/latest/chapters/shaders.html#VUID-VkShaderModuleCreateInfo-pCode-08740)\n\nStack trace:\n  0x555b10c1009a: angle::(anonymous namespace)::TestPlatform_logError()\n  0x7fe6c6167ed7: angle::LoggingAnnotator::logMessage()\n  0x7fe6c65c45d9: gl::LogMessage::~LogMessage()\n  0x7fe6c5f84d61: rx::vk::(anonymous namespace)::DebugUtilsMessenger()\n  0x7fe6b5235ba2: DebugReport::LogMessage()\n  0x7fe6b5238865: DebugReport::LogMessageVaList()\n  0x7fe6b4eca961: Logger::LogError()\n  0x7fe6b59f4f81: stateless::SpirvValidator::ValidateShaderCapabilitiesAndExtensions()\n  0x7fe6b564319d: stateless::SpirvValidator::Validate()\n  0x7fe6b5108de7: CoreChecks::PreCallRecordCreateShaderModule()\n  0x7fe6b4e640fc: vulkan_layer_chassis::CreateShaderModule()\n  0x7fe6c5fd4db3: rx::vk::ShaderModule::init()\n  0x7fe6c5fcf146: rx::vk::InitShaderModule()\n  0x7fe6c5d19327: rx::ProgramInfo::initProgram()\n  0x7fe6c5d35466: rx::ProgramExecutableVk::initProgram()\n  0x7fe6c5d2c9e3: rx::ProgramExecutableVk::initGraphicsShaderProgram()\n  0x7fe6c5d1e133: rx::ProgramExecutableVk::initGraphicsShaderPrograms()\n  0x7fe6c5d1d932: rx::ProgramExecutableVk::prepareForWarmUpPipelineCache()\n  0x7fe6c5d1ca43: rx::ProgramExecutableVk::getPipelineCacheWarmUpTasks()\n  0x7fe6c5d442d7: rx::(anonymous namespace)::LinkTaskVk::linkImpl()\n  0x7fe6c5d43d30: rx::(anonymous namespace)::LinkTaskVk::link()\n  0x7fe6c61811e3: gl::Program::MainLinkTask::linkImpl()\n  0x7fe6c6194169: gl::Program::MainLinkTask::operator()()\n  0x7fe6c60b2f96: gl::Context::postCompileLinkTask()::$_0::operator()()\n  0x7fe6c60b2f60: std::__Cr::__invoke\u003c\u003e()\n  0x7fe6c60b2f2d: std::__Cr::__invoke_void_return_wrapper\u003c\u003e::__call\u003c\u003e()\n  0x7fe6c60b2efd: std::__Cr::__invoke_r\u003c\u003e()\n  0x7fe6c60b2e88: std::__Cr::__function::__policy_func\u003c\u003e::__call_func\u003c\u003e()\n  0x7fe6c628bac1: std::__Cr::__function::__policy_func\u003c\u003e::operator()()\n  0x7fe6c628a8ad: std::__Cr::function\u003c\u003e::operator()()\n  0x7fe6c6289829: angle::UnlockedTailCall::runImpl()\n  0x7fe6c5ae577e: angle::UnlockedTailCall::run()\n  0x7fe6c5b393e4: GL_LinkProgram\n  0x7fe6c91a5116: (anonymous namespace)::CompileProgramInternal()\n  0x7fe6c91a51bc: CompileProgram()\n  0x555b0f2754d9: angle::GLProgram::makeRaster()\n  0x555b0fb7ea34: (anonymous namespace)::GLSLTest_SwizzledChainedAssignIncrement_Test::TestBody()\n  0x555b10d07aa4: testing::internal::HandleSehExceptionsInMethodIfSupported\u003c\u003e()\n  0x555b10cefa00: testing::internal::HandleExceptionsInMethodIfSupported\u003c\u003e()\n  0x555b10cdc367: testing::Test::Run()\n  0x555b10cdc9bf: testing::TestInfo::Run()\n... Google Test internal frames ...\n\n```",
+      "parentUuid": "cdfb0d62_bc26bd56",
+      "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
