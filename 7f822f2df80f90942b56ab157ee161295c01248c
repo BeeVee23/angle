@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f7b656_7f00b55d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-04T15:07:11Z",
+      "side": 1,
+      "message": "```suggestion\nFix README.chromium for skeletons\n```",
+      "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
