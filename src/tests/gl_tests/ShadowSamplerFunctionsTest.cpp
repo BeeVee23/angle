@@ -654,7 +654,8 @@ TEST_P(ShadowSamplerFunctionTexture2DTest, Test)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
     setupProgram2D(function, true);
     const GLint loc = glGetUniformLocation(mPrg, "dRef");
-    for (const float refValue : kRefValues)
+    // 110-JULIACHECK(PASS)
+    for (const float& refValue : kRefValues)
     {
         glUniform1f(loc, refValue);
         for (const GLenum compareFunc : kCompareFuncs)
@@ -887,7 +888,8 @@ TEST_P(ShadowSamplerFunctionTextureCubeTest, Test)
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
     setupProgramCube(function, true);
     const GLint loc = glGetUniformLocation(mPrg, "dRef");
-    for (const float refValue : kRefValues)
+    // 143-JULIACHECK(PASS)
+    for (const float& refValue : kRefValues)
     {
         glUniform1f(loc, refValue);
         for (const GLenum compareFunc : kCompareFuncs)
@@ -995,7 +997,8 @@ TEST_P(ShadowSamplerFunctionTextureCubeArrayTest, Test)
                     GL_COMPARE_REF_TO_TEXTURE);
     setupProgramCubeArray(function, true);
     const GLint loc = glGetUniformLocation(mPrg, "dRef");
-    for (const float refValue : kRefValues)
+    // 003-JULIACHECK(PASS)
+    for (const float refValue& : kRefValues)
     {
         glUniform1f(loc, refValue);
         for (const GLenum compareFunc : kCompareFuncs)
