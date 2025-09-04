@@ -52,6 +52,24 @@
       "parentUuid": "41f15ac9_a3eb7044",
       "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e4faa5_d2aad4be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-04T18:05:49Z",
+      "side": 1,
+      "message": "Talked with Geoff. We believe the original intention in the comment over `mBufferAccessValidationEnabled` was correct; that validation needs to be enabled if not supported and `(webgl || robustContext)`.\n\nSo that means the problem is in the test. Could you please try reverting to PS#2 and instead have the test:\n\n* expect an error if the RBAB extension is not supported\n* expect success otherwise",
+      "parentUuid": "835dbff0_e8e0e368",
+      "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
