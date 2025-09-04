@@ -222,7 +222,7 @@ const Format &Format::Get(GLenum internalFormat, const Renderer11DeviceCaps &dev
                                          DXGI_FORMAT_UNKNOWN,
                                          DXGI_FORMAT_B8G8R8A8_UNORM,
                                          DXGI_FORMAT_B8G8R8A8_TYPELESS,
-                                         GL_BGRA8_SRGB_ANGLEX,
+                                         GL_RGBA8,
                                          nullptr);
             return info;
         }
