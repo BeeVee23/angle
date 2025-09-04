@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b399afd_ffeb5868",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 46
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T00:30:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00bf3dc3_31b7c5f5",
+      "range": {
+        "startLine": 427,
+        "startChar": 12,
+        "endLine": 427,
+        "endChar": 14
+      },
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25e19fd7_841af03c",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0829e246_24587d52",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 46
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T00:30:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e19fd7_841af03c",
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfa9da10_daf9882c",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-09-03T01:06:44Z",
       "side": 1,
       "message": "nit: http://anglebug.com/440941211?",
+      "range": {
+        "startLine": 6346,
+        "startChar": 6,
+        "endLine": 6346,
+        "endChar": 30
+      },
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f361a5a7_94ac52d6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 46
+      },
+      "lineNbr": 6346,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T00:30:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa9da10_daf9882c",
       "range": {
         "startLine": 6346,
         "startChar": 6,
@@ -168,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "177b4e85_b9efbf11",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 46
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T00:30:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08cbd532_18161f31",
+      "range": {
+        "startLine": 58,
+        "startChar": 50,
+        "endLine": 58,
+        "endChar": 70
+      },
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3f0b38b_e9173c8c",
@@ -181,6 +271,30 @@
       "writtenOn": "2025-09-03T01:06:44Z",
       "side": 1,
       "message": "Should it be removed? (Also the similar comment below)",
+      "range": {
+        "startLine": 1659,
+        "startChar": 4,
+        "endLine": 1659,
+        "endChar": 56
+      },
+      "revId": "406d91aa040a6e0d05b4e6e442331aa390e945cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243461cd_a625c9eb",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 46
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-04T00:30:02Z",
+      "side": 1,
+      "message": "Thank you. I will keep the commented lines added in the original test: https://chromium-review.googlesource.com/c/angle/angle/+/297031/2/src/tests/gl_tests/UniformTest.cpp, and remove the commented lines in the newly added tests.",
+      "parentUuid": "a3f0b38b_e9173c8c",
       "range": {
         "startLine": 1659,
         "startChar": 4,
