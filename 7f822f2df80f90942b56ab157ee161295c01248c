@@ -16,6 +16,29 @@
       "message": "```suggestion\nFix README.chromium for skeletons\n```",
       "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af581a28_4191423e",
+        "filename": "tools/flex-bison/third_party/skeletons/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-09-04T16:15:21Z",
+      "side": 1,
+      "message": "does this mean whenever \"flex-bison\" is updated, this string needs to be updated manually? Or, there is some mechanism to update this string automatically?",
+      "range": {
+        "startLine": 3,
+        "startChar": 10,
+        "endLine": 3,
+        "endChar": 50
+      },
+      "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
