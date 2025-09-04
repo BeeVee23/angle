@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6ed3b9_466c54de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-04T18:58:50Z",
+      "side": 1,
+      "message": "This test actually is not easy to write in one test, the reason is that change format/offset of the attribute (i.e., calling `glVertexAttribIPointer`) also means automatically unbind from previous binding point. So it has side effects of changing buffer binding as well. This same behavior is observed in native driver as well, and is consistent with spec. You will need to write separate test that just change binding point, but I am very sure many test does that including deqp. I am going top resolve this comment but feel free to comment in https://chromium-review.googlesource.com/c/angle/angle/+/6909843.",
+      "parentUuid": "3abc5781_ea3d916a",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4749c9a5_be020f82",
@@ -321,6 +339,24 @@
       "side": 1,
       "message": "The way it is now, **all** enabled attributes are masked out of `mCurrentArrayBufferCompressed`... so basically it only tracks disabled attributes?",
       "parentUuid": "b7747b66_d61771ce",
+      "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e23c38_ae8f0b34",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-04T18:58:50Z",
+      "side": 1,
+      "message": "Good catch. Fixed. Will look into deleting mCurrentArrayBufferCompressed",
+      "parentUuid": "419a4ec9_e5e93950",
       "revId": "294dfcfe4672dcf1ef5c382f34893826ddba7bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
