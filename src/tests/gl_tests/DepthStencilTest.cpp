@@ -923,6 +923,118 @@ TEST_P(DepthStencilTestES3, ReadOnlyDepthStencilThenOutputDepthStencil)
     EXPECT_PIXEL_COLOR_EQ(kSize / 2, kSize / 2, GLColor::yellow);
 }
 
+// LAO
+TEST_P(DepthStencilTestES3, StencilMaskDisabledThenEnabledShouldBreakRenderPass)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    constexpr GLsizei kSize = 64;
+
+    GLTexture colorTexture1;
+    glBindTexture(GL_TEXTURE_2D, colorTexture1);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+    GLTexture colorTexture2;
+    glBindTexture(GL_TEXTURE_2D, colorTexture2);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+    GLTexture depthStencilTexture;
+    glBindTexture(GL_TEXTURE_2D, depthStencilTexture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH24_STENCIL8, kSize, kSize, 0, GL_DEPTH_STENCIL,
+                 GL_UNSIGNED_INT_24_8, nullptr);
+
+    GLFramebuffer framebuffer1;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer1);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture1, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D,
+                           depthStencilTexture, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    GLFramebuffer framebuffer2;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer2);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture2, 0);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D,
+                           depthStencilTexture, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    GLuint sampler;
+    glGenSamplers(1, &sampler);
+    glSamplerParameteri(sampler, GL_TEXTURE_MIN_FILTER, 9984);
+    glSamplerParameteri(sampler, GL_TEXTURE_MAG_FILTER, 9728);
+    glSamplerParameteri(sampler, GL_TEXTURE_WRAP_S, 33071);
+    glSamplerParameteri(sampler, GL_TEXTURE_WRAP_R, 33071);
+    glSamplerParameteri(sampler, GL_TEXTURE_WRAP_T, 33071);
+
+    // Draw it once to initialize with known data
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
+    glDepthFunc(GL_GEQUAL);
+    glEnable(GL_STENCIL_TEST);
+    glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    glStencilFunc(GL_ALWAYS, 0xAA, 0xFF);
+    glStencilMask(0xFF);
+    glClearDepthf(1.0f);
+    glClearStencil(0xAA);
+    glViewport(0, 0, kSize, kSize);
+    ANGLE_GL_PROGRAM(redProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer1);
+    drawQuad(redProgram, essl1_shaders::PositionAttrib(), 0.95f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(kSize / 2, kSize / 2, GLColor::red);
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer2);
+    glDepthMask(GL_FALSE);
+    glStencilFunc(GL_ALWAYS, 8, 0);
+    glStencilMask(8);
+    glDisable(GL_STENCIL_TEST);
+    drawQuad(redProgram, essl1_shaders::PositionAttrib(), 0.95f);
+    ASSERT_GL_NO_ERROR();
+    // EXPECT_PIXEL_COLOR_EQ(kOpsTestSize / 2, kOpsTestSize / 2, GLColor::red);
+
+    // Form a depth stencil read only feedback. With stencil mask being 0, no write will happen
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer1);
+    glDisable(GL_DEPTH_TEST);
+    glEnable(GL_STENCIL_TEST);
+    glStencilFunc(GL_EQUAL, 4, 20);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    glStencilMask(0x00);
+    //    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, depthStencilTexture);
+    ANGLE_GL_PROGRAM(textureProgram, essl1_shaders::vs::Texture2D(),
+                     essl1_shaders::fs::Texture2D());
+    glUseProgram(textureProgram);
+    GLint textureUniformLocation =
+        glGetUniformLocation(textureProgram, essl1_shaders::Texture2DUniform());
+    ASSERT_NE(textureUniformLocation, -1);
+    //    glBindSampler(0, sampler);
+    glUniform1i(textureUniformLocation, 0);
+    drawQuad(textureProgram, essl1_shaders::PositionAttrib(), 0.95f);
+    ASSERT_GL_NO_ERROR();
+
+    // Write to depth, should break render pass. line 2977
+    glEnable(GL_DEPTH_TEST);
+    glStencilFunc(GL_NOTEQUAL, 0, 6);
+    glStencilFunc(GL_ALWAYS, 1, 0);
+    glStencilOp(GL_KEEP, GL_REPLACE, GL_KEEP);
+    glStencilMask(1);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, colorTexture2);
+    glDepthFunc(GL_LEQUAL);
+    glStencilFuncSeparate(GL_BACK, GL_EQUAL, 4, 21);
+    glStencilOpSeparate(GL_BACK, GL_KEEP, GL_KEEP, GL_KEEP);
+    glStencilFuncSeparate(GL_FRONT, GL_EQUAL, 4, 21);
+    glStencilOpSeparate(GL_FRONT, GL_ZERO, GL_KEEP, GL_ZERO);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, depthStencilTexture);
+    drawQuad(textureProgram, essl1_shaders::PositionAttrib(), 0.95f);
+    ASSERT_GL_NO_ERROR();
+    glFinish();
+
+    // Write to stencil, should break render pass. line 3014
+    glDepthFunc(GL_GEQUAL);
+    glStencilFunc(GL_NOTEQUAL, 8, 8);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    glStencilMask(0);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     DepthStencilTest,
     ES2_VULKAN().enable(Feature::ForceFallbackFormat),
