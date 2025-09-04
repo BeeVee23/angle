@@ -88,6 +88,24 @@
       "parentUuid": "cdfb0d62_bc26bd56",
       "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd6b660_5b9ab3e0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 48
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-04T21:02:17Z",
+      "side": 1,
+      "message": "That\u0027s strange, we should be enabling the `shaderFloat16` feature via `VkPhysicalDeviceShaderFloat16Int8FeaturesKHR`.",
+      "parentUuid": "bbafbcbd_71f136f5",
+      "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
