@@ -1848,7 +1848,7 @@ angle::Result CLCommandQueueVk::processKernelResources(CLKernelVk &kernelVk)
                     kernelArgDescSetBuilder.allocDescriptorImageInfo();
                 imageInfo.imageLayout = arg.type == NonSemanticClspvReflectionArgumentStorageImage
                                             ? VK_IMAGE_LAYOUT_GENERAL
-                                            : vkMem.getImage().getCurrentLayout();
+                                            : vkMem.getImage().getCurrentLayout(renderer);
                 imageInfo.imageView   = vkMem.getImageView().getHandle();
                 imageInfo.sampler     = VK_NULL_HANDLE;
                 VkWriteDescriptorSet &writeDescriptorSet =
