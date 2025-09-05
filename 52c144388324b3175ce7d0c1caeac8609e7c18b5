@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67fcda5_fe302117",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-05T20:45:57Z",
+      "side": 1,
+      "message": "Do we want to update the `Layout` in the comments, too?",
+      "revId": "52c144388324b3175ce7d0c1caeac8609e7c18b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
