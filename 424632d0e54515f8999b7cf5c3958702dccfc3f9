@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f09379_3de20406",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8552,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T13:17:27Z",
+      "side": 1,
+      "message": "nit: Let\u0027s name this what we want it to check, not what the bug is 😊\n\n```suggestion\nTEST_P(VulkanPerformanceCounterTest, UnrenderedSurfaceShouldNotClear)\n```",
+      "revId": "424632d0e54515f8999b7cf5c3958702dccfc3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a81ad17_96dfe056",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8555,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T13:17:27Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));\n    ANGLE_SKIP_TEST_IF(!hasLoadOpNoneSupport());\n```",
+      "revId": "424632d0e54515f8999b7cf5c3958702dccfc3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
