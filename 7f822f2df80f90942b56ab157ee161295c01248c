@@ -18,6 +18,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5776d258_3eceec14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-09-05T00:02:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "29f7b656_7f00b55d",
+      "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a85e5e_9844beb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-09-05T00:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f7b656_7f00b55d",
+      "revId": "7f822f2df80f90942b56ab157ee161295c01248c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af581a28_4191423e",
