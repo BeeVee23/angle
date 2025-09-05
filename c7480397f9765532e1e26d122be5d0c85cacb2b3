@@ -70,6 +70,24 @@
       "parentUuid": "835dbff0_e8e0e368",
       "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4029a39b_ae2cb07c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-05T10:38:29Z",
+      "side": 1,
+      "message": "ok I see. \n\nI am about to push the change shortly but before that I would like to confirm that I have understood correctly.\n\u003e expect an error if the RBAB extension is not supported\n\u003e expect success otherwise\n\nDid you mean to change it like the box below? I am asking because I\u0027m a bit worried that I may be introducing too many changes than you expected. \ni.e., from `DrawWithInstancedAndNonInstancedAttributes` case alone, it looks like several lines will be added. \n```\nTEST_P(WebGL2CompatibilityTest, DrawWithInstancedAndNonInstancedAttributes)\n{\n...\n     glDrawArrays(GL_POINTS, 0, 5);\n     EXPECT_GL_NO_ERROR();\n     glDrawArrays(GL_POINTS, 0, 6);\n-    EXPECT_GL_ERROR(GL_INVALID_OPERATION);\n+    if (!IsGLExtensionEnabled(\"GL_KHR_robust_buffer_access_behavior\"))\n+    {\n+        EXPECT_GL_ERROR(GL_INVALID_OPERATION);\n+    }\n+    else\n+    {\n+        ASSERT_GL_NO_ERROR();\n+    }\n..(skip)..\n```\nCould you kindly let me know if I misunderstand your intention?",
+      "parentUuid": "35e4faa5_d2aad4be",
+      "revId": "c7480397f9765532e1e26d122be5d0c85cacb2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
