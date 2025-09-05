@@ -142,6 +142,24 @@
       "parentUuid": "5aecf122_b116e116",
       "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e093fdb5_a0549d31",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 48
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-05T18:19:43Z",
+      "side": 1,
+      "message": "Yes that fixed the error I saw, thanks Yuxin!",
+      "parentUuid": "9cc28160_0d76c38e",
+      "revId": "c1cdc2b59097ee251f18ff8ea86b293d30d0f4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
