@@ -251,6 +251,8 @@ constexpr const char *kSkippedMessages[] = {
     "VUID-vkCmdDrawIndexed-None-09002",
     "VUID-vkCmdDraw-None-09003",
     "VUID-vkCmdDrawIndexed-None-09003",
+    // https://anglebug.com/443133082
+    "VUID-vkCmdDraw-None-09549",
     // https://anglebug.com/42266764
     "VUID-VkDescriptorImageInfo-imageView-07796",
     // https://issuetracker.google.com/303441816
