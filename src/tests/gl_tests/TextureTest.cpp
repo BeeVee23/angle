@@ -17144,6 +17144,101 @@ TEST_P(Texture2DTestES3, TexImageFormatMismatch)
     glDrawElementsInstanced(GL_TRIANGLES, 4, GL_UNSIGNED_SHORT, 0, 1);
 }
 
+// Test using textureLod with a shadow sampler in a loop with discontinuous condition.
+TEST_P(Texture2DTestES3, TextureLODShadowSamplerInDiscontinuousLoop)
+{
+    // ----- Vertex shader: forward a per-vertex loop count -----
+    constexpr char kVS[] =
+        R"(#version 300 es
+layout(location = 0) in vec4 pos;     /* clip-space position */
+layout(location = 1) in float inLoop; /* per-vertex iteration count */
+out float vLoop;                      /* interpolated to the fragment */
+void main()
+{
+    gl_Position = pos;
+    vLoop = inLoop;
+})";
+
+    // ----- Fragment shader: derive loopCount from the varying -----
+    constexpr char kFS[] =
+        R"(#version 300 es
+precision highp float;
+precision highp sampler2DShadow;
+
+uniform sampler2DShadow shadowMap;
+in float vLoop;  /* Comes from vertex shader, can vary per fragment */
+out vec4 fragColor;
+
+void main()
+{
+    int loopCount = int(vLoop); /* Each fragment may have a different value here.
+                                   This makes it invalid to use gradient functions
+                                   inside the loop! */
+
+    float shadowSum = 0.0;
+    int i = 0;
+    while (i < loopCount)
+    {
+        float x = float(i) + 1.0; /* Makes sure sample operation cannot be optimized
+                                     to be outside of the loop */
+        shadowSum += textureLod(shadowMap, vec3(1.0 / x, 1.0 / x, 0.5), 0.0);
+        ++i;
+    }
+
+    fragColor = vec4(shadowSum, shadowSum, shadowSum, 1.0);
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    ASSERT_TRUE(program.valid());
+
+    GLint shadowMapLocation = glGetUniformLocation(program, "shadowMap");
+    ASSERT_NE(-1, shadowMapLocation);
+
+    // ----- Dummy depth texture for sampler2DShadow -----
+    GLTexture depthTex;
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, depthTex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT16, 2, 2, 0, GL_DEPTH_COMPONENT,
+                 GL_UNSIGNED_SHORT, nullptr);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_REF_TO_TEXTURE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_FUNC, GL_LEQUAL);
+    glUniform1i(shadowMapLocation, 0);
+
+    // ----- Geometry (single triangle) -----
+    GLVertexArray vao;
+    glBindVertexArray(vao);
+
+    // Position buffer
+    const float positions[] = {
+        -0.5f, -0.5f, 0.0f, 1.0f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f, 0.5f, 0.0f, 1.0f,
+    };
+    GLBuffer posBuf;
+    glBindBuffer(GL_ARRAY_BUFFER, posBuf);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(positions), positions, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(0);
+
+    // Loop-count buffer (varying across vertices)
+    GLBuffer loopBuf;
+    glBindBuffer(GL_ARRAY_BUFFER, loopBuf);
+    // Give each vertex a different loop count: 2, 6, and 10.
+    const float loops[] = {2.0f, 6.0f, 10.0f};
+    glBufferData(GL_ARRAY_BUFFER, sizeof(loops), loops, GL_STATIC_DRAW);
+    glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(1);
+
+    // ----- Draw -----
+    glUseProgram(program);
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glDrawArrays(GL_TRIANGLES, 0, 3);
+    ASSERT_GL_NO_ERROR();
+}
+
 // Checks that drawing incomplete zero texture buffer does not crash.
 TEST_P(TextureBufferTestES31, DrawIncompleteZeroTexture)
 {
