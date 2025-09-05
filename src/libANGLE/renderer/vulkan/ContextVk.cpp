@@ -168,21 +168,21 @@ GLenum DefaultGLErrorCode(VkResult result)
     }
 }
 
-constexpr gl::ShaderMap<vk::ImageLayout> kShaderReadOnlyImageLayouts = {
-    {gl::ShaderType::Vertex, vk::ImageLayout::VertexShaderReadOnly},
-    {gl::ShaderType::TessControl, vk::ImageLayout::PreFragmentShadersReadOnly},
-    {gl::ShaderType::TessEvaluation, vk::ImageLayout::PreFragmentShadersReadOnly},
-    {gl::ShaderType::Geometry, vk::ImageLayout::PreFragmentShadersReadOnly},
-    {gl::ShaderType::Fragment, vk::ImageLayout::FragmentShaderReadOnly},
-    {gl::ShaderType::Compute, vk::ImageLayout::ComputeShaderReadOnly}};
+constexpr gl::ShaderMap<vk::ImageUsage> kShaderReadOnlyImageUsages = {
+    {gl::ShaderType::Vertex, vk::ImageUsage::VertexShaderReadOnly},
+    {gl::ShaderType::TessControl, vk::ImageUsage::PreFragmentShadersReadOnly},
+    {gl::ShaderType::TessEvaluation, vk::ImageUsage::PreFragmentShadersReadOnly},
+    {gl::ShaderType::Geometry, vk::ImageUsage::PreFragmentShadersReadOnly},
+    {gl::ShaderType::Fragment, vk::ImageUsage::FragmentShaderReadOnly},
+    {gl::ShaderType::Compute, vk::ImageUsage::ComputeShaderReadOnly}};
 
-constexpr gl::ShaderMap<vk::ImageLayout> kShaderWriteImageLayouts = {
-    {gl::ShaderType::Vertex, vk::ImageLayout::VertexShaderWrite},
-    {gl::ShaderType::TessControl, vk::ImageLayout::PreFragmentShadersWrite},
-    {gl::ShaderType::TessEvaluation, vk::ImageLayout::PreFragmentShadersWrite},
-    {gl::ShaderType::Geometry, vk::ImageLayout::PreFragmentShadersWrite},
-    {gl::ShaderType::Fragment, vk::ImageLayout::FragmentShaderWrite},
-    {gl::ShaderType::Compute, vk::ImageLayout::ComputeShaderWrite}};
+constexpr gl::ShaderMap<vk::ImageUsage> kShaderWriteImageUsages = {
+    {gl::ShaderType::Vertex, vk::ImageUsage::VertexShaderWrite},
+    {gl::ShaderType::TessControl, vk::ImageUsage::PreFragmentShadersWrite},
+    {gl::ShaderType::TessEvaluation, vk::ImageUsage::PreFragmentShadersWrite},
+    {gl::ShaderType::Geometry, vk::ImageUsage::PreFragmentShadersWrite},
+    {gl::ShaderType::Fragment, vk::ImageUsage::FragmentShaderWrite},
+    {gl::ShaderType::Compute, vk::ImageUsage::ComputeShaderWrite}};
 
 constexpr VkBufferUsageFlags kVertexBufferUsage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
 constexpr size_t kDynamicVertexDataSize         = 16 * 1024;
@@ -390,8 +390,8 @@ bool IsStencilSamplerBinding(const gl::ProgramExecutable &executable, size_t tex
     return isStencilTexture;
 }
 
-vk::ImageLayout GetDepthStencilAttachmentImageReadLayout(const vk::ImageHelper &image,
-                                                         gl::ShaderType firstShader)
+vk::ImageUsage GetDepthStencilAttachmentImageReadLayout(const vk::ImageHelper &image,
+                                                        gl::ShaderType firstShader)
 {
     const bool isDepthTexture =
         image.hasRenderPassUsageFlag(vk::RenderPassUsage::DepthTextureSampler);
@@ -413,8 +413,8 @@ vk::ImageLayout GetDepthStencilAttachmentImageReadLayout(const vk::ImageHelper &
     if ((isDepthTexture && !isDepthReadOnlyAttachment) ||
         (isStencilTexture && !isStencilReadOnlyAttachment))
     {
-        return isFS ? vk::ImageLayout::DepthStencilFragmentShaderFeedback
-                    : vk::ImageLayout::DepthStencilAllShadersFeedback;
+        return isFS ? vk::ImageUsage::DepthStencilFragmentShaderFeedback
+                    : vk::ImageUsage::DepthStencilAllShadersFeedback;
     }
 
     if (isDepthReadOnlyAttachment)
@@ -422,14 +422,14 @@ vk::ImageLayout GetDepthStencilAttachmentImageReadLayout(const vk::ImageHelper &
         if (isStencilReadOnlyAttachment)
         {
             // Depth read + stencil read
-            return isFS ? vk::ImageLayout::DepthReadStencilReadFragmentShaderRead
-                        : vk::ImageLayout::DepthReadStencilReadAllShadersRead;
+            return isFS ? vk::ImageUsage::DepthReadStencilReadFragmentShaderRead
+                        : vk::ImageUsage::DepthReadStencilReadAllShadersRead;
         }
         else
         {
             // Depth read + stencil write
-            return isFS ? vk::ImageLayout::DepthReadStencilWriteFragmentShaderDepthRead
-                        : vk::ImageLayout::DepthReadStencilWriteAllShadersDepthRead;
+            return isFS ? vk::ImageUsage::DepthReadStencilWriteFragmentShaderDepthRead
+                        : vk::ImageUsage::DepthReadStencilWriteAllShadersDepthRead;
         }
     }
     else
@@ -437,22 +437,22 @@ vk::ImageLayout GetDepthStencilAttachmentImageReadLayout(const vk::ImageHelper &
         if (isStencilReadOnlyAttachment)
         {
             // Depth write + stencil read
-            return isFS ? vk::ImageLayout::DepthWriteStencilReadFragmentShaderStencilRead
-                        : vk::ImageLayout::DepthWriteStencilReadAllShadersStencilRead;
+            return isFS ? vk::ImageUsage::DepthWriteStencilReadFragmentShaderStencilRead
+                        : vk::ImageUsage::DepthWriteStencilReadAllShadersStencilRead;
         }
         else
         {
             // Depth write + stencil write: This is definitely a feedback loop and is handled above.
             UNREACHABLE();
-            return vk::ImageLayout::DepthStencilAllShadersFeedback;
+            return vk::ImageUsage::DepthStencilAllShadersFeedback;
         }
     }
 }
 
-vk::ImageLayout GetImageReadLayout(TextureVk *textureVk,
-                                   const gl::ProgramExecutable &executable,
-                                   size_t textureUnit,
-                                   PipelineType pipelineType)
+vk::ImageUsage GetImageReadLayout(TextureVk *textureVk,
+                                  const gl::ProgramExecutable &executable,
+                                  size_t textureUnit,
+                                  PipelineType pipelineType)
 {
     vk::ImageHelper &image = textureVk->getImage();
 
@@ -460,8 +460,8 @@ vk::ImageLayout GetImageReadLayout(TextureVk *textureVk,
     // we consider this image's layout as writeable.
     if (textureVk->hasBeenBoundAsImage() && executable.hasImages())
     {
-        return pipelineType == PipelineType::Compute ? vk::ImageLayout::ComputeShaderWrite
-                                                     : vk::ImageLayout::AllGraphicsShadersWrite;
+        return pipelineType == PipelineType::Compute ? vk::ImageUsage::ComputeShaderWrite
+                                                     : vk::ImageUsage::AllGraphicsShadersWrite;
     }
 
     gl::ShaderBitSet remainingShaderBits =
@@ -499,8 +499,8 @@ vk::ImageLayout GetImageReadLayout(TextureVk *textureVk,
 
         image.setRenderPassUsageFlag(vk::RenderPassUsage::ColorTextureSampler);
 
-        return isFragmentShaderOnly ? vk::ImageLayout::ColorWriteFragmentShaderFeedback
-                                    : vk::ImageLayout::ColorWriteAllShadersFeedback;
+        return isFragmentShaderOnly ? vk::ImageUsage::ColorWriteFragmentShaderFeedback
+                                    : vk::ImageUsage::ColorWriteAllShadersFeedback;
     }
 
     if (image.isDepthOrStencil())
@@ -510,8 +510,8 @@ vk::ImageLayout GetImageReadLayout(TextureVk *textureVk,
         // split a RenderPass to transition a depth texture from shader-read to read-only.
         // This improves performance in Manhattan. Future optimizations are likely possible
         // here including using specialized barriers without breaking the RenderPass.
-        return isFragmentShaderOnly ? vk::ImageLayout::DepthReadStencilReadFragmentShaderRead
-                                    : vk::ImageLayout::DepthReadStencilReadAllShadersRead;
+        return isFragmentShaderOnly ? vk::ImageUsage::DepthReadStencilReadFragmentShaderRead
+                                    : vk::ImageUsage::DepthReadStencilReadAllShadersRead;
     }
 
     // We barrier against either:
@@ -520,19 +520,19 @@ vk::ImageLayout GetImageReadLayout(TextureVk *textureVk,
     // - Pre-fragment only (vertex, geometry and tessellation together)
     if (remainingShaderBits.any() || firstShader != lastShader)
     {
-        return lastShader == gl::ShaderType::Fragment ? vk::ImageLayout::AllGraphicsShadersReadOnly
-                                                      : vk::ImageLayout::PreFragmentShadersReadOnly;
+        return lastShader == gl::ShaderType::Fragment ? vk::ImageUsage::AllGraphicsShadersReadOnly
+                                                      : vk::ImageUsage::PreFragmentShadersReadOnly;
     }
 
-    return kShaderReadOnlyImageLayouts[firstShader];
+    return kShaderReadOnlyImageUsages[firstShader];
 }
 
-vk::ImageLayout GetImageWriteLayoutAndSubresource(const gl::ImageUnit &imageUnit,
-                                                  vk::ImageHelper &image,
-                                                  gl::ShaderBitSet shaderStages,
-                                                  gl::LevelIndex *levelOut,
-                                                  uint32_t *layerStartOut,
-                                                  uint32_t *layerCountOut)
+vk::ImageUsage GetImageWriteLayoutAndSubresource(const gl::ImageUnit &imageUnit,
+                                                 vk::ImageHelper &image,
+                                                 gl::ShaderBitSet shaderStages,
+                                                 gl::LevelIndex *levelOut,
+                                                 uint32_t *layerStartOut,
+                                                 uint32_t *layerCountOut)
 {
     *levelOut = gl::LevelIndex(static_cast<uint32_t>(imageUnit.level));
 
@@ -554,11 +554,11 @@ vk::ImageLayout GetImageWriteLayoutAndSubresource(const gl::ImageUnit &imageUnit
     // - Pre-fragment only (vertex, geometry and tessellation together)
     if (shaderStages.any() || firstShader != lastShader)
     {
-        return lastShader == gl::ShaderType::Fragment ? vk::ImageLayout::AllGraphicsShadersWrite
-                                                      : vk::ImageLayout::PreFragmentShadersWrite;
+        return lastShader == gl::ShaderType::Fragment ? vk::ImageUsage::AllGraphicsShadersWrite
+                                                      : vk::ImageUsage::PreFragmentShadersWrite;
     }
 
-    return kShaderWriteImageLayouts[firstShader];
+    return kShaderWriteImageUsages[firstShader];
 }
 
 template <typename CommandBufferT>
@@ -2535,11 +2535,11 @@ ANGLE_INLINE angle::Result ContextVk::handleDirtyTexturesImpl(
         // layers. Therefore we can't verify it has no staged updates right here.
         vk::ImageHelper &image = textureVk->getImage();
 
-        const vk::ImageLayout imageLayout =
+        const vk::ImageUsage imageUsage =
             GetImageReadLayout(textureVk, *executable, textureUnit, pipelineType);
 
         // Ensure the image is in the desired layout
-        commandBufferHelper->imageRead(this, image.getAspectFlags(), imageLayout, &image);
+        commandBufferHelper->imageRead(this, image.getAspectFlags(), imageUsage, &image);
     }
 
     if (executable->hasTextures())
@@ -4609,7 +4609,7 @@ angle::Result ContextVk::optimizeRenderPassForPresent(vk::ImageViewHelper *color
         mRenderPassCommands->addColorResolveAttachment(0, colorImage, resolveImageView->getHandle(),
                                                        gl::LevelIndex(0), 0, 1, {});
         onImageRenderPassWrite(gl::LevelIndex(0), 0, 1, VK_IMAGE_ASPECT_COLOR_BIT,
-                               vk::ImageLayout::ColorWrite, colorImage);
+                               vk::ImageUsage::ColorWrite, colorImage);
 
         // Invalidate the surface.
         // See comment in WindowSurfaceVk::acquireNextSwapchainImage on why this is not done when
@@ -6888,11 +6888,11 @@ angle::Result ContextVk::acquireTextures(const gl::Context *context,
     {
         TextureVk *textureVk   = vk::GetImpl(textureBarrier.texture);
         vk::ImageHelper &image = textureVk->getImage();
-        vk::ImageLayout layout = vk::GetImageLayoutFromGLImageLayout(this, textureBarrier.layout);
+        vk::ImageUsage imageUsage = vk::GetImageUsageFromGLImageLayout(this, textureBarrier.layout);
         // Image should not be accessed while unowned. Emulated formats may have staged updates
         // to clear the image after initialization.
         ASSERT(!image.hasStagedUpdatesInAllocatedLevels() || image.hasEmulatedImageChannels());
-        image.setCurrentImageLayout(getRenderer(), layout);
+        image.setCurrentImageUsage(getRenderer(), imageUsage);
     }
     return angle::Result::Continue;
 }
@@ -6909,8 +6909,7 @@ angle::Result ContextVk::releaseTextures(const gl::Context *context,
         vk::ImageHelper &image = textureVk->getImage();
         ANGLE_TRY(onImageReleaseToExternal(image));
 
-        textureBarrier.layout =
-            vk::ConvertImageLayoutToGLImageLayout(image.getCurrentImageLayout());
+        textureBarrier.layout = vk::ConvertImageUsageToGLImageLayout(image.getCurrentImageUsage());
     }
 
     return flushAndSubmitCommands(nullptr, nullptr,
@@ -7677,10 +7676,10 @@ angle::Result ContextVk::updateActiveImages(CommandBufferHelperT *commandBufferH
         gl::LevelIndex level;
         uint32_t layerStart               = 0;
         uint32_t layerCount               = 0;
-        const vk::ImageLayout imageLayout = GetImageWriteLayoutAndSubresource(
+        const vk::ImageUsage imageUsage   = GetImageWriteLayoutAndSubresource(
             imageUnit, *image, shaderStages, &level, &layerStart, &layerCount);
 
-        if (imageLayout == image->getCurrentImageLayout() && !memoryBarrierRequired)
+        if (imageUsage == image->getCurrentImageUsage() && !memoryBarrierRequired)
         {
             // GL spec does not require implementation to do WAW barriers for shader image access.
             // If there is no layout change, we skip the barrier here unless there is prior
@@ -7690,7 +7689,7 @@ angle::Result ContextVk::updateActiveImages(CommandBufferHelperT *commandBufferH
         else
         {
             commandBufferHelper->imageWrite(this, level, layerStart, layerCount,
-                                            image->getAspectFlags(), imageLayout, image);
+                                            image->getAspectFlags(), imageUsage, image);
         }
     }
 
@@ -8831,7 +8830,7 @@ angle::Result ContextVk::onResourceAccess(const vk::CommandBufferAccess &access)
         vk::ImageHelper *image = imageAccess.image;
         ASSERT(!isRenderPassStartedAndUsesImage(*image));
 
-        imageAccess.image->recordReadBarrier(this, imageAccess.aspectFlags, imageAccess.imageLayout,
+        imageAccess.image->recordReadBarrier(this, imageAccess.aspectFlags, imageAccess.imageUsage,
                                              mOutsideRenderPassCommands);
         mOutsideRenderPassCommands->retainImage(image);
     }
@@ -8843,7 +8842,7 @@ angle::Result ContextVk::onResourceAccess(const vk::CommandBufferAccess &access)
         ASSERT(!isRenderPassStartedAndUsesImage(*image));
 
         image->recordReadSubresourceBarrier(
-            this, imageReadAccess.access.aspectFlags, imageReadAccess.access.imageLayout,
+            this, imageReadAccess.access.aspectFlags, imageReadAccess.access.imageUsage,
             imageReadAccess.levelStart, imageReadAccess.levelCount, imageReadAccess.layerStart,
             imageReadAccess.layerCount, mOutsideRenderPassCommands);
         mOutsideRenderPassCommands->retainImage(image);
@@ -8854,10 +8853,10 @@ angle::Result ContextVk::onResourceAccess(const vk::CommandBufferAccess &access)
         vk::ImageHelper *image = imageWrite.access.image;
         ASSERT(!isRenderPassStartedAndUsesImage(*image));
 
-        image->recordWriteBarrier(this, imageWrite.access.aspectFlags,
-                                  imageWrite.access.imageLayout, imageWrite.levelStart,
-                                  imageWrite.levelCount, imageWrite.layerStart,
-                                  imageWrite.layerCount, mOutsideRenderPassCommands);
+        image->recordWriteBarrier(this, imageWrite.access.aspectFlags, imageWrite.access.imageUsage,
+                                  imageWrite.levelStart, imageWrite.levelCount,
+                                  imageWrite.layerStart, imageWrite.layerCount,
+                                  mOutsideRenderPassCommands);
         mOutsideRenderPassCommands->retainImage(image);
         image->onWrite(imageWrite.levelStart, imageWrite.levelCount, imageWrite.layerStart,
                        imageWrite.layerCount, imageWrite.access.aspectFlags);

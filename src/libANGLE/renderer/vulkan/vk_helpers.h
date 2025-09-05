@@ -97,10 +97,10 @@ using StagingBufferOffsetArray = std::array<VkDeviceSize, 2>;
 //
 // Note that, while generally dstStage for the to-transition and srcStage for the from-transition
 // are the same, they may occasionally be BOTTOM_OF_PIPE and TOP_OF_PIPE respectively.
-enum class ImageLayout
+enum class ImageUsage
 {
     Undefined = 0,
-    // Framebuffer attachment layouts are placed first, so they can fit in fewer bits in
+    // Framebuffer attachment usages are placed first, so they can fit in fewer bits in
     // PackedAttachmentOpsDesc.
 
     // Color (Write):
@@ -146,7 +146,7 @@ enum class ImageLayout
 
     Present,
     SharedPresent,
-    // The rest of the layouts.
+    // The rest of the usages.
     ExternalPreInitialized,
     ExternalShadersReadOnly,
     ExternalShadersWrite,
@@ -176,11 +176,11 @@ enum class ImageLayout
 
 VkImageCreateFlags GetImageCreateFlags(gl::TextureType textureType);
 
-ImageLayout GetImageLayoutFromGLImageLayout(ErrorContext *context, GLenum layout);
+ImageUsage GetImageUsageFromGLImageLayout(ErrorContext *context, GLenum layout);
 
-GLenum ConvertImageLayoutToGLImageLayout(ImageLayout imageLayout);
+GLenum ConvertImageUsageToGLImageLayout(ImageUsage imageUsage);
 
-VkImageLayout ConvertImageLayoutToVkImageLayout(ImageLayout imageLayout);
+VkImageLayout ConvertImageUsageToVkImageLayout(ImageUsage imageUsage);
 
 class ImageHelper;
 
@@ -871,7 +871,7 @@ PipelineStage GetPipelineStage(gl::ShaderType stage);
 
 struct ImageMemoryBarrierData
 {
-    // The Vk layout corresponding to the ImageLayout key.
+    // The Vk layout corresponding to the ImageUsage key.
     VkImageLayout layout;
 
     // The stage in which the image is used (or Bottom/Top if not using any specific stage).  Unless
@@ -896,11 +896,11 @@ struct ImageMemoryBarrierData
     // The pipeline stage flags group that used for heuristic.
     PipelineStageGroup pipelineStageGroup;
 };
-using ImageLayoutToMemoryBarrierDataMap = angle::PackedEnumMap<ImageLayout, ImageMemoryBarrierData>;
+using ImageUsageToMemoryBarrierDataMap = angle::PackedEnumMap<ImageUsage, ImageMemoryBarrierData>;
 
-// Initialize ImageLayout to ImageMemoryBarrierData mapping table.
+// Initialize ImageUsage to ImageMemoryBarrierData mapping table.
 void InitializeImageLayoutAndMemoryBarrierDataMap(
-    ImageLayoutToMemoryBarrierDataMap *mapping,
+    ImageUsageToMemoryBarrierDataMap *mapping,
     VkPipelineStageFlags supportedVulkanPipelineStageMask);
 
 // This wraps data and API for vkCmdPipelineBarrier call
@@ -1609,7 +1609,7 @@ class CommandBufferHelperCommon : angle::NonCopyable
 
     void imageReadImpl(Context *context,
                        VkImageAspectFlags aspectFlags,
-                       ImageLayout imageLayout,
+                       ImageUsage imageUsage,
                        BarrierType barrierType,
                        ImageHelper *image);
 
@@ -1618,14 +1618,14 @@ class CommandBufferHelperCommon : angle::NonCopyable
                         uint32_t layerStart,
                         uint32_t layerCount,
                         VkImageAspectFlags aspectFlags,
-                        ImageLayout imageLayout,
+                        ImageUsage imageUsage,
                         BarrierType barrierType,
                         ImageHelper *image);
 
     void updateImageLayoutAndBarrier(Context *context,
                                      ImageHelper *image,
                                      VkImageAspectFlags aspectFlags,
-                                     ImageLayout imageLayout,
+                                     ImageUsage imageUsage,
                                      BarrierType barrierType);
 
     void addCommandDiagnosticsCommon(std::ostringstream *out);
@@ -1700,7 +1700,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
 
     void imageRead(Context *context,
                    VkImageAspectFlags aspectFlags,
-                   ImageLayout imageLayout,
+                   ImageUsage imageUsage,
                    ImageHelper *image);
 
     void imageWrite(Context *context,
@@ -1708,7 +1708,7 @@ class OutsideRenderPassCommandBufferHelper final : public CommandBufferHelperCom
                     uint32_t layerStart,
                     uint32_t layerCount,
                     VkImageAspectFlags aspectFlags,
-                    ImageLayout imageLayout,
+                    ImageUsage imageUsage,
                     ImageHelper *image);
 
     // Update image with this command buffer's queueSerial.
@@ -1933,7 +1933,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
 
     void imageRead(ContextVk *contextVk,
                    VkImageAspectFlags aspectFlags,
-                   ImageLayout imageLayout,
+                   ImageUsage imageUsage,
                    ImageHelper *image);
 
     void imageWrite(ContextVk *contextVk,
@@ -1941,7 +1941,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                     uint32_t layerStart,
                     uint32_t layerCount,
                     VkImageAspectFlags aspectFlags,
-                    ImageLayout imageLayout,
+                    ImageUsage imageUsage,
                     ImageHelper *image);
 
     void colorImagesDraw(gl::LevelIndex level,
@@ -2192,7 +2192,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     // rendering, the barrier is recorded after the pass without needing an outside render pass
     // command buffer.
     ImageHelper *mImageOptimizeForPresent;
-    ImageLayout mImageOptimizeForPresentOriginalLayout;
+    ImageUsage mImageOptimizeForPresentOriginalLayout;
 
     // The list of VkEvents copied from RefCountedEventArray
     EventArray mVkEventArray;
@@ -2310,7 +2310,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                GLint samples,
                                VkImageUsageFlags usage,
                                VkImageCreateFlags additionalCreateFlags,
-                               ImageLayout initialLayout,
+                               ImageUsage initialUsage,
                                const void *externalImageCreateInfo,
                                gl::LevelIndex firstLevel,
                                uint32_t mipLevels,
@@ -2564,8 +2564,8 @@ class ImageHelper final : public Resource, public angle::Subject
         return mImageSerial;
     }
 
-    void setCurrentImageLayout(Renderer *renderer, ImageLayout newLayout);
-    ImageLayout getCurrentImageLayout() const { return mCurrentLayout; }
+    void setCurrentImageUsage(Renderer *renderer, ImageUsage newUsage);
+    ImageUsage getCurrentImageUsage() const { return mCurrentUsage; }
     VkImageLayout getCurrentLayout() const;
     const QueueSerial &getBarrierQueueSerial() const { return mBarrierQueueSerial; }
 
@@ -2768,7 +2768,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     void recordWriteBarrier(Context *context,
                             VkImageAspectFlags aspectMask,
-                            ImageLayout newLayout,
+                            ImageUsage newUsage,
                             gl::LevelIndex levelStart,
                             uint32_t levelCount,
                             uint32_t layerStart,
@@ -2777,7 +2777,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     void recordReadSubresourceBarrier(Context *context,
                                       VkImageAspectFlags aspectMask,
-                                      ImageLayout newLayout,
+                                      ImageUsage newUsage,
                                       gl::LevelIndex levelStart,
                                       uint32_t levelCount,
                                       uint32_t layerStart,
@@ -2785,22 +2785,22 @@ class ImageHelper final : public Resource, public angle::Subject
                                       OutsideRenderPassCommandBufferHelper *commands);
 
     void recordWriteBarrierOneOff(Renderer *renderer,
-                                  ImageLayout newLayout,
+                                  ImageUsage newUsage,
                                   PrimaryCommandBuffer *commandBuffer,
                                   VkSemaphore *acquireNextImageSemaphoreOut)
     {
-        recordBarrierOneOffImpl(renderer, getAspectFlags(), newLayout, mCurrentDeviceQueueIndex,
+        recordBarrierOneOffImpl(renderer, getAspectFlags(), newUsage, mCurrentDeviceQueueIndex,
                                 commandBuffer, acquireNextImageSemaphoreOut);
     }
 
     // This function can be used to prevent issuing redundant layout transition commands.
-    bool isReadBarrierNecessary(Renderer *renderer, ImageLayout newLayout) const;
-    bool isReadSubresourceBarrierNecessary(ImageLayout newLayout,
+    bool isReadBarrierNecessary(Renderer *renderer, ImageUsage newUsage) const;
+    bool isReadSubresourceBarrierNecessary(ImageUsage newUsage,
                                            gl::LevelIndex levelStart,
                                            uint32_t levelCount,
                                            uint32_t layerStart,
                                            uint32_t layerCount) const;
-    bool isWriteBarrierNecessary(ImageLayout newLayout,
+    bool isWriteBarrierNecessary(ImageUsage newUsage,
                                  gl::LevelIndex levelStart,
                                  uint32_t levelCount,
                                  uint32_t layerStart,
@@ -2808,7 +2808,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     void recordReadBarrier(Context *context,
                            VkImageAspectFlags aspectMask,
-                           ImageLayout newLayout,
+                           ImageUsage newUsage,
                            OutsideRenderPassCommandBufferHelper *commands);
 
     bool isQueueFamilyChangeNeccesary(DeviceQueueIndex newDeviceQueueIndex) const
@@ -2818,14 +2818,14 @@ class ImageHelper final : public Resource, public angle::Subject
 
     void changeLayoutAndQueue(Context *context,
                               VkImageAspectFlags aspectMask,
-                              ImageLayout newLayout,
+                              ImageUsage newUsage,
                               DeviceQueueIndex newDeviceQueueIndex,
                               OutsideRenderPassCommandBuffer *commandBuffer);
 
     // Returns true if barrier has been generated
     void updateLayoutAndBarrier(Context *context,
                                 VkImageAspectFlags aspectMask,
-                                ImageLayout newLayout,
+                                ImageUsage newUsage,
                                 BarrierType barrierType,
                                 const QueueSerial &queueSerial,
                                 PipelineBarrierArray *pipelineBarriers,
@@ -2837,13 +2837,13 @@ class ImageHelper final : public Resource, public angle::Subject
     void acquireFromExternal(Context *context,
                              DeviceQueueIndex externalQueueIndex,
                              DeviceQueueIndex newDeviceQueueIndex,
-                             ImageLayout currentLayout,
+                             ImageUsage currentUsage,
                              OutsideRenderPassCommandBuffer *commandBuffer);
 
     // Performs an ownership transfer to an external instance or API.
     void releaseToExternal(Context *context,
                            DeviceQueueIndex externalQueueIndex,
-                           ImageLayout desiredLayout,
+                           ImageUsage desiredUsage,
                            OutsideRenderPassCommandBuffer *commandBuffer);
 
     // Returns true if the image is owned by an external API or instance.
@@ -3173,7 +3173,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     void initImageMemoryBarrierStruct(Renderer *renderer,
                                       VkImageAspectFlags aspectMask,
-                                      ImageLayout newLayout,
+                                      ImageUsage newUsage,
                                       uint32_t newQueueFamilyIndex,
                                       VkImageMemoryBarrier *imageMemoryBarrier) const;
 
@@ -3181,7 +3181,7 @@ class ImageHelper final : public Resource, public angle::Subject
     template <typename CommandBufferT>
     void barrierImpl(Renderer *renderer,
                      VkImageAspectFlags aspectMask,
-                     ImageLayout newLayout,
+                     ImageUsage newUsage,
                      DeviceQueueIndex newDeviceQueueIndex,
                      RefCountedEventCollector *eventCollector,
                      CommandBufferT *commandBuffer,
@@ -3190,7 +3190,7 @@ class ImageHelper final : public Resource, public angle::Subject
     template <typename CommandBufferT>
     void recordBarrierImpl(Context *context,
                            VkImageAspectFlags aspectMask,
-                           ImageLayout newLayout,
+                           ImageUsage newUsage,
                            DeviceQueueIndex newDeviceQueueIndex,
                            RefCountedEventCollector *eventCollector,
                            CommandBufferT *commandBuffer,
@@ -3198,7 +3198,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     void recordBarrierOneOffImpl(Renderer *renderer,
                                  VkImageAspectFlags aspectMask,
-                                 ImageLayout newLayout,
+                                 ImageUsage newUsage,
                                  DeviceQueueIndex newDeviceQueueIndex,
                                  PrimaryCommandBuffer *commandBuffer,
                                  VkSemaphore *acquireNextImageSemaphoreOut);
@@ -3432,10 +3432,10 @@ class ImageHelper final : public Resource, public angle::Subject
     ImageSerial mImageSerial;
 
     // Current state.
-    ImageLayout mCurrentLayout;
+    ImageUsage mCurrentUsage;
     DeviceQueueIndex mCurrentDeviceQueueIndex;
     // For optimizing transition between different shader readonly layouts
-    ImageLayout mLastNonShaderReadOnlyLayout;
+    ImageUsage mLastNonShaderReadOnlyLayout;
     VkPipelineStageFlags mCurrentShaderReadStageMask;
     // Track how it is being used by current open renderpass.
     RenderPassUsageFlags mRenderPassUsageFlags;
@@ -4070,7 +4070,7 @@ struct CommandBufferImageAccess
 {
     ImageHelper *image;
     VkImageAspectFlags aspectFlags;
-    ImageLayout imageLayout;
+    ImageUsage imageUsage;
 };
 struct CommandBufferImageSubresourceAccess
 {
@@ -4119,7 +4119,7 @@ class CommandBufferAccess : angle::NonCopyable
 
     void onImageTransferRead(VkImageAspectFlags aspectFlags, ImageHelper *image)
     {
-        onImageRead(aspectFlags, ImageLayout::TransferSrc, image);
+        onImageRead(aspectFlags, ImageUsage::TransferSrc, image);
     }
     void onImageTransferWrite(gl::LevelIndex levelStart,
                               uint32_t levelCount,
@@ -4129,7 +4129,7 @@ class CommandBufferAccess : angle::NonCopyable
                               ImageHelper *image)
     {
         onImageWrite(levelStart, levelCount, layerStart, layerCount, aspectFlags,
-                     ImageLayout::TransferDst, image);
+                     ImageUsage::TransferDst, image);
     }
     void onImageSelfCopy(gl::LevelIndex readLevelStart,
                          uint32_t readLevelCount,
@@ -4143,9 +4143,9 @@ class CommandBufferAccess : angle::NonCopyable
                          ImageHelper *image)
     {
         onImageReadSubresources(readLevelStart, readLevelCount, readLayerStart, readLayerCount,
-                                aspectFlags, ImageLayout::TransferSrcDst, image);
+                                aspectFlags, ImageUsage::TransferSrcDst, image);
         onImageWrite(writeLevelStart, writeLevelCount, writeLayerStart, writeLayerCount,
-                     aspectFlags, ImageLayout::TransferSrcDst, image);
+                     aspectFlags, ImageUsage::TransferSrcDst, image);
     }
     void onImageDrawMipmapGenerationWrite(gl::LevelIndex levelStart,
                                           uint32_t levelCount,
@@ -4155,11 +4155,11 @@ class CommandBufferAccess : angle::NonCopyable
                                           ImageHelper *image)
     {
         onImageWrite(levelStart, levelCount, layerStart, layerCount, aspectFlags,
-                     ImageLayout::ColorWrite, image);
+                     ImageUsage::ColorWrite, image);
     }
     void onImageComputeShaderRead(VkImageAspectFlags aspectFlags, ImageHelper *image)
     {
-        onImageRead(aspectFlags, ImageLayout::ComputeShaderReadOnly, image);
+        onImageRead(aspectFlags, ImageUsage::ComputeShaderReadOnly, image);
     }
     void onImageComputeMipmapGenerationRead(gl::LevelIndex levelStart,
                                             uint32_t levelCount,
@@ -4169,7 +4169,7 @@ class CommandBufferAccess : angle::NonCopyable
                                             ImageHelper *image)
     {
         onImageReadSubresources(levelStart, levelCount, layerStart, layerCount, aspectFlags,
-                                ImageLayout::ComputeShaderWrite, image);
+                                ImageUsage::ComputeShaderWrite, image);
     }
     void onImageComputeShaderWrite(gl::LevelIndex levelStart,
                                    uint32_t levelCount,
@@ -4179,7 +4179,7 @@ class CommandBufferAccess : angle::NonCopyable
                                    ImageHelper *image)
     {
         onImageWrite(levelStart, levelCount, layerStart, layerCount, aspectFlags,
-                     ImageLayout::ComputeShaderWrite, image);
+                     ImageUsage::ComputeShaderWrite, image);
     }
     void onImageTransferDstAndComputeWrite(gl::LevelIndex levelStart,
                                            uint32_t levelCount,
@@ -4189,7 +4189,7 @@ class CommandBufferAccess : angle::NonCopyable
                                            ImageHelper *image)
     {
         onImageWrite(levelStart, levelCount, layerStart, layerCount, aspectFlags,
-                     ImageLayout::TransferDstAndComputeWrite, image);
+                     ImageUsage::TransferDstAndComputeWrite, image);
     }
     void onExternalAcquireRelease(ImageHelper *image) { onResourceAccess(image); }
     void onQueryAccess(QueryHelper *query) { onResourceAccess(query); }
@@ -4225,13 +4225,13 @@ class CommandBufferAccess : angle::NonCopyable
                        PipelineStage writeStage,
                        BufferHelper *buffer);
 
-    void onImageRead(VkImageAspectFlags aspectFlags, ImageLayout imageLayout, ImageHelper *image);
+    void onImageRead(VkImageAspectFlags aspectFlags, ImageUsage imageUsage, ImageHelper *image);
     void onImageWrite(gl::LevelIndex levelStart,
                       uint32_t levelCount,
                       uint32_t layerStart,
                       uint32_t layerCount,
                       VkImageAspectFlags aspectFlags,
-                      ImageLayout imageLayout,
+                      ImageUsage imageUsage,
                       ImageHelper *image);
 
     void onImageReadSubresources(gl::LevelIndex levelStart,
@@ -4239,7 +4239,7 @@ class CommandBufferAccess : angle::NonCopyable
                                  uint32_t layerStart,
                                  uint32_t layerCount,
                                  VkImageAspectFlags aspectFlags,
-                                 ImageLayout imageLayout,
+                                 ImageUsage imageUsage,
                                  ImageHelper *image);
 
     void onResourceAccess(Resource *resource);
