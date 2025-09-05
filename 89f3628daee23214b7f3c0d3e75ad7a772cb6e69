@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff47939f_82514acc",
+        "filename": "src/image_util/loadimage.cpp",
+        "patchSetId": 47
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T13:36:10Z",
+      "side": 1,
+      "message": "Something still doesn\u0027t add up TBH. If D3D\u0027s BGR565 is the same as GL\u0027s RGB565, then it shouldn\u0027t be infecting the meaning of BGR565 everywhere outside of d3d/.\n\nThat is, I think the right thing to do is to make sure BGR in this file really means GL\u0027s BGR. I.e. `LoadRGB8ToBGR565` should do the right thing, instead of us having a second `LoadRGB8ToBGR565Packed`. Nothing in the Vulkan backend should try to special-case BGR, because it\u0027s not a special format.\n\nThe only place that should need anything special is the D3D backend. Who knows, maybe all it needs is to change D3D\u0027s format mapping to not map GL\u0027s BGR to D3D\u0027s BGR, but instead, map GL\u0027s RGB to D3D\u0027s BGR.\n\nBecause this thing in `load_functions_data.json` is definitely wrong:\n\n```\n  \"GL_RGB565\": {\n    \"R5G6B5_UNORM\" : {\n      ...\n      \"GL_UNSIGNED_SHORT_5_6_5\": \"LoadToNative\u003cGLushort, 1\u003e\",\n      ...\n    },\n    \"B5G6R5_UNORM\": {\n      ...,\n      \"GL_UNSIGNED_SHORT_5_6_5\": \"LoadToNative\u003cGLushort, 1\u003e\"\n```",
+      "revId": "89f3628daee23214b7f3c0d3e75ad7a772cb6e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
