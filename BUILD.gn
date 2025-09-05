@@ -1235,21 +1235,22 @@ config("angle_abseil_config") {
 }
 
 group("angle_abseil") {
+  public_deps = []
   if (angle_enable_abseil) {
     # When build_with_chromium=true we need to include "//third_party/abseil-cpp:absl" while
     # we can be more specific when building standalone non-component ANGLE.
     # Also build the combined target when building Dawn to avoid multiply defined globals.
     if (build_with_chromium || angle_enable_wgpu || is_component_build) {
-      public_deps = [ "$angle_abseil_cpp_dir:absl" ]
+      public_deps += [ "$angle_abseil_cpp_dir:absl" ]
     } else {
-      public_deps = [
+      public_deps += [
         "$angle_abseil_cpp_dir/absl/container:flat_hash_map",
         "$angle_abseil_cpp_dir/absl/container:flat_hash_set",
       ]
     }
-
     public_configs = [ ":angle_abseil_config" ]
   }
+  public_deps += [ "$angle_abseil_cpp_dir/absl/types:span" ]
 }
 
 config("angle_compression_config") {
