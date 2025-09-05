@@ -48,15 +48,14 @@ mod ffi {
 
         #[namespace = "sh"]
         type TIntermBlock = crate::output::legacy::ffi::TIntermBlock;
-    }
-    extern "Rust" {
-        // TODO: doesn't compile, says conflicting type with builder's type.
-        type IR;
-        // TODO: doesn't compile, alias not supported in extern "Rust".
-        //type IR = crate::builder::ffi::IR;
 
+        include!("compiler/translator/ir/src/builder.rs.h");
+        type IR = crate::builder::IR;
+    }
+
+    extern "Rust" {
         unsafe fn generate_ast(
-            ir: Box<IR>,
+            ir: &mut IR,
             compiler: *mut TCompiler,
             options: &CompileOptions,
         ) -> Output;
@@ -64,13 +63,13 @@ mod ffi {
 }
 
 unsafe fn generate_ast(
-    mut ir: Box<IR>,
+    ir: &mut IR,
     compiler: *mut ffi::TCompiler,
     options: &ffi::CompileOptions,
 ) -> ffi::Output {
     // Passes required before AST can be generated:
-    transform::dealias::run(&mut ir);
-    transform::astify::run(&mut ir);
+    transform::dealias::run(ir);
+    transform::astify::run(ir);
 
     let mut ast_gen = output::legacy::Generator::new(compiler, options.is_es1);
     let mut generator = ast::Generator::new(&ir.meta);
