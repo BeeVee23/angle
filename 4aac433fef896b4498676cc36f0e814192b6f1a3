@@ -33,6 +33,24 @@
       "message": "There are test suppressions to clean up as well:\n\n```\nsrc/tests$ git grep \"D3D.*MultisampledRender\"\nangle_end2end_tests_expectations.txt:433462527 WIN D3D11 : MultisampledRenderToTextureES3Test.MixedMultisampleSingleSampledDraw/* \u003d SKIP\nangle_end2end_tests_expectations.txt:40644740 D3D11 : MultisampledRenderToTextureES3Test.MultipleLevelsMultisampleMRTDraw2DColor/* \u003d SKIP\n```\n\nAnd:\n\n```\nsrc/tests/gl_tests$ git grep \"ANGLE_SKIP_TEST_IF.*D3D\" MultisampledRenderToTextureTest.cpp\nMultisampledRenderToTextureTest.cpp:    ANGLE_SKIP_TEST_IF(IsD3D());\nMultisampledRenderToTextureTest.cpp:    ANGLE_SKIP_TEST_IF(IsD3D());\nMultisampledRenderToTextureTest.cpp:    ANGLE_SKIP_TEST_IF(IsD3D11());\nMultisampledRenderToTextureTest.cpp:    ANGLE_SKIP_TEST_IF(IsD3D());\nMultisampledRenderToTextureTest.cpp:    ANGLE_SKIP_TEST_IF(IsD3D());\nMultisampledRenderToTextureTest.cpp:    ANGLE_SKIP_TEST_IF(IsD3D11());\n```",
       "revId": "4aac433fef896b4498676cc36f0e814192b6f1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf47b9b_47e0b53f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2025-09-05T19:48:04Z",
+      "side": 1,
+      "message": "I removed these in my latest patchset.",
+      "parentUuid": "3dbdc568_dc0ea079",
+      "revId": "4aac433fef896b4498676cc36f0e814192b6f1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
