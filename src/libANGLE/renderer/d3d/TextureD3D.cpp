@@ -717,7 +717,7 @@ angle::Result TextureD3D::setBaseLevel(const gl::Context *context, GLuint baseLe
             while (iterator.hasNext())
             {
                 const gl::ImageIndex index    = iterator.next();
-                const GLsizei samples         = getRenderToTextureSamples();
+                const GLsizei samples         = 0;
                 RenderTargetD3D *renderTarget = nullptr;
                 ANGLE_TRY(mTexStorage->findRenderTarget(context, index, samples, &renderTarget));
                 if (renderTarget)
@@ -907,15 +907,6 @@ angle::Result TextureD3D::initializeContents(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-GLsizei TextureD3D::getRenderToTextureSamples()
-{
-    if (mTexStorage)
-    {
-        return mTexStorage->getRenderToTextureSamples();
-    }
-    return 0;
-}
-
 void TextureD3D::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
 {
     onStateChange(message);
@@ -1025,14 +1016,13 @@ angle::Result TextureD3D_2D::setImage(const gl::Context *context,
     // Attempt a fast gpu copy of the pixel data to the surface
     if (mTexStorage)
     {
-        ANGLE_TRY(mTexStorage->releaseMultisampledTexStorageForLevel(index.getLevelIndex()));
     }
     if (isFastUnpackable(unpackBuffer, unpack, internalFormatInfo.sizedInternalFormat) &&
         isLevelComplete(index.getLevelIndex()))
     {
         // Will try to create RT storage if it does not exist
         RenderTargetD3D *destRenderTarget = nullptr;
-        ANGLE_TRY(getRenderTarget(context, index, getRenderToTextureSamples(), &destRenderTarget));
+        ANGLE_TRY(getRenderTarget(context, index, 0, &destRenderTarget));
 
         gl::Box destArea(0, 0, 0, getWidth(index.getLevelIndex()), getHeight(index.getLevelIndex()),
                          1);
@@ -1068,12 +1058,11 @@ angle::Result TextureD3D_2D::setSubImage(const gl::Context *context,
     GLenum mipFormat = getInternalFormat(index.getLevelIndex());
     if (mTexStorage)
     {
-        ANGLE_TRY(mTexStorage->releaseMultisampledTexStorageForLevel(index.getLevelIndex()));
     }
     if (isFastUnpackable(unpackBuffer, unpack, mipFormat) && isLevelComplete(index.getLevelIndex()))
     {
         RenderTargetD3D *renderTarget = nullptr;
-        ANGLE_TRY(getRenderTarget(context, index, getRenderToTextureSamples(), &renderTarget));
+        ANGLE_TRY(getRenderTarget(context, index, 0, &renderTarget));
         ASSERT(!mImageArray[index.getLevelIndex()]->isDirty());
 
         return fastUnpackPixels(context, unpack, unpackBuffer, pixels, area, mipFormat, type,
@@ -2597,7 +2586,7 @@ angle::Result TextureD3D_3D::setImage(const gl::Context *context,
     {
         // Will try to create RT storage if it does not exist
         RenderTargetD3D *destRenderTarget = nullptr;
-        ANGLE_TRY(getRenderTarget(context, index, getRenderToTextureSamples(), &destRenderTarget));
+        ANGLE_TRY(getRenderTarget(context, index, 0, &destRenderTarget));
 
         gl::Box destArea(0, 0, 0, getWidth(index.getLevelIndex()), getHeight(index.getLevelIndex()),
                          getDepth(index.getLevelIndex()));
@@ -2635,7 +2624,7 @@ angle::Result TextureD3D_3D::setSubImage(const gl::Context *context,
     if (isFastUnpackable(unpackBuffer, unpack, mipFormat) && isLevelComplete(index.getLevelIndex()))
     {
         RenderTargetD3D *destRenderTarget = nullptr;
-        ANGLE_TRY(getRenderTarget(context, index, getRenderToTextureSamples(), &destRenderTarget));
+        ANGLE_TRY(getRenderTarget(context, index, 0, &destRenderTarget));
         ASSERT(!mImageArray[index.getLevelIndex()]->isDirty());
 
         return fastUnpackPixels(context, unpack, unpackBuffer, pixels, area, mipFormat, type,
