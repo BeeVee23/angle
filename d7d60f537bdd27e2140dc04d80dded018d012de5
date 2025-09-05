@@ -330,6 +330,24 @@
       "parentUuid": "4cf948ab_62ee4d2c",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64114b4_a4843a47",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T13:46:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91f318cc_73561e67",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
