@@ -572,14 +572,17 @@ void FrameCaptureBinaryData::closeBinaryDataLoader()
     clear();
 }
 
+#if defined(ANGLE_PLATFORM_WINDOWS)
 int FileStreamSeek(FILE *stream, long long offset, int whence)
 {
-#if defined(ANGLE_PLATFORM_WINDOWS)
     return _fseeki64(stream, offset, whence);
-#else
-    return fseeko(stream, offset, whence);
-#endif
 }
+#else
+int FileStreamSeek(FILE *stream, off_t offset, int whence)
+{
+    return fseeko(stream, offset, whence);
+}
+#endif
 
 long long FileStreamTell(FILE *stream)
 {
