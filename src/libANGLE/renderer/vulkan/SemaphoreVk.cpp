@@ -99,8 +99,8 @@ angle::Result SemaphoreVk::wait(gl::Context *context,
         {
             TextureVk *textureVk   = vk::GetImpl(textureBarrier.texture);
             vk::ImageHelper &image = textureVk->getImage();
-            vk::ImageLayout layout =
-                vk::GetImageLayoutFromGLImageLayout(contextVk, textureBarrier.layout);
+            vk::ImageUsage layout =
+                vk::GetImageUsageFromGLImageLayout(contextVk, textureBarrier.layout);
 
             vk::CommandBufferAccess access;
             vk::OutsideRenderPassCommandBuffer *commandBuffer;
@@ -154,15 +154,15 @@ angle::Result SemaphoreVk::signal(gl::Context *context,
         {
             TextureVk *textureVk   = vk::GetImpl(textureBarrier.texture);
             vk::ImageHelper &image = textureVk->getImage();
-            vk::ImageLayout layout =
-                vk::GetImageLayoutFromGLImageLayout(contextVk, textureBarrier.layout);
+            vk::ImageUsage layout =
+                vk::GetImageUsageFromGLImageLayout(contextVk, textureBarrier.layout);
 
             // Don't transition to Undefined layout.  If external wants to transition the image away
             // from Undefined after this operation, it's perfectly fine to keep the layout as is in
             // ANGLE.  Note that vk::ImageHelper doesn't expect transitions to Undefined.
-            if (layout == vk::ImageLayout::Undefined)
+            if (layout == vk::ImageUsage::Undefined)
             {
-                layout = image.getCurrentImageLayout();
+                layout = image.getCurrentImageUsage();
             }
 
             ANGLE_TRY(textureVk->ensureImageInitialized(contextVk, ImageMipLevels::EnabledLevels));
