@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74371bb6_7ba66728",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T23:43:24Z",
+      "side": 1,
+      "message": "It\u0027s awkward either way. `ImageAccess` would have been great, but that\u0027s taken. What if I renamed the current `ImageAccess` to something else (like `ImageFormatRequirement::SampleOnly/Renderable`), and call this one `ImageAccess`?",
+      "parentUuid": "8e4a807a_8907c77b",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "52c144388324b3175ce7d0c1caeac8609e7c18b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d67fcda5_fe302117",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2025-09-05T20:45:57Z",
       "side": 1,
       "message": "Do we want to update the `Layout` in the comments, too?",
+      "revId": "52c144388324b3175ce7d0c1caeac8609e7c18b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74f626a_fa9eed69",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T23:43:24Z",
+      "side": 1,
+      "message": "No, those show Vulkan layout transitions. I\u0027ll remember to update the comment when adding support for UIL though, since we don\u0027t do many layout transitions anymore.",
+      "parentUuid": "d67fcda5_fe302117",
       "revId": "52c144388324b3175ce7d0c1caeac8609e7c18b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
