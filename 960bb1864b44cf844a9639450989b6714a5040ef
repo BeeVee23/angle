@@ -33,6 +33,24 @@
       "message": "Please move to cpp",
       "revId": "960bb1864b44cf844a9639450989b6714a5040ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f02d5a_72dfef71",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-05T19:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8b4993_aa70c5b6",
+      "revId": "960bb1864b44cf844a9639450989b6714a5040ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
