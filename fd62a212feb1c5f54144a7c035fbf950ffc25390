@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd510b69_261486ed",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-05T19:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "387143c5_fc90c6de",
+      "revId": "fd62a212feb1c5f54144a7c035fbf950ffc25390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af75f53e_7eee99c9",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-05T14:01:44Z",
       "side": 1,
       "message": "```suggestion\n    // http://anglebug.com/442950569\n    // feature is currently experimental (i.e. dont default enable even if device supports it)\n    // keep it as an opt-in override instead\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsPhysicalAddressing, false);\n```",
+      "range": {
+        "startLine": 6341,
+        "startChar": 0,
+        "endLine": 6347,
+        "endChar": 6
+      },
+      "revId": "fd62a212feb1c5f54144a7c035fbf950ffc25390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c098191_89e80267",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6347,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-05T19:27:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "af75f53e_7eee99c9",
       "range": {
         "startLine": 6341,
         "startChar": 0,
