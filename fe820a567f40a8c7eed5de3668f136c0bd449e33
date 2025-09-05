@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edacc26a_9842257f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-05T19:31:50Z",
+      "side": 1,
+      "message": "Hi Geoff, Shabi - can one turn on ANGLE features in the angle_end2end_tests harness? I want to dump the translated shader from this new test case. Setting the environment variable ANGLE_SHADER_DUMP_PATH without any other features enabled didn\u0027t do anything. Thanks.",
+      "revId": "fe820a567f40a8c7eed5de3668f136c0bd449e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
