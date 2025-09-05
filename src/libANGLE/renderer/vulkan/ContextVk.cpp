@@ -2290,10 +2290,15 @@ angle::Result ContextVk::switchOutReadOnlyDepthStencilMode(
     vk::ResourceAccess stencilAccess        = GetStencilAccess(
         dsState, mState.getDrawFramebuffer()->getStencilBitCount(), executable, stencilReason);
 
-    if ((HasResourceWriteAccess(depthAccess) &&
-         mDepthStencilAttachmentFlags[vk::RenderPassUsage::DepthReadOnlyAttachment]) ||
-        (HasResourceWriteAccess(stencilAccess) &&
-         mDepthStencilAttachmentFlags[vk::RenderPassUsage::StencilReadOnlyAttachment]))
+    const vk::ImageHelper &depthStencilImage =
+        drawFramebufferVk->getDepthStencilRenderTarget()->getImageForRenderPass();
+    const bool isDepthReadOnlyAttachment =
+        depthStencilImage.hasRenderPassUsageFlag(vk::RenderPassUsage::DepthReadOnlyAttachment);
+    const bool isStencilReadOnlyAttachment =
+        depthStencilImage.hasRenderPassUsageFlag(vk::RenderPassUsage::StencilReadOnlyAttachment);
+
+    if ((HasResourceWriteAccess(depthAccess) && isDepthReadOnlyAttachment) ||
+        (HasResourceWriteAccess(stencilAccess) && isStencilReadOnlyAttachment))
     {
         // We should not in the actual feedback mode
         ASSERT((mDepthStencilAttachmentFlags & vk::kDepthStencilFeedbackModeBits).none());
