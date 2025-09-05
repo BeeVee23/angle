@@ -89,9 +89,9 @@ constexpr gl::ShaderMap<PipelineStage> kPipelineStageShaderMap = {
     {gl::ShaderType::Compute, PipelineStage::ComputeShader},
 };
 
-constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
+constexpr ImageUsageToMemoryBarrierDataMap kImageMemoryBarrierData = {
     {
-        ImageLayout::Undefined,
+        ImageUsage::Undefined,
         ImageMemoryBarrierData{
             "Undefined",
             VK_IMAGE_LAYOUT_UNDEFINED,
@@ -109,7 +109,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ColorWrite,
+        ImageUsage::ColorWrite,
         ImageMemoryBarrierData{
             "ColorWrite",
             VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
@@ -126,7 +126,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ColorWriteAndInput,
+        ImageUsage::ColorWriteAndInput,
         ImageMemoryBarrierData{
             "ColorWriteAndInput",
             VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ_KHR,
@@ -143,7 +143,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::MSRTTEmulationColorUnresolveAndResolve,
+        ImageUsage::MSRTTEmulationColorUnresolveAndResolve,
         ImageMemoryBarrierData{
             "MSRTTEmulationColorUnresolveAndResolve",
             VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
@@ -160,7 +160,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthWriteStencilWrite,
+        ImageUsage::DepthWriteStencilWrite,
         ImageMemoryBarrierData{
             "DepthWriteStencilWrite",
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
@@ -177,7 +177,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthStencilWriteAndInput,
+        ImageUsage::DepthStencilWriteAndInput,
         ImageMemoryBarrierData{
             "DepthStencilWriteAndInput",
             VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ_KHR,
@@ -194,7 +194,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthWriteStencilRead,
+        ImageUsage::DepthWriteStencilRead,
         ImageMemoryBarrierData{
             "DepthWriteStencilRead",
             VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL,
@@ -211,7 +211,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthWriteStencilReadFragmentShaderStencilRead,
+        ImageUsage::DepthWriteStencilReadFragmentShaderStencilRead,
         ImageMemoryBarrierData{
             "DepthWriteStencilReadFragmentShaderStencilRead",
             VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL,
@@ -228,7 +228,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthWriteStencilReadAllShadersStencilRead,
+        ImageUsage::DepthWriteStencilReadAllShadersStencilRead,
         ImageMemoryBarrierData{
             "DepthWriteStencilReadAllShadersStencilRead",
             VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL,
@@ -245,7 +245,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthReadStencilWrite,
+        ImageUsage::DepthReadStencilWrite,
         ImageMemoryBarrierData{
             "DepthReadStencilWrite",
             VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL,
@@ -262,7 +262,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthReadStencilWriteFragmentShaderDepthRead,
+        ImageUsage::DepthReadStencilWriteFragmentShaderDepthRead,
         ImageMemoryBarrierData{
             "DepthReadStencilWriteFragmentShaderDepthRead",
             VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL,
@@ -279,7 +279,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthReadStencilWriteAllShadersDepthRead,
+        ImageUsage::DepthReadStencilWriteAllShadersDepthRead,
         ImageMemoryBarrierData{
             "DepthReadStencilWriteAllShadersDepthRead",
             VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL,
@@ -296,7 +296,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthReadStencilRead,
+        ImageUsage::DepthReadStencilRead,
             ImageMemoryBarrierData{
             "DepthReadStencilRead",
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
@@ -314,7 +314,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
     },
 
     {
-        ImageLayout::DepthReadStencilReadFragmentShaderRead,
+        ImageUsage::DepthReadStencilReadFragmentShaderRead,
             ImageMemoryBarrierData{
             "DepthReadStencilReadFragmentShaderRead",
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
@@ -331,7 +331,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthReadStencilReadAllShadersRead,
+        ImageUsage::DepthReadStencilReadAllShadersRead,
             ImageMemoryBarrierData{
             "DepthReadStencilReadAllShadersRead",
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
@@ -348,7 +348,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ColorWriteFragmentShaderFeedback,
+        ImageUsage::ColorWriteFragmentShaderFeedback,
         ImageMemoryBarrierData{
             "ColorWriteFragmentShaderFeedback",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -365,7 +365,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ColorWriteAllShadersFeedback,
+        ImageUsage::ColorWriteAllShadersFeedback,
         ImageMemoryBarrierData{
             "ColorWriteAllShadersFeedback",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -383,7 +383,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthStencilFragmentShaderFeedback,
+        ImageUsage::DepthStencilFragmentShaderFeedback,
         ImageMemoryBarrierData{
             "DepthStencilFragmentShaderFeedback",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -400,7 +400,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthStencilAllShadersFeedback,
+        ImageUsage::DepthStencilAllShadersFeedback,
         ImageMemoryBarrierData{
             "DepthStencilAllShadersFeedback",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -418,7 +418,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::DepthStencilResolve,
+        ImageUsage::DepthStencilResolve,
         ImageMemoryBarrierData{
             "DepthStencilResolve",
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
@@ -436,7 +436,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::MSRTTEmulationDepthStencilUnresolveAndResolve,
+        ImageUsage::MSRTTEmulationDepthStencilUnresolveAndResolve,
         ImageMemoryBarrierData{
             "MSRTTEmulationDepthStencilUnresolveAndResolve",
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
@@ -454,7 +454,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::Present,
+        ImageUsage::Present,
         ImageMemoryBarrierData{
             "Present",
             VK_IMAGE_LAYOUT_PRESENT_SRC_KHR,
@@ -482,7 +482,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::SharedPresent,
+        ImageUsage::SharedPresent,
         ImageMemoryBarrierData{
             "SharedPresent",
             VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR,
@@ -500,7 +500,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ExternalPreInitialized,
+        ImageUsage::ExternalPreInitialized,
         ImageMemoryBarrierData{
             "ExternalPreInitialized",
             // Binding a VkImage with an initial layout of VK_IMAGE_LAYOUT_UNDEFINED to external
@@ -527,7 +527,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ExternalShadersReadOnly,
+        ImageUsage::ExternalShadersReadOnly,
         ImageMemoryBarrierData{
             "ExternalShadersReadOnly",
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -546,7 +546,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ExternalShadersWrite,
+        ImageUsage::ExternalShadersWrite,
         ImageMemoryBarrierData{
             "ExternalShadersWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -565,7 +565,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ForeignAccess,
+        ImageUsage::ForeignAccess,
         ImageMemoryBarrierData{
             "ForeignAccess",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -587,7 +587,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::TransferSrc,
+        ImageUsage::TransferSrc,
         ImageMemoryBarrierData{
             "TransferSrc",
             VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
@@ -604,7 +604,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::TransferDst,
+        ImageUsage::TransferDst,
         ImageMemoryBarrierData{
             "TransferDst",
             VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
@@ -621,7 +621,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::TransferSrcDst,
+        ImageUsage::TransferSrcDst,
         ImageMemoryBarrierData{
             "TransferSrcDst",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -638,7 +638,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::HostCopy,
+        ImageUsage::HostCopy,
         ImageMemoryBarrierData{
             "HostCopy",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -658,7 +658,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::VertexShaderReadOnly,
+        ImageUsage::VertexShaderReadOnly,
         ImageMemoryBarrierData{
             "VertexShaderReadOnly",
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -675,7 +675,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::VertexShaderWrite,
+        ImageUsage::VertexShaderWrite,
         ImageMemoryBarrierData{
             "VertexShaderWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -692,7 +692,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::PreFragmentShadersReadOnly,
+        ImageUsage::PreFragmentShadersReadOnly,
         ImageMemoryBarrierData{
             "PreFragmentShadersReadOnly",
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -710,7 +710,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::PreFragmentShadersWrite,
+        ImageUsage::PreFragmentShadersWrite,
         ImageMemoryBarrierData{
             "PreFragmentShadersWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -728,7 +728,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::FragmentShadingRateAttachmentReadOnly,
+        ImageUsage::FragmentShadingRateAttachmentReadOnly,
         ImageMemoryBarrierData{
             "FragmentShadingRateAttachmentReadOnly",
             VK_IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR,
@@ -745,7 +745,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::FragmentShaderReadOnly,
+        ImageUsage::FragmentShaderReadOnly,
         ImageMemoryBarrierData{
             "FragmentShaderReadOnly",
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -762,7 +762,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::FragmentShaderWrite,
+        ImageUsage::FragmentShaderWrite,
         ImageMemoryBarrierData{
             "FragmentShaderWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -779,7 +779,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ComputeShaderReadOnly,
+        ImageUsage::ComputeShaderReadOnly,
         ImageMemoryBarrierData{
             "ComputeShaderReadOnly",
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -796,7 +796,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::ComputeShaderWrite,
+        ImageUsage::ComputeShaderWrite,
         ImageMemoryBarrierData{
             "ComputeShaderWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -813,7 +813,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::AllGraphicsShadersReadOnly,
+        ImageUsage::AllGraphicsShadersReadOnly,
         ImageMemoryBarrierData{
             "AllGraphicsShadersReadOnly",
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
@@ -831,7 +831,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::AllGraphicsShadersWrite,
+        ImageUsage::AllGraphicsShadersWrite,
         ImageMemoryBarrierData{
             "AllGraphicsShadersWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -849,7 +849,7 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
         },
     },
     {
-        ImageLayout::TransferDstAndComputeWrite,
+        ImageUsage::TransferDstAndComputeWrite,
         ImageMemoryBarrierData{
             "TransferDstAndComputeWrite",
             VK_IMAGE_LAYOUT_GENERAL,
@@ -869,9 +869,9 @@ constexpr ImageLayoutToMemoryBarrierDataMap kImageMemoryBarrierData = {
 };
 // clang-format on
 
-EventStage GetImageLayoutEventStage(ImageLayout layout)
+EventStage GetImageUsageEventStage(ImageUsage imageUsage)
 {
-    const ImageMemoryBarrierData &barrierData = kImageMemoryBarrierData[layout];
+    const ImageMemoryBarrierData &barrierData = kImageMemoryBarrierData[imageUsage];
     return barrierData.eventStage;
 }
 
@@ -1052,12 +1052,12 @@ VkClearValue GetRobustResourceClearValue(const angle::Format &intendedFormat,
     return clearValue;
 }
 
-bool IsShaderReadOnlyLayout(const ImageMemoryBarrierData &imageLayout)
+bool IsShaderReadOnlyLayout(const ImageMemoryBarrierData &imageUsage)
 {
     // We also use VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL for texture sample from depth
     // texture. See GetImageReadLayout() for detail.
-    return imageLayout.layout == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL ||
-           imageLayout.layout == VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL;
+    return imageUsage.layout == VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL ||
+           imageUsage.layout == VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL;
 }
 
 bool IsAnySubresourceContentDefined(const gl::TexLevelArray<angle::BitSet8<8>> &contentDefined)
@@ -1343,39 +1343,39 @@ class [[nodiscard]] ScopedOverrideYCbCrFilter final
 uint32_t DynamicDescriptorPool::mMaxSetsPerPool           = 16;
 uint32_t DynamicDescriptorPool::mMaxSetsPerPoolMultiplier = 2;
 
-ImageLayout GetImageLayoutFromGLImageLayout(ErrorContext *context, GLenum layout)
+ImageUsage GetImageUsageFromGLImageLayout(ErrorContext *context, GLenum layout)
 {
     switch (layout)
     {
         case GL_NONE:
-            return ImageLayout::Undefined;
+            return ImageUsage::Undefined;
         case GL_LAYOUT_GENERAL_EXT:
-            return ImageLayout::ExternalShadersWrite;
+            return ImageUsage::ExternalShadersWrite;
         case GL_LAYOUT_COLOR_ATTACHMENT_EXT:
-            return ImageLayout::ColorWrite;
+            return ImageUsage::ColorWrite;
         case GL_LAYOUT_DEPTH_STENCIL_ATTACHMENT_EXT:
-            return ImageLayout::DepthWriteStencilWrite;
+            return ImageUsage::DepthWriteStencilWrite;
         case GL_LAYOUT_DEPTH_STENCIL_READ_ONLY_EXT:
-            return ImageLayout::DepthReadStencilRead;
+            return ImageUsage::DepthReadStencilRead;
         case GL_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_EXT:
-            return ImageLayout::DepthReadStencilWrite;
+            return ImageUsage::DepthReadStencilWrite;
         case GL_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_EXT:
-            return ImageLayout::DepthWriteStencilRead;
+            return ImageUsage::DepthWriteStencilRead;
         case GL_LAYOUT_SHADER_READ_ONLY_EXT:
-            return ImageLayout::ExternalShadersReadOnly;
+            return ImageUsage::ExternalShadersReadOnly;
         case GL_LAYOUT_TRANSFER_SRC_EXT:
-            return ImageLayout::TransferSrc;
+            return ImageUsage::TransferSrc;
         case GL_LAYOUT_TRANSFER_DST_EXT:
-            return ImageLayout::TransferDst;
+            return ImageUsage::TransferDst;
         default:
             UNREACHABLE();
-            return vk::ImageLayout::Undefined;
+            return vk::ImageUsage::Undefined;
     }
 }
 
-GLenum ConvertImageLayoutToGLImageLayout(ImageLayout layout)
+GLenum ConvertImageUsageToGLImageLayout(ImageUsage imageUsage)
 {
-    switch (kImageMemoryBarrierData[layout].layout)
+    switch (kImageMemoryBarrierData[imageUsage].layout)
     {
         case VK_IMAGE_LAYOUT_UNDEFINED:
             return GL_NONE;
@@ -1404,9 +1404,9 @@ GLenum ConvertImageLayoutToGLImageLayout(ImageLayout layout)
     return GL_NONE;
 }
 
-VkImageLayout ConvertImageLayoutToVkImageLayout(ImageLayout imageLayout)
+VkImageLayout ConvertImageUsageToVkImageLayout(ImageUsage imageUsage)
 {
-    return kImageMemoryBarrierData[imageLayout].layout;
+    return kImageMemoryBarrierData[imageUsage].layout;
 }
 
 PipelineStageGroup GetPipelineStageGroupFromStageFlags(VkPipelineStageFlags dstStageMask)
@@ -1427,7 +1427,7 @@ PipelineStageGroup GetPipelineStageGroupFromStageFlags(VkPipelineStageFlags dstS
 }
 
 void InitializeImageLayoutAndMemoryBarrierDataMap(
-    ImageLayoutToMemoryBarrierDataMap *map,
+    ImageUsageToMemoryBarrierDataMap *map,
     VkPipelineStageFlags supportedVulkanPipelineStageMask)
 {
     *map = kImageMemoryBarrierData;
@@ -1982,13 +1982,13 @@ void CommandBufferHelperCommon::bufferReadImpl(Context *context,
 
 void CommandBufferHelperCommon::imageReadImpl(Context *context,
                                               VkImageAspectFlags aspectFlags,
-                                              ImageLayout imageLayout,
+                                              ImageUsage imageUsage,
                                               BarrierType barrierType,
                                               ImageHelper *image)
 {
-    if (image->isReadBarrierNecessary(context->getRenderer(), imageLayout))
+    if (image->isReadBarrierNecessary(context->getRenderer(), imageUsage))
     {
-        updateImageLayoutAndBarrier(context, image, aspectFlags, imageLayout, barrierType);
+        updateImageLayoutAndBarrier(context, image, aspectFlags, imageUsage, barrierType);
     }
 }
 
@@ -1997,25 +1997,25 @@ void CommandBufferHelperCommon::imageWriteImpl(Context *context,
                                                uint32_t layerStart,
                                                uint32_t layerCount,
                                                VkImageAspectFlags aspectFlags,
-                                               ImageLayout imageLayout,
+                                               ImageUsage imageUsage,
                                                BarrierType barrierType,
                                                ImageHelper *image)
 {
     image->onWrite(level, 1, layerStart, layerCount, aspectFlags);
-    if (image->isWriteBarrierNecessary(imageLayout, level, 1, layerStart, layerCount))
+    if (image->isWriteBarrierNecessary(imageUsage, level, 1, layerStart, layerCount))
     {
-        updateImageLayoutAndBarrier(context, image, aspectFlags, imageLayout, barrierType);
+        updateImageLayoutAndBarrier(context, image, aspectFlags, imageUsage, barrierType);
     }
 }
 
 void CommandBufferHelperCommon::updateImageLayoutAndBarrier(Context *context,
                                                             ImageHelper *image,
                                                             VkImageAspectFlags aspectFlags,
-                                                            ImageLayout imageLayout,
+                                                            ImageUsage imageUsage,
                                                             BarrierType barrierType)
 {
     VkSemaphore semaphore = VK_NULL_HANDLE;
-    image->updateLayoutAndBarrier(context, aspectFlags, imageLayout, barrierType, mQueueSerial,
+    image->updateLayoutAndBarrier(context, aspectFlags, imageUsage, barrierType, mQueueSerial,
                                   &mPipelineBarriers, &mEventBarriers, &mRefCountedEventCollector,
                                   &semaphore);
     // If image has an ANI semaphore, move it to command buffer so that we can wait for it in
@@ -2117,7 +2117,7 @@ angle::Result OutsideRenderPassCommandBufferHelper::reset(
 
 void OutsideRenderPassCommandBufferHelper::imageRead(Context *context,
                                                      VkImageAspectFlags aspectFlags,
-                                                     ImageLayout imageLayout,
+                                                     ImageUsage imageUsage,
                                                      ImageHelper *image)
 {
     if (image->getResourceUse() >= mQueueSerial)
@@ -2125,11 +2125,11 @@ void OutsideRenderPassCommandBufferHelper::imageRead(Context *context,
         // If image is already used by renderPass, it may already set the event to renderPass's
         // event. In this case we already lost the previous event to wait for, thus use pipeline
         // barrier instead of event
-        imageReadImpl(context, aspectFlags, imageLayout, BarrierType::Pipeline, image);
+        imageReadImpl(context, aspectFlags, imageUsage, BarrierType::Pipeline, image);
     }
     else
     {
-        imageReadImpl(context, aspectFlags, imageLayout, BarrierType::Event, image);
+        imageReadImpl(context, aspectFlags, imageUsage, BarrierType::Event, image);
         // Usually an image can only used by a RenderPassCommands or OutsideRenderPassCommands
         // because the layout will be different, except with image sampled from compute shader. In
         // this case, the renderPassCommands' read will override the outsideRenderPassCommands'
@@ -2142,10 +2142,10 @@ void OutsideRenderPassCommandBufferHelper::imageWrite(Context *context,
                                                       uint32_t layerStart,
                                                       uint32_t layerCount,
                                                       VkImageAspectFlags aspectFlags,
-                                                      ImageLayout imageLayout,
+                                                      ImageUsage imageUsage,
                                                       ImageHelper *image)
 {
-    imageWriteImpl(context, level, layerStart, layerCount, aspectFlags, imageLayout,
+    imageWriteImpl(context, level, layerStart, layerCount, aspectFlags, imageUsage,
                    BarrierType::Event, image);
     retainImageWithEvent(context, image);
 }
@@ -2343,7 +2343,7 @@ RenderPassCommandBufferHelper::RenderPassCommandBufferHelper()
       mDepthStencilAttachmentIndex(kAttachmentIndexInvalid),
       mColorAttachmentsCount(0),
       mImageOptimizeForPresent(nullptr),
-      mImageOptimizeForPresentOriginalLayout(ImageLayout::Undefined)
+      mImageOptimizeForPresentOriginalLayout(ImageUsage::Undefined)
 {}
 
 RenderPassCommandBufferHelper::~RenderPassCommandBufferHelper() {}
@@ -2393,7 +2393,7 @@ angle::Result RenderPassCommandBufferHelper::reset(
     mColorAttachmentsCount                 = PackedAttachmentCount(0);
     mDepthStencilAttachmentIndex           = kAttachmentIndexInvalid;
     mImageOptimizeForPresent               = nullptr;
-    mImageOptimizeForPresentOriginalLayout = ImageLayout::Undefined;
+    mImageOptimizeForPresentOriginalLayout = ImageUsage::Undefined;
 
     // Collect/Reset the command buffers
     for (uint32_t subpass = 0; subpass < getSubpassCommandBufferCount(); ++subpass)
@@ -2414,10 +2414,10 @@ angle::Result RenderPassCommandBufferHelper::reset(
 
 void RenderPassCommandBufferHelper::imageRead(ContextVk *contextVk,
                                               VkImageAspectFlags aspectFlags,
-                                              ImageLayout imageLayout,
+                                              ImageUsage imageUsage,
                                               ImageHelper *image)
 {
-    imageReadImpl(contextVk, aspectFlags, imageLayout, BarrierType::Event, image);
+    imageReadImpl(contextVk, aspectFlags, imageUsage, BarrierType::Event, image);
     // As noted in the header we don't support multiple read layouts for Images.
     // We allow duplicate uses in the RP to accommodate for normal GL sampler usage.
     retainImageWithEvent(contextVk, image);
@@ -2428,10 +2428,10 @@ void RenderPassCommandBufferHelper::imageWrite(ContextVk *contextVk,
                                                uint32_t layerStart,
                                                uint32_t layerCount,
                                                VkImageAspectFlags aspectFlags,
-                                               ImageLayout imageLayout,
+                                               ImageUsage imageUsage,
                                                ImageHelper *image)
 {
-    imageWriteImpl(contextVk, level, layerStart, layerCount, aspectFlags, imageLayout,
+    imageWriteImpl(contextVk, level, layerStart, layerCount, aspectFlags, imageUsage,
                    BarrierType::Event, image);
     retainImageWithEvent(contextVk, image);
 }
@@ -2604,13 +2604,13 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayout(
     ASSERT(image != nullptr);
 
     // Do layout change.
-    ImageLayout imageLayout;
+    ImageUsage imageUsage;
     if (image->usedByCurrentRenderPassAsAttachmentAndSampler(RenderPassUsage::ColorTextureSampler))
     {
         // texture code already picked layout and inserted barrier
-        imageLayout = image->getCurrentImageLayout();
-        ASSERT(imageLayout == ImageLayout::ColorWriteFragmentShaderFeedback ||
-               imageLayout == ImageLayout::ColorWriteAllShadersFeedback);
+        imageUsage = image->getCurrentImageUsage();
+        ASSERT(imageUsage == ImageUsage::ColorWriteFragmentShaderFeedback ||
+               imageUsage == ImageUsage::ColorWriteAllShadersFeedback);
     }
     else
     {
@@ -2620,33 +2620,33 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayout(
         // but that is needed to query whether the attachment is unresolved or not.
         const bool hasUnresolve =
             isResolveImage && mRenderPassDesc.getColorUnresolveAttachmentMask().any();
-        imageLayout = hasUnresolve ? ImageLayout::MSRTTEmulationColorUnresolveAndResolve
-                                   : ImageLayout::ColorWrite;
+        imageUsage = hasUnresolve ? ImageUsage::MSRTTEmulationColorUnresolveAndResolve
+                                  : ImageUsage::ColorWrite;
         if (context->getFeatures().preferDynamicRendering.enabled &&
             mRenderPassDesc.hasColorFramebufferFetch())
         {
             // Note MSRTT emulation is not implemented with dynamic rendering.
-            ASSERT(imageLayout == ImageLayout::ColorWrite);
-            imageLayout = ImageLayout::ColorWriteAndInput;
+            ASSERT(imageUsage == ImageUsage::ColorWrite);
+            imageUsage = ImageUsage::ColorWriteAndInput;
         }
-        else if (image->getCurrentImageLayout() == ImageLayout::SharedPresent)
+        else if (image->getCurrentImageUsage() == ImageUsage::SharedPresent)
         {
-            // Once you transition to ImageLayout::SharedPresent, you never transition out of it.
-            ASSERT(imageLayout == ImageLayout::ColorWrite);
-            imageLayout = ImageLayout::SharedPresent;
+            // Once you transition to ImageUsage::SharedPresent, you never transition out of it.
+            ASSERT(imageUsage == ImageUsage::ColorWrite);
+            imageUsage = ImageUsage::SharedPresent;
         }
 
-        updateImageLayoutAndBarrier(context, image, VK_IMAGE_ASPECT_COLOR_BIT, imageLayout,
+        updateImageLayoutAndBarrier(context, image, VK_IMAGE_ASPECT_COLOR_BIT, imageUsage,
                                     BarrierType::Event);
     }
 
     if (!isResolveImage)
     {
-        mAttachmentOps.setLayouts(packedAttachmentIndex, imageLayout, imageLayout);
+        mAttachmentOps.setLayouts(packedAttachmentIndex, imageUsage, imageUsage);
     }
     else
     {
-        SetBitField(mAttachmentOps[packedAttachmentIndex].finalResolveLayout, imageLayout);
+        SetBitField(mAttachmentOps[packedAttachmentIndex].finalResolveLayout, imageUsage);
     }
 
     // Dynamic rendering does not have implicit layout transitions at render pass boundaries.  This
@@ -2658,30 +2658,29 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayout(
         ASSERT(context->getFeatures().supportsPresentation.enabled);
         ASSERT(packedAttachmentIndex == kAttachmentIndexZero);
         // Shared present mode must not change layout
-        ASSERT(imageLayout != ImageLayout::SharedPresent);
+        ASSERT(imageUsage != ImageUsage::SharedPresent);
 
         // Use finalLayout instead of extra barrier for layout change to present.  For dynamic
         // rendering, this is not possible and is done when the render pass is flushed.  However,
         // because this function is expected to finalize the image layout, we still have to pretend
         // the image is in the present layout already.
-        mImageOptimizeForPresentOriginalLayout = mImageOptimizeForPresent->getCurrentImageLayout();
-        mImageOptimizeForPresent->setCurrentImageLayout(context->getRenderer(),
-                                                        ImageLayout::Present);
+        mImageOptimizeForPresentOriginalLayout = mImageOptimizeForPresent->getCurrentImageUsage();
+        mImageOptimizeForPresent->setCurrentImageUsage(context->getRenderer(), ImageUsage::Present);
 
         if (!context->getFeatures().preferDynamicRendering.enabled)
         {
             if (isResolveImage)
             {
                 SetBitField(mAttachmentOps[packedAttachmentIndex].finalResolveLayout,
-                            mImageOptimizeForPresent->getCurrentImageLayout());
+                            mImageOptimizeForPresent->getCurrentImageUsage());
             }
             else
             {
                 SetBitField(mAttachmentOps[packedAttachmentIndex].finalLayout,
-                            mImageOptimizeForPresent->getCurrentImageLayout());
+                            mImageOptimizeForPresent->getCurrentImageUsage());
             }
             mImageOptimizeForPresent               = nullptr;
-            mImageOptimizeForPresentOriginalLayout = ImageLayout::Undefined;
+            mImageOptimizeForPresentOriginalLayout = ImageUsage::Undefined;
         }
     }
 
@@ -2701,7 +2700,7 @@ void RenderPassCommandBufferHelper::finalizeColorImageLoadStore(
     RenderPassStoreOp storeOp    = static_cast<RenderPassStoreOp>(ops.storeOp);
 
     // This has to be called after layout been finalized
-    ASSERT(ops.initialLayout != static_cast<uint16_t>(ImageLayout::Undefined));
+    ASSERT(ops.initialLayout != static_cast<uint16_t>(ImageUsage::Undefined));
 
     uint32_t currentCmdCount = getRenderPassWriteCommandCount();
     bool isInvalidated       = false;
@@ -2740,7 +2739,7 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout(Context *con
     ImageHelper *depthStencilImage = mDepthAttachment.getImage();
 
     // Do depth stencil layout change.
-    ImageLayout imageLayout;
+    ImageUsage imageUsage;
     bool barrierRequired;
 
     const bool isDepthAttachmentAndSampler =
@@ -2758,57 +2757,57 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayout(Context *con
     if (isDepthAttachmentAndSampler || isStencilAttachmentAndSampler)
     {
         // texture code already picked layout and inserted barrier
-        imageLayout = depthStencilImage->getCurrentImageLayout();
+        imageUsage = depthStencilImage->getCurrentImageUsage();
 
         if ((isDepthAttachmentAndSampler && !isReadOnlyDepth) ||
             (isStencilAttachmentAndSampler && !isReadOnlyStencil))
         {
-            ASSERT(imageLayout == ImageLayout::DepthStencilFragmentShaderFeedback ||
-                   imageLayout == ImageLayout::DepthStencilAllShadersFeedback);
+            ASSERT(imageUsage == ImageUsage::DepthStencilFragmentShaderFeedback ||
+                   imageUsage == ImageUsage::DepthStencilAllShadersFeedback);
             barrierRequired = true;
         }
         else
         {
-            ASSERT(imageLayout == ImageLayout::DepthWriteStencilReadFragmentShaderStencilRead ||
-                   imageLayout == ImageLayout::DepthWriteStencilReadAllShadersStencilRead ||
-                   imageLayout == ImageLayout::DepthReadStencilWriteFragmentShaderDepthRead ||
-                   imageLayout == ImageLayout::DepthReadStencilWriteAllShadersDepthRead ||
-                   imageLayout == ImageLayout::DepthReadStencilReadFragmentShaderRead ||
-                   imageLayout == ImageLayout::DepthReadStencilReadAllShadersRead);
+            ASSERT(imageUsage == ImageUsage::DepthWriteStencilReadFragmentShaderStencilRead ||
+                   imageUsage == ImageUsage::DepthWriteStencilReadAllShadersStencilRead ||
+                   imageUsage == ImageUsage::DepthReadStencilWriteFragmentShaderDepthRead ||
+                   imageUsage == ImageUsage::DepthReadStencilWriteAllShadersDepthRead ||
+                   imageUsage == ImageUsage::DepthReadStencilReadFragmentShaderRead ||
+                   imageUsage == ImageUsage::DepthReadStencilReadAllShadersRead);
             barrierRequired =
-                depthStencilImage->isReadBarrierNecessary(context->getRenderer(), imageLayout);
+                depthStencilImage->isReadBarrierNecessary(context->getRenderer(), imageUsage);
         }
     }
     else
     {
         if (mRenderPassDesc.hasDepthStencilFramebufferFetch())
         {
-            imageLayout = ImageLayout::DepthStencilWriteAndInput;
+            imageUsage = ImageUsage::DepthStencilWriteAndInput;
         }
         else if (isReadOnlyDepth)
         {
-            imageLayout = isReadOnlyStencil ? ImageLayout::DepthReadStencilRead
-                                            : ImageLayout::DepthReadStencilWrite;
+            imageUsage = isReadOnlyStencil ? ImageUsage::DepthReadStencilRead
+                                           : ImageUsage::DepthReadStencilWrite;
         }
         else
         {
-            imageLayout = isReadOnlyStencil ? ImageLayout::DepthWriteStencilRead
-                                            : ImageLayout::DepthWriteStencilWrite;
+            imageUsage = isReadOnlyStencil ? ImageUsage::DepthWriteStencilRead
+                                           : ImageUsage::DepthWriteStencilWrite;
         }
 
         barrierRequired =
             !isReadOnlyDepth || !isReadOnlyStencil ||
-            depthStencilImage->isReadBarrierNecessary(context->getRenderer(), imageLayout);
+            depthStencilImage->isReadBarrierNecessary(context->getRenderer(), imageUsage);
     }
 
-    mAttachmentOps.setLayouts(mDepthStencilAttachmentIndex, imageLayout, imageLayout);
+    mAttachmentOps.setLayouts(mDepthStencilAttachmentIndex, imageUsage, imageUsage);
 
     if (barrierRequired)
     {
         const angle::Format &format = depthStencilImage->getActualFormat();
         ASSERT(format.hasDepthOrStencilBits());
         VkImageAspectFlags aspectFlags = GetDepthStencilAspectFlags(format);
-        updateImageLayoutAndBarrier(context, depthStencilImage, aspectFlags, imageLayout,
+        updateImageLayoutAndBarrier(context, depthStencilImage, aspectFlags, imageUsage,
                                     barrierType);
     }
 }
@@ -2821,14 +2820,14 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(Conte
     ImageHelper *depthStencilResolveImage = mDepthResolveAttachment.getImage();
 
     // When depth/stencil is unresolved, use a layout that includes fragment shader reads.
-    ImageLayout imageLayout     = mRenderPassDesc.hasDepthStencilUnresolveAttachment()
-                                      ? ImageLayout::MSRTTEmulationDepthStencilUnresolveAndResolve
-                                      : ImageLayout::DepthStencilResolve;
+    ImageUsage imageUsage       = mRenderPassDesc.hasDepthStencilUnresolveAttachment()
+                                      ? ImageUsage::MSRTTEmulationDepthStencilUnresolveAndResolve
+                                      : ImageUsage::DepthStencilResolve;
     const angle::Format &format = depthStencilResolveImage->getActualFormat();
     ASSERT(format.hasDepthOrStencilBits());
     VkImageAspectFlags aspectFlags = GetDepthStencilAspectFlags(format);
 
-    updateImageLayoutAndBarrier(context, depthStencilResolveImage, aspectFlags, imageLayout,
+    updateImageLayoutAndBarrier(context, depthStencilResolveImage, aspectFlags, imageUsage,
                                 BarrierType::Event);
 
     // The resolve image can never be read-only.
@@ -2855,11 +2854,11 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilResolveImageLayout(Conte
 void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Context *context)
 {
     ImageHelper *image      = mFragmentShadingRateAtachment.getImage();
-    ImageLayout imageLayout = ImageLayout::FragmentShadingRateAttachmentReadOnly;
+    ImageUsage imageUsage   = ImageUsage::FragmentShadingRateAttachmentReadOnly;
     ASSERT(image && image->valid());
-    if (image->isReadBarrierNecessary(context->getRenderer(), imageLayout))
+    if (image->isReadBarrierNecessary(context->getRenderer(), imageUsage))
     {
-        updateImageLayoutAndBarrier(context, image, VK_IMAGE_ASPECT_COLOR_BIT, imageLayout,
+        updateImageLayoutAndBarrier(context, image, VK_IMAGE_ASPECT_COLOR_BIT, imageUsage,
                                     BarrierType::Event);
     }
     image->resetRenderPassUsageFlags();
@@ -2920,7 +2919,7 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilLoadStore(Context *conte
     RenderPassStoreOp stencilStoreOp = static_cast<RenderPassStoreOp>(dsOps.stencilStoreOp);
 
     // This has to be called after layout been finalized
-    ASSERT(dsOps.initialLayout != static_cast<uint16_t>(ImageLayout::Undefined));
+    ASSERT(dsOps.initialLayout != static_cast<uint16_t>(ImageUsage::Undefined));
 
     uint32_t currentCmdCount         = getRenderPassWriteCommandCount();
     bool isDepthInvalidated          = false;
@@ -3314,16 +3313,16 @@ angle::Result RenderPassCommandBufferHelper::flushToPrimary(Context *context,
         {
             // finalizeColorImageLayout forces layout to Present.  If this is not the case, that
             // code was not run (so mImageOptimizeForPresentOriginalLayout is invalid).
-            ASSERT(mImageOptimizeForPresent->getCurrentImageLayout() == ImageLayout::Present);
+            ASSERT(mImageOptimizeForPresent->getCurrentImageUsage() == ImageUsage::Present);
 
             // Restore the original layout of the image and do the real transition after the render
             // pass ends.
-            mImageOptimizeForPresent->setCurrentImageLayout(renderer,
-                                                            mImageOptimizeForPresentOriginalLayout);
-            mImageOptimizeForPresent->recordWriteBarrierOneOff(renderer, ImageLayout::Present,
+            mImageOptimizeForPresent->setCurrentImageUsage(renderer,
+                                                           mImageOptimizeForPresentOriginalLayout);
+            mImageOptimizeForPresent->recordWriteBarrierOneOff(renderer, ImageUsage::Present,
                                                                &primary, nullptr);
             mImageOptimizeForPresent               = nullptr;
-            mImageOptimizeForPresentOriginalLayout = ImageLayout::Undefined;
+            mImageOptimizeForPresentOriginalLayout = ImageUsage::Undefined;
         }
     }
     else
@@ -6322,11 +6321,11 @@ void ImageHelper::resetCachedProperties()
     mActualFormatID              = angle::FormatID::NONE;
     mSamples                     = 1;
     mImageSerial                 = kInvalidImageSerial;
-    mCurrentLayout               = ImageLayout::Undefined;
+    mCurrentUsage                = ImageUsage::Undefined;
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
-    mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+    mLastNonShaderReadOnlyLayout = ImageUsage::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
     mLayerCount                  = 0;
@@ -6491,7 +6490,7 @@ angle::Result ImageHelper::init(ErrorContext *context,
 {
     return initExternal(context, textureType, extents, format.getIntendedFormatID(),
                         format.getActualRenderableImageFormatID(), samples, usage,
-                        kVkImageCreateFlagsNone, ImageLayout::Undefined, nullptr, firstLevel,
+                        kVkImageCreateFlagsNone, ImageUsage::Undefined, nullptr, firstLevel,
                         mipLevels, layerCount, isRobustResourceInitEnabled, hasProtectedContent,
                         deriveConversionDesc(context, format.getActualRenderableImageFormatID(),
                                              format.getIntendedFormatID()),
@@ -6519,7 +6518,7 @@ angle::Result ImageHelper::initFromCreateInfo(ErrorContext *context,
     ASSERT(requestedCreateInfo.imageType != VK_IMAGE_TYPE_3D || mLayerCount == 1);
     ASSERT(requestedCreateInfo.imageType != VK_IMAGE_TYPE_2D || mExtents.depth == 1);
 
-    mCurrentLayout = ImageLayout::Undefined;
+    mCurrentUsage = ImageUsage::Undefined;
 
     ANGLE_VK_TRY(context, mImage.init(context->getDevice(), requestedCreateInfo));
 
@@ -6546,7 +6545,7 @@ angle::Result ImageHelper::copyToBufferOneOff(ErrorContext *context,
     PrimaryCommandBuffer &commandBuffer = scopedCommandBuffer.get();
 
     VkSemaphore acquireNextImageSemaphore;
-    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageLayout::TransferDst,
+    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageUsage::TransferDst,
                             renderer->getQueueFamilyIndex(), &commandBuffer,
                             &acquireNextImageSemaphore);
     commandBuffer.copyBufferToImage(stagingBuffer->getBuffer().getHandle(), getImage(),
@@ -6577,7 +6576,7 @@ angle::Result ImageHelper::initMSAASwapchain(ErrorContext *context,
                                              bool hasProtectedContent)
 {
     ANGLE_TRY(initExternal(context, textureType, extents, intendedFormatID, actualFormatID, samples,
-                           usage, kVkImageCreateFlagsNone, ImageLayout::Undefined, nullptr,
+                           usage, kVkImageCreateFlagsNone, ImageUsage::Undefined, nullptr,
                            firstLevel, mipLevels, layerCount, isRobustResourceInitEnabled,
                            hasProtectedContent, YcbcrConversionDesc{}, nullptr));
     if (rotatedAspectRatio)
@@ -6596,7 +6595,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
                                         GLint samples,
                                         VkImageUsageFlags usage,
                                         VkImageCreateFlags additionalCreateFlags,
-                                        ImageLayout initialLayout,
+                                        ImageUsage initialUsage,
                                         const void *externalImageCreateInfo,
                                         gl::LevelIndex firstLevel,
                                         uint32_t mipLevels,
@@ -6699,13 +6698,13 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     imageInfo.sharingMode           = VK_SHARING_MODE_EXCLUSIVE;
     imageInfo.queueFamilyIndexCount = 0;
     imageInfo.pQueueFamilyIndices   = nullptr;
-    imageInfo.initialLayout         = ConvertImageLayoutToVkImageLayout(initialLayout);
+    imageInfo.initialLayout         = ConvertImageUsageToVkImageLayout(initialUsage);
 
-    mCurrentLayout               = initialLayout;
+    mCurrentUsage                = initialUsage;
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
-    mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+    mLastNonShaderReadOnlyLayout = ImageUsage::Undefined;
     mCurrentShaderReadStageMask  = 0;
 
     ANGLE_VK_TRY(context, mImage.init(context->getDevice(), imageInfo));
@@ -6721,7 +6720,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 
     // Consider the contents defined for any image that has the PREINITIALIZED layout, or is
     // imported from external.
-    if (initialLayout != ImageLayout::Undefined || externalImageCreateInfo != nullptr)
+    if (initialUsage != ImageUsage::Undefined || externalImageCreateInfo != nullptr)
     {
         setEntireContentDefined();
     }
@@ -7002,7 +7001,7 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
 
     // Queue a DMA copy.
     VkSemaphore acquireNextImageSemaphore;
-    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageLayout::TransferDst,
+    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageUsage::TransferDst,
                             context->getDeviceQueueIndex(), &commandBuffer,
                             &acquireNextImageSemaphore);
     // SwapChain image should not come here
@@ -7408,7 +7407,7 @@ void ImageHelper::destroy(Renderer *renderer)
     mImage.destroy(device);
     mDeviceMemory.destroy(device);
     mVmaAllocation.destroy(renderer->getAllocator());
-    mCurrentLayout        = ImageLayout::Undefined;
+    mCurrentUsage         = ImageUsage::Undefined;
     mImageType            = VK_IMAGE_TYPE_2D;
     mLayerCount           = 0;
     mLevelCount           = 0;
@@ -7444,7 +7443,7 @@ void ImageHelper::init2DWeakReference(ErrorContext *context,
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
     mIsReleasedToExternal    = false;
     mIsForeignImage          = false;
-    mCurrentLayout           = ImageLayout::Undefined;
+    mCurrentUsage            = ImageUsage::Undefined;
     mLayerCount              = 1;
     mLevelCount              = 1;
 
@@ -7506,7 +7505,7 @@ angle::Result ImageHelper::initStaging(ErrorContext *context,
     ASSERT(imageType != VK_IMAGE_TYPE_3D || mLayerCount == 1);
     ASSERT(imageType != VK_IMAGE_TYPE_2D || mExtents.depth == 1);
 
-    mCurrentLayout = ImageLayout::Undefined;
+    mCurrentUsage = ImageUsage::Undefined;
 
     VkImageCreateInfo imageInfo = {};
     imageInfo.sType             = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
@@ -7596,7 +7595,7 @@ angle::Result ImageHelper::initImplicitMultisampledRenderToTexture(
     ANGLE_TRY(initExternal(context, textureType, multisampleImageExtents,
                            resolveImage.getIntendedFormatID(), resolveImage.getActualFormatID(),
                            samples, kMultisampledUsageFlags, kMultisampledCreateFlags,
-                           ImageLayout::Undefined, nullptr, resolveImage.getFirstAllocatedLevel(),
+                           ImageUsage::Undefined, nullptr, resolveImage.getFirstAllocatedLevel(),
                            kLevelCount, resolveImage.getLayerCount(), isRobustResourceInitEnabled,
                            hasProtectedContent, YcbcrConversionDesc{}, nullptr));
 
@@ -7639,7 +7638,7 @@ angle::Result ImageHelper::initRgbDrawImageForYuvResolve(ErrorContext *context,
     const VkImageCreateFlags createFlags = hasProtectedContent ? VK_IMAGE_CREATE_PROTECTED_BIT : 0;
 
     ANGLE_TRY(initExternal(context, gl::TextureType::_2D, resolveImage.getExtents(), formatID,
-                           formatID, 1, usageFlags, createFlags, ImageLayout::Undefined, nullptr,
+                           formatID, 1, usageFlags, createFlags, ImageUsage::Undefined, nullptr,
                            resolveImage.getFirstAllocatedLevel(), resolveImage.getLevelCount(),
                            resolveImage.getLayerCount(), isRobustResourceInitEnabled,
                            hasProtectedContent, YcbcrConversionDesc{}, nullptr));
@@ -7667,29 +7666,29 @@ bool ImageHelper::isCombinedDepthStencilFormat() const
     return (getAspectFlags() & kDepthStencilAspects) == kDepthStencilAspects;
 }
 
-void ImageHelper::setCurrentImageLayout(Renderer *renderer, ImageLayout newLayout)
+void ImageHelper::setCurrentImageUsage(Renderer *renderer, ImageUsage newUsage)
 {
-    // Once you transition to ImageLayout::SharedPresent, you never transition out of it.
-    if (mCurrentLayout == ImageLayout::SharedPresent)
+    // Once you transition to ImageUsage::SharedPresent, you never transition out of it.
+    if (mCurrentUsage == ImageUsage::SharedPresent)
     {
         return;
     }
 
     const ImageMemoryBarrierData &transitionFrom =
-        renderer->getImageMemoryBarrierData(mCurrentLayout);
-    const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newLayout);
+        renderer->getImageMemoryBarrierData(mCurrentUsage);
+    const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newUsage);
     mLastNonShaderReadOnlyLayout =
-        !IsShaderReadOnlyLayout(transitionFrom) ? mCurrentLayout : mLastNonShaderReadOnlyLayout;
+        !IsShaderReadOnlyLayout(transitionFrom) ? mCurrentUsage : mLastNonShaderReadOnlyLayout;
     // Force the use of BarrierType::Pipeline in the next barrierImpl call
     mLastNonShaderReadOnlyEvent.release(renderer);
     mCurrentShaderReadStageMask =
         IsShaderReadOnlyLayout(transitionTo) ? transitionTo.dstStageMask : 0;
-    mCurrentLayout = newLayout;
+    mCurrentUsage = newUsage;
 }
 
 VkImageLayout ImageHelper::getCurrentLayout() const
 {
-    return ConvertImageLayoutToVkImageLayout(mCurrentLayout);
+    return ConvertImageUsageToVkImageLayout(mCurrentUsage);
 }
 
 gl::Extents ImageHelper::getLevelExtents(LevelIndex levelVk) const
@@ -7767,10 +7766,10 @@ bool ImageHelper::usedByCurrentRenderPassAsAttachmentAndSampler(
            mRenderPassUsageFlags[textureSamplerUsage];
 }
 
-bool ImageHelper::isReadBarrierNecessary(Renderer *renderer, ImageLayout newLayout) const
+bool ImageHelper::isReadBarrierNecessary(Renderer *renderer, ImageUsage newUsage) const
 {
     // If transitioning to a different layout, we need always need a barrier.
-    if (mCurrentLayout != newLayout)
+    if (mCurrentUsage != newUsage)
     {
         return true;
     }
@@ -7780,11 +7779,11 @@ bool ImageHelper::isReadBarrierNecessary(Renderer *renderer, ImageLayout newLayo
     // RAW (read-after-write) hazards always require a memory barrier.  This can only happen if the
     // layout (same as new layout) is writable which in turn is only possible if the image is
     // simultaneously bound for shader write (i.e. the layout is GENERAL or SHARED_PRESENT).
-    const ImageMemoryBarrierData &layoutData = renderer->getImageMemoryBarrierData(mCurrentLayout);
+    const ImageMemoryBarrierData &layoutData = renderer->getImageMemoryBarrierData(mCurrentUsage);
     return HasResourceWriteAccess(layoutData.type);
 }
 
-bool ImageHelper::isReadSubresourceBarrierNecessary(ImageLayout newLayout,
+bool ImageHelper::isReadSubresourceBarrierNecessary(ImageUsage newUsage,
                                                     gl::LevelIndex levelStart,
                                                     uint32_t levelCount,
                                                     uint32_t layerStart,
@@ -7793,7 +7792,7 @@ bool ImageHelper::isReadSubresourceBarrierNecessary(ImageLayout newLayout,
     // In case an image has both read and write permissions, the written subresources since the last
     // barrier should be checked to avoid RAW and WAR hazards. However, if a layout change is
     // necessary regardless, there is no need to check the written subresources.
-    if (mCurrentLayout != newLayout)
+    if (mCurrentUsage != newUsage)
     {
         return true;
     }
@@ -7811,14 +7810,14 @@ bool ImageHelper::isReadSubresourceBarrierNecessary(ImageLayout newLayout,
     return false;
 }
 
-bool ImageHelper::isWriteBarrierNecessary(ImageLayout newLayout,
+bool ImageHelper::isWriteBarrierNecessary(ImageUsage newUsage,
                                           gl::LevelIndex levelStart,
                                           uint32_t levelCount,
                                           uint32_t layerStart,
                                           uint32_t layerCount) const
 {
     // If transitioning to a different layout, we need always need a barrier.
-    if (mCurrentLayout != newLayout)
+    if (mCurrentUsage != newUsage)
     {
         return true;
     }
@@ -7845,7 +7844,7 @@ bool ImageHelper::isWriteBarrierNecessary(ImageLayout newLayout,
 
 void ImageHelper::changeLayoutAndQueue(Context *context,
                                        VkImageAspectFlags aspectMask,
-                                       ImageLayout newLayout,
+                                       ImageUsage newUsage,
                                        DeviceQueueIndex newDeviceQueueIndex,
                                        OutsideRenderPassCommandBuffer *commandBuffer)
 {
@@ -7855,7 +7854,7 @@ void ImageHelper::changeLayoutAndQueue(Context *context,
     VkSemaphore acquireNextImageSemaphore;
     // recordBarrierImpl should detect there is queue switch and fall back to pipelineBarrier
     // properly.
-    recordBarrierImpl(context, aspectMask, newLayout, newDeviceQueueIndex, nullptr, commandBuffer,
+    recordBarrierImpl(context, aspectMask, newUsage, newDeviceQueueIndex, nullptr, commandBuffer,
                       &acquireNextImageSemaphore);
     // SwapChain image should not get here.
     ASSERT(acquireNextImageSemaphore == VK_NULL_HANDLE);
@@ -7864,30 +7863,30 @@ void ImageHelper::changeLayoutAndQueue(Context *context,
 void ImageHelper::acquireFromExternal(Context *context,
                                       DeviceQueueIndex externalQueueIndex,
                                       DeviceQueueIndex newDeviceQueueIndex,
-                                      ImageLayout currentLayout,
+                                      ImageUsage currentUsage,
                                       OutsideRenderPassCommandBuffer *commandBuffer)
 {
     // The image must be newly allocated or have been released to the external
     // queue. If this is not the case, it's an application bug, so ASSERT might
     // eventually need to change to a warning.
-    ASSERT(mCurrentLayout == ImageLayout::ExternalPreInitialized ||
+    ASSERT(mCurrentUsage == ImageUsage::ExternalPreInitialized ||
            mCurrentDeviceQueueIndex.familyIndex() == externalQueueIndex.familyIndex());
 
-    mCurrentLayout           = currentLayout;
+    mCurrentUsage            = currentUsage;
     mCurrentDeviceQueueIndex = externalQueueIndex;
     mIsReleasedToExternal    = false;
 
     // Only change the layout and queue if the layout is anything by Undefined.  If it is undefined,
     // leave it to transition out as the image is used later.
-    if (currentLayout != ImageLayout::Undefined)
+    if (currentUsage != ImageUsage::Undefined)
     {
-        changeLayoutAndQueue(context, getAspectFlags(), mCurrentLayout, newDeviceQueueIndex,
+        changeLayoutAndQueue(context, getAspectFlags(), mCurrentUsage, newDeviceQueueIndex,
                              commandBuffer);
     }
 
     // It is unknown how the external has modified the image, so assume every subresource has
     // defined content.  That is unless the layout is Undefined.
-    if (currentLayout == ImageLayout::Undefined)
+    if (currentUsage == ImageUsage::Undefined)
     {
         setEntireContentUndefined();
     }
@@ -7899,7 +7898,7 @@ void ImageHelper::acquireFromExternal(Context *context,
 
 void ImageHelper::releaseToExternal(Context *context,
                                     DeviceQueueIndex externalQueueIndex,
-                                    ImageLayout desiredLayout,
+                                    ImageUsage desiredUsage,
                                     OutsideRenderPassCommandBuffer *commandBuffer)
 {
     ASSERT(!mIsReleasedToExternal);
@@ -7907,9 +7906,9 @@ void ImageHelper::releaseToExternal(Context *context,
     // A layout change is unnecessary if the image that was previously acquired was never used by
     // GL!
     if (mCurrentDeviceQueueIndex.familyIndex() != externalQueueIndex.familyIndex() ||
-        mCurrentLayout != desiredLayout)
+        mCurrentUsage != desiredUsage)
     {
-        changeLayoutAndQueue(context, getAspectFlags(), desiredLayout, externalQueueIndex,
+        changeLayoutAndQueue(context, getAspectFlags(), desiredUsage, externalQueueIndex,
                              commandBuffer);
     }
 
@@ -7920,7 +7919,7 @@ VkImageMemoryBarrier ImageHelper::releaseToForeign(Renderer *renderer)
 {
     ASSERT(mIsForeignImage);
 
-    const ImageMemoryBarrierData barrierData = renderer->getImageMemoryBarrierData(mCurrentLayout);
+    const ImageMemoryBarrierData barrierData = renderer->getImageMemoryBarrierData(mCurrentUsage);
 
     VkImageMemoryBarrier barrier        = {};
     barrier.sType                       = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
@@ -7935,9 +7934,9 @@ VkImageMemoryBarrier ImageHelper::releaseToForeign(Renderer *renderer)
     barrier.subresourceRange.levelCount = mLevelCount;
     barrier.subresourceRange.layerCount = mLayerCount;
 
-    mCurrentLayout               = ImageLayout::ForeignAccess;
+    mCurrentUsage                = ImageUsage::ForeignAccess;
     mCurrentDeviceQueueIndex     = kForeignDeviceQueueIndex;
-    mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+    mLastNonShaderReadOnlyLayout = ImageUsage::Undefined;
     mCurrentShaderReadStageMask  = 0;
 
     return barrier;
@@ -7956,7 +7955,7 @@ gl::LevelIndex ImageHelper::toGLLevel(LevelIndex levelIndexVk) const
 ANGLE_INLINE void ImageHelper::initImageMemoryBarrierStruct(
     Renderer *renderer,
     VkImageAspectFlags aspectMask,
-    ImageLayout newLayout,
+    ImageUsage newUsage,
     uint32_t newQueueFamilyIndex,
     VkImageMemoryBarrier *imageMemoryBarrier) const
 {
@@ -7964,14 +7963,14 @@ ANGLE_INLINE void ImageHelper::initImageMemoryBarrierStruct(
     ASSERT(newQueueFamilyIndex != QueueFamily::kInvalidIndex);
 
     const ImageMemoryBarrierData &transitionFrom =
-        renderer->getImageMemoryBarrierData(mCurrentLayout);
-    const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newLayout);
+        renderer->getImageMemoryBarrierData(mCurrentUsage);
+    const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newUsage);
 
     imageMemoryBarrier->sType         = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
     imageMemoryBarrier->srcAccessMask = transitionFrom.srcAccessMask;
     imageMemoryBarrier->dstAccessMask = transitionTo.dstAccessMask;
-    imageMemoryBarrier->oldLayout           = ConvertImageLayoutToVkImageLayout(mCurrentLayout);
-    imageMemoryBarrier->newLayout           = ConvertImageLayoutToVkImageLayout(newLayout);
+    imageMemoryBarrier->oldLayout           = ConvertImageUsageToVkImageLayout(mCurrentUsage);
+    imageMemoryBarrier->newLayout           = ConvertImageUsageToVkImageLayout(newUsage);
     imageMemoryBarrier->srcQueueFamilyIndex = mCurrentDeviceQueueIndex.familyIndex();
     imageMemoryBarrier->dstQueueFamilyIndex = newQueueFamilyIndex;
     imageMemoryBarrier->image               = mImage.getHandle();
@@ -7988,7 +7987,7 @@ ANGLE_INLINE void ImageHelper::initImageMemoryBarrierStruct(
 template <typename CommandBufferT>
 void ImageHelper::barrierImpl(Renderer *renderer,
                               VkImageAspectFlags aspectMask,
-                              ImageLayout newLayout,
+                              ImageUsage newUsage,
                               DeviceQueueIndex newDeviceQueueIndex,
                               RefCountedEventCollector *eventCollector,
                               CommandBufferT *commandBuffer,
@@ -8001,10 +8000,10 @@ void ImageHelper::barrierImpl(Renderer *renderer,
         *acquireNextImageSemaphoreOut = mAcquireNextImageSemaphore.release();
     }
 
-    if (mCurrentLayout == ImageLayout::SharedPresent)
+    if (mCurrentUsage == ImageUsage::SharedPresent)
     {
         const ImageMemoryBarrierData &transition =
-            renderer->getImageMemoryBarrierData(mCurrentLayout);
+            renderer->getImageMemoryBarrierData(mCurrentUsage);
         VkMemoryBarrier memoryBarrier = {};
         memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
         memoryBarrier.srcAccessMask   = transition.srcAccessMask;
@@ -8016,14 +8015,14 @@ void ImageHelper::barrierImpl(Renderer *renderer,
     }
 
     // Make sure we never transition out of SharedPresent
-    ASSERT(mCurrentLayout != ImageLayout::SharedPresent || newLayout == ImageLayout::SharedPresent);
+    ASSERT(mCurrentUsage != ImageUsage::SharedPresent || newUsage == ImageUsage::SharedPresent);
 
     const ImageMemoryBarrierData &transitionFrom =
-        renderer->getImageMemoryBarrierData(mCurrentLayout);
-    const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newLayout);
+        renderer->getImageMemoryBarrierData(mCurrentUsage);
+    const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newUsage);
 
     VkImageMemoryBarrier imageMemoryBarrier = {};
-    initImageMemoryBarrierStruct(renderer, aspectMask, newLayout, newDeviceQueueIndex.familyIndex(),
+    initImageMemoryBarrierStruct(renderer, aspectMask, newUsage, newDeviceQueueIndex.familyIndex(),
                                  &imageMemoryBarrier);
 
     VkPipelineStageFlags dstStageMask = transitionTo.dstStageMask;
@@ -8057,12 +8056,12 @@ void ImageHelper::barrierImpl(Renderer *renderer,
         {
             srcStageMask |= mCurrentShaderReadStageMask;
             mCurrentShaderReadStageMask  = 0;
-            mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+            mLastNonShaderReadOnlyLayout = ImageUsage::Undefined;
         }
         commandBuffer->imageBarrier(srcStageMask, dstStageMask, imageMemoryBarrier);
     }
 
-    mCurrentLayout           = newLayout;
+    mCurrentUsage            = newUsage;
     mCurrentDeviceQueueIndex = newDeviceQueueIndex;
     resetSubresourcesWrittenSinceBarrier();
 }
@@ -8070,7 +8069,7 @@ void ImageHelper::barrierImpl(Renderer *renderer,
 template <typename CommandBufferT>
 void ImageHelper::recordBarrierImpl(Context *context,
                                     VkImageAspectFlags aspectMask,
-                                    ImageLayout newLayout,
+                                    ImageUsage newUsage,
                                     DeviceQueueIndex newDeviceQueueIndex,
                                     RefCountedEventCollector *eventCollector,
                                     CommandBufferT *commandBuffer,
@@ -8080,7 +8079,7 @@ void ImageHelper::recordBarrierImpl(Context *context,
     // mCurrentEvent must be invalid if useVkEventForImageBarrieris disabled.
     ASSERT(renderer->getFeatures().useVkEventForImageBarrier.enabled || !mCurrentEvent.valid());
 
-    if (mCurrentLayout == ImageLayout::SharedPresent)
+    if (mCurrentUsage == ImageUsage::SharedPresent)
     {
         // For now we always use pipelineBarrier for singlebuffer mode. We could use event here in
         // future.
@@ -8094,7 +8093,7 @@ void ImageHelper::recordBarrierImpl(Context *context,
         context->onForeignImageUse(this);
     }
 
-    barrierImpl(renderer, aspectMask, newLayout, newDeviceQueueIndex, eventCollector, commandBuffer,
+    barrierImpl(renderer, aspectMask, newUsage, newDeviceQueueIndex, eventCollector, commandBuffer,
                 acquireNextImageSemaphoreOut);
 
     // We must release the event so that new event will be created and added. If we did not add new
@@ -8106,7 +8105,7 @@ void ImageHelper::recordBarrierImpl(Context *context,
 
 void ImageHelper::recordBarrierOneOffImpl(Renderer *renderer,
                                           VkImageAspectFlags aspectMask,
-                                          ImageLayout newLayout,
+                                          ImageUsage newUsage,
                                           DeviceQueueIndex newDeviceQueueIndex,
                                           PrimaryCommandBuffer *commandBuffer,
                                           VkSemaphore *acquireNextImageSemaphoreOut)
@@ -8115,7 +8114,7 @@ void ImageHelper::recordBarrierOneOffImpl(Renderer *renderer,
     mCurrentEvent.release(renderer);
     ASSERT(mCurrentDeviceQueueIndex != kForeignDeviceQueueIndex);
 
-    barrierImpl(renderer, aspectMask, newLayout, newDeviceQueueIndex, nullptr, commandBuffer,
+    barrierImpl(renderer, aspectMask, newUsage, newDeviceQueueIndex, nullptr, commandBuffer,
                 acquireNextImageSemaphoreOut);
 }
 
@@ -8149,18 +8148,18 @@ void ImageHelper::resetSubresourcesWrittenSinceBarrier()
 
 void ImageHelper::recordWriteBarrier(Context *context,
                                      VkImageAspectFlags aspectMask,
-                                     ImageLayout newLayout,
+                                     ImageUsage newUsage,
                                      gl::LevelIndex levelStart,
                                      uint32_t levelCount,
                                      uint32_t layerStart,
                                      uint32_t layerCount,
                                      OutsideRenderPassCommandBufferHelper *commands)
 {
-    if (isWriteBarrierNecessary(newLayout, levelStart, levelCount, layerStart, layerCount))
+    if (isWriteBarrierNecessary(newUsage, levelStart, levelCount, layerStart, layerCount))
     {
         ASSERT(!mCurrentEvent.valid() || !commands->hasSetEventPendingFlush(mCurrentEvent));
         VkSemaphore acquireNextImageSemaphore;
-        recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
+        recordBarrierImpl(context, aspectMask, newUsage, context->getDeviceQueueIndex(),
                           commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
                           &acquireNextImageSemaphore);
 
@@ -8175,7 +8174,7 @@ void ImageHelper::recordWriteBarrier(Context *context,
 
 void ImageHelper::recordReadSubresourceBarrier(Context *context,
                                                VkImageAspectFlags aspectMask,
-                                               ImageLayout newLayout,
+                                               ImageUsage newUsage,
                                                gl::LevelIndex levelStart,
                                                uint32_t levelCount,
                                                uint32_t layerStart,
@@ -8184,12 +8183,11 @@ void ImageHelper::recordReadSubresourceBarrier(Context *context,
 {
     // This barrier is used for an image with both read/write permissions, including during mipmap
     // generation and self-copy.
-    if (isReadSubresourceBarrierNecessary(newLayout, levelStart, levelCount, layerStart,
-                                          layerCount))
+    if (isReadSubresourceBarrierNecessary(newUsage, levelStart, levelCount, layerStart, layerCount))
     {
         ASSERT(!mCurrentEvent.valid() || !commands->hasSetEventPendingFlush(mCurrentEvent));
         VkSemaphore acquireNextImageSemaphore;
-        recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
+        recordBarrierImpl(context, aspectMask, newUsage, context->getDeviceQueueIndex(),
                           commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
                           &acquireNextImageSemaphore);
 
@@ -8205,17 +8203,17 @@ void ImageHelper::recordReadSubresourceBarrier(Context *context,
 
 void ImageHelper::recordReadBarrier(Context *context,
                                     VkImageAspectFlags aspectMask,
-                                    ImageLayout newLayout,
+                                    ImageUsage newUsage,
                                     OutsideRenderPassCommandBufferHelper *commands)
 {
-    if (!isReadBarrierNecessary(context->getRenderer(), newLayout))
+    if (!isReadBarrierNecessary(context->getRenderer(), newUsage))
     {
         return;
     }
 
     ASSERT(!mCurrentEvent.valid() || !commands->hasSetEventPendingFlush(mCurrentEvent));
     VkSemaphore acquireNextImageSemaphore;
-    recordBarrierImpl(context, aspectMask, newLayout, context->getDeviceQueueIndex(),
+    recordBarrierImpl(context, aspectMask, newUsage, context->getDeviceQueueIndex(),
                       commands->getRefCountedEventCollector(), &commands->getCommandBuffer(),
                       &acquireNextImageSemaphore);
 
@@ -8227,7 +8225,7 @@ void ImageHelper::recordReadBarrier(Context *context,
 
 void ImageHelper::updateLayoutAndBarrier(Context *context,
                                          VkImageAspectFlags aspectMask,
-                                         ImageLayout newLayout,
+                                         ImageUsage newUsage,
                                          BarrierType barrierType,
                                          const QueueSerial &queueSerial,
                                          PipelineBarrierArray *pipelineBarriers,
@@ -8240,7 +8238,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
     ASSERT(!mBarrierQueueSerial.valid() ||
            mBarrierQueueSerial.getIndex() != queueSerial.getIndex() ||
            mBarrierQueueSerial.getSerial() <= queueSerial.getSerial());
-    ASSERT(renderer->getImageMemoryBarrierData(newLayout).barrierIndex !=
+    ASSERT(renderer->getImageMemoryBarrierData(newUsage).barrierIndex !=
            PipelineStage::InvalidEnum);
     // mCurrentEvent must be invalid if useVkEventForImageBarrieris disabled.
     ASSERT(renderer->getFeatures().useVkEventForImageBarrier.enabled || !mCurrentEvent.valid());
@@ -8261,13 +8259,13 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         barrierType = BarrierType::Pipeline;
     }
 
-    // Once you transition to ImageLayout::SharedPresent, you never transition out of it.
-    if (mCurrentLayout == ImageLayout::SharedPresent)
+    // Once you transition to ImageUsage::SharedPresent, you never transition out of it.
+    if (mCurrentUsage == ImageUsage::SharedPresent)
     {
-        newLayout = ImageLayout::SharedPresent;
+        newUsage = ImageUsage::SharedPresent;
     }
 
-    if (newLayout == mCurrentLayout && !hasQueueChange)
+    if (newUsage == mCurrentUsage && !hasQueueChange)
     {
         if (mBarrierQueueSerial == queueSerial)
         {
@@ -8279,7 +8277,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         }
 
         const ImageMemoryBarrierData &layoutData =
-            renderer->getImageMemoryBarrierData(mCurrentLayout);
+            renderer->getImageMemoryBarrierData(mCurrentUsage);
         // RAR is not a hazard and doesn't require a barrier, especially as the image layout hasn't
         // changed.  The following asserts that such a barrier is not attempted.
         ASSERT(HasResourceWriteAccess(layoutData.type));
@@ -8307,8 +8305,8 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
     else
     {
         const ImageMemoryBarrierData &transitionFrom =
-            renderer->getImageMemoryBarrierData(mCurrentLayout);
-        const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newLayout);
+            renderer->getImageMemoryBarrierData(mCurrentUsage);
+        const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newUsage);
         VkPipelineStageFlags srcStageMask          = transitionFrom.srcStageMask;
         VkPipelineStageFlags dstStageMask          = transitionTo.dstStageMask;
 
@@ -8329,7 +8327,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
 
             ASSERT(!mLastNonShaderReadOnlyEvent.valid() ||
                    mLastNonShaderReadOnlyEvent.getEventStage() ==
-                       GetImageLayoutEventStage(mLastNonShaderReadOnlyLayout));
+                       GetImageUsageEventStage(mLastNonShaderReadOnlyLayout));
             if (!mLastNonShaderReadOnlyEvent.valid())
             {
                 barrierType = BarrierType::Pipeline;
@@ -8367,7 +8365,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         else
         {
             VkImageMemoryBarrier imageMemoryBarrier = {};
-            initImageMemoryBarrierStruct(renderer, aspectMask, newLayout,
+            initImageMemoryBarrierStruct(renderer, aspectMask, newUsage,
                                          context->getDeviceQueueIndex().familyIndex(),
                                          &imageMemoryBarrier);
 
@@ -8400,9 +8398,9 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                 {
                     // mCurrentShaderReadStageMask has more bits than srcStageMask. This means it
                     // has been used by more than one shader stage in the same render pass. These
-                    // two usages are tracked by two different ImageLayout, even though underline
+                    // two usages are tracked by two different ImageUsage, even though underline
                     // VkImageLayout is the same. This means two different RefCountedEvents since
-                    // each RefCountedEvent is associated with one ImageLayout. When we transit out
+                    // each RefCountedEvent is associated with one ImageUsage. When we transit out
                     // of this layout, we must wait for all reads to finish. But Right now
                     // ImageHelper only keep track of the last read. To workaround this problem we
                     // use pipelineBarrier in this case.
@@ -8410,7 +8408,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                     srcStageMask |= mCurrentShaderReadStageMask;
                 }
                 mCurrentShaderReadStageMask  = 0;
-                mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+                mLastNonShaderReadOnlyLayout = ImageUsage::Undefined;
                 if (mLastNonShaderReadOnlyEvent.valid())
                 {
                     mLastNonShaderReadOnlyEvent.release(context);
@@ -8423,7 +8421,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
             if (isShaderReadOnly)
             {
                 mLastNonShaderReadOnlyEvent.release(context);
-                mLastNonShaderReadOnlyLayout = mCurrentLayout;
+                mLastNonShaderReadOnlyLayout = mCurrentUsage;
                 mCurrentShaderReadStageMask  = dstStageMask;
             }
 
@@ -8446,7 +8444,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
 
             mBarrierQueueSerial = queueSerial;
         }
-        mCurrentLayout = newLayout;
+        mCurrentUsage = newUsage;
     }
 
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
@@ -8483,7 +8481,7 @@ void ImageHelper::setCurrentRefCountedEvent(Context *context,
     // Create the event if we have not yet so. Otherwise just use the already created event. This
     // means all images used in the same render pass that has the same layout will be tracked by the
     // same event.
-    EventStage eventStage = GetImageLayoutEventStage(mCurrentLayout);
+    EventStage eventStage = GetImageUsageEventStage(mCurrentUsage);
     if (!refCountedEventArray->getEvent(eventStage).valid() &&
         !refCountedEventArray->initEventAtStage(context, eventStage))
     {
@@ -8498,7 +8496,7 @@ void ImageHelper::setCurrentRefCountedEvent(Context *context,
 
 void ImageHelper::updatePipelineStageAccessHistory()
 {
-    const ImageMemoryBarrierData &barrierData = kImageMemoryBarrierData[mCurrentLayout];
+    const ImageMemoryBarrierData &barrierData = kImageMemoryBarrierData[mCurrentUsage];
     mPipelineStageAccessHeuristic.onAccess(barrierData.pipelineStageGroup);
 }
 
@@ -8527,8 +8525,7 @@ void ImageHelper::clearColor(Renderer *renderer,
 {
     ASSERT(valid());
 
-    ASSERT(mCurrentLayout == ImageLayout::TransferDst ||
-           mCurrentLayout == ImageLayout::SharedPresent);
+    ASSERT(mCurrentUsage == ImageUsage::TransferDst || mCurrentUsage == ImageUsage::SharedPresent);
 
     VkImageSubresourceRange range = {};
     range.aspectMask              = VK_IMAGE_ASPECT_COLOR_BIT;
@@ -8559,7 +8556,7 @@ void ImageHelper::clearDepthStencil(Renderer *renderer,
 {
     ASSERT(valid());
 
-    ASSERT(mCurrentLayout == ImageLayout::TransferDst);
+    ASSERT(mCurrentUsage == ImageUsage::TransferDst);
 
     VkImageSubresourceRange range = {};
     range.aspectMask              = clearAspectFlags;
@@ -8852,7 +8849,7 @@ angle::Result ImageHelper::generateMipmapsWithBlit(ContextVk *contextVk,
     }
 
     // Transition all mip level to the same layout so we can declare our whole image layout to one
-    // ImageLayout. FragmentShaderReadOnly is picked here since this is the most reasonable usage
+    // ImageUsage. FragmentShaderReadOnly is picked here since this is the most reasonable usage
     // after glGenerateMipmap call.
     barrier.oldLayout     = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
     barrier.newLayout     = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
@@ -8883,8 +8880,8 @@ angle::Result ImageHelper::generateMipmapsWithBlit(ContextVk *contextVk,
     // to changeLayout will use this layout as the "oldLayout" argument.
     // mLastNonShaderReadOnlyLayout is used to ensure previous write are made visible to reads,
     // since the only write here is transfer, hence mLastNonShaderReadOnlyLayout is set to
-    // ImageLayout::TransferDst.
-    setCurrentImageLayout(renderer, ImageLayout::FragmentShaderReadOnly);
+    // ImageUsage::TransferDst.
+    setCurrentImageUsage(renderer, ImageUsage::FragmentShaderReadOnly);
 
     contextVk->trackImageWithOutsideRenderPassEvent(this);
 
@@ -8895,8 +8892,7 @@ void ImageHelper::resolve(ImageHelper *dst,
                           const VkImageResolve &region,
                           OutsideRenderPassCommandBuffer *commandBuffer)
 {
-    ASSERT(mCurrentLayout == ImageLayout::TransferSrc ||
-           mCurrentLayout == ImageLayout::SharedPresent);
+    ASSERT(mCurrentUsage == ImageUsage::TransferSrc || mCurrentUsage == ImageUsage::SharedPresent);
     commandBuffer->resolveImage(getImage(), VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dst->getImage(),
                                 VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
 }
@@ -9337,7 +9333,7 @@ angle::Result ImageHelper::updateSubresourceOnHost(ContextVk *contextVk,
     // The image should be in a layout this is copiable.  If UNDEFINED, it can be transitioned to a
     // layout that is copyable.
     const VkImageAspectFlags aspectMask = getAspectFlags();
-    if (mCurrentLayout == ImageLayout::Undefined)
+    if (mCurrentUsage == ImageUsage::Undefined)
     {
         VkHostImageLayoutTransitionInfoEXT transition = {};
         transition.sType     = VK_STRUCTURE_TYPE_HOST_IMAGE_LAYOUT_TRANSITION_INFO_EXT;
@@ -9353,9 +9349,9 @@ angle::Result ImageHelper::updateSubresourceOnHost(ContextVk *contextVk,
         transition.subresourceRange.layerCount     = mLayerCount;
 
         ANGLE_VK_TRY(contextVk, vkTransitionImageLayoutEXT(renderer->getDevice(), 1, &transition));
-        mCurrentLayout = ImageLayout::HostCopy;
+        mCurrentUsage = ImageUsage::HostCopy;
     }
-    else if (mCurrentLayout != ImageLayout::HostCopy &&
+    else if (mCurrentUsage != ImageUsage::HostCopy &&
              !IsAnyLayout(getCurrentLayout(), hostImageCopyProperties.pCopyDstLayouts,
                           hostImageCopyProperties.copyDstLayoutCount))
     {
@@ -9562,7 +9558,7 @@ angle::Result ImageHelper::calculateBufferInfo(ContextVk *contextVk,
 void ImageHelper::onRenderPassAttach(const QueueSerial &queueSerial)
 {
     setQueueSerial(queueSerial);
-    // updatePipelineStageAccessHistory uses mCurrentLayout which we dont know yet (deferred until
+    // updatePipelineStageAccessHistory uses mCurrentUsage which we dont know yet (deferred until
     // endRenderPass time). So update it directly since we know attachment will be accessed by
     // fragment and attachment stages.
     mPipelineStageAccessHeuristic.onAccess(PipelineStageGroup::FragmentOnly);
@@ -10368,7 +10364,7 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
     // levels are transitioned when flushing the update.
     prevImage->get().mIntendedFormatID            = mIntendedFormatID;
     prevImage->get().mActualFormatID              = mActualFormatID;
-    prevImage->get().mCurrentLayout               = mCurrentLayout;
+    prevImage->get().mCurrentUsage                = mCurrentUsage;
     prevImage->get().mCurrentDeviceQueueIndex     = mCurrentDeviceQueueIndex;
     prevImage->get().mLastNonShaderReadOnlyLayout = mLastNonShaderReadOnlyLayout;
     prevImage->get().mCurrentShaderReadStageMask  = mCurrentShaderReadStageMask;
@@ -10380,11 +10376,11 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
     prevImage->get().mMemoryTypeIndex             = mMemoryTypeIndex;
 
     // Reset information for current (invalid) image.
-    mCurrentLayout               = ImageLayout::Undefined;
+    mCurrentUsage                = ImageUsage::Undefined;
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
-    mLastNonShaderReadOnlyLayout = ImageLayout::Undefined;
+    mLastNonShaderReadOnlyLayout = ImageUsage::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mImageSerial                 = kInvalidImageSerial;
     mMemoryAllocationType        = MemoryAllocationType::InvalidEnum;
@@ -10692,8 +10688,8 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
             // a single barrier can be issued and we could continue with the rest of the updates
             // from the first level. In case of multiple layer updates within the same level, a
             // barrier might be needed if there are multiple updates in the same parts of the image.
-            ImageLayout barrierLayout =
-                transCoding ? ImageLayout::TransferDstAndComputeWrite : ImageLayout::TransferDst;
+            ImageUsage barrierLayout =
+                transCoding ? ImageUsage::TransferDstAndComputeWrite : ImageUsage::TransferDst;
             if (updateLayerCount >= kMaxParallelLayerWrites)
             {
                 // If there are more subresources than bits we can track, always insert a barrier.
@@ -11434,7 +11430,7 @@ angle::Result ImageHelper::copySurfaceImageToBuffer(DisplayVk *displayVk,
     PrimaryCommandBuffer &primaryCommandBuffer = scopedCommandBuffer.get();
 
     VkSemaphore acquireNextImageSemaphore;
-    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageLayout::TransferSrc,
+    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageUsage::TransferSrc,
                             displayVk->getDeviceQueueIndex(), &primaryCommandBuffer,
                             &acquireNextImageSemaphore);
     primaryCommandBuffer.copyImageToBuffer(mImage, getCurrentLayout(),
@@ -11483,7 +11479,7 @@ angle::Result ImageHelper::copyBufferToSurfaceImage(DisplayVk *displayVk,
     PrimaryCommandBuffer &commandBuffer = scopedCommandBuffer.get();
 
     VkSemaphore acquireNextImageSemaphore;
-    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageLayout::TransferDst,
+    recordBarrierOneOffImpl(renderer, getAspectFlags(), ImageUsage::TransferDst,
                             displayVk->getDeviceQueueIndex(), &commandBuffer,
                             &acquireNextImageSemaphore);
     commandBuffer.copyBufferToImage(bufferHelper->getBuffer().getHandle(), mImage,
@@ -13598,12 +13594,12 @@ void CommandBufferAccess::onBufferWrite(VkAccessFlags writeAccessType,
 }
 
 void CommandBufferAccess::onImageRead(VkImageAspectFlags aspectFlags,
-                                      ImageLayout imageLayout,
+                                      ImageUsage imageUsage,
                                       ImageHelper *image)
 {
     ASSERT(!image->isReleasedToExternal());
     ASSERT(image->getImageSerial().valid());
-    mReadImages.emplace_back(image, aspectFlags, imageLayout);
+    mReadImages.emplace_back(image, aspectFlags, imageUsage);
 }
 
 void CommandBufferAccess::onImageWrite(gl::LevelIndex levelStart,
@@ -13611,12 +13607,12 @@ void CommandBufferAccess::onImageWrite(gl::LevelIndex levelStart,
                                        uint32_t layerStart,
                                        uint32_t layerCount,
                                        VkImageAspectFlags aspectFlags,
-                                       ImageLayout imageLayout,
+                                       ImageUsage imageUsage,
                                        ImageHelper *image)
 {
     ASSERT(!image->isReleasedToExternal());
     ASSERT(image->getImageSerial().valid());
-    mWriteImages.emplace_back(CommandBufferImageAccess{image, aspectFlags, imageLayout}, levelStart,
+    mWriteImages.emplace_back(CommandBufferImageAccess{image, aspectFlags, imageUsage}, levelStart,
                               levelCount, layerStart, layerCount);
 }
 
@@ -13625,12 +13621,12 @@ void CommandBufferAccess::onImageReadSubresources(gl::LevelIndex levelStart,
                                                   uint32_t layerStart,
                                                   uint32_t layerCount,
                                                   VkImageAspectFlags aspectFlags,
-                                                  ImageLayout imageLayout,
+                                                  ImageUsage imageUsage,
                                                   ImageHelper *image)
 {
     ASSERT(!image->isReleasedToExternal());
     ASSERT(image->getImageSerial().valid());
-    mReadImageSubresources.emplace_back(CommandBufferImageAccess{image, aspectFlags, imageLayout},
+    mReadImageSubresources.emplace_back(CommandBufferImageAccess{image, aspectFlags, imageUsage},
                                         levelStart, levelCount, layerStart, layerCount);
 }
 
