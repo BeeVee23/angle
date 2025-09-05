@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "727f4dd0_a8b6ab05",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-05T01:58:02Z",
+      "side": 1,
+      "message": "It\u0027s not ideal that the signature is different like this. It can easily cause more build issues at call site.\n\nHow about we keep the function taking `long long`, then in the `fseeko` case cast it to `off_t` (maybe with an ASSERT that it doesn\u0027t drop any bits)? Then if \u003e2GB seek is needed one day on 32-bit platforms, we can think about `lseek64` etc later.",
+      "revId": "4733ba344f9d47e9cfbe1f770416206188091f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
