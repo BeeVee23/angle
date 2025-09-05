@@ -34,6 +34,24 @@
       "parentUuid": "727f4dd0_a8b6ab05",
       "revId": "4733ba344f9d47e9cfbe1f770416206188091f9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140c470a_273f167e",
+        "filename": "src/common/frame_capture_binary_data.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-09-05T02:07:11Z",
+      "side": 1,
+      "message": "Should be the same behavior as the current approach.",
+      "parentUuid": "0b379503_8927e4db",
+      "revId": "4733ba344f9d47e9cfbe1f770416206188091f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
