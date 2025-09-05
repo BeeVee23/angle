@@ -53,7 +53,7 @@ declare_args() {
 
   # Abseil has trouble supporting MSVC, particularly regarding component builds.
   # http://crbug.com/1126524
-  angle_enable_abseil = angle_has_build && is_clang
+  angle_enable_abseil = true
 
   # Adds run-time checks to filter out EVENT() messages when the debug annotator is disabled.
   angle_enable_annotator_run_time_checks = false
@@ -1245,6 +1245,7 @@ group("angle_abseil") {
       public_deps = [
         "$angle_abseil_cpp_dir/absl/container:flat_hash_map",
         "$angle_abseil_cpp_dir/absl/container:flat_hash_set",
+        "$angle_abseil_cpp_dir/absl/types:span",
       ]
     }
 

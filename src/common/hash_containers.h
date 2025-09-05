@@ -9,18 +9,22 @@
 #ifndef COMMON_HASH_CONTAINERS_H_
 #define COMMON_HASH_CONTAINERS_H_
 
-#if defined(ANGLE_USE_ABSEIL)
+#if defined(__clang__)
+#    define ANGLE_USE_ABSEIL_MAPS
+#endif
+
+#if defined(ANGLE_USE_ABSEIL_MAPS)
 #    include "absl/container/flat_hash_map.h"
 #    include "absl/container/flat_hash_set.h"
 #else
 #    include <unordered_map>
 #    include <unordered_set>
-#endif  // defined(ANGLE_USE_ABSEIL)
+#endif  // defined(ANGLE_USE_ABSEIL_MAPS)
 
 namespace angle
 {
 
-#if defined(ANGLE_USE_ABSEIL)
+#if defined(ANGLE_USE_ABSEIL_MAPS)
 template <typename Key,
           typename T,
           class Hash = absl::container_internal::hash_default_hash<Key>,
@@ -46,7 +50,7 @@ using HashSet = std::unordered_set<Key, Hash, KeyEqual>;
 #    else
 #        define ANGLE_HAS_HASH_MAP_GENERIC_LOOKUP 0
 #    endif
-#endif  // defined(ANGLE_USE_ABSEIL)
+#endif  // defined(ANGLE_USE_ABSEIL_MAPS)
 
 }  // namespace angle
 
