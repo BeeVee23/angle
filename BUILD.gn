@@ -1245,6 +1245,7 @@ group("angle_abseil") {
       public_deps = [
         "$angle_abseil_cpp_dir/absl/container:flat_hash_map",
         "$angle_abseil_cpp_dir/absl/container:flat_hash_set",
+        "$angle_abseil_cpp_dir/absl/types:span",
       ]
     }
 
