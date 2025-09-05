@@ -2946,6 +2946,8 @@ pub mod ffi {
 
     extern "Rust" {
         type BuilderWrapper;
+
+        #[derive(ExternType)]
         type IR;
 
         fn builder_new(shader_type: ASTShaderType) -> Box<BuilderWrapper>;
