@@ -2584,6 +2584,8 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
         gl::AttribArray<VkDeviceSize> strides = {};
         const gl::AttribArray<GLuint> &bufferDivisors =
             vertexArrayVk->getCurrentArrayBufferDivisors();
+        const gl::AttribArray<VkDeviceSize> &bufferSizes =
+            vertexArrayVk->getCurrentArrayBufferSizes();
         const gl::AttribArray<GLuint> &bufferRelativeOffsets =
             vertexArrayVk->getCurrentArrayBufferRelativeOffsets();
         const gl::AttributesMask &bufferCompressed =
@@ -2667,10 +2669,9 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
         }
         else
         {
-            // TODO: Use the sizes parameters here to fix the robustness issue worked around in
-            // crbug.com/1310038
-            mRenderPassCommandBuffer->bindVertexBuffers2(
-                0, maxAttrib, bufferHandles.data(), bufferOffsets.data(), nullptr, strides.data());
+            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                         bufferOffsets.data(), bufferSizes.data(),
+                                                         strides.data());
         }
     }
     else

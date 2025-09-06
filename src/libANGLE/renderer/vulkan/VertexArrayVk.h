@@ -105,6 +105,11 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBufferOffsets;
     }
 
+    const gl::AttribArray<VkDeviceSize> &getCurrentArrayBufferSizes() const
+    {
+        return mCurrentArrayBufferSizes;
+    }
+
     const gl::AttribArray<GLuint> &getCurrentArrayBufferRelativeOffsets() const
     {
         return mCurrentArrayBufferRelativeOffsets;
@@ -202,6 +207,7 @@ class VertexArrayVk : public VertexArrayImpl
 
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
+    gl::AttribArray<VkDeviceSize> mCurrentArrayBufferSizes;
     // The offset into the buffer to the first attrib
     gl::AttribArray<GLuint> mCurrentArrayBufferRelativeOffsets;
     gl::AttribArray<vk::BufferHelper *> mCurrentArrayBuffers;
