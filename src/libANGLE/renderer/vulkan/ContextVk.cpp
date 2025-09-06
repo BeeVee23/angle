@@ -2669,6 +2669,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
         {
             // TODO: Use the sizes parameters here to fix the robustness issue worked around in
             // crbug.com/1310038
+            FATAL() << "TEST";
             mRenderPassCommandBuffer->bindVertexBuffers2(
                 0, maxAttrib, bufferHandles.data(), bufferOffsets.data(), nullptr, strides.data());
         }
