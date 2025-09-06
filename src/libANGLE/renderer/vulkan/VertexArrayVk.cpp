@@ -35,6 +35,7 @@ ANGLE_INLINE bool BindingIsAligned(const angle::Format &angleFormat,
                                    VkDeviceSize offset,
                                    GLuint stride)
 {
+    // TODO: Also size?
     ASSERT(stride != 0);
     GLuint mask          = angleFormat.componentAlignmentMask;
     if (mask != std::numeric_limits<GLuint>::max())
@@ -310,6 +311,7 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
     : VertexArrayImpl(state, vertexArrayBuffers),
       mCurrentArrayBufferHandles{},
       mCurrentArrayBufferOffsets{},
+      mCurrentArrayBufferSizes{},
       mCurrentArrayBufferRelativeOffsets{},
       mCurrentArrayBuffers{},
       mCurrentArrayBufferStrides{},
@@ -322,6 +324,7 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
 
     mCurrentArrayBufferHandles.fill(emptyBuffer.getBuffer().getHandle());
     mCurrentArrayBufferOffsets.fill(0);
+    mCurrentArrayBufferSizes.fill(0);
     mCurrentArrayBufferRelativeOffsets.fill(0);
     mCurrentArrayBuffers.fill(&emptyBuffer);
     mCurrentArrayBufferStrides.fill(0);
@@ -1062,6 +1065,8 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                         .getHandle();
                 ASSERT(BindingIsAligned(dstFormat, bufferOffset + dstRelativeOffset, dstStride));
                 mCurrentArrayBufferOffsets[attribIndex]         = bufferOffset + dstRelativeOffset;
+                mCurrentArrayBufferSizes[attribIndex] =
+                    bufferHelper->getSize() - mCurrentArrayBufferOffsets[attribIndex];
                 mCurrentArrayBufferRelativeOffsets[attribIndex] = 0;
                 mCurrentArrayBufferStrides[attribIndex]         = dstStride;
             }
@@ -1075,6 +1080,8 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                     mCurrentArrayBufferSerial[attribIndex]  = emptyBuffer.getBufferSerial();
                     mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
                     mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
+                    mCurrentArrayBufferSizes[attribIndex] =
+                        emptyBuffer.getSize() - mCurrentArrayBufferOffsets[attribIndex];
                     mCurrentArrayBufferStrides[attribIndex] = 0;
                 }
                 else
@@ -1094,6 +1101,8 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
                         binding.getOffset() < static_cast<GLint64>(bufferVk->getSize())
                             ? binding.getOffset() + bufferOffset
                             : bufferOffset;
+                    mCurrentArrayBufferSizes[attribIndex] =
+                        bufferVk->getSize() - mCurrentArrayBufferOffsets[attribIndex];
 
                     mCurrentArrayBufferStrides[attribIndex] = binding.getStride();
                 }
@@ -1106,6 +1115,8 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
             mCurrentArrayBufferSerial[attribIndex]  = emptyBuffer.getBufferSerial();
             mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
             mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
+            mCurrentArrayBufferSizes[attribIndex] =
+                emptyBuffer.getSize() - mCurrentArrayBufferOffsets[attribIndex];
 
             if (isStreamingVertexAttrib)
             {
@@ -1147,6 +1158,8 @@ angle::Result VertexArrayVk::syncDirtyAttrib(ContextVk *contextVk,
         mCurrentArrayBufferSerial[attribIndex]          = emptyBuffer.getBufferSerial();
         mCurrentArrayBufferHandles[attribIndex]         = emptyBuffer.getBuffer().getHandle();
         mCurrentArrayBufferOffsets[attribIndex]         = emptyBuffer.getOffset();
+        mCurrentArrayBufferSizes[attribIndex] =
+            emptyBuffer.getSize() - mCurrentArrayBufferOffsets[attribIndex];
         mCurrentArrayBufferStrides[attribIndex]         = 0;
         mCurrentArrayBufferDivisors[attribIndex]        = 0;
         mCurrentArrayBufferCompressed[attribIndex]      = false;
@@ -1366,6 +1379,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             mCurrentArrayBuffers[attribIndex]        = &emptyBuffer;
             mCurrentArrayBufferHandles[attribIndex]  = emptyBuffer.getBuffer().getHandle();
             mCurrentArrayBufferOffsets[attribIndex]  = 0;
+            mCurrentArrayBufferSizes[attribIndex]    = 0;
             mCurrentArrayBufferStrides[attribIndex]  = 0;
             mCurrentArrayBufferDivisors[attribIndex] = 0;
             continue;
@@ -1400,6 +1414,8 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                 ->getBufferForVertexArray(contextVk, vertexDataBuffer->getSize(), &bufferOffset)
                 .getHandle();
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset + startOffset;
+        mCurrentArrayBufferSizes[attribIndex] =
+            vertexDataBuffer->getSize() - mCurrentArrayBufferOffsets[attribIndex];
         mCurrentArrayBufferStrides[attribIndex]  = stride;
         mCurrentArrayBufferDivisors[attribIndex] = divisor;
         ASSERT(BindingIsAligned(dstFormat, mCurrentArrayBufferOffsets[attribIndex],
@@ -1491,6 +1507,7 @@ angle::Result VertexArrayVk::updateDefaultAttrib(ContextVk *contextVk, size_t at
             bufferHelper->getBufferForVertexArray(contextVk, kDefaultValueSize, &bufferOffset)
                 .getHandle();
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset;
+        mCurrentArrayBufferSizes[attribIndex]    = kDefaultValueSize - bufferOffset;
         mCurrentArrayBuffers[attribIndex]        = bufferHelper;
         mCurrentArrayBufferSerial[attribIndex]   = bufferHelper->getBufferSerial();
         mCurrentArrayBufferStrides[attribIndex]  = 0;
