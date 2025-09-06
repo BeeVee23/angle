@@ -1035,10 +1035,8 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
 
             // Vulkan requires the offset is within the buffer. We use robust access
             // behaviour to reset the offset if it starts outside the buffer.
-            mCurrentArrayBufferOffsets[attribIndex] =
-                binding.getOffset() < static_cast<GLint64>(bufferVk->getSize())
-                    ? binding.getOffset() + bufferOffset
-                    : bufferOffset;
+            ASSERT(binding.getOffset() < static_cast<GLint64>(bufferVk->getSize()));
+            mCurrentArrayBufferOffsets[attribIndex] = bufferOffset + binding.getOffset();
 
             mVertexInputBindingDesc[attribIndex].stride = binding.getStride();
         }
@@ -1408,11 +1406,12 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         else if (attrib.pointer == nullptr)
         {
+            WARN() << "THIS IS A TEST";
             // Set them to the initial value.
             vk::BufferHelper &emptyBuffer            = contextVk->getEmptyBuffer();
             mCurrentArrayBuffers[attribIndex]        = &emptyBuffer;
             mCurrentArrayBufferHandles[attribIndex]  = emptyBuffer.getBuffer().getHandle();
-            mCurrentArrayBufferOffsets[attribIndex]  = 0;
+            mCurrentArrayBufferOffsets[attribIndex]      = 0;
             mVertexInputBindingDesc[attribIndex].stride  = 0;
             mVertexInputBindingDesc[attribIndex].divisor = 0;
             continue;
@@ -1560,5 +1559,39 @@ ANGLE_INLINE void VertexArrayVk::setVertexInputAttribDescFormat(vk::Renderer *re
 {
     const vk::Format &format                   = renderer->getFormat(formatID);
     mVertexInputAttribDesc[attribIndex].format = format.getActualBufferVkFormat(renderer);
+}
+
+VkDeviceSize VertexArrayVk::getCurrentArrayBufferSize(size_t attribIndex) const
+{
+    ASSERT(attribIndex < mState.getMaxAttribs());
+    if (!mCurrentEnabledAttributesMask.test(attribIndex))
+    {
+        return kDefaultValueSize;
+    }
+
+    const size_t bindingIndex        = mState.getBindingIndexFromAttribIndex(attribIndex);
+    const gl::Buffer *bufferGL       = getVertexArrayBuffer(bindingIndex);
+    const gl::VertexBinding &binding = mState.getVertexBinding(bindingIndex);
+
+    if (bufferGL == nullptr && binding.getDivisor() == 0 &&
+        mState.getVertexAttributes()[attribIndex].pointer == nullptr)
+    {
+        return 0;
+    }
+
+    VkDeviceSize bufferSize   = mCurrentArrayBuffers[attribIndex]->getSize();
+    VkDeviceSize bufferOffset = binding.getOffset();
+
+    if (mNeedsConversionAttribMask.test(attribIndex))
+    {
+        bufferOffset = mCurrentArrayBufferOffsets[attribIndex] -
+                       mCurrentArrayBuffers[attribIndex]->getOffset();
+    }
+    else if (bufferGL != nullptr && !mDivisorExceedMaxSupportedValueBindingMask.test(bindingIndex))
+    {
+        bufferSize = bufferGL->getSize();
+    }
+
+    return bufferSize - bufferOffset;
 }
 }  // namespace rx
