@@ -16,6 +16,24 @@
       "message": "@geofflang@chromium.org and @syoussefi@chromium.org, the [Part 2](https://chromium-review.googlesource.com/c/angle/angle/+/1773717) CL added the following code to `Texture::onSubjectStateChange`. \n\n```\n    switch (message)\n    {\n        case angle::SubjectMessage::ContentsChanged:\n            if (index !\u003d kBufferSubjectIndex)\n            {\n                // ContentsChange originates from TextureStorage11::resolveAndReleaseTexture\n                // which resolves the underlying multisampled texture if it exists and so\n                // Texture will signal dirty storage to invalidate its own cache and the\n                // attached framebuffer\u0027s cache.\n                signalDirtyStorage(InitState::Initialized);\n            }\n            break;\n```\n\nShould I delete this code or is it needed for other reasons?",
       "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d200490_ace82e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-06T02:48:57Z",
+      "side": 1,
+      "message": "I\u0027m going to take a look. In the meantime, how about we land this first, then remove that? It\u0027d make for a smaller revert if needed.",
+      "parentUuid": "d267efe4_2b87d11f",
+      "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
