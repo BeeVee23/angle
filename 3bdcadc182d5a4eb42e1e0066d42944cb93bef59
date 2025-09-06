@@ -34,6 +34,24 @@
       "parentUuid": "d267efe4_2b87d11f",
       "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7daab53e_3fd93825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-06T02:54:27Z",
+      "side": 1,
+      "message": "From the looks of it, d3d/ is still the only backend whose Texture impl sends this message. It should be pretty safe to remove this case, the `default` case hits `UNREACHABLE` if anybody else sends `ContentsChanged` to `Texture`, and we\u0027d find out after running it over the bots.\n\nCould still be a split change.",
+      "parentUuid": "1d200490_ace82e12",
+      "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
