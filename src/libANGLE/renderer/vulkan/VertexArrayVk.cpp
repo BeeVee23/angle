@@ -1020,10 +1020,8 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
 
             // Vulkan requires the offset is within the buffer. We use robust access
             // behaviour to reset the offset if it starts outside the buffer.
-            mCurrentArrayBufferOffsets[attribIndex] =
-                binding.getOffset() < static_cast<GLint64>(bufferVk->getSize())
-                    ? binding.getOffset() + bufferOffset
-                    : bufferOffset;
+            ASSERT(binding.getOffset() < static_cast<GLint64>(bufferVk->getSize()));
+            mCurrentArrayBufferOffsets[attribIndex] = bufferOffset + binding.getOffset();
 
             mVertexInputBindingDesc[attribIndex].stride = binding.getStride();
         }
@@ -1396,7 +1394,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             vk::BufferHelper &emptyBuffer            = contextVk->getEmptyBuffer();
             mCurrentArrayBuffers[attribIndex]        = &emptyBuffer;
             mCurrentArrayBufferHandles[attribIndex]  = emptyBuffer.getBuffer().getHandle();
-            mCurrentArrayBufferOffsets[attribIndex]  = 0;
+            mCurrentArrayBufferOffsets[attribIndex]      = 0;
             mVertexInputBindingDesc[attribIndex].stride  = 0;
             mVertexInputBindingDesc[attribIndex].divisor = 0;
             continue;
@@ -1534,5 +1532,21 @@ angle::Result VertexArrayVk::updateDefaultAttrib(ContextVk *contextVk, size_t at
     }
 
     return angle::Result::Continue;
+}
+
+VkDeviceSize VertexArrayVk::getCurrentArrayBufferSize(size_t attribIndex) const
+{
+    ASSERT(attribIndex < mState.getMaxAttribs());
+    if (!mState.getEnabledAttributesMask().test(attribIndex))
+    {
+        return kDefaultValueSize;
+    }
+
+    size_t bindingIndex              = mState.getBindingIndexFromAttribIndex(attribIndex);
+    VkDeviceSize bufferSize          = mCurrentArrayBuffers[attribIndex]->getSize();
+    const gl::VertexBinding &binding = mState.getVertexBinding(bindingIndex);
+
+    // TODO: Separate condition for empty buffer needed? (e.g., empty buffer offset?)
+    return static_cast<VkDeviceSize>(bufferSize - binding.getOffset());
 }
 }  // namespace rx
