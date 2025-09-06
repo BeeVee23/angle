@@ -130,6 +130,8 @@ class VertexArrayVk : public VertexArrayImpl
         return mVertexInputBindingDesc[attribIndex].divisor;
     }
 
+    VkDeviceSize getCurrentArrayBufferSize(size_t attribIndex) const;
+
     // Update mCurrentElementArrayBuffer based on the vertex array state
     void updateCurrentElementArrayBuffer();
 
