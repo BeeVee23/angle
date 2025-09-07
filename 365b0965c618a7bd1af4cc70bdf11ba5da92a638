@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42f4c5cf_1ea2fa07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-07T22:00:13Z",
+      "side": 1,
+      "message": "Can you make this:\n```\nFrameCapture: Add GL_TEXTURE_CUBE_MAP_ARRAY support\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "365b0965c618a7bd1af4cc70bdf11ba5da92a638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8990c403_6054884f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
