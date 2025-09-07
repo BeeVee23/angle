@@ -264,10 +264,11 @@ struct Box
     float4 aux2;
 };
 
-enum class UseBarriers : bool
+enum class UseBarriers
 {
-    No = false,
-    IfNotCoherent
+    Never,
+    IfNotCoherent,
+    Always,
 };
 
 class PLSProgram
@@ -419,8 +420,9 @@ class PLSProgram
             glBufferData(GL_ARRAY_BUFFER, boxes.size() * sizeof(Box), boxes.data(), GL_STATIC_DRAW);
             base = 0;
         }
-        if (useBarriers == UseBarriers::IfNotCoherent &&
-            !IsGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage_coherent"))
+        if ((useBarriers == UseBarriers::IfNotCoherent &&
+             !IsGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage_coherent")) ||
+            useBarriers == UseBarriers::Always)
         {
             for (size_t i = 0; i < boxes.size(); ++i)
             {
@@ -709,6 +711,60 @@ TEST_P(PixelLocalStorageTest, RGBA8)
                         {FULLSCREEN, {0, 1, 0, 100}, {0, -129, 0, 0}, {0, 50, 0, 0}},
                         {FULLSCREEN, {0, 0, 1, 0}, {0, 0, -70, 0}, {0, 0, 100, 0}},
                         {FULLSCREEN, {0, 0, 0, -1}, {128, 0, 0, 500}, {0, 0, 0, 300}}});
+
+    glEndPixelLocalStorageANGLE(3, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE,
+                                                GL_STORE_OP_STORE_ANGLE}));
+
+    attachTexture2DToScratchFBO(tex1);
+    EXPECT_PIXEL_RECT_EQ(0, 0, W, H, GLColor(255, 255, 255, 0));
+
+    attachTexture2DToScratchFBO(tex2);
+    EXPECT_PIXEL_RECT32I_EQ(0, 0, W, H, GLColor32I(0, -128, -70, 127));
+
+    attachTexture2DToScratchFBO(tex3);
+    EXPECT_PIXEL_RECT32UI_EQ(0, 0, W, H, GLColor32UI(1, 50, 100, 255));
+
+    ASSERT_GL_NO_ERROR();
+}
+
+// Verify that noncoherent pixel local storage behaves as specified.
+TEST_P(PixelLocalStorageTest, RGBA8Noncoherent)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage"));
+
+    mProgram.compile(R"(
+        layout(binding=0, rgba8, noncoherent) uniform lowp pixelLocalANGLE plane1;
+        layout(rgba8i, noncoherent, binding=1) uniform lowp ipixelLocalANGLE plane2;
+        layout(noncoherent, binding=2, rgba8ui) uniform lowp upixelLocalANGLE plane3;
+        void main()
+        {
+            pixelLocalStoreANGLE(plane1, color + pixelLocalLoadANGLE(plane1));
+            pixelLocalStoreANGLE(plane2, ivec4(aux1) + pixelLocalLoadANGLE(plane2));
+            pixelLocalStoreANGLE(plane3, uvec4(aux2) + pixelLocalLoadANGLE(plane3));
+        })");
+
+    PLSTestTexture tex1(GL_RGBA8);
+    PLSTestTexture tex2(GL_RGBA8I);
+    PLSTestTexture tex3(GL_RGBA8UI);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexturePixelLocalStorageANGLE(0, tex1, 0, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(1, tex2, 0, 0);
+    glFramebufferTexturePixelLocalStorageANGLE(2, tex3, 0, 0);
+    glViewport(0, 0, W, H);
+    glDrawBuffers(0, nullptr);
+
+    glBeginPixelLocalStorageANGLE(
+        3, GLenumArray({GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE}));
+
+    // Accumulate R, G, B, A in 4 separate passes.
+    // Store out-of-range values to ensure they are properly clamped upon storage.
+    mProgram.drawBoxes({{FULLSCREEN, {2, -1, -2, -3}, {-500, 0, 0, 0}, {1, 0, 0, 0}},
+                        {FULLSCREEN, {0, 1, 0, 100}, {0, -129, 0, 0}, {0, 50, 0, 0}},
+                        {FULLSCREEN, {0, 0, 1, 0}, {0, 0, -70, 0}, {0, 0, 100, 0}},
+                        {FULLSCREEN, {0, 0, 0, -1}, {128, 0, 0, 500}, {0, 0, 0, 300}}},
+                       UseBarriers::Always);
 
     glEndPixelLocalStorageANGLE(3, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE,
                                                 GL_STORE_OP_STORE_ANGLE}));
@@ -1374,9 +1430,9 @@ TEST_P(PixelLocalStorageTest, ForgetBarrier)
 
     // First make sure it works properly with a barrier.
     glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
-    mProgram.drawBoxes(boxesA_100, UseBarriers::No);
+    mProgram.drawBoxes(boxesA_100, UseBarriers::Never);
     glPixelLocalStorageBarrierANGLE();
-    mProgram.drawBoxes(boxesB_7, UseBarriers::No);
+    mProgram.drawBoxes(boxesB_7, UseBarriers::Never);
     glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
 
     attachTexture2DToScratchFBO(tex);
@@ -1393,9 +1449,9 @@ TEST_P(PixelLocalStorageTest, ForgetBarrier)
     // constraints.
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
     glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
-    mProgram.drawBoxes(boxesA_100, UseBarriers::No);
+    mProgram.drawBoxes(boxesA_100, UseBarriers::Never);
     // OOPS! We forgot to insert a barrier!
-    mProgram.drawBoxes(boxesB_7, UseBarriers::No);
+    mProgram.drawBoxes(boxesB_7, UseBarriers::Never);
     glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
 
     float pixels[H * W * 4];
@@ -1911,111 +1967,142 @@ TEST_P(PixelLocalStorageTest, Coherency)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage"));
 
-    mProgram.compile(R"(
-    layout(binding=0, rgba8ui) uniform lowp upixelLocalANGLE framebuffer;
-    layout(binding=1, rgba8) uniform lowp pixelLocalANGLE tmp;
-    // The application shouldn't be able to override internal synchronization functions used by
-    // the compiler.
-    //
-    // If the compiler accidentally calls any of these functions, stomp out the framebuffer to make
-    // the test fail.
-    void endInvocationInterlockNV() { pixelLocalStoreANGLE(framebuffer, uvec4(0)); }
-    void beginFragmentShaderOrderingINTEL() { pixelLocalStoreANGLE(framebuffer, uvec4(0)); }
-    void beginInvocationInterlockARB() { pixelLocalStoreANGLE(framebuffer, uvec4(0)); }
-
-    // Give these functions a side effect so they don't get pruned, then call them from main().
-    void beginInvocationInterlockNV() { pixelLocalStoreANGLE(tmp, vec4(0)); }
-    void endInvocationInterlockARB() { pixelLocalStoreANGLE(tmp, vec4(0)); }
-
-    void main()
+    for (bool forceNoncoherent : {false, true})
     {
-        highp uvec4 d = pixelLocalLoadANGLE(framebuffer) >> 1;
-        pixelLocalStoreANGLE(framebuffer, uvec4(color) + d);
-        beginInvocationInterlockNV();
-        endInvocationInterlockARB();
-    })");
-
-    PLSTestTexture tex(GL_RGBA8UI);
-
-    GLFramebuffer fbo;
-    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-    glFramebufferTexturePixelLocalStorageANGLE(0, tex, 0, 0);
-    glFramebufferMemorylessPixelLocalStorageANGLE(1, GL_RGBA8);
-    glViewport(0, 0, W, H);
-    glDrawBuffers(0, nullptr);
-
-    std::vector<uint8_t> expected(H * W * 4);
-    memset(expected.data(), 0, H * W * 4);
-
-    // This test times out on Swiftshader and noncoherent backends if we draw anywhere near the
-    // same number of boxes as we do on coherent, hardware backends.
-    int boxesPerList = !IsGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage_coherent") ||
-                               strstr((const char *)glGetString(GL_RENDERER), "SwiftShader")
-                           ? 200
-                           : H * W * 3;
-
-    // Prepare a ton of random sized boxes in various draws.
-    std::vector<Box> boxesList[5];
-    srand(17);
-    uint32_t boxID = 1;
-    for (auto &boxes : boxesList)
-    {
-        for (int i = 0; i < boxesPerList; ++i)
+        std::ostringstream shader;
+        if (forceNoncoherent)
         {
-            // Define a box.
-            int w     = rand() % 10 + 1;
-            int h     = rand() % 10 + 1;
-            float x   = rand() % (W - w);
-            float y   = rand() % (H - h);
-            uint8_t r = boxID & 0x7f;
-            uint8_t g = (boxID >> 7) & 0x7f;
-            uint8_t b = (boxID >> 14) & 0x7f;
-            uint8_t a = (boxID >> 21) & 0x7f;
-            ++boxID;
-            // Update expectations.
-            for (int yy = y; yy < y + h; ++yy)
-            {
-                for (int xx = x; xx < x + w; ++xx)
-                {
-                    int p           = (yy * W + xx) * 4;
-                    expected[p]     = r + (expected[p] >> 1);
-                    expected[p + 1] = g + (expected[p + 1] >> 1);
-                    expected[p + 2] = b + (expected[p + 2] >> 1);
-                    expected[p + 3] = a + (expected[p + 3] >> 1);
-                }
-            }
-            // Set up the gpu draw.
-            float x0 = x;
-            float x1 = x + w;
-            float y0 = y;
-            float y1 = y + h;
-            // Allow boxes to have negative widths and heights. This adds randomness by making the
-            // diagonals go in different directions.
-            if (rand() & 1)
-            {
-                std::swap(x0, x1);
-            }
-            if (rand() & 1)
-            {
-                std::swap(y0, y1);
-            }
-            boxes.push_back({{x0, y0, x1, y1}, {(float)r, (float)g, (float)b, (float)a}});
+            shader << R"(
+            layout(binding=0, rgba8ui, noncoherent) uniform lowp upixelLocalANGLE framebuffer;
+            layout(binding=1, rgba8, noncoherent) uniform lowp pixelLocalANGLE tmp;)";
         }
+        else
+        {
+            shader << R"(
+            layout(binding=0, rgba8ui) uniform lowp upixelLocalANGLE framebuffer;
+            layout(binding=1, rgba8) uniform lowp pixelLocalANGLE tmp;)";
+        }
+        shader << R"(
+        // Defining a noncoherent plane shouldn't make the others noncoherent.
+        layout(binding=2, rgba8ui, noncoherent) uniform lowp upixelLocalANGLE framebufferNoncoherent;
+        // The application shouldn't be able to override internal synchronization functions used by
+        // the compiler.
+        //
+        // If the compiler accidentally calls any of these functions, stomp out the framebuffer to make
+        // the test fail.
+        void endInvocationInterlockNV() { pixelLocalStoreANGLE(framebuffer, uvec4(0)); }
+        void beginFragmentShaderOrderingINTEL() { pixelLocalStoreANGLE(framebuffer, uvec4(0)); }
+        void beginInvocationInterlockARB() { pixelLocalStoreANGLE(framebuffer, uvec4(0)); }
+
+        // Give these functions a side effect so they don't get pruned, then call them from main().
+        void beginInvocationInterlockNV() { pixelLocalStoreANGLE(tmp, vec4(0)); }
+        void endInvocationInterlockARB() { pixelLocalStoreANGLE(tmp, vec4(0)); }
+
+        void main()
+        {
+            highp uvec4 d = pixelLocalLoadANGLE(framebuffer) >> 1;
+            pixelLocalStoreANGLE(framebuffer, uvec4(color) + d);
+
+            // This isn't valid since the plane is noncoherent, but do it just to make sure the above
+            // remains valid and coherent.
+            highp uvec4 dNoncoherent = pixelLocalLoadANGLE(framebufferNoncoherent) >> 1;
+            pixelLocalStoreANGLE(framebufferNoncoherent, uvec4(color) + dNoncoherent);
+
+            // Make sure the compiler doesn't call our overloads of GLSL funcions it might be using
+            // for synchronization.
+            beginInvocationInterlockNV();
+            endInvocationInterlockARB();
+        })";
+        mProgram.compile(shader.str().c_str());
+
+        PLSTestTexture tex(GL_RGBA8UI);
+        PLSTestTexture texNoncoherent(GL_RGBA8UI);
+
+        GLFramebuffer fbo;
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glFramebufferTexturePixelLocalStorageANGLE(0, tex, 0, 0);
+        glFramebufferMemorylessPixelLocalStorageANGLE(1, GL_RGBA8);
+        glFramebufferTexturePixelLocalStorageANGLE(2, texNoncoherent, 0, 0);
+        glViewport(0, 0, W, H);
+        glDrawBuffers(0, nullptr);
+
+        std::vector<uint8_t> expected(H * W * 4);
+        memset(expected.data(), 0, H * W * 4);
+
+        // This test times out on Swiftshader and noncoherent backends if we draw anywhere near the
+        // same number of boxes as we do on coherent, hardware backends.
+        int boxesPerList = !IsGLExtensionEnabled("GL_ANGLE_shader_pixel_local_storage_coherent") ||
+                                   forceNoncoherent ||
+                                   strstr((const char *)glGetString(GL_RENDERER), "SwiftShader")
+                               ? 200
+                               : H * W * 3;
+
+        // Prepare a ton of random sized boxes in various draws.
+        std::vector<Box> boxesList[5];
+        srand(17);
+        uint32_t boxID = 1;
+        for (auto &boxes : boxesList)
+        {
+            for (int i = 0; i < boxesPerList; ++i)
+            {
+                // Define a box.
+                int w     = rand() % 10 + 1;
+                int h     = rand() % 10 + 1;
+                float x   = rand() % (W - w);
+                float y   = rand() % (H - h);
+                uint8_t r = boxID & 0x7f;
+                uint8_t g = (boxID >> 7) & 0x7f;
+                uint8_t b = (boxID >> 14) & 0x7f;
+                uint8_t a = (boxID >> 21) & 0x7f;
+                ++boxID;
+                // Update expectations.
+                for (int yy = y; yy < y + h; ++yy)
+                {
+                    for (int xx = x; xx < x + w; ++xx)
+                    {
+                        int p           = (yy * W + xx) * 4;
+                        expected[p]     = r + (expected[p] >> 1);
+                        expected[p + 1] = g + (expected[p + 1] >> 1);
+                        expected[p + 2] = b + (expected[p + 2] >> 1);
+                        expected[p + 3] = a + (expected[p + 3] >> 1);
+                    }
+                }
+                // Set up the gpu draw.
+                float x0 = x;
+                float x1 = x + w;
+                float y0 = y;
+                float y1 = y + h;
+                // Allow boxes to have negative widths and heights. This adds randomness by making
+                // the diagonals go in different directions.
+                if (rand() & 1)
+                {
+                    std::swap(x0, x1);
+                }
+                if (rand() & 1)
+                {
+                    std::swap(y0, y1);
+                }
+                boxes.push_back({{x0, y0, x1, y1}, {(float)r, (float)g, (float)b, (float)a}});
+            }
+        }
+
+        glBeginPixelLocalStorageANGLE(
+            3, GLenumArray({GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE}));
+        for (const std::vector<Box> &boxes : boxesList)
+        {
+            mProgram.drawBoxes(boxes,
+                               forceNoncoherent ? UseBarriers::Always : UseBarriers::IfNotCoherent);
+        }
+        glEndPixelLocalStorageANGLE(
+            3, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_DONT_CARE, GL_STORE_OP_STORE_ANGLE}));
+
+        attachTexture2DToScratchFBO(tex);
+        std::vector<uint8_t> actual(H * W * 4);
+        glReadPixels(0, 0, W, H, GL_RGBA_INTEGER, GL_UNSIGNED_BYTE, actual.data());
+        EXPECT_EQ(expected, actual);
+
+        ASSERT_GL_NO_ERROR();
     }
-
-    glBeginPixelLocalStorageANGLE(2, GLenumArray({GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE}));
-    for (const std::vector<Box> &boxes : boxesList)
-    {
-        mProgram.drawBoxes(boxes);
-    }
-    glEndPixelLocalStorageANGLE(2, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_DONT_CARE}));
-
-    attachTexture2DToScratchFBO(tex);
-    std::vector<uint8_t> actual(H * W * 4);
-    glReadPixels(0, 0, W, H, GL_RGBA_INTEGER, GL_UNSIGNED_BYTE, actual.data());
-    EXPECT_EQ(expected, actual);
-
-    ASSERT_GL_NO_ERROR();
 }
 
 // Check that binding mipmap levels to PLS is supported.
