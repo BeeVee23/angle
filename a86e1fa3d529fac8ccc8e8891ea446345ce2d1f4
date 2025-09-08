@@ -34,6 +34,24 @@
       "parentUuid": "62ffa9b9_ebf79c1b",
       "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6891b68_20edb046",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 13934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T15:13:50Z",
+      "side": 1,
+      "message": "\"Swap\" is a very slow operation because of vsync. Our tests are not particularly fast given how much glReadPixels is interleaved with draws. If we start adding swap in between too, it\u0027ll only get worse.\n\nObviously a few swaps in one test is not a problem, but better not make a habit of it. 😊\n\nIn this case, users can always add swaps during debugging. If you believe swap in between these draw calls has a value, it merits a dedicated test.",
+      "parentUuid": "1b40e09c_ce704dbb",
+      "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
