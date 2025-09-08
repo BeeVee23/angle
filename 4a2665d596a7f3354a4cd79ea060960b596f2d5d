@@ -104,6 +104,30 @@
       },
       "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7363d2_bfca76af",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T15:58:43Z",
+      "side": 1,
+      "message": "Ok so this was there from the beginning it seems, and I didn\u0027t find any prior discussions.\n\nThat said, I just noticed that in line 436 we actually calculate whether the format is renderable or not based on `drmFormatModifierTilingFeatures`... but the format itself is not used for anything other than knowing whether it\u0027s color or depth/stencil.\n\nSo how about passing `vkFormat` to `GetUsageFlags` below, then get `vulkanFormat` _after_ `mRenderable` is known using the correct `ImageAccess`?",
+      "parentUuid": "ca21132c_051761d5",
+      "range": {
+        "startLine": 408,
+        "startChar": 81,
+        "endLine": 408,
+        "endChar": 91
+      },
+      "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
