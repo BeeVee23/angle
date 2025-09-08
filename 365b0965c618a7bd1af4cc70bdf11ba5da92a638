@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647d7351_1924ecc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-08T02:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f4c5cf_1ea2fa07",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "365b0965c618a7bd1af4cc70bdf11ba5da92a638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8990c403_6054884f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-07T21:25:45Z",
       "side": 1,
       "message": "I also tested this with a capture and replay since I don\u0027t think our CI isn\u0027t running this test, it isn\u0027t enabled for SwiftShader.\n\nI ran the following sequence on desktop Linux:\n```\nautoninja -C out/DebugWithCapture angle_end2end_tests\n\nANGLE_CAPTURE_ENABLED\u003d1 ANGLE_CAPTURE_OUT_DIR\u003d~/angle/src/tests/restricted_traces/angle_capture ANGLE_CAPTURE_FRAME_START\u003d1 ANGLE_CAPTURE_FRAME_END\u003d3 out/DebugWithCapture/angle_end2end_tests --gtest_filter\u003d\"*CopyImageSubDataCubeMapArray*Vulkan\" --verbose\n\nautoninja -C out/Debug angle_trace_tests\n\nout/Debug/angle_trace_tests --gtest_filter\u003d*angle_capture  --verbose --fixed-test-time-with-warmup 5 --screenshot-dir /tmp --screenshot-frame -1\n```\nand verified that I got correct colors for each frame (red, then green, then blue).",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "365b0965c618a7bd1af4cc70bdf11ba5da92a638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c428d0a4_43348300",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-08T02:58:59Z",
+      "side": 1,
+      "message": "Thanks Cody! That\u0027s great to hear.",
+      "parentUuid": "8990c403_6054884f",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-07T21:25:45Z",
       "side": 1,
       "message": "I don\u0027t think you need to normalize since you are already passing in a unit vector, but it shouldn\u0027t hurt anything, and gives us some test coverage for the builtin.",
+      "range": {
+        "startLine": 13877,
+        "startChar": 39,
+        "endLine": 13877,
+        "endChar": 48
+      },
+      "revId": "365b0965c618a7bd1af4cc70bdf11ba5da92a638",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11126fd1_7bdcf417",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 13877,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-08T02:58:59Z",
+      "side": 1,
+      "message": "yeah right, just to make sure it\u0027s always length 1, I will leave it as it is?",
+      "parentUuid": "e698463e_b941d39f",
       "range": {
         "startLine": 13877,
         "startChar": 39,
