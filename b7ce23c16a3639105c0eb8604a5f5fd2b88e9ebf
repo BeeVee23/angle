@@ -51,6 +51,24 @@
       "message": "`",
       "revId": "b7ce23c16a3639105c0eb8604a5f5fd2b88e9ebf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b9ce2c_a614db83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T20:31:28Z",
+      "side": 1,
+      "message": "Oof, looks like d3d still hits this assert, in feedback loops this time",
+      "parentUuid": "582118b7_50f4d77e",
+      "revId": "b7ce23c16a3639105c0eb8604a5f5fd2b88e9ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
