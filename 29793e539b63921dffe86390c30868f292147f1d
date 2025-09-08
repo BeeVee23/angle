@@ -87,6 +87,24 @@
       "parentUuid": "9a057154_44dc12c1",
       "revId": "29793e539b63921dffe86390c30868f292147f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4cf366_854cadce",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-08T20:44:28Z",
+      "side": 1,
+      "message": "PS3 is gemni generated code, and it is perfect, and even added the comment! I merely copy/pasted it here.",
+      "parentUuid": "46c765c2_61393381",
+      "revId": "29793e539b63921dffe86390c30868f292147f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
