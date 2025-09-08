@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fb908f_a8068328",
+        "filename": "src/common/string_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T03:31:08Z",
+      "side": 1,
+      "message": "```suggestion\n    bin.reserve(hexStr.length() / 2);\n```",
+      "revId": "4293d7b39a0e33c152dda28601e6587bf4e4ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce346a7_120b7e1d",
+        "filename": "src/common/string_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T03:31:08Z",
+      "side": 1,
+      "message": "Forgot to turn this into `string_view` too.",
+      "revId": "4293d7b39a0e33c152dda28601e6587bf4e4ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
