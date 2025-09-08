@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ffa9b9_ebf79c1b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 13934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T14:45:17Z",
+      "side": 1,
+      "message": "Drive-by: These `swapBuffers` should be unnecessary for the purposes of the test.",
+      "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
