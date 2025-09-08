@@ -76,6 +76,8 @@ constexpr size_t kMaxClientArrays = 16;
 
 GLint **gUniformLocations;
 GLuint gCurrentProgram = 0;
+GLuint gCurrentContext = 0;
+GLuint *gCurrentProgramPerContext;
 
 // TODO(jmadill): Hide from the traces. http://anglebug.com/42266223
 BlockIndexesMap gUniformBlockIndexes;
@@ -116,6 +118,16 @@ void UniformBlockBinding(GLuint program, GLuint uniformblockIndex, GLuint bindin
 void UpdateCurrentProgram(GLuint program)
 {
     gCurrentProgram = program;
+}
+
+void UpdateCurrentContext(GLuint context)
+{
+    gCurrentContext = context;
+}
+
+void UpdateCurrentProgramPerContext(GLuint program)
+{
+    gCurrentProgramPerContext[gCurrentContext] = program;
 }
 
 uint8_t *gBinaryData;
@@ -196,6 +208,7 @@ void InitializeReplay5(const char *binaryDataFileName,
                        GLuint maxEGLSyncID)
 {
     gFrameCaptureBinaryData = gTraceCallbacks->ConfigureBinaryDataLoader(binaryDataFileName);
+    gCurrentProgramPerContext = new GLuint[maxContext + 1];
 
     InitializeReplay4(binaryDataFileName, maxClientArraySize, readBufferSize, resourceIDBufferSize,
                       contextId, maxBuffer, maxContext, maxFenceNV, maxFramebuffer, maxImage,
@@ -395,6 +408,7 @@ void FinishReplay()
         delete[] gFramebufferMapPerContext[i];
     }
     delete[] gFramebufferMapPerContext;
+    delete[] gCurrentProgramPerContext;
 
     if (gFrameCaptureBinaryData)
     {

@@ -970,6 +970,14 @@ void Capture(std::vector<CallCapture> *setupCalls, CallCapture &&call)
     setupCalls->emplace_back(std::move(call));
 }
 
+void CaptureUpdateCurrentContext(gl::ContextID contextID, std::vector<CallCapture> *callsOut)
+{
+    ParamBuffer paramBuffer;
+    paramBuffer.addValueParam("context", ParamType::TGLuint, contextID.value);
+
+    callsOut->emplace_back("UpdateCurrentContext", std::move(paramBuffer));
+}
+
 void CaptureUpdateCurrentProgram(const CallCapture &call,
                                  int programParamPos,
                                  std::vector<CallCapture> *callsOut)
@@ -981,7 +989,7 @@ void CaptureUpdateCurrentProgram(const CallCapture &call,
     ParamBuffer paramBuffer;
     paramBuffer.addValueParam("program", ParamType::TGLuint, programID.value);
 
-    callsOut->emplace_back("UpdateCurrentProgram", std::move(paramBuffer));
+    callsOut->emplace_back("UpdateCurrentProgramPerContext", std::move(paramBuffer));
 }
 
 bool ProgramNeedsReset(const gl::Context *context,
@@ -1343,6 +1351,13 @@ void WriteCppReplayFunctionWithPartsMultiContext(const gl::ContextID contextID,
             egl::CaptureMakeCurrent(nullptr, true, nullptr, {0}, {0}, cID, EGL_TRUE);
         out << "    ";
         WriteCppReplayForCall(makeCurrentCall, replayWriter, out, header, binaryData,
+                              maxResourceIDBufferSize);
+        out << ";\n";
+        callCount++;
+        std::vector<CallCapture> updateCurrentContextCall;
+        CaptureUpdateCurrentContext(cID, &updateCurrentContextCall);
+        out << "    ";
+        WriteCppReplayForCall(updateCurrentContextCall[0], replayWriter, out, header, binaryData,
                               maxResourceIDBufferSize);
         out << ";\n";
         callCount++;
@@ -3019,6 +3034,7 @@ void CaptureCustomShaderProgram(const char *name,
     call.params.addValueParam("shaderProgram", ParamType::TGLuint,
                               call.params.getReturnValue().value.GLuintVal);
     call.customFunctionName = name;
+    call.isSyncPoint        = true;
     callsOut.emplace_back(std::move(call));
 }
 
@@ -4480,6 +4496,7 @@ void CaptureMidExecutionSetup(const gl::Context *context,
     auto cap = [setupCalls](CallCapture &&call) { setupCalls->emplace_back(std::move(call)); };
 
     cap(egl::CaptureMakeCurrent(nullptr, true, nullptr, {0}, {0}, context->id(), EGL_TRUE));
+    CaptureUpdateCurrentContext(context->id(), setupCalls);
 
     // Vertex input states. Must happen after buffer data initialization. Do not capture on GLES1.
     if (!context->isGLES1())
@@ -6798,6 +6815,20 @@ void FrameCaptureShared::maybeOverrideEntryPoint(const gl::Context *context,
             break;
         }
 
+        // Set syncpoint for these entrypoints and fall through to default action
+        case EntryPoint::GLAttachShader:
+            [[fallthrough]];
+        case EntryPoint::GLDeleteShader:
+            [[fallthrough]];
+        case EntryPoint::GLUseProgram:
+            [[fallthrough]];
+        case EntryPoint::GLDeleteProgram:
+            [[fallthrough]];
+        case EntryPoint::GLLinkProgram:
+        {
+            inCall.isSyncPoint = true;
+            [[fallthrough]];
+        }
         default:
         {
             // Pass the single call through
@@ -9010,6 +9041,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                 out << "\n";
                 out << "    eglMakeCurrent(NULL, NULL, NULL, gContextMap2[" << context->id()
                     << "]);\n";
+                out << "    UpdateCurrentContext(" << context->id() << ");\n";
             }
 
             out << "}\n";
@@ -9118,7 +9150,8 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                 {
                     contextChanged = true;
                     bodyStream << "    eglMakeCurrent(NULL, NULL, NULL, gContextMap2["
-                               << contextID.value << "]);\n\n";
+                               << contextID.value << "]);\n";
+                    bodyStream << "    UpdateCurrentContext(" << contextID.value << ");\n\n";
                 }
 
                 // Then append the Reset calls
@@ -9138,6 +9171,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
         {
             resetBodyStream << "    eglMakeCurrent(NULL, NULL, NULL, gContextMap2["
                             << context->id().value << "]);\n";
+            resetBodyStream << "    UpdateCurrentContext(" << context->id().value << ");\n";
         }
 
         // Now that we're back on the main context, reset any additional state
