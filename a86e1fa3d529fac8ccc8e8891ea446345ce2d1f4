@@ -70,6 +70,24 @@
       "parentUuid": "c6891b68_20edb046",
       "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6b7898_eff4ad43",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 13934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T20:21:41Z",
+      "side": 1,
+      "message": "The draw-based checks were good, just the `swapBuffers()` could have been removed (+ the `glBindFramebuffer(GL_FRAMEBUFFER, 0);` at the top probably).",
+      "parentUuid": "a82d3648_6c4139a2",
+      "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
