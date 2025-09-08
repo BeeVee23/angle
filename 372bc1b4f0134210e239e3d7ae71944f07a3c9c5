@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b95e4d8_f567a48d",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-08T08:37:22Z",
+      "side": 1,
+      "message": "Patchset#5 has this change (line #1634~#1640). This is because the tests below are crashed on linux due to the segmentation fault. (It works fine on android)\n```\nWebGLCompatibilityTest.DrawArraysBufferOutOfBoundsNonInstanced/*Vulkan_SwiftShader*\n```\nTo avoid the overflow case, we need to make `mBufferAccessValidationEnabled` true, which is changed to false in this patch. \n\nI tried to change `VertexArray::updateCachedBufferBindingSize()` and `ValidateDrawArraysAttribs()` functions, but it keeps making unnecessary changes and it seems that the unnecessary changes would also harm stability.\nTo make it easier, I just skip the overflow case when the extension is enabled.\nCould you please review this?",
+      "revId": "372bc1b4f0134210e239e3d7ae71944f07a3c9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
