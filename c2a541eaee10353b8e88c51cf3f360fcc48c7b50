@@ -22,6 +22,30 @@
       },
       "revId": "c2a541eaee10353b8e88c51cf3f360fcc48c7b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86348cf8_c576ad4f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T14:57:34Z",
+      "side": 1,
+      "message": "None. I left it so this code is not optimized out by the compiler.",
+      "parentUuid": "619a5420_7dbba5c7",
+      "range": {
+        "startLine": 38,
+        "startChar": 91,
+        "endLine": 38,
+        "endChar": 102
+      },
+      "revId": "c2a541eaee10353b8e88c51cf3f360fcc48c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
