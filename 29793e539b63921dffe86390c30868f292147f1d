@@ -51,6 +51,24 @@
       "parentUuid": "87d7f7ba_c7d5d0d6",
       "revId": "29793e539b63921dffe86390c30868f292147f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a057154_44dc12c1",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-08T20:21:04Z",
+      "side": 1,
+      "message": "Right, my understanding is that the whole else part is not feasible, exactly like you pointed out. But somehow in certain cases compiler still try to compile it and hitting the static_assert. So the idea here is just to trick the compiler. I think this should work. std::enable_if should also work, I think.",
+      "parentUuid": "fb964f33_7e1726e7",
+      "revId": "29793e539b63921dffe86390c30868f292147f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
