@@ -16,6 +16,24 @@
       "message": "Patchset#5 has this change (line #1634~#1640). This is because the tests below are crashed on linux due to the segmentation fault. (It works fine on android)\n```\nWebGLCompatibilityTest.DrawArraysBufferOutOfBoundsNonInstanced/*Vulkan_SwiftShader*\n```\nTo avoid the overflow case, we need to make `mBufferAccessValidationEnabled` true, which is changed to false in this patch. \n\nI tried to change `VertexArray::updateCachedBufferBindingSize()` and `ValidateDrawArraysAttribs()` functions, but it keeps making unnecessary changes and it seems that the unnecessary changes would also harm stability.\nTo make it easier, I just skip the overflow case when the extension is enabled.\nCould you please review this?",
       "revId": "372bc1b4f0134210e239e3d7ae71944f07a3c9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24917642_62cff28b",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T14:42:37Z",
+      "side": 1,
+      "message": "Took a quick look, I think what you did makes sense. SwiftShader supports robust access, but the tests don\u0027t enable robustness. Without robustness, it makes sense for the draw call to crash.\n\nI do wonder what the expectation is if:\n\n* WebGL is enabled\n* Robustness is not enabled\n* RBAB is not supported\n\n@geofflang@chromium.org do you think we\u0027re supposed to validate the draw call in that case? I think the only way to get into that situation in real life is if the device doesn\u0027t support robustness at all, yet they get webgl. If that\u0027s not allowed, I wonder why we\u0027re even testing this combination (or why webgl doesn\u0027t implicitly enable robustness).",
+      "parentUuid": "7b95e4d8_f567a48d",
+      "revId": "372bc1b4f0134210e239e3d7ae71944f07a3c9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
