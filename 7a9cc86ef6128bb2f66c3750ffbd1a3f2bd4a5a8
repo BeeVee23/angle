@@ -33,6 +33,24 @@
       "message": "Instead of passing this around and giving it `nullptr` everywhere, how about using `format.getActualBufferVkFormat(renderer, false);` directly in the single place this is needed?",
       "revId": "7a9cc86ef6128bb2f66c3750ffbd1a3f2bd4a5a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc3af17_0da95c82",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3960,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-08T18:01:26Z",
+      "side": 1,
+      "message": "Just to confirm, do you mean not returning VkFormat here but return vk::Format from upper layer call `TextureVk::getBufferView`, and then let the caller (`DescriptorSetDescBuilder::updateImages`) call `format.getActualBufferVkFormat`?\n\nSince the `TextureVk::getBufferView` has some logic on converting formats, I was worrying that the getView here could also have special handling in the future which will then make the code brittle, as the view is the other output that should be strongly correlated with the format IIUC. So I thought they both should come from the same place (getView) for consistency.",
+      "parentUuid": "9ef5f901_fe3a622d",
+      "revId": "7a9cc86ef6128bb2f66c3750ffbd1a3f2bd4a5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
