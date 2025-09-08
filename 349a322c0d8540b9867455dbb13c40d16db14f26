@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6a4cbe_f761ddc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-08T21:20:22Z",
+      "side": 1,
+      "message": "Fantastic work implementing this Chris! lgtm with one question and one typo request.",
+      "revId": "349a322c0d8540b9867455dbb13c40d16db14f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb714b06_d06bcfe2",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-08T21:20:22Z",
+      "side": 1,
+      "message": "Since this test is actually named \"Coherency\", is duplicating the test logic for both values of \"noncoherent\" the best way of extending this particular test? Thinking about whether it would be better to factor this logic into a member function of PixelLocalStorageTest and call it twice from two differently named tests.",
+      "revId": "349a322c0d8540b9867455dbb13c40d16db14f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a48e6e4c_c0014557",
@@ -14,6 +48,29 @@
       "writtenOn": "2025-09-08T20:28:51Z",
       "side": 1,
       "message": "A little unclear what this means. \"It\u0027s not valid but make sure the above is valid\"?!",
+      "revId": "349a322c0d8540b9867455dbb13c40d16db14f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69845c5_f9f8a5f6",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-08T21:20:22Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"funcions\" is a possible misspelling of \"functions\".\n\nTo bypass Spellchecker, ad...\n\n\"funcions\" is a possible misspelling of \"functions\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 1993,
+        "startChar": 73,
+        "endLine": 1993,
+        "endChar": 81
+      },
       "revId": "349a322c0d8540b9867455dbb13c40d16db14f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
