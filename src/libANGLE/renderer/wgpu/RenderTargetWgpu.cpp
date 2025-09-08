@@ -56,4 +56,5 @@ angle::Result RenderTargetWgpu::flushImageStagedUpdates(ContextWgpu *contextWgpu
                                               deferredClearIndex));
     return angle::Result::Continue;
 }
+
 }  // namespace rx
