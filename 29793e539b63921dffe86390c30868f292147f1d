@@ -69,6 +69,24 @@
       "parentUuid": "fb964f33_7e1726e7",
       "revId": "29793e539b63921dffe86390c30868f292147f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c765c2_61393381",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T20:22:32Z",
+      "side": 1,
+      "message": "Ack. If `std::enable_if` doesn\u0027t work, maybe just `ASSERT(false)` here with a comment.",
+      "parentUuid": "9a057154_44dc12c1",
+      "revId": "29793e539b63921dffe86390c30868f292147f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
