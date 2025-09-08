@@ -88,6 +88,24 @@
       "parentUuid": "a82d3648_6c4139a2",
       "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20573f36_53db4125",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 13934,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-09-08T20:38:49Z",
+      "side": 1,
+      "message": "sounds good. Done. This will make adding those swapBuffers locally for testing easier too.",
+      "parentUuid": "dd6b7898_eff4ad43",
+      "revId": "a86e1fa3d529fac8ccc8e8891ea446345ce2d1f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
