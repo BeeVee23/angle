@@ -703,9 +703,17 @@ class BitSetArray final
     constexpr uint64_t bits() const
     {
         static_assert(N < 64);
-        static_assert(priv::kDefaultBitSetSize == 32);
-        uint64_t result = mBaseBitSetArray[1].bits();
-        return (result << 32) | mBaseBitSetArray[0].bits();
+        if constexpr (priv::kDefaultBitSetSize == 32)
+        {
+            uint64_t result = mBaseBitSetArray[1].bits();
+            return (result << 32) | mBaseBitSetArray[0].bits();
+        }
+        else
+        {
+            ASSERT(priv::kDefaultBitSetSize == 64);
+            ASSERT(kArraySize == 1);
+            return mBaseBitSetArray[0].bits();
+        }
     }
 
     // Produces a mask of ones up to the "x"th bit.
