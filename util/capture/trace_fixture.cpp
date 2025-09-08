@@ -76,6 +76,8 @@ constexpr size_t kMaxClientArrays = 16;
 
 GLint **gUniformLocations;
 GLuint gCurrentProgram = 0;
+GLuint gCurrentContext = 0;
+GLuint *gCurrentProgramPerContext;
 
 // TODO(jmadill): Hide from the traces. http://anglebug.com/42266223
 BlockIndexesMap gUniformBlockIndexes;
@@ -116,6 +118,18 @@ void UniformBlockBinding(GLuint program, GLuint uniformblockIndex, GLuint bindin
 void UpdateCurrentProgram(GLuint program)
 {
     gCurrentProgram = program;
+    // gCurrentContext will be zero for legacy traces
+    gCurrentProgramPerContext[gCurrentContext] = program;
+}
+
+void UpdateCurrentContext(GLuint context)
+{
+    gCurrentContext = context;
+}
+
+void UpdateCurrentProgramPerContext(GLuint program)
+{
+    gCurrentProgramPerContext[gCurrentContext] = program;
 }
 
 uint8_t *gBinaryData;
@@ -228,6 +242,7 @@ void InitializeReplay4(const char *binaryDataFileName,
                        uint32_t maxVertexArray,
                        GLuint maxEGLSyncID)
 {
+    gMaxContexts = maxContext + 1;
     InitializeReplay3(binaryDataFileName, maxClientArraySize, readBufferSize, resourceIDBufferSize,
                       contextId, maxBuffer, maxContext, maxFenceNV, maxFramebuffer, maxImage,
                       maxMemoryObject, maxProgramPipeline, maxQuery, maxRenderbuffer, maxSampler,
@@ -236,7 +251,6 @@ void InitializeReplay4(const char *binaryDataFileName,
     gEGLSyncMap = AllocateZeroedValues<EGLSync>(maxEGLSyncID);
     gEGLDisplay = eglGetCurrentDisplay();
 
-    gMaxContexts              = maxContext + 1;
     gFramebufferMapPerContext = new GLuint *[gMaxContexts];
     memset(gFramebufferMapPerContext, 0, sizeof(GLuint *) * (gMaxContexts));
     for (uint8_t i = 0; i < gMaxContexts; i++)
@@ -361,6 +375,14 @@ void InitializeReplay(const char *binaryDataFileName,
     memset(gUniformLocations, 0, sizeof(GLint *) * (maxShaderProgram + 1));
 
     gContextMap[0] = EGL_NO_CONTEXT;
+
+    // For legacy traces, repurpose gCurrentProgramPerContext array for single program/context
+    uint32_t numContexts = 1;
+    if (gMaxContexts)
+    {
+        numContexts = gMaxContexts;
+    }
+    gCurrentProgramPerContext = new GLuint[numContexts];
 }
 
 void FinishReplay()
@@ -395,6 +417,7 @@ void FinishReplay()
         delete[] gFramebufferMapPerContext[i];
     }
     delete[] gFramebufferMapPerContext;
+    delete[] gCurrentProgramPerContext;
 
     if (gFrameCaptureBinaryData)
     {
