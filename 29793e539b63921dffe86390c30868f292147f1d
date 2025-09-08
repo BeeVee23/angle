@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789914ed_ec1f7a77",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T19:33:57Z",
+      "side": 1,
+      "message": "This can be static_assert.",
+      "revId": "29793e539b63921dffe86390c30868f292147f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d7f7ba_c7d5d0d6",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T19:33:57Z",
+      "side": 1,
+      "message": "This on the other hand is not valid. If array size is 1, we wouldn\u0027t be using `BitSetArray` at all. So this situation should never happen.\n\nThe only way `bits()` on a 64-bit-based bitset array makes sense is if the bitset array has multiple elements (like, you can create a unit test for this in `bitset_utils_unittest`; create a `BitSet\u003c100\u003e` and call `bits()` on it), and we are ok with only retrieving the first 64 bits.",
+      "revId": "29793e539b63921dffe86390c30868f292147f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
