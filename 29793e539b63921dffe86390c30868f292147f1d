@@ -33,6 +33,24 @@
       "message": "This on the other hand is not valid. If array size is 1, we wouldn\u0027t be using `BitSetArray` at all. So this situation should never happen.\n\nThe only way `bits()` on a 64-bit-based bitset array makes sense is if the bitset array has multiple elements (like, you can create a unit test for this in `bitset_utils_unittest`; create a `BitSet\u003c100\u003e` and call `bits()` on it), and we are ok with only retrieving the first 64 bits.",
       "revId": "29793e539b63921dffe86390c30868f292147f1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb964f33_7e1726e7",
+        "filename": "src/common/bitset_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T19:35:35Z",
+      "side": 1,
+      "message": "Maybe instead what we need is `std::enable_if` on top of the function, so that `bits()` is never generated for 64-bit arrays? AFAICT, we don\u0027t actually expect to call `bits()` on any bitset that has more 64 bits, so the else path should never happen.",
+      "parentUuid": "87d7f7ba_c7d5d0d6",
+      "revId": "29793e539b63921dffe86390c30868f292147f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
