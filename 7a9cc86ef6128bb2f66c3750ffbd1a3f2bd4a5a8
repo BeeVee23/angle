@@ -51,6 +51,24 @@
       "parentUuid": "9ef5f901_fe3a622d",
       "revId": "7a9cc86ef6128bb2f66c3750ffbd1a3f2bd4a5a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf55ab27_65c22655",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3960,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-08T20:23:49Z",
+      "side": 1,
+      "message": "Ack, that\u0027s reasonable.",
+      "parentUuid": "8dc3af17_0da95c82",
+      "revId": "7a9cc86ef6128bb2f66c3750ffbd1a3f2bd4a5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
