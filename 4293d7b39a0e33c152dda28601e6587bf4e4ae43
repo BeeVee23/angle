@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a9e594_728ae7da",
+        "filename": "src/common/string_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-08T16:59:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f5fb908f_a8068328",
+      "revId": "4293d7b39a0e33c152dda28601e6587bf4e4ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ce346a7_120b7e1d",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-08T03:31:08Z",
       "side": 1,
       "message": "Forgot to turn this into `string_view` too.",
+      "revId": "4293d7b39a0e33c152dda28601e6587bf4e4ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4976160c_e42e9d46",
+        "filename": "src/common/string_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-08T16:59:41Z",
+      "side": 1,
+      "message": "oops ... good catch, done!",
+      "parentUuid": "5ce346a7_120b7e1d",
       "revId": "4293d7b39a0e33c152dda28601e6587bf4e4ae43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
