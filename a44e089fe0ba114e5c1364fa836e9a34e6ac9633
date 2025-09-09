@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338ca234_f7253dae",
+        "filename": "src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-09T20:47:08Z",
+      "side": 1,
+      "message": "I wonder if in the future we will want to eagerly flush these if possible, since I feel that the copy will typically be necessary and should happen sooner rather than later. A future thought.",
+      "range": {
+        "startLine": 504,
+        "startChar": 14,
+        "endLine": 504,
+        "endChar": 46
+      },
+      "revId": "a44e089fe0ba114e5c1364fa836e9a34e6ac9633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
