@@ -77,11 +77,11 @@ VkImageTiling AhbDescUsageToVkImageTiling(const AHardwareBuffer_Desc &ahbDescrip
 // https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/chap11.html#memory-external-android-hardware-buffer-usage
 VkImageUsageFlags AhbDescUsageToVkImageUsage(const AHardwareBuffer_Desc &ahbDescription,
                                              bool isDepthOrStencilFormat,
-                                             bool isExternal)
+                                             bool hasValidBufferFormat)
 {
     VkImageUsageFlags usage = 0;
 
-    if (!isExternal)
+    if (hasValidBufferFormat)
     {
         usage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
     }
@@ -139,6 +139,12 @@ gl::TextureType AhbDescUsageToTextureType(const AHardwareBuffer_Desc &ahbDescrip
 }
 // TODO(anglebug.com/42266422): remove when NDK header is updated to contain FRONT_BUFFER usage flag
 constexpr uint64_t kAHardwareBufferUsageFrontBuffer = (1ULL << 32);
+
+constexpr uint32_t kColorRenderableRequiredBits = VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT;
+constexpr uint32_t kDepthStencilRenderableRequiredBits =
+    VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
+constexpr uint32_t kTextureableRequiredBits =
+    VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
 }  // namespace
 
 HardwareBufferImageSiblingVkAndroid::HardwareBufferImageSiblingVkAndroid(EGLClientBuffer buffer)
@@ -188,6 +194,15 @@ egl::Error HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer(
     bufferFormatProperties.sType =
         VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID;
     bufferFormatProperties.pNext = nullptr;
+
+    VkAndroidHardwareBufferFormatResolvePropertiesANDROID bufferFormatResolveProperties = {};
+    if (renderer->getFeatures().supportsExternalFormatResolve.enabled)
+    {
+        bufferFormatResolveProperties.sType =
+            VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID;
+        bufferFormatResolveProperties.pNext = nullptr;
+        vk::AddToPNextChain(&bufferFormatProperties, &bufferFormatResolveProperties);
+    }
 
     VkAndroidHardwareBufferPropertiesANDROID bufferProperties = {};
     bufferProperties.sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID;
@@ -298,12 +313,6 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     ANGLE_VK_TRY(displayVk, vkGetAndroidHardwareBufferPropertiesANDROID(device, hardwareBuffer,
                                                                         &bufferProperties));
 
-    const bool isExternal = bufferFormatProperties.format == VK_FORMAT_UNDEFINED;
-
-    VkExternalFormatANDROID externalFormat = {};
-    externalFormat.sType                   = VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID;
-    externalFormat.externalFormat          = 0;
-
     // Use bufferFormatProperties.format directly when possible.  For RGBX, the spec requires the
     // corresponding format to be RGB, which is not _technically_ correct.  The Vulkan backend uses
     // the RGBX8_ANGLE format, so that's overriden.
@@ -315,7 +324,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     {
         vkFormat = &renderer->getFormat(GL_RGBX8_ANGLE);
     }
-    else if (!isExternal)
+    else if (bufferFormatProperties.format != VK_FORMAT_UNDEFINED)
     {
         vkFormat = &renderer->getFormat(vk::GetFormatIDFromVkFormat(bufferFormatProperties.format));
     }
@@ -325,13 +334,42 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
             &renderer->getFormat(angle::android::NativePixelFormatToGLInternalFormat(pixelFormat));
     }
 
+    bool externalRenderTargetSupported =
+        renderer->getFeatures().supportsExternalFormatResolve.enabled &&
+        bufferFormatProperties.externalFormat != 0 &&
+        (bufferFormatProperties.formatFeatures & VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT) != 0 &&
+        bufferFormatResolveProperties.colorAttachmentFormat != VK_FORMAT_UNDEFINED;
+
+    bool useExternalFormat = false;
+    if (bufferFormatProperties.format != VK_FORMAT_UNDEFINED)
+    {
+        const angle::FormatID actualRenderableFormatID =
+            vkFormat->getActualRenderableImageFormatID();
+        bool bufferFormatRenderTargetSupported = renderer->hasImageFormatFeatureBits(
+            actualRenderableFormatID, kColorRenderableRequiredBits);
+
+        // Some driver returns both valid format and valid externalFormat, but only externalFormat
+        // supports rendering. Use externalFormat when external format supports color attachment but
+        // buffer format does not.
+        if (externalRenderTargetSupported && !bufferFormatRenderTargetSupported)
+        {
+            ASSERT(renderer->getFormat(vk::GetFormatIDFromVkFormat(bufferFormatProperties.format))
+                       .getActualRenderableImageFormat()
+                       .isYUV);
+            useExternalFormat = true;
+        }
+    }
+    else
+    {
+        ASSERT(bufferFormatProperties.externalFormat != 0);
+        // Only externalFormat is valid, we have to use the externalFormat.
+        useExternalFormat = true;
+    }
+
     const angle::Format &imageFormat = vkFormat->getActualRenderableImageFormat();
     bool isDepthOrStencilFormat      = imageFormat.hasDepthOrStencilBits();
     mFormat                          = gl::Format(vkFormat->getIntendedGLFormat());
 
-    bool externalRenderTargetSupported =
-        renderer->getFeatures().supportsExternalFormatResolve.enabled &&
-        bufferFormatResolveProperties.colorAttachmentFormat != VK_FORMAT_UNDEFINED;
     // Can assume based on us getting here already. The supportsYUVSamplerConversion
     // check below should serve as a backup otherwise.
     bool externalTexturingSupported = true;
@@ -342,10 +380,15 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     AHardwareBuffer_Desc ahbDescription;
     functions.describe(hardwareBuffer, &ahbDescription);
     VkImageTiling imageTilingMode = AhbDescUsageToVkImageTiling(ahbDescription);
+    bool hasValidBufferFormat     = bufferFormatProperties.format != VK_FORMAT_UNDEFINED;
     VkImageUsageFlags usage =
-        AhbDescUsageToVkImageUsage(ahbDescription, isDepthOrStencilFormat, isExternal);
+        AhbDescUsageToVkImageUsage(ahbDescription, isDepthOrStencilFormat, hasValidBufferFormat);
 
-    if (isExternal)
+    VkExternalFormatANDROID externalFormat = {};
+    externalFormat.sType                   = VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID;
+    externalFormat.externalFormat          = 0;
+
+    if (useExternalFormat)
     {
         ANGLE_VK_CHECK(displayVk, bufferFormatProperties.externalFormat != 0, VK_ERROR_UNKNOWN);
         externalFormat.externalFormat = bufferFormatProperties.externalFormat;
@@ -406,7 +449,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     VkImageCreateFlags imageCreateFlags = AhbDescUsageToVkImageCreateFlags(ahbDescription);
     vk::YcbcrConversionDesc conversionDesc{};
 
-    if (isExternal)
+    if (useExternalFormat)
     {
         if ((usage & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) != 0)
         {
@@ -425,7 +468,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
         }
     }
 
-    if (isExternal || imageFormat.isYUV)
+    if (useExternalFormat || imageFormat.isYUV)
     {
         // Note from Vulkan spec: Since GL_OES_EGL_image_external does not require the same sampling
         // and conversion calculations as Vulkan does, achieving identical results between APIs may
@@ -445,12 +488,12 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                 : vk::YcbcrLinearFilterSupport::Unsupported;
 
         conversionDesc.update(
-            renderer, isExternal ? bufferFormatProperties.externalFormat : 0,
+            renderer, useExternalFormat ? bufferFormatProperties.externalFormat : 0,
             bufferFormatProperties.suggestedYcbcrModel, bufferFormatProperties.suggestedYcbcrRange,
             bufferFormatProperties.suggestedXChromaOffset,
             bufferFormatProperties.suggestedYChromaOffset, vk::kDefaultYCbCrChromaFilter,
             bufferFormatProperties.samplerYcbcrConversionComponents,
-            isExternal ? angle::FormatID::NONE : imageFormat.id, linearFilterSupported);
+            useExternalFormat ? angle::FormatID::NONE : imageFormat.id, linearFilterSupported);
     }
 
     const gl::TextureType textureType = AhbDescUsageToTextureType(ahbDescription, layerCount);
@@ -494,25 +537,17 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                                          externalMemoryRequirements, 1, &dedicatedAllocInfoPtr,
                                          vk::kForeignDeviceQueueIndex, flags));
 
-    if (isExternal)
+    if (useExternalFormat)
     {
-        // External format means that we are working with VK_FORMAT_UNDEFINED,
-        // so hasImageFormatFeatureBits will assert. Set these based on
-        // presence of extensions or assumption.
         mRenderable  = externalRenderTargetSupported;
         mTextureable = externalTexturingSupported;
     }
     else
     {
-        constexpr uint32_t kColorRenderableRequiredBits = VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT;
-        constexpr uint32_t kDepthStencilRenderableRequiredBits =
-            VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
         mRenderable = renderer->hasImageFormatFeatureBits(actualRenderableFormatID,
                                                           kColorRenderableRequiredBits) ||
                       renderer->hasImageFormatFeatureBits(actualRenderableFormatID,
                                                           kDepthStencilRenderableRequiredBits);
-        constexpr uint32_t kTextureableRequiredBits =
-            VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
         mTextureable =
             renderer->hasImageFormatFeatureBits(actualRenderableFormatID, kTextureableRequiredBits);
     }
