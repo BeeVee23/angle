@@ -2777,6 +2777,57 @@ TEST_P(UniformTestES31, UniformReorderDoesNotBreakStructUniformsV2)
     ASSERT_NE(program, 0u);
 }
 
+// Adpated from
+// https://registry.khronos.org/webgl/sdk/tests/conformance/uniforms/no-over-optimization-on-uniform-array-10.html
+TEST_P(UniformTest, UniformArrayIsNotOverlyOptimized)
+{
+    int maxUniforms = 0;
+    glGetIntegerv(GL_MAX_FRAGMENT_UNIFORM_VECTORS, &maxUniforms);
+    ASSERT(maxUniforms > 2);
+
+    std::stringstream fragmentShader;
+    fragmentShader << "precision mediump float;\n";
+    fragmentShader << "uniform vec4 colorb[" << maxUniforms - 1 << "]; \n";
+    fragmentShader << "uniform vec4 colora[1];\n";
+    fragmentShader << "void main()\n";
+    fragmentShader << "{\n";
+    fragmentShader << "  gl_FragColor = vec4(colorb[0] + colora[0]);\n";
+    fragmentShader << "}\n";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), fragmentShader.str().c_str());
+
+    glUseProgram(program);
+
+    std::vector<GLint> uniformLocations(maxUniforms - 1, -1);
+    for (int i = 0; i < maxUniforms - 1; ++i)
+    {
+        std::stringstream uniformName;
+        uniformName << "colorb[";
+        uniformName << i;
+        uniformName << "]";
+        uniformLocations[i] = glGetUniformLocation(program, uniformName.str().c_str());
+    }
+    for (int i = 0; i < maxUniforms - 1; ++i)
+    {
+        GLfloat uniformValue[4] = {static_cast<GLfloat>(i) + 4, static_cast<GLfloat>(i) + 2,
+                                   static_cast<GLfloat>(i) + 3, static_cast<GLfloat>(i) + 1};
+        glUniform4fv(uniformLocations[i], 1, uniformValue);
+    }
+    for (int i = 0; i < maxUniforms - 1; ++i)
+    {
+        GLfloat uniformValue[4];
+        glGetUniformfv(program, uniformLocations[i], uniformValue);
+        EXPECT_NEAR(uniformValue[0], static_cast<GLfloat>(i) + 4,
+                    (static_cast<GLfloat>(i) + 4) * kMediumpFloatRelativePrecisionFactor);
+        EXPECT_NEAR(uniformValue[1], static_cast<GLfloat>(i) + 2,
+                    (static_cast<GLfloat>(i) + 2) * kMediumpFloatRelativePrecisionFactor);
+        EXPECT_NEAR(uniformValue[2], static_cast<GLfloat>(i) + 3,
+                    (static_cast<GLfloat>(i) + 3) * kMediumpFloatRelativePrecisionFactor);
+        EXPECT_NEAR(uniformValue[3], static_cast<GLfloat>(i) + 1,
+                    (static_cast<GLfloat>(i) + 1) * kMediumpFloatRelativePrecisionFactor);
+    }
+}
+
 // Test a uniform struct containing a non-square matrix and a boolean.
 // Minimal test case for a bug revealed by dEQP tests.
 TEST_P(UniformTestES3, StructWithNonSquareMatrixAndBool)
