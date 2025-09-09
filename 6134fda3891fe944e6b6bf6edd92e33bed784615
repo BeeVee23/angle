@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a188680_ced13635",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6728,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-09T21:03:53Z",
+      "side": 1,
+      "message": "Yeah, the old tests have the `\"...\\n\" \"...\\n\"` style. The weird thing here was the use of `std::string` for no reason to concat two static strings.",
+      "parentUuid": "eff6e36d_e354fdf6",
+      "range": {
+        "startLine": 6714,
+        "startChar": 0,
+        "endLine": 6728,
+        "endChar": 38
+      },
+      "revId": "6134fda3891fe944e6b6bf6edd92e33bed784615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d226a91_357f4bdf",
