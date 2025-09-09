@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41568374_7600e7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-09-09T19:15:13Z",
+      "side": 1,
+      "message": "One interesting difference is that the old Span was restricted to pool-allocated types. Not sure why that was important, unless one didn\u0027t want to reason about lifetimes.",
+      "revId": "4093233e3af746473f76e802669f4c15df6c94ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
