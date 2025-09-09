@@ -25,6 +25,12 @@ It can run in multiple ways.
 
     python3 compare_trace_screenshots.py versus_upgrade --before /my/trace/before --after /my/trace/after --out /my/trace/compare
 
+* `fuzz_ab`
+
+  Similar to `versus_upgrade` mode but uses "AE" metric with different fuzz factors like `versus_native` does
+
+    python3 compare_trace_screenshots.py fuzz_ab --a_dir /my/trace/a --b_dir /my/trace/b --out /my/trace/diff
+
 Prerequisites
 sudo apt-get install imagemagick
 '''
@@ -179,6 +185,50 @@ def versus_upgrade(args):
     print("Test completed successfully, no diffs detected")
 
 
+def fuzz_ab(args):
+
+    # Get a list of all the files in a_dir
+    a_files = sorted(os.listdir(args.a_dir))
+
+    # Get a list of all the files in b_dir
+    b_files = sorted(os.listdir(args.b_dir))
+
+    # If either list is missing files, this is a fail!
+    if a_files != b_files:
+        a_minus_b_files = list(sorted(set(a_files) - set(b_files)))
+        b_minus_a_files = list(sorted(set(b_files) - set(a_files)))
+        print("File lists don't match!")
+        if a_minus_b_files is not []:
+            print("Extra a_dir files: %s" % a_minus_b_files)
+        if b_minus_a_files is not []:
+            print("Extra b_dir files: %s" % b_minus_a_files)
+        exit(1)
+
+    # Walk through the a_files list and compare it with b_files
+    for a_image, b_image in zip(sorted(a_files), sorted(b_files)):
+
+        # Compare each of the images with different fuzz factors so we can see how each is doing
+        # `compare -metric AE -fuzz ${FUZZ} ${A_IMAGE} ${B_IMAGE} ${TRACE}_fuzz${FUZZ}_diff.png`
+        results = []
+        for fuzz in {0, 1, 2, 5, 10, 20}:
+            diff_file = args.outdir + "/" + a_image + "_fuzz" + str(fuzz) + "%_TEST_diff.png"
+            command = "compare -metric AE -fuzz " + str(fuzz) + "% " + os.path.join(
+                args.a_dir, a_image) + " " + os.path.join(args.b_dir, b_image) + " " + diff_file
+            logging.debug("Running " + command)
+            diff = subprocess.run(command, shell=True, capture_output=True)
+            for line in diff.stderr.splitlines():
+                if "unable to open image".encode('UTF-8') in line:
+                    results.append("NA".encode('UTF-8'))
+                else:
+                    results.append(diff.stderr)
+                    if args.discard_zero_diff_png and line.split()[0] == b'0':
+                        os.remove(diff_file)
+
+        print(a_image, results[0].decode('UTF-8'), results[1].decode('UTF-8'),
+              results[2].decode('UTF-8'), results[3].decode('UTF-8'), results[4].decode('UTF-8'),
+              results[5].decode('UTF-8'))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('-l', '--log', help='Logging level.', default=DEFAULT_LOG_LEVEL)
@@ -209,6 +259,15 @@ def main():
         '--after', help='Full path to dir containing *after* screenshots', required=True)
     versus_upgrade_parser.add_argument('--outdir', help='Where to write output files', default='.')
 
+    # This mode will compare images in two directories, and give you fuzzy comparison results
+    fuzz_ab_parser = subparsers.add_parser(
+        'fuzz_ab', help='Compare images in two directories, and give you fuzzy comparison results')
+    fuzz_ab_parser.add_argument(
+        '--a_dir', help='Full path to dir containing *A* screenshots', required=True)
+    fuzz_ab_parser.add_argument(
+        '--b_dir', help='Full path to dir containing *B* screenshots', required=True)
+    fuzz_ab_parser.add_argument('--outdir', help='Where to write output files', default='.')
+
     args = parser.parse_args()
 
     logging.basicConfig(level=args.log.upper())
@@ -218,6 +277,8 @@ def main():
             return versus_native(args)
         elif args.command == 'versus_upgrade':
             return versus_upgrade(args)
+        elif args.command == 'fuzz_ab':
+            return fuzz_ab(args)
         else:
             logging.fatal('Unknown command: %s' % args.command)
             return EXIT_FAILURE
