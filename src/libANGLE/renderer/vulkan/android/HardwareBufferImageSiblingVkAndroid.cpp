@@ -189,6 +189,15 @@ egl::Error HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer(
         VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID;
     bufferFormatProperties.pNext = nullptr;
 
+    VkAndroidHardwareBufferFormatResolvePropertiesANDROID bufferFormatResolveProperties = {};
+    if (renderer->getFeatures().supportsExternalFormatResolve.enabled)
+    {
+        bufferFormatResolveProperties.sType =
+            VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID;
+        bufferFormatResolveProperties.pNext = nullptr;
+        vk::AddToPNextChain(&bufferFormatProperties, &bufferFormatResolveProperties);
+    }
+
     VkAndroidHardwareBufferPropertiesANDROID bufferProperties = {};
     bufferProperties.sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID;
     bufferProperties.pNext = &bufferFormatProperties;
@@ -208,6 +217,13 @@ egl::Error HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer(
     uint64_t usage  = 0;
     angle::android::GetANativeWindowBufferProperties(windowBuffer, &width, &height, &depth,
                                                      &pixelFormat, &usage);
+
+    WARN() << " bufferFormatProperties.format=" << bufferFormatProperties.format
+           << "\n\t bufferFormatProperties.externalFormat=" << bufferFormatProperties.externalFormat
+           << "\n\t bufferFormatResolveProperties.colorAttachmentFormat=" << std::hex
+           << bufferFormatResolveProperties.colorAttachmentFormat
+           << "\n\t bufferFormatProperties.formatFeatures=0x" << std::hex
+           << bufferFormatProperties.formatFeatures;
 
     if (bufferFormatProperties.format == VK_FORMAT_UNDEFINED)
     {
@@ -345,6 +361,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     VkImageUsageFlags usage =
         AhbDescUsageToVkImageUsage(ahbDescription, isDepthOrStencilFormat, isExternal);
 
+    // If AHB has external format then we use it.
     if (isExternal)
     {
         ANGLE_VK_CHECK(displayVk, bufferFormatProperties.externalFormat != 0, VK_ERROR_UNKNOWN);
