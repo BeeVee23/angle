@@ -33,6 +33,24 @@
       "message": "Like I said in the other CL, the real problem is that d3d maps GL\u0027s RGB565 to **GL\u0027s** BGR565, but then makes all of ANGLE treat BGR565 as if it\u0027s RGB565.\n\nThis could probably be fixed if keep RGB565 mapped to RGB565 from GL\u0027s point of view, and map RGB565 to d3d\u0027s BGR565 only in d3d\u0027s view.\n\nHow about this, in `d3d11/texture_format_map.json`:\n\n```\n-  \"GL_RGB565\": \"B5G6R5_UNORM\",\n+  \"GL_RGB565\": \"R5G6B5_UNORM\",\n```\n\nAnd in `d3d11/texture_format_data.json`:\n\n```\n-  \"B5G6R5_UNORM\": {\n-  \"R5G6B5_UNORM\": {\n     \"texFormat\": \"DXGI_FORMAT_B5G6R5_UNORM\",\n```\n\n(probably also `\"channels\": \"bgr\"` needs fixing)\n\nThen you should be able to fix that other place where `RGB-\u003eBGR` copy is using `LoadToNative`, because d3d _doesn\u0027t_ hit that anymore.",
       "revId": "9405bc34e9c61672d7034cd4396e6c07ec8b9c26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643bf2da_fa70596d",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 3687,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-09T05:27:10Z",
+      "side": 1,
+      "message": "Thanks! I have uploaded a new CL to address the loading functions: https://chromium-review.googlesource.com/c/angle/angle/+/6916353",
+      "parentUuid": "d1f958a3_96f53176",
+      "revId": "9405bc34e9c61672d7034cd4396e6c07ec8b9c26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
