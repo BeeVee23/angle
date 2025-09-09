@@ -862,6 +862,17 @@ void InitializeImageLayoutAndMemoryBarrierDataMap(
         barrierData.dstStageMask &= supportedVulkanPipelineStageMask;
         ASSERT(barrierData.pipelineStageGroup ==
                GetPipelineStageGroupFromStageFlags(barrierData.dstStageMask));
+
+        // Use the GENERAL layout if possible and efficient.  By removing image layout transitions,
+        // we're able to issue more efficient synchronization.
+        if (features.supportsUnifiedImageLayouts.enabled &&
+            barrierData.layout != VK_IMAGE_LAYOUT_UNDEFINED &&
+            barrierData.layout != VK_IMAGE_LAYOUT_PRESENT_SRC_KHR &&
+            barrierData.layout != VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR)
+        {
+            ASSERT(barrierData.layout != VK_IMAGE_LAYOUT_PREINITIALIZED);
+            barrierData.layout = VK_IMAGE_LAYOUT_GENERAL;
+        }
     }
 
     // When dynamic rendering is not enabled, input attachments should use the GENERAL layout.
