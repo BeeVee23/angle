@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ff036f_1dcff7b9",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6706,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-09T13:53:36Z",
+      "side": 1,
+      "message": "nit: This file is pretty big and slow to compile. It\u0027s focus is on compiler tests.\n\nCould you please move this test to `TextureTest.cpp`?",
+      "revId": "6134fda3891fe944e6b6bf6edd92e33bed784615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271099b6_80e2458a",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6728,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-09T13:53:36Z",
+      "side": 1,
+      "message": "Weird way of writing the shader. This is how we write them in the tests:\n\n```suggestion\n    constexpr char kCS_RGBA32UI[] \u003d R\"(#version 320 es\nlayout(local_size_x\u003d1) in;\nlayout(rgba32ui, binding \u003d 0) uniform writeonly highp uimageBuffer img;\nvoid main() {\n    imageStore(img, 1, uvec4(1, 2, 3, 4));\n})\";\n\n    // Pass 2: write a 4-byte marker at texel index 4 (offset 16 bytes if R32UI view is used).\n    constexpr char kCS_R32UI[] \u003d R\"(#version 320 es\nlayout(local_size_x\u003d1) in;\nlayout(r32ui, binding \u003d 0) uniform highp uimageBuffer img;\nvoid main() {\n    imageStore(img, 4, uvec4(5));\n})\";\n```",
+      "range": {
+        "startLine": 6714,
+        "startChar": 0,
+        "endLine": 6728,
+        "endChar": 38
+      },
+      "revId": "6134fda3891fe944e6b6bf6edd92e33bed784615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d226a91_357f4bdf",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6788,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-09T13:53:36Z",
+      "side": 1,
+      "message": "That log is kind of overkill IMO. How about this?\n\n```suggestion\n    std::array\u003cuint32_t, kBufferBytes / sizeof(uint32_t)\u003e values;\n    memcpy(values.data(), bytes, kBufferBytes);\n\n    EXPECT_EQ(values[4], 5) \u003c\u003c \"values[16] is \" \u003c\u003c values[16];\n    EXPECT_EQ(values[5], 2);\n    EXPECT_EQ(values[6], 3);\n    EXPECT_EQ(values[7], 4);\n```",
+      "range": {
+        "startLine": 6765,
+        "startChar": 0,
+        "endLine": 6788,
+        "endChar": 8
+      },
+      "revId": "6134fda3891fe944e6b6bf6edd92e33bed784615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3caa7d_6637edc2",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6789,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-09T13:53:36Z",
+      "side": 1,
+      "message": "Please move this up right after the `memcpy`.",
+      "revId": "6134fda3891fe944e6b6bf6edd92e33bed784615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
