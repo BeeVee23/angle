@@ -209,10 +209,9 @@ egl::Error HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer(
     angle::android::GetANativeWindowBufferProperties(windowBuffer, &width, &height, &depth,
                                                      &pixelFormat, &usage);
 
-    if (bufferFormatProperties.format == VK_FORMAT_UNDEFINED)
+    if (bufferFormatProperties.externalFormat != 0)
     {
-        ASSERT(bufferFormatProperties.externalFormat != 0);
-        // We must have an external format, check that it supports texture sampling
+        // Use external format if we have one. Check that it supports texture sampling
         if (!(bufferFormatProperties.formatFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT))
         {
             std::ostringstream err;
@@ -298,7 +297,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     ANGLE_VK_TRY(displayVk, vkGetAndroidHardwareBufferPropertiesANDROID(device, hardwareBuffer,
                                                                         &bufferProperties));
 
-    const bool isExternal = bufferFormatProperties.format == VK_FORMAT_UNDEFINED;
+    const bool hasExternalFormat = bufferFormatProperties.externalFormat != 0;
 
     VkExternalFormatANDROID externalFormat = {};
     externalFormat.sType                   = VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID;
@@ -315,7 +314,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     {
         vkFormat = &renderer->getFormat(GL_RGBX8_ANGLE);
     }
-    else if (!isExternal)
+    else if (!hasExternalFormat)
     {
         vkFormat = &renderer->getFormat(vk::GetFormatIDFromVkFormat(bufferFormatProperties.format));
     }
@@ -343,11 +342,11 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     functions.describe(hardwareBuffer, &ahbDescription);
     VkImageTiling imageTilingMode = AhbDescUsageToVkImageTiling(ahbDescription);
     VkImageUsageFlags usage =
-        AhbDescUsageToVkImageUsage(ahbDescription, isDepthOrStencilFormat, isExternal);
+        AhbDescUsageToVkImageUsage(ahbDescription, isDepthOrStencilFormat, hasExternalFormat);
 
-    if (isExternal)
+    // If AHB has external format then we use it.
+    if (hasExternalFormat)
     {
-        ANGLE_VK_CHECK(displayVk, bufferFormatProperties.externalFormat != 0, VK_ERROR_UNKNOWN);
         externalFormat.externalFormat = bufferFormatProperties.externalFormat;
         ASSERT(externalFormat.externalFormat != 0);
 
@@ -406,7 +405,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     VkImageCreateFlags imageCreateFlags = AhbDescUsageToVkImageCreateFlags(ahbDescription);
     vk::YcbcrConversionDesc conversionDesc{};
 
-    if (isExternal)
+    if (hasExternalFormat)
     {
         if ((usage & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) != 0)
         {
@@ -425,7 +424,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
         }
     }
 
-    if (isExternal || imageFormat.isYUV)
+    if (hasExternalFormat || imageFormat.isYUV)
     {
         // Note from Vulkan spec: Since GL_OES_EGL_image_external does not require the same sampling
         // and conversion calculations as Vulkan does, achieving identical results between APIs may
@@ -445,12 +444,12 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                 : vk::YcbcrLinearFilterSupport::Unsupported;
 
         conversionDesc.update(
-            renderer, isExternal ? bufferFormatProperties.externalFormat : 0,
+            renderer, hasExternalFormat ? bufferFormatProperties.externalFormat : 0,
             bufferFormatProperties.suggestedYcbcrModel, bufferFormatProperties.suggestedYcbcrRange,
             bufferFormatProperties.suggestedXChromaOffset,
             bufferFormatProperties.suggestedYChromaOffset, vk::kDefaultYCbCrChromaFilter,
             bufferFormatProperties.samplerYcbcrConversionComponents,
-            isExternal ? angle::FormatID::NONE : imageFormat.id, linearFilterSupported);
+            hasExternalFormat ? angle::FormatID::NONE : imageFormat.id, linearFilterSupported);
     }
 
     const gl::TextureType textureType = AhbDescUsageToTextureType(ahbDescription, layerCount);
@@ -494,7 +493,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                                          externalMemoryRequirements, 1, &dedicatedAllocInfoPtr,
                                          vk::kForeignDeviceQueueIndex, flags));
 
-    if (isExternal)
+    if (hasExternalFormat)
     {
         // External format means that we are working with VK_FORMAT_UNDEFINED,
         // so hasImageFormatFeatureBits will assert. Set these based on
