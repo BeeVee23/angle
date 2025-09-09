@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd650fe_fe56e8dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-09T15:17:03Z",
+      "side": 1,
+      "message": "There\u0027s no functionality change in this CL. Just shuffling stuff so that I can modify the copy of `kImageMemoryBarrierData` in the renderer more and be safe that no one is directly accessing it.",
+      "revId": "a74615821e0d64521489113a33a93defab10cbb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
