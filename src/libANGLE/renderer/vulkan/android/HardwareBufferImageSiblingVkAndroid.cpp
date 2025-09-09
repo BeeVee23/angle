@@ -189,6 +189,15 @@ egl::Error HardwareBufferImageSiblingVkAndroid::ValidateHardwareBuffer(
         VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID;
     bufferFormatProperties.pNext = nullptr;
 
+    VkAndroidHardwareBufferFormatResolvePropertiesANDROID bufferFormatResolveProperties = {};
+    if (renderer->getFeatures().supportsExternalFormatResolve.enabled)
+    {
+        bufferFormatResolveProperties.sType =
+            VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID;
+        bufferFormatResolveProperties.pNext = nullptr;
+        vk::AddToPNextChain(&bufferFormatProperties, &bufferFormatResolveProperties);
+    }
+
     VkAndroidHardwareBufferPropertiesANDROID bufferProperties = {};
     bufferProperties.sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID;
     bufferProperties.pNext = &bufferFormatProperties;
@@ -298,7 +307,31 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     ANGLE_VK_TRY(displayVk, vkGetAndroidHardwareBufferPropertiesANDROID(device, hardwareBuffer,
                                                                         &bufferProperties));
 
-    const bool isExternal = bufferFormatProperties.format == VK_FORMAT_UNDEFINED;
+    bool externalRenderTargetSupported =
+        renderer->getFeatures().supportsExternalFormatResolve.enabled &&
+        bufferFormatResolveProperties.colorAttachmentFormat != VK_FORMAT_UNDEFINED;
+
+    ASSERT(externalRenderTargetSupported == false || bufferFormatProperties.externalFormat != 0);
+
+    bool isExternal = false;
+    if (bufferFormatProperties.format != VK_FORMAT_UNDEFINED)
+    {
+        // Some driver returns both valid format and valid externalFormat, but only externalFormat
+        // supports rendering. Use externalFormat when externalRenderTargetSupported.
+        if (externalRenderTargetSupported)
+        {
+            ASSERT(renderer->getFormat(vk::GetFormatIDFromVkFormat(bufferFormatProperties.format))
+                       .getActualRenderableImageFormat()
+                       .isYUV);
+            isExternal = true;
+        }
+    }
+    else
+    {
+        ASSERT(bufferFormatProperties.externalFormat != 0);
+        // Only externalFormat is valid, we have to use the externalFormat.
+        isExternal = true;
+    }
 
     VkExternalFormatANDROID externalFormat = {};
     externalFormat.sType                   = VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID;
@@ -329,9 +362,6 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     bool isDepthOrStencilFormat      = imageFormat.hasDepthOrStencilBits();
     mFormat                          = gl::Format(vkFormat->getIntendedGLFormat());
 
-    bool externalRenderTargetSupported =
-        renderer->getFeatures().supportsExternalFormatResolve.enabled &&
-        bufferFormatResolveProperties.colorAttachmentFormat != VK_FORMAT_UNDEFINED;
     // Can assume based on us getting here already. The supportsYUVSamplerConversion
     // check below should serve as a backup otherwise.
     bool externalTexturingSupported = true;
