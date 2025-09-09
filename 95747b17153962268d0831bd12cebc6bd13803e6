@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4547f1cf_47c1d796",
+        "filename": "src/common/string_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-09-09T15:40:06Z",
+      "side": 1,
+      "message": "nit: this might as well be a std::string_view too. You can use `std::string_view::substr` to construct the other one in the loop.",
+      "range": {
+        "startLine": 379,
+        "startChar": 49,
+        "endLine": 379,
+        "endChar": 60
+      },
+      "revId": "95747b17153962268d0831bd12cebc6bd13803e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
