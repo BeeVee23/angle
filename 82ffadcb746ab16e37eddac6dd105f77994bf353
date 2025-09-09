@@ -195,6 +195,24 @@
       "parentUuid": "ffacfd46_97eb73af",
       "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123c01a1_56aaaf92",
+        "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-09T11:22:20Z",
+      "side": 1,
+      "message": "Sorry for getting back to this late. \n\nAs shown between patchset#4 and patchset#5, I should have considered the source buffer in `CopyRGBA8ToRGBA8Fast()` function. Both the source buffer and the destination need to be packed to copy the entire source at once. \nPreviously several tests are crashed, and now looks like all tests have passed. \n\nCould you please review the patchset#5?",
+      "parentUuid": "b2b40f3a_ca7e58b3",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
