@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cee9184_387d550e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-09-10T08:19:01Z",
+      "side": 1,
+      "message": "I checked below points before uploading.\n- Build tests : linux-clang, android-clang, yocto-gcc.\n- Functionality check (yocto-gcc): glmark2, weston-simple-egl, angle_end2end_tests with wayland(--gtest_filter\u003dEGL*)",
+      "revId": "255823975b8f1ccebd2c75dac512a9226e338adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
