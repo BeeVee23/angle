@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628bd5c6_b3261dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-10T04:54:37Z",
+      "side": 1,
+      "message": "This is all subtle code that\u0027s hard to review. There are no unit tests either.\n\nIs there a possibility we could receive this in `third_party/` or some other place so that we don\u0027t need to worry about maintaining it?\n\nAlso, let\u0027s check again offline in the ANGLE chat room, see who might still be on C++17 and when they can get off it.",
+      "revId": "91e7fb4c9af94dd3c6df26090bbd5f9a67336c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
