@@ -2610,8 +2610,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
     {
         const gl::AttribArray<GLuint> &bufferStrides =
             vertexArrayVk->getCurrentArrayBufferStrides();
-        const gl::AttribArray<angle::FormatID> &bufferFormats =
-            vertexArrayVk->getCurrentArrayBufferFormats();
         gl::AttribArray<VkDeviceSize> strides = {};
         const gl::AttribArray<GLuint> &bufferDivisors =
             vertexArrayVk->getCurrentArrayBufferDivisors();
@@ -2632,8 +2630,9 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
 
         for (size_t attribIndex : activeAttribLocations)
         {
+            angle::FormatID formatID = vertexArrayVk->getCurrentArrayBufferFormatID(attribIndex);
             const angle::Format &intendedFormat =
-                mRenderer->getFormat(bufferFormats[attribIndex]).getIntendedFormat();
+                mRenderer->getFormat(formatID).getIntendedFormat();
 
             const gl::ComponentType attribType = GetVertexAttributeComponentType(
                 intendedFormat.isPureInt(), intendedFormat.vertexAttribType);
@@ -2674,8 +2673,8 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
                 attribDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT;
                 attribDesc.binding = static_cast<uint32_t>(attribIndex);
                 attribDesc.format  = vk::GraphicsPipelineDesc::getPipelineVertexInputStateFormat(
-                    this, bufferFormats[attribIndex], bufferCompressed[attribIndex],
-                    programAttribType, static_cast<uint32_t>(attribIndex));
+                    this, formatID, bufferCompressed[attribIndex], programAttribType,
+                    static_cast<uint32_t>(attribIndex));
                 attribDesc.location = static_cast<uint32_t>(attribIndex);
                 attribDesc.offset   = bufferRelativeOffsets[attribIndex];
 
@@ -9319,7 +9318,7 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAtt
 
             mGraphicsPipelineDesc->updateVertexInput(
                 this, &mGraphicsPipelineTransition, static_cast<uint32_t>(attribIndex),
-                staticStride, divisor, vertexArray.getCurrentArrayBufferFormats()[attribIndex],
+                staticStride, divisor, vertexArray.getCurrentArrayBufferFormatID(attribIndex),
                 vertexArray.getCurrentArrayBufferCompressed()[attribIndex],
                 vertexArray.getCurrentArrayBufferRelativeOffsets()[attribIndex]);
         }
