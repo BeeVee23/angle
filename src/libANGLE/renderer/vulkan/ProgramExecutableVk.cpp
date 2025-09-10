@@ -903,7 +903,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     vk::RenderPass compatibleRenderPass;
 
     WarmUpTaskCommon prepForWarmUpContext(renderer);
-    ANGLE_TRY(prepareForWarmUpPipelineCache(&prepForWarmUpContext, pipelineRobustness,
+    ANGLE_TRY(prepareForPipelineCacheWarmUp(&prepForWarmUpContext, pipelineRobustness,
                                             pipelineProtectedAccess, subset, &isCompute,
                                             &graphicsPipelineDesc, &compatibleRenderPass));
 
@@ -959,7 +959,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
     return angle::Result::Continue;
 }
 
-angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
+angle::Result ProgramExecutableVk::prepareForPipelineCacheWarmUp(
     vk::ErrorContext *context,
     vk::PipelineRobustness pipelineRobustness,
     vk::PipelineProtectedAccess pipelineProtectedAccess,
@@ -972,8 +972,6 @@ angle::Result ProgramExecutableVk::prepareForWarmUpPipelineCache(
     ASSERT(graphicsPipelineDescOut);
     ASSERT(renderPassOut);
     ASSERT(context->getFeatures().warmUpPipelineCacheAtLink.enabled);
-
-    ANGLE_TRY(ensurePipelineCacheInitialized(context));
 
     *isComputeOut        = false;
     const bool isCompute = mExecutable->hasLinkedShaderStage(gl::ShaderType::Compute);
@@ -1078,6 +1076,7 @@ angle::Result ProgramExecutableVk::warmUpGraphicsPipelineCache(
     else
     {
         // No synchronization necessary since mPipelineCache is internally synchronized.
+        ANGLE_TRY(ensurePipelineCacheInitialized(context));
         pipelineCache.init(&mPipelineCache, nullptr);
     }
 
