@@ -16,6 +16,23 @@
       "message": "Shabi: Stamp this?",
       "revId": "6c42a61abc4d7ec9ee37f0f6ef48dba3cf855913",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0225a9_3f615bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4328680
+      },
+      "writtenOn": "2025-09-10T12:12:15Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused, am I supposed to do something? 😅 This is my first time contributing here so please bear with me.",
+      "revId": "6c42a61abc4d7ec9ee37f0f6ef48dba3cf855913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
