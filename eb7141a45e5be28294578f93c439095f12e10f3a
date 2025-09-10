@@ -16,6 +16,24 @@
       "message": "This is a little hard to follow. Maybe inlining `ShouldPreferB5G6R5ToR5G6B5` to make the `skip` logic more local is actually better.\n\nCurrently, IIUC, if `forceFallbackFormat` is set, then `skip` is always 0. That\u0027s not good for testing regardless of `preferBGR565ToRGB565`.\n\nYou _could_ consider that with `forceFallbackFormat`, the fallback for RGB where `preferBGR565ToRGB565` is set is RGB itself, but this code doesn\u0027t implement that.\n\nHow about instead we do this?\n\n```suggestion\n        skip +\u003d renderer-\u003egetFeatures().preferBGR565ToRGB565.enabled ? 1 : 0;\n```\n\nThen you\u0027d have:\n\n```\nforce fallback | prefer BGR || skip\n---------------+------------++-----\n       F       |     F      ||  0\n       F       |     T      ||  1\n       T       |     F      ||  1\n       T       |     T      ||  2\n```\n\nMeaning that if both are true, `FindSupportedFormat` will give back RGB, which is the fallback for BGR.",
       "revId": "eb7141a45e5be28294578f93c439095f12e10f3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8c963d_68bdad77",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 53
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-10T18:59:15Z",
+      "side": 1,
+      "message": "Thanks! I have updated the code so `skip` is incremented for RGB565 when `preferBGR565ToRGB565` is enabled. This way, `FindSupportedFormat` will return the first element of `kInfo` when `forceFallbackFormat` and `preferBGR565ToRGB565` are both enabled.",
+      "parentUuid": "065bfccb_fdfea33f",
+      "revId": "eb7141a45e5be28294578f93c439095f12e10f3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
