@@ -128,6 +128,30 @@
       },
       "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85de210c_a58830e4",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-09-10T02:26:07Z",
+      "side": 1,
+      "message": "@m.maiya@samsung.com - \n\u003e does the spec guarantee that this image will be read-only and never be rendered to?\n\nIt\u0027s not guaranteed. Thank you. Could you please take another look ?\n\n\n\n@syoussefi@chromium.org -\n\u003e I think I had also previously complained that these could be renderable.\n\nI found: 6654556: Vulkan: Fix blending issue of Linux winsys | https://chromium-review.googlesource.com/c/angle/angle/+/6654556\n\n\u003e So how about passing vkFormat to GetUsageFlags below, then get vulkanFormat after mRenderable is known using the correct ImageAccess?\n\nBecause `GetFormatModifierProperties` also uses `VkFormat` to retrive the drm format properties before calling `GetUsageFlags`, I added `GetCompatibleImageFormatSupport` function to get proper `vk::ImageFormatSupport` before proceding. \nMay I ask you to review whether it\u0027s available ?",
+      "parentUuid": "9b7363d2_bfca76af",
+      "range": {
+        "startLine": 408,
+        "startChar": 81,
+        "endLine": 408,
+        "endChar": 91
+      },
+      "revId": "4a2665d596a7f3354a4cd79ea060960b596f2d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
