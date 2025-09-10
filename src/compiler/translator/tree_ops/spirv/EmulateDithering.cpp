@@ -106,6 +106,13 @@ void EmitFragmentOutputDither(TCompiler *compiler,
         CreateTempInitDeclarationNode(&ditherValue->variable(), CreateZeroNode(*outputType));
     ditherBlock->appendStatement(ditherValueDecl);
 
+    // bool applyDitherValue = false;
+    TIntermSymbol *applyDitherBoolValue = new TIntermSymbol(
+        CreateTempVariable(symbolTable, StaticType::GetBasic<EbtBool, EbpUndefined>()));
+    TIntermDeclaration *applyDitherBoolDecl =
+        CreateTempInitDeclarationNode(&applyDitherBoolValue->variable(), CreateBoolNode(false));
+    ditherBlock->appendStatement(applyDitherBoolDecl);
+
     // If a workaround is enabled, the bit-range of each channel is also tracked, so a round() can
     // be applied.
     TIntermSymbol *roundMultiplier = nullptr;
@@ -147,6 +154,10 @@ void EmitFragmentOutputDither(TCompiler *compiler,
                 new TIntermBinary(EOpAssign, roundMultiplier->deepCopy(), roundMultiplierValue));
         }
 
+        TIntermTyped *setApplyDitherToTrue =
+            new TIntermBinary(EOpAssign, applyDitherBoolValue->deepCopy(), CreateBoolNode(true));
+        switchBody->appendStatement(setApplyDitherToTrue);
+
         switchBody->appendStatement(new TIntermBranch(EOpBreak, nullptr));
     }
 
@@ -171,6 +182,10 @@ void EmitFragmentOutputDither(TCompiler *compiler,
             switchBody->appendStatement(
                 new TIntermBinary(EOpAssign, roundMultiplier->deepCopy(), roundMultiplierValue));
         }
+
+        TIntermTyped *setApplyDitherToTrue =
+            new TIntermBinary(EOpAssign, applyDitherBoolValue->deepCopy(), CreateBoolNode(true));
+        switchBody->appendStatement(setApplyDitherToTrue);
 
         switchBody->appendStatement(new TIntermBranch(EOpBreak, nullptr));
     }
@@ -199,6 +214,10 @@ void EmitFragmentOutputDither(TCompiler *compiler,
                 new TIntermBinary(EOpAssign, roundMultiplier->deepCopy(), roundMultiplierValue));
         }
 
+        TIntermTyped *setApplyDitherToTrue =
+            new TIntermBinary(EOpAssign, applyDitherBoolValue->deepCopy(), CreateBoolNode(true));
+        switchBody->appendStatement(setApplyDitherToTrue);
+
         switchBody->appendStatement(new TIntermBranch(EOpBreak, nullptr));
     }
 
@@ -209,12 +228,20 @@ void EmitFragmentOutputDither(TCompiler *compiler,
     TIntermSwitch *formatSwitch = new TIntermSwitch(thisDitherControl, switchBody);
     ditherBlock->appendStatement(formatSwitch);
 
-    // fragmentOutput.rgb += ditherValue
+    // if (applyDither == true) {
+    //     fragmentOutput.rgb += ditherValue
+    // }
+    TIntermTyped *ifApplyDitherCondition =
+        new TIntermBinary(EOpEqual, applyDitherBoolValue->deepCopy(), CreateBoolNode(true));
     if (type.getNominalSize() > 3)
     {
         fragmentOutput = new TIntermSwizzle(fragmentOutput, {0, 1, 2});
     }
-    ditherBlock->appendStatement(new TIntermBinary(EOpAddAssign, fragmentOutput, ditherValue));
+    TIntermBlock *applyDitherValueBlock = new TIntermBlock;
+    applyDitherValueBlock->appendStatement(
+        new TIntermBinary(EOpAddAssign, fragmentOutput, ditherValue));
+    ditherBlock->appendStatement(
+        new TIntermIfElse(ifApplyDitherCondition, applyDitherValueBlock, nullptr));
 
     // round() the output if workaround is enabled
     if (roundOutputAfterDithering)
@@ -228,8 +255,12 @@ void EmitFragmentOutputDither(TCompiler *compiler,
         TIntermTyped *rounded =
             CreateBuiltInUnaryFunctionCallNode("round", scaledUp, *symbolTable, 300);
         TIntermTyped *scaledDown = new TIntermBinary(EOpDiv, rounded, multiplier->deepCopy());
-        ditherBlock->appendStatement(
+        TIntermBlock *applyRoundBlock = new TIntermBlock;
+        applyRoundBlock->appendStatement(
             new TIntermBinary(EOpAssign, fragmentOutput->deepCopy(), scaledDown));
+
+        ditherBlock->appendStatement(
+            new TIntermIfElse(ifApplyDitherCondition, applyRoundBlock, nullptr));
     }
 }
 
