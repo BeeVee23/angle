@@ -795,10 +795,10 @@ void ProgramExecutable::reset()
 
     mPod.fragmentInoutIndices.reset();
 
-    mPod.hasClipDistance         = false;
-    mPod.hasDiscard              = false;
-    mPod.enablesPerSampleShading = false;
-    mPod.hasYUVOutput            = false;
+    mPod.hasClipDistance           = false;
+    mPod.hasDiscard                = false;
+    mPod.enablesPerSampleShading   = false;
+    mPod.hasYUVOutput              = false;
     mPod.hasDepthInputAttachment   = false;
     mPod.hasStencilInputAttachment = false;
 
@@ -1652,7 +1652,9 @@ bool ProgramExecutable::linkValidateOutputVariables(
 
         // Don't store outputs for gl_FragDepth, gl_FragColor, etc.
         if (outputVariable.isBuiltIn())
+        {
             continue;
+        }
 
         int fixedLocation = GetOutputLocationForLink(fragmentOutputLocations, outputVariable);
         if (fixedLocation == -1)
@@ -1703,7 +1705,9 @@ bool ProgramExecutable::linkValidateOutputVariables(
 
         // Don't store outputs for gl_FragDepth, gl_FragColor, etc.
         if (outputVariable.isBuiltIn())
+        {
             continue;
+        }
 
         AssignOutputIndex(fragmentOutputIndices, outputVariable);
         ASSERT(outputVariable.pod.index == 0 || outputVariable.pod.index == 1);
@@ -1962,7 +1966,7 @@ bool ProgramExecutable::linkAtomicCounterBuffers(const Caps &caps)
     {
         auto &uniform = mUniforms[index];
 
-        uniform.pod.blockArrayStride               = uniform.isArray() ? 4 : 0;
+        uniform.pod.blockArrayStride = uniform.isArray() ? 4 : 0;
         uniform.pod.blockOffset =
             uniform.getOffset() + uniform.pod.blockArrayStride * uniform.getOuterArrayOffset();
         uniform.pod.blockMatrixStride              = 0;
@@ -2392,6 +2396,13 @@ void ProgramExecutable::getActiveAttribute(GLuint index,
     if (bufsize > 0)
     {
         CopyStringToBuffer(name, attrib.name, bufsize, length);
+    }
+    else
+    {
+        if (length)
+        {
+            *length = 0;
+        }
     }
 
     // Always a single 'type' instance
@@ -3002,7 +3013,9 @@ GLsizei ProgramExecutable::clampUniformCount(const VariableLocation &locationInf
                                              const T *v)
 {
     if (count == 1)
+    {
         return 1;
+    }
 
     const LinkedUniform &linkedUniform = mUniforms[locationInfo.index];
 
