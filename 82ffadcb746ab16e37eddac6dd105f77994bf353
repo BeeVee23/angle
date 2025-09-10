@@ -213,6 +213,24 @@
       "parentUuid": "b2b40f3a_ca7e58b3",
       "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f2b743_a1d97f3e",
+        "filename": "src/libANGLE/renderer/gen_angle_format_table.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-10T15:49:56Z",
+      "side": 1,
+      "message": "Great! 🎉",
+      "parentUuid": "123c01a1_56aaaf92",
+      "revId": "82ffadcb746ab16e37eddac6dd105f77994bf353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
