@@ -67,6 +67,24 @@
       "message": "What about just \"return IsShadowSampler(samplerType);\" ?",
       "revId": "95cb0358c44f3ecead88c0a8b781c0891efd8da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b867b4b_2b16e698",
+        "filename": "src/compiler/translator/hlsl/ASTMetadataHLSL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-09-10T21:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046f506b_282948b9",
+      "revId": "95cb0358c44f3ecead88c0a8b781c0891efd8da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
