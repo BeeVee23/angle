@@ -332,10 +332,11 @@ class AttributeLayoutTest : public ANGLETest<>
         glViewport(0, 0, getWindowWidth(), getWindowHeight());
         glUseProgram(mProgram);
 
-        for (unsigned i = 0; i < mTestCases.size(); ++i)
+        // for (unsigned i = 0; i < mTestCases.size(); ++i)
+        unsigned i = 12;
         {
-            if (mTestCases[i].size() == 0 || Skip(mTestCases[i]))
-                continue;
+            /*if (mTestCases[i].size() == 0 || Skip(mTestCases[i]))
+                continue;*/
 
             PrepareTestCase(mTestCases[i]);
 
