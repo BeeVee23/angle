@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab70281_6d05c8da",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-10T04:17:37Z",
+      "side": 1,
+      "message": "You can do something like this to avoid duplicate calls to `GetFormatModifierProperties` and `GetUsageFlags` on the success path (untested code):\n\n```\n    const vk::Format \u0026vkFormat  \u003d renderer-\u003egetFormat(mFormat.info-\u003esizedInternalFormat);\n    VkDrmFormatModifierPropertiesEXT modifierProperties \u003d {};\n    VkImageUsageFlags usageFlags \u003d 0;\n\n    // Try to see if the format can be renderable first.\n    mRenderable \u003d false;\n    if (GetFormatModifierProperties(displayVk, vkFormat.getActualImageVkFormat(renderer, vk::ImageFormatSupport::Renderable), plane0Modifier, \u0026modifierProperties))\n    {\n        usageFlags \u003d GetUsageFlags(renderer, vkFormat.getActualImageFormat(vk::ImageFormatSupport::Renderable), modifierProperties,\n                                                 \u0026mTextureable, \u0026mRenderable);\n    }\n    if (!mRenderable)\n    {\n        //... same thing but with SampleOnly, this time return angle::Result::Stop on failure.\n    }\n```",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 78
+      },
+      "revId": "dfae02e6fd088dad2e73d31cd2aaab953a318781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
