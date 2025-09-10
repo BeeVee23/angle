@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c969eb8_d62b3182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-10T20:40:10Z",
+      "side": 1,
+      "message": "Oh by the way - there\u0027s another \"test case\" (huge) in https://issues.angleproject.org/issues/406190894#comment13 - I\u0027ll email you separately about it - is it feasible to verify that that one is fixed too?",
+      "revId": "95cb0358c44f3ecead88c0a8b781c0891efd8da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "046f506b_282948b9",
