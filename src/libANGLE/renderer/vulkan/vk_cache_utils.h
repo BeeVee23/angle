@@ -507,7 +507,7 @@ struct PackedAttribDesc final
     uint8_t format;
     uint8_t divisor;
     uint16_t offset : kAttributeOffsetMaxBits;
-    uint16_t compressed : 1;
+    uint16_t unused : 1;
 };
 
 constexpr size_t kPackedAttribDescSize = sizeof(PackedAttribDesc);
@@ -949,7 +949,6 @@ class GraphicsPipelineDesc final
                            GLuint stride,
                            GLuint divisor,
                            angle::FormatID format,
-                           bool compressed,
                            GLuint relativeOffset);
     void setVertexShaderComponentTypes(gl::AttributesMask activeAttribLocations,
                                        gl::ComponentTypeMask componentTypeMask);
@@ -1113,7 +1112,6 @@ class GraphicsPipelineDesc final
 
     static VkFormat getPipelineVertexInputStateFormat(ErrorContext *context,
                                                       angle::FormatID formatID,
-                                                      bool compressed,
                                                       const gl::ComponentType programAttribType,
                                                       uint32_t attribIndex);
 
