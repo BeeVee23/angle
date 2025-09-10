@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8f9e51_795b6fef",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-09-10T23:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a5b3b8_1327f22d",
+      "revId": "255823975b8f1ccebd2c75dac512a9226e338adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b92e77eb_581cb1ee",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-09-10T13:55:53Z",
       "side": 1,
       "message": "Taking advantage of `hasRenderableImageFallbackFormat()` that you found before:\n\n```suggestion\n    // If not renderable, try SampleOnly.\n    if (!mRenderable \u0026\u0026 vkFormat.hasRenderableImageFallbackFormat())\n    {\n        chosenFormatSupport \u003d vk::ImageFormatSupport::SampleOnly;\n        const VkFormat sampleOnlyVkFormat \u003d\n            vkFormat.getActualImageVkFormat(renderer, chosenFormatSupport);\n\n        mTextureable        \u003d false;\n        chosenVkFormat      \u003d sampleOnlyVkFormat;\n        if (GetFormatModifierProperties(displayVk, chosenVkFormat, plane0Modifier,\n                                        \u0026modifierProperties))\n        {\n            usageFlags \u003d GetUsageFlags(renderer, isDepthStencilFormat, modifierProperties,\n                                       \u0026mTextureable, \u0026mRenderable);\n        }\n    }\n```",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 5
+      },
+      "revId": "255823975b8f1ccebd2c75dac512a9226e338adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a034dfba_41d599c0",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1433074
+      },
+      "writtenOn": "2025-09-10T23:27:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92e77eb_581cb1ee",
       "range": {
         "startLine": 437,
         "startChar": 0,
