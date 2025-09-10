@@ -16,6 +16,46 @@
       "message": "I checked below points before uploading.\n- Build tests : linux-clang, android-clang, yocto-gcc.\n- Functionality check (yocto-gcc): glmark2, weston-simple-egl, angle_end2end_tests with wayland(--gtest_filter\u003dEGL*)",
       "revId": "255823975b8f1ccebd2c75dac512a9226e338adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a5b3b8_1327f22d",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-10T13:55:53Z",
+      "side": 1,
+      "message": "You could also move this up next to `mRenderable \u003d false;`, so we know they are both initialized correctly.",
+      "revId": "255823975b8f1ccebd2c75dac512a9226e338adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92e77eb_581cb1ee",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-10T13:55:53Z",
+      "side": 1,
+      "message": "Taking advantage of `hasRenderableImageFallbackFormat()` that you found before:\n\n```suggestion\n    // If not renderable, try SampleOnly.\n    if (!mRenderable \u0026\u0026 vkFormat.hasRenderableImageFallbackFormat())\n    {\n        chosenFormatSupport \u003d vk::ImageFormatSupport::SampleOnly;\n        const VkFormat sampleOnlyVkFormat \u003d\n            vkFormat.getActualImageVkFormat(renderer, chosenFormatSupport);\n\n        mTextureable        \u003d false;\n        chosenVkFormat      \u003d sampleOnlyVkFormat;\n        if (GetFormatModifierProperties(displayVk, chosenVkFormat, plane0Modifier,\n                                        \u0026modifierProperties))\n        {\n            usageFlags \u003d GetUsageFlags(renderer, isDepthStencilFormat, modifierProperties,\n                                       \u0026mTextureable, \u0026mRenderable);\n        }\n    }\n```",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 5
+      },
+      "revId": "255823975b8f1ccebd2c75dac512a9226e338adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
