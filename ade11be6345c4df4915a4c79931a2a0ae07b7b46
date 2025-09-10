@@ -16,6 +16,24 @@
       "message": "Great, now this makes sense to me 😊. Do you want to just squash it in the previous CL and remove the temporary hack?\n\nI\u0027m fine either way.",
       "revId": "ade11be6345c4df4915a4c79931a2a0ae07b7b46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e842e8ad_55ed4e32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-10T18:40:10Z",
+      "side": 1,
+      "message": "Thanks! Let\u0027s keep it as two CLs :)",
+      "parentUuid": "1a43ca9c_d2276546",
+      "revId": "ade11be6345c4df4915a4c79931a2a0ae07b7b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
