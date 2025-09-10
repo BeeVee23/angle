@@ -193,6 +193,33 @@ angle::Result CLContextVk::getSupportedImageFormats(cl::MemFlags flags,
             supportedFormats.push_back(format);
         }
     }
+
+    // check/report depth image support across all devices and create the common supported set for
+    // the context
+    if (cl::Is2DImage(imageType))
+    {
+        CLExtensions::SupportedDepthOrderTypes supportedDepthOrderTypesIntersection;
+        supportedDepthOrderTypesIntersection.set();  // set all bits
+        for (const cl::DevicePtr &device : mContext.getDevices())
+        {
+            if (!device->getInfo().khrDepthImages)
+            {
+                // we cannot return depth image support if at least one device associated with the
+                // context does not support depth images
+                supportedDepthOrderTypesIntersection.reset();
+                break;
+            }
+            supportedDepthOrderTypesIntersection &= device->getInfo().supportedDepthOrderTypes;
+        }
+        for (const cl::ImageChannelType imageChannelType : angle::AllEnums<cl::ImageChannelType>())
+        {
+            if (supportedDepthOrderTypesIntersection.test(imageChannelType))
+            {
+                supportedFormats.push_back({CL_DEPTH, cl::ToCLenum(imageChannelType)});
+            }
+        }
+    }
+
     if (numImageFormats != nullptr)
     {
         *numImageFormats = static_cast<cl_uint>(supportedFormats.size());
@@ -399,8 +426,7 @@ void CLContextVk::dumpCommandStreamDiagnostics()
         return;
     }
 
-    out << "digraph {\n"
-        << "    node [shape=box fontname=\"Consolas\"]\n";
+    out << "digraph {\n" << "    node [shape=box fontname=\"Consolas\"]\n";
 
     for (size_t index = 0; index < mCommandBufferDiagnostics.size(); ++index)
     {
