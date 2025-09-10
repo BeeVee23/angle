@@ -115,9 +115,16 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBuffers;
     }
 
-    const gl::AttribArray<angle::FormatID> &getCurrentArrayBufferFormats() const
+    VkFormat getCurrentArrayBufferVkFormat(size_t attribIndex) const
     {
-        return mCurrentArrayBufferFormats;
+        return mCurrentArrayBufferFormats[attribIndex];
+    }
+
+    angle::FormatID getCurrentArrayBufferFormatID(size_t attribIndex) const
+    {
+        return mCurrentEnabledAttributesMask.test(attribIndex)
+                   ? mState.getVertexAttribute(attribIndex).format->id
+                   : mDefaultAttribFormatID[attribIndex];
     }
 
     GLuint getCurrentArrayBufferStride(size_t attribIndex) const
@@ -201,7 +208,9 @@ class VertexArrayVk : public VertexArrayImpl
     // Tracks BufferSerial of mCurrentArrayBuffers since they are always valid to access.
     gl::AttribArray<vk::BufferSerial> mCurrentArrayBufferSerial;
     // Cache strides of attributes for a fast pipeline cache update when VAOs are changed
-    gl::AttribArray<angle::FormatID> mCurrentArrayBufferFormats;
+    gl::AttribArray<VkFormat> mCurrentArrayBufferFormats;
+    // Tracks the default attribute format ID
+    gl::AttribArray<angle::FormatID> mDefaultAttribFormatID;
 
     // These struct are defined by VK_EXT_vertex_input_dynamic_state, for convenience, we these to
     // store offset/divisor even when vertexInputDynamicState not supported.

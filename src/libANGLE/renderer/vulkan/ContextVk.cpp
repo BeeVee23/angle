@@ -2608,8 +2608,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
     if (mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled ||
         getFeatures().supportsVertexInputDynamicState.enabled)
     {
-        const gl::AttribArray<angle::FormatID> &bufferFormats =
-            vertexArrayVk->getCurrentArrayBufferFormats();
         gl::AttribArray<VkDeviceSize> strides = {};
         const gl::ComponentTypeMask vertexAttributesTypeMask =
             vertexArrayVk->getState().getVertexAttributesTypeMask();
@@ -2628,6 +2626,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
         {
             const gl::ComponentType attribType =
                 gl::GetComponentTypeMask(vertexAttributesTypeMask, attribIndex);
+
             const gl::ComponentType programAttribType =
                 gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
 
@@ -2639,6 +2638,9 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
 
             if (getFeatures().supportsVertexInputDynamicState.enabled)
             {
+                angle::FormatID formatID =
+                    vertexArrayVk->getCurrentArrayBufferFormatID(attribIndex);
+
                 VkVertexInputBindingDescription2EXT bindingDesc  = {};
                 VkVertexInputAttributeDescription2EXT attribDesc = {};
                 bindingDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT;
@@ -2667,8 +2669,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
                 attribDesc.sType   = VK_STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT;
                 attribDesc.binding = static_cast<uint32_t>(attribIndex);
                 attribDesc.format  = vk::GraphicsPipelineDesc::getPipelineVertexInputStateFormat(
-                    this, bufferFormats[attribIndex], programAttribType,
-                    static_cast<uint32_t>(attribIndex));
+                    this, formatID, programAttribType, static_cast<uint32_t>(attribIndex));
                 attribDesc.location = static_cast<uint32_t>(attribIndex);
                 attribDesc.offset = vertexArrayVk->getCurrentArrayBufferRelativeOffset(attribIndex);
 
@@ -9309,7 +9310,7 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAtt
 
             mGraphicsPipelineDesc->updateVertexInput(
                 this, &mGraphicsPipelineTransition, static_cast<uint32_t>(attribIndex),
-                staticStride, divisor, vertexArray.getCurrentArrayBufferFormats()[attribIndex],
+                staticStride, divisor, vertexArray.getCurrentArrayBufferFormatID(attribIndex),
                 vertexArray.getCurrentArrayBufferRelativeOffset(attribIndex));
         }
     }
