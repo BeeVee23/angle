@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12b34eb_1ced5d4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-10T21:26:10Z",
+      "side": 1,
+      "message": "I\u0027d suggest renaming some variables and constants to be a bit less rude 😊",
+      "parentUuid": "a8ab8058_5c86dd1f",
+      "revId": "95cb0358c44f3ecead88c0a8b781c0891efd8da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "046f506b_282948b9",
@@ -80,6 +98,24 @@
         "id": 1105284
       },
       "writtenOn": "2025-09-10T21:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046f506b_282948b9",
+      "revId": "95cb0358c44f3ecead88c0a8b781c0891efd8da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9314c42_5cff00b3",
+        "filename": "src/compiler/translator/hlsl/ASTMetadataHLSL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-10T21:26:10Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "046f506b_282948b9",
