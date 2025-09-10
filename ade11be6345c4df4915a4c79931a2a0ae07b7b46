@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a43ca9c_d2276546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-10T15:41:23Z",
+      "side": 1,
+      "message": "Great, now this makes sense to me 😊. Do you want to just squash it in the previous CL and remove the temporary hack?\n\nI\u0027m fine either way.",
+      "revId": "ade11be6345c4df4915a4c79931a2a0ae07b7b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
