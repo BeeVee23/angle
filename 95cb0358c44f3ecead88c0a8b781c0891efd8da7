@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ab8058_5c86dd1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-09-10T21:14:05Z",
+      "side": 1,
+      "message": "Another test case to add:\n\n```\nprecision highp float;\nprecision highp sampler2DShadow;\n\nuniform sampler2DShadow u_testSampler;\n\nout vec4 fragOut4f;\n\nvoid main() {\n\tfloat stupid \u003d texture(u_testSampler, vec3(69.0, 69.0, 0.5));\n\tfor(;;) {\n\t\tif (stupid !\u003d 69.0) {\n\t\t\tstupid \u003d textureLod(u_testSampler, vec3(420.0, 420.0, 0.69), 0.0);\n\t\t\tbreak;\n\t\t}\n\t\tif (stupid !\u003d 420.0) {\n\t\t\tstupid \u003d textureLod(u_testSampler, vec3(69.0, 69.0, 0.420), 0.0);\n\t\t\tbreak;\n\t\t}\n\t\tfragOut4f \u003d vec4(0.0);\n\t\treturn;\n\t}\n\tfragOut4f \u003d vec4(stupid);\n}\n```",
+      "revId": "95cb0358c44f3ecead88c0a8b781c0891efd8da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "046f506b_282948b9",
