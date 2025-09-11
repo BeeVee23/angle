@@ -33,6 +33,24 @@
       "message": "does marking a format renderable mean that we preclude it from being sampled? wont there be usecases where an image can be rendered to and then sampled from?",
       "revId": "43f053f6da7c97212f4125a031303ec8f3ed0f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9bf933_5e719403",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T15:26:02Z",
+      "side": 1,
+      "message": "No, renderable includes samplable. (Otherwise it\u0027d be called \"RenderOnly\")",
+      "parentUuid": "30171395_bf1d5ecf",
+      "revId": "43f053f6da7c97212f4125a031303ec8f3ed0f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
