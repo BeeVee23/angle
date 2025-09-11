@@ -69,6 +69,30 @@
       },
       "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90592384_98c74d2a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-11T19:53:31Z",
+      "side": 1,
+      "message": "Sure, then we need to fix ContextVk.cpp line 2666 as well. As it is now, this is not been used for SupportVertexInputDynamicState\u003d\u003dtrue",
+      "parentUuid": "04b8cc2b_4ce3bdb9",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
