@@ -33,6 +33,24 @@
       "message": "Do we want to add an assert here to ensure the `blitDstLayout` is `VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL`?",
       "revId": "126097f36b546045d60c8dcac0e1b8a200cda109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14b0c42_6d666b42",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7920,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T03:18:12Z",
+      "side": 1,
+      "message": "No, next change makes it possibly GENERAL. The whole point of this CL is for the code to stop assuming what VK_IMAGE_LAYOUT_* it encounters.",
+      "parentUuid": "cc316240_04ca866c",
+      "revId": "126097f36b546045d60c8dcac0e1b8a200cda109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
