@@ -86,6 +86,24 @@
       "parentUuid": "494fc722_e891be6b",
       "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d51365_af8c133c",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-11T15:53:42Z",
+      "side": 1,
+      "message": "ah, indeed. looks like `PipelineCacheAccess::init` is just assignments, not actually initializing the cache handle.\n\nthe intent here was to avoid any mutex blocks in warmup threads in the case where main thread hasnt yet initialized renderer\u0027s pipeline cache. Thought it would be better to prepare the cache before hand and let async warmup threads run unblocked. depending on cpu scheduling the sleep / wake cycle of threads could be unpredictable\n\ni can remove it if you feel strongly about it",
+      "parentUuid": "09382d20_a9ac27c2",
+      "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
