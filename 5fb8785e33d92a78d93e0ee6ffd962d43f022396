@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32304902_3829e7c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T14:47:51Z",
+      "side": 1,
+      "message": "Would you mind sharing a quick before/after of what the shader looks like (out of spirv-cross even)?",
+      "revId": "5fb8785e33d92a78d93e0ee6ffd962d43f022396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
