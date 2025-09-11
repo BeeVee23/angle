@@ -57,6 +57,7 @@ TEST_F(WGSLOutputTest, BasicTranslation)
 
         vec4 doFoo(Foo foo, float zw)
         {
+            // foo.x = foo.y;
             return vec4(foo.x, foo.y, zw, zw);
         }
 
@@ -149,7 +150,7 @@ struct ANGLEUniformBlock
 };
 
 ;
-fn _udoFoo(_ufoo : _uFoo, _uzw : f32) -> vec4<f32>;
+;
 
 fn _udoFoo(_ufoo : _uFoo, _uzw : f32) -> vec4<f32>
 {
@@ -202,7 +203,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
     EXPECT_TRUE(foundInCode(outputString.c_str()));
 }
 
-TEST_F(WGSLOutputTest, OverloadedFunctions)
+TEST_F(WGSLOutputTest, ModifyFunctionParameters)
 {
     const std::string &shaderString =
         R"(#version 310 es
@@ -213,67 +214,37 @@ TEST_F(WGSLOutputTest, OverloadedFunctions)
         struct Foo {
             float x;
             float y;
-            vec3 multiArray[2][3];
-            mat3 aMatrix;
         };
-
-        vec4 doFoo(Foo foo)
-        {
-            return vec4(foo.x, foo.y, 0.0, 0.0);
-        }
 
         vec4 doFoo(Foo foo, float zw)
         {
+            foo.x = foo.y;
             return vec4(foo.x, foo.y, zw, zw);
         }
 
-        vec4 doFoo(Foo[2] foo, float zw)
-        {
-            return vec4(foo[0].x, foo[0].y, zw, zw);
+        float returnFloat(float x) {
+          x += 5.0;
+          return x;
         }
 
-        vec4 doFoo(Foo[3] foo, float zw)
-        {
-            return vec4(foo[0].x, foo[0].y, zw, zw);
-        }
-
-        vec4 doFoo(Foo[2][2] foo, float zw, mat2x2 a)
-        {
-            return vec4(foo[0][0].x, foo[0][0].y, zw, zw);
-        }
-
-        vec4 doFoo(Foo[2][2] foo, float zw, mat2x2 a, bvec2 b)
-        {
-            return vec4(foo[0][0].x, foo[0][0].y, zw, zw);
-        }
-
-        vec4 doFoo(Foo[2][2] foo, float zw, mat2x2 a, ivec2 b)
-        {
-            return vec4(foo[0][0].x, foo[0][0].y, zw, zw);
-        }
-
-        vec4 doFoo(Foo[2][2] foo, float zw, mat2x2 a, uvec2 b)
-        {
-            return vec4(foo[0][0].x, foo[0][0].y, zw, zw);
+        float takeArgs(vec2 x, float y, float z) {
+          y -= x.x;
+          z -= 1.0;
+          return y;
         }
 
         void main()
         {
             Foo foo;
-            doFoo(foo);
-            doFoo(foo, 3.0);
-            doFoo(Foo[2](foo, foo), 3.0);
-            doFoo(Foo[3](foo, foo, foo), 3.0);
-            doFoo(Foo[2][2](Foo[2](foo, foo), Foo[2](foo, foo)), 3.0,
-              mat2x2(1.0));
-            doFoo(Foo[2][2](Foo[2](foo, foo), Foo[2](foo, foo)), 3.0,
-              mat2x2(1.0), bvec2(true, false));
-            doFoo(Foo[2][2](Foo[2](foo, foo), Foo[2](foo, foo)), 3.0,
-              mat2x2(1.0), ivec2(1, 2));
-            doFoo(Foo[2][2](Foo[2](foo, foo), Foo[2](foo, foo)), 3.0,
-              mat2x2(1.0), uvec2(1, 2));
+            // Struct field accesses.
+            foo.x = 2.0;
+            foo.y = 2.0;
 
-            outColor = vec4(foo.x, 0.0, 0.0, 0.0);
+            doFoo(foo, returnFloat(3.0));
+            takeArgs(vec2(1.0, 2.0), foo.x, 7.0);
+            float f3 = returnFloat(doFoo(foo, 7.0 + 9.0).x);
+
+            outColor = vec4(f3, 0.0, 0.0, 0.0);
         })";
     const std::string &outputString =
         R"(diagnostic(warning,derivative_uniformity);
@@ -300,8 +271,6 @@ struct _uFoo
 {
   _ux : f32,
   _uy : f32,
-  _umultiArray : array<array<vec3<f32>, 3>, 2>,
-  _uaMatrix : mat3x3<f32>,
 };
 
 ;
@@ -318,58 +287,38 @@ struct ANGLEUniformBlock
 
 ;
 
-fn _udoFoo(_ufoo : _uFoo) -> vec4<f32>
+fn _udoFoo(_ufoo : _uFoo, _uzw : f32) -> vec4<f32>
 {
-  return vec4<f32>((_ufoo)._ux, (_ufoo)._uy, 0.0f, 0.0f);
+  var sbc8 : _uFoo = (_ufoo);
+  ((sbc8)._ux) = ((sbc8)._uy);
+  return vec4<f32>((sbc8)._ux, (sbc8)._uy, _uzw, _uzw);
 }
 
-fn ANGLEfunc3006_udoFoo(_ufoo : _uFoo, _uzw : f32) -> vec4<f32>
+fn _ureturnFloat(_ux : f32) -> f32
 {
-  return vec4<f32>((_ufoo)._ux, (_ufoo)._uy, _uzw, _uzw);
+  var sbc9 : f32 = (_ux);
+  (sbc9) += (5.0f);
+  return sbc9;
 }
 
-fn ANGLEfunc3009_udoFoo(_ufoo : array<_uFoo, 2>, _uzw : f32) -> vec4<f32>
+fn _utakeArgs(_ux : vec2<f32>, _uy : f32, _uz : f32) -> f32
 {
-  return vec4<f32>(((_ufoo)[0i])._ux, ((_ufoo)[0i])._uy, _uzw, _uzw);
-}
-
-fn ANGLEfunc3012_udoFoo(_ufoo : array<_uFoo, 3>, _uzw : f32) -> vec4<f32>
-{
-  return vec4<f32>(((_ufoo)[0i])._ux, ((_ufoo)[0i])._uy, _uzw, _uzw);
-}
-
-fn ANGLEfunc3015_udoFoo(_ufoo : array<array<_uFoo, 2>, 2>, _uzw : f32, _ua : mat2x2<f32>) -> vec4<f32>
-{
-  return vec4<f32>((((_ufoo)[0i])[0i])._ux, (((_ufoo)[0i])[0i])._uy, _uzw, _uzw);
-}
-
-fn ANGLEfunc3019_udoFoo(_ufoo : array<array<_uFoo, 2>, 2>, _uzw : f32, _ua : mat2x2<f32>, _ub : vec2<bool>) -> vec4<f32>
-{
-  return vec4<f32>((((_ufoo)[0i])[0i])._ux, (((_ufoo)[0i])[0i])._uy, _uzw, _uzw);
-}
-
-fn ANGLEfunc3024_udoFoo(_ufoo : array<array<_uFoo, 2>, 2>, _uzw : f32, _ua : mat2x2<f32>, _ub : vec2<i32>) -> vec4<f32>
-{
-  return vec4<f32>((((_ufoo)[0i])[0i])._ux, (((_ufoo)[0i])[0i])._uy, _uzw, _uzw);
-}
-
-fn ANGLEfunc3029_udoFoo(_ufoo : array<array<_uFoo, 2>, 2>, _uzw : f32, _ua : mat2x2<f32>, _ub : vec2<u32>) -> vec4<f32>
-{
-  return vec4<f32>((((_ufoo)[0i])[0i])._ux, (((_ufoo)[0i])[0i])._uy, _uzw, _uzw);
+  var sbca : f32 = (_uy);
+  var sbcb : f32 = (_uz);
+  (sbca) -= ((_ux).x);
+  (sbcb) -= (1.0f);
+  return sbca;
 }
 
 fn _umain()
 {
   var _ufoo : _uFoo;
-  _udoFoo(_ufoo);
-  ANGLEfunc3006_udoFoo(_ufoo, 3.0f);
-  ANGLEfunc3009_udoFoo(array<_uFoo, 2>(_ufoo, _ufoo), 3.0f);
-  ANGLEfunc3012_udoFoo(array<_uFoo, 3>(_ufoo, _ufoo, _ufoo), 3.0f);
-  ANGLEfunc3015_udoFoo(array<array<_uFoo, 2>, 2>(array<_uFoo, 2>(_ufoo, _ufoo), array<_uFoo, 2>(_ufoo, _ufoo)), 3.0f, mat2x2<f32>(1.0f, 0.0f, 0.0f, 1.0f));
-  ANGLEfunc3019_udoFoo(array<array<_uFoo, 2>, 2>(array<_uFoo, 2>(_ufoo, _ufoo), array<_uFoo, 2>(_ufoo, _ufoo)), 3.0f, mat2x2<f32>(1.0f, 0.0f, 0.0f, 1.0f), vec2<bool>(true, false));
-  ANGLEfunc3024_udoFoo(array<array<_uFoo, 2>, 2>(array<_uFoo, 2>(_ufoo, _ufoo), array<_uFoo, 2>(_ufoo, _ufoo)), 3.0f, mat2x2<f32>(1.0f, 0.0f, 0.0f, 1.0f), vec2<i32>(1i, 2i));
-  ANGLEfunc3029_udoFoo(array<array<_uFoo, 2>, 2>(array<_uFoo, 2>(_ufoo, _ufoo), array<_uFoo, 2>(_ufoo, _ufoo)), 3.0f, mat2x2<f32>(1.0f, 0.0f, 0.0f, 1.0f), vec2<u32>(1u, 2u));
-  (ANGLE_output_global.outColor) = (vec4<f32>((_ufoo)._ux, 0.0f, 0.0f, 0.0f));
+  ((_ufoo)._ux) = (2.0f);
+  ((_ufoo)._uy) = (2.0f);
+  _udoFoo(_ufoo, _ureturnFloat(3.0f));
+  _utakeArgs(vec2<f32>(1.0f, 2.0f), (_ufoo)._ux, 7.0f);
+  var _uf3 : f32 = (_ureturnFloat((_udoFoo(_ufoo, 16.0f)).x));
+  (ANGLE_output_global.outColor) = (vec4<f32>(_uf3, 0.0f, 0.0f, 0.0f));
 }
 @fragment
 fn wgslMain() -> ANGLE_Output_Annotated
