@@ -45,6 +45,30 @@
       },
       "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b8cc2b_4ce3bdb9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T19:17:27Z",
+      "side": 1,
+      "message": "I talked about this with Amirali yesterday. There\u0027s no reason why we shouldn\u0027t use `vkCmdBindVertexBuffers2` with `SupportVertexInputDynamicState` too. Actually we _should_ because otherwise the size is still unknown to the driver (for robustness) and VVL (for syncval errors).",
+      "parentUuid": "f13d8c48_f521bd44",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
