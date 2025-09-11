@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ea9fcd_61ae522c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-11T15:07:40Z",
+      "side": 1,
+      "message": "would @abdolrashidi@google.com be the one to +2?",
+      "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4c72f6_0f0f4e4c",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-09-11T14:29:23Z",
       "side": 1,
       "message": "Doesn\u0027t this automatically get called from the warm up thread? Why block the main thread for it?",
+      "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494fc722_e891be6b",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-11T15:07:40Z",
+      "side": 1,
+      "message": "`getPipelineCache(...)` is not thread-safe and im covering for the case where renderer\u0027s pipeline cache has not yet been initialized by the main thread",
+      "parentUuid": "9e4c72f6_0f0f4e4c",
       "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
