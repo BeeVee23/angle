@@ -16,6 +16,24 @@
       "message": "I checked with the Turnip folks, it\u0027s confirmed that the mesa driver also prefers BGR565 because the hardware is wired that way.\n\n```suggestion\n                            isBGR565Renderable \u0026\u0026 isQualcomm \u0026\u0026 !isPixel4);\n```",
       "revId": "f27d171991de9e9dec298393fed007f587fecd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9a412a_edcb72bf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 56
+      },
+      "lineNbr": 5804,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-11T18:45:37Z",
+      "side": 1,
+      "message": "Thank you Shabi for checking! I have uploaded a CL: https://chromium-review.googlesource.com/c/angle/angle/+/6937661",
+      "parentUuid": "bd147c2b_c0c00b35",
+      "revId": "f27d171991de9e9dec298393fed007f587fecd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
