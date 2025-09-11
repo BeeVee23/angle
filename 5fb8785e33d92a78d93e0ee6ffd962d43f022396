@@ -34,6 +34,24 @@
       "parentUuid": "32304902_3829e7c6",
       "revId": "5fb8785e33d92a78d93e0ee6ffd962d43f022396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ed82b1_d02d09b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T18:43:10Z",
+      "side": 1,
+      "message": "Got it, thanks! So you can simplify this CL a lot by generating this instead (i.e., it needs just an if, no temp variable):\n\n```\n        sbc2 \u003d (ANGLEDither \u003e\u003e 0u) \u0026 3u;\n        switch (sbc2)\n        {\n            case 1u:\n            {\n                sbc3 \u003d vec3(sbc1 * 2.0);\n                break;\n            }\n            case 2u:\n            {\n                sbc3 \u003d vec3(sbc1);\n                break;\n            }\n            case 3u:\n            {\n                sbc3 \u003d vec3(sbc1, sbc1 * 0.5, sbc1);\n                break;\n            }\n        }\n        if (sbc2 !\u003d 0)\n        {\n            mediump vec3 _146 \u003d webgl_FragData[0u].xyz + sbc3;\n```",
+      "parentUuid": "7658e0da_952001ac",
+      "revId": "5fb8785e33d92a78d93e0ee6ffd962d43f022396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
