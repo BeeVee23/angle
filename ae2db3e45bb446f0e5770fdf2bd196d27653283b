@@ -22,6 +22,30 @@
       },
       "revId": "ae2db3e45bb446f0e5770fdf2bd196d27653283b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435a06b3_a5ad61dd",
+        "filename": "src/tests/restricted_traces/compare_trace_screenshots.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-09-11T14:57:25Z",
+      "side": 1,
+      "message": "Will do.\n\nI also want to add additional key to allow not exact file list match. This may be useful in some cases. For example, one device failed to run replay on `native gl` driver, while succeeded on `vulkan`. Other device succeeded on both `native gl` and `vulkan`. So we have one directory with only `valkan` screenshots and other with `vulkan` and `native gl`. In this case it is better to compare what we can and log files that were skipped.\n\nBut I\u0027m not sure about the name of this key. Maybe `--relaxed-file-list-match` (`-r`).\n\nOther question is add this option for both `versus_upgrade` and `fuzzy_ab` commands or only for `fuzzy_ab`. I think better to add just for `fuzzy_ab`.",
+      "parentUuid": "2d1f03f1_264e16fa",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "ae2db3e45bb446f0e5770fdf2bd196d27653283b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
