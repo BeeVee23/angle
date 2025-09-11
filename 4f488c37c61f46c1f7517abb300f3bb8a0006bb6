@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dabf68a_414053b4",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-11T20:17:56Z",
+      "side": 1,
+      "message": "Right, otherwise you will get compile failure. VkVertexInputRate is enum.",
+      "parentUuid": "9ffc5a17_c68754a1",
+      "range": {
+        "startLine": 330,
+        "startChar": 12,
+        "endLine": 330,
+        "endChar": 42
+      },
+      "revId": "4f488c37c61f46c1f7517abb300f3bb8a0006bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "625d1671_8bd4fc05",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-10T23:55:58Z",
       "side": 1,
       "message": "nit: Bring the functions using `mVertexInputBindingDesc` together?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "4f488c37c61f46c1f7517abb300f3bb8a0006bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6641180a_d0e3b240",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-11T20:17:56Z",
+      "side": 1,
+      "message": "WIll be done in next CL, since the next CL will also store format in  mVertexInputBindingDesc",
+      "parentUuid": "625d1671_8bd4fc05",
       "range": {
         "startLine": 108,
         "startChar": 0,
