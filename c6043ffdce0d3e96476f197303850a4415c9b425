@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b7818a_5fc0c354",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-11T16:43:16Z",
+      "side": 1,
+      "message": "I think this can be assert:\n `if (binding.getOffset() \u003e\u003d bufferVk-\u003egetSize())` it means `hasAtLeastOneVertex` will be false. You won\u0027t be here.",
+      "range": {
+        "startLine": 1045,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 80
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f13d8c48_f521bd44",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-11T16:43:16Z",
+      "side": 1,
+      "message": "I suggest you compute `mCurrentArrayBufferSizes` right here instead of store in VertexArrayVk. This is only used when `SupportVertexInputDynamicState` is false, which based on my survey, almost all drivers except old nvidia driver on bots support this feature. So this is only used by some very old driver, no need for all other driver to take the cost to update the size. You can do something like this:\n\n```\nVkDeviceSize getCurrentArrayBufferSize(size_t attribIndex) const\n{\n    if(isAttribueDisabled())\n    {\n        return kDefaultValueSize;\n    }\n    else if(mCurrentArrayBuffers[attribIndex] \u003d\u003d \u0026emptyBuffer)\n    {\n         return emptyBuffer.getSize();\n    } \n    else\n    {\n        size_t bindingIndex \u003d mState.getBindingIndexFromAttribIndex();\n        const gl::Buffer *bufferGL \u003d getVertexArrayBuffer(bindingIndex);\n        ASSERT(bufferGL !\u003d nullptr);\n        const gl::VertexBinding \u0026binding \u003d mState.getVertexBinding(bindingIndex);\n            \n        return bufferGL-\u003egetSize() - binding.getOffset();\n    }\n}    \n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
