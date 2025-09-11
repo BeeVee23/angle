@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e08c90_5ebe1685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-11T17:58:43Z",
+      "side": 1,
+      "message": "Alexey, Chris: is this the form of the new spec text that you\u0027d like? Taken from https://issues.angleproject.org/issues/402810076#comment2 .",
+      "revId": "7e4e74c70649f620803580b9fa4bbeaa0da2425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
