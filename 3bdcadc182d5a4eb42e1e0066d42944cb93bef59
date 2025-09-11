@@ -88,6 +88,24 @@
       "parentUuid": "6916d60b_5ef32efc",
       "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2c425d_b15002db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T03:24:42Z",
+      "side": 1,
+      "message": "If it\u0027s sent from `Texture.cpp`, it\u0027s sent to the observers of `gl::Texture`. This function instead is processing messages from the _subjects_ of `gl::Texture`, e.g. `d3d::TextureD3D`.\n\nIn the end it\u0027s very easy to verify it, just remove this and see if the bots complain.",
+      "parentUuid": "c189dcc0_294853c3",
+      "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
