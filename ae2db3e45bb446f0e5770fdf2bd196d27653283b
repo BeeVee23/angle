@@ -46,6 +46,30 @@
       },
       "revId": "ae2db3e45bb446f0e5770fdf2bd196d27653283b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598b5951_36af89cd",
+        "filename": "src/tests/restricted_traces/compare_trace_screenshots.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-09-11T17:32:43Z",
+      "side": 1,
+      "message": "**Done** - added `get_common_files()` function.\n\nPlus also added `compare_with_fuzz_factors()` function.",
+      "parentUuid": "435a06b3_a5ad61dd",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "ae2db3e45bb446f0e5770fdf2bd196d27653283b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
