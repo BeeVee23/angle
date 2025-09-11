@@ -51,6 +51,24 @@
       "parentUuid": "30171395_bf1d5ecf",
       "revId": "43f053f6da7c97212f4125a031303ec8f3ed0f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ae826e_2d90f6c8",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-11T16:18:41Z",
+      "side": 1,
+      "message": "\u003e renderable includes samplable\n\ngiven that `getActualImageVkFormat(... Renderable)` could return a different format compared to `getActualImageVkFormat(... SampleOnly)` we should still be fine, right?",
+      "parentUuid": "1b9bf933_5e719403",
+      "revId": "43f053f6da7c97212f4125a031303ec8f3ed0f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
