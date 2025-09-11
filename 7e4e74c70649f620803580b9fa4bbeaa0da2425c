@@ -39,6 +39,30 @@
       },
       "revId": "7e4e74c70649f620803580b9fa4bbeaa0da2425c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f0e3f9_3b838929",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-11T18:26:52Z",
+      "side": 1,
+      "message": "Agreed it\u0027s confusing, but the way this would be written following the pattern in the other cases would be to fold in the negative to multiple sub-clauses of the constraints, which I think would be even more confusing.\n\nHere\u0027s a small update attempting to clarify things. What do you think?",
+      "parentUuid": "cf84b9e1_6dcb4b87",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 62
+      },
+      "revId": "7e4e74c70649f620803580b9fa4bbeaa0da2425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
