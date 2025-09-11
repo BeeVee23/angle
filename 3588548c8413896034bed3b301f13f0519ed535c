@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6f62f0_a6e0d0dc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T03:22:40Z",
+      "side": 1,
+      "message": "Let\u0027s make `kAttributeOffsetMaxBits` be 16, and avoid the unused bit (that can be uninitialized and cause trouble)",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 510,
+        "endChar": 24
+      },
+      "revId": "3588548c8413896034bed3b301f13f0519ed535c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
