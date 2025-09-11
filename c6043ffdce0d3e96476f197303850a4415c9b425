@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a34191f_4da96925",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-11T20:58:54Z",
+      "side": 1,
+      "message": "Makes sense. Updated.",
+      "parentUuid": "d1b7818a_5fc0c354",
+      "range": {
+        "startLine": 1045,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 80
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f13d8c48_f521bd44",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Sure, then we need to fix ContextVk.cpp line 2666 as well. As it is now, this is not been used for SupportVertexInputDynamicState\u003d\u003dtrue",
       "parentUuid": "04b8cc2b_4ce3bdb9",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25abf822_9208ce88",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-11T20:58:54Z",
+      "side": 1,
+      "message": "Regarding the suggested `getCurrentArrayBufferSize()`, the size of `emptyBuffer` comes from `ContextVk`. Is it available to the vertex buffer without passing of `ContextVk`?\n\n\u003e Sure, then we need to fix ContextVk.cpp line 2666 as well.\n\nDo you mean where the bind function is called? So `vkCmdBindVertexBuffers2()` would be used in both cases (if extended dynamic state is supported)?\n\nAlso question: When `setVertexInput()` is used, if `bindingDescs.size() \u003d\u003d 0`, no bind is called. Should something similar be done for the other path?\n\nFor testing, I use a Win/Intel config. It seems that the current bots with this config also take this path.",
+      "parentUuid": "90592384_98c74d2a",
       "range": {
         "startLine": 108,
         "startChar": 0,
