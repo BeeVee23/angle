@@ -87,6 +87,30 @@
       },
       "revId": "7e4e74c70649f620803580b9fa4bbeaa0da2425c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9ecd72_9293e080",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-11T20:18:43Z",
+      "side": 1,
+      "message": "Thanks for your input. I prefer to leave these grouped together under one INVALID_OPERATION bullet point because I think that doing so expresses their relationship more clearly.",
+      "parentUuid": "3ed8799d_82924445",
+      "range": {
+        "startLine": 409,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 62
+      },
+      "revId": "7e4e74c70649f620803580b9fa4bbeaa0da2425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
