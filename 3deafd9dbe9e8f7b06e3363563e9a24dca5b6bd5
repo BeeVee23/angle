@@ -104,6 +104,24 @@
       "parentUuid": "09382d20_a9ac27c2",
       "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc446518_98df5c76",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T18:56:36Z",
+      "side": 1,
+      "message": "It\u0027s a bit unpredictable yes. So either:\n\n* Main thread blocks, loads cache, then spawns a bunch of warm up threads, or\n* Main thread spawns a bunch of warm up threads, one of them loads the cache while the others are blocked\n\nThe former is good if the results are needed soon, since the main thread is likely using a big core. The latter is good if the results aren\u0027t needed soon so better let main do other work in the meantime.\n\nWhich do you think is more common? I guess apps with very few programs prefer the main thread to load the cache. Apps with lots of programs could benefit from more parallelism. I honestly have no opinion, so either is good with me.",
+      "parentUuid": "d8d51365_af8c133c",
+      "revId": "3deafd9dbe9e8f7b06e3363563e9a24dca5b6bd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
