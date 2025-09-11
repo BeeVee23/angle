@@ -46,6 +46,30 @@
       },
       "revId": "dfae02e6fd088dad2e73d31cd2aaab953a318781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0233a707_8b1104f5",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T18:15:17Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "162e08f6_ff775138",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 78
+      },
+      "revId": "dfae02e6fd088dad2e73d31cd2aaab953a318781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

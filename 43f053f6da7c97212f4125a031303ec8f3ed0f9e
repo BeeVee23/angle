@@ -69,6 +69,24 @@
       "parentUuid": "1b9bf933_5e719403",
       "revId": "43f053f6da7c97212f4125a031303ec8f3ed0f9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ab31d9_9c79be2a",
+        "filename": "src/libANGLE/renderer/vulkan/linux/DmaBufImageSiblingVkLinux.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-11T18:15:17Z",
+      "side": 1,
+      "message": "Yeap, that\u0027s the whole point of this double-check here.",
+      "parentUuid": "37ae826e_2d90f6c8",
+      "revId": "43f053f6da7c97212f4125a031303ec8f3ed0f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
