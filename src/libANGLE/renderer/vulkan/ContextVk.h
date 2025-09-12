@@ -413,7 +413,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
         mGraphicsDirtyBits |= kIndexAndVertexDirtyBits;
     }
 
-    angle::Result onVertexArrayChange(const gl::AttributesMask enabledAttribDirtyBits);
+    angle::Result onVertexArrayChange(const VertexArrayVk &vertexArray,
+                                      const gl::AttributesMask enabledAttribDirtyBits);
     angle::Result onVertexAttributeChange(size_t attribIndex,
                                           GLuint stride,
                                           GLuint divisor,
@@ -1226,8 +1227,12 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                                      DirtyBits dirtyBitMask);
     angle::Result handleDirtyGraphicsTextures(DirtyBits::Iterator *dirtyBitsIterator,
                                               DirtyBits dirtyBitMask);
-    angle::Result handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *dirtyBitsIterator,
-                                                   DirtyBits dirtyBitMask);
+    angle::Result handleDirtyGraphicsVertexBuffersVertexInputDynamicStateEnabled(
+        DirtyBits::Iterator *dirtyBitsIterator,
+        DirtyBits dirtyBitMask);
+    angle::Result handleDirtyGraphicsVertexBuffersVertexInputDynamicStateDisabled(
+        DirtyBits::Iterator *dirtyBitsIterator,
+        DirtyBits dirtyBitMask);
     angle::Result handleDirtyGraphicsIndexBuffer(DirtyBits::Iterator *dirtyBitsIterator,
                                                  DirtyBits dirtyBitMask);
     angle::Result handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *dirtyBitsIterator,
@@ -1758,15 +1763,15 @@ ANGLE_INLINE angle::Result ContextVk::onVertexAttributeChange(size_t attribIndex
 {
     const GLuint staticStride =
         mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled ? 0 : stride;
-
     if (!getFeatures().supportsVertexInputDynamicState.enabled)
     {
+        ASSERT(divisor <= mRenderer->getMaxVertexAttribDivisor());
         invalidateCurrentGraphicsPipeline();
 
         // Set divisor to 1 for attribs with emulated divisor
-        mGraphicsPipelineDesc->updateVertexInput(
-            this, &mGraphicsPipelineTransition, static_cast<uint32_t>(attribIndex), staticStride,
-            divisor > mRenderer->getMaxVertexAttribDivisor() ? 1 : divisor, format, relativeOffset);
+        mGraphicsPipelineDesc->updateVertexInput(this, &mGraphicsPipelineTransition,
+                                                 static_cast<uint32_t>(attribIndex), staticStride,
+                                                 divisor, format, relativeOffset);
     }
 
     mGraphicsDirtyBits.set(DIRTY_BIT_VERTEX_BUFFERS);

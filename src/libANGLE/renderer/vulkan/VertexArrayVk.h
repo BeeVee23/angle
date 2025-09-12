@@ -62,8 +62,6 @@ class VertexArrayVk : public VertexArrayImpl
                             gl::VertexArray::DirtyAttribBitsArray *attribBits,
                             gl::VertexArray::DirtyBindingBitsArray *bindingBits) override;
 
-    angle::Result updateActiveAttribInfo(ContextVk *contextVk);
-
     angle::Result updateDefaultAttrib(ContextVk *contextVk, size_t attribIndex);
 
     angle::Result updateStreamedAttribs(const gl::Context *context,
@@ -103,6 +101,16 @@ class VertexArrayVk : public VertexArrayImpl
     const gl::AttribArray<VkDeviceSize> &getCurrentArrayBufferOffsets() const
     {
         return mCurrentArrayBufferOffsets;
+    }
+
+    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &getVertexInputBindingDesc() const
+    {
+        return mVertexInputBindingDesc;
+    }
+
+    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &getVertexInputAttribDesc() const
+    {
+        return mVertexInputAttribDesc;
     }
 
     GLuint getCurrentArrayBufferRelativeOffset(size_t attribIndex) const
@@ -162,6 +170,11 @@ class VertexArrayVk : public VertexArrayImpl
         return mStreamingVertexAttribsMask;
     }
 
+    gl::AttributesMask getCurrentEnabledAttributesMask() const
+    {
+        return mCurrentEnabledAttributesMask;
+    }
+
   private:
     gl::AttributesMask mergeClientAttribsRange(
         vk::Renderer *renderer,
@@ -202,6 +215,10 @@ class VertexArrayVk : public VertexArrayImpl
                                             const gl::VertexBinding &binding,
                                             size_t attribIndex);
 
+    void setVertexInputBindingDescDivisor(vk::Renderer *renderer,
+                                          size_t attribIndex,
+                                          GLuint divisor);
+
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
     gl::AttribArray<vk::BufferHelper *> mCurrentArrayBuffers;
@@ -239,6 +256,8 @@ class VertexArrayVk : public VertexArrayImpl
     // The attrib/binding dirty bits that requires graphics pipeline update
     gl::VertexArray::DirtyBindingBits mBindingDirtyBitsRequiresPipelineUpdate;
     gl::VertexArray::DirtyAttribBits mAttribDirtyBitsRequiresPipelineUpdate;
+
+    bool mAllowZeroDivisor;
 };
 }  // namespace rx
 
