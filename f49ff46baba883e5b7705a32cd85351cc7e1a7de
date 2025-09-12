@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe067d1_ddc3a29b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-12T17:39:05Z",
+      "side": 1,
+      "message": "We don\u0027t seem to use `bufferFormatResolveProperties` in this function, other than querying. Should this block be removed?",
+      "revId": "f49ff46baba883e5b7705a32cd85351cc7e1a7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
