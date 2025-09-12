@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eba3c85_b66ed4a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-12T17:38:31Z",
+      "side": 1,
+      "message": "Typically we solve this problem by using a helper, like:\n\n```\n    void *ptr \u003d nullptr;\n    ANGLE_TRY(buffer-\u003emap(ptr));\n    angle::Result result \u003d doStuff(ptr);\n    buffer-\u003eunmap();\n    return result;\n```\n\nAnother way we do these things is with a `ScopedFoo` class, like:\n\n```\n    void *ptr \u003d nullptr;\n    ... mapop \u003d ScopedMap(buffer, ptr);\n    ...\n```\n\nBut that requires a `ScopedFoo` for every scoped operation. I do see the appeal of something like this, though the name is perhaps a little too generic.\n\nAnyway, my suggestion is to squash this change with the first change that uses it, so we can review it with its usage in sight.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "506e857b580b03ab661c660ddad2e249feca6e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
