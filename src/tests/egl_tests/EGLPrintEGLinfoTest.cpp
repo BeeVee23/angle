@@ -529,6 +529,81 @@ TEST_P(EGLPrintEGLinfoTest, PrintConfigInfo)
     }
 }
 
+class EGLPrintFeaturesInfoTest : public EGLPrintEGLinfoTest
+{};
+
+// Log enabled features
+TEST_P(EGLPrintFeaturesInfoTest, LogEnabledFeatures)
+{
+    ASSERT_EQ(IsEGLClientExtensionEnabled("EGL_ANGLE_feature_control"), true);
+
+    EGLAttrib featureCount = -1;
+    EXPECT_EQ(static_cast<EGLBoolean>(EGL_TRUE),
+              eglQueryDisplayAttribANGLE(mDisplay, EGL_FEATURE_COUNT_ANGLE, &featureCount));
+    ASSERT_EGL_SUCCESS();
+    ASSERT_GT(featureCount, 0);
+
+    const char *kEnabled = "enabled";
+
+    std::cout << "ANGLE featues enabled:" << std::endl;
+    for (uint32_t i = 0; i < featureCount; i++)
+    {
+        const char *name   = eglQueryStringiANGLE(mDisplay, EGL_FEATURE_NAME_ANGLE, i);
+        const char *status = eglQueryStringiANGLE(mDisplay, EGL_FEATURE_STATUS_ANGLE, i);
+        if (std::strcmp(status, kEnabled) == 0)
+        {
+            std::cout << name << std::endl;
+        }
+    }
+}
+
+class EGLPrintVulkanExtensionsInfoTest : public EGLPrintEGLinfoTest
+{};
+
+// Log enabled vulkan instance and device extensions
+TEST_P(EGLPrintVulkanExtensionsInfoTest, LogEnabledVulkanExtensions)
+{
+    // This test is only for the Vulkan backend
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+
+    EGLAttrib result              = 0;
+    size_t nextExtension          = 0;
+    const char *const *extensions = nullptr;
+
+    // Query EGL device
+    EXPECT_EGL_TRUE(eglQueryDisplayAttribEXT(mDisplay, EGL_DEVICE_EXT, &result));
+    EGLDeviceEXT device = reinterpret_cast<EGLDeviceEXT>(result);
+    EXPECT_NE(EGL_NO_DEVICE_EXT, device);
+
+    // Query enabled Vulkan Instance extensions
+    EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_INSTANCE_EXTENSIONS_ANGLE, &result));
+    extensions    = reinterpret_cast<const char *const *>(result);
+    nextExtension = 0;
+    EXPECT_NE(extensions, nullptr);
+
+    std::cout << "Instance extensions enabled:" << std::endl;
+    while (extensions[nextExtension])
+    {
+        std::cout << extensions[nextExtension] << std::endl;
+        nextExtension++;
+    }
+
+    // Query enabled Vulkan Device extensions
+    EXPECT_EGL_TRUE(eglQueryDeviceAttribEXT(device, EGL_VULKAN_DEVICE_EXTENSIONS_ANGLE, &result));
+    extensions    = reinterpret_cast<const char *const *>(result);
+    nextExtension = 0;
+    EXPECT_NE(extensions, nullptr);
+
+    std::cout << "Device extensions enabled:" << std::endl;
+    while (extensions[nextExtension])
+    {
+        std::cout << extensions[nextExtension] << std::endl;
+        nextExtension++;
+    }
+}
+
+// This test suite is not instantiated on some OSes.
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLPrintEGLinfoTest);
 ANGLE_INSTANTIATE_TEST(EGLPrintEGLinfoTest,
                        ES1_VULKAN(),
                        ES1_VULKAN_SWIFTSHADER(),
@@ -537,5 +612,16 @@ ANGLE_INSTANTIATE_TEST(EGLPrintEGLinfoTest,
                        ES32_VULKAN(),
                        ES31_VULKAN_SWIFTSHADER());
 
-// This test suite is not instantiated on some OSes.
-GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLPrintEGLinfoTest);
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLPrintFeaturesInfoTest);
+ANGLE_INSTANTIATE_TEST(EGLPrintFeaturesInfoTest,
+                       ES2_VULKAN(),
+                       ES3_VULKAN(),
+                       ES31_VULKAN(),
+                       ES32_VULKAN());
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EGLPrintVulkanExtensionsInfoTest);
+ANGLE_INSTANTIATE_TEST(EGLPrintVulkanExtensionsInfoTest,
+                       ES2_VULKAN(),
+                       ES3_VULKAN(),
+                       ES31_VULKAN(),
+                       ES32_VULKAN());
