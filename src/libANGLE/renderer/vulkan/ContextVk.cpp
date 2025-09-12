@@ -5858,7 +5858,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
             {
                 invalidateDefaultAttributes(context->getActiveDefaultAttribsMask());
-                ANGLE_TRY(vertexArrayVk->updateActiveAttribInfo(this));
+                ANGLE_TRY(onVertexArrayChange(*vertexArrayVk,
+                                              vertexArrayVk->getCurrentEnabledAttributesMask()));
                 ANGLE_TRY(onIndexBufferChange(vertexArrayVk->getCurrentElementArrayBuffer()));
                 break;
             }
@@ -9285,10 +9286,9 @@ angle::Result ContextVk::ensureInterfacePipelineCache()
     return angle::Result::Continue;
 }
 
-angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAttribDirtyBits)
+angle::Result ContextVk::onVertexArrayChange(const VertexArrayVk &vertexArray,
+                                             const gl::AttributesMask enabledAttribDirtyBits)
 {
-    const VertexArrayVk &vertexArray = *getVertexArray();
-
     if (ANGLE_UNLIKELY(!getFeatures().supportsVertexInputDynamicState.enabled))
     {
         invalidateCurrentGraphicsPipeline();

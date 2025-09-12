@@ -929,7 +929,7 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
         ANGLE_TRY(syncDirtyDisabledAttrib(contextVk, attribs[attribIndex], attribIndex));
     }
 
-    ANGLE_TRY(contextVk->onVertexArrayChange(enabledAttribDirtyBits));
+    ANGLE_TRY(contextVk->onVertexArrayChange(*this, enabledAttribDirtyBits));
 
     attribBits->fill(gl::VertexArray::DirtyAttribBits());
     bindingBits->fill(gl::VertexArray::DirtyBindingBits());
@@ -946,28 +946,6 @@ ANGLE_INLINE void VertexArrayVk::setDefaultPackedInput(ContextVk *contextVk,
         glState.getVertexAttribCurrentValues()[attribIndex];
 
     *formatOut = GetCurrentValueFormatID(defaultValue.Type);
-}
-
-angle::Result VertexArrayVk::updateActiveAttribInfo(ContextVk *contextVk)
-{
-    const std::vector<gl::VertexAttribute> &attribs = mState.getVertexAttributes();
-    const std::vector<gl::VertexBinding> &bindings  = mState.getVertexBindings();
-
-    // Update pipeline cache with current active attribute info
-    for (size_t attribIndex : mState.getEnabledAttributesMask())
-    {
-        const gl::VertexAttribute &attrib = attribs[attribIndex];
-        const gl::VertexBinding &binding  = bindings[attribs[attribIndex].bindingIndex];
-        const angle::FormatID format      = attrib.format->id;
-
-        ANGLE_TRY(contextVk->onVertexAttributeChange(
-            attribIndex, getCurrentArrayBufferStride(attribIndex), binding.getDivisor(), format,
-            getCurrentArrayBufferRelativeOffset(attribIndex), mCurrentArrayBuffers[attribIndex]));
-
-        mCurrentArrayBufferFormats[attribIndex] = format;
-    }
-
-    return angle::Result::Continue;
 }
 
 angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
