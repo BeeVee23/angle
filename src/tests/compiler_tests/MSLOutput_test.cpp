@@ -1038,6 +1038,32 @@ void main() { gl_Position = vec4(0.0, 0.0, 0.0, 1.0); gl_ClipDistance[1] = 1.0;}
     compile(kShader);
 }
 
+TEST_F(MSLVertexOutputTest, MainPrototypeNoCrash)
+{
+    ShCompileOptions options = defaultOptions();
+    options.objectCode       = true;
+    options.validateAST      = true;
+    options.clampPointSize   = true;
+    const char kShader[]     = R"(
+attribute vec2 a_texCoord;
+struct Wrapper{
+    sampler2D sampler;
+};
+float getRedValue(Wrapper wrapper){
+    return texture2D(wrapper.sampler, a_texCoord).r;
+}
+uniform Wrapper u_wrappedSampler;
+
+void main();
+void main(){
+    float offset = getRedValue(u_wrappedSampler);
+    gl_PointSize = 10.0 + offset;
+    return;
+}
+)";
+    compile(kShader, options);
+}
+
 TEST_F(MSLOutputTest, UnnamedOutParameterNoCrash)
 {
     const char kShader[] = R"(void f(out int){}void main(){int a;f(a);})";
