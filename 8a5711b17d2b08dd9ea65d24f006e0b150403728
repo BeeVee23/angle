@@ -16,6 +16,52 @@
       "message": "Thanks",
       "revId": "8a5711b17d2b08dd9ea65d24f006e0b150403728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dd859a_ab83d47c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2696,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-12T16:29:38Z",
+      "side": 1,
+      "message": "should also switch to `bindVertexBuffers2`",
+      "range": {
+        "startLine": 2696,
+        "startChar": 42,
+        "endLine": 2696,
+        "endChar": 59
+      },
+      "revId": "8a5711b17d2b08dd9ea65d24f006e0b150403728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfe3173_c3f30180",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-12T16:29:38Z",
+      "side": 1,
+      "message": "I saw it always at least set to emptyBuffer. I think this can be an assertion.",
+      "range": {
+        "startLine": 2721,
+        "startChar": 0,
+        "endLine": 2721,
+        "endChar": 35
+      },
+      "revId": "8a5711b17d2b08dd9ea65d24f006e0b150403728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

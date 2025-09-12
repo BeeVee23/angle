@@ -141,6 +141,30 @@
       },
       "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a0bf50_149f6b7e",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-12T16:29:38Z",
+      "side": 1,
+      "message": "\u003e Regarding the suggested getCurrentArrayBufferSize(), the size of emptyBuffer comes from ContextVk. Is it available to the vertex buffer without passing of ContextVk?\n\nI don\u0027t think so.\n\n\u003e So vkCmdBindVertexBuffers2() would be used in both cases (if extended dynamic state is supported)?\n\nThat is right. If the SupportVertexInputDynamicState\u003d\u003dtrue case also switch to vkCmdBindVertexBuffers2(which I agree we should), then your current change is fine.\n\n\u003e Also question: When setVertexInput() is used, if bindingDescs.size() \u003d\u003d 0, no bind is called. Should something similar be done for the other path?\n\nI think so. I don\u0027t know the history of this, so don\u0027t really know. But try it. My guess is that maybe VVL do not like it?",
+      "parentUuid": "25abf822_9208ce88",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
