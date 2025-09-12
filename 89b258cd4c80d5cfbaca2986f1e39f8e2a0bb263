@@ -16,6 +16,23 @@
       "message": "Thank you, Igor, for contributing here!",
       "revId": "89b258cd4c80d5cfbaca2986f1e39f8e2a0bb263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2a9542_3503dc83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-12T02:42:34Z",
+      "side": 1,
+      "message": "Not sure how you uploaded this, but we typically use `git cl upload` which should catch any presubmit warnings before it accepts the change.",
+      "revId": "89b258cd4c80d5cfbaca2986f1e39f8e2a0bb263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
