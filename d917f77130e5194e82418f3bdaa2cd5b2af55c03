@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d75b255_344faf7a",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-12T18:28:58Z",
+      "side": 0,
+      "message": "Is this change logically as simple as this one line change?\n\n```\n    const bool isExternal \u003d bufferFormatProperties.externalFormat !\u003d 0;\n```\n\nClean up and refactor aside, it feels like this is sufficient, maybe even paired with:\n\n```\n    // Reset Vulkan format if external format is present.\n    if (isExternal) bufferFormatProperties.format \u003d VK_FORMAT_UNDEFINED;\n```",
+      "revId": "d917f77130e5194e82418f3bdaa2cd5b2af55c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
