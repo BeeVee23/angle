@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa1f0db1_8243c54d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2696,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-12T23:41:27Z",
+      "side": 1,
+      "message": "I tried using `bindVertexBuffers2()` in both cases (similar to [this change](https://chromium-review.googlesource.com/c/angle/angle/+/6944912)). However, it seems to trigger the following errors in some tests:\n* `VUID-vkCmdDrawIndexedIndirect-pStrides-04913` (Intel)\n* `VUID-vkCmdDrawIndexedIndirect-None-08608` (NVIDIA)\n\nThey are related to setting the pipeline flags `VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE` and `VK_DYNAMIC_STATE_VERTEX_INPUT_EXT`, which are related to the feature flags `useVertexInputBindingStrideDynamicState` and `supportsVertexInputDynamicState`. Currently for `useVertexInputBindingStrideDynamicState` to be enabled, `supportsVertexInputDynamicState` must be disabled.",
+      "parentUuid": "c6dd859a_ab83d47c",
+      "range": {
+        "startLine": 2696,
+        "startChar": 42,
+        "endLine": 2696,
+        "endChar": 59
+      },
+      "revId": "8a5711b17d2b08dd9ea65d24f006e0b150403728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cfe3173_c3f30180",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-12T16:29:38Z",
       "side": 1,
       "message": "I saw it always at least set to emptyBuffer. I think this can be an assertion.",
+      "range": {
+        "startLine": 2721,
+        "startChar": 0,
+        "endLine": 2721,
+        "endChar": 35
+      },
+      "revId": "8a5711b17d2b08dd9ea65d24f006e0b150403728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6b76ff_1d984f4e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2721,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-12T23:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cfe3173_c3f30180",
       "range": {
         "startLine": 2721,
         "startChar": 0,
