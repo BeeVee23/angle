@@ -105,6 +105,16 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBufferOffsets;
     }
 
+    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &getVertexInputBindingDesc() const
+    {
+        return mVertexInputBindingDesc;
+    }
+
+    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &getVertexInputAttribDesc() const
+    {
+        return mVertexInputAttribDesc;
+    }
+
     GLuint getCurrentArrayBufferRelativeOffset(size_t attribIndex) const
     {
         return mVertexInputAttribDesc[attribIndex].offset;
@@ -201,6 +211,10 @@ class VertexArrayVk : public VertexArrayImpl
                                             const gl::VertexAttribute &attrib,
                                             const gl::VertexBinding &binding,
                                             size_t attribIndex);
+
+    void setVertexInputBindingDescDivisor(vk::Renderer *renderer,
+                                          size_t attribIndex,
+                                          GLuint divisor);
 
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
