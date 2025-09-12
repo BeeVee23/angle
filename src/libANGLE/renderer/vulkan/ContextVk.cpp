@@ -2684,19 +2684,21 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
             mRenderPassCommandBuffer->setVertexInput(
                 static_cast<uint32_t>(bindingDescs.size()), bindingDescs.data(),
                 static_cast<uint32_t>(attributeDescs.size()), attributeDescs.data());
-            if (bindingDescs.size() != 0)
-            {
+        }
 
+        if (bindingDescs.size() != 0)
+        {
+            if (getFeatures().supportsExtendedDynamicState.enabled)
+            {
+                mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                             bufferOffsets.data(),
+                                                             bufferSizes.data(), strides.data());
+            }
+            else
+            {
                 mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
                                                             bufferOffsets.data());
             }
-        }
-        else
-        {
-            ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
-            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
-                                                         bufferOffsets.data(), bufferSizes.data(),
-                                                         strides.data());
         }
     }
     else
