@@ -33,6 +33,42 @@
       "message": "Not sure how you uploaded this, but we typically use `git cl upload` which should catch any presubmit warnings before it accepts the change.",
       "revId": "89b258cd4c80d5cfbaca2986f1e39f8e2a0bb263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44111f22_29240558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-09-12T10:11:53Z",
+      "side": 1,
+      "message": "Glad to help)",
+      "parentUuid": "207fa29b_1837a8fb",
+      "revId": "89b258cd4c80d5cfbaca2986f1e39f8e2a0bb263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dda200_90911844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-09-12T10:11:53Z",
+      "side": 1,
+      "message": "Something strange. I even run `git cl format` manually and it did not make any changes.",
+      "parentUuid": "8b2a9542_3503dc83",
+      "revId": "89b258cd4c80d5cfbaca2986f1e39f8e2a0bb263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
