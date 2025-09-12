@@ -16,6 +16,40 @@
       "message": "We don\u0027t seem to use `bufferFormatResolveProperties` in this function, other than querying. Should this block be removed?",
       "revId": "f49ff46baba883e5b7705a32cd85351cc7e1a7de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f720f8_9112727e",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-12T17:42:58Z",
+      "side": 1,
+      "message": "Should this bool declaration be moved to the `if (bufferFormatProperties.format !\u003d VK_FORMAT_UNDEFINED)` branch?",
+      "revId": "f49ff46baba883e5b7705a32cd85351cc7e1a7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4252ff_dfd290e7",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-12T17:42:58Z",
+      "side": 1,
+      "message": "What happens if both `externalRenderTargetSupported` and `bufferFormatRenderTargetSupported` are false?",
+      "revId": "f49ff46baba883e5b7705a32cd85351cc7e1a7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
