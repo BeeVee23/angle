@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd55b675_8f6cc50a",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-12T01:18:36Z",
+      "side": 1,
+      "message": "Do we need to clip again? It\u0027s the same clip right? (Fine with leaving this for extra correctness)",
+      "range": {
+        "startLine": 408,
+        "startChar": 9,
+        "endLine": 408,
+        "endChar": 22
+      },
+      "revId": "a6db6ded2b46cf7b820c3babdd6a92509939e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbda9cb_f0c6d223",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-12T01:18:36Z",
+      "side": 1,
+      "message": "Can\u0027t overflow right?",
+      "range": {
+        "startLine": 422,
+        "startChar": 46,
+        "endLine": 422,
+        "endChar": 86
+      },
+      "revId": "a6db6ded2b46cf7b820c3babdd6a92509939e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
