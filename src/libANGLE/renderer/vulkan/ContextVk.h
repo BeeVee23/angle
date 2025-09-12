@@ -1765,6 +1765,7 @@ ANGLE_INLINE angle::Result ContextVk::onVertexAttributeChange(size_t attribIndex
 
     if (!getFeatures().supportsVertexInputDynamicState.enabled)
     {
+        ASSERT(divisor <= mRenderer->getMaxVertexAttribDivisor());
         invalidateCurrentGraphicsPipeline();
 
         ASSERT(divisor <= mRenderer->getMaxVertexAttribDivisor());
