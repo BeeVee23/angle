@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770546a3_4da74a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-09-13T02:58:13Z",
+      "side": 1,
+      "message": "I think this wording is great!\n\nSo we don\u0027t even have to require attachments to start at zero anyway as long as the shader doesn\u0027t declare index0 output. Nice.\n\nJust one thing -- I think this goes in a different list. (See comments.)",
+      "revId": "ee75ba1aca73116e8b621d79a886cab54fae089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a8e52a_057ca604",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-09-13T02:58:13Z",
+      "side": 1,
+      "message": "I think this should go in a different list. (See comment below.)",
+      "revId": "ee75ba1aca73116e8b621d79a886cab54fae089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8f0138_78c8b6a7",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-09-13T02:58:13Z",
+      "side": 1,
+      "message": "These sound like per-draw validation constraints, so I think the place to put them is in this bullet list, not in the list of one-time BeginPixelLocalStorageANGLE errors.\n\nImplementing it should be easy too. We just need to remember where the above paragraph gets enforced per draw, and tack this on.",
+      "revId": "ee75ba1aca73116e8b621d79a886cab54fae089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
