@@ -1114,8 +1114,11 @@ angle::Result TextureVk::ensureImageInitializedIfUpdatesNeedStageOrFlush(
     {
         ANGLE_TRY(ensureImageInitialized(contextVk, ImageMipLevels::EnabledLevels));
 
-        // If forceSubmitImmutableTextureUpdates is enabled, submit the staged updates as well.
-        if (contextVk->getFeatures().forceSubmitImmutableTextureUpdates.enabled)
+        // To handle use cases where shared resources are not properly synchronized between multiple
+        // contexts, forceSubmitImmutableTextureUpdates submits the staged updates to force
+        // synchronization. This is limited to cases where the resource is an immutable texture.
+        if (contextVk->getShareGroup()->getContexts().size() > 1 && mState.getImmutableFormat() &&
+            contextVk->getFeatures().forceSubmitImmutableTextureUpdates.enabled)
         {
             ANGLE_TRY(contextVk->submitStagedTextureUpdates());
         }
