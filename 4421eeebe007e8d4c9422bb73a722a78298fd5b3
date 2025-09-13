@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506aedee_5c1b18b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-13T00:23:41Z",
+      "side": 1,
+      "message": "There\u0027s the blit missing src mip level, but also base level strikes again",
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
