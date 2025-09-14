@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b8d8a8_2c6b3b23",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-09-14T07:15:14Z",
+      "side": 1,
+      "message": "Will `shaderPixelLocalStorageCoherentANGLE` still be true even if the extension isn\u0027t enabled?",
+      "revId": "fc3759164b23803237235772db161083ed2737d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
