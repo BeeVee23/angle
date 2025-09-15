@@ -34,6 +34,24 @@
       "parentUuid": "1e486abd_f694f8b1",
       "revId": "c3108553c6ee12542a8ebe49a0c6dfc8e947b8aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be738694_36265aef",
+        "filename": "src/tests/compiler_tests/MSLOutput_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T17:20:59Z",
+      "side": 1,
+      "message": "No problem. You can put that in a new test suite in that file, and instantiate it at the bottom with an ANGLE feature that leads to that compile flag being set.\n\nLooking at where that flag is said, you can instantiate with `ES2_VULKAN().enable(Feature::ClampPointSize)`, `ES2_METAL()` (which always enables the feature) and `ES2_OPENGL().enable(Feature::clampPointSize)`.",
+      "parentUuid": "41954f63_202967ff",
+      "revId": "c3108553c6ee12542a8ebe49a0c6dfc8e947b8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
