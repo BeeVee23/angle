@@ -405,11 +405,13 @@ bool RefCountedEventsGarbageRecycler::fetch(Renderer *renderer, RefCountedEvent 
 // EventBarrier implementation.
 void EventBarrier::addDiagnosticsString(std::ostringstream &out) const
 {
+#if !REMOVE_ACCESS_MASKS
     if (mMemoryBarrierSrcAccess != 0 || mMemoryBarrierDstAccess != 0)
     {
         out << "Src: 0x" << std::hex << mMemoryBarrierSrcAccess << " &rarr; Dst: 0x" << std::hex
             << mMemoryBarrierDstAccess << std::endl;
     }
+#endif
 }
 
 void EventBarrier::execute(PrimaryCommandBuffer *primary)
@@ -425,24 +427,33 @@ void EventBarrier::execute(PrimaryCommandBuffer *primary)
     // Issue vkCmdWaitEvents call
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = mMemoryBarrierSrcAccess;
-    memoryBarrier.dstAccessMask   = mMemoryBarrierDstAccess;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(mMemoryBarrierSrcAccess);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(mMemoryBarrierDstAccess);
 
-    primary->waitEvents(1, &mEvent, mSrcStageMask, mDstStageMask, 1, &memoryBarrier, 0, nullptr,
+    primary->waitEvents(1, &mEvent, mSrcStageMask, mDstStageMask,
+            1, &memoryBarrier,
+            0, nullptr,
                         mImageMemoryBarrierCount,
                         mImageMemoryBarrierCount == 0 ? nullptr : &mImageMemoryBarrier);
 }
 
 // EventBarrierArray implementation.
 void EventBarrierArray::addAdditionalStageAccess(const RefCountedEvent &waitEvent,
-                                                 VkPipelineStageFlags dstStageMask,
-                                                 VkAccessFlags dstAccess)
+                                                 VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                                                 , VkAccessFlags dstAccess
+#endif
+                                                 )
 {
     for (EventBarrier &barrier : mBarriers)
     {
         if (barrier.hasEvent(waitEvent.getEvent().getHandle()))
         {
-            barrier.addAdditionalStageAccess(dstStageMask, dstAccess);
+            barrier.addAdditionalStageAccess(dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                    , dstAccess
+#endif
+                    );
             return;
         }
     }
@@ -451,13 +462,21 @@ void EventBarrierArray::addAdditionalStageAccess(const RefCountedEvent &waitEven
 
 void EventBarrierArray::addEventMemoryBarrier(Renderer *renderer,
                                               const RefCountedEvent &waitEvent,
+#if !REMOVE_ACCESS_MASKS
                                               VkAccessFlags srcAccess,
-                                              VkPipelineStageFlags dstStageMask,
-                                              VkAccessFlags dstAccess)
+#endif
+                                              VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                                              , VkAccessFlags dstAccess
+#endif
+                                              )
 {
     ASSERT(waitEvent.valid());
     VkPipelineStageFlags srcStageFlags = waitEvent.getPipelineStageMask(renderer);
-    mBarriers.emplace_back(srcStageFlags, dstStageMask, srcAccess, dstAccess,
+    mBarriers.emplace_back(srcStageFlags, dstStageMask,
+#if !REMOVE_ACCESS_MASKS
+            srcAccess, dstAccess,
+#endif
                            waitEvent.getEvent().getHandle());
 }
 
