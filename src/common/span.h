@@ -23,8 +23,8 @@
 namespace angle
 {
 
-template <typename T>
-using Span = std::span<T>;
+template <typename T, size_t N>
+using Span = std::span<T, N>;
 
 }  // namespace angle
 
