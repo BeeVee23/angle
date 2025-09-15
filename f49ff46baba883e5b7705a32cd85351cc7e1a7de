@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1693dc6a_d609af4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-15T18:01:45Z",
+      "side": 1,
+      "message": "Abandon this since Sean has uploaded his change to upstream.",
+      "revId": "f49ff46baba883e5b7705a32cd85351cc7e1a7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fe067d1_ddc3a29b",
