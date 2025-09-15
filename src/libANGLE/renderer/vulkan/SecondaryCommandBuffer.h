@@ -1832,6 +1832,13 @@ ANGLE_INLINE void SecondaryCommandBuffer::imageBarrier(
     paramStruct->srcStageMask = srcStageMask;
     paramStruct->dstStageMask = dstStageMask;
     storeArrayParameter(writePtr, &imageMemoryBarrier, imgBarrierSize);
+
+#if AVOID_IMAGE_MEMORY_BARRIERS
+    // Make sure memory barriers are used for the sake of synchronization experiments when there is
+    // no layout change.
+    ASSERT(imageMemoryBarrier.oldLayout != imageMemoryBarrier.newLayout ||
+           imageMemoryBarrier.srcQueueFamilyIndex != imageMemoryBarrier.dstQueueFamilyIndex);
+#endif
 }
 
 ANGLE_INLINE void SecondaryCommandBuffer::imageBarrier2(
@@ -1863,6 +1870,13 @@ ANGLE_INLINE void SecondaryCommandBuffer::imageWaitEvent(
     paramStruct->srcStageMask = srcStageMask;
     paramStruct->dstStageMask = dstStageMask;
     storeArrayParameter(writePtr, &imageMemoryBarrier, imgBarrierSize);
+
+#if AVOID_IMAGE_MEMORY_BARRIERS
+    // Make sure memory barriers are used for the sake of synchronization experiments when there is
+    // no layout change.
+    ASSERT(imageMemoryBarrier.oldLayout != imageMemoryBarrier.newLayout ||
+           imageMemoryBarrier.srcQueueFamilyIndex != imageMemoryBarrier.dstQueueFamilyIndex);
+#endif
 }
 
 ANGLE_INLINE void SecondaryCommandBuffer::insertDebugUtilsLabelEXT(

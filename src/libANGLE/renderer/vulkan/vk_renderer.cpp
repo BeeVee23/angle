@@ -3835,11 +3835,13 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         vk::AddToPNextChain(&mEnabledFeatures, &mDynamicRenderingLocalReadFeatures);
     }
 
+#if !FORCE_UNIFIED_IMAGE_LAYOUTS
     if (getFeatures().supportsUnifiedImageLayouts.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_UNIFIED_IMAGE_LAYOUTS_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mUnifiedImageLayoutsFeatures);
     }
+#endif
 
     if (getFeatures().supportsImageCompressionControl.enabled)
     {
@@ -6474,7 +6476,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                                 !(IsWindows() && isIntel) && false);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsUnifiedImageLayouts,
-                            mUnifiedImageLayoutsFeatures.unifiedImageLayouts == VK_TRUE);
+#if FORCE_UNIFIED_IMAGE_LAYOUTS
+            true
+#else
+                            mUnifiedImageLayoutsFeatures.unifiedImageLayouts == VK_TRUE
+#endif
+                            );
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsGlobalPriority,
