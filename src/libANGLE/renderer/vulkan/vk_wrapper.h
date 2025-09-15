@@ -16,6 +16,10 @@
 #include "libANGLE/renderer/vulkan/vk_mem_alloc_wrapper.h"
 #include "libANGLE/trace.h"
 
+// Synchronization experiment toggles:
+#define FORCE_UNIFIED_IMAGE_LAYOUTS 1
+#define AVOID_IMAGE_MEMORY_BARRIERS 1
+
 namespace rx
 {
 enum class DescriptorSetIndex : uint32_t;
