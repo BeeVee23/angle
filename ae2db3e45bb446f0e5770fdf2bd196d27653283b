@@ -142,6 +142,30 @@
       },
       "revId": "ae2db3e45bb446f0e5770fdf2bd196d27653283b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9906d5fb_b3ec0073",
+        "filename": "src/tests/restricted_traces/compare_trace_screenshots.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T23:13:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e69ec2ce_a86f6f8e",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "ae2db3e45bb446f0e5770fdf2bd196d27653283b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
