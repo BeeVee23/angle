@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b085a3_71bbd86f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_barrier_data.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-15T18:37:19Z",
+      "side": 1,
+      "message": "Suggest you make another for loop when `supportsUnifiedImageLayouts` is enabled\n```\nif(features.supportsUnifiedImageLayouts.enabled)\n{\n    for (ImageMemoryBarrierData \u0026barrierData : *map)\n    { ... }\n}\n```",
+      "range": {
+        "startLine": 870,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 59
+      },
+      "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
