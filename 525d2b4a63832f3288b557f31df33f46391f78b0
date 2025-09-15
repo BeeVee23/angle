@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f71297_2708a9fc",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-15T22:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca2ea1f8_d91038c1",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 71
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd731842_5bf6d809",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e290d04_e7ded562",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-15T22:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9054c265_a09b8e3d",
+      "range": {
+        "startLine": 246,
+        "startChar": 8,
+        "endLine": 246,
+        "endChar": 11
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c066d8a1_f83dbbc7",
@@ -108,6 +156,30 @@
       "writtenOn": "2025-09-15T18:00:25Z",
       "side": 1,
       "message": "`FATAL()`",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 11
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d9a9bf_44ff1f8b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-15T22:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c066d8a1_f83dbbc7",
       "range": {
         "startLine": 254,
         "startChar": 8,
