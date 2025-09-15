@@ -274,14 +274,20 @@ class RefCountedEventArray : angle::NonCopyable
     EventStageBitMask mBitMask;
 };
 
+#if REMOVE_ACCESS_MASKS
+// Keep the access flags, because they are used to know if buffers barrier are needed at all or not.
+#endif
 class RefCountedEventArrayWithAccessFlags final : public RefCountedEventArray
 {
   public:
-    RefCountedEventArrayWithAccessFlags() { mAccessFlags.fill(0); }
+    RefCountedEventArrayWithAccessFlags() {
+        mAccessFlags.fill(0);
+    }
     void replaceEventAtStage(Context *context,
                              EventStage eventStage,
-                             const RefCountedEvent &event,
-                             VkAccessFlags accessFlags)
+                             const RefCountedEvent &event
+                             , VkAccessFlags accessFlags
+                             )
     {
         if (mBitMask[eventStage])
         {
@@ -305,9 +311,13 @@ class RefCountedEventArrayWithAccessFlags final : public RefCountedEventArray
         }
         mBitMask.reset();
     }
-    bool hasEventAndAccess(EventStage eventStage, VkAccessFlags accessType) const
+    bool hasEventAndAccess(EventStage eventStage
+            , VkAccessFlags accessType
+            ) const
     {
-        return mBitMask.test(eventStage) && (mAccessFlags[eventStage] & accessType) == accessType;
+        return mBitMask.test(eventStage)
+            && (mAccessFlags[eventStage] & accessType) == accessType
+            ;
     }
 
   private:
@@ -317,7 +327,9 @@ class RefCountedEventArrayWithAccessFlags final : public RefCountedEventArray
 class RefCountedEventWithAccessFlags final
 {
   public:
-    RefCountedEventWithAccessFlags() : mAccessFlags(0) {}
+    RefCountedEventWithAccessFlags()
+        : mAccessFlags(0)
+    {}
 
     void release(Renderer *renderer) { mEvent.release(renderer); }
     void release(Context *context) { mEvent.release(context); }
@@ -334,7 +346,9 @@ class RefCountedEventWithAccessFlags final
         return *this;
     }
 
-    void setEventAndAccessFlags(const RefCountedEvent &event, VkAccessFlags accessFlags)
+    void setEventAndAccessFlags(const RefCountedEvent &event
+            , VkAccessFlags accessFlags
+            )
     {
         mEvent       = event;
         mAccessFlags = accessFlags;
@@ -532,21 +546,27 @@ class EventBarrier : angle::NonCopyable
     EventBarrier()
         : mSrcStageMask(0),
           mDstStageMask(0),
+#if !REMOVE_ACCESS_MASKS
           mMemoryBarrierSrcAccess(0),
           mMemoryBarrierDstAccess(0),
+#endif
           mImageMemoryBarrierCount(0),
           mEvent(VK_NULL_HANDLE)
     {}
 
     EventBarrier(VkPipelineStageFlags srcStageMask,
                  VkPipelineStageFlags dstStageMask,
+#if !REMOVE_ACCESS_MASKS
                  VkAccessFlags srcAccess,
                  VkAccessFlags dstAccess,
+#endif
                  const VkEvent &event)
         : mSrcStageMask(srcStageMask),
           mDstStageMask(dstStageMask),
+#if !REMOVE_ACCESS_MASKS
           mMemoryBarrierSrcAccess(srcAccess),
           mMemoryBarrierDstAccess(dstAccess),
+#endif
           mImageMemoryBarrierCount(0),
           mEvent(event)
     {
@@ -559,8 +579,10 @@ class EventBarrier : angle::NonCopyable
                  const VkImageMemoryBarrier &imageMemoryBarrier)
         : mSrcStageMask(srcStageMask),
           mDstStageMask(dstStageMask),
+#if !REMOVE_ACCESS_MASKS
           mMemoryBarrierSrcAccess(0),
           mMemoryBarrierDstAccess(0),
+#endif
           mImageMemoryBarrierCount(1),
           mEvent(event),
           mImageMemoryBarrier(imageMemoryBarrier)
@@ -574,15 +596,19 @@ class EventBarrier : angle::NonCopyable
     {
         mSrcStageMask            = other.mSrcStageMask;
         mDstStageMask            = other.mDstStageMask;
+#if !REMOVE_ACCESS_MASKS
         mMemoryBarrierSrcAccess  = other.mMemoryBarrierSrcAccess;
         mMemoryBarrierDstAccess  = other.mMemoryBarrierDstAccess;
+#endif
         mImageMemoryBarrierCount = other.mImageMemoryBarrierCount;
         std::swap(mEvent, other.mEvent);
         std::swap(mImageMemoryBarrier, other.mImageMemoryBarrier);
         other.mSrcStageMask            = 0;
         other.mDstStageMask            = 0;
+#if !REMOVE_ACCESS_MASKS
         other.mMemoryBarrierSrcAccess  = 0;
         other.mMemoryBarrierDstAccess  = 0;
+#endif
         other.mImageMemoryBarrierCount = 0;
     }
 
@@ -591,11 +617,16 @@ class EventBarrier : angle::NonCopyable
     bool isEmpty() const { return mEvent == VK_NULL_HANDLE; }
 
     bool hasEvent(const VkEvent &event) const { return mEvent == event; }
-
-    void addAdditionalStageAccess(VkPipelineStageFlags dstStageMask, VkAccessFlags dstAccess)
+    void addAdditionalStageAccess(VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+            , VkAccessFlags dstAccess
+#endif
+            )
     {
         mDstStageMask |= dstStageMask;
+#if !REMOVE_ACCESS_MASKS
         mMemoryBarrierDstAccess |= dstAccess;
+#endif
     }
 
     void execute(PrimaryCommandBuffer *primary);
@@ -606,8 +637,10 @@ class EventBarrier : angle::NonCopyable
     friend class EventBarrierArray;
     VkPipelineStageFlags mSrcStageMask;
     VkPipelineStageFlags mDstStageMask;
+#if !REMOVE_ACCESS_MASKS
     VkAccessFlags mMemoryBarrierSrcAccess;
     VkAccessFlags mMemoryBarrierDstAccess;
+#endif
     uint32_t mImageMemoryBarrierCount;
     VkEvent mEvent;
     VkImageMemoryBarrier mImageMemoryBarrier;
@@ -622,14 +655,22 @@ class EventBarrierArray final
 
     // Add the additional stageMask to the existing waitEvent.
     void addAdditionalStageAccess(const RefCountedEvent &waitEvent,
-                                  VkPipelineStageFlags dstStageMask,
-                                  VkAccessFlags dstAccess);
+                                  VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                                  , VkAccessFlags dstAccess
+#endif
+                                  );
 
     void addEventMemoryBarrier(Renderer *renderer,
                                const RefCountedEvent &waitEvent,
+#if !REMOVE_ACCESS_MASKS
                                VkAccessFlags srcAccess,
-                               VkPipelineStageFlags dstStageMask,
-                               VkAccessFlags dstAccess);
+#endif
+                               VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                               , VkAccessFlags dstAccess
+#endif
+                               );
 
     void addEventImageBarrier(Renderer *renderer,
                               const RefCountedEvent &waitEvent,

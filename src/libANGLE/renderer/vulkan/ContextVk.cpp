@@ -2760,8 +2760,8 @@ angle::Result ContextVk::handleDirtyGraphicsFramebufferFetchBarrier(
 {
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-    memoryBarrier.dstAccessMask   = VK_ACCESS_INPUT_ATTACHMENT_READ_BIT;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_INPUT_ATTACHMENT_READ_BIT);
 
     mRenderPassCommandBuffer->pipelineBarrier(
         VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
@@ -2780,8 +2780,8 @@ angle::Result ContextVk::handleDirtyGraphicsBlendBarrier(DirtyBits::Iterator *di
 
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
-    memoryBarrier.dstAccessMask   = VK_ACCESS_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT);
 
     mRenderPassCommandBuffer->pipelineBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
                                               VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
@@ -7788,8 +7788,8 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
         // flush and wait on a one-pipeline-barrier command buffer on every map().
         VkMemoryBarrier memoryBarrier = {};
         memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-        memoryBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
-        memoryBarrier.dstAccessMask   = VK_ACCESS_HOST_READ_BIT | VK_ACCESS_HOST_WRITE_BIT;
+        memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_MEMORY_WRITE_BIT);
+        memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_HOST_READ_BIT | VK_ACCESS_HOST_WRITE_BIT);
 
         mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(
             mRenderer->getSupportedBufferWritePipelineStageMask(), VK_PIPELINE_STAGE_HOST_BIT,
@@ -8321,8 +8321,8 @@ angle::Result ContextVk::syncExternalMemory()
 {
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
-    memoryBarrier.dstAccessMask   = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_MEMORY_WRITE_BIT);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT);
 
     mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(
         VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, memoryBarrier);
