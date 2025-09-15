@@ -4303,6 +4303,16 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
     barrier.newLayout                       = readLayout;
     barrier.dstAccessMask                   = VK_ACCESS_SHADER_READ_BIT;
 
+#if AVOID_IMAGE_MEMORY_BARRIERS
+    const bool useMemoryBarrier = readLayout == drawLayout;
+#else
+    const bool useMemoryBarrier = false;
+#endif
+    VkMemoryBarrier memoryBarrier = {};
+    memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
+    memoryBarrier.srcAccessMask   = barrier.srcAccessMask;
+    memoryBarrier.dstAccessMask   = barrier.dstAccessMask;
+
     // Sample from mipLevel N and draw to mipLevel N+1
     for (vk::LevelIndex srcLevelVk = baseLevelVK; srcLevelVk < maxLevelVK;)
     {
@@ -4310,9 +4320,17 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
         outsideCommandBuffer = nullptr;
         ANGLE_TRY(contextVk->getOutsideRenderPassCommandBuffer({}, &outsideCommandBuffer));
 
-        barrier.subresourceRange.baseMipLevel = srcLevelVk.get();
-        outsideCommandBuffer->imageBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                                           VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, barrier);
+        if (useMemoryBarrier)
+        {
+            outsideCommandBuffer->memoryBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+                                               VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, memoryBarrier);
+        }
+        else
+        {
+            barrier.subresourceRange.baseMipLevel = srcLevelVk.get();
+            outsideCommandBuffer->imageBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+                                               VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, barrier);
+        }
 
         // Update render area
         vk::LevelIndex dstLevelVk = srcLevelVk + 1;
@@ -4388,9 +4406,17 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
     outsideCommandBuffer = nullptr;
     ANGLE_TRY(contextVk->getOutsideRenderPassCommandBuffer({}, &outsideCommandBuffer));
 
-    barrier.subresourceRange.baseMipLevel = maxLevelVK.get();
-    outsideCommandBuffer->imageBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                                       VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, barrier);
+    if (useMemoryBarrier)
+    {
+        outsideCommandBuffer->memoryBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+                                       VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, memoryBarrier);
+    }
+    else
+    {
+        barrier.subresourceRange.baseMipLevel = maxLevelVK.get();
+        outsideCommandBuffer->imageBarrier(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+                                           VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, barrier);
+    }
 
     // Update image's layout related state to shader read only optimal layout
     image->setCurrentImageAccess(renderer, vk::ImageAccess::FragmentShaderReadOnly);
