@@ -2300,8 +2300,14 @@ ANGLE_INLINE void SecondaryCommandBuffer::waitEvents(
     paramStruct->imageMemoryBarrierCount = imageMemoryBarrierCount;
     // Copy variable sized data
     writePtr = storeArrayParameter(writePtr, events, eventSize);
-    writePtr = storeArrayParameter(writePtr, memoryBarriers, memBarrierSize);
-    storeArrayParameter(writePtr, imageMemoryBarriers, imgBarrierSize);
+    if (memoryBarrierCount > 0)
+    {
+        writePtr = storeArrayParameter(writePtr, memoryBarriers, memBarrierSize);
+    }
+    if (imageMemoryBarrierCount > 0)
+    {
+        storeArrayParameter(writePtr, imageMemoryBarriers, imgBarrierSize);
+    }
 }
 
 ANGLE_INLINE void SecondaryCommandBuffer::writeTimestamp(VkPipelineStageFlagBits pipelineStage,
