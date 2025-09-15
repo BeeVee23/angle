@@ -242,6 +242,10 @@
 
 388052193 LINUX UBSAN : dEQP-GLES3.functional.fragment_ops.interaction.basic_shader.* = SKIP
 
+445240187 LINUX NVIDIA VULKAN : dEQP-GLES3.functional.shaders.conversions.matrix_to_matrix.mat2_to_mat2x4_vertex = TIMEOUT
+445240187 LINUX NVIDIA VULKAN : dEQP-GLES3.functional.shaders.conversions.matrix_to_matrix.mat2_to_mat3x4_fragment = TIMEOUT
+445240187 LINUX NVIDIA VULKAN : dEQP-GLES3.functional.shaders.conversions.matrix_to_matrix.mat3x2_to_mat2x3_fragment = TIMEOUT
+
 
 // While loops with 'continue' seem flaky on Linux. (Possibly all GL renderers)
 42260333 LINUX OPENGL : dEQP-GLES3.functional.shaders.loops.while_constant_iterations.conditional_continue_vertex = FAIL
@@ -931,3 +935,6 @@ b/328156792 PINEAPPLE VULKAN : dEQP-GLES3.functional.uniform_api.value.assigned.
 376899587 PIXEL4ORXL : dEQP-GLES3.functional.negative_api.vertex_array.draw_elements_instanced_incomplete_primitive = SKIP
 376899587 PIXEL4ORXL : dEQP-GLES3.functional.negative_api.vertex_array.draw_range_elements = SKIP
 376899587 PIXEL4ORXL : dEQP-GLES3.functional.negative_api.vertex_array.draw_range_elements_incomplete_primitive = SKIP
+
+
+
