@@ -39,6 +39,30 @@
       },
       "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bf5f52_f2542abe",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T20:05:31Z",
+      "side": 1,
+      "message": "The final math is obviously correct (the end is the beginning of the last row + length of row), but now that I wrote it I\u0027m not sure the assumption that `S%R \u003d\u003d 0` is valid.\n\nIf `S%R !\u003d 0`, then either it doesn\u0027t matter, or the current code has a bug with `strideHeightPadding` doing a `floor()`. I haven\u0027t verified which.",
+      "parentUuid": "69efb418_1459793d",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 89
+      },
+      "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
