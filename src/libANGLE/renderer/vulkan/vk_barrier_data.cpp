@@ -41,10 +41,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_UNDEFINED,
             VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
             VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: we don't expect to transition into Undefined.
             0,
             // Transition from: there's no data in the image to care about.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::InvalidEnum,
             // We do not directly use this layout in SetEvent. We transit to other layout before using
@@ -58,10 +60,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::ColorAttachmentOutput,
             EventStage::Attachment,
@@ -74,10 +78,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::ColorAttachmentOutput,
             EventStage::Attachment,
@@ -90,10 +96,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::FragmentShader,
             EventStage::AttachmentAndFragmentShader,
@@ -106,10 +114,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL,
             kAllDepthStencilPipelineStageFlags,
             kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::EarlyFragmentTest,
             EventStage::Attachment,
@@ -122,10 +132,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ,
             kAllDepthStencilPipelineStageFlags,
             kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::EarlyFragmentTest,
             EventStage::Attachment,
@@ -138,10 +150,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL,
             kAllDepthStencilPipelineStageFlags,
             kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::EarlyFragmentTest,
             EventStage::Attachment,
@@ -154,10 +168,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::EarlyFragmentTest,
             EventStage::AttachmentAndFragmentShader,
@@ -170,10 +186,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL,
             kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
             kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::VertexShader,
             EventStage::AttachmentAndAllShaders,
@@ -186,10 +204,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL,
             kAllDepthStencilPipelineStageFlags,
             kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::EarlyFragmentTest,
             EventStage::Attachment,
@@ -202,10 +222,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::EarlyFragmentTest,
             EventStage::AttachmentAndFragmentShader,
@@ -218,10 +240,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL,
             kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
             kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::VertexShader,
             EventStage::AttachmentAndAllShaders,
@@ -234,10 +258,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
             kAllDepthStencilPipelineStageFlags,
             kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::EarlyFragmentTest,
             EventStage::Attachment,
@@ -251,10 +277,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::EarlyFragmentTest,
             EventStage::AttachmentAndFragmentShader,
@@ -267,10 +295,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL,
             kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
             kAllShadersPipelineStageFlags | kAllDepthStencilPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::VertexShader,
             EventStage::AttachmentAndAllShaders,
@@ -283,10 +313,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::FragmentShader,
             EventStage::AttachmentAndFragmentShader,
@@ -299,10 +331,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | kAllShadersPipelineStageFlags,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | kAllShadersPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::VertexShader,
@@ -316,10 +350,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             kAllDepthStencilPipelineStageFlags | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             kAllDepthStencilPipelineStageFlags | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::FragmentShader,
             EventStage::AttachmentAndFragmentShader,
@@ -332,10 +368,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             kAllDepthStencilPipelineStageFlags | kAllShadersPipelineStageFlags,
             kAllDepthStencilPipelineStageFlags | kAllShadersPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::VertexShader,
@@ -350,10 +388,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             // Note: depth/stencil resolve uses color output stage and mask!
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::ColorAttachmentOutput,
             EventStage::Attachment,
@@ -368,11 +408,13 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT |
                 VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT |
                 VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::FragmentShader,
             EventStage::AttachmentAndFragmentShader,
@@ -390,6 +432,7 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             // build a dependency chain from the Acquire Image Semaphore to the layout transition's
             // first synchronization scope.
             kSwapchainAcquireImageWaitStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: vkQueuePresentKHR automatically performs the appropriate memory barriers:
             //
             // > Any writes to memory backing the images referenced by the pImageIndices and
@@ -399,6 +442,7 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             0,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::BottomOfPipe,
             // We do not directly use this layout in SetEvent.
@@ -413,10 +457,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             // All currently possible stages for SharedPresent
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_MEMORY_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::BottomOfPipe,
             EventStage::AttachmentAndFragmentShaderAndTransfer,
@@ -438,10 +484,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_UNDEFINED,
             VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
             VK_PIPELINE_STAGE_HOST_BIT | VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: we don't expect to transition into PreInitialized.
             0,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_MEMORY_WRITE_BIT,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::InvalidEnum,
             // We do not directly use this layout in SetEvent. We transit to internal layout before using
@@ -455,10 +503,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::TopOfPipe,
@@ -473,10 +523,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::TopOfPipe,
@@ -493,11 +545,13 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             // submission time by the CommandQueue; the following value doesn't matter.
             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
             VK_PIPELINE_STAGE_HOST_BIT | VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: see dstStageMask
             0,
             // Transition from: all writes must finish before barrier; it is unknown how the foreign
             // entity has access the memory.
             VK_ACCESS_MEMORY_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::TopOfPipe,
@@ -512,10 +566,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
             VK_PIPELINE_STAGE_TRANSFER_BIT,
             VK_PIPELINE_STAGE_TRANSFER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_TRANSFER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::Transfer,
             EventStage::Transfer,
@@ -528,10 +584,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
             VK_PIPELINE_STAGE_TRANSFER_BIT,
             VK_PIPELINE_STAGE_TRANSFER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all writes must happen after barrier.
             VK_ACCESS_TRANSFER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_TRANSFER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::Transfer,
             EventStage::Transfer,
@@ -544,10 +602,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_TRANSFER_BIT,
             VK_PIPELINE_STAGE_TRANSFER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_TRANSFER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_TRANSFER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::Transfer,
             EventStage::Transfer,
@@ -560,12 +620,14 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
             VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: we don't expect to transition into HostCopy on the GPU.
             0,
             // Transition from: the data was initialized in the image by the host.  Note that we
             // only transition to this layout if the image was previously in UNDEFINED, in which
             // case it didn't contain any data prior to the host copy either.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::InvalidEnum,
             // We do not directly use this layout in SetEvent.
@@ -579,10 +641,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
             VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::VertexShader,
             EventStage::VertexShader,
@@ -595,10 +659,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
             VK_PIPELINE_STAGE_VERTEX_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::VertexShader,
             EventStage::VertexShader,
@@ -611,10 +677,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             kPreFragmentStageFlags,
             kPreFragmentStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::VertexShader,
@@ -628,10 +696,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             kPreFragmentStageFlags,
             kPreFragmentStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::VertexShader,
@@ -645,10 +715,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR,
             VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR,
             VK_PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::FragmentShadingRate,
             EventStage::FragmentShadingRate,
@@ -661,10 +733,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::FragmentShader,
             EventStage::FragmentShader,
@@ -677,10 +751,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
             VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::FragmentShader,
             EventStage::FragmentShader,
@@ -693,10 +769,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             PipelineStage::ComputeShader,
             EventStage::ComputeShader,
@@ -709,10 +787,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             PipelineStage::ComputeShader,
             EventStage::ComputeShader,
@@ -725,10 +805,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL,
             kAllShadersPipelineStageFlags,
             kAllShadersPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT,
             // Transition from: RAR and WAR don't need memory barrier.
             0,
+#endif
             ResourceAccess::ReadOnly,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::VertexShader,
@@ -742,10 +824,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             kAllShadersPipelineStageFlags,
             kAllShadersPipelineStageFlags,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::VertexShader,
@@ -759,10 +843,12 @@ constexpr ImageAccessToMemoryBarrierDataMap kImageMemoryBarrierData = {
             VK_IMAGE_LAYOUT_GENERAL,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT,
             VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT,
+#if !REMOVE_ACCESS_MASKS
             // Transition to: all reads and writes must happen after barrier.
             VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_TRANSFER_WRITE_BIT | VK_ACCESS_TRANSFER_READ_BIT,
             // Transition from: all writes must finish before barrier.
             VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
+#endif
             ResourceAccess::ReadWrite,
             // In case of multiple destination stages, We barrier the earliest stage
             PipelineStage::ComputeShader,

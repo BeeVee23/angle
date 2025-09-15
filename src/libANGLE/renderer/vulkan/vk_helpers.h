@@ -728,13 +728,23 @@ class PipelineBarrier : angle::NonCopyable
     PipelineBarrier()
         : mSrcStageMask(0),
           mDstStageMask(0),
+#if REMOVE_ACCESS_MASKS
+          mHasMemoryBarrier(false),
+#else
           mMemoryBarrierSrcAccess(0),
           mMemoryBarrierDstAccess(0),
+#endif
           mImageMemoryBarriers()
     {}
     ~PipelineBarrier() { ASSERT(mImageMemoryBarriers.empty()); }
 
-    bool isEmpty() const { return mImageMemoryBarriers.empty() && mMemoryBarrierDstAccess == 0; }
+    bool isEmpty() const { return mImageMemoryBarriers.empty() &&
+#if REMOVE_ACCESS_MASKS
+        !mHasMemoryBarrier
+#else
+        mMemoryBarrierDstAccess == 0
+#endif
+            ; }
 
     void execute(PrimaryCommandBuffer *primary)
     {
@@ -746,11 +756,17 @@ class PipelineBarrier : angle::NonCopyable
         // Issue vkCmdPipelineBarrier call
         VkMemoryBarrier memoryBarrier = {};
         uint32_t memoryBarrierCount   = 0;
-        if (mMemoryBarrierDstAccess != 0)
+        if (
+#if REMOVE_ACCESS_MASKS
+                mHasMemoryBarrier
+#else
+                mMemoryBarrierDstAccess != 0
+#endif
+            )
         {
             memoryBarrier.sType         = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-            memoryBarrier.srcAccessMask = mMemoryBarrierSrcAccess;
-            memoryBarrier.dstAccessMask = mMemoryBarrierDstAccess;
+            memoryBarrier.srcAccessMask = WORST_VK_ACCESS(mMemoryBarrierSrcAccess);
+            memoryBarrier.dstAccessMask = WORST_VK_ACCESS(mMemoryBarrierDstAccess);
             memoryBarrierCount++;
         }
         primary->pipelineBarrier(
@@ -765,22 +781,32 @@ class PipelineBarrier : angle::NonCopyable
     {
         mSrcStageMask |= other->mSrcStageMask;
         mDstStageMask |= other->mDstStageMask;
+#if REMOVE_ACCESS_MASKS
+        mHasMemoryBarrier = mHasMemoryBarrier || other->mHasMemoryBarrier;
+#else
         mMemoryBarrierSrcAccess |= other->mMemoryBarrierSrcAccess;
         mMemoryBarrierDstAccess |= other->mMemoryBarrierDstAccess;
+#endif
         mImageMemoryBarriers.insert(mImageMemoryBarriers.end(), other->mImageMemoryBarriers.begin(),
                                     other->mImageMemoryBarriers.end());
         other->reset();
     }
 
     void mergeMemoryBarrier(VkPipelineStageFlags srcStageMask,
-                            VkPipelineStageFlags dstStageMask,
-                            VkAccessFlags srcAccess,
-                            VkAccessFlags dstAccess)
+                            VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                            , VkAccessFlags srcAccess, VkAccessFlags dstAccess
+#endif
+                            )
     {
         mSrcStageMask |= srcStageMask;
         mDstStageMask |= dstStageMask;
+#if REMOVE_ACCESS_MASKS
+        mHasMemoryBarrier = true;
+#else
         mMemoryBarrierSrcAccess |= srcAccess;
         mMemoryBarrierDstAccess |= dstAccess;
+#endif
     }
 
     void mergeImageBarrier(VkPipelineStageFlags srcStageMask,
@@ -797,8 +823,12 @@ class PipelineBarrier : angle::NonCopyable
     {
         mSrcStageMask           = 0;
         mDstStageMask           = 0;
+#if REMOVE_ACCESS_MASKS
+        mHasMemoryBarrier = false;
+#else
         mMemoryBarrierSrcAccess = 0;
         mMemoryBarrierDstAccess = 0;
+#endif
         mImageMemoryBarriers.clear();
     }
 
@@ -807,8 +837,12 @@ class PipelineBarrier : angle::NonCopyable
   private:
     VkPipelineStageFlags mSrcStageMask;
     VkPipelineStageFlags mDstStageMask;
+#if REMOVE_ACCESS_MASKS
+    bool mHasMemoryBarrier;
+#else
     VkAccessFlags mMemoryBarrierSrcAccess;
     VkAccessFlags mMemoryBarrierDstAccess;
+#endif
     std::vector<VkImageMemoryBarrier> mImageMemoryBarriers;
 };
 
@@ -817,11 +851,17 @@ class PipelineBarrierArray final
   public:
     void mergeMemoryBarrier(PipelineStage stageIndex,
                             VkPipelineStageFlags srcStageMask,
-                            VkPipelineStageFlags dstStageMask,
-                            VkAccessFlags srcAccess,
-                            VkAccessFlags dstAccess)
+                            VkPipelineStageFlags dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                            , VkAccessFlags srcAccess, VkAccessFlags dstAccess
+#endif
+                            )
     {
-        mBarriers[stageIndex].mergeMemoryBarrier(srcStageMask, dstStageMask, srcAccess, dstAccess);
+        mBarriers[stageIndex].mergeMemoryBarrier(srcStageMask, dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                , srcAccess, dstAccess
+#endif
+                );
         mBarrierMask.set(stageIndex);
     }
 
@@ -1053,6 +1093,11 @@ class BufferHelper : public ReadWriteResource
     DeviceQueueIndex mCurrentDeviceQueueIndex;
 
     // Access that not tracked by VkEvents
+#if REMOVE_ACCESS_MASKS
+    // Keep the access flags, because they are used to know if barrier is needed at all or not.
+    // Without access flags, some other flag is needed, so removing these doesn't do anything.  They
+    // are not otherwise used in the barriers themselves.
+#endif
     VkFlags mCurrentWriteAccess;
     VkFlags mCurrentReadAccess;
     VkPipelineStageFlags mCurrentWriteStages;

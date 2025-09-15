@@ -19,6 +19,14 @@
 // Synchronization experiment toggles:
 #define FORCE_UNIFIED_IMAGE_LAYOUTS 1
 #define AVOID_IMAGE_MEMORY_BARRIERS 1
+#define REMOVE_ACCESS_MASKS 1
+
+#if REMOVE_ACCESS_MASKS
+#define WORST_VK_ACCESS(x) (VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT)
+#else
+#define WORST_VK_ACCESS(x) (x)
+#endif
+
 
 namespace rx
 {
@@ -825,8 +833,7 @@ ANGLE_INLINE void CommandBuffer::memoryBarrier(VkPipelineStageFlags srcStageMask
                                                VkPipelineStageFlags dstStageMask,
                                                const VkMemoryBarrier &memoryBarrier)
 {
-    ASSERT(valid());
-    vkCmdPipelineBarrier(mHandle, srcStageMask, dstStageMask, 0, 1, &memoryBarrier, 0, nullptr, 0,
+    pipelineBarrier(srcStageMask, dstStageMask, 0, 1, &memoryBarrier, 0, nullptr, 0,
                          nullptr);
 }
 
@@ -855,8 +862,10 @@ ANGLE_INLINE void CommandBuffer::pipelineBarrier(VkPipelineStageFlags srcStageMa
                                                  const VkImageMemoryBarrier *imageMemoryBarriers)
 {
     ASSERT(valid());
-    vkCmdPipelineBarrier(mHandle, srcStageMask, dstStageMask, dependencyFlags, memoryBarrierCount,
-                         memoryBarriers, bufferMemoryBarrierCount, bufferMemoryBarriers,
+
+    vkCmdPipelineBarrier(mHandle, srcStageMask, dstStageMask, dependencyFlags,
+                         memoryBarrierCount, memoryBarriers,
+                         bufferMemoryBarrierCount, bufferMemoryBarriers,
                          imageMemoryBarrierCount, imageMemoryBarriers);
 }
 
@@ -887,8 +896,7 @@ ANGLE_INLINE void CommandBuffer::imageBarrier(VkPipelineStageFlags srcStageMask,
                                               VkPipelineStageFlags dstStageMask,
                                               const VkImageMemoryBarrier &imageMemoryBarrier)
 {
-    ASSERT(valid());
-    vkCmdPipelineBarrier(mHandle, srcStageMask, dstStageMask, 0, 0, nullptr, 0, nullptr, 1,
+    pipelineBarrier(srcStageMask, dstStageMask, 0, 0, nullptr, 0, nullptr, 1,
                          &imageMemoryBarrier);
 }
 
@@ -912,8 +920,7 @@ ANGLE_INLINE void CommandBuffer::imageWaitEvent(const VkEvent &event,
                                                 VkPipelineStageFlags dstStageMask,
                                                 const VkImageMemoryBarrier &imageMemoryBarrier)
 {
-    ASSERT(valid());
-    vkCmdWaitEvents(mHandle, 1, &event, srcStageMask, dstStageMask, 0, nullptr, 0, nullptr, 1,
+    waitEvents(1, &event, srcStageMask, dstStageMask, 0, nullptr, 0, nullptr, 1,
                     &imageMemoryBarrier);
 }
 
@@ -1289,8 +1296,10 @@ ANGLE_INLINE void CommandBuffer::waitEvents(uint32_t eventCount,
                                             const VkImageMemoryBarrier *imageMemoryBarriers)
 {
     ASSERT(valid());
-    vkCmdWaitEvents(mHandle, eventCount, events, srcStageMask, dstStageMask, memoryBarrierCount,
-                    memoryBarriers, bufferMemoryBarrierCount, bufferMemoryBarriers,
+
+    vkCmdWaitEvents(mHandle, eventCount, events, srcStageMask, dstStageMask,
+                    memoryBarrierCount, memoryBarriers,
+                    bufferMemoryBarrierCount, bufferMemoryBarriers,
                     imageMemoryBarrierCount, imageMemoryBarriers);
 }
 
