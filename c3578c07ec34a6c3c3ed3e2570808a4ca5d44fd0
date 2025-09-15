@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a028e5f_e4c90620",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T16:29:41Z",
+      "side": 1,
+      "message": "You mentioned a test was used for this, but not included in the CL. Probably worth bringing together?  Or reference the other CL?\nhttps://chromium-review.googlesource.com/c/angle/angle/+/6780168",
+      "revId": "c3578c07ec34a6c3c3ed3e2570808a4ca5d44fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12593a7_e42bfa52",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T16:29:41Z",
+      "side": 1,
+      "message": "Reading the spec (16.2.1 Blitting Pixel Rectangles), it doesn\u0027t call out depth specifically, it just says layer 0 is always used:\n```\nIf the read framebuffer is layered (see section 9.8), pixel values are read from\nlayer zero. If the draw framebuffer is layered, pixel values are written to layer zero.\nIf both read and draw framebuffers are layered, the blit operation is still performed\nonly on layer zero.\n```\nGranted that section is hard to read, not organized well.\n\nShould we be treating color specially here?",
+      "range": {
+        "startLine": 2903,
+        "startChar": 0,
+        "endLine": 2903,
+        "endChar": 74
+      },
+      "revId": "c3578c07ec34a6c3c3ed3e2570808a4ca5d44fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
