@@ -4451,6 +4451,10 @@ void Context::initCaps()
                   "supported on some native drivers";
         extensions->textureMirrorClampToEdgeEXT = false;
 
+        INFO() << "Disabling GL_EXT_texture_norm16 during capture, which is not "
+                  "supported on some native drivers";
+        extensions->textureNorm16EXT = false;
+
         // Modern content is starting to require 6
         constexpr GLint maxDrawBuffers = 6;
         INFO() << "Limiting draw buffer count to " << maxDrawBuffers;
