@@ -156,11 +156,13 @@ struct ImageMemoryBarrierData
     // should match.
     VkPipelineStageFlags dstStageMask;
     VkPipelineStageFlags srcStageMask;
+#if !REMOVE_ACCESS_MASKS
     // Access mask when transitioning into this layout.
     VkAccessFlags dstAccessMask;
     // Access mask when transitioning out from this layout.  Note that source access mask never
     // needs a READ bit, as WAR hazards don't need memory barriers (just execution barriers).
     VkAccessFlags srcAccessMask;
+#endif
     // Read or write.
     ResourceAccess type;
     // *CommandBufferHelper track an array of PipelineBarriers. This indicates which array element

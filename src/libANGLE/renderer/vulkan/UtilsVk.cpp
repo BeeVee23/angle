@@ -3286,8 +3286,8 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
     // Add a barrier prior to copy.
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = VK_ACCESS_SHADER_WRITE_BIT;
-    memoryBarrier.dstAccessMask   = VK_ACCESS_TRANSFER_READ_BIT;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_SHADER_WRITE_BIT);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_READ_BIT);
 
     commandBuffer->memoryBarrier(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
                                  VK_PIPELINE_STAGE_TRANSFER_BIT, memoryBarrier);
@@ -3661,8 +3661,8 @@ angle::Result UtilsVk::copyImageBits(ContextVk *contextVk,
     // Add a barrier prior to dispatch call.
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = VK_ACCESS_TRANSFER_WRITE_BIT;
-    memoryBarrier.dstAccessMask   = VK_ACCESS_SHADER_READ_BIT;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_WRITE_BIT);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_SHADER_READ_BIT);
 
     commandBuffer->memoryBarrier(VK_PIPELINE_STAGE_TRANSFER_BIT,
                                  VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT, memoryBarrier);
@@ -3760,8 +3760,8 @@ angle::Result UtilsVk::copyImageBits(ContextVk *contextVk,
                                       commandBufferHelper, shaderParams, {}));
 
     // Add a barrier prior to copy.
-    memoryBarrier.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
-    memoryBarrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+    memoryBarrier.srcAccessMask = WORST_VK_ACCESS(VK_ACCESS_SHADER_WRITE_BIT);
+    memoryBarrier.dstAccessMask = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_READ_BIT);
 
     commandBuffer->memoryBarrier(VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,
                                  VK_PIPELINE_STAGE_TRANSFER_BIT, memoryBarrier);
@@ -4299,9 +4299,9 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
     barrier.subresourceRange.baseMipLevel   = baseLevelVK.get();
     barrier.subresourceRange.levelCount     = 1;
     barrier.oldLayout                       = drawLayout;
-    barrier.srcAccessMask                   = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
     barrier.newLayout                       = readLayout;
-    barrier.dstAccessMask                   = VK_ACCESS_SHADER_READ_BIT;
+    barrier.srcAccessMask                   = WORST_VK_ACCESS(VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
+    barrier.dstAccessMask                   = WORST_VK_ACCESS(VK_ACCESS_SHADER_READ_BIT);
 
 #if AVOID_IMAGE_MEMORY_BARRIERS
     const bool useMemoryBarrier = readLayout == drawLayout;
