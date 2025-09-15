@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56081b0d_e1608dd0",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-15T18:00:25Z",
+      "side": 1,
+      "message": "Try this:\n```\nif(bufferFormatProperties.format \u003d\u003d VK_FORMAT_UNDEFINED)\n{\n    formatHasNecessaryFormatSupport \u003d false;\n}\nelse\n{\n    angle::FormatID formatID \u003d vk::GetFormatIDFromVkFormat(bufferFormatProperties.format);\n    formatHasNecessaryFormatSupport \u003d\n        (usage \u0026 AHARDWAREBUFFER_USAGE_GPU_FRAMEBUFFER) !\u003d 0\n            ? HasFullTextureFormatSupport(renderer, formatID)\n            : HasNonRenderableTextureFormatSupport(renderer, formatID);\n}\n```\n\nThis might fix the bot failure.",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 71
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd731842_5bf6d809",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-15T18:00:25Z",
+      "side": 1,
+      "message": "`FATAL()`",
+      "range": {
+        "startLine": 246,
+        "startChar": 8,
+        "endLine": 246,
+        "endChar": 11
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c066d8a1_f83dbbc7",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-15T18:00:25Z",
+      "side": 1,
+      "message": "`FATAL()`",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 11
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
