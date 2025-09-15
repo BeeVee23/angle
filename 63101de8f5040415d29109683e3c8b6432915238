@@ -56,6 +56,24 @@
       "message": "Previously, if `createEventFunc` was not provided, this was done blocking-ly regardless of `blocking`. Was that a bug before, or a bug now?",
       "revId": "63101de8f5040415d29109683e3c8b6432915238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08cb28d4_803f515c",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-15T16:19:42Z",
+      "side": 1,
+      "message": "Yeah, was a \"bug\" before. That `blocking` field should be the only item dictating that we need to ensure that the map...:\n```\n... does not return until the specified region in buffer is mapped into \nthe host address space and the application can access the contents \nof the mapped region using the pointer returned by clEnqueueMapBuffer.\n```\nIf the event is not given, the user is to `clFinish` or use an event\nfor tracking completion of a subsequent enqueue to ensure all previous\nenqueues are also finished. \n\nIn fact, there were some CTS bugs we hit\n(with images) where we were doing this exact `!eventCreateFunc` and\nCTS would hang because of that extra event check for blocking.",
+      "parentUuid": "7715f604_66bae243",
+      "revId": "63101de8f5040415d29109683e3c8b6432915238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
