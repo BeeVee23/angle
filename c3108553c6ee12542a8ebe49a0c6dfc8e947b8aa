@@ -16,6 +16,24 @@
       "message": "Please refrain from adding backend-specific tests. I also eventually want to get rid of our dedicated compiler tests.\n\nCould you please move this to GLSLTest.cpp so it runs everywhere and it\u0027s end2end?",
       "revId": "c3108553c6ee12542a8ebe49a0c6dfc8e947b8aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41954f63_202967ff",
+        "filename": "src/tests/compiler_tests/MSLOutput_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-09-15T16:33:45Z",
+      "side": 1,
+      "message": "Acknowledged. However, this bug was found in our fuzzer and currently relies on setting `ShCompileOptions.clampPointSize` and I don\u0027t believe the existing tests in GLSLTest.cpp expose ShCompileOptions. Is that correct?",
+      "parentUuid": "1e486abd_f694f8b1",
+      "revId": "c3108553c6ee12542a8ebe49a0c6dfc8e947b8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
