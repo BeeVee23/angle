@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef98f75_9cd98d38",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T19:57:27Z",
+      "side": 1,
+      "message": "nit: Technically, this is not really the rect \"size\", right? It\u0027s the rect \"end\".\n\nNot a problem in this CL",
+      "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69efb418_1459793d",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T19:57:27Z",
+      "side": 1,
+      "message": "This is a little roundabout. Say `O\u003dmOrigin`, `E\u003dmElementSize`, `R\u003dmRowPitch`, `S\u003dmSlicePitch`, `W\u003dmSize.width`, `H\u003dmSize.height`, and `D\u003dmSize.depth`.\n\nSo we have:\n\n```\ngetResultOffset(s, r) \u003d S*(Oz+s) + R*(Oy+r) + Ox*E\n```\n\nWith a little math:\n\n```\nstrideHeightPadding \u003d S/R - H\nstrideRowPadding \u003d R - W*E\n\nResult \u003d S*(Oz+0) + R*(Oy+0) + Ox*E\n       + S*D\n       - (S/R - H)*R\n       - (R - W*E)\n\n\u003d\u003e (apply * and - in the last two lines)\n\nResult \u003d S*(Oz+0) + R*(Oy+0) + Ox*E\n       + S*D\n       - S/R*R + H*R\n       - R + W*E\n\n\u003d\u003e Since S%R \u003d\u003d 0:\n\nResult \u003d S*(Oz+0) + R*(Oy+0) + Ox*E\n       + S*D\n       - S + H*R\n       - R + W*E\n\n\u003d\u003e Refactor S*D-S and H*R-R:\n\nResult \u003d S*(Oz+0) + R*(Oy+0) + Ox*E  // This is the beggining of the first slice\n       + S*(D-1)                     // This is the beginning of the last slice\n       + R*(H-1)                     // This is the beginning of the last row of the last slice\n       + W*E                         // This is the end of the last row of the last slice\n```\n\nSo you can phrase this with the above final math for a little simpler logic.\n\nHowever, I suggest putting that last equation in the comment, but implement it with something even simpler:\n\n```\n\u003d\u003e Refactor the S* and R* implementations:\n\nResult \u003d S*(Oz+D-1) + R*(Oy+H-1) + Ox*E\n       + W*E\n```\n\n```suggestion\n        // The end of the rect is the beginning of the last row + the length of the row.\n        // This logic excludes paddings for the last row / slice.\n        return getRowOffset(mSize.depth - 1, mSize.height - 1)\n               + mSize.width * mElementSize\n```",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 89
+      },
+      "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
