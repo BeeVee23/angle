@@ -7138,6 +7138,13 @@ void ImageHelper::barrierImpl(Renderer *renderer,
             ? BarrierType::Event
             : BarrierType::Pipeline;
 
+    const bool useMemoryBarrier = mCurrentDeviceQueueIndex == newDeviceQueueIndex &&
+                                  transitionFrom.layout == transitionTo.layout;
+    VkMemoryBarrier memoryBarrier = {};
+    memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
+    memoryBarrier.srcAccessMask   = imageMemoryBarrier.srcAccessMask;
+    memoryBarrier.dstAccessMask   = imageMemoryBarrier.dstAccessMask;
+
     if (barrierType == BarrierType::Event)
     {
         // If there is an event, we use the waitEvent to do layout change. Once we have waited, the
@@ -7146,8 +7153,16 @@ void ImageHelper::barrierImpl(Renderer *renderer,
         // VUID-vkCmdWaitEvents-srcStageMask-01158 requires they must match.
         VkPipelineStageFlags srcStageMask =
             renderer->getPipelineStageMask(mCurrentEvent.getEventStage());
-        commandBuffer->imageWaitEvent(mCurrentEvent.getEvent().getHandle(), srcStageMask,
-                                      dstStageMask, imageMemoryBarrier);
+        if (useMemoryBarrier)
+        {
+            commandBuffer->waitEvents(1, mCurrentEvent.getEvent().ptr(), srcStageMask, dstStageMask,
+                                      1, &memoryBarrier, 0, nullptr, 0, nullptr);
+        }
+        else
+        {
+            commandBuffer->imageWaitEvent(mCurrentEvent.getEvent().getHandle(), srcStageMask,
+                                          dstStageMask, imageMemoryBarrier);
+        }
         eventCollector->emplace_back(std::move(mCurrentEvent));
     }
     else
@@ -7160,7 +7175,13 @@ void ImageHelper::barrierImpl(Renderer *renderer,
             mCurrentShaderReadStageMask  = 0;
             mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
         }
-        commandBuffer->imageBarrier(srcStageMask, dstStageMask, imageMemoryBarrier);
+        if (useMemoryBarrier)
+        {
+        }
+        else
+        {
+            commandBuffer->imageBarrier(srcStageMask, dstStageMask, imageMemoryBarrier);
+        }
     }
 
     mCurrentAccess           = newAccess;
@@ -7413,9 +7434,10 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         VkPipelineStageFlags srcStageMask          = transitionFrom.srcStageMask;
         VkPipelineStageFlags dstStageMask          = transitionTo.dstStageMask;
         const bool isNewAccessShaderReadOnly       = IsShaderReadOnlyAccess(newAccess);
+        const bool isSameLayout                    = transitionFrom.layout == transitionTo.layout;
 
-        if (transitionFrom.layout == transitionTo.layout && isNewAccessShaderReadOnly &&
-            mBarrierQueueSerial == queueSerial && !hasQueueChange)
+        if (isSameLayout && isNewAccessShaderReadOnly && mBarrierQueueSerial == queueSerial &&
+            !hasQueueChange)
         {
             // If we are switching between different shader stage reads of the same render pass,
             // then there is no actual layout change or access type change. We only need a barrier
@@ -7473,7 +7495,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                                          context->getDeviceQueueIndex().familyIndex(),
                                          &imageMemoryBarrier);
 
-            if (transitionFrom.layout == transitionTo.layout && isNewAccessShaderReadOnly)
+            if (isSameLayout && isNewAccessShaderReadOnly)
             {
                 // If we are transiting within shaderReadOnly layout, i.e. reading from different
                 // shader stages, VkEvent can't handle this right now. In order for VkEvent to
@@ -7530,8 +7552,17 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
 
             if (barrierType == BarrierType::Event)
             {
-                eventBarriers->addEventImageBarrier(renderer, mCurrentEvent, dstStageMask,
-                                                    imageMemoryBarrier);
+                if (isSameLayout && !hasQueueChange)
+                {
+                    eventBarriers->addEventMemoryBarrier(
+                        renderer, mCurrentEvent, imageMemoryBarrier.srcAccessMask, dstStageMask,
+                        imageMemoryBarrier.dstAccessMask);
+                }
+                else
+                {
+                    eventBarriers->addEventImageBarrier(renderer, mCurrentEvent, dstStageMask,
+                                                        imageMemoryBarrier);
+                }
                 if (isNewAccessShaderReadOnly && !isCurrentAccessShaderReadOnly)
                 {
                     mLastNonShaderReadOnlyEvent = mCurrentEvent;
@@ -7540,8 +7571,17 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
             }
             else
             {
-                pipelineBarriers->mergeImageBarrier(transitionTo.barrierIndex, srcStageMask,
-                                                    dstStageMask, imageMemoryBarrier);
+                if (isSameLayout && !hasQueueChange)
+                {
+                    pipelineBarriers->mergeMemoryBarrier(
+                        transitionTo.barrierIndex, srcStageMask, dstStageMask,
+                        imageMemoryBarrier.srcAccessMask, imageMemoryBarrier.dstAccessMask);
+                }
+                else
+                {
+                    pipelineBarriers->mergeImageBarrier(transitionTo.barrierIndex, srcStageMask,
+                                                        dstStageMask, imageMemoryBarrier);
+                }
                 mCurrentEvent.release(context);
             }
 
