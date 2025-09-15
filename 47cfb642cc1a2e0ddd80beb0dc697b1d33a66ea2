@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26764a44_0737b42c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T15:07:49Z",
+      "side": 1,
+      "message": "Not sure why this says Merge Conflict, it applies locally fine for me.  If you can rebase, we\u0027ll get this in.  Thanks!",
+      "revId": "47cfb642cc1a2e0ddd80beb0dc697b1d33a66ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
