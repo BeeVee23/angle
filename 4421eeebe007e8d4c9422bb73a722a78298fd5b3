@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "69492515_3f58fd6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T02:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "988bcbb4_04dc79aa",
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "506aedee_5c1b18b9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f024e8_f0df433a",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4434,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T02:19:08Z",
+      "side": 1,
+      "message": "Not sure what it means by physical vs logical layout.\n\nIn GL, each \"level\" is like a different 2D image (at least with mutable textures). Then you can create a backing image for a set of levels (if more then one, assuming they are mipmap compatible).\n\nLike, level 0, 1, 2 and 3 are random stuff, level 4 is 4x4, level 5 is 2x2 and level 6 is 1x1, then you can create a backing image for the texture if you set base level to 4 and max level to 6.\n\nThe attachment level argument here is the GL level itself, regardless of what the base level is. That is, the fact that the backing image\u0027s levels [0, 2] correspond to GL level\u0027s [4, 6] are an implementation detail; the implementation could have done any other number of things.\n\nYou can also tell this cannot take base level into account because I can change the base level of the texture after attachment a level to the framebuffer, and as long as it\u0027s within the base/max level, the framebuffer is always attached to the same part of the texture.",
+      "parentUuid": "ff35cb96_2ed78d10",
+      "range": {
+        "startLine": 4434,
+        "startChar": 96,
+        "endLine": 4434,
+        "endChar": 97
+      },
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9def4f_7ed4d305",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-09-15T01:05:21Z",
       "side": 1,
       "message": "Can you provide a note about why opaque white is expected?  Took me a moment to realize this is `GL_LUMINANCE_ALPHA`.",
+      "range": {
+        "startLine": 1323,
+        "startChar": 0,
+        "endLine": 1323,
+        "endChar": 70
+      },
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1e8cd4_3314b01a",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T02:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f9def4f_7ed4d305",
       "range": {
         "startLine": 1323,
         "startChar": 0,
