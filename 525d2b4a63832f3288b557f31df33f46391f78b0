@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca2ea1f8_d91038c1",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-15T22:24:59Z",
+      "side": 1,
+      "message": "Yeah, that looks better.  I assumed `VK_FORMAT_UNDEFINED` would have neither full nor non-renderable texture format support, but that was probably a bad assumption.",
+      "parentUuid": "56081b0d_e1608dd0",
+      "range": {
+        "startLine": 174,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 71
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd731842_5bf6d809",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-15T18:00:25Z",
       "side": 1,
       "message": "`FATAL()`",
+      "range": {
+        "startLine": 246,
+        "startChar": 8,
+        "endLine": 246,
+        "endChar": 11
+      },
+      "revId": "525d2b4a63832f3288b557f31df33f46391f78b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9054c265_a09b8e3d",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-15T22:24:59Z",
+      "side": 1,
+      "message": "This differs from the way the error was previously handled, but I\u0027m happy to make the change, especially since (on Android) this makes the error a lot more visible.",
+      "parentUuid": "cd731842_5bf6d809",
       "range": {
         "startLine": 246,
         "startChar": 8,
