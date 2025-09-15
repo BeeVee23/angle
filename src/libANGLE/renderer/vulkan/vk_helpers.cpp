@@ -4452,11 +4452,13 @@ void SemaphoreHelper::deinit()
 // PipelineBarrier implementation.
 void PipelineBarrier::addDiagnosticsString(std::ostringstream &out) const
 {
+#if !REMOVE_ACCESS_MASKS
     if (mMemoryBarrierSrcAccess != 0 || mMemoryBarrierDstAccess != 0)
     {
         out << "Src: 0x" << std::hex << mMemoryBarrierSrcAccess << " &rarr; Dst: 0x" << std::hex
             << mMemoryBarrierDstAccess << std::endl;
     }
+#endif
 }
 
 // PipelineBarrierArray implementation.
@@ -5101,16 +5103,25 @@ void BufferHelper::recordReadBarrier(Context *context,
     if (mCurrentWriteEvent.valid())
     {
         eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent.getEvent(),
+#if !REMOVE_ACCESS_MASKS
                                              mCurrentWriteEvent.getAccessFlags(),
-                                             readPipelineStageFlags, readAccessType);
+#endif
+                                             readPipelineStageFlags
+#if !REMOVE_ACCESS_MASKS
+                                             , readAccessType
+#endif
+                                             );
     }
 
     // Barrier against prior access that not tracked by VkEvent using pipelineBarrier.
     if (mCurrentWriteAccess != 0)
     {
         pipelineBarriers->mergeMemoryBarrier(stageIndex, mCurrentWriteStages,
-                                             readPipelineStageFlags, mCurrentWriteAccess,
-                                             readAccessType);
+                                             readPipelineStageFlags
+#if !REMOVE_ACCESS_MASKS
+                                             , mCurrentWriteAccess, readAccessType
+#endif
+                                             );
     }
 }
 
@@ -5192,9 +5203,18 @@ void BufferHelper::recordWriteBarrier(Context *context,
             for (EventStage eventStage : mCurrentReadEvents.getBitMask())
             {
                 const RefCountedEvent &waitEvent = mCurrentReadEvents.getEvent(eventStage);
+#if !REMOVE_ACCESS_MASKS
                 const VkAccessFlags srcAccess    = mCurrentReadEvents.getAccessFlags(eventStage);
-                eventBarriers->addEventMemoryBarrier(renderer, waitEvent, srcAccess, writeStage,
-                                                     writeAccessType);
+#endif
+                eventBarriers->addEventMemoryBarrier(renderer, waitEvent,
+#if !REMOVE_ACCESS_MASKS
+                        srcAccess,
+#endif
+                        writeStage
+#if !REMOVE_ACCESS_MASKS
+                        , writeAccessType
+#endif
+                        );
             }
         }
         // Garbage collect the event, which tracks GPU completion automatically.
@@ -5222,7 +5242,14 @@ void BufferHelper::recordWriteBarrier(Context *context,
         {
             eventBarriers->addEventMemoryBarrier(
                 context->getRenderer(), mCurrentWriteEvent.getEvent(),
-                mCurrentWriteEvent.getAccessFlags(), writeStage, writeAccessType);
+#if !REMOVE_ACCESS_MASKS
+                mCurrentWriteEvent.getAccessFlags(),
+#endif
+                writeStage
+#if !REMOVE_ACCESS_MASKS
+                , writeAccessType
+#endif
+                );
         }
         // Garbage collect the event, which tracks GPU completion automatically.
         mCurrentWriteEvent.releaseToEventCollector(eventCollector);
@@ -5240,8 +5267,11 @@ void BufferHelper::recordWriteBarrier(Context *context,
         VkPipelineStageFlags srcStageMask = mCurrentWriteStages | mCurrentReadStages;
         if (srcStageMask)
         {
-            pipelineBarriers->mergeMemoryBarrier(stageIndex, srcStageMask, writeStage,
-                                                 mCurrentWriteAccess, writeAccessType);
+            pipelineBarriers->mergeMemoryBarrier(stageIndex, srcStageMask, writeStage
+#if !REMOVE_ACCESS_MASKS
+                    , mCurrentWriteAccess, writeAccessType
+#endif
+                    );
         }
 
         mCurrentReadStages  = 0;
@@ -5286,8 +5316,7 @@ void BufferHelper::recordWriteEvent(Context *context,
     {
         // Copy the event to mCurrentEvent so that we can wait for it in future. This will add extra
         // refcount to the underlying VkEvent.
-        mCurrentWriteEvent.setEventAndAccessFlags(refCountedEventArray->getEvent(eventStage),
-                                                  writeAccessType);
+        mCurrentWriteEvent.setEventAndAccessFlags(refCountedEventArray->getEvent(eventStage), writeAccessType);
     }
     else
     {
@@ -7041,8 +7070,8 @@ VkImageMemoryBarrier ImageHelper::releaseToForeign(Renderer *renderer)
 
     VkImageMemoryBarrier barrier        = {};
     barrier.sType                       = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-    barrier.srcAccessMask               = barrierData.srcAccessMask;
-    barrier.dstAccessMask               = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+    barrier.srcAccessMask               = WORST_VK_ACCESS(barrierData.srcAccessMask);
+    barrier.dstAccessMask               = WORST_VK_ACCESS(VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT);
     barrier.oldLayout                   = barrierData.layout;
     barrier.newLayout                   = VK_IMAGE_LAYOUT_GENERAL;
     barrier.srcQueueFamilyIndex         = renderer->getQueueFamilyIndex();
@@ -7080,13 +7109,15 @@ ANGLE_INLINE void ImageHelper::initImageMemoryBarrierStruct(
     ASSERT(mCurrentDeviceQueueIndex.familyIndex() != QueueFamily::kInvalidIndex);
     ASSERT(newQueueFamilyIndex != QueueFamily::kInvalidIndex);
 
+#if !REMOVE_ACCESS_MASKS
     const ImageMemoryBarrierData &transitionFrom =
         renderer->getImageMemoryBarrierData(mCurrentAccess);
     const ImageMemoryBarrierData &transitionTo = renderer->getImageMemoryBarrierData(newAccess);
+#endif
 
     imageMemoryBarrier->sType         = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
-    imageMemoryBarrier->srcAccessMask = transitionFrom.srcAccessMask;
-    imageMemoryBarrier->dstAccessMask = transitionTo.dstAccessMask;
+    imageMemoryBarrier->srcAccessMask = WORST_VK_ACCESS(transitionFrom.srcAccessMask);
+    imageMemoryBarrier->dstAccessMask = WORST_VK_ACCESS(transitionTo.dstAccessMask);
     imageMemoryBarrier->oldLayout           = renderer->getVkImageLayout(mCurrentAccess);
     imageMemoryBarrier->newLayout           = renderer->getVkImageLayout(newAccess);
     imageMemoryBarrier->srcQueueFamilyIndex = mCurrentDeviceQueueIndex.familyIndex();
@@ -7124,8 +7155,8 @@ void ImageHelper::barrierImpl(Renderer *renderer,
             renderer->getImageMemoryBarrierData(mCurrentAccess);
         VkMemoryBarrier memoryBarrier = {};
         memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-        memoryBarrier.srcAccessMask   = transition.srcAccessMask;
-        memoryBarrier.dstAccessMask   = transition.dstAccessMask;
+        memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(transition.srcAccessMask);
+        memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(transition.dstAccessMask);
 
         commandBuffer->memoryBarrier(transition.srcStageMask, transition.dstStageMask,
                                      memoryBarrier);
@@ -7162,8 +7193,8 @@ void ImageHelper::barrierImpl(Renderer *renderer,
 #endif
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = imageMemoryBarrier.srcAccessMask;
-    memoryBarrier.dstAccessMask   = imageMemoryBarrier.dstAccessMask;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(imageMemoryBarrier.srcAccessMask);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(imageMemoryBarrier.dstAccessMask);
 
     if (barrierType == BarrierType::Event)
     {
@@ -7430,16 +7461,26 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         // No layout change, only memory barrier is required
         if (barrierType == BarrierType::Event)
         {
-            eventBarriers->addEventMemoryBarrier(renderer, mCurrentEvent, layoutData.dstAccessMask,
-                                                 layoutData.dstStageMask, layoutData.dstAccessMask);
+            eventBarriers->addEventMemoryBarrier(renderer, mCurrentEvent,
+#if !REMOVE_ACCESS_MASKS
+                    layoutData.dstAccessMask,
+#endif
+                                                 layoutData.dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                                                 , layoutData.dstAccessMask
+#endif
+                                                 );
             // Garbage collect the event, which tracks GPU completion automatically.
             eventCollector->emplace_back(std::move(mCurrentEvent));
         }
         else
         {
             pipelineBarriers->mergeMemoryBarrier(layoutData.barrierIndex, layoutData.dstStageMask,
-                                                 layoutData.dstStageMask, layoutData.srcAccessMask,
-                                                 layoutData.dstAccessMask);
+                                                 layoutData.dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                                                 , layoutData.srcAccessMask, layoutData.dstAccessMask
+#endif
+                                                 );
 
             // Release it. No need to garbage collect since we did not use the event here. ALl
             // previous use of event should garbage tracked already.
@@ -7485,8 +7526,11 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                 // If we already inserted a barrier in the same renderPass, we have to add
                 // the new stage mask to the existing VkCmdWaitEvent call, otherwise VVL will
                 // complain.
-                eventBarriers->addAdditionalStageAccess(mLastNonShaderReadOnlyEvent, dstStageMask,
-                                                        transitionTo.dstAccessMask);
+                eventBarriers->addAdditionalStageAccess(mLastNonShaderReadOnlyEvent, dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                        , transitionTo.dstAccessMask
+#endif
+                        );
                 eventCollector->emplace_back(mLastNonShaderReadOnlyEvent);
             }
             else
@@ -7494,8 +7538,11 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                 const ImageMemoryBarrierData &layoutData =
                     renderer->getImageMemoryBarrierData(mLastNonShaderReadOnlyAccess);
                 pipelineBarriers->mergeMemoryBarrier(
-                    transitionTo.barrierIndex, layoutData.srcStageMask, dstStageMask,
-                    layoutData.srcAccessMask, transitionTo.dstAccessMask);
+                    transitionTo.barrierIndex, layoutData.srcStageMask, dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                    , layoutData.srcAccessMask, transitionTo.dstAccessMask
+#endif
+                    );
             }
 
             mBarrierQueueSerial = queueSerial;
@@ -7577,8 +7624,15 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                 if (isSameLayout && !hasQueueChange)
                 {
                     eventBarriers->addEventMemoryBarrier(
-                        renderer, mCurrentEvent, imageMemoryBarrier.srcAccessMask, dstStageMask,
-                        imageMemoryBarrier.dstAccessMask);
+                        renderer, mCurrentEvent,
+#if !REMOVE_ACCESS_MASKS
+                        imageMemoryBarrier.srcAccessMask,
+#endif
+                        dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                        , imageMemoryBarrier.dstAccessMask
+#endif
+                        );
                 }
                 else
 #endif
@@ -7598,8 +7652,11 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                 if (isSameLayout && !hasQueueChange)
                 {
                     pipelineBarriers->mergeMemoryBarrier(
-                        transitionTo.barrierIndex, srcStageMask, dstStageMask,
-                        imageMemoryBarrier.srcAccessMask, imageMemoryBarrier.dstAccessMask);
+                        transitionTo.barrierIndex, srcStageMask, dstStageMask
+#if !REMOVE_ACCESS_MASKS
+                        , imageMemoryBarrier.srcAccessMask, imageMemoryBarrier.dstAccessMask
+#endif
+                        );
                 }
                 else
 #endif
@@ -7975,8 +8032,8 @@ angle::Result ImageHelper::generateMipmapsWithBlit(ContextVk *contextVk,
     barrier.image                           = mImage.getHandle();
     barrier.oldLayout                       = getCurrentLayout(renderer);
     barrier.newLayout                       = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
-    barrier.srcAccessMask                   = VK_ACCESS_TRANSFER_WRITE_BIT;
-    barrier.dstAccessMask                   = VK_ACCESS_TRANSFER_READ_BIT;
+    barrier.srcAccessMask                   = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_WRITE_BIT);
+    barrier.dstAccessMask                   = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_READ_BIT);
     barrier.srcQueueFamilyIndex             = VK_QUEUE_FAMILY_IGNORED;
     barrier.dstQueueFamilyIndex             = VK_QUEUE_FAMILY_IGNORED;
     barrier.subresourceRange.aspectMask     = VK_IMAGE_ASPECT_COLOR_BIT;
@@ -7988,8 +8045,8 @@ angle::Result ImageHelper::generateMipmapsWithBlit(ContextVk *contextVk,
     const bool isGeneralLayout    = getCurrentLayout(renderer) == VK_IMAGE_LAYOUT_GENERAL;
     VkMemoryBarrier globalBarrier = {};
     globalBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    globalBarrier.srcAccessMask   = VK_ACCESS_TRANSFER_WRITE_BIT;
-    globalBarrier.dstAccessMask   = VK_ACCESS_TRANSFER_READ_BIT;
+    globalBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_WRITE_BIT);
+    globalBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_READ_BIT);
 
     const VkImageLayout blitSrcLayout =
         isGeneralLayout ? VK_IMAGE_LAYOUT_GENERAL : barrier.newLayout;
@@ -8051,7 +8108,7 @@ angle::Result ImageHelper::generateMipmapsWithBlit(ContextVk *contextVk,
         // usage after glGenerateMipmap call.
         barrier.oldLayout     = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
         barrier.newLayout     = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
-        barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+        barrier.dstAccessMask = WORST_VK_ACCESS(VK_ACCESS_SHADER_READ_BIT);
         if (baseLevel.get() > 0)
         {
             // [0:baseLevel-1] from TRANSFER_DST to SHADER_READ
@@ -8068,7 +8125,7 @@ angle::Result ImageHelper::generateMipmapsWithBlit(ContextVk *contextVk,
                                     VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, barrier);
         // [baseLevel:maxLevel-1] from TRANSFER_SRC to SHADER_READ
         barrier.oldLayout                     = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
-        barrier.srcAccessMask                 = VK_ACCESS_TRANSFER_READ_BIT;
+        barrier.srcAccessMask                 = WORST_VK_ACCESS(VK_ACCESS_TRANSFER_READ_BIT);
         barrier.subresourceRange.baseMipLevel = baseLevel.get();
         barrier.subresourceRange.levelCount   = maxLevel.get() - baseLevel.get();
         commandBuffer->imageBarrier(VK_PIPELINE_STAGE_TRANSFER_BIT,

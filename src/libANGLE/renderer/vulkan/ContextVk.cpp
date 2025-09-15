@@ -7844,8 +7844,10 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
         // flush and wait on a one-pipeline-barrier command buffer on every map().
         VkMemoryBarrier memoryBarrier = {};
         memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-        memoryBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
-        memoryBarrier.dstAccessMask   = VK_ACCESS_HOST_READ_BIT | VK_ACCESS_HOST_WRITE_BIT;
+        memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_MEMORY_WRITE_BIT);
+        // Note: MEMORY_READ | MEMORY_WRITE looks like it should cover HOST_READ and HOST_WRITE too
+        // given the HOST stage, but looks like multiple drivers don't do that.
+        memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(0) | VK_ACCESS_HOST_READ_BIT | VK_ACCESS_HOST_WRITE_BIT;
 
         mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(
             mRenderer->getSupportedBufferWritePipelineStageMask(), VK_PIPELINE_STAGE_HOST_BIT,
@@ -8377,8 +8379,8 @@ angle::Result ContextVk::syncExternalMemory()
 {
     VkMemoryBarrier memoryBarrier = {};
     memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
-    memoryBarrier.srcAccessMask   = VK_ACCESS_MEMORY_WRITE_BIT;
-    memoryBarrier.dstAccessMask   = VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT;
+    memoryBarrier.srcAccessMask   = WORST_VK_ACCESS(VK_ACCESS_MEMORY_WRITE_BIT);
+    memoryBarrier.dstAccessMask   = WORST_VK_ACCESS(VK_ACCESS_MEMORY_READ_BIT | VK_ACCESS_MEMORY_WRITE_BIT);
 
     mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(
         VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, memoryBarrier);
