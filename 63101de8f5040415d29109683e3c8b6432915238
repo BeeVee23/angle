@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9cfa4bdc_ea5d6258",
+        "filename": "src/libANGLE/renderer/cl/CLCommandQueueCL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-15T19:48:39Z",
+      "side": 1,
+      "message": "good catch (also applicable for VK backend), done!",
+      "parentUuid": "247fe53c_0779d72d",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 35
+      },
+      "revId": "63101de8f5040415d29109683e3c8b6432915238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b197aca4_5008135c",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-09-12T17:24:03Z",
       "side": 1,
       "message": "A future clean up could be to move the `ExecutionStatus` decision to the front-end and replace the `bool blocking` parameter.",
+      "revId": "63101de8f5040415d29109683e3c8b6432915238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0abb6cf5_5aa9c352",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-15T19:48:39Z",
+      "side": 1,
+      "message": "Yep - sounds much better 👍 made a note of this:\nhttps://issues.angleproject.org/issues/445215581",
+      "parentUuid": "b197aca4_5008135c",
       "revId": "63101de8f5040415d29109683e3c8b6432915238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
