@@ -16,6 +16,47 @@
       "message": "Hi syoussefi@chromium.org, would you please +2 when you have a chance? Thank you.",
       "revId": "8b0a9cd36669ff39ca7c5075a7de2df0b0c69a6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f5d3ca_943a666f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T18:03:01Z",
+      "side": 1,
+      "message": "LGTM, sorry for the delay",
+      "parentUuid": "d9b6cec7_4d06952f",
+      "revId": "8b0a9cd36669ff39ca7c5075a7de2df0b0c69a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f31e19b_bdf5bb23",
+        "filename": "src/compiler/translator/tree_ops/spirv/EmulateDithering.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T18:03:01Z",
+      "side": 1,
+      "message": "nit: Not a big deal, but this could be slightly simplified\n\n```suggestion\n\n    // round() the output if workaround is enabled\n    if (roundOutputAfterDithering)\n    {\n        TVector\u003cuint32_t\u003e swizzle \u003d {0, 1, 2};\n        swizzle.resize(fragmentOutput-\u003egetNominalSize());\n        TIntermTyped *multiplier \u003d new TIntermSwizzle(roundMultiplier, swizzle);\n\n        // fragmentOutput.rgb \u003d round(fragmentOutput.rgb * roundMultiplier) / roundMultiplier\n        TIntermTyped *scaledUp \u003d new TIntermBinary(EOpMul, fragmentOutput-\u003edeepCopy(), multiplier);\n        TIntermTyped *rounded \u003d\n            CreateBuiltInUnaryFunctionCallNode(\"round\", scaledUp, *symbolTable, 300);\n        TIntermTyped *scaledDown \u003d new TIntermBinary(EOpDiv, rounded, multiplier-\u003edeepCopy());\n        applyDitherValueBlock-\u003eappendStatement(\n            new TIntermBinary(EOpAssign, fragmentOutput-\u003edeepCopy(), scaledDown));\n    }\n\n    ditherBlock-\u003eappendStatement(\n        new TIntermIfElse(shouldApplyDitherCheck, applyDitherValueBlock, nullptr));\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "8b0a9cd36669ff39ca7c5075a7de2df0b0c69a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
