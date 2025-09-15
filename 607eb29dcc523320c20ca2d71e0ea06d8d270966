@@ -98,6 +98,30 @@
       },
       "revId": "607eb29dcc523320c20ca2d71e0ea06d8d270966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13f0ccc_6f6081ad",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-15T19:15:08Z",
+      "side": 1,
+      "message": "👍\n\n(resolving the thread)",
+      "parentUuid": "d93044f5_762819e7",
+      "range": {
+        "startLine": 2375,
+        "startChar": 0,
+        "endLine": 2406,
+        "endChar": 5
+      },
+      "revId": "607eb29dcc523320c20ca2d71e0ea06d8d270966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
