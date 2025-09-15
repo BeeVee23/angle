@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "988bcbb4_04dc79aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T01:05:21Z",
+      "side": 1,
+      "message": "Might as well also tag:\nangleproject:40644750\n```suggestion\nBug: angleproject:40644750\nBug: angleproject:433816259\n```",
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "506aedee_5c1b18b9",
@@ -14,6 +31,69 @@
       "writtenOn": "2025-09-13T00:23:41Z",
       "side": 1,
       "message": "There\u0027s the blit missing src mip level, but also base level strikes again",
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561de755_86eb4331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T01:05:21Z",
+      "side": 1,
+      "message": "Some nice simplifications in there.",
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff35cb96_2ed78d10",
+        "filename": "src/tests/gl_tests/BlitFramebufferANGLETest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4434,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T01:05:21Z",
+      "side": 1,
+      "message": "Initially I thought this should cause an error or clamp, 5+2 being 7.  But Gemini insists the command is referring to the physical layout, not the logincal layout.  I can\u0027t find anything that says different.",
+      "range": {
+        "startLine": 4434,
+        "startChar": 96,
+        "endLine": 4434,
+        "endChar": 97
+      },
+      "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9def4f_7ed4d305",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-15T01:05:21Z",
+      "side": 1,
+      "message": "Can you provide a note about why opaque white is expected?  Took me a moment to realize this is `GL_LUMINANCE_ALPHA`.",
+      "range": {
+        "startLine": 1323,
+        "startChar": 0,
+        "endLine": 1323,
+        "endChar": 70
+      },
       "revId": "4421eeebe007e8d4c9422bb73a722a78298fd5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
