@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b965e161_92136c75",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-15T19:52:36Z",
+      "side": 1,
+      "message": "@m.maiya@samsung.com This line of change is causing regression on pixel devices (@solti@google.com). Given that this code path needs `colorAttachmentFormat`, I think the left side is more correct. Could you revert this line of change?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 63
+      },
+      "revId": "130fb2a1d47d2d0fabb38b019be1d223f7a54ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
