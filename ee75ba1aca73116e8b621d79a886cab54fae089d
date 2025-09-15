@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5eae24_3c9d0821",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-15T18:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a8e52a_057ca604",
+      "revId": "ee75ba1aca73116e8b621d79a886cab54fae089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a8f0138_78c8b6a7",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-13T02:58:13Z",
       "side": 1,
       "message": "These sound like per-draw validation constraints, so I think the place to put them is in this bullet list, not in the list of one-time BeginPixelLocalStorageANGLE errors.\n\nImplementing it should be easy too. We just need to remember where the above paragraph gets enforced per draw, and tack this on.",
+      "revId": "ee75ba1aca73116e8b621d79a886cab54fae089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6da55b_b8abd545",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-15T18:26:31Z",
+      "side": 1,
+      "message": "Got it, thanks. Moved here and rephrased slightly to mention per-draw calls.",
+      "parentUuid": "4a8f0138_78c8b6a7",
       "revId": "ee75ba1aca73116e8b621d79a886cab54fae089d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
