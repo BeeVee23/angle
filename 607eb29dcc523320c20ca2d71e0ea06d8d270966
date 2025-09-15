@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c1548f_5474dc82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-09-15T08:08:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac54b588_f50f8ca7",
+      "revId": "607eb29dcc523320c20ca2d71e0ea06d8d270966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8719a24_3ce997ea",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-09-11T14:38:06Z",
       "side": 1,
       "message": "Similar to `getActiveUniform` and `getResourceName`, how about this?\n\n```suggestion\n    if (length)\n    {\n        *length \u003d 0;\n    }\n\n    if (mProgramInputs.empty())\n    {\n        // Program is not successfully linked\n        if (bufsize \u003e 0)\n        {\n            name[0] \u003d \u0027\\0\u0027;\n        }\n\n        *type \u003d GL_NONE;\n        *size \u003d 1;\n        return;\n    }\n\n    ASSERT(index \u003c mProgramInputs.size());\n    const ProgramInput \u0026attrib \u003d mProgramInputs[index];\n\n    if (bufsize \u003e 0)\n    {\n        CopyStringToBuffer(name, attrib.name, bufsize, length);\n    }\n```",
+      "range": {
+        "startLine": 2375,
+        "startChar": 0,
+        "endLine": 2406,
+        "endChar": 5
+      },
+      "revId": "607eb29dcc523320c20ca2d71e0ea06d8d270966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93044f5_762819e7",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-09-15T08:08:37Z",
+      "side": 1,
+      "message": "Excellent suggestion, really improves the code",
+      "parentUuid": "a8719a24_3ce997ea",
       "range": {
         "startLine": 2375,
         "startChar": 0,
