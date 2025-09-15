@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5cc2e1a_1a8170ac",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-15T15:43:01Z",
+      "side": 1,
+      "message": "1. is this specifically true to YUV formats?\n2. for non-yuv cases -\n 1. is this vendor / implementation specific behavior?\n 2. do you know what the spec requires vendors to do?",
+      "range": {
+        "startLine": 351,
+        "startChar": 8,
+        "endLine": 353,
+        "endChar": 34
+      },
+      "revId": "f49ff46baba883e5b7705a32cd85351cc7e1a7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da4252ff_dfd290e7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 6
