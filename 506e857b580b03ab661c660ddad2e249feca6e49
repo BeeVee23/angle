@@ -22,6 +22,30 @@
       },
       "revId": "506e857b580b03ab661c660ddad2e249feca6e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f11dddc_51c470ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-15T16:27:17Z",
+      "side": 1,
+      "message": "\u003e I do see the appeal of something like this, though the name is perhaps a little too generic.\n\nYeah, can change the name (or even move it to common angle util)? I figured to keep it in CL namespace if other folks aren\u0027t interested. Yeah, map/unmap and file i/o, and clearing of data-structs (e.g. vectors) when ANGLE_TRY returns early with error are some of the main motivators for this. It\u0027s also a proposal for C here:\nhttps://www.open-std.org/jtc1/sc22/wg14/www/docs/n2895.htm\n\n\u003e Anyway, my suggestion is to squash this change with the first change that uses it, so we can review it with its usage in sight.\n\nAcknowledged, will do.",
+      "parentUuid": "0eba3c85_b66ed4a9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "506e857b580b03ab661c660ddad2e249feca6e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
