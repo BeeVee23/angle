@@ -2621,6 +2621,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::AttributesMask &activeAttribLocations =
         executable->getNonBuiltinAttribLocationsMask();
     const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
+    const gl::AttribArray<VkDeviceSize> &bufferSizes = vertexArrayVk->getCurrentArrayBufferSizes();
 
     for (size_t attribIndex : activeAttribLocations)
     {
@@ -2676,9 +2677,18 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
         static_cast<uint32_t>(attributeDescs.size()), attributeDescs.data());
     if (bindingDescs.size() != 0)
     {
-
-        mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
-                                                    bufferOffsets.data());
+        if (getFeatures().supportsExtendedDynamicState.enabled)
+        {
+            // TODO: Fix?
+            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                         bufferOffsets.data(), bufferSizes.data(),
+                                                         nullptr);
+        }
+        else
+        {
+            mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
+                                                        bufferOffsets.data());
+        }
     }
 
     // Mark all active vertex buffers as accessed.
@@ -2711,7 +2721,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
             vertexArrayVk->getState().getVertexAttributesTypeMask();
         const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
         gl::AttribArray<VkDeviceSize> strides               = {};
-        gl::AttribArray<VkDeviceSize> bufferSizes           = {};
+        gl::AttribArray<VkDeviceSize> bufferSizes = vertexArrayVk->getCurrentArrayBufferSizes();
 
         for (size_t attribIndex : activeAttribLocations)
         {
@@ -2725,10 +2735,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
                                                     attribType == gl::ComponentType::Float);
             strides[attribIndex] =
                 mismatchingType ? 0 : vertexArrayVk->getCurrentArrayBufferStride(attribIndex);
-            bufferSizes[attribIndex] =
-                vertexArrayVk->getCurrentArrayBuffers()[attribIndex] == &getEmptyBuffer()
-                    ? getEmptyBuffer().getSize()
-                    : vertexArrayVk->getCurrentArrayBufferSize(attribIndex);
         }
 
         ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
