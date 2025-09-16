@@ -1,0 +1,147 @@
+diff --git a/src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp b/src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp
+index b3971ebff2..bc717e88ab 100644
+--- a/src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp
++++ b/src/libANGLE/renderer/wgpu/VertexArrayWgpu.cpp
+@@ -206,7 +206,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
+     gl::DrawElementsType destDrawElementsTypeOrInvalid = sourceDrawElementsTypeOrInvalid;
+ 
+     IndexDataNeedsStreaming indexDataNeedsStreaming = determineIndexDataNeedsStreaming(
+-        sourceDrawElementsTypeOrInvalid, count, mode, destDrawElementsTypeOrInvalid);
++        sourceDrawElementsTypeOrInvalid, count, mode, &destDrawElementsTypeOrInvalid);
+ 
+     if (!clientAttributesToSync.any() && indexDataNeedsStreaming == IndexDataNeedsStreaming::No)
+     {
+@@ -237,7 +237,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
+     }
+     ANGLE_TRY(calculateAdjustedIndexCount(mode, primitiveRestartEnabled,
+                                           destDrawElementsTypeOrInvalid, count, srcIndexData,
+-                                          adjustedCount));
++                                          &adjustedCount));
+ 
+     // If there aren't any client attributes to sync but the adjusted count is 0, that means
+     // there no indices outside the primitive restart index, so this is a no-op.
+@@ -283,7 +283,7 @@ angle::Result VertexArrayWgpu::syncClientArrays(
+     ANGLE_TRY(calculateStagingBufferSize(
+         sourceDrawElementsTypeOrInvalid == destDrawElementsTypeOrInvalid, primitiveRestartEnabled,
+         contextWgpu, indexDataNeedsStreaming, destIndexDataSize, clientAttributesToSync,
+-        instanceCount, indexRange, stagingBufferSize));
++        instanceCount, indexRange, &stagingBufferSize));
+ 
+     ASSERT(stagingBufferSize % webgpu::kBufferSizeAlignment == 0);
+     webgpu::BufferHelper stagingBuffer;
+@@ -601,12 +601,12 @@ IndexDataNeedsStreaming VertexArrayWgpu::determineIndexDataNeedsStreaming(
+     gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+     GLsizei count,
+     gl::PrimitiveMode mode,
+-    gl::DrawElementsType &destDrawElementsTypeOrInvalidOut)
++    gl::DrawElementsType *destDrawElementsTypeOrInvalidOut)
+ {
+     if (sourceDrawElementsTypeOrInvalid == gl::DrawElementsType::UnsignedByte)
+     {
+         // Promote 8-bit indices to 16-bit indices
+-        destDrawElementsTypeOrInvalidOut = gl::DrawElementsType::UnsignedShort;
++        *destDrawElementsTypeOrInvalidOut = gl::DrawElementsType::UnsignedShort;
+         return IndexDataNeedsStreaming::Yes;
+     }
+     else if (mode == gl::PrimitiveMode::LineLoop)
+@@ -619,11 +619,11 @@ IndexDataNeedsStreaming VertexArrayWgpu::determineIndexDataNeedsStreaming(
+             // be set.
+             if (count >= std::numeric_limits<unsigned short>::max())
+             {
+-                destDrawElementsTypeOrInvalidOut = gl::DrawElementsType::UnsignedInt;
++                *destDrawElementsTypeOrInvalidOut = gl::DrawElementsType::UnsignedInt;
+             }
+             else
+             {
+-                destDrawElementsTypeOrInvalidOut = gl::DrawElementsType::UnsignedShort;
++                *destDrawElementsTypeOrInvalidOut = gl::DrawElementsType::UnsignedShort;
+             }
+         }
+         return IndexDataNeedsStreaming::Yes;
+@@ -643,18 +643,18 @@ angle::Result VertexArrayWgpu::calculateAdjustedIndexCount(
+     gl::DrawElementsType destDrawElementsTypeOrInvalid,
+     GLsizei count,
+     const uint8_t *srcIndexData,
+-    GLsizei &adjustedCountOut)
++    GLsizei *adjustedCountOut)
+ {
+     if (mode == gl::PrimitiveMode::LineLoop)
+     {
+         if (primitiveRestartEnabled)
+         {
+-            adjustedCountOut = GetLineLoopWithRestartIndexCount(destDrawElementsTypeOrInvalid,
+-                                                                count, srcIndexData);
++            *adjustedCountOut = GetLineLoopWithRestartIndexCount(destDrawElementsTypeOrInvalid,
++                                                                 count, srcIndexData);
+         }
+         else
+         {
+-            adjustedCountOut++;
++            ++*adjustedCountOut;
+         }
+     }
+     return angle::Result::Continue;
+@@ -669,7 +669,7 @@ angle::Result VertexArrayWgpu::calculateStagingBufferSize(
+     gl::AttributesMask clientAttributesToSync,
+     GLsizei instanceCount,
+     std::optional<gl::IndexRange> indexRange,
+-    size_t &stagingBufferSizeOut)
++    size_t *stagingBufferSizeOut)
+ {
+     if (indexDataNeedsStreaming == IndexDataNeedsStreaming::Yes)
+     {  // Allocating staging buffer space for indices is only needed when there is no source index
+@@ -677,7 +677,7 @@ angle::Result VertexArrayWgpu::calculateStagingBufferSize(
+         if (primitiveRestartEnabled || !mState.getElementArrayBuffer() ||
+             !srcDestDrawElementsTypeEqual)
+         {
+-            stagingBufferSizeOut +=
++            *stagingBufferSizeOut +=
+                 rx::roundUpPow2(destIndexDataSize.value(), webgpu::kBufferCopyToBufferAlignment);
+         }
+     }
+@@ -701,12 +701,12 @@ angle::Result VertexArrayWgpu::calculateStagingBufferSize(
+             ASSERT(destTypeSize > 0);
+ 
+             size_t attribSize = destTypeSize * elementCount;
+-            stagingBufferSizeOut +=
++            *stagingBufferSizeOut +=
+                 rx::roundUpPow2(attribSize, webgpu::kBufferCopyToBufferAlignment);
+         }
+     }
+ 
+-    if (stagingBufferSizeOut > contextWgpu->getDisplay()->getLimitsWgpu().maxBufferSize)
++    if (*stagingBufferSizeOut > contextWgpu->getDisplay()->getLimitsWgpu().maxBufferSize)
+     {
+         ERR() << "Staging buffer size of " << stagingBufferSizeOut
+               << " in sync client arrays is larger than the max buffer size "
+diff --git a/src/libANGLE/renderer/wgpu/VertexArrayWgpu.h b/src/libANGLE/renderer/wgpu/VertexArrayWgpu.h
+index a698ccd36a..3b849b98d6 100644
+--- a/src/libANGLE/renderer/wgpu/VertexArrayWgpu.h
++++ b/src/libANGLE/renderer/wgpu/VertexArrayWgpu.h
+@@ -83,7 +83,7 @@ class VertexArrayWgpu : public VertexArrayImpl
+         gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+         GLsizei count,
+         gl::PrimitiveMode mode,
+-        gl::DrawElementsType &destDrawElementsTypeOrInvalidOut);
++        gl::DrawElementsType *destDrawElementsTypeOrInvalidOut);
+ 
+     // Calculates new index count for draw calls that need to be emulated.
+     angle::Result calculateAdjustedIndexCount(gl::PrimitiveMode mode,
+@@ -91,7 +91,7 @@ class VertexArrayWgpu : public VertexArrayImpl
+                                               gl::DrawElementsType destDrawElementsTypeOrInvalid,
+                                               GLsizei count,
+                                               const uint8_t *srcIndexData,
+-                                              GLsizei &adjustedCountOut);
++                                              GLsizei *adjustedCountOut);
+ 
+     angle::Result calculateStagingBufferSize(bool srcDestDrawElementsTypeEqual,
+                                              bool primitiveRestartEnabled,
+@@ -101,7 +101,7 @@ class VertexArrayWgpu : public VertexArrayImpl
+                                              gl::AttributesMask clientAttributesToSync,
+                                              GLsizei instanceCount,
+                                              std::optional<gl::IndexRange> indexRange,
+-                                             size_t &stagingBufferSizeOut);
++                                             size_t *stagingBufferSizeOut);
+ 
+     gl::AttribArray<webgpu::PackedVertexAttribute> mCurrentAttribs;
+     gl::AttribArray<webgpu::BufferHelper> mStreamingArrayBuffers;

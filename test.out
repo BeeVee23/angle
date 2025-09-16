@@ -1,0 +1,4252 @@
+1 GPUs:
+  0 - Apple device id: 0x0, revision id: 0x0, system device id: 0x100000916
+
+Active GPU: 0
+
+Optimus: false
+AMD Switchable: false
+Mac Switchable: false
+
+Machine Model: MacBookPro
+Machine Model Version: 18.1
+
+Skipping tests using configuration ES2_OpenGLES_NoFixture because it is not available.
+Skipping tests using configuration ES2_Vulkan_NoFixture because it is not available.
+Skipping tests using configuration ES3_Vulkan because it is not available.
+Skipping tests using configuration ES2_Vulkan because it is not available.
+Skipping tests using configuration ES3_OpenGLES because it is not available.
+Skipping tests using configuration ES2_OpenGLES because it is not available.
+Skipping tests using configuration ES2_Vulkan_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+Skipping tests using configuration ES3_Vulkan_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+Skipping tests using configuration ES2_OpenGLES_CorruptProgramBinaryForTesting because it is not available.
+Skipping tests using configuration ES3_OpenGLES_NoFixture because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoFixture because it is not available.
+Skipping tests using configuration ES2_Vulkan_ForceSubmitImmutableTextureUpdates because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceSubmitImmutableTextureUpdates because it is not available.
+Skipping tests using configuration ES3_Vulkan_EnableParallelCompileAndLink because it is not available.
+Skipping tests using configuration ES3_1_OpenGL because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES because it is not available.
+Skipping tests using configuration ES3_1_Vulkan because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoFixture because it is not available.
+Skipping tests using configuration ES1_Vulkan because it is not available.
+Skipping tests using configuration ES3_2_Vulkan because it is not available.
+Skipping tests using configuration ES3_2_EGL because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EnableParallelCompileAndLink because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsExtendedDynamicState_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisableFlippingBlitWithCommand because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferCPUForBufferSubData because it is not available.
+Skipping tests using configuration ES3_Vulkan_AllocateNonZeroMemory because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceFallbackFormat because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferDrawClearOverVkCmdClearAttachments because it is not available.
+Skipping tests using configuration ES2_Vulkan_ForceFallbackFormat because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_ForceFallbackFormat because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_PreferDrawClearOverVkCmdClearAttachments because it is not available.
+Skipping tests using configuration ES2_OpenGLES_EmulateClipOrigin because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulateClipOrigin because it is not available.
+Skipping tests using configuration ES2_Vulkan because it is not available.
+Skipping tests using configuration ES3_Vulkan because it is not available.
+Skipping tests using configuration ES3_2_Vulkan because it is not available.
+Skipping tests using configuration ES2_OpenGLES_EmulateCopyTexImage2D because it is not available.
+Skipping tests using configuration ES2_OpenGLES_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulateCopyTexImage2D because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceRobustResourceInit because it is not available.
+Skipping tests using configuration ES1_OpenGLES because it is not available.
+Skipping tests using configuration ES1_Vulkan_EnableParallelCompileAndLink because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisallowMixedDepthStencilLoadOpNoneAndLoad because it is not available.
+Skipping tests using configuration ES3_OpenGLES_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_Vulkan_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES2_Vulkan_NoSupportsTransformFeedbackExtension_NoEmulateTransformFeedback because it is not available.
+Skipping tests using configuration ES3_Vulkan_SupportsComputeTranscodeEtcToBc because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsImagelessFramebuffer because it is not available.
+Skipping tests using configuration ES3_OpenGLES_ScalarizeVecAndMatConstructorArgs because it is not available.
+Skipping tests using configuration ES3_Vulkan_AvoidOpSelectWithMismatchingRelaxedPrecision because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceInitShaderVariables because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_ForceInitShaderVariables because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_ForceInitShaderVariables_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceInitShaderVariables_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES2_OpenGLES_UseIntermediateTextureForGenerateMipmap because it is not available.
+Skipping tests using configuration ES2_OpenGLES_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES2_Vulkan_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AlwaysEnableEmulatedMultidrawExtensions_NoSupportsMultiDrawIndirect because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsExtendedDynamicState_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferSubmitOnAnySamplesPassedQueryEnd because it is not available.
+Skipping tests using configuration ES3_Vulkan_EglColorspaceAttributePassthrough because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT_NoSupportsShaderFramebufferFetchNonCoherentEXT because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT_NoSupportsShaderFramebufferFetchNonCoherentEXT because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+Skipping tests using configuration ES2_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES2_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES2_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoEnablePipelineCacheDataCompression because it is not available.
+Skipping tests using configuration ES2_Vulkan_AllocateNonZeroMemory because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AllocateNonZeroMemory because it is not available.
+Skipping tests using configuration ES2_Vulkan_AvoidOpSelectWithMismatchingRelaxedPrecision because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_PreferCPUForBufferSubData because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsIndexTypeUint8 because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUseDepthWriteEnableDynamicState because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsExtendedDynamicState2_NoSupportsGraphicsPipelineLibrary because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUseVertexInputBindingStrideDynamicState because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUsePrimitiveRestartEnableDynamicState because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsIndexTypeUint8 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsExtendedDynamicState2_NoSupportsGraphicsPipelineLibrary because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoUseVertexInputBindingStrideDynamicState because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoUsePrimitiveRestartEnableDynamicState because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferLinearFilterForYUV because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisableProgramCaching because it is not available.
+Skipping tests using configuration ES3_Vulkan_GenerateFragmentShadingRateAttchementWithCpu because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_GenerateFragmentShadingRateAttchementWithCpu because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsTransformFeedbackExtension because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsTransformFeedbackExtension_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsTransformFeedbackExtension because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsTransformFeedbackExtension_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES2_OpenGLES_ForceMinimumMaxVertexAttributes because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUseVertexInputBindingStrideDynamicState_NoSupportsGraphicsPipelineLibrary because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoUseVertexInputBindingStrideDynamicState_NoSupportsGraphicsPipelineLibrary because it is not available.
+Skipping tests using configuration ES3_Vulkan_PadBuffersToMaxVertexAttribStride because it is not available.
+Skipping tests using configuration ES3_Vulkan_PerFrameWindowSizeQuery because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation90_PerFrameWindowSizeQuery because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation180_PerFrameWindowSizeQuery because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation270_PerFrameWindowSizeQuery because it is not available.
+Note: Google Test filter = LineLoopTest.LineLoopUIntIndicesNoBlend/ES2_WebGPU
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LineLoopTest
+[ RUN      ] LineLoopTest.LineLoopUIntIndicesNoBlend/ES2_WebGPU
+../../src/tests/test_utils/ANGLETest.cpp:69: Failure
+DisplayWgpu.cpp:295 (operator()): Error: 2 - message: Index range (first: 2174911666, count: 5, format: IndexFormat::Uint16) does not fit in index buffer size (20).
+ - While encoding [RenderPassEncoder (unlabeled)].DrawIndexed(5, 1, 2174911666, 0, 0).
+ - While finishing [CommandEncoder (unlabeled)].
+
+Backtrace:
+
+../../src/tests/test_utils/ANGLETest.cpp:69: Failure
+DisplayWgpu.cpp:295 (operator()): Error: 2 - message: [Invalid CommandBuffer] is invalid.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+Backtrace:
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 64, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 65, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 66, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 67, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 68, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 69, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 70, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 71, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 72, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 73, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 74, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 75, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 76, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 77, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 78, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 79, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 80, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 81, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 82, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 83, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 84, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 85, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 86, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 87, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 88, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 89, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 90, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 91, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 92, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 93, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 94, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 95, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 96, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 97, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 98, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 99, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 100, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 101, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 102, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 103, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 104, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 105, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 106, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 107, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 108, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 109, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 110, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 111, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 112, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 113, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 114, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 115, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 116, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 117, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 118, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 119, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 120, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 121, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 122, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 123, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 124, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 125, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 126, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 127, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 128, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 129, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 130, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 131, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 132, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 133, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 134, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 135, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 136, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 137, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 138, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 139, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 140, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 141, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 142, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 143, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 144, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 145, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 146, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 147, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 148, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 149, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 150, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 151, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 152, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 153, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 154, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 155, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 156, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 157, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 158, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 159, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 160, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 161, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 162, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 163, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 164, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 165, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 166, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 167, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 168, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 169, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 170, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 171, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 172, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 173, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 174, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 175, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 176, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 177, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 178, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 179, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 180, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 181, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 182, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 183, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 184, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 185, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 186, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 187, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 188, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 189, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 190, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 63 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 64 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 64 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 65 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 65 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 66 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 66 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 67 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 67 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 68 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 68 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 69 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 69 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 70 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 70 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 71 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 71 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 72 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 72 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 73 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 73 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 74 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 74 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 75 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 75 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 76 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 76 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 77 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 77 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 78 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 78 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 79 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 79 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 80 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 80 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 81 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 81 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 82 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 82 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 83 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 83 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 84 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 84 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 85 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 85 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 86 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 86 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 87 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 87 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 88 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 88 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 89 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 89 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 90 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 90 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 91 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 91 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 92 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 92 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 93 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 93 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 94 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 94 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 95 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 95 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 96 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 96 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 97 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 97 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 98 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 98 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 99 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 99 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 100 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 100 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 101 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 101 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 102 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 102 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 103 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 103 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 104 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 104 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 105 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 105 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 106 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 106 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 107 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 107 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 108 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 108 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 109 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 109 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 110 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 110 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 111 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 111 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 112 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 112 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 113 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 113 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 114 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 114 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 115 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 115 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 116 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 116 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 117 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 117 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 118 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 118 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 119 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 119 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 120 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 120 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 121 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 121 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 122 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 122 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 123 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 123 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 124 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 124 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 125 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 125 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 126 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 126 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 127 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 127 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 128 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 128 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 129 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 129 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 130 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 130 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 131 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 131 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 132 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 132 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 133 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 133 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 134 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 134 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 135 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 135 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 136 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 136 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 137 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 137 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 138 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 138 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 139 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 139 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 140 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 140 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 141 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 141 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 142 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 142 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 143 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 143 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 144 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 144 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 145 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 145 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 146 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 146 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 147 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 147 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 148 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 148 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 149 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 149 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 150 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 150 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 151 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 151 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 152 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 152 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 153 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 153 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 154 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 154 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 155 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 155 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 156 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 156 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 157 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 157 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 158 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 158 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 159 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 159 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 160 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 160 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 161 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 161 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 162 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 162 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 163 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 163 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 164 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 164 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 165 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 165 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 166 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 166 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 167 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 167 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 168 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 168 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 169 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 169 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 170 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 170 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 171 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 171 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 172 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 172 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 173 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 173 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 174 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 174 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 175 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 175 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 176 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 176 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 177 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 177 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 178 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 178 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 179 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 179 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 180 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 180 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 181 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 181 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 182 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 182 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 183 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 183 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 184 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 184 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 185 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 185 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 186 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 186 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 187 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 187 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 188 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 188 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 189 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 189 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 190 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 190 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 63, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 64, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 65, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 66, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 67, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 68, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 69, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 70, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 71, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 72, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 73, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 74, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 75, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 76, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 77, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 78, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 79, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 80, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 81, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 82, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 83, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 84, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 85, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 86, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 87, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 88, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 89, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 90, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 91, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 92, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 93, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 94, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 95, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 96, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 97, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 98, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 99, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 100, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 101, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 102, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 103, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 104, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 105, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 106, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 107, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 108, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 109, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 110, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 111, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 112, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 113, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 114, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 115, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 116, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 117, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 118, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 119, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 120, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 121, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 122, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 123, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 124, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 125, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 126, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 127, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 128, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 129, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 130, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 131, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 132, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 133, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 134, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 135, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 136, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 137, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 138, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 139, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 140, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 141, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 142, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 143, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 144, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 145, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 146, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 147, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 148, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 149, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 150, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 151, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 152, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 153, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 154, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 155, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 156, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 157, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 158, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 159, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 160, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 161, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 162, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 163, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 164, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 165, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 166, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 167, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 168, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 169, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 170, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 171, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 172, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 173, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 174, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 175, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 176, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 177, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 178, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 179, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 180, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 181, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 182, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 183, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 184, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 185, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 186, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 187, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 188, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 189, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 190, 191 to be Black
+
+../../src/tests/gl_tests/LineLoopTest.cpp:177: Failure
+Expected equality of these values:
+  expectedPixels[idx]
+    Which is: Black
+  renderedPixels[idx]
+    Which is: Blue
+Expected pixel at 191, 191 to be Black
+
+[  FAILED  ] LineLoopTest.LineLoopUIntIndicesNoBlend/ES2_WebGPU, where GetParam() = ES2_WebGPU (238 ms)
+[----------] 1 test from LineLoopTest (238 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (240 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] LineLoopTest.LineLoopUIntIndicesNoBlend/ES2_WebGPU, where GetParam() = ES2_WebGPU
+
+ 1 FAILED TEST

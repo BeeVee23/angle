@@ -109,6 +109,22 @@ CopyIndexFunction GetCopyIndexFunction(gl::DrawElementsType sourceType,
     return copyFunction;
 }
 
+using VerticesVec = std::variant<std::vector<uint16_t>, std::vector<uint32_t>>;
+
+VerticesVec GetVerticesVector(gl::DrawElementsType destType,
+                              GLsizei count,
+                              std::optional<gl::IndexRange> indexRange)
+{
+    if (destType == gl::DrawElementsType::UnsignedShort)
+    {
+        std::vector<uint16_t> vec(count);
+        std::iota(vec.begin(), vec.end(), static_cast<uint16_t>(indexRange->start()));
+        return vec;
+    }
+    std::vector<uint32_t> vec(count);
+    std::iota(vec.begin(), vec.end(), static_cast<uint32_t>(indexRange->start()));
+    return vec;
+}
 }  // namespace
 
 VertexArrayWgpu::VertexArrayWgpu(const gl::VertexArrayState &data,
@@ -222,7 +238,10 @@ angle::Result VertexArrayWgpu::syncClientArrays(
     ContextWgpu *contextWgpu       = webgpu::GetImpl(context);
     webgpu::DeviceHandle device    = webgpu::GetDevice(context);
     const uint8_t *srcIndexData    = static_cast<const uint8_t *>(indices);
-    if (elementArrayBuffer)
+    // We only want to map the element array buffer for reads when primitive restarts are enabled or
+    // for triangle fan emulation. Line loop emulation without primitive restarts don't need to map
+    // the element array buffer if it exists.
+    if (elementArrayBuffer && (primitiveRestartEnabled || mode == gl::PrimitiveMode::TriangleFan))
     {
         BufferWgpu *elementArrayBufferWgpu = GetImplAs<BufferWgpu>(elementArrayBuffer);
         size_t sourceOffset =
@@ -318,7 +337,10 @@ angle::Result VertexArrayWgpu::syncClientArrays(
                     &currentStagingDataPosition));
                 break;
             case IndexDataNeedsStreaming::TriangleFanStreaming:
-                UNIMPLEMENTED();
+                ANGLE_TRY(streamIndicesTriangleFan(
+                    contextWgpu, sourceDrawElementsTypeOrInvalid, destDrawElementsTypeOrInvalid,
+                    count, stagingData, destIndexBufferSize, indexRange, srcIndexData,
+                    &stagingBuffer, &stagingUploads, &currentStagingDataPosition));
                 break;
             case IndexDataNeedsStreaming::NonEmulatedStreaming:
                 ANGLE_TRY(streamIndicesDefault(contextWgpu, sourceDrawElementsTypeOrInvalid,
@@ -736,6 +758,74 @@ angle::Result VertexArrayWgpu::streamIndicesLineLoop(
             gl::PrimitiveMode::LineLoop, count, indices, stagingData, destIndexBufferSize,
             stagingBufferPtr, stagingUploadsOut, currentStagingDataPositionOut));
     }
+    return angle::Result::Continue;
+}
+
+angle::Result VertexArrayWgpu::streamIndicesTriangleFan(
+    ContextWgpu *context,
+    gl::DrawElementsType sourceDrawElementsTypeOrInvalid,
+    gl::DrawElementsType destDrawElementsTypeOrInvalid,
+    GLsizei count,
+    uint8_t *stagingData,
+    size_t destIndexBufferSize,
+    std::optional<gl::IndexRange> indexRange,
+    const uint8_t *srcIndexData,
+    webgpu::BufferHelper *stagingBufferPtr,
+    std::vector<BufferCopy> *stagingUploadsOut,
+    size_t *currentStagingDataPositionOut)
+{
+    size_t srcIndexUnitSize =
+        static_cast<size_t>(gl::GetDrawElementsTypeSize(sourceDrawElementsTypeOrInvalid));
+    size_t dstIndexUnitSize =
+        static_cast<size_t>(gl::GetDrawElementsTypeSize(destDrawElementsTypeOrInvalid));
+    ASSERT(stagingData != nullptr);
+
+    size_t stagingDataCopyPosition = 0;
+    size_t stagingDataCount        = count - 2;
+
+    // Handle drawArrays calls
+    if (sourceDrawElementsTypeOrInvalid == gl::DrawElementsType::InvalidEnum)
+    {
+        VerticesVec verticesVecVariant =
+            GetVerticesVector(destDrawElementsTypeOrInvalid, count, indexRange);
+
+        std::visit(
+            [&](const auto &verticesVec) {
+                for (size_t i = 0; i < stagingDataCount; ++i)
+                {
+                    memcpy(stagingData + *currentStagingDataPositionOut + stagingDataCopyPosition,
+                           &verticesVec[0], dstIndexUnitSize);
+                    stagingDataCopyPosition += dstIndexUnitSize;
+                    memcpy(stagingData + *currentStagingDataPositionOut + stagingDataCopyPosition,
+                           verticesVec.data() + (i + 1), dstIndexUnitSize * 2);
+                    stagingDataCopyPosition += dstIndexUnitSize * 2;
+                }
+            },
+            verticesVecVariant);
+    }
+    // Handle drawElements calls
+    else
+    {
+        CopyIndexFunction indexCopyFunction =
+            GetCopyIndexFunction(sourceDrawElementsTypeOrInvalid, destDrawElementsTypeOrInvalid);
+        for (size_t i = 0; i < stagingDataCount; i++)
+        {
+            indexCopyFunction(
+                srcIndexData, 1,
+                stagingData + *currentStagingDataPositionOut + stagingDataCopyPosition);
+            stagingDataCopyPosition += dstIndexUnitSize;
+            indexCopyFunction(
+                srcIndexData + (i + 1) * srcIndexUnitSize, 2,
+                stagingData + *currentStagingDataPositionOut + stagingDataCopyPosition);
+            stagingDataCopyPosition += dstIndexUnitSize * 2;
+        }
+    }
+
+    size_t copySize = destIndexBufferSize;
+    stagingUploadsOut->push_back(
+        {*currentStagingDataPositionOut, stagingBufferPtr, &mStreamingIndexBuffer, 0, copySize});
+    *currentStagingDataPositionOut += copySize;
+
     return angle::Result::Continue;
 }
 

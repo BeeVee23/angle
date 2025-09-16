@@ -1,0 +1,2645 @@
+1 GPUs:
+  0 - Apple device id: 0x0, revision id: 0x0, system device id: 0x100000959
+
+Active GPU: 0
+
+Optimus: false
+AMD Switchable: false
+Mac Switchable: false
+
+Machine Model: MacBookPro
+Machine Model Version: 18.1
+
+Skipping tests using configuration ES2_OpenGLES_NoFixture because it is not available.
+Skipping tests using configuration ES2_Vulkan_NoFixture because it is not available.
+Skipping tests using configuration ES3_Vulkan because it is not available.
+Skipping tests using configuration ES2_Vulkan because it is not available.
+Skipping tests using configuration ES3_OpenGLES because it is not available.
+Skipping tests using configuration ES2_OpenGLES because it is not available.
+Skipping tests using configuration ES2_Vulkan_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+Skipping tests using configuration ES3_Vulkan_AsyncCommandQueue_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+Skipping tests using configuration ES3_Vulkan_EnableParallelCompileAndLink_DisablePipelineCacheLoadForTesting_NoSyncMonolithicPipelinesToBlobCache because it is not available.
+Skipping tests using configuration ES2_OpenGLES_CorruptProgramBinaryForTesting because it is not available.
+Skipping tests using configuration ES3_OpenGLES_NoFixture because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoFixture because it is not available.
+Skipping tests using configuration ES2_Vulkan_ForceSubmitImmutableTextureUpdates because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceSubmitImmutableTextureUpdates because it is not available.
+Skipping tests using configuration ES3_1_OpenGL because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES because it is not available.
+Skipping tests using configuration ES3_1_Vulkan because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AsyncCommandQueue because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoFixture because it is not available.
+Skipping tests using configuration ES1_Vulkan because it is not available.
+Skipping tests using configuration ES3_2_Vulkan because it is not available.
+Skipping tests using configuration ES3_2_EGL because it is not available.
+Skipping tests using configuration ES2_Vulkan_AsyncCommandQueue because it is not available.
+Skipping tests using configuration ES3_Vulkan_AsyncCommandQueue because it is not available.
+Skipping tests using configuration ES3_Vulkan_EnableParallelCompileAndLink because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_AsyncCommandQueue because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_AsyncCommandQueue_EnableParallelCompileAndLink because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsExtendedDynamicState_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisableFlippingBlitWithCommand because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferCPUForBufferSubData because it is not available.
+Skipping tests using configuration ES3_Vulkan_AllocateNonZeroMemory because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceFallbackFormat because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferDrawClearOverVkCmdClearAttachments because it is not available.
+Skipping tests using configuration ES2_Vulkan_ForceFallbackFormat because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_ForceFallbackFormat because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_PreferDrawClearOverVkCmdClearAttachments because it is not available.
+Skipping tests using configuration ES2_OpenGLES_EmulateClipOrigin because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulateClipOrigin because it is not available.
+Skipping tests using configuration ES2_Vulkan because it is not available.
+Skipping tests using configuration ES3_Vulkan because it is not available.
+Skipping tests using configuration ES3_2_Vulkan because it is not available.
+Skipping tests using configuration ES2_OpenGLES_EmulateCopyTexImage2D because it is not available.
+Skipping tests using configuration ES2_OpenGLES_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulateCopyTexImage2D because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulateCopyTexImage2DFromRenderbuffers because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceRobustResourceInit because it is not available.
+Skipping tests using configuration ES1_OpenGLES because it is not available.
+Skipping tests using configuration ES1_Vulkan_AsyncCommandQueue because it is not available.
+Skipping tests using configuration ES1_Vulkan_EnableParallelCompileAndLink because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisallowMixedDepthStencilLoadOpNoneAndLoad because it is not available.
+Skipping tests using configuration GL3_2_Core_Vulkan because it is not available.
+Skipping tests using configuration GL3_2_Core_Vulkan_SwiftShader because it is not available.
+Skipping tests using configuration ES3_OpenGLES_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_Vulkan_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES2_Vulkan_NoSupportsTransformFeedbackExtension_NoEmulateTransformFeedback because it is not available.
+Skipping tests using configuration ES3_Vulkan_SupportsComputeTranscodeEtcToBc because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsImagelessFramebuffer because it is not available.
+Skipping tests using configuration ES3_OpenGLES_ScalarizeVecAndMatConstructorArgs because it is not available.
+Skipping tests using configuration ES3_Vulkan_AvoidOpSelectWithMismatchingRelaxedPrecision because it is not available.
+Skipping tests using configuration ES3_Vulkan_ForceInitShaderVariables because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_ForceInitShaderVariables because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_ForceInitShaderVariables_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES2_OpenGLES_UseIntermediateTextureForGenerateMipmap because it is not available.
+Skipping tests using configuration ES2_OpenGLES_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES2_Vulkan_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_OpenGL_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AlwaysEnableEmulatedMultidrawExtensions because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AlwaysEnableEmulatedMultidrawExtensions_NoSupportsMultiDrawIndirect because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES3_2_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsExtendedDynamicState_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsExtendedDynamicState2 because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferSubmitOnAnySamplesPassedQueryEnd because it is not available.
+Skipping tests using configuration ES3_Vulkan_EglColorspaceAttributePassthrough because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT_NoSupportsShaderPixelLocalStorageEXT because it is not available.
+Skipping tests using configuration ES3_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT_NoSupportsShaderFramebufferFetchNonCoherentEXT_NoSupportsShaderPixelLocalStorageEXT because it is not available.
+Skipping tests using configuration ES3_Vulkan_AsyncCommandQueue_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_Vulkan_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_1_OpenGL_EmulatePixelLocalStorage_NoSupportsFragmentShaderInterlockNV_NoSupportsFragmentShaderOrderingINTEL_NoSupportsFragmentShaderInterlockARB because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT_NoSupportsShaderPixelLocalStorageEXT because it is not available.
+Skipping tests using configuration ES3_1_OpenGLES_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetchEXT_NoSupportsShaderFramebufferFetchNonCoherentEXT_NoSupportsShaderPixelLocalStorageEXT because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AsyncCommandQueue_EmulatePixelLocalStorage because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_EmulatePixelLocalStorage_NoSupportsShaderFramebufferFetch_NoSupportsFragmentShaderPixelInterlock because it is not available.
+Skipping tests using configuration ES2_Vulkan_EmulatedPrerotation90 because it is not available.
+Skipping tests using configuration ES2_Vulkan_EmulatedPrerotation180 because it is not available.
+Skipping tests using configuration ES2_Vulkan_EmulatedPrerotation270 because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoEnablePipelineCacheDataCompression because it is not available.
+Skipping tests using configuration ES2_Vulkan_AllocateNonZeroMemory because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_AllocateNonZeroMemory because it is not available.
+Skipping tests using configuration ES2_Vulkan_AvoidOpSelectWithMismatchingRelaxedPrecision because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_PreferCPUForBufferSubData because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsIndexTypeUint8 because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUseDepthWriteEnableDynamicState because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUseVertexInputBindingStrideDynamicState because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUsePrimitiveRestartEnableDynamicState because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsIndexTypeUint8 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoUseVertexInputBindingStrideDynamicState because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoUsePrimitiveRestartEnableDynamicState because it is not available.
+Skipping tests using configuration ES3_Vulkan_PreferLinearFilterForYUV because it is not available.
+Skipping tests using configuration ES3_Vulkan_DisableProgramCaching because it is not available.
+Skipping tests using configuration ES3_Vulkan_GenerateFragmentShadingRateAttchementWithCpu because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_GenerateFragmentShadingRateAttchementWithCpu because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsTransformFeedbackExtension because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoSupportsTransformFeedbackExtension_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsTransformFeedbackExtension because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoSupportsTransformFeedbackExtension_NoSupportsSPIRV14 because it is not available.
+Skipping tests using configuration ES2_OpenGLES_ForceMinimumMaxVertexAttributes because it is not available.
+Skipping tests using configuration ES3_Vulkan_NoUseVertexInputBindingStrideDynamicState_NoSupportsGraphicsPipelineLibrary because it is not available.
+Skipping tests using configuration ES3_1_Vulkan_NoUseVertexInputBindingStrideDynamicState_NoSupportsGraphicsPipelineLibrary because it is not available.
+Skipping tests using configuration ES3_Vulkan_PadBuffersToMaxVertexAttribStride because it is not available.
+Note: Google Test filter = VertexAttributeTest.*/ES2_WebGPU
+[==========] Running 42 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 42 tests from VertexAttributeTest
+[ RUN      ] VertexAttributeTest.UnsignedByteUnnormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UnsignedByteUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (260 ms)
+[ RUN      ] VertexAttributeTest.UnsignedByteNormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UnsignedByteNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (130 ms)
+[ RUN      ] VertexAttributeTest.ByteUnnormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.ByteUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (122 ms)
+[ RUN      ] VertexAttributeTest.ByteNormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.ByteNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (117 ms)
+[ RUN      ] VertexAttributeTest.UnsignedShortUnnormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UnsignedShortUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (121 ms)
+[ RUN      ] VertexAttributeTest.UnsignedShortNormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UnsignedShortNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (114 ms)
+[ RUN      ] VertexAttributeTest.ShortUnnormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.ShortUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (114 ms)
+[ RUN      ] VertexAttributeTest.ShortNormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.ShortNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU (114 ms)
+[ RUN      ] VertexAttributeTest.HalfFloatClientMemoryPointer/ES2_WebGPU
+[       OK ] VertexAttributeTest.HalfFloatClientMemoryPointer/ES2_WebGPU (10 ms)
+[ RUN      ] VertexAttributeTest.HalfFloatBuffer/ES2_WebGPU
+[       OK ] VertexAttributeTest.HalfFloatBuffer/ES2_WebGPU (9 ms)
+[ RUN      ] VertexAttributeTest.UsingDifferentFormatAndSameClientMemoryPointer/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UsingDifferentFormatAndSameClientMemoryPointer/ES2_WebGPU, where GetParam() = ES2_WebGPU (214 ms)
+[ RUN      ] VertexAttributeTest.NegativeUsingDifferentFormatAndSameClientMemoryPointer/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.NegativeUsingDifferentFormatAndSameClientMemoryPointer/ES2_WebGPU, where GetParam() = ES2_WebGPU (211 ms)
+[ RUN      ] VertexAttributeTest.UsingDifferentFormatAndSameBuffer/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UsingDifferentFormatAndSameBuffer/ES2_WebGPU, where GetParam() = ES2_WebGPU (218 ms)
+[ RUN      ] VertexAttributeTest.NegativeUsingDifferentFormatAndSameBuffer/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.NegativeUsingDifferentFormatAndSameBuffer/ES2_WebGPU, where GetParam() = ES2_WebGPU (222 ms)
+[ RUN      ] VertexAttributeTest.MixedUsingBufferAndClientMemoryPointer/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.MixedUsingBufferAndClientMemoryPointer/ES2_WebGPU, where GetParam() = ES2_WebGPU (234 ms)
+[ RUN      ] VertexAttributeTest.SignedPacked1010102ExtensionUnnormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:722: Skipped
+Test skipped: (extensionList.find("OES_vertex_type_10_10_10_2") == std::string::npos).
+[  SKIPPED ] VertexAttributeTest.SignedPacked1010102ExtensionUnnormalized/ES2_WebGPU (11 ms)
+[ RUN      ] VertexAttributeTest.SignedPacked1010102ExtensionNormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:774: Skipped
+Test skipped: (extensionList.find("OES_vertex_type_10_10_10_2") == std::string::npos).
+[  SKIPPED ] VertexAttributeTest.SignedPacked1010102ExtensionNormalized/ES2_WebGPU (10 ms)
+[ RUN      ] VertexAttributeTest.UnsignedPacked1010102ExtensionUnnormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:828: Skipped
+Test skipped: (extensionList.find("OES_vertex_type_10_10_10_2") == std::string::npos).
+[  SKIPPED ] VertexAttributeTest.UnsignedPacked1010102ExtensionUnnormalized/ES2_WebGPU (11 ms)
+[ RUN      ] VertexAttributeTest.UnsignedPacked1010102ExtensionNormalized/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:880: Skipped
+Test skipped: (extensionList.find("OES_vertex_type_10_10_10_2") == std::string::npos).
+[  SKIPPED ] VertexAttributeTest.UnsignedPacked1010102ExtensionNormalized/ES2_WebGPU (10 ms)
+[ RUN      ] VertexAttributeTest.MixedMatrixSources/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).R) and pixel[0] is 128, which exceeds 1, where
+(GLColor(128, 64, 32, 16).R) evaluates to 128,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).G) and pixel[1] is 64, which exceeds 1, where
+(GLColor(128, 64, 32, 16).G) evaluates to 64,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).B) and pixel[2] is 32, which exceeds 1, where
+(GLColor(128, 64, 32, 16).B) evaluates to 32,
+pixel[2] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).A) and pixel[3] is 16, which exceeds 1, where
+(GLColor(128, 64, 32, 16).A) evaluates to 16,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).R) and pixel[0] is 128, which exceeds 1, where
+(GLColor(128, 64, 32, 16).R) evaluates to 128,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).G) and pixel[1] is 64, which exceeds 1, where
+(GLColor(128, 64, 32, 16).G) evaluates to 64,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).B) and pixel[2] is 32, which exceeds 1, where
+(GLColor(128, 64, 32, 16).B) evaluates to 32,
+pixel[2] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).A) and pixel[3] is 16, which exceeds 1, where
+(GLColor(128, 64, 32, 16).A) evaluates to 16,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).R) and pixel[0] is 128, which exceeds 1, where
+(GLColor(128, 64, 32, 16).R) evaluates to 128,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).G) and pixel[1] is 64, which exceeds 1, where
+(GLColor(128, 64, 32, 16).G) evaluates to 64,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).B) and pixel[2] is 32, which exceeds 1, where
+(GLColor(128, 64, 32, 16).B) evaluates to 32,
+pixel[2] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).A) and pixel[3] is 16, which exceeds 1, where
+(GLColor(128, 64, 32, 16).A) evaluates to 16,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).R) and pixel[0] is 128, which exceeds 1, where
+(GLColor(128, 64, 32, 16).R) evaluates to 128,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).G) and pixel[1] is 64, which exceeds 1, where
+(GLColor(128, 64, 32, 16).G) evaluates to 64,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).B) and pixel[2] is 32, which exceeds 1, where
+(GLColor(128, 64, 32, 16).B) evaluates to 32,
+pixel[2] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:983: Failure
+The difference between (GLColor(128, 64, 32, 16).A) and pixel[3] is 16, which exceeds 1, where
+(GLColor(128, 64, 32, 16).A) evaluates to 16,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+[  FAILED  ] VertexAttributeTest.MixedMatrixSources/ES2_WebGPU, where GetParam() = ES2_WebGPU (122 ms)
+[ RUN      ] VertexAttributeTest.InterleavedOneVertex/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:992: Skipped
+Test skipped: pointSizeRange[1] < 8.
+[  SKIPPED ] VertexAttributeTest.InterleavedOneVertex/ES2_WebGPU (10 ms)
+[ RUN      ] VertexAttributeTest.MaxAttribs/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1284: Failure
+The difference between (128) and pixel[0] is 128, which exceeds 1, where
+(128) evaluates to 128,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1284: Failure
+The difference between (255) and pixel[3] is 255, which exceeds 1, where
+(255) evaluates to 255,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+[  FAILED  ] VertexAttributeTest.MaxAttribs/ES2_WebGPU, where GetParam() = ES2_WebGPU (39 ms)
+[ RUN      ] VertexAttributeTest.MaxAttribsPlusOne/ES2_WebGPU
+[       OK ] VertexAttributeTest.MaxAttribsPlusOne/ES2_WebGPU (12 ms)
+[ RUN      ] VertexAttributeTest.SimpleBindAttribLocation/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1317: Failure
+The difference between (128) and pixel[0] is 128, which exceeds 1, where
+(128) evaluates to 128,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1317: Failure
+The difference between (255) and pixel[3] is 255, which exceeds 1, where
+(255) evaluates to 255,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+[  FAILED  ] VertexAttributeTest.SimpleBindAttribLocation/ES2_WebGPU, where GetParam() = ES2_WebGPU (40 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithBufferOffset/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU (41 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithUnalignedBufferOffset/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithUnalignedBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU (41 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithUnalignedShortBufferOffset/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithUnalignedShortBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU (42 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWith2FloatAtOffsetNotDivisbleBy8/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWith2FloatAtOffsetNotDivisbleBy8/ES2_WebGPU, where GetParam() = ES2_WebGPU (41 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithByteAtOffset1/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithByteAtOffset1/ES2_WebGPU, where GetParam() = ES2_WebGPU (41 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithShortBufferOffsetNotMultipleOf4/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithShortBufferOffsetNotMultipleOf4/ES2_WebGPU, where GetParam() = ES2_WebGPU (41 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithAlignedAndUnalignedBufferOffset/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithAlignedAndUnalignedBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU (69 ms)
+[ RUN      ] VertexAttributeTest.DrawArraysWithDisabledAttribute/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawArraysWithDisabledAttribute/ES2_WebGPU, where GetParam() = ES2_WebGPU (67 ms)
+[ RUN      ] VertexAttributeTest.DisabledAttribArrays/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 0
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 1
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 2
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 3
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 4
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 5
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 6
+../../src/tests/gl_tests/VertexAttributeTest.cpp:1915: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+color index 7
+[  FAILED  ] VertexAttributeTest.DisabledAttribArrays/ES2_WebGPU, where GetParam() = ES2_WebGPU (225 ms)
+[ RUN      ] VertexAttributeTest.DrawWithLargeBufferOffset/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:227: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[0]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:228: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor((midPixelX + viewportSize[2]) / 2, midPixelY)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:229: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[1]) / 2)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:230: Failure
+Expected equality of these values:
+  angle::MakeGLColor(255, 255, 255, 255)
+    Which is: White
+  angle::ReadColor(midPixelX, (midPixelY + viewportSize[3]) / 2)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawWithLargeBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU (39 ms)
+[ RUN      ] VertexAttributeTest.DrawWithLargeBufferOffsetAndLessComponents/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:2007: Failure
+Expected equality of these values:
+  GLColor::yellow
+    Which is: Yellow
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DrawWithLargeBufferOffsetAndLessComponents/ES2_WebGPU, where GetParam() = ES2_WebGPU (39 ms)
+[ RUN      ] VertexAttributeTest.UnusedVertexAttribWorks/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3278: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3278: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3278: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3278: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.UnusedVertexAttribWorks/ES2_WebGPU, where GetParam() = ES2_WebGPU (42 ms)
+[ RUN      ] VertexAttributeTest.DisabledAttribUpdates/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3326: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3326: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3326: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3326: Failure
+Expected equality of these values:
+  GLColor::green
+    Which is: Green
+  angle::ReadColor(0, 0)
+    Which is: Transparent Black
+[  FAILED  ] VertexAttributeTest.DisabledAttribUpdates/ES2_WebGPU, where GetParam() = ES2_WebGPU (43 ms)
+[ RUN      ] VertexAttributeTest.AliasingVectorAttribLocations/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:3975: Skipped
+Test skipped: maxVertexAttribs < 10.
+[  SKIPPED ] VertexAttributeTest.AliasingVectorAttribLocations/ES2_WebGPU (11 ms)
+[ RUN      ] VertexAttributeTest.AliasingMatrixAttribLocations/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4141: Skipped
+Test skipped: maxVertexAttribs < 16.
+[  SKIPPED ] VertexAttributeTest.AliasingMatrixAttribLocations/ES2_WebGPU (10 ms)
+[ RUN      ] VertexAttributeTest.AliasingVectorAttribLocationsDifferingPrecisions/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.R) and pixel[0] is 127, which exceeds 1, where
+(expected.R) evaluates to 127,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.G) and pixel[1] is 127, which exceeds 1, where
+(expected.G) evaluates to 127,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.A) and pixel[3] is 255, which exceeds 1, where
+(expected.A) evaluates to 255,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.R) and pixel[0] is 127, which exceeds 1, where
+(expected.R) evaluates to 127,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.G) and pixel[1] is 255, which exceeds 1, where
+(expected.G) evaluates to 255,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.A) and pixel[3] is 255, which exceeds 1, where
+(expected.A) evaluates to 255,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.R) and pixel[0] is 255, which exceeds 1, where
+(expected.R) evaluates to 255,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.G) and pixel[1] is 127, which exceeds 1, where
+(expected.G) evaluates to 127,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.A) and pixel[3] is 255, which exceeds 1, where
+(expected.A) evaluates to 255,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.R) and pixel[0] is 255, which exceeds 1, where
+(expected.R) evaluates to 255,
+pixel[0] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.G) and pixel[1] is 255, which exceeds 1, where
+(expected.G) evaluates to 255,
+pixel[1] evaluates to 0, and
+1 evaluates to 1.
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4463: Failure
+The difference between (expected.A) and pixel[3] is 255, which exceeds 1, where
+(expected.A) evaluates to 255,
+pixel[3] evaluates to 0, and
+1 evaluates to 1.
+[  FAILED  ] VertexAttributeTest.AliasingVectorAttribLocationsDifferingPrecisions/ES2_WebGPU, where GetParam() = ES2_WebGPU (44 ms)
+[ RUN      ] VertexAttributeTest.VertexFormatConversionOfNonExistingAttribute/ES2_WebGPU
+[       OK ] VertexAttributeTest.VertexFormatConversionOfNonExistingAttribute/ES2_WebGPU (38 ms)
+[ RUN      ] VertexAttributeTest.AliasingAttribNaming/ES2_WebGPU
+../../src/tests/gl_tests/VertexAttributeTest.cpp:4993: Skipped
+Test skipped: maxVertexAttribs < 16.
+[  SKIPPED ] VertexAttributeTest.AliasingAttribNaming/ES2_WebGPU (10 ms)
+[----------] 42 tests from VertexAttributeTest (3383 ms total)
+
+[----------] Global test environment tear-down
+[==========] 42 tests from 1 test suite ran. (3384 ms total)
+[  PASSED  ] 4 tests.
+[  SKIPPED ] 8 tests, listed below:
+[  SKIPPED ] VertexAttributeTest.SignedPacked1010102ExtensionUnnormalized/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.SignedPacked1010102ExtensionNormalized/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.UnsignedPacked1010102ExtensionUnnormalized/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.UnsignedPacked1010102ExtensionNormalized/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.InterleavedOneVertex/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.AliasingVectorAttribLocations/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.AliasingMatrixAttribLocations/ES2_WebGPU
+[  SKIPPED ] VertexAttributeTest.AliasingAttribNaming/ES2_WebGPU
+[  FAILED  ] 30 tests, listed below:
+[  FAILED  ] VertexAttributeTest.UnsignedByteUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.UnsignedByteNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.ByteUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.ByteNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.UnsignedShortUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.UnsignedShortNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.ShortUnnormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.ShortNormalized/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.UsingDifferentFormatAndSameClientMemoryPointer/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.NegativeUsingDifferentFormatAndSameClientMemoryPointer/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.UsingDifferentFormatAndSameBuffer/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.NegativeUsingDifferentFormatAndSameBuffer/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.MixedUsingBufferAndClientMemoryPointer/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.MixedMatrixSources/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.MaxAttribs/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.SimpleBindAttribLocation/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithUnalignedBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithUnalignedShortBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWith2FloatAtOffsetNotDivisbleBy8/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithByteAtOffset1/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithShortBufferOffsetNotMultipleOf4/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithAlignedAndUnalignedBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawArraysWithDisabledAttribute/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DisabledAttribArrays/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawWithLargeBufferOffset/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DrawWithLargeBufferOffsetAndLessComponents/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.UnusedVertexAttribWorks/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.DisabledAttribUpdates/ES2_WebGPU, where GetParam() = ES2_WebGPU
+[  FAILED  ] VertexAttributeTest.AliasingVectorAttribLocationsDifferingPrecisions/ES2_WebGPU, where GetParam() = ES2_WebGPU
+
+30 FAILED TESTS
