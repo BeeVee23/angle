@@ -423,6 +423,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee19df4_e3f355ce",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:39:40Z",
+      "side": 1,
+      "message": "2. Conflating formats that are \"special\" when using `VK_FORMAT_UNDEFINED` with YUV formats seems to be common, I\u0027ve seen it in Vulkan drivers too.  I would guess the reason is that Vulkan has insufficient expressivity for the wide variety of weird YUV formats for video and camera applications, so those all get shoe-horned in via external-format images.",
+      "parentUuid": "784559cd_c3f84b03",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
