@@ -2611,6 +2611,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::ComponentTypeMask vertexAttributesTypeMask =
         vertexArrayVk->getCurrentVertexAttributesTypeMask();
     const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
+    const gl::AttribArray<VkDeviceSize> &bufferSizes = vertexArrayVk->getCurrentArrayBufferSizes();
 
     if (ANGLE_LIKELY(vertexAttributesTypeMask == programAttribsTypeMask))
     {
@@ -2680,9 +2681,18 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
 
     if (maxAttrib > 0)
     {
-
-        mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
-                                                    bufferOffsets.data());
+        if (getFeatures().supportsExtendedDynamicState.enabled)
+        {
+            // TODO: Fix?
+            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                         bufferOffsets.data(), bufferSizes.data(),
+                                                         nullptr);
+        }
+        else
+        {
+            mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
+                                                        bufferOffsets.data());
+        }
     }
     // Mark all active vertex buffers as accessed.
     mRenderPassCommands->buffersVertexAttribRead(this, vertexArrayVk->getCurrentArrayBuffers(),
