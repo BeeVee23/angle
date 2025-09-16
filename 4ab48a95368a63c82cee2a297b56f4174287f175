@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f44e7e_ed49a545",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:53:52Z",
+      "side": 1,
+      "message": "Wasn\u0027t it more appropriate for the failure to result in a CL failure like before? In release builds, is something leads to a failed buffer creation it\u0027s just going to blow up instead.",
+      "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91da39be_d63b7c8e",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:53:52Z",
+      "side": 1,
+      "message": "By habit, please use `SafeDelete` which zeros out the pointer after deletion. (Obviously doesn\u0027t matter in the destructor)\n\n```suggestion\n        SafeDelete(mStagingBuffer);\n```",
+      "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
