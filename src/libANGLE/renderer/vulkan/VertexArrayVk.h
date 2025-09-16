@@ -62,8 +62,6 @@ class VertexArrayVk : public VertexArrayImpl
                             gl::VertexArray::DirtyAttribBitsArray *attribBits,
                             gl::VertexArray::DirtyBindingBitsArray *bindingBits) override;
 
-    angle::Result updateActiveAttribInfo(ContextVk *contextVk);
-
     angle::Result updateDefaultAttrib(ContextVk *contextVk, size_t attribIndex);
 
     angle::Result updateStreamedAttribs(const gl::Context *context,
@@ -170,6 +168,11 @@ class VertexArrayVk : public VertexArrayImpl
     const gl::AttributesMask &getStreamingVertexAttribsMask() const
     {
         return mStreamingVertexAttribsMask;
+    }
+
+    gl::AttributesMask getCurrentEnabledAttributesMask() const
+    {
+        return mCurrentEnabledAttributesMask;
     }
 
   private:
