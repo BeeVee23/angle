@@ -22,6 +22,40 @@
       },
       "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5de944_c74cb74f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7926,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-16T04:50:07Z",
+      "side": 1,
+      "message": "Is it better to change it to the following for ease of code reading? \n\n```\nconst VkImageLayout blitSrcLayout \u003d isGeneralLayout ? VK_IMAGE_LAYOUT_GENERAL : VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;\n```",
+      "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db1e233_0dc4e761",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7976,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-16T04:50:07Z",
+      "side": 1,
+      "message": "Do you mean: \"If unified image layouts **is** used, the layout of the mips need to be unified\"?",
+      "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
