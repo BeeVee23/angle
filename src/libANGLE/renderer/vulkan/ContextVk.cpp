@@ -2680,9 +2680,39 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
 
     if (maxAttrib > 0)
     {
+        if (getFeatures().useVertexInputBindingStrideDynamicState.enabled)
+        {
+            const gl::AttribArray<VkDeviceSize> &bufferSizes =
+                vertexArrayVk->getCurrentArrayBufferSizes();
+            const gl::AttributesMask &activeAttribLocations =
+                executable->getNonBuiltinAttribLocationsMask();
+            gl::AttribArray<VkDeviceSize> strides = {};
 
-        mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
-                                                    bufferOffsets.data());
+            for (size_t attribIndex : activeAttribLocations)
+            {
+                const gl::ComponentType attribType =
+                    gl::GetComponentTypeMask(vertexAttributesTypeMask, attribIndex);
+                const gl::ComponentType programAttribType =
+                    gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
+
+                const bool mismatchingType = attribType != programAttribType &&
+                                             (programAttribType == gl::ComponentType::Float ||
+                                              attribType == gl::ComponentType::Float);
+                strides[attribIndex] =
+                    mismatchingType ? 0 : vertexArrayVk->getCurrentArrayBufferStride(attribIndex);
+            }
+
+            // bindVertexBuffers2EXT() requires extended dynamic state or shader object extension.
+            ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
+            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                         bufferOffsets.data(), bufferSizes.data(),
+                                                         strides.data());
+        }
+        else
+        {
+            mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
+                                                        bufferOffsets.data());
+        }
     }
     // Mark all active vertex buffers as accessed.
     mRenderPassCommands->buffersVertexAttribRead(this, vertexArrayVk->getCurrentArrayBuffers(),
