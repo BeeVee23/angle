@@ -447,6 +447,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78496120_3a53319c",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:48:06Z",
+      "side": 1,
+      "message": "3. When describing \"queues\", the docs (https://docs.vulkan.org/guide/latest/queues.html) say\n\n\u003e Queue Families with only VK_QUEUE_TRANSFER_BIT are usually for using DMA to asynchronously transfer data between host and device memory on discrete GPUs, so transfers can be done concurrently with independent graphics/compute operations.\n\nIt does seem odd to link `isExternal` (whichever interpretation is used) with eligibility for use with transfer queues.  However, I think a possible interpretation is that an external format image must have been allocated through Gralloc, and Gralloc assumes a GPU sharing memory with the CPU, so use with transfer queues is impossible.",
+      "parentUuid": "5ee19df4_e3f355ce",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
