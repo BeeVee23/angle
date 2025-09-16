@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9c283b_82c602ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_barrier_data.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b085a3_71bbd86f",
+      "range": {
+        "startLine": 870,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 59
+      },
+      "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a5de944_c74cb74f",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873269d8_f6562b80",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7926,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:40:01Z",
+      "side": 1,
+      "message": "Replaced the GENERAL layout given the condition, but kept the other one to avoid repeating the layout explicitly.",
+      "parentUuid": "4a5de944_c74cb74f",
+      "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9db1e233_0dc4e761",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-09-16T04:50:07Z",
       "side": 1,
       "message": "Do you mean: \"If unified image layouts **is** used, the layout of the mips need to be unified\"?",
+      "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5d8c9e_2e53c625",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 7976,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:40:01Z",
+      "side": 1,
+      "message": "No, but I see the confusion. Updated the comment.",
+      "parentUuid": "9db1e233_0dc4e761",
       "revId": "6e054983d1387fc876630fbadcbaa111cb614871",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
