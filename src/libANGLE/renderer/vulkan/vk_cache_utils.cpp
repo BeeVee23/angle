@@ -3488,7 +3488,7 @@ VkResult GraphicsPipelineDesc::initializePipeline(ErrorContext *context,
 
         if (!context->getFeatures().supportsVertexInputDynamicState.enabled)
         {
-            // Note: If vertex inpute state is dynamic, no need to set pVertexInputState;
+            // Note: If vertex input state is dynamic, no need to set pVertexInputState;
             // vertexInputState is not initialized either.
             createInfo.pVertexInputState = &vertexInputState.vertexInputState;
         }
@@ -3771,7 +3771,13 @@ void GraphicsPipelineDesc::initializePipelineVertexInputState(
     // TODO(jmadill): Possibly use different path for ES 3.1 split bindings/attribs.
     uint32_t vertexAttribCount = 0;
 
-    if (!context->getFeatures().supportsVertexInputDynamicState.enabled)
+    if (context->getFeatures().supportsVertexInputDynamicState.enabled)
+    {
+        vertexAttribCount = static_cast<uint32_t>(
+            gl::AttributesMask(mVertexInput.inputAssembly.bits.programActiveAttributeLocations)
+                .count());
+    }
+    else
     {
         stateOut->divisorState.sType =
             VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO_EXT;
@@ -3850,8 +3856,7 @@ void GraphicsPipelineDesc::initializePipelineVertexInputState(
         static_cast<VkBool32>(inputAssembly.bits.primitiveRestartEnable);
 
     // Dynamic state
-    if (context->getFeatures().useVertexInputBindingStrideDynamicState.enabled &&
-        vertexAttribCount > 0)
+    if (context->getFeatures().useVertexInputBindingStrideDynamicState.enabled)
     {
         dynamicStateListOut->push_back(VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE);
     }
