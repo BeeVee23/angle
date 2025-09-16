@@ -34,6 +34,24 @@
       "parentUuid": "56b8d8a8_2c6b3b23",
       "revId": "fc3759164b23803237235772db161083ed2737d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de63c2c_a4be13d7",
+        "filename": "src/libANGLE/PixelLocalStorage.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-09-16T19:05:56Z",
+      "side": 1,
+      "message": "Thanks for the explanation Ken. The real thing we needed was to add `EXT_shader_framebuffer_fetch_non_coherent` to the list of extensions that get enabled implicitly with PLS.",
+      "parentUuid": "b35926c8_2cd875ce",
+      "revId": "fc3759164b23803237235772db161083ed2737d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
