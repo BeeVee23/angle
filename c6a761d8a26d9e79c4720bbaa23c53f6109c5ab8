@@ -63,6 +63,30 @@
       },
       "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4196f5d6_1e9e8d33",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-16T21:24:49Z",
+      "side": 1,
+      "message": "Yep, math checks out (double checked on my end) - will cleanup in next patchset.\n\n\u003e If `S%R !\u003d 0`, then either it doesn\u0027t matter, or the current code has a bug with strideHeightPadding doing a floor(). I haven\u0027t verified which.\n\nI think this line in the spec is the missing piece here?\nhttps://registry.khronos.org/OpenCL/specs/3.0-unified/html/OpenCL_API.html#_reading_writing_and_copying_buffer_objects\n```\nCL_INVALID_VALUE if buffer_slice_pitch is not 0 \n    and is less than region[1] × buffer_row_pitch \n        and not a multiple of buffer_row_pitch.\nCL_INVALID_VALUE if host_slice_pitch is not 0 \n    and is less than region[1] × host_row_pitch \n        and not a multiple of host_row_pitch.\n```\nSpecifically, `not a multiple of [host|buffer]_row_pitch` here.\nSnippet/example of validation code here, we should be okay here:\n```\n    // CL_INVALID_VALUE if host_slice_pitch is not 0 and is less than\n    // region[1] x host_row_pitch and not a multiple of host_row_pitch.\n    if (hostSlicePitch !\u003d 0u \u0026\u0026\n        (hostSlicePitch \u003c region[1] * hostRowPitch || \n        (hostSlicePitch % hostRowPitch) !\u003d 0u))\n    {\n        return CL_INVALID_VALUE;\n    }\n```",
+      "parentUuid": "30bf5f52_f2542abe",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 89
+      },
+      "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
