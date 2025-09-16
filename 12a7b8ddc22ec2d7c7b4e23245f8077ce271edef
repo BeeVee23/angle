@@ -41,6 +41,87 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6344f4b1_b30e2920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-16T15:46:34Z",
+      "side": 1,
+      "message": "left comments elsewhere",
+      "parentUuid": "3147453b_87203fe1",
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807aa0d7_498e5e06",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-16T15:46:34Z",
+      "side": 1,
+      "message": "1. `externalFormatHasNecessaryFormatSupport` and `formatHasNecessaryFormatSupport` need to be pointers since you are modifying them\n2. out parameters come in last\n3. for clarity can rename `usage` to `ahbUsage` and can also add a `const`",
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5ac59b_40151a44",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-16T15:46:34Z",
+      "side": 1,
+      "message": "just curious - you are not checking for ahb usage here, is that intentional?",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 93
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d7cfa6_97bd9d1d",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-16T15:46:34Z",
+      "side": 1,
+      "message": "comments usually go above the code and it would be helpful to link / quote the spec",
+      "range": {
+        "startLine": 241,
+        "startChar": 56,
+        "endLine": 241,
+        "endChar": 90
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e1c142_b9885e11",
@@ -130,6 +211,53 @@
         "startChar": 0,
         "endLine": 255,
         "endChar": 29
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6da795a_923af15d",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-16T15:46:34Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0e7aedb1_31fc6e38",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72655a14_782a1444",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-16T15:46:34Z",
+      "side": 1,
+      "message": "the rest of the method assumes `isExternal \u003d\u003d true` means -\n\n1. we are dealing with an AHB that needs to be treated as an \"external format\" image (see comment on line 539) but the proposed change will change that assumption\n2. it is used as a proxy to mean format is a YUV format, see line 468\n3. also, check assumptions about this in `AhbDescUsageToVkImageUsage`",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
