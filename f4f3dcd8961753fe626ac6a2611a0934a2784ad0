@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123ac530_0ae3e0ee",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6818,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-16T03:45:59Z",
+      "side": 1,
+      "message": "Let\u0027s do a separate function for this, rather than `maybeOverrideEntryPoint`, since we aren\u0027t changing the call sequence.",
+      "range": {
+        "startLine": 6818,
+        "startChar": 0,
+        "endLine": 6818,
+        "endChar": 81
+      },
+      "revId": "f4f3dcd8961753fe626ac6a2611a0934a2784ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380891d2_69407ada",
+        "filename": "util/capture/frame_capture_replay_autogen.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-16T03:45:59Z",
+      "side": 1,
+      "message": "These seem like they would break existing traces?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 77
+      },
+      "revId": "f4f3dcd8961753fe626ac6a2611a0934a2784ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
