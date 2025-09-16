@@ -2611,8 +2611,9 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
         gl::AttribArray<VkDeviceSize> strides = {};
         const gl::ComponentTypeMask vertexAttributesTypeMask =
             vertexArrayVk->getState().getVertexAttributesTypeMask();
+        const gl::AttribArray<VkDeviceSize> &bufferSizes =
+            vertexArrayVk->getCurrentArrayBufferSizes();
 
-        gl::AttribArray<VkDeviceSize> bufferSizes = {};
         gl::AttribVector<VkVertexInputBindingDescription2EXT> bindingDescs;
         gl::AttribVector<VkVertexInputAttributeDescription2EXT> attributeDescs;
 
@@ -2679,10 +2680,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
                 bindingDescs.push_back(bindingDesc);
                 attributeDescs.push_back(attribDesc);
             }
-            else
-            {
-                bufferSizes[attribIndex] = vertexArrayVk->getCurrentArrayBufferSize(attribIndex);
-            }
         }
 
         if (getFeatures().supportsVertexInputDynamicState.enabled)
@@ -2690,19 +2687,21 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffers(DirtyBits::Iterator *d
             mRenderPassCommandBuffer->setVertexInput(
                 static_cast<uint32_t>(bindingDescs.size()), bindingDescs.data(),
                 static_cast<uint32_t>(attributeDescs.size()), attributeDescs.data());
-            if (bindingDescs.size() != 0)
-            {
+        }
 
+        if (bindingDescs.size() != 0)
+        {
+            if (getFeatures().supportsExtendedDynamicState.enabled)
+            {
+                mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                             bufferOffsets.data(),
+                                                             bufferSizes.data(), strides.data());
+            }
+            else
+            {
                 mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
                                                             bufferOffsets.data());
             }
-        }
-        else
-        {
-            ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
-            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
-                                                         bufferOffsets.data(), bufferSizes.data(),
-                                                         strides.data());
         }
     }
     else
