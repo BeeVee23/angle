@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338bac72_a59ae04b",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T14:06:35Z",
+      "side": 1,
+      "message": "nit: Prefer to describe what the test is, rather than what happens internally (which can change over time). It\u0027s still ok to call out what the bug the test is written for was:\n\n```suggestion\n// Tests that clamping gl_PointSize works if there is a main prototype.\n// Regression test for a bug where main() was wrapped, but the prototype was not updated.\nTEST_P(GLSLTest_ClampPointSize, MainHasPrototype)\n```",
+      "range": {
+        "startLine": 4222,
+        "startChar": 0,
+        "endLine": 4224,
+        "endChar": 65
+      },
+      "revId": "0a2605e4ceed19f338c6345d0e5455d948a555e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
