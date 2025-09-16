@@ -320,13 +320,16 @@ void SecondaryCommandBuffer::executeCommands(PrimaryCommandBuffer *primary)
                 {
                     const BindVertexBuffers2Params *params =
                         getParamPtr<BindVertexBuffers2Params>(currentCommand);
+                    const bool isPStridesValid = params->isPStridesValid;
                     const VkBuffer *buffers = GetFirstArrayParameter<VkBuffer>(params);
                     const VkDeviceSize *offsets =
                         GetNextArrayParameter<VkDeviceSize>(buffers, params->bindingCount);
                     const VkDeviceSize *sizes =
                         GetNextArrayParameter<VkDeviceSize>(offsets, params->bindingCount);
                     const VkDeviceSize *strides =
-                        GetNextArrayParameter<VkDeviceSize>(sizes, params->bindingCount);
+                        isPStridesValid
+                            ? GetNextArrayParameter<VkDeviceSize>(sizes, params->bindingCount)
+                            : nullptr;
                     vkCmdBindVertexBuffers2EXT(cmdBuffer, 0, params->bindingCount, buffers, offsets,
                                                sizes, strides);
                     break;
