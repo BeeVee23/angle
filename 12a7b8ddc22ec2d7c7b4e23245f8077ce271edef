@@ -86,6 +86,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a169e7d1_815dee44",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-16T03:34:11Z",
+      "side": 1,
+      "message": "Actually, just noticed that left side is also using `std::ostringstream`, so just keep it like left side (your PS1). Sorry for the confusion.",
+      "parentUuid": "f840b1e2_160fe969",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 253,
+        "endChar": 11
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
