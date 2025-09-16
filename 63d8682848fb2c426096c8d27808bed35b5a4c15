@@ -16,6 +16,24 @@
       "message": "What if `slicePitch !\u003d 0`? If that\u0027s not expected, please ASSERT that either both `rowPitch` and `slowPitch` are 0, are neither are.",
       "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18db4c3a_c05648e6",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-16T22:13:02Z",
+      "side": 1,
+      "message": "I think I get what you are saying, since we only really either use as:\n```\nCalculateBufferImageCopyRegion(x, 0, 0, ...); // OK\nCalculateBufferImageCopyRegion(x, y, z, ...); // OK\n\nCalculateBufferImageCopyRegion(x, 0, y, ...); // SUSPICIOUS\nCalculateBufferImageCopyRegion(x, y, 0, ...); // SUSPICIOUS\n```\nWe can `ASSERT` as a way of catching potential unorthodox usage\n(even if `CalculateBufferImageCopyRegion` handles it fine).\n\nCC @g.tammana@samsung.com - is this fair to say?",
+      "parentUuid": "ea1df6ed_1512ff00",
+      "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
