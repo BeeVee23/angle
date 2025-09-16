@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701da37_a3a42346",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:49:19Z",
+      "side": 1,
+      "message": "Just checking, is this unimplemented, or unreachable?",
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c083441c_54fc26e1",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:49:19Z",
+      "side": 1,
+      "message": "nit: `static_cast` per our style",
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c00e84_0bd20bb4",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:49:19Z",
+      "side": 1,
+      "message": "```suggestion\n    return copyImageToFromBuffer(*srcImage, transferBufferHandleVk.getBuffer(), copyRegion,\n                                    direction);\n```",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 35
+      },
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
