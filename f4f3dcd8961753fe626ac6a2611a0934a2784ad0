@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "968d34a8_a6d6c600",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6818,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-16T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "123ac530_0ae3e0ee",
+      "range": {
+        "startLine": 6818,
+        "startChar": 0,
+        "endLine": 6818,
+        "endChar": 81
+      },
+      "revId": "f4f3dcd8961753fe626ac6a2611a0934a2784ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380891d2_69407ada",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-16T03:45:59Z",
       "side": 1,
       "message": "These seem like they would break existing traces?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 77
+      },
+      "revId": "f4f3dcd8961753fe626ac6a2611a0934a2784ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f728e8_9eceaec5",
+        "filename": "util/capture/frame_capture_replay_autogen.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-16T21:17:54Z",
+      "side": 1,
+      "message": "Modified fixture such that older traces always populate the new currentprogram/currentcontext variables so that they\u0027re valid.",
+      "parentUuid": "380891d2_69407ada",
       "range": {
         "startLine": 135,
         "startChar": 0,
