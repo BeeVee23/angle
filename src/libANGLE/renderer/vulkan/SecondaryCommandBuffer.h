@@ -208,7 +208,20 @@ struct BindTransformFeedbackBuffersParams
 VERIFY_8_BYTE_ALIGNMENT(BindTransformFeedbackBuffersParams)
 
 using BindVertexBuffersParams  = BindTransformFeedbackBuffersParams;
-using BindVertexBuffers2Params = BindVertexBuffersParams;
+
+struct BindVertexBuffers2Params
+{
+    CommandHeader header;
+
+    // ANGLE always has firstBinding of 0 so not storing that currently
+    uint32_t bindingCount;
+
+    // pStrides can be passed as nullptr if dynamic vertex input already sets the strides.
+    VkBool32 isPStridesValid;
+
+    uint32_t padding;
+};
+VERIFY_8_BYTE_ALIGNMENT(BindVertexBuffers2Params)
 
 struct BlitImageParams
 {
@@ -1458,10 +1471,11 @@ ANGLE_INLINE void SecondaryCommandBuffer::bindVertexBuffers2(uint32_t firstBindi
 {
     ASSERT(firstBinding == 0);
     uint8_t *writePtr;
+    const bool isPStridesValid            = strides != nullptr;
     const ArrayParamSize buffersSize      = calculateArrayParameterSize<VkBuffer>(bindingCount);
     const ArrayParamSize offsetsSize      = calculateArrayParameterSize<VkDeviceSize>(bindingCount);
     const ArrayParamSize sizesSize        = offsetsSize;
-    const ArrayParamSize stridesSize      = offsetsSize;
+    const ArrayParamSize stridesSize      = isPStridesValid ? offsetsSize : ArrayParamSize();
     BindVertexBuffers2Params *paramStruct = initCommand<BindVertexBuffers2Params>(
         CommandID::BindVertexBuffers2,
         buffersSize.allocateBytes + offsetsSize.allocateBytes + sizesSize.allocateBytes +
@@ -1472,7 +1486,12 @@ ANGLE_INLINE void SecondaryCommandBuffer::bindVertexBuffers2(uint32_t firstBindi
     writePtr                  = storeArrayParameter(writePtr, buffers, buffersSize);
     writePtr                  = storeArrayParameter(writePtr, offsets, offsetsSize);
     writePtr                  = storeArrayParameter(writePtr, sizes, sizesSize);
-    storeArrayParameter(writePtr, strides, stridesSize);
+
+    paramStruct->isPStridesValid = isPStridesValid;
+    if (isPStridesValid)
+    {
+        storeArrayParameter(writePtr, strides, stridesSize);
+    }
 }
 
 ANGLE_INLINE void SecondaryCommandBuffer::blitImage(const Image &srcImage,
