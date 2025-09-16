@@ -52,6 +52,24 @@
       "parentUuid": "41954f63_202967ff",
       "revId": "c3108553c6ee12542a8ebe49a0c6dfc8e947b8aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa3c9fa_dca1280d",
+        "filename": "src/tests/compiler_tests/MSLOutput_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-09-16T00:05:18Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "be738694_36265aef",
+      "revId": "c3108553c6ee12542a8ebe49a0c6dfc8e947b8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
