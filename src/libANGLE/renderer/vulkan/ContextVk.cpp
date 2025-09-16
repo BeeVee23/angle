@@ -2611,6 +2611,9 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::ComponentTypeMask vertexAttributesTypeMask =
         vertexArrayVk->getCurrentVertexAttributesTypeMask();
     const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
+    const gl::AttribArray<VkDeviceSize> &bufferSizes = vertexArrayVk->getCurrentArrayBufferSizes();
+    const gl::AttributesMask &activeAttribLocations =
+        executable->getNonBuiltinAttribLocationsMask();
 
     if (ANGLE_LIKELY(vertexAttributesTypeMask == programAttribsTypeMask))
     {
@@ -2633,8 +2636,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
         memcpy(attributeDescs.data(), vertexArrayVk->getVertexInputAttribDesc().data(),
                maxAttrib * sizeof(VkVertexInputAttributeDescription2EXT));
 
-        const gl::AttributesMask &activeAttribLocations =
-            executable->getNonBuiltinAttribLocationsMask();
         for (size_t attribIndex : activeAttribLocations)
         {
             const gl::ComponentType attribType =
@@ -2678,11 +2679,35 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
                                                  attributeDescs.data());
     }
 
+    // TODO: Test
+    gl::AttribArray<VkDeviceSize> strides = {};
+    for (size_t attribIndex : activeAttribLocations)
+    {
+        const gl::ComponentType attribType =
+            gl::GetComponentTypeMask(vertexAttributesTypeMask, attribIndex);
+        const gl::ComponentType programAttribType =
+            gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
+
+        const bool mismatchingType =
+            attribType != programAttribType && (programAttribType == gl::ComponentType::Float ||
+                                                attribType == gl::ComponentType::Float);
+        strides[attribIndex] =
+            mismatchingType ? 0 : vertexArrayVk->getCurrentArrayBufferStride(attribIndex);
+    }
+
     if (maxAttrib > 0)
     {
-
-        mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
-                                                    bufferOffsets.data());
+        if (getFeatures().supportsExtendedDynamicState.enabled)
+        {
+            mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
+                                                         bufferOffsets.data(), bufferSizes.data(),
+                                                         strides.data());
+        }
+        else
+        {
+            mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
+                                                        bufferOffsets.data());
+        }
     }
     // Mark all active vertex buffers as accessed.
     mRenderPassCommands->buffersVertexAttribRead(this, vertexArrayVk->getCurrentArrayBuffers(),
