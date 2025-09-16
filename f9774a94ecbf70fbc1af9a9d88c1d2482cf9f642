@@ -33,6 +33,24 @@
       "message": "LGTM!\n\nDo we want to implement this in a separate CL? There\u0027s already a disabled test for it that we can piggy-back on called `ColorAttachment0Workaround`.",
       "revId": "f9774a94ecbf70fbc1af9a9d88c1d2482cf9f642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261fc621_08d5daf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-09-16T22:15:25Z",
+      "side": 1,
+      "message": "Yes, I\u0027d like to implement the validation in a follow-on so that any bugs in it (and potential reverts) don\u0027t remove the spec language.",
+      "parentUuid": "8816b3e3_02e71e9c",
+      "revId": "f9774a94ecbf70fbc1af9a9d88c1d2482cf9f642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
