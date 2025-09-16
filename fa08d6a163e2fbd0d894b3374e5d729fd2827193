@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912abda6_dd0f014a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-16T02:32:13Z",
+      "side": 1,
+      "message": "Looks like the traces tests are failing with:\n```\nstdout:\n../../src/tests/capture_replay_tests/traces0/AttributeLayoutBufferIndexed_Test_ES2_Vulkan_SwiftShader_0001.cpp:3908:1: error: expected \u0027}\u0027\n 3908 | \n      | ^\n../../src/tests/capture_replay_tests/traces0/AttributeLayoutBufferIndexed_Test_ES2_Vulkan_SwiftShader_0001.cpp:3906:1: note: to match this \u0027{\u0027\n 3906 | {\n      | ^\n1 error generated.\n\n```\nLooking at the output, I see:\n```\n// Public Functions\n    \nvoid SetupReplay(void)\n{   \n    InitReplay();\n```\nYou can repro with:\n```\ncd out/CaptureReplayTests\n\nvpython3 ../../src/tests/capture_replay_tests.py --gtest_filter\u003dAttributeLayoutBufferIndexed.Test/ES2_Vulkan_SwiftShader --keep-temp-files --show-capture-stdout --show-replay-stdout\n```",
+      "revId": "fa08d6a163e2fbd0d894b3374e5d729fd2827193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8653d8fd_4eecd392",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9007,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-16T02:32:13Z",
+      "side": 1,
+      "message": "Will `.str();` work?",
+      "range": {
+        "startLine": 9007,
+        "startChar": 43,
+        "endLine": 9007,
+        "endChar": 48
+      },
+      "revId": "fa08d6a163e2fbd0d894b3374e5d729fd2827193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
