@@ -87,6 +87,30 @@
       },
       "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d871e39d_4a1960eb",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-09-16T22:02:52Z",
+      "side": 1,
+      "message": "\u003e However, I suggest putting that last equation in the comment, but implement it with something even simpler:\n\nWas going to say leave a comment on the original math :) -- ow i know i will pull my hair 6 months down the line.",
+      "parentUuid": "4196f5d6_1e9e8d33",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 89
+      },
+      "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
