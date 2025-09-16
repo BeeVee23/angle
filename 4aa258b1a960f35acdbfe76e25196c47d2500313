@@ -16,6 +16,24 @@
       "message": "Could I ask someone to re-run the `linux-test` bot? It appears to have crashed.",
       "revId": "4aa258b1a960f35acdbfe76e25196c47d2500313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649e6fd5_a5919c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T21:09:57Z",
+      "side": 1,
+      "message": "I landed your change. We\u0027re experiencing some flakiness with the Linux / Nvidia bots these days. The WebGPU tests are also flaky as it\u0027s in early development.",
+      "parentUuid": "d4723240_2f123fa3",
+      "revId": "4aa258b1a960f35acdbfe76e25196c47d2500313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
