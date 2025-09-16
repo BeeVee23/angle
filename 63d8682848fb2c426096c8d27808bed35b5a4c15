@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1df6ed_1512ff00",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:43:48Z",
+      "side": 1,
+      "message": "What if `slicePitch !\u003d 0`? If that\u0027s not expected, please ASSERT that either both `rowPitch` and `slowPitch` are 0, are neither are.",
+      "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
