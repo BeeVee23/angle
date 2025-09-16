@@ -34,6 +34,24 @@
       "parentUuid": "2d53b20f_0668d900",
       "revId": "427110de16e33e91e1ed703cf9e4fb4adbc35170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5686a4b4_d00a5d13",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-16T21:37:25Z",
+      "side": 1,
+      "message": "VK semaphores will be better (long-term), but we\u0027ll circle back to that soon.",
+      "parentUuid": "9e5c716a_3962afe7",
+      "revId": "427110de16e33e91e1ed703cf9e4fb4adbc35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
