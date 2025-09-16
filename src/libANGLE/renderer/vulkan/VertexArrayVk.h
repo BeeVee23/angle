@@ -105,6 +105,11 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBufferOffsets;
     }
 
+    const gl::AttribArray<VkDeviceSize> &getCurrentArrayBufferSizes() const
+    {
+        return mCurrentArrayBufferSizes;
+    }
+
     GLuint getCurrentArrayBufferRelativeOffset(size_t attribIndex) const
     {
         return mVertexInputAttribDesc[attribIndex].offset;
@@ -129,8 +134,6 @@ class VertexArrayVk : public VertexArrayImpl
     {
         return mVertexInputBindingDesc[attribIndex].divisor;
     }
-
-    VkDeviceSize getCurrentArrayBufferSize(size_t attribIndex) const;
 
     // Update mCurrentElementArrayBuffer based on the vertex array state
     void updateCurrentElementArrayBuffer();
@@ -199,6 +202,7 @@ class VertexArrayVk : public VertexArrayImpl
 
     gl::AttribArray<VkBuffer> mCurrentArrayBufferHandles;
     gl::AttribArray<VkDeviceSize> mCurrentArrayBufferOffsets;
+    gl::AttribArray<VkDeviceSize> mCurrentArrayBufferSizes;
     gl::AttribArray<vk::BufferHelper *> mCurrentArrayBuffers;
     // Tracks BufferSerial of mCurrentArrayBuffers since they are always valid to access.
     gl::AttribArray<vk::BufferSerial> mCurrentArrayBufferSerial;
