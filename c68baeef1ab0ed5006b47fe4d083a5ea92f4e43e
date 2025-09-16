@@ -22,6 +22,30 @@
       },
       "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91a90fc_da283d74",
+        "filename": "src/tests/deqp_support/deqp_gles3_test_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-09-16T15:52:26Z",
+      "side": 1,
+      "message": "The first observed sporadic timeout of \"matrix_to_matrix\" was [this](https://ci.chromium.org/ui/p/angle/builders/try/linux-test/30597/overview), around 2025-09-11 19:30.\n\nI will include all cases in the list.",
+      "parentUuid": "54ec29b5_d2a099df",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 126
+      },
+      "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
