@@ -936,6 +936,23 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
         ANGLE_TRY(syncDirtyDisabledAttrib(contextVk, attribs[attribIndex], attribIndex));
     }
 
+    if (ANGLE_UNLIKELY(mDivisorExceedMaxSupportedValueBindingMask.any()))
+    {
+        gl::AttributesMask divisorExceedMaxSupportedValueAttribMask;
+        for (size_t bindingIndex : mDivisorExceedMaxSupportedValueBindingMask)
+        {
+            divisorExceedMaxSupportedValueAttribMask |=
+                bindings[bindingIndex].getBoundAttributesMask();
+        }
+        // Set divisor to 1 for attribs with emulated divisor, since we always go down the stream
+        // code path
+        for (size_t attribIndex : divisorExceedMaxSupportedValueAttribMask)
+        {
+            ASSERT(mStreamingVertexAttribsMask.test(attribIndex));
+            mVertexInputBindingDesc[attribIndex].divisor = 1;
+        }
+    }
+
     ANGLE_TRY(contextVk->onVertexArrayChange(enabledAttribDirtyBits));
 
     attribBits->fill(gl::VertexArray::DirtyAttribBits());
