@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d53b20f_0668d900",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-16T13:41:54Z",
+      "side": 1,
+      "message": "This is technically not true when different EGL priorities are involved. Does CL have a concept of priorities?",
+      "revId": "427110de16e33e91e1ed703cf9e4fb4adbc35170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
