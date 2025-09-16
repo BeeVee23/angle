@@ -7415,7 +7415,7 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
         const bool isNewAccessShaderReadOnly       = IsShaderReadOnlyAccess(newAccess);
 
         if (transitionFrom.layout == transitionTo.layout && isNewAccessShaderReadOnly &&
-            mBarrierQueueSerial == queueSerial && !hasQueueChange)
+            !hasQueueChange)
         {
             // If we are switching between different shader stage reads of the same render pass,
             // then there is no actual layout change or access type change. We only need a barrier
@@ -7510,12 +7510,6 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                     barrierType = BarrierType::Pipeline;
                     srcStageMask |= mCurrentShaderReadStageMask;
                 }
-                mCurrentShaderReadStageMask  = 0;
-                mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
-                if (mLastNonShaderReadOnlyEvent.valid())
-                {
-                    mLastNonShaderReadOnlyEvent.release(context);
-                }
             }
 
             // If we are transition into shaderRead layout, remember the last non-shaderRead layout
@@ -7526,6 +7520,10 @@ void ImageHelper::updateLayoutAndBarrier(Context *context,
                 mLastNonShaderReadOnlyEvent.release(context);
                 mLastNonShaderReadOnlyAccess = mCurrentAccess;
                 mCurrentShaderReadStageMask  = dstStageMask;
+                if (mLastNonShaderReadOnlyEvent.valid())
+                {
+                    mLastNonShaderReadOnlyEvent.release(context);
+                }
             }
 
             if (barrierType == BarrierType::Event)
