@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81865e84_ebe699b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ad599e_df66aca4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3147453b_87203fe1",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac5dfbb_c87f9739",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "807aa0d7_498e5e06",
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e5ac59b_40151a44",
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faef6569_4d35375f",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "It is.  The previous code also checked for `VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT` without checking `ahbUsage` (line 216 in Base) and I didn\u0027t want to change that behavior.",
+      "parentUuid": "4e5ac59b_40151a44",
+      "range": {
+        "startLine": 165,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 93
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d7cfa6_97bd9d1d",
@@ -112,6 +178,30 @@
       "writtenOn": "2025-09-16T15:46:34Z",
       "side": 1,
       "message": "comments usually go above the code and it would be helpful to link / quote the spec",
+      "range": {
+        "startLine": 241,
+        "startChar": 56,
+        "endLine": 241,
+        "endChar": 90
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2d3e94_430e4464",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d7cfa6_97bd9d1d",
       "range": {
         "startLine": 241,
         "startChar": 56,
@@ -193,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e9b2e8_c789a1fc",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a169e7d1_815dee44",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 253,
+        "endChar": 11
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e7aedb1_31fc6e38",
@@ -240,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddb4adb_715b25f7",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6da795a_923af15d",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 29
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72655a14_782a1444",
@@ -253,6 +391,30 @@
       "writtenOn": "2025-09-16T15:46:34Z",
       "side": 1,
       "message": "the rest of the method assumes `isExternal \u003d\u003d true` means -\n\n1. we are dealing with an AHB that needs to be treated as an \"external format\" image (see comment on line 539) but the proposed change will change that assumption\n2. it is used as a proxy to mean format is a YUV format, see line 468\n3. also, check assumptions about this in `AhbDescUsageToVkImageUsage`",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784559cd_c3f84b03",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-16T19:36:19Z",
+      "side": 1,
+      "message": "1. \n\nThe comment says \"External format means that we are working with  VK_FORMAT_UNDEFINED\" (which means that providing `VK_FORMAT_UNDEFINED` gets the capabilities desired).  \n\nThis is exactly what the spec intends:\n\n\u003e The formatFeatures member only indicates the features available when using an external-format image created from the Android hardware buffer. Images from Android hardware buffers with a format other than `VK_FORMAT_UNDEFINED` are subject to the format capabilities obtained from vkGetPhysicalDeviceFormatProperties2\n\nExternal-format images are precisely those where `VK_FORMAT_UNDEFINED` is specified.\n\nThe comment is right above code that either (if `isExternal` is true) sets the capabilities based on the features of the renderer and ignores the format, or (if `isExternal` is false) chckes what the renderer says about the format (presumably using `vkGetPhysicalDeviceFormatProperties2` down the line), which makes sense if the format is going to be specified.",
+      "parentUuid": "72655a14_782a1444",
       "range": {
         "startLine": 337,
         "startChar": 15,
