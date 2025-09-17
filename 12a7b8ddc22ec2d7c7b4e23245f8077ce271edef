@@ -543,6 +543,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9efc205_e4b3ea19",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-17T16:35:23Z",
+      "side": 1,
+      "message": "My understanding is that format maybe one of VK_FORMAT_***, or VK_FORMAT_UNDEFINED, (since the use of \"maybe\" in the spec language). When format is VK_FORMAT_UNDEFINED, then AHB can only be used with an external format. It did not say if format is not VK_FORMAT_UNDEFINED, and external format is not 0, what you should do, that is the exact situation Sean has. I don\u0027t know if it is possible to have sean return VK_FORMAT_UNDEFINED here, but from the spec, what they have done is not wrong, which means ANGLE has to make a decision which format to use. The chnage Sean did here is based on feature bits and pick the externalFormat if externalFormat has more feature bits seems reasonable to me. We could add an isYUV check in the condition to restrict externalFormat use to YUV to ease concern.",
+      "parentUuid": "79acf744_21130784",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
