@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f2f52d_228368e0",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-17T16:23:17Z",
+      "side": 1,
+      "message": "you can use `mCurrentEnabledAttributesMask` for one less indirection.",
+      "range": {
+        "startLine": 1540,
+        "startChar": 9,
+        "endLine": 1540,
+        "endChar": 42
+      },
+      "revId": "f5bc2c09b6fd7009aa04b577e71d768a0566965e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
