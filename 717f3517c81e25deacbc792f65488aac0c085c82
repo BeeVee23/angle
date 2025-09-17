@@ -16,6 +16,23 @@
       "message": "FYI @m.maiya@samsung.com",
       "revId": "717f3517c81e25deacbc792f65488aac0c085c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e30e3c_538a35e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-09-17T20:00:16Z",
+      "side": 1,
+      "message": "Why didn\u0027t you use Gerrit for the revert?\nIt keeps track of the related CLs, formats the commit message nicely, CCs everyone involved, adds the original bug, etc.",
+      "revId": "717f3517c81e25deacbc792f65488aac0c085c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
