@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6f0b86_3da92256",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-17T23:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5671aa6b_a5bbd463",
+      "revId": "4dadf3127692d8f71f09ce664140a2183d4f996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cdfd23e_398ada66",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-17T23:08:03Z",
       "side": 1,
       "message": "it is not limited to trace apps, can you reword this to -\n```\nDisable framebuffer fetch extensions for Samsung\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "4dadf3127692d8f71f09ce664140a2183d4f996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff47a56_5805f7b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-17T23:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cdfd23e_398ada66",
       "range": {
         "startLine": 9,
         "startChar": 0,
