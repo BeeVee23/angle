@@ -38,7 +38,7 @@ class VarField
 
     ANGLE_INLINE bool operator==(const VarField &other) const
     {
-        return mVariable == other.mVariable && mField == other.mField;
+        return mVariable->uniqueId() == other.mVariable->uniqueId() && mField == other.mField;
     }
 
   private:
