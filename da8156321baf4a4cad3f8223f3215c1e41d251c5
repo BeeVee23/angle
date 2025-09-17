@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f7164b5_a22ac666",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-17T00:52:51Z",
+      "side": 1,
+      "message": "I mean, \"you guarantee non-null\".  Sorry about that.",
+      "parentUuid": "de8ce9cd_5690a701",
+      "revId": "da8156321baf4a4cad3f8223f3215c1e41d251c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "758e9377_9fef3625",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 3
