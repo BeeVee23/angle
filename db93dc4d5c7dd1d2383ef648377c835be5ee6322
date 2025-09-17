@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38539ebf_97bc7671",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T19:59:19Z",
+      "side": 1,
+      "message": "Do we want to sleep here so the thread has a chance to dump its stack trace?",
+      "revId": "db93dc4d5c7dd1d2383ef648377c835be5ee6322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
