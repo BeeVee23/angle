@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a951568_91efbeb5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2696,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T14:00:59Z",
+      "side": 1,
+      "message": "@abdolrashidi@google.com, is it not enough to set `pStrides` to nullptr in this case? Because `vkCmdSetVertexInputEXT` has already set the stride.",
+      "parentUuid": "be7bf751_b6b5d39c",
+      "range": {
+        "startLine": 2696,
+        "startChar": 42,
+        "endLine": 2696,
+        "endChar": 59
+      },
+      "revId": "8a5711b17d2b08dd9ea65d24f006e0b150403728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cfe3173_c3f30180",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 9
