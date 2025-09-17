@@ -16,6 +16,24 @@
       "message": "Please use `angle_end2end_tests_expectations.txt` for suppressions.",
       "revId": "cc09dc68241cd2d1dd522fadbd58ea8da92027b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419b3342_5488dc32",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-09-17T07:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588b7ada_e89c51ff",
+      "revId": "cc09dc68241cd2d1dd522fadbd58ea8da92027b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
