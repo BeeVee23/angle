@@ -519,6 +519,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79acf744_21130784",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-17T12:23:13Z",
+      "side": 1,
+      "message": "\u003e has no control over the format field passed in the VkImageCreateInfo struct\n\nyes but angle only reuses the data provided by the vulkan driver in this struct `VkAndroidHardwareBufferFormatPropertiesANDROID` after call to `vkGetAndroidHardwareBufferPropertiesANDROID`. Vulkan driver can set `format` and `externalFormat` to any value it wants\n\nthe key issue i believe is this -\n```\nIf the Android hardware buffer has one of the formats listed in the Format\nEquivalence table, then format must have the equivalent Vulkan format listed in\nthe table. Otherwise, format may be VK_FORMAT_UNDEFINED, indicating the Android\nhardware buffer can only be used with an external format.\n```\nmy interpretation of this spec is that if the AHB format is not in the \"Format Equivalence table\" (which means ALL YUV formats are by definition outside of this table) then we **need to ignore** any passed in vulkan format and only deal with `externalFormat`",
+      "parentUuid": "d4ae188b_6e2075ba",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
