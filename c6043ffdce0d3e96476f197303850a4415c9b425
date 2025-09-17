@@ -189,6 +189,30 @@
       },
       "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd73d18_f382ae9e",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-17T00:00:42Z",
+      "side": 1,
+      "message": "I tried using the new `getCurrentArrayBufferSize()` similar to the definition suggested above. It seems that `bufferGL` is a null pointer sometimes. I updated the function to use the size of `mCurrentArrayBuffers`, but some errors still occur.",
+      "parentUuid": "65df096b_94a3f186",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
