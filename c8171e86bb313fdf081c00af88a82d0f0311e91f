@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01d47053_93e4160e",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T15:19:52Z",
+      "side": 1,
+      "message": "If this condition is false, then we\u0027ve decided that the update _must_ be staged. The updates shouldn\u0027t be flushed then, no?",
+      "parentUuid": "ff55f392_a93b082f",
+      "range": {
+        "startLine": 1112,
+        "startChar": 4,
+        "endLine": 1113,
+        "endChar": 94
+      },
+      "revId": "c8171e86bb313fdf081c00af88a82d0f0311e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a40a2ce_2b8262b7",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
