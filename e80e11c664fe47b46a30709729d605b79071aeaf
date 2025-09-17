@@ -16,6 +16,29 @@
       "message": "This unforch needs a re-review as I\u0027m adding a helper to mathutil.h for a CheckedRoundUpPow2.",
       "revId": "e80e11c664fe47b46a30709729d605b79071aeaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014657ca_f7a79e2a",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-17T21:30:53Z",
+      "side": 1,
+      "message": "This can still overflow before being casted to a CheckedNumeric. Same above",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 423,
+        "endChar": 71
+      },
+      "revId": "e80e11c664fe47b46a30709729d605b79071aeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
