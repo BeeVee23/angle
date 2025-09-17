@@ -111,6 +111,30 @@
       },
       "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1d702d_c7fc5e9b",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T14:04:05Z",
+      "side": 1,
+      "message": "As you wish, though I find the original math harder to understand, lol, than this alone:\n\n```\nResult \u003d S*(Oz+0) + R*(Oy+0) + Ox*E  // This is the beggining of the first slice\n       + S*(D-1)                     // This is the beginning of the last slice\n       + R*(H-1)                     // This is the beginning of the last row of the last slice\n       + W*E                         // This is the end of the last row of the last slice\n```\n\nAnyway, LGTM",
+      "parentUuid": "d871e39d_4a1960eb",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 89
+      },
+      "revId": "c6a761d8a26d9e79c4720bbaa23c53f6109c5ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
