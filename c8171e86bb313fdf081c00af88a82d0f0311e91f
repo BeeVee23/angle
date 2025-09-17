@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "450a2d2a_c8c99db5",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-17T12:00:04Z",
+      "side": 1,
+      "message": "I think this question can be interpreted as asking, \"do we also use immutable texture when the if-check is false?\" If so, yes we do.\nThe issue case I reported comes into this if-check, but technically, there will be immutable textures when if-check is false. \n\nI would prefer `mustFlush` is not considered to activate the feature though.",
+      "parentUuid": "215f3bce_eb75b325",
+      "range": {
+        "startLine": 1112,
+        "startChar": 4,
+        "endLine": 1113,
+        "endChar": 94
+      },
+      "revId": "c8171e86bb313fdf081c00af88a82d0f0311e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a40a2ce_2b8262b7",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2025-09-16T22:25:34Z",
       "side": 1,
       "message": "comment needs an update",
+      "revId": "c8171e86bb313fdf081c00af88a82d0f0311e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a64392_39fee3f5",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-17T12:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a40a2ce_2b8262b7",
       "revId": "c8171e86bb313fdf081c00af88a82d0f0311e91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
