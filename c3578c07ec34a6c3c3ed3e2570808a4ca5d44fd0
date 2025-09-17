@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "661f5be3_bb5654e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-17T16:22:32Z",
+      "side": 1,
+      "message": "I was waiting on the test before reviewing again.",
+      "parentUuid": "b22403f2_da7523fa",
+      "revId": "c3578c07ec34a6c3c3ed3e2570808a4ca5d44fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe43a43c_5ad8ab7c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -132,6 +150,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "568f3780_0a25eb36",
+      "range": {
+        "startLine": 2903,
+        "startChar": 0,
+        "endLine": 2903,
+        "endChar": 74
+      },
+      "revId": "c3578c07ec34a6c3c3ed3e2570808a4ca5d44fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3bb881_5624d045",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-17T16:22:32Z",
+      "side": 1,
+      "message": "Yes, thanks for the explanation, it does make more sense.",
+      "parentUuid": "fda0f974_8ccae7b5",
       "range": {
         "startLine": 2903,
         "startChar": 0,
