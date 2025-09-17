@@ -495,6 +495,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ae188b_6e2075ba",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-17T00:22:50Z",
+      "side": 1,
+      "message": "\u003e some vendors dont set vkFormat to VK_FORMAT_UNDEFINED even for \"External-format images\", just wondering if your change was a \"fix\" to that issue?\n\nWhen I think of a \"vendor\" I think of a GPU vendor, who (by virtue of writing the Vulkan driver) has no control over the `format` field passed in the `VkImageCreateInfo` struct.  My understanding of the language about capabilities is that anything other than `VK_FORMAT_UNDEFINED` means the image is not an \"external-format image,\" even if an `VkExternalFormatANDROID` is provided, and the vendor would be constrained to provide the same capabilities as reported by `vkGetPhysicalDeviceFormatProperties2()` in that case.  I am aiming to fix ANGLE\u0027s behavior on top of a compliant driver.",
+      "parentUuid": "26063f65_194076f0",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de8ce9cd_5690a701",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-17T00:22:50Z",
+      "side": 1,
+      "message": "This seems a little odd... the whole benefit of references here is you guarantee non-constness.\n\nThe Google C++ coding style states (under [Inputs and Outputs](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs)):\n\n\u003e non-optional output and input/output parameters should usually be references (which cannot be null).\n\nThese parameters are not optional, so according to the style guide a reference would have been appropriate, as I wrote originally.  Does Chromium override this guidance?",
+      "parentUuid": "0e53a161_58a6ca5c",
+      "revId": "da8156321baf4a4cad3f8223f3215c1e41d251c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "758e9377_9fef3625",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2025-09-16T21:47:26Z",
       "side": 1,
       "message": "nit - angle doesn\u0027t use `/* */` comment style, it is `//` style. example - see comment block in `AhbDescUsageToVkImageTiling`",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 6
+      },
+      "revId": "da8156321baf4a4cad3f8223f3215c1e41d251c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af9ab6f_384cdb66",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-17T00:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758e9377_9fef3625",
       "range": {
         "startLine": 242,
         "startChar": 4,
