@@ -1733,7 +1733,7 @@ int TestSuite::run()
         // Only start the watchdog if the debugger is not attached and we're a child process.
         if (!angle::IsDebuggerAttached() && mBatchId != -1)
         {
-            startWatchdog();
+            startWatchdog(pthread_self());
         }
 
         int retVal = RUN_ALL_TESTS();
@@ -1915,9 +1915,9 @@ int TestSuite::printFailuresAndReturnCount() const
     return static_cast<int>(failures.size());
 }
 
-void TestSuite::startWatchdog()
+void TestSuite::startWatchdog(pthread_t parentThreadId)
 {
-    auto watchdogMain = [this]() {
+    auto watchdogMain = [this, parentThreadId]() {
         do
         {
             {
@@ -1925,6 +1925,7 @@ void TestSuite::startWatchdog()
                 if (mTestResults.currentTestTimer.getElapsedWallClockTime() >
                     mTestResults.currentTestTimeout)
                 {
+                    pthread_kill(parentThreadId, SIGABRT);
                     break;
                 }
 

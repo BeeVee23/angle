@@ -148,7 +148,7 @@ static void Handler(int sig)
 #    elif defined(ANGLE_PLATFORM_POSIX)
 
 // Can control this at a higher level if required.
-#        define ANGLE_HAS_ADDR2LINE
+// #        define ANGLE_HAS_ADDR2LINE
 
 #        if defined(ANGLE_HAS_ADDR2LINE)
 namespace
@@ -497,7 +497,7 @@ std::string RemoveOverlappingPath(const std::string &resolvedModule)
 
 void PrintStackBacktrace()
 {
-    printf("Backtrace:\n");
+    fprintf(stderr, "Backtrace:\n");
 
     void *stack[64];
     const int count = backtrace(stack, ArraySize(stack));
@@ -641,18 +641,18 @@ void PrintStackBacktrace()
             abi::__cxa_demangle(info.dli_sname, demangled, &len, &ok);
             if (ok == 0)
             {
-                printf("    %s\n", demangled);
+                fprintf(stderr, "    %s\n", demangled);
                 continue;
             }
         }
-        printf("    %s\n", symbols[i]);
+        fprintf(stderr, "    %s\n", symbols[i]);
     }
 #        endif  // defined(ANGLE_HAS_ADDR2LINE)
 }
 
 static void Handler(int sig)
 {
-    printf("\nSignal %d [%s]:\n", sig, strsignal(sig));
+    fprintf(stderr, "\nSignal %d [%s]:\n", sig, strsignal(sig));
 
     if (gCrashHandlerCallback)
     {

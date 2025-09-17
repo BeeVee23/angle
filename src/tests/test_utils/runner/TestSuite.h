@@ -191,7 +191,7 @@ class TestSuite
     bool launchChildTestProcess(uint32_t batchId, const std::vector<TestIdentifier> &testsInBatch);
     bool finishProcess(ProcessInfo *processInfo);
     int printFailuresAndReturnCount() const;
-    void startWatchdog();
+    void startWatchdog(pthread_t parentThreadId);
     void dumpTestExpectationsErrorMessages();
     int getSlowTestTimeout() const;
     void writeOutputFiles(bool interrupted);
