@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecc04948_197b0926",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-17T00:06:03Z",
+      "side": 1,
+      "message": "first glance is `UNREACHABLE` to me...\n\nCC @g.tammana@samsung.com",
+      "parentUuid": "4701da37_a3a42346",
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c083441c_54fc26e1",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-16T13:49:19Z",
       "side": 1,
       "message": "nit: `static_cast` per our style",
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a587e4d1_ab721585",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-17T00:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c083441c_54fc26e1",
       "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2025-09-16T13:49:19Z",
       "side": 1,
       "message": "```suggestion\n    return copyImageToFromBuffer(*srcImage, transferBufferHandleVk.getBuffer(), copyRegion,\n                                    direction);\n```",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 35
+      },
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76fe2b5_441a3375",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-17T00:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c00e84_0bd20bb4",
       "range": {
         "startLine": 883,
         "startChar": 0,
