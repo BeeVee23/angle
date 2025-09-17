@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98940e76_66e05d73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T14:57:53Z",
+      "side": 1,
+      "message": "LGTM in general, though it looks like there\u0027s a bug in the format-mismatch case",
+      "revId": "3f59a6b44817cd677077999e32be7c7a14eb63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1751dbd_ae8ebc4d",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T14:57:53Z",
+      "side": 1,
+      "message": "If not reported on github, please do.",
+      "revId": "3f59a6b44817cd677077999e32be7c7a14eb63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6622d4f9_d8f1415e",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T14:57:53Z",
+      "side": 1,
+      "message": "No need to cache this, `setVertexInputBindingDescDivisor` has access to renderer.",
+      "revId": "3f59a6b44817cd677077999e32be7c7a14eb63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
