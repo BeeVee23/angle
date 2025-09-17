@@ -52,6 +52,15 @@ void main (void)
     o_color = u_color;
 })";
 
+static constexpr char k310NoFetch1AttachmentInLocation1FS[] = R"(#version 310 es
+layout(location = 1) out highp vec4 o_color;
+
+uniform highp vec4 u_color;
+void main (void)
+{
+    o_color = u_color;
+})";
+
 // Shared Coherent Fragment Shaders for the tests below
 //
 // Coherent version of a 1.0 GLSL fragment shader that uses gl_LastFragData
@@ -74,6 +83,17 @@ uniform highp vec4 u_color;
 void main (void)
 {
     o_color += u_color;
+})";
+
+// Coherent version of a 3.1 GLSL fragment shader that writes to 1 attachment at location 1
+static constexpr char k310Coherent1AttachmentLocation1FS[] = R"(#version 310 es
+#extension GL_EXT_shader_framebuffer_fetch : require
+layout(location = 1) inout highp vec4 o_color1;
+uniform highp vec4 u_color;
+
+void main (void)
+{
+    o_color1 += u_color;
 })";
 
 // Coherent version of a 3.1 GLSL fragment shader that writes the output to a storage buffer.
@@ -723,7 +743,9 @@ class FramebufferFetchES31 : public ANGLETest<>
     {
         GLSL100,
         GLSL310_NO_FETCH_1ATTACHMENT,
+        GLSL310_NO_FETCH_1ATTACHMENT_LOCATION_1,
         GLSL310_1ATTACHMENT,
+        GLSL310_1ATTACHMENT_LOCATION_1,
         GLSL310_1ATTACHMENT_WITH_STORAGE_BUFFER,
         GLSL100_4ATTACHMENT,
         GLSL100_COMPLEX,
@@ -784,8 +806,12 @@ class FramebufferFetchES31 : public ANGLETest<>
                     return k100CoherentFS;
                 case GLSL310_NO_FETCH_1ATTACHMENT:
                     return k310NoFetch1AttachmentFS;
+                case GLSL310_NO_FETCH_1ATTACHMENT_LOCATION_1:
+                    return k310NoFetch1AttachmentInLocation1FS;
                 case GLSL310_1ATTACHMENT:
                     return k310Coherent1AttachmentFS;
+                case GLSL310_1ATTACHMENT_LOCATION_1:
+                    return k310Coherent1AttachmentLocation1FS;
                 case GLSL310_1ATTACHMENT_WITH_STORAGE_BUFFER:
                     return k310CoherentStorageBuffer;
                 case GLSL100_4ATTACHMENT:
@@ -6793,6 +6819,96 @@ void main (void)
     drawQuad(program, "position", 0);
     EXPECT_PIXEL_RECT_EQ(0, 0, 8, getWindowHeight(), GLColor::blue);
     EXPECT_PIXEL_RECT_EQ(8, 0, getWindowWidth() - 8, getWindowHeight(), GLColor::magenta);
+}
+
+// http://angleproject:443133082
+// If we have 2 renderpasses.
+// renderpass 1:
+//      - draw1 without framebuffer fetch
+// renderpass 2:
+//      - draw1 with framebuffer fetch (pInputAttachmentIndexInfo->pColorAttachmentInputIndices
+//        passed to vkCmdSetRenderingInputAttachmentIndices() is {1})
+//      - draw2 without framebuffer fetch
+// draw2 in renderpass 2 should be able to reuse the VkPipeline created in draw1 renderpass 1.
+//
+// However, this results in VVL error VUID-vkCmdDrawIndexed-None-09549.
+// Because draw1 in renderpass 2 issues vkCmdSetRenderingInputAttachmentIndices() for the
+// renderpass, which sets pColorAttachmentInputIndices[0] to 1, but the VkPipeline used in draw2 is
+// not created with VkRenderingInputAttachmentIndexInfo and uses the default
+// pColorAttachmentInputIndices[0] == 0. There is a mismatch between renderpass's
+// VkRenderingInputAttachmentIndexInfo.pColorAttachmentInputIndices[0] and the VkPipeline's
+// VkRenderingInputAttachmentIndexInfo.pColorAttachmentInputIndices[0]
+TEST_P(FramebufferFetchES31, DrawFetchDrawNonFetchDrawFetch_reusePipeline)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_shader_framebuffer_fetch"));
+    setWhichExtension(COHERENT);
+
+    // Prepare the shader programs. One without framebuffer fetch. One with framebuffer fetch.
+    GLProgram programNonFetch, programFetch;
+    programNonFetch.makeRaster(k310VS, getFragmentShader(GLSL310_NO_FETCH_1ATTACHMENT_LOCATION_1));
+    programFetch.makeRaster(k310VS, getFragmentShader(GLSL310_1ATTACHMENT_LOCATION_1));
+    ASSERT_GL_NO_ERROR();
+
+    // Prepare a framebuffer with 4 color attachments of different colors.
+    GLFramebuffer framebuffer;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    std::vector<GLColor> fboAttachmentColor(kViewportWidth * kViewportHeight, GLColor::green);
+    GLTexture colorBufferTex;
+    glBindTexture(GL_TEXTURE_2D, colorBufferTex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kViewportWidth, kViewportHeight, 0, GL_RGBA,
+                 GL_UNSIGNED_BYTE, fboAttachmentColor.data());
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, colorBufferTex, 0);
+    const GLenum bufs[] = {GL_NONE, GL_COLOR_ATTACHMENT1};
+    glDrawBuffers(2, bufs);
+    ASSERT_GL_NO_ERROR();
+
+    // RenderPass 1, draw with a program that does not involve framebuffer fetch.
+    glUseProgram(programNonFetch);
+    float color[4]      = {1.0f, 0.0f, 0.0f, 1.0f};
+    GLint colorLocation = glGetUniformLocation(programNonFetch, "u_color");
+    glUniform4fv(colorLocation, 1, color);
+
+    const GLfloat coords[] = {
+        -1.0f, -1.0f, +1.0f, -1.0f, +1.0f, +1.0f, -1.0f, +1.0f,
+    };
+    const GLushort indices[] = {
+        0, 1, 2, 2, 3, 0,
+    };
+    GLBuffer coordinatesBuffer;
+    GLBuffer elementsBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, coordinatesBuffer);
+    glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)sizeof(coords), coords, GL_STATIC_DRAW);
+    GLint positionLocation = glGetAttribLocation(programNonFetch, "a_position");
+    glEnableVertexAttribArray(positionLocation);
+    glVertexAttribPointer(positionLocation, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, elementsBuffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)sizeof(indices), &indices[0], GL_STATIC_DRAW);
+    glViewport(0, 0, kViewportWidth, kViewportHeight);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr);
+    ASSERT_GL_NO_ERROR();
+    glReadBuffer(GL_COLOR_ATTACHMENT1);
+    EXPECT_PIXEL_COLOR_EQ(kViewportWidth / 2, kViewportHeight / 2, GLColor::red);
+    // end renderpass 1
+
+    // Renderpass 2, two draws. 1st draw with framebuffer fetch, 2nd draw without framebuffer fetch
+    // first draw with framebuffer fetch
+    glUseProgram(programFetch);
+    colorLocation = glGetUniformLocation(programFetch, "u_color");
+    glUniform4fv(colorLocation, 1, color);
+    positionLocation = glGetAttribLocation(programFetch, "a_position");
+    glBindBuffer(GL_ARRAY_BUFFER, coordinatesBuffer);
+    glEnableVertexAttribArray(positionLocation);
+    glVertexAttribPointer(positionLocation, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr);
+    // second draw without framebuffer fetch
+    glUseProgram(programNonFetch);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr);
+    glReadBuffer(GL_COLOR_ATTACHMENT1);
+    EXPECT_PIXEL_COLOR_EQ(kViewportWidth / 2, kViewportHeight / 2, GLColor::red);
+    // end renderpass 2
+    ASSERT_GL_NO_ERROR();
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FramebufferFetchES31);

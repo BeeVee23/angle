@@ -193,40 +193,31 @@ VkResult VerifyExtensionsPresent(const vk::ExtensionNameList &haystack,
 // Array of Validation error/warning messages that will be ignored, should include bugID
 constexpr const char *kSkippedMessages[] = {
     // http://anglebug.com/42266825
-    "Undefined-Value-ShaderOutputNotConsumed",
-    "Undefined-Value-ShaderInputNotProduced",
+    "Undefined-Value-ShaderOutputNotConsumed", "Undefined-Value-ShaderInputNotProduced",
     // ANGLE sets gl_Layer when the framebuffer is not layered, but VVL does not see that.  When
     // layered, if gl_Layer is out of bounds, the results are undefined in both GL and Vulkan.
     // http://anglebug.com/372390039
     "Undefined-Layer-Written",
     // http://anglebug.com/42263850
-    "VUID-vkCmdDraw-magFilter-04553",
-    "VUID-vkCmdDrawIndexed-magFilter-04553",
+    "VUID-vkCmdDraw-magFilter-04553", "VUID-vkCmdDrawIndexed-magFilter-04553",
     // http://anglebug.com/42265014
     "vkEnumeratePhysicalDevices: One or more layers modified physical devices",
     // http://anglebug.com/42265797
     "VUID-vkCmdBindVertexBuffers2-pStrides-06209",
     // http://anglebug.com/42266199
-    "VUID-vkDestroySemaphore-semaphore-01137",
-    "VUID-vkDestroySemaphore-semaphore-05149",
+    "VUID-vkDestroySemaphore-semaphore-01137", "VUID-vkDestroySemaphore-semaphore-05149",
     // http://anglebug.com/42266334
-    "VUID-vkCmdDraw-None-06887",
-    "VUID-vkCmdDraw-None-06886",
-    "VUID-vkCmdDrawIndexed-None-06887",
+    "VUID-vkCmdDraw-None-06887", "VUID-vkCmdDraw-None-06886", "VUID-vkCmdDrawIndexed-None-06887",
     // http://anglebug.com/42266819
-    "VUID-vkCmdDraw-None-09000",
-    "VUID-vkCmdDrawIndexed-None-09002",
+    "VUID-vkCmdDraw-None-09000", "VUID-vkCmdDrawIndexed-None-09002",
     // http://anglebug.com/40644894
-    "VUID-VkDescriptorImageInfo-imageView-06711",
-    "VUID-VkDescriptorImageInfo-descriptorType-06713",
+    "VUID-VkDescriptorImageInfo-imageView-06711", "VUID-VkDescriptorImageInfo-descriptorType-06713",
     // http://crbug.com/1412096
     "VUID-VkImageCreateInfo-pNext-00990",
     // http://anglebug.com/42266565
     "VUID-VkGraphicsPipelineCreateInfo-Input-07904",
-    "VUID-VkGraphicsPipelineCreateInfo-Input-07905",
-    "VUID-vkCmdDrawIndexed-None-07835",
-    "VUID-VkGraphicsPipelineCreateInfo-Input-08733",
-    "VUID-vkCmdDraw-Input-08734",
+    "VUID-VkGraphicsPipelineCreateInfo-Input-07905", "VUID-vkCmdDrawIndexed-None-07835",
+    "VUID-VkGraphicsPipelineCreateInfo-Input-08733", "VUID-vkCmdDraw-Input-08734",
     // https://anglebug.com/42266639
     "VUID-VkVertexInputBindingDivisorDescriptionKHR-divisor-01870",
     "VUID-VkVertexInputBindingDivisorDescription-divisor-01870",
@@ -236,20 +227,13 @@ constexpr const char *kSkippedMessages[] = {
     "VUID-vkCmdBlitImage-srcImage-00240",
     // https://anglebug.com/42266678
     // VVL bug: https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/7858
-    "VUID-vkCmdDraw-None-08608",
-    "VUID-vkCmdDrawIndexed-None-08608",
-    "VUID-vkCmdDraw-None-07843",
-    "VUID-vkCmdDrawIndexed-None-07843",
-    "VUID-vkCmdDraw-None-07844",
-    "VUID-vkCmdDrawIndexed-None-07844",
-    "VUID-vkCmdDraw-None-07847",
+    "VUID-vkCmdDraw-None-08608", "VUID-vkCmdDrawIndexed-None-08608", "VUID-vkCmdDraw-None-07843",
+    "VUID-vkCmdDrawIndexed-None-07843", "VUID-vkCmdDraw-None-07844",
+    "VUID-vkCmdDrawIndexed-None-07844", "VUID-vkCmdDraw-None-07847",
     "VUID-vkCmdDrawIndexed-None-07847",
     // Invalid feedback loop caused by the application
-    "VUID-vkCmdDraw-None-09000",
-    "VUID-vkCmdDrawIndexed-None-09000",
-    "VUID-vkCmdDraw-None-09002",
-    "VUID-vkCmdDrawIndexed-None-09002",
-    "VUID-vkCmdDraw-None-09003",
+    "VUID-vkCmdDraw-None-09000", "VUID-vkCmdDrawIndexed-None-09000", "VUID-vkCmdDraw-None-09002",
+    "VUID-vkCmdDrawIndexed-None-09002", "VUID-vkCmdDraw-None-09003",
     "VUID-vkCmdDrawIndexed-None-09003",
     // https://anglebug.com/42266764
     "VUID-VkDescriptorImageInfo-imageView-07796",
@@ -269,14 +253,12 @@ constexpr const char *kSkippedMessages[] = {
     // https://anglebug.com/42266947
     "VUID-VkPipelineVertexInputStateCreateInfo-pNext-pNext",
     // https://issuetracker.google.com/319228278
-    "VUID-vkCmdDrawIndexed-format-07753",
-    "VUID-vkCmdDraw-format-07753",
+    "VUID-vkCmdDrawIndexed-format-07753", "VUID-vkCmdDraw-format-07753",
     "Undefined-Value-ShaderFragmentOutputMismatch",
     // https://anglebug.com/336652255
     "VUID-vkCmdDraw-None-09600",
     // https://issuetracker.google.com/336847261
-    "VUID-VkImageCreateInfo-pNext-02397",
-    "VUID-vkCmdDraw-None-06550",
+    "VUID-VkImageCreateInfo-pNext-02397", "VUID-vkCmdDraw-None-06550",
     // https://anglebug.com/345304850
     "WARNING-Shader-OutputNotConsumed",
     // https://anglebug.com/383311444
@@ -285,6 +267,7 @@ constexpr const char *kSkippedMessages[] = {
     "VUID-vkBindBufferMemory-size-01037",
     // https://anglebug.com/443133082
     "VUID-vkCmdDraw-None-09549",
+    // "VUID-vkCmdDrawIndexed-None-09549",
 };
 
 // Validation messages that should be ignored only when VK_EXT_primitive_topology_list_restart is
