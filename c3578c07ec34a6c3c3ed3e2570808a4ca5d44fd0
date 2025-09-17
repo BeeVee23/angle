@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b22403f2_da7523fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T16:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8097aa9e_0372743e",
+      "revId": "c3578c07ec34a6c3c3ed3e2570808a4ca5d44fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fe43a43c_5ad8ab7c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "The framebuffer is attached to a texture at a given level and layer range. Here, layer 0 for the framebuffer means the first layer the framebuffer sees. That could be any layer in the texture. It\u0027s all very confusing, but hopefully this can make it clearer:\n\n* Texture has 10 layers, from 0 through 9, let\u0027s call them T0, ..., T9\n* The framebuffer is attached at layer 3, and has 2 layers (like with multiview). It sees its own layers as 0 and 1, let\u0027s call the real layers they see with F0 (\u003dT2) and F1 (\u003dT3)\n* A _view_ created on the texture\u0027s image has its own base layer and layer count. Let\u0027s call these V0, .., Vn\n* The shader reads from the image at a layer, let\u0027s call this L.\n\nSo the shader ends up reading from `Ti \u003d V0 + L`. That\u0027s the base layer of the _view_ plus whatever the shader asked for. The spec says it should read from `F0`, so we want `F0 \u003d Ti` \u003d\u003e `F0 \u003d V0 + L` \u003d\u003e `L \u003d F0 - V0`.\n\n* For color, the copy view covers the entire image, so `V0 \u003d 0` and so `L \u003d F0`.\n* For depth/stencil, we could have done the same, but we happened to just use the view used for render pass attachment because why not. That view only sees the layers of the framebuffer, i.e. `V0 \u003d F0`, so `L \u003d 0`.",
       "parentUuid": "b12593a7_e42bfa52",
+      "range": {
+        "startLine": 2903,
+        "startChar": 0,
+        "endLine": 2903,
+        "endChar": 74
+      },
+      "revId": "c3578c07ec34a6c3c3ed3e2570808a4ca5d44fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda0f974_8ccae7b5",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2903,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T16:19:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "568f3780_0a25eb36",
       "range": {
         "startLine": 2903,
         "startChar": 0,
