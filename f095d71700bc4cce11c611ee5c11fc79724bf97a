@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940cabd6_f736b90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-17T16:23:30Z",
+      "side": 1,
+      "message": "+2 to unblock the test in https://chromium-review.googlesource.com/c/angle/angle/+/6944631",
+      "revId": "f095d71700bc4cce11c611ee5c11fc79724bf97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
