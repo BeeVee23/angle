@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff55f392_a93b082f",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-17T12:35:16Z",
+      "side": 1,
+      "message": "\u003e I would prefer mustFlush is not considered to activate the feature though\n\n`updateMustBeFlushed` seems to handling EGLImage sibling usecases but i think there could be apps with textures that are not EGLImage siblings but still hit this corner case\n\nIIRC, originally the reason i put it inside this if-block is because we wanted to be sure that the image is initialized before submitting the texture update. but over time code here got refactored / moved around",
+      "parentUuid": "450a2d2a_c8c99db5",
+      "range": {
+        "startLine": 1112,
+        "startChar": 4,
+        "endLine": 1113,
+        "endChar": 94
+      },
+      "revId": "c8171e86bb313fdf081c00af88a82d0f0311e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a40a2ce_2b8262b7",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8860561a_8220322a",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-17T12:35:16Z",
+      "side": 1,
+      "message": "`resource is an immutable texture and there are multiple active shared contexts`",
+      "range": {
+        "startLine": 1119,
+        "startChar": 63,
+        "endLine": 1119,
+        "endChar": 95
+      },
+      "revId": "8b861ea561bf060725a3887ccb7a6be4566b2ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
