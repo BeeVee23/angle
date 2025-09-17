@@ -452,7 +452,7 @@ constexpr vk::SkippedSyncvalMessage kSkippedSyncvalMessages[] = {
          "VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT(VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT)",
          "prior_access = "
          "VK_PIPELINE_STAGE_2_COPY_BIT(VK_ACCESS_2_TRANSFER_WRITE_BIT)",
-         "command = vkCmdDrawIndexed",
+         "command = vkCmdDraw",
          "prior_command = vkCmdCopyBuffer",
      }},
     // http://anglebug.com/394598470
