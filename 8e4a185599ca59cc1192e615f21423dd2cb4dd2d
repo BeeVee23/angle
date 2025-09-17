@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6517d9fb_d274a0bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T14:38:00Z",
+      "side": 1,
+      "message": "```suggestion\nBug: chromium:415115279\nChange-Id: Ifc9128da700cfd0e0a74e6426eefee9f3fb2aaa0\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "8e4a185599ca59cc1192e615f21423dd2cb4dd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
