@@ -6467,12 +6467,13 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // http://anglebug.com/440941211:
     // Disable the feature on Windows Intel because some shaders using 16-bit floats crash
     // http://crbug.com/443182226:
-    // Temporarily disable the feature because webgl_conformance_vulkan_passthrough_tests are
-    // failing.
+    // Disable the feature on PowerVR due to render artifacts
+    // http://anglebug.com/443302350
+    // http://anglebug.com/443302625
     ANGLE_FEATURE_CONDITION(&mFeatures, convertLowpAndMediumpFloatUniformsTo16Bits,
                             m16BitStorageFeatures.uniformAndStorageBuffer16BitAccess == VK_TRUE &&
                                 mShaderFloat16Int8Features.shaderFloat16 == VK_TRUE &&
-                                !(IsWindows() && isIntel) && false);
+                                !(IsWindows() && isIntel) && !isPowerVR);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsUnifiedImageLayouts,
                             mUnifiedImageLayoutsFeatures.unifiedImageLayouts == VK_TRUE);
