@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd1d8cf1_6fa1c957",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-17T16:52:19Z",
+      "side": 1,
+      "message": "No I meant `mustStage \u003d\u003d true`. What situation exactly do you expect the whole `if` condition to be `false`, but there\u0027s still something to upload here?",
+      "parentUuid": "ccbfbe85_89ca3e7c",
+      "range": {
+        "startLine": 1112,
+        "startChar": 4,
+        "endLine": 1113,
+        "endChar": 94
+      },
+      "revId": "c8171e86bb313fdf081c00af88a82d0f0311e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a40a2ce_2b8262b7",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 2
