@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d5d8b7_a85959d1",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-17T18:44:04Z",
+      "side": 1,
+      "message": "Whoops no we don\u0027t, I initially didn\u0027t pass in the clipped source area and forgot to remove this after I realized I can just pass it in.",
+      "parentUuid": "fd55b675_8f6cc50a",
+      "range": {
+        "startLine": 408,
+        "startChar": 9,
+        "endLine": 408,
+        "endChar": 22
+      },
+      "revId": "a6db6ded2b46cf7b820c3babdd6a92509939e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afbda9cb_f0c6d223",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-12T01:18:36Z",
       "side": 1,
       "message": "Can\u0027t overflow right?",
+      "range": {
+        "startLine": 422,
+        "startChar": 46,
+        "endLine": 422,
+        "endChar": 86
+      },
+      "revId": "a6db6ded2b46cf7b820c3babdd6a92509939e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fbbb05_e1f9ac9b",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-17T18:44:04Z",
+      "side": 1,
+      "message": "Oh actually it might, the source area is clipped to the size of the framebuffer texture but the size of the framebuffer texture and the size of the texture passed into the copy image call can both be set in a shader so I made these checked numerics just to be safe. For copying from a texture to a buffer in a read pixels call this wouldn\u0027t be a huge issue as webgpu would catch that the size of the buffer is too small, but the load functions might not.",
+      "parentUuid": "afbda9cb_f0c6d223",
       "range": {
         "startLine": 422,
         "startChar": 46,
