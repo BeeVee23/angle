@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9faea0_90d1acf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-18T19:17:47Z",
+      "side": 1,
+      "message": "im quite confused by this\n\ni took a look at the comment from @ynovikov@chromium.org in the linked bug -\u003e https://issues.angleproject.org/issues/445240187#comment5 and am not seeing the connection with the patch\n\nthe only suspect i have is a vulkan driver bug related to mutex locks where they end up deadlocking when there are simultaneous reads / writes into the pipeline cache. I have not seen a single timeout / hang on our device and it looks like the failures are confined to linux drivers?",
+      "revId": "56496a0c81f54a830d0845879de0011a98d92141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
