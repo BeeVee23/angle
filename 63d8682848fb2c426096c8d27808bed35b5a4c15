@@ -34,6 +34,24 @@
       "parentUuid": "ea1df6ed_1512ff00",
       "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcac0a0f_0d4bf645",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-09-18T19:11:18Z",
+      "side": 1,
+      "message": "\u003e What if slicePitch !\u003d 0?\n\nThe spec indicates that the buffer is tightly packed if either one of them is zero - \"If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the imageExtent.\" That was the reason for ignoring it.\n\nAsserts sound good 👍🏽\n```\nASSERT(bufferRowLength \u003d\u003d 0 || bufferRowLength \u003e\u003d imageExtent.getWidth());\nASSERT(bufferImageHeight \u003d\u003d 0 || bufferImageHeight \u003e\u003d imageExtent.getHeight());\n```",
+      "parentUuid": "18db4c3a_c05648e6",
+      "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
