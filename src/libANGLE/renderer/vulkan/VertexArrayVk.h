@@ -177,6 +177,11 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentEnabledAttributesMask;
     }
 
+    gl::AttributesMask getFullPipelineUpdateAttribMask() const
+    {
+        return mFullPipelineUpdateAttribMask;
+    }
+
   private:
     gl::AttributesMask mergeClientAttribsRange(
         vk::Renderer *renderer,
@@ -203,10 +208,12 @@ class VertexArrayVk : public VertexArrayImpl
                                          const VertexCopyFunction vertexLoadFunction);
 
     angle::Result syncDirtyEnabledAttrib(ContextVk *contextVk,
-                                         const gl::VertexAttribute &attrib,
+                                         size_t bindingIndex,
                                          const gl::VertexBinding &binding,
+                                         const gl::VertexArray::DirtyBindingBits &dirtyBindingBits,
                                          size_t attribIndex,
-                                         bool bufferOnly);
+                                         const gl::VertexAttribute &attrib,
+                                         const gl::VertexArray::DirtyAttribBits &dirtyAttribBits);
 
     angle::Result syncDirtyDisabledAttrib(ContextVk *contextVk,
                                           const gl::VertexAttribute &attrib,
@@ -258,6 +265,8 @@ class VertexArrayVk : public VertexArrayImpl
     // Track client and/or emulated attribs that we have to stream their buffer contents
     gl::AttributesMask mStreamingVertexAttribsMask;
     gl::AttributesMask mNeedsConversionAttribMask;
+    // Tracks which attribute needs full update
+    gl::AttributesMask mFullPipelineUpdateAttribMask;
 
     gl::ComponentTypeMask mCurrentVertexAttributesTypeMask;
 

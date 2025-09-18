@@ -413,7 +413,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
         mGraphicsDirtyBits |= kIndexAndVertexDirtyBits;
     }
 
-    angle::Result onVertexArrayChange(const gl::AttributesMask dirtyAttribBits);
+    angle::Result onVertexArrayChange(const gl::AttributesMask dirtyAttribBits,
+                                      const gl::AttributesMask fullPipelineUpdateAttribBits);
 
     void invalidateDefaultAttribute(size_t attribIndex);
     void invalidateDefaultAttributes(const gl::AttributesMask &dirtyMask);

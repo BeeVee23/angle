@@ -2128,7 +2128,7 @@ angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *
             ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
         }
 
-        ANGLE_TRY(onVertexArrayChange(attribsMask));
+        ANGLE_TRY(onVertexArrayChange(attribsMask, attribsMask));
     }
 
     mDirtyDefaultAttribsMask.reset();
@@ -5892,7 +5892,13 @@ angle::Result ContextVk::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
             {
                 invalidateDefaultAttributes(context->getActiveDefaultAttribsMask());
-                ANGLE_TRY(onVertexArrayChange(vertexArrayVk->getCurrentEnabledAttributesMask()));
+                // All enabled attributes require pipeline update, except the ones already updated
+                // by VertexArrayVk::syncState.
+                gl::AttributesMask fullPipelineUpdateAttribMask =
+                    vertexArrayVk->getCurrentEnabledAttributesMask();
+                fullPipelineUpdateAttribMask &= ~vertexArrayVk->getFullPipelineUpdateAttribMask();
+                ANGLE_TRY(onVertexArrayChange(vertexArrayVk->getCurrentEnabledAttributesMask(),
+                                              fullPipelineUpdateAttribMask));
                 ANGLE_TRY(onIndexBufferChange(vertexArrayVk->getCurrentElementArrayBuffer()));
                 break;
             }
@@ -9306,16 +9312,19 @@ void ContextVk::resetPerFramePerfCounters()
         .resetDescriptorCacheStats();
 }
 
-angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttribBits)
+angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttribBits,
+                                             const gl::AttributesMask fullPipelineUpdateAttribBits)
 {
     ASSERT(dirtyAttribBits.any());
+    // fullPipelineUpdateAttribBits should be a subset of dirtyAttribBits
+    ASSERT((dirtyAttribBits & fullPipelineUpdateAttribBits) == fullPipelineUpdateAttribBits);
     const VertexArrayVk &vertexArray = *getVertexArray();
 
     if (ANGLE_UNLIKELY(!getFeatures().supportsVertexInputDynamicState.enabled))
     {
         invalidateCurrentGraphicsPipeline();
 
-        for (size_t attribIndex : dirtyAttribBits)
+        for (size_t attribIndex : fullPipelineUpdateAttribBits)
         {
             const GLuint staticStride =
                 mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled

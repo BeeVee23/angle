@@ -348,17 +348,20 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
             0};
     }
 
-    mBindingDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_BINDING_DIVISOR);
-    if (!contextVk->getFeatures().useVertexInputBindingStrideDynamicState.enabled)
+    if (!contextVk->getFeatures().supportsVertexInputDynamicState.enabled)
     {
-        mBindingDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_BINDING_STRIDE);
-    }
+        mBindingDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_BINDING_DIVISOR);
+        if (!contextVk->getFeatures().useVertexInputBindingStrideDynamicState.enabled)
+        {
+            mBindingDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_BINDING_STRIDE);
+        }
 
-    // All but DIRTY_ATTRIB_POINTER_BUFFER requires graphics pipeline update
-    mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_ENABLED);
-    mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_POINTER);
-    mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_FORMAT);
-    mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_BINDING);
+        // All but DIRTY_ATTRIB_POINTER_BUFFER requires graphics pipeline update
+        mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_ENABLED);
+        mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_POINTER);
+        mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_FORMAT);
+        mAttribDirtyBitsRequiresPipelineUpdate.set(gl::VertexArray::DIRTY_ATTRIB_BINDING);
+    }
 }
 
 VertexArrayVk::~VertexArrayVk() {}
@@ -806,7 +809,6 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                                        gl::VertexArray::DirtyBindingBitsArray *bindingBits)
 {
     ASSERT(dirtyBits.any());
-
     ContextVk *contextVk = vk::GetImpl(context);
     vk::Renderer *renderer = contextVk->getRenderer();
     contextVk->getPerfCounters().vertexArraySyncStateCalls++;
@@ -815,32 +817,22 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
     const std::vector<gl::VertexBinding> &bindings  = mState.getVertexBindings();
 
     // Split out dirtyBits into bindingBits and attributeBits
-    gl::BufferBindingMask bufferBindingDirtyBits(
+    const gl::BufferBindingMask bufferBindingDirtyBits(
         static_cast<uint32_t>(dirtyBits.bits() >> gl::VertexArray::DIRTY_BIT_BINDING_0));
-    gl::BufferBindingMask bufferDataDirtyBits(
+    const gl::BufferBindingMask bufferDataDirtyBits(
         static_cast<uint32_t>(dirtyBits.bits() >> gl::VertexArray::DIRTY_BIT_BUFFER_DATA_0));
-    gl::AttributesMask attribDirtyBits(
+    const gl::AttributesMask vertexAttribDirtyBits(
         static_cast<uint32_t>(dirtyBits.bits() >> gl::VertexArray::DIRTY_BIT_ATTRIB_0));
 
-    gl::AttributesMask previousStreamingVertexAttribsMask = mStreamingVertexAttribsMask;
-
-    // Tracks which attribute needs full update
-    gl::AttributesMask fullAttribUpdate;
+    const gl::AttributesMask previousStreamingVertexAttribsMask = mStreamingVertexAttribsMask;
 
     // Fold DIRTY_BIT_BINDING_n into DIRTY_BIT_ATTRIB_n
+    gl::AttributesMask attribDirtyBits = vertexAttribDirtyBits;
     if (bufferBindingDirtyBits.any())
     {
         for (size_t bindingIndex : bufferBindingDirtyBits)
         {
             attribDirtyBits |= bindings[bindingIndex].getBoundAttributesMask();
-
-            gl::VertexArray::DirtyBindingBits dirtyBindingBitsRequirePipelineUpdate =
-                (*bindingBits)[bindingIndex] & mBindingDirtyBitsRequiresPipelineUpdate;
-            if (dirtyBindingBitsRequirePipelineUpdate.any())
-            {
-                fullAttribUpdate |= bindings[bindingIndex].getBoundAttributesMask();
-            }
-
             mDivisorExceedMaxSupportedValueBindingMask.set(
                 bindingIndex,
                 bindings[bindingIndex].getDivisor() > renderer->getMaxVertexAttribDivisor());
@@ -880,24 +872,15 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
     }
     mStreamingVertexAttribsMask &= mState.getEnabledAttributesMask();
 
-    // If we sre switching between streaming and buffer mode, set bufferOnly to false since we
-    // are actually changing the buffer.
-    fullAttribUpdate |= previousStreamingVertexAttribsMask ^ mStreamingVertexAttribsMask;
-
     // Sync all enabled attributes that are dirty
     gl::AttributesMask enabledAttribDirtyBits = attribDirtyBits & mState.getEnabledAttributesMask();
     for (size_t attribIndex : enabledAttribDirtyBits)
     {
-        gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =
-            (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;
-
-        const bool bufferOnly =
-            !fullAttribUpdate[attribIndex] && dirtyAttribBitsRequiresPipelineUpdate.none();
-
+        size_t bindingIndex = attribs[attribIndex].bindingIndex;
         // This will also update mNeedsConversionAttribMask
-        ANGLE_TRY(syncDirtyEnabledAttrib(contextVk, attribs[attribIndex],
-                                         bindings[attribs[attribIndex].bindingIndex], attribIndex,
-                                         bufferOnly));
+        ANGLE_TRY(syncDirtyEnabledAttrib(contextVk, bindingIndex, bindings[bindingIndex],
+                                         (*bindingBits)[bindingIndex], attribIndex,
+                                         attribs[attribIndex], (*attribBits)[attribIndex]));
     }
 
     // Sync all enabled attributes that needs data conversion.
@@ -958,9 +941,40 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
         }
     }
 
+    mFullPipelineUpdateAttribMask.reset();
+    if (!contextVk->getFeatures().supportsVertexInputDynamicState.enabled)
+    {
+        for (size_t bindingIndex : bufferBindingDirtyBits)
+        {
+            gl::VertexArray::DirtyBindingBits dirtyBindingBitsRequirePipelineUpdate =
+                (*bindingBits)[bindingIndex] & mBindingDirtyBitsRequiresPipelineUpdate;
+            if (dirtyBindingBitsRequirePipelineUpdate.any())
+            {
+                mFullPipelineUpdateAttribMask |= bindings[bindingIndex].getBoundAttributesMask();
+            }
+        }
+
+        for (size_t attribIndex : vertexAttribDirtyBits)
+        {
+            gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =
+                (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;
+            if (dirtyAttribBitsRequiresPipelineUpdate.any())
+            {
+                mFullPipelineUpdateAttribMask.set(attribIndex);
+            }
+        }
+
+        mFullPipelineUpdateAttribMask |=
+            previousStreamingVertexAttribsMask ^ mStreamingVertexAttribsMask;
+        mFullPipelineUpdateAttribMask |= mNeedsConversionAttribMask;
+
+        mFullPipelineUpdateAttribMask &= mState.getEnabledAttributesMask();
+    }
+
     if (enabledAttribDirtyBits.any())
     {
-        ANGLE_TRY(contextVk->onVertexArrayChange(enabledAttribDirtyBits));
+        ANGLE_TRY(
+            contextVk->onVertexArrayChange(enabledAttribDirtyBits, mFullPipelineUpdateAttribMask));
     }
 
     attribBits->fill(gl::VertexArray::DirtyAttribBits());
@@ -980,11 +994,14 @@ ANGLE_INLINE void VertexArrayVk::setDefaultPackedInput(ContextVk *contextVk,
     *formatOut = GetCurrentValueFormatID(defaultValue.Type);
 }
 
-angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
-                                                    const gl::VertexAttribute &attrib,
-                                                    const gl::VertexBinding &binding,
-                                                    size_t attribIndex,
-                                                    bool bufferOnly)
+angle::Result VertexArrayVk::syncDirtyEnabledAttrib(
+    ContextVk *contextVk,
+    size_t bindingIndex,
+    const gl::VertexBinding &binding,
+    const gl::VertexArray::DirtyBindingBits &dirtyBindingBits,
+    size_t attribIndex,
+    const gl::VertexAttribute &attrib,
+    const gl::VertexArray::DirtyAttribBits &dirtyAttribBits)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
     ASSERT(attrib.enabled);
@@ -993,7 +1010,7 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
 
     // Init attribute offset to the front-end value
     mVertexInputAttribDesc[attribIndex].offset      = attrib.relativeOffset;
-    gl::Buffer *bufferGL                            = getVertexArrayBuffer(attrib.bindingIndex);
+    gl::Buffer *bufferGL                            = getVertexArrayBuffer(bindingIndex);
     bool isStreamingVertexAttrib                    = mStreamingVertexAttribsMask.test(attribIndex);
 
     mNeedsConversionAttribMask.reset(attribIndex);
@@ -1068,9 +1085,12 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
         }
     }
 
-    if (!bufferOnly)
+    if (dirtyAttribBits.test(gl::VertexArray::DIRTY_ATTRIB_FORMAT))
     {
         setVertexInputAttribDescFormat(renderer, attribIndex, attrib.format->id);
+    }
+    if (dirtyBindingBits.test(gl::VertexArray::DIRTY_BINDING_DIVISOR))
+    {
         setVertexInputBindingDescDivisor(renderer, attribIndex, binding.getDivisor());
     }
 
