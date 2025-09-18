@@ -16,6 +16,23 @@
       "message": "Avi: PTAL, I think this is right way to use @available here?",
       "revId": "adaf01a259e357c5d2f082947eeb53d95d74a14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3d34dc_8a8c6b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2025-09-18T14:27:55Z",
+      "side": 1,
+      "message": "Excellent, thanks! LGTM but I don’t have permission to +1.",
+      "revId": "adaf01a259e357c5d2f082947eeb53d95d74a14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
