@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25075758_3adb2578",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-18T16:18:06Z",
+      "side": 1,
+      "message": "Wow, this function becomes quite complicated. If it has to be this complicate, I would also vote for your original approach that store mCurrentArrayBufferSizes in VertexArray and always update while we update the mCurrentArrayBufferOffsets.",
+      "range": {
+        "startLine": 1565,
+        "startChar": 0,
+        "endLine": 1595,
+        "endChar": 0
+      },
+      "revId": "6da4f65437f0b01a49d6f717d950befd4314da15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
