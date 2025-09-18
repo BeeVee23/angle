@@ -22,6 +22,30 @@
       },
       "revId": "6da4f65437f0b01a49d6f717d950befd4314da15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bb5192_0708397a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-18T18:30:08Z",
+      "side": 1,
+      "message": "I agree :) Switched to the array approach.",
+      "parentUuid": "25075758_3adb2578",
+      "range": {
+        "startLine": 1565,
+        "startChar": 0,
+        "endLine": 1595,
+        "endChar": 0
+      },
+      "revId": "6da4f65437f0b01a49d6f717d950befd4314da15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
