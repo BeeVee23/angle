@@ -213,6 +213,30 @@
       },
       "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d3b67c_caed8173",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-18T06:26:30Z",
+      "side": 1,
+      "message": "Updated the function. Also, the empty buffer is checked when the list is being populated.",
+      "parentUuid": "6dd73d18_f382ae9e",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c6043ffdce0d3e96476f197303850a4415c9b425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
