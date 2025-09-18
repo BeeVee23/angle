@@ -50,6 +50,24 @@
       "message": "No need to cache this, `setVertexInputBindingDescDivisor` has access to renderer.",
       "revId": "3f59a6b44817cd677077999e32be7c7a14eb63df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb12459_b82e08da",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-18T16:26:53Z",
+      "side": 1,
+      "message": "This is intended to be used along with supportsVertexAttributeInstanceRateZeroDivisor feature as well, https://chromium-review.googlesource.com/c/angle/angle/+/6961233",
+      "parentUuid": "6622d4f9_d8f1415e",
+      "revId": "3f59a6b44817cd677077999e32be7c7a14eb63df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
