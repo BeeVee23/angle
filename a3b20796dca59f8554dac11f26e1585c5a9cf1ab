@@ -46,6 +46,30 @@
       },
       "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2564c9e_c7fad009",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-18T20:01:02Z",
+      "side": 1,
+      "message": "apologies, i should have been clearer - i was specifically asking about why you explicitly chose to acquire the `mPipelineCacheMutex` when `preferGlobalPipelineCache` feature was enabled?",
+      "parentUuid": "422fc4e4_ef8afee7",
+      "range": {
+        "startLine": 6332,
+        "startChar": 16,
+        "endLine": 6332,
+        "endChar": 72
+      },
+      "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
