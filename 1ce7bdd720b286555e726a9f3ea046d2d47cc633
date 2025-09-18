@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e3627e4_61c987c0",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-09-18T19:20:34Z",
+      "side": 1,
+      "message": "`UNREACHABLE` seems appropriate here.",
+      "parentUuid": "ecc04948_197b0926",
+      "revId": "1ce7bdd720b286555e726a9f3ea046d2d47cc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c083441c_54fc26e1",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
         "patchSetId": 4
