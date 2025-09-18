@@ -314,7 +314,7 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
       mCurrentElementArrayBuffer(nullptr),
       mLineLoopHelper(contextVk->getRenderer()),
       mDirtyLineLoopTranslation(true),
-      mAllowZeroDivisor(!contextVk->getFeatures().supportsVertexInputDynamicState.enabled)
+      mAllowZeroDivisor(contextVk->getRenderer()->isVertexAttributeInstanceRateZeroDivisorAllowed())
 {
     vk::BufferHelper &emptyBuffer = contextVk->getEmptyBuffer();
 
