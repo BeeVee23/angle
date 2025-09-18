@@ -39,6 +39,30 @@
       },
       "revId": "e80e11c664fe47b46a30709729d605b79071aeaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a220f345_06c7a280",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-18T17:30:35Z",
+      "side": 1,
+      "message": "Whoops yes, I don\u0027t know why I thought that multiplication would be implicitly converted. I added a `GetCheckedAllocationSizeAndRowPitch` that converts all the relevant parameters to CheckedNumerics before doing any calculations.",
+      "parentUuid": "014657ca_f7a79e2a",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 423,
+        "endChar": 71
+      },
+      "revId": "e80e11c664fe47b46a30709729d605b79071aeaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
