@@ -33,6 +33,24 @@
       "message": "@jeff - could you leave a comment confirming the traces that were mismatching now pass with this change?",
       "revId": "d7067e859e64db51c774467bee51b027756a79ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fd5e66_c363f52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-18T20:37:04Z",
+      "side": 1,
+      "message": "The traces from popy_playtime - specifically the texture for the cape in the scene. Second trace was injustice_2, the shadows beneath characters. These were mismatching. With this change they match with reference images.",
+      "parentUuid": "da928c8b_5d22fe42",
+      "revId": "d7067e859e64db51c774467bee51b027756a79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
