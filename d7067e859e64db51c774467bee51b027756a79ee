@@ -86,6 +86,23 @@
       "parentUuid": "fd0a8b02_3b818d59",
       "revId": "d7067e859e64db51c774467bee51b027756a79ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6429473a_3f41fff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-18T22:16:45Z",
+      "side": 1,
+      "message": "Failure:\n\n[498/2614] Texture2DTestES3YUV.CopyTextureChromium/ES3_Vulkan_SwiftShader (CRASH)\n\n[ RUN      ] Texture2DTestES3YUV.CopyTextureChromium/ES3_Vulkan_SwiftShader\n../../src/libANGLE/renderer/vulkan/UtilsVk.cpp:3345:68:\n runtime error: load of value 64, which is not a valid value for type \u0027bool\u0027\n\n    #0 0x754cc1243ceb in rx::UtilsVk::copyImage(rx::ContextVk*, rx::vk::ImageHelper*, rx::vk::ImageView const*, rx::vk::ImageHelper*, rx::vk::ImageView const*, rx::UtilsVk::CopyImageParameters const\u0026) src/libANGLE/renderer/vulkan/UtilsVk.cpp:3345:68",
+      "revId": "d7067e859e64db51c774467bee51b027756a79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
