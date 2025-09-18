@@ -2115,16 +2115,22 @@ angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *
                                                            DirtyBits dirtyBitMask)
 {
     ASSERT(mDirtyDefaultAttribsMask.any());
-
-    gl::AttributesMask attribsMask =
-        mDirtyDefaultAttribsMask & mState.getProgramExecutable()->getAttributesMask();
     VertexArrayVk *vertexArrayVk = getVertexArray();
+    gl::AttributesMask attribsMask = mDirtyDefaultAttribsMask;
+    attribsMask &= mState.getProgramExecutable()->getAttributesMask();
+    attribsMask &= ~vertexArrayVk->getCurrentEnabledAttributesMask();
+
     for (size_t attribIndex : attribsMask)
     {
         ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
     }
 
+    onVertexAttributeChange(*vertexArrayVk, attribsMask);
+    ANGLE_TRY(onVertexArrayBuffersChange(*vertexArrayVk, attribsMask));
+
     mDirtyDefaultAttribsMask.reset();
+    mGraphicsDirtyBits.set(DIRTY_BIT_VERTEX_BUFFERS);
+
     return angle::Result::Continue;
 }
 
@@ -9299,49 +9305,26 @@ void ContextVk::resetPerFramePerfCounters()
         .resetDescriptorCacheStats();
 }
 
-angle::Result ContextVk::ensureInterfacePipelineCache()
-{
-    if (!mInterfacePipelinesCache.valid())
-    {
-        VkPipelineCacheCreateInfo pipelineCacheCreateInfo = {};
-        pipelineCacheCreateInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO;
-
-        ANGLE_VK_TRY(this, mInterfacePipelinesCache.init(getDevice(), pipelineCacheCreateInfo));
-    }
-
-    return angle::Result::Continue;
-}
-
 angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAttribDirtyBits)
 {
     const VertexArrayVk &vertexArray = *getVertexArray();
 
-    if (ANGLE_UNLIKELY(!getFeatures().supportsVertexInputDynamicState.enabled))
-    {
-        invalidateCurrentGraphicsPipeline();
+    onVertexAttributeChange(vertexArray, enabledAttribDirtyBits);
+    ANGLE_TRY(onVertexArrayBuffersChange(vertexArray, enabledAttribDirtyBits));
 
-        for (size_t attribIndex : enabledAttribDirtyBits)
-        {
-            const GLuint staticStride =
-                mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled
-                    ? 0
-                    : vertexArray.getCurrentArrayBufferStride(attribIndex);
+    mGraphicsDirtyBits.set(DIRTY_BIT_VERTEX_BUFFERS);
+    return angle::Result::Continue;
+}
 
-            GLuint divisor = vertexArray.getCurrentArrayBufferDivisor(attribIndex);
-            ASSERT(divisor <= mRenderer->getMaxVertexAttribDivisor());
-
-            mGraphicsPipelineDesc->updateVertexInput(
-                this, &mGraphicsPipelineTransition, static_cast<uint32_t>(attribIndex),
-                staticStride, divisor, vertexArray.getCurrentArrayBufferFormatID(attribIndex),
-                vertexArray.getCurrentArrayBufferRelativeOffset(attribIndex));
-        }
-    }
-
+ANGLE_INLINE angle::Result ContextVk::onVertexArrayBuffersChange(
+    const VertexArrayVk &vertexArrayVk,
+    const gl::AttributesMask attribsMask)
+{
     if (ANGLE_UNLIKELY(mCurrentTransformFeedbackQueueSerial.valid()))
     {
-        const gl::AttribArray<vk::BufferHelper *> &buffers = vertexArray.getCurrentArrayBuffers();
+        const gl::AttribArray<vk::BufferHelper *> &buffers = vertexArrayVk.getCurrentArrayBuffers();
         bool breakRenderPass                               = false;
-        for (size_t attribIndex : enabledAttribDirtyBits)
+        for (size_t attribIndex : attribsMask)
         {
             ASSERT(buffers[attribIndex] != nullptr);
             if (buffers[attribIndex]->writtenByCommandBuffer(mCurrentTransformFeedbackQueueSerial))
@@ -9357,8 +9340,29 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAtt
                 RenderPassClosureReason::XfbWriteThenVertexIndexBuffer));
         }
     }
-
-    mGraphicsDirtyBits.set(DIRTY_BIT_VERTEX_BUFFERS);
     return angle::Result::Continue;
+}
+
+ANGLE_INLINE void ContextVk::onVertexAttributeChange(const VertexArrayVk &vertexArrayVk,
+                                                     const gl::AttributesMask attribsMask)
+{
+    if (!getFeatures().supportsVertexInputDynamicState.enabled)
+    {
+        invalidateCurrentGraphicsPipeline();
+
+        for (size_t attribIndex : attribsMask)
+        {
+            const GLuint staticStride =
+                getFeatures().useVertexInputBindingStrideDynamicState.enabled
+                    ? 0
+                    : vertexArrayVk.getCurrentArrayBufferStride(attribIndex);
+
+            mGraphicsPipelineDesc->updateVertexInput(
+                this, &mGraphicsPipelineTransition, static_cast<uint32_t>(attribIndex),
+                staticStride, vertexArrayVk.getCurrentArrayBufferDivisor(attribIndex),
+                vertexArrayVk.getCurrentArrayBufferFormatID(attribIndex),
+                vertexArrayVk.getCurrentArrayBufferRelativeOffset(attribIndex));
+        }
+    }
 }
 }  // namespace rx
