@@ -2118,10 +2118,15 @@ angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *
 
     gl::AttributesMask attribsMask =
         mDirtyDefaultAttribsMask & mState.getProgramExecutable()->getAttributesMask();
-    VertexArrayVk *vertexArrayVk = getVertexArray();
-    for (size_t attribIndex : attribsMask)
+    if (attribsMask.any())
     {
-        ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        VertexArrayVk *vertexArrayVk = getVertexArray();
+        for (size_t attribIndex : attribsMask)
+        {
+            ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
+        }
+
+        ANGLE_TRY(onVertexArrayChange(attribsMask));
     }
 
     mDirtyDefaultAttribsMask.reset();
@@ -9299,28 +9304,16 @@ void ContextVk::resetPerFramePerfCounters()
         .resetDescriptorCacheStats();
 }
 
-angle::Result ContextVk::ensureInterfacePipelineCache()
+angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttribBits)
 {
-    if (!mInterfacePipelinesCache.valid())
-    {
-        VkPipelineCacheCreateInfo pipelineCacheCreateInfo = {};
-        pipelineCacheCreateInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO;
-
-        ANGLE_VK_TRY(this, mInterfacePipelinesCache.init(getDevice(), pipelineCacheCreateInfo));
-    }
-
-    return angle::Result::Continue;
-}
-
-angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAttribDirtyBits)
-{
+    ASSERT(dirtyAttribBits.any());
     const VertexArrayVk &vertexArray = *getVertexArray();
 
     if (ANGLE_UNLIKELY(!getFeatures().supportsVertexInputDynamicState.enabled))
     {
         invalidateCurrentGraphicsPipeline();
 
-        for (size_t attribIndex : enabledAttribDirtyBits)
+        for (size_t attribIndex : dirtyAttribBits)
         {
             const GLuint staticStride =
                 mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled
@@ -9341,7 +9334,7 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask enabledAtt
     {
         const gl::AttribArray<vk::BufferHelper *> &buffers = vertexArray.getCurrentArrayBuffers();
         bool breakRenderPass                               = false;
-        for (size_t attribIndex : enabledAttribDirtyBits)
+        for (size_t attribIndex : dirtyAttribBits)
         {
             ASSERT(buffers[attribIndex] != nullptr);
             if (buffers[attribIndex]->writtenByCommandBuffer(mCurrentTransformFeedbackQueueSerial))
