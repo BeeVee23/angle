@@ -22,6 +22,30 @@
       },
       "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422fc4e4_ef8afee7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-18T19:39:56Z",
+      "side": 1,
+      "message": "Hello Mohan,\nThis flag was originally added to avoid memory bloating on some platforms during shader compilation, e.g., when a game is loading during which many shaders are compiled. By using this flag, the renderer\u0027s cache would be used instead of the pipeline cache created per program, reducing the memory usage on those platforms.",
+      "parentUuid": "c6191b5b_ed34b1f6",
+      "range": {
+        "startLine": 6332,
+        "startChar": 16,
+        "endLine": 6332,
+        "endChar": 72
+      },
+      "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
