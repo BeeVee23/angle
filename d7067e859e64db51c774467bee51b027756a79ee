@@ -51,6 +51,23 @@
       "parentUuid": "da928c8b_5d22fe42",
       "revId": "d7067e859e64db51c774467bee51b027756a79ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0a8b02_3b818d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-18T20:49:24Z",
+      "side": 1,
+      "message": "No need to investigate failure?\nTexture2DTestES3YUV.CopyTextureChromium/ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary\n\nIts swiftshader. Just crashes here:\nhttps://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/tests/gl_tests/TextureTest.cpp - Line 4883",
+      "revId": "d7067e859e64db51c774467bee51b027756a79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
