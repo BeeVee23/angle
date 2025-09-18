@@ -591,6 +591,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351551aa_aa7ecbab",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-18T20:48:55Z",
+      "side": 1,
+      "message": "Following up on this, I think I\u0027ve found more relevant text in the Vulkan spec:\n\nhttps://docs.vulkan.org/spec/latest/chapters/resources.html#VUID-VkImageCreateInfo-pNext-02398\n\n\u003e If the `pNext` chain includes a `VkExternalFormatANDROID` structure whose `externalFormat` member is not `0`, tiling must be `VK_IMAGE_TILING_OPTIMAL`\n\nhttps://docs.vulkan.org/spec/latest/chapters/resources.html#resources-image-creation-limits\n\n\u003e If tiling is `VK_IMAGE_TILING_OPTIMAL`, and if the pNext chain includes a `VkExternalFormatANDROID` structure with non-zero `externalFormat`, then `imageCreateFormatFeatures` is the value of `VkAndroidHardwareBufferFormatPropertiesANDROID::formatFeatures` obtained by `vkGetAndroidHardwareBufferPropertiesANDROID` with a matching `externalFormat` value.\n\nWe provide `VkExternalFormatANDROID` for any AHB, right?  If so, this suggests that we *cannot* \"override\" the external format with a `VkFormat` and expect to get different features.  We can only look at what features are supplied in `formatFeatures`, and considering the internal format\u0027s capabilities at all is wrong.\n\nIf we\u0027re agreed on this I can update this patch.",
+      "parentUuid": "4ed5364d_5c02a883",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
