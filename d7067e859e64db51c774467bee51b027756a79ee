@@ -68,6 +68,24 @@
       "message": "No need to investigate failure?\nTexture2DTestES3YUV.CopyTextureChromium/ES3_Vulkan_SwiftShader_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv_NoSupportsGraphicsPipelineLibrary\n\nIts swiftshader. Just crashes here:\nhttps://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/tests/gl_tests/TextureTest.cpp - Line 4883",
       "revId": "d7067e859e64db51c774467bee51b027756a79ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487a0ef0_a0ea0224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-18T21:22:53Z",
+      "side": 1,
+      "message": "Seems like some tests got moved around between runs",
+      "parentUuid": "fd0a8b02_3b818d59",
+      "revId": "d7067e859e64db51c774467bee51b027756a79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
