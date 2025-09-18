@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6191b5b_ed34b1f6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-18T19:25:58Z",
+      "side": 1,
+      "message": "@abdolrashidi@google.com - could you provide some info on why you added this? was there a specific bug you were trying to fix?",
+      "range": {
+        "startLine": 6332,
+        "startChar": 16,
+        "endLine": 6332,
+        "endChar": 72
+      },
+      "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
