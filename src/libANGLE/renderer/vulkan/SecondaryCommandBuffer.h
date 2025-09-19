@@ -1268,6 +1268,17 @@ class SecondaryCommandBuffer final : angle::NonCopyable
         return writePointer + size.allocateBytes;
     }
 
+    // Copy size.copyBytes of 0xFF to writePointer and return writePointer plus size.allocateBytes.
+    ANGLE_INLINE uint8_t *nullArrayParameter(uint8_t *writePointer, const ArrayParamSize &size)
+    {
+        // See |PointerParamSize|.  The size should always be calculated with
+        // |calculatePointerParameterSize|, and that satisfies this condition.
+        ASSERT(size.allocateBytes == roundUpPow2<size_t>(size.copyBytes, 8u));
+
+        memset(writePointer, 0xFF, size.copyBytes);
+        return writePointer + size.allocateBytes;
+    }
+
     // Flag to indicate that commandBuffer is open for new commands. Initially open.
     bool mIsOpen;
 
@@ -1472,7 +1483,14 @@ ANGLE_INLINE void SecondaryCommandBuffer::bindVertexBuffers2(uint32_t firstBindi
     writePtr                  = storeArrayParameter(writePtr, buffers, buffersSize);
     writePtr                  = storeArrayParameter(writePtr, offsets, offsetsSize);
     writePtr                  = storeArrayParameter(writePtr, sizes, sizesSize);
-    storeArrayParameter(writePtr, strides, stridesSize);
+    if (strides != nullptr)
+    {
+        storeArrayParameter(writePtr, strides, stridesSize);
+    }
+    else
+    {
+        nullArrayParameter(writePtr, stridesSize);
+    }
 }
 
 ANGLE_INLINE void SecondaryCommandBuffer::blitImage(const Image &srcImage,
