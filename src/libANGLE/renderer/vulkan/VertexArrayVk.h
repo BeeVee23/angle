@@ -259,6 +259,10 @@ class VertexArrayVk : public VertexArrayImpl
     gl::AttributesMask mStreamingVertexAttribsMask;
     gl::AttributesMask mNeedsConversionAttribMask;
 
+    // Tracks which attribute needs full update
+    gl::AttributesMask mVertexInputBindingDescAttribMask;
+    gl::AttributesMask mVertexInputAttribDescAttribMask;
+
     gl::ComponentTypeMask mCurrentVertexAttributesTypeMask;
 
     // The attrib/binding dirty bits that requires graphics pipeline update
