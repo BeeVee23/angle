@@ -735,6 +735,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77816246_06b92311",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-19T22:39:52Z",
+      "side": 1,
+      "message": "Also emphasize my other point: if the VkFormat is sufficient, we do want to use VkFormat, because of angle::FormatID::EXTERNALn slots are limited. For this reason, you still needs to check internal format\u0027s capability. I don\u0027t think there is anything wrong looking at internal format capability. In theory, you can just use external format, it should be sufficient if there is no limitation on angle::FormatID::EXTERNALn slots.",
+      "parentUuid": "5b73a3a8_48d9e7ed",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
