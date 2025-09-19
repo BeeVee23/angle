@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1a6fde_01fe3481",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T16:26:42Z",
+      "side": 1,
+      "message": "I guess the ASSERT is not needed anymore, we don\u0027t assert success on any other resource allocation",
+      "parentUuid": "02c4a357_aba90e4b",
+      "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91da39be_d63b7c8e",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "91da39be_d63b7c8e",
+      "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc744ff5_b9fbd0ea",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T16:26:42Z",
+      "side": 1,
+      "message": "(still `delete`?)",
+      "parentUuid": "7eccc988_b86a76c6",
       "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
