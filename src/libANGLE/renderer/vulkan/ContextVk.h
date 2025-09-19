@@ -411,6 +411,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     ANGLE_INLINE void invalidateVertexAndIndexBuffers()
     {
         mGraphicsDirtyBits |= kIndexAndVertexDirtyBits;
+        mDirtyVertexInputAttribDescAttribMask |= ~gl::AttributesMask::Zero();
     }
 
     angle::Result onVertexArrayChange(const gl::AttributesMask dirtyAttribBits);
@@ -888,6 +889,19 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result onFramebufferBoundary(const gl::Context *contextGL);
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
+
+    gl::AttributesMask getDirtyVertexInputAttribDescAttribMask() const
+    {
+        return mDirtyVertexInputAttribDescAttribMask;
+    }
+    void setDirtyVertexInputAttribDescAttribMask(size_t attribIndex)
+    {
+        mDirtyVertexInputAttribDescAttribMask.set(attribIndex);
+    }
+    void addDirtyVertexInputAttribDescAttribMask(const gl::AttributesMask &dirtyBits)
+    {
+        mDirtyVertexInputAttribDescAttribMask | dirtyBits;
+    }
 
   private:
     // Dirty bits.
@@ -1576,6 +1590,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // "Current Value" aka default vertex attribute state.
     gl::AttributesMask mDirtyDefaultAttribsMask;
+    gl::AttributesMask mDirtyVertexInputAttribDescAttribMask;
 
     // DynamicBuffers for streaming vertex data from client memory pointer as well as for default
     // attributes. mHasInFlightStreamedVertexBuffers indicates if the dynamic buffer has any

@@ -1086,6 +1086,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
 
     mGraphicsDirtyBits = mNewGraphicsCommandBufferDirtyBits;
     mComputeDirtyBits  = mNewComputeCommandBufferDirtyBits;
+    mDirtyVertexInputAttribDescAttribMask |= ~gl::AttributesMask::Zero();
 
     // If coherent framebuffer fetch is emulated, a barrier is implicitly issued between draw calls
     // that use framebuffer fetch.  As such, the corresponding dirty bit shouldn't be cleared until
@@ -2125,6 +2126,7 @@ angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *
     {
         ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
     }
+    mDirtyVertexInputAttribDescAttribMask |= attribsMask;
 
     ANGLE_TRY(onVertexArrayChange(attribsMask));
 
@@ -2615,6 +2617,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::ComponentTypeMask vertexAttributesTypeMask =
         vertexArrayVk->getCurrentVertexAttributesTypeMask();
     const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
+    ASSERT(vertexArrayVk->validateVertexInputDescAttribMask(mDirtyVertexInputAttribDescAttribMask));
 
     if (ANGLE_LIKELY(vertexAttributesTypeMask == programAttribsTypeMask))
     {
@@ -2623,8 +2626,17 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
         const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &attributeDescs =
             vertexArrayVk->getVertexInputAttribDesc();
 
-        mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
-                                                 attributeDescs.data());
+        const gl::AttributesMask dirtyAttribMask =
+            mDirtyVertexInputAttribDescAttribMask & gl::AttributesMask::Mask(maxAttrib);
+        if (dirtyAttribMask.none())
+        {
+            ALOG("setVertexInput: skip");
+        }
+        else
+        {
+            mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
+                                                     attributeDescs.data());
+        }
     }
     else
     {
@@ -2684,7 +2696,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
 
     if (maxAttrib > 0)
     {
-
         mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
                                                     bufferOffsets.data());
     }
@@ -2692,6 +2703,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     mRenderPassCommands->buffersVertexAttribRead(this, vertexArrayVk->getCurrentArrayBuffers(),
                                                  maxAttrib);
 
+    mDirtyVertexInputAttribDescAttribMask.reset();
     return angle::Result::Continue;
 }
 
@@ -2706,6 +2718,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::AttribArray<VkBuffer> &bufferHandles = vertexArrayVk->getCurrentArrayBufferHandles();
     const gl::AttribArray<VkDeviceSize> &bufferOffsets =
         vertexArrayVk->getCurrentArrayBufferOffsets();
+    ASSERT(vertexArrayVk->validateVertexInputDescAttribMask(mDirtyVertexInputAttribDescAttribMask));
 
     if (getFeatures().useVertexInputBindingStrideDynamicState.enabled)
     {
@@ -2751,6 +2764,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     mRenderPassCommands->buffersVertexAttribRead(this, vertexArrayVk->getCurrentArrayBuffers(),
                                                  maxAttrib);
 
+    mDirtyVertexInputAttribDescAttribMask.reset();
     return angle::Result::Continue;
 }
 
@@ -5892,6 +5906,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
             {
                 invalidateDefaultAttributes(context->getActiveDefaultAttribsMask());
+                mDirtyVertexInputAttribDescAttribMask |=
+                    vertexArrayVk->getCurrentEnabledAttributesMask();
                 ANGLE_TRY(onVertexArrayChange(vertexArrayVk->getCurrentEnabledAttributesMask()));
                 ANGLE_TRY(onIndexBufferChange(vertexArrayVk->getCurrentElementArrayBuffer()));
                 break;
@@ -8204,6 +8220,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
 
     // Set dirty bits if render pass was open (and thus will be closed).
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    mDirtyVertexInputAttribDescAttribMask |= ~gl::AttributesMask::Zero();
 
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
@@ -8345,6 +8362,7 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
     // processing.  Note that |dirtyBitMask| is removed from |mNewGraphicsCommandBufferDirtyBits|
     // after dirty bits are iterated, so there's no need to mask them out.
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    mDirtyVertexInputAttribDescAttribMask |= ~gl::AttributesMask::Zero();
 
     ASSERT(mGraphicsPipelineDesc->getSubpass() == 0);
 
@@ -9314,7 +9332,9 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
     {
         invalidateCurrentGraphicsPipeline();
 
-        for (size_t attribIndex : dirtyAttribBits)
+        const gl::AttributesMask dirtyAttribMask =
+            mDirtyVertexInputAttribDescAttribMask & dirtyAttribBits;
+        for (size_t attribIndex : dirtyAttribMask)
         {
             const GLuint staticStride =
                 mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled
@@ -9329,6 +9349,7 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
                 staticStride, divisor, vertexArray.getCurrentArrayBufferFormatID(attribIndex),
                 vertexArray.getCurrentArrayBufferRelativeOffset(attribIndex));
         }
+        mDirtyVertexInputAttribDescAttribMask &= ~dirtyAttribMask;
     }
 
     if (ANGLE_UNLIKELY(mCurrentTransformFeedbackQueueSerial.valid()))

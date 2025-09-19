@@ -182,6 +182,8 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentEnabledAttributesMask;
     }
 
+    bool validateVertexInputDescAttribMask(const gl::AttributesMask &dirtyAttribMask) const;
+
   private:
     gl::AttributesMask mergeClientAttribsRange(
         vk::Renderer *renderer,
@@ -273,6 +275,9 @@ class VertexArrayVk : public VertexArrayImpl
 
     // This maybe 0 or 1 depends on feature bit
     uint32_t mZeroDivisor;
+
+    gl::AttribArray<VkVertexInputBindingDescription2EXT> mPreviousVertexInputBindingDesc;
+    gl::AttribArray<VkVertexInputAttributeDescription2EXT> mPreviousVertexInputAttribDesc;
 };
 }  // namespace rx
 
