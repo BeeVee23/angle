@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f633e7_35cd3217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-09-19T13:22:04Z",
+      "side": 1,
+      "message": "Brian, PTAL.\nRecipe-side https://chromium-review.googlesource.com/c/chromium/tools/build/+/6965594.",
+      "revId": "dd17a23269c34dd4b90d43db7fe740b51c7f7e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
