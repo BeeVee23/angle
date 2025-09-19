@@ -160,23 +160,23 @@ class UtilsVk : angle::NonCopyable
 
     struct CopyImageParameters
     {
-        int srcOffset[2];
-        int srcExtents[2];
-        int dstOffset[2];
-        vk::LevelIndex srcMip;
-        int srcLayer;
-        int srcSampleCount;
-        int srcHeight;
-        gl::LevelIndex dstMip;
-        int dstLayer;
-        bool srcPremultiplyAlpha;
-        bool srcUnmultiplyAlpha;
-        bool srcFlipY;
-        bool dstFlipY;
-        SurfaceRotation srcRotation;
-        GLenum srcColorEncoding;
-        GLenum dstColorEncoding;
-        bool copyYuvWithoutColorConversion;
+        int srcOffset[2]                   = {0, 0};
+        int srcExtents[2]                  = {0, 0};
+        int dstOffset[2]                   = {0, 0};
+        vk::LevelIndex srcMip              = vk::LevelIndex(0);
+        int srcLayer                       = 0;
+        int srcSampleCount                 = 0;
+        int srcHeight                      = 0;
+        gl::LevelIndex dstMip              = gl::LevelIndex(0);
+        int dstLayer                       = 0;
+        bool srcPremultiplyAlpha           = false;
+        bool srcUnmultiplyAlpha            = false;
+        bool srcFlipY                      = false;
+        bool dstFlipY                      = false;
+        SurfaceRotation srcRotation        = SurfaceRotation::Identity;
+        GLenum srcColorEncoding            = GL_NONE;
+        GLenum dstColorEncoding            = GL_NONE;
+        bool copyYuvWithoutColorConversion = false;
     };
 
     struct CopyImageBitsParameters
