@@ -46,6 +46,30 @@
       },
       "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b8e1d2_8d417355",
+        "filename": "src/tests/deqp_support/deqp_gles3_test_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T16:15:30Z",
+      "side": 1,
+      "message": "Do we still need this CL? Also, there\u0027s clearly no relationship between the exact test and which one times out, so I still think a better suppression is this:\n\n```suggestion\n445240187 LINUX NVIDIA VULKAN : dEQP-GLES3.functional.shaders.conversions.matrix_to_matrix.* \u003d TIMEOUT\n```",
+      "parentUuid": "c91a90fc_da283d74",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 126
+      },
+      "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
