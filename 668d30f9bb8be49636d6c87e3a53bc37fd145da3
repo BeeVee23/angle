@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3813a5fc_6792c2f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T23:06:11Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "668d30f9bb8be49636d6c87e3a53bc37fd145da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9680345_18f44730",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "Yes, it is being tested in this CL: https://chromium-review.googlesource.com/c/angle/angle/+/6944912\nHowever, there are failures, mainly related to the set-up pipeline flags.",
       "parentUuid": "b9680345_18f44730",
+      "revId": "668d30f9bb8be49636d6c87e3a53bc37fd145da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308696d4_99daa9ca",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 2684,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T23:06:11Z",
+      "side": 1,
+      "message": "Marked as done",
+      "parentUuid": "c76e60dd_93edb147",
       "revId": "668d30f9bb8be49636d6c87e3a53bc37fd145da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
