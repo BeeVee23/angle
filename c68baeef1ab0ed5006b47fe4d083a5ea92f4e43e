@@ -70,6 +70,30 @@
       },
       "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d9b72e_17ad926b",
+        "filename": "src/tests/deqp_support/deqp_gles3_test_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-09-19T17:08:04Z",
+      "side": 1,
+      "message": "On the The [CI](https://ci.chromium.org/ui/p/angle/builders/ci/linux-test?limit\u003d200) and [Try](https://ci.chromium.org/ui/p/angle/builders/try/linux-test?limit\u003d200) bots, there are no new instances of `matrix_to_matrix` timeout in the past 2 days.\n\nShould we get this CL ready and land the CL if new instance shows up before the next Monday? If no new instance, we just abandon this change.\n\nI\u0027ll update the CL to use `.*`.",
+      "parentUuid": "41b8e1d2_8d417355",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 126
+      },
+      "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
