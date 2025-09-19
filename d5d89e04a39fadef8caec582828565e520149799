@@ -46,6 +46,30 @@
       },
       "revId": "d5d89e04a39fadef8caec582828565e520149799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb9b796_f58a0d19",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6111,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T19:29:37Z",
+      "side": 1,
+      "message": "SwiftShader has always had random timeouts. My suspicion is it has something to do with running on cloud.\n\n\u003e if the goal is to enable mergeProgramPipelineCachesToGlobalCache for old nvidia drivers the proposed suggestion wouldn\u0027t work because preferGlobalPipelineCache is enabled for all nvidia drivers\n\nOh yeah, sorry about that. The `||` should have gone next to `!mFeatures.preferGlobalPipelineCache.enabled`.",
+      "parentUuid": "8c19327b_d890c7c4",
+      "range": {
+        "startLine": 6107,
+        "startChar": 0,
+        "endLine": 6111,
+        "endChar": 44
+      },
+      "revId": "d5d89e04a39fadef8caec582828565e520149799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
