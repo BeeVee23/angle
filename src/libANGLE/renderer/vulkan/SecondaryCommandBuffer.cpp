@@ -327,6 +327,10 @@ void SecondaryCommandBuffer::executeCommands(PrimaryCommandBuffer *primary)
                         GetNextArrayParameter<VkDeviceSize>(offsets, params->bindingCount);
                     const VkDeviceSize *strides =
                         GetNextArrayParameter<VkDeviceSize>(sizes, params->bindingCount);
+                    if (strides[0] == std::numeric_limits<VkDeviceSize>::max())
+                    {
+                        strides = nullptr;
+                    }
                     vkCmdBindVertexBuffers2EXT(cmdBuffer, 0, params->bindingCount, buffers, offsets,
                                                sizes, strides);
                     break;
