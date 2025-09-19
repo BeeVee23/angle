@@ -663,6 +663,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794c3ba2_76f35189",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-19T03:01:29Z",
+      "side": 1,
+      "message": "\u003e If you use expand isExternal to everything that has externalFormat !\u003d 0, then you will quickly run out of slots\n\nspecifically to this point - this is only true if you need to render to the YUV image, just sampling from it (which i believe is 90% of the YUV usecases) you wont use up a slot\n\n\u003e That exactly solve this 1% problem that we try to solve\n\ninstead of talking in abstract terms, can you provide an end2end test that specifically covers this \"1% problem\"? I am hoping this test would fail on pixel bots with current ANGLE but start passing with Sean\u0027s change",
+      "parentUuid": "62d32ebe_6cfd0eda",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
