@@ -33,6 +33,24 @@
       "message": "I\u0027d still move this up inside the `if` (with the added `canFlushStagedUpdates` condition that\u0027s there now). Most importantly because this cannot happen unless `ensureImageInitialized` also happens, and moving them to the same block makes it a lot clearer.",
       "revId": "dc3323e88e7a24c1601077118cccead34a649c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ff0757_6b19a3a1",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-19T23:45:10Z",
+      "side": 1,
+      "message": "Ok, I agree. Updated the patchset.",
+      "parentUuid": "e6d49447_bcbb3340",
+      "revId": "dc3323e88e7a24c1601077118cccead34a649c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
