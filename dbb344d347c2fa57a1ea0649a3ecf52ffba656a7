@@ -94,6 +94,30 @@
       },
       "revId": "dbb344d347c2fa57a1ea0649a3ecf52ffba656a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236e0dfc_0490dc70",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T22:38:38Z",
+      "side": 1,
+      "message": "Uploaded a CL to set `pStrides` to `nullptr` under these conditions: https://chromium-review.googlesource.com/c/angle/angle/+/6969488\n(Currently it uses a special value in the args to set the pointer to `nullptr` during `executeCommands()`.)",
+      "parentUuid": "76b2cfd6_c00bb1bb",
+      "range": {
+        "startLine": 2685,
+        "startChar": 57,
+        "endLine": 2685,
+        "endChar": 64
+      },
+      "revId": "dbb344d347c2fa57a1ea0649a3ecf52ffba656a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
