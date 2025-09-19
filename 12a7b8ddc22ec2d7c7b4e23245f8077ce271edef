@@ -711,6 +711,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b73a3a8_48d9e7ed",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-19T22:27:38Z",
+      "side": 1,
+      "message": "\u003e We can only look at what features are supplied in formatFeatures, and considering the internal format\u0027s capabilities at all is wrong.\n\nI guess this is different from https://chromium-review.googlesource.com/c/angle/angle/+/6931771/1. Feel free to upload the change to see how it looks.",
+      "parentUuid": "6ef4ab64_71cce26e",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
