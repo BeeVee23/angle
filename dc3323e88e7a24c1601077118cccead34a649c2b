@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69048f8a_cab0cede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-09-19T11:12:28Z",
+      "side": 1,
+      "message": "If the change is acceptable, could you please help me submit this patch?",
+      "revId": "dc3323e88e7a24c1601077118cccead34a649c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
