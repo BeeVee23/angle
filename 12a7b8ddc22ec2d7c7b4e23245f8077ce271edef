@@ -639,6 +639,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d32ebe_6cfd0eda",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-19T02:36:29Z",
+      "side": 1,
+      "message": "\u003e We can only look at what features are supplied in formatFeatures, and considering the internal format\u0027s capabilities at all is wrong.\n\nI don\u0027t think that is wrong. When bufferFormat is valid and your usage is within that format\u0027s capability, you are good. Maybe you can always ignore bufferFormat and always look at externalFormat, but it needs some effort to make it work. See my earlier experiment https://chromium-review.googlesource.com/c/angle/angle/+/6931771/1, which doex exact that, and lots of AHB tests fail. Feel free to debug and make it work, but I don\u0027t think that effort is worthy given our current code is 99% working except this new situation. \n\nThere are other reason discourage you to go down that code path too. The externalFormat is pretty opaque to us, which means a bit more expensive/complex to use. The ANGLE\u0027s format table only have a few (8?) entries reserved for external formats. They are designed for truly external format that you use for yuv render target. If you use expand isExternal to everything that has externalFormat !\u003d 0, then you will quickly run out of slots and it is not easy to fix.\n\nWhat we try to solve here really is a simple problem: an AHB that has valid bufferFormat and externalFomat !\u003d0, should we set isExternal to true or false? Sean\u0027s current change here will choose externalFormat when externalFormat provides rendering capability but bufferFormat does not (or bufferFormat is invalid). Otherwise we will ignore externalFormat. That exactly solve this 1% problem that we try to solve and leave other 99% behavior unchanged, that is why I think this CL at current form is good to land.",
+      "parentUuid": "8b632b56_9f5accc9",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
