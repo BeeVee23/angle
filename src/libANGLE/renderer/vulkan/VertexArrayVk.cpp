@@ -826,9 +826,6 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
 
     gl::AttributesMask previousStreamingVertexAttribsMask = mStreamingVertexAttribsMask;
 
-    // Tracks which attribute needs full update
-    gl::AttributesMask fullAttribUpdate;
-
     // Fold DIRTY_BIT_BINDING_n into DIRTY_BIT_ATTRIB_n
     if (bufferBindingDirtyBits.any())
     {
@@ -840,7 +837,8 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
                 (*bindingBits)[bindingIndex] & mBindingDirtyBitsRequiresPipelineUpdate;
             if (dirtyBindingBitsRequirePipelineUpdate.any())
             {
-                fullAttribUpdate |= bindings[bindingIndex].getBoundAttributesMask();
+                contextVk->addDirtyVertexInputAttribDescAttribMask(
+                    bindings[bindingIndex].getBoundAttributesMask());
             }
 
             mDivisorExceedMaxSupportedValueBindingMask.set(
@@ -884,7 +882,8 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
 
     // If we sre switching between streaming and buffer mode, set bufferOnly to false since we
     // are actually changing the buffer.
-    fullAttribUpdate |= previousStreamingVertexAttribsMask ^ mStreamingVertexAttribsMask;
+    contextVk->addDirtyVertexInputAttribDescAttribMask(previousStreamingVertexAttribsMask ^
+                                                       mStreamingVertexAttribsMask);
 
     // Sync all enabled attributes that are dirty
     gl::AttributesMask enabledAttribDirtyBits = attribDirtyBits & mState.getEnabledAttributesMask();
@@ -893,9 +892,11 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
         gl::VertexArray::DirtyAttribBits dirtyAttribBitsRequiresPipelineUpdate =
             (*attribBits)[attribIndex] & mAttribDirtyBitsRequiresPipelineUpdate;
 
-        const bool bufferOnly =
-            !fullAttribUpdate[attribIndex] && dirtyAttribBitsRequiresPipelineUpdate.none();
-
+        if (dirtyAttribBitsRequiresPipelineUpdate.any())
+        {
+            contextVk->setDirtyVertexInputAttribDescAttribMask(attribIndex);
+        }
+        const bool bufferOnly = !contextVk->getDirtyVertexInputAttribDescAttribMask()[attribIndex];
         // This will also update mNeedsConversionAttribMask
         ANGLE_TRY(syncDirtyEnabledAttrib(contextVk, attribs[attribIndex],
                                          bindings[attribs[attribIndex].bindingIndex], attribIndex,
@@ -941,6 +942,8 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
     {
         ANGLE_TRY(syncDirtyDisabledAttrib(contextVk, attribs[attribIndex], attribIndex));
     }
+    // If it switched between enable/disable, we need to update attrib
+    contextVk->addDirtyVertexInputAttribDescAttribMask(disabledAttribDirtyBits);
 
     if (ANGLE_UNLIKELY(mDivisorExceedMaxSupportedValueBindingMask.any()))
     {
