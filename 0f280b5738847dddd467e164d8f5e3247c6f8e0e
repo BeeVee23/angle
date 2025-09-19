@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "983256de_335cef03",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6834,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T19:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5063686b_208d8605",
+      "range": {
+        "startLine": 6834,
+        "startChar": 39,
+        "endLine": 6834,
+        "endChar": 49
+      },
+      "revId": "0f280b5738847dddd467e164d8f5e3247c6f8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1098d30_e7c3764d",

@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c77831e_29499006",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T19:49:00Z",
+      "side": 1,
+      "message": "I like this better, just let me know.",
+      "parentUuid": "aa51cbe1_a3e2d866",
+      "range": {
+        "startLine": 3128,
+        "startChar": 32,
+        "endLine": 3128,
+        "endChar": 97
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e906f39_90dd9cc5",
         "filename": "src/libANGLE/capture/FrameCapture.cpp",
         "patchSetId": 2
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "I would say we initialize `gMaxContexts` to 1, but I believe that would cause `delete[] gFramebufferMapPerContext[i]` to throw errors.\n\nUnless we move the following to base `InitializeReplay` since it has everything it needs:\n```\n    gFramebufferMapPerContext \u003d new GLuint *[gMaxContexts];\n    memset(gFramebufferMapPerContext, 0, sizeof(GLuint *) * (gMaxContexts));\n    for (uint8_t i \u003d 0; i \u003c gMaxContexts; i++)\n    {\n        gFramebufferMapPerContext[i] \u003d AllocateZeroedValues\u003cGLuint\u003e(maxFramebuffer);\n    }\n```",
       "parentUuid": "19c3aac4_97f7b07f",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 6
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34e83aa_447f1b79",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T19:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6e135db_8a14e3c5",
       "range": {
         "startLine": 380,
         "startChar": 0,
