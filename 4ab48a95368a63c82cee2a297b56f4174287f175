@@ -105,6 +105,24 @@
       "parentUuid": "7eccc988_b86a76c6",
       "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0655dbc_1870c5e6",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-19T19:34:29Z",
+      "side": 1,
+      "message": "oops - sorry i squashed this with parent (need to abandon this one).",
+      "parentUuid": "dc744ff5_b9fbd0ea",
+      "revId": "4ab48a95368a63c82cee2a297b56f4174287f175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
