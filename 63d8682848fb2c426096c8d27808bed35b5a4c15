@@ -52,6 +52,24 @@
       "parentUuid": "18db4c3a_c05648e6",
       "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61188abc_031d3cfd",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T17:07:57Z",
+      "side": 1,
+      "message": "Ok so there must be some bug here. If `slicePitch` is not zero but `rowPitch` is zero, it\u0027s setting `bufferImageHeight` to 0, indicating it\u0027s tightly packed but it\u0027s not necessarily so (given `slicePitch` could be anything).",
+      "parentUuid": "bcac0a0f_0d4bf645",
+      "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

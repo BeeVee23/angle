@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7b6fca_c4913c22",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T17:07:57Z",
+      "side": 1,
+      "message": "Might as well put the ASSERT after `copyRegion` and directly look at `copyRegion.bufferRowLength`/`bufferImageHeight`. Alternatively use the calculated values here in `copyRegion` instead of duplicating the logic.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 92
+      },
+      "revId": "616645225279ca389af0ccbce7b01d656a24849a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
