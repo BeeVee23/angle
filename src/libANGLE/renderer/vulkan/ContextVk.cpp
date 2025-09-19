@@ -2126,7 +2126,7 @@ angle::Result ContextVk::handleDirtyGraphicsDefaultAttribs(DirtyBits::Iterator *
         ANGLE_TRY(vertexArrayVk->updateDefaultAttrib(this, attribIndex));
     }
 
-    ANGLE_TRY(onVertexArrayChange(attribsMask));
+    ANGLE_TRY(onVertexArrayChange(attribsMask, attribsMask));
 
     mDirtyDefaultAttribsMask.reset();
     return angle::Result::Continue;
@@ -2615,6 +2615,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::ComponentTypeMask vertexAttributesTypeMask =
         vertexArrayVk->getCurrentVertexAttributesTypeMask();
     const gl::ComponentTypeMask &programAttribsTypeMask = executable->getAttributesTypeMask();
+    ASSERT(vertexArrayVk->validateVertexInputDescAttribMask());
 
     if (ANGLE_LIKELY(vertexAttributesTypeMask == programAttribsTypeMask))
     {
@@ -2623,8 +2624,31 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
         const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &attributeDescs =
             vertexArrayVk->getVertexInputAttribDesc();
 
-        mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
+        gl::AttributesMask dirtyBindingDesc =
+            vertexArrayVk->getDirtyVertexInputBindingDescAttribMask();
+        gl::AttributesMask dirtyAttribDesc =
+            vertexArrayVk->getDirtyVertexInputAttribDescAttribMask();
+        if (dirtyAttribDesc.none() && dirtyBindingDesc.none())
+        {
+            ALOG("setVertexInput: skip");
+        }
+        /*else if(dirtyAttribDesc.none())
+        {
+            ALOG("setVertexInput: skip attributeDescs");
+            mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), 0,
+                                                 nullptr);
+        }
+        else if(dirtyBindingDesc.none())
+        {
+            ALOG("setVertexInput: skip bindingDescs");
+            mRenderPassCommandBuffer->setVertexInput(0, nullptr, maxAttrib,
                                                  attributeDescs.data());
+        }*/
+        else
+        {
+            mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
+                                                     attributeDescs.data());
+        }
     }
     else
     {
@@ -2684,7 +2708,6 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
 
     if (maxAttrib > 0)
     {
-
         mRenderPassCommandBuffer->bindVertexBuffers(0, maxAttrib, bufferHandles.data(),
                                                     bufferOffsets.data());
     }
@@ -2706,6 +2729,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
     const gl::AttribArray<VkBuffer> &bufferHandles = vertexArrayVk->getCurrentArrayBufferHandles();
     const gl::AttribArray<VkDeviceSize> &bufferOffsets =
         vertexArrayVk->getCurrentArrayBufferOffsets();
+    ASSERT(vertexArrayVk->validateVertexInputDescAttribMask());
 
     if (getFeatures().useVertexInputBindingStrideDynamicState.enabled)
     {
@@ -5892,7 +5916,10 @@ angle::Result ContextVk::syncState(const gl::Context *context,
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
             {
                 invalidateDefaultAttributes(context->getActiveDefaultAttribsMask());
-                ANGLE_TRY(onVertexArrayChange(vertexArrayVk->getCurrentEnabledAttributesMask()));
+                const gl::AttributesMask dirtyPipelineDescAttribBits =
+                    vertexArrayVk->getCurrentEnabledAttributesMask();
+                ANGLE_TRY(onVertexArrayChange(vertexArrayVk->getCurrentEnabledAttributesMask(),
+                                              dirtyPipelineDescAttribBits));
                 ANGLE_TRY(onIndexBufferChange(vertexArrayVk->getCurrentElementArrayBuffer()));
                 break;
             }
@@ -9306,7 +9333,8 @@ void ContextVk::resetPerFramePerfCounters()
         .resetDescriptorCacheStats();
 }
 
-angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttribBits)
+angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttribBits,
+                                             const gl::AttributesMask dirtyPipelineDescAttribBits)
 {
     const VertexArrayVk &vertexArray = *getVertexArray();
 
@@ -9314,7 +9342,7 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
     {
         invalidateCurrentGraphicsPipeline();
 
-        for (size_t attribIndex : dirtyAttribBits)
+        for (size_t attribIndex : dirtyPipelineDescAttribBits)
         {
             const GLuint staticStride =
                 mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled

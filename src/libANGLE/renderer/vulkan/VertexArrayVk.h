@@ -182,6 +182,16 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentEnabledAttributesMask;
     }
 
+    bool validateVertexInputDescAttribMask() const;
+    gl::AttributesMask getDirtyVertexInputBindingDescAttribMask() const
+    {
+        return mDirtyVertexInputBindingDescAttribMask;
+    }
+    gl::AttributesMask getDirtyVertexInputAttribDescAttribMask() const
+    {
+        return mDirtyVertexInputAttribDescAttribMask;
+    }
+
   private:
     gl::AttributesMask mergeClientAttribsRange(
         vk::Renderer *renderer,
@@ -265,6 +275,9 @@ class VertexArrayVk : public VertexArrayImpl
     gl::AttributesMask mStreamingVertexAttribsMask;
     gl::AttributesMask mNeedsConversionAttribMask;
 
+    gl::AttributesMask mDirtyVertexInputBindingDescAttribMask;
+    gl::AttributesMask mDirtyVertexInputAttribDescAttribMask;
+
     gl::ComponentTypeMask mCurrentVertexAttributesTypeMask;
 
     // The attrib/binding dirty bits that requires graphics pipeline update
@@ -273,6 +286,9 @@ class VertexArrayVk : public VertexArrayImpl
 
     // This maybe 0 or 1 depends on feature bit
     uint32_t mZeroDivisor;
+
+    gl::AttribArray<VkVertexInputBindingDescription2EXT> mPreviousVertexInputBindingDesc;
+    gl::AttribArray<VkVertexInputAttributeDescription2EXT> mPreviousVertexInputAttribDesc;
 };
 }  // namespace rx
 
