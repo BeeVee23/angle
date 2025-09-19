@@ -34,6 +34,24 @@
       "parentUuid": "9b9faea0_90d1acf3",
       "revId": "56496a0c81f54a830d0845879de0011a98d92141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3c0b8a_aac74823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-19T16:25:08Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org - take a look at this diff -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6965982/1..3\n\ni uploaded a change where i explicitly disable `mergeProgramPipelineCachesToGlobalCache` only for samsung\n\nthe bots seem to be ok so far, if that looks fine then we can just drop the revert and i can upload a patch with just the workaround",
+      "parentUuid": "cca83caf_05e7111d",
+      "revId": "56496a0c81f54a830d0845879de0011a98d92141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
