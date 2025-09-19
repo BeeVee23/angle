@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1098d30_e7c3764d",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6852,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T17:50:46Z",
+      "side": 1,
+      "message": "Just a note, removed GLUseProgram. This should be covered by the per-context gCurrentProgram array.",
+      "range": {
+        "startLine": 6852,
+        "startChar": 6,
+        "endLine": 6852,
+        "endChar": 41
+      },
+      "revId": "0f280b5738847dddd467e164d8f5e3247c6f8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
