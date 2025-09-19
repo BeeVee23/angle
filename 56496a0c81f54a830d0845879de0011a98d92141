@@ -16,6 +16,24 @@
       "message": "im quite confused by this\n\ni took a look at the comment from @ynovikov@chromium.org in the linked bug -\u003e https://issues.angleproject.org/issues/445240187#comment5 and am not seeing the connection with the patch\n\nthe only suspect i have is a vulkan driver bug related to mutex locks where they end up deadlocking when there are simultaneous reads / writes into the pipeline cache. I have not seen a single timeout / hang on our device and it looks like the failures are confined to linux drivers?",
       "revId": "56496a0c81f54a830d0845879de0011a98d92141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca83caf_05e7111d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T16:18:44Z",
+      "side": 1,
+      "message": "_Very_ old Nvidia drivers might I add. Here\u0027s an experiment I did by pessimizing access masks in synchronization, this driver fails all over: https://ci.chromium.org/ui/p/angle/builders/try/linux-test/30761/overview\n\nI wouldn\u0027t be surprised if there\u0027s a driver-internal deadlock.\n\n@m.maiya@samsung.com, how about we return to the original behavior on Nvidia drivers older than something (whatever\u0027s on the windows bots)?",
+      "parentUuid": "9b9faea0_90d1acf3",
+      "revId": "56496a0c81f54a830d0845879de0011a98d92141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
