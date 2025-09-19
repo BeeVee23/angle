@@ -121,6 +121,41 @@
       "parentUuid": "6429473a_3f41fff3",
       "revId": "d7067e859e64db51c774467bee51b027756a79ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7340a1a6_3f24f723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-19T19:54:03Z",
+      "side": 1,
+      "message": "Then this can be merged",
+      "revId": "d7067e859e64db51c774467bee51b027756a79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb85e38e_8171d8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359249
+      },
+      "writtenOn": "2025-09-19T19:54:03Z",
+      "side": 1,
+      "message": "OK. thanks, I was trying to see if removing the feature somehow crossed paths with something needed for this test.",
+      "parentUuid": "18e1f724_897de8e9",
+      "revId": "d7067e859e64db51c774467bee51b027756a79ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
