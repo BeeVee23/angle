@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b0960a_233b9199",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-19T19:34:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec342a6_7302c169",
+      "revId": "1a9461f9ebdd5904ff8fcdeac301c44ad0efe56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc02cd39_e69d4f4f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-17T14:10:15Z",
       "side": 1,
       "message": "Best to actually make `unmapBufferHelper` return an error and not swallow it.\n\nAnd a note on UNREACHABLE; if we ever turn this into a real __builtin_unreachable, the block can get pruned by the compiler, so please only use for stuff that are truly unreachable. `ERR() \u003c\u003c \"We didn\u0027t handle this\"` followed by `ASSERT(false)` is more appropriate.",
+      "revId": "1a9461f9ebdd5904ff8fcdeac301c44ad0efe56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73f2127_6a0cba4b",
+        "filename": "src/libANGLE/renderer/vulkan/CLMemoryVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-19T19:34:58Z",
+      "side": 1,
+      "message": "Understood - actually, I found that:\n```\n    ASSERT(mStagingBuffer);\n    mStagingBuffer-\u003egetImpl\u003cCLBufferVk\u003e().unmapBufferHelper();\n```\nwas all that\u0027s needed here (since `unmapBufferHelper` returns void anyways).",
+      "parentUuid": "cc02cd39_e69d4f4f",
       "revId": "1a9461f9ebdd5904ff8fcdeac301c44ad0efe56a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
