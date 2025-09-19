@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ea7165_d8a91dfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T23:34:33Z",
+      "side": 1,
+      "message": "Question: Do you mean the if-statement in `updateDefaultAttrib()`?",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b70bb9e_9d58e1a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T23:34:33Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5083589b_19c2a4c8",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T23:34:33Z",
+      "side": 1,
+      "message": "Question: Is this change possible because the enabled attributes are already handled during `syncState() -\u003e DIRTY_BIT_VERTEX_ARRAY_BINDING -\u003e onVertexArrayChange()`?",
+      "range": {
+        "startLine": 2121,
+        "startChar": 4,
+        "endLine": 2121,
+        "endChar": 69
+      },
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
