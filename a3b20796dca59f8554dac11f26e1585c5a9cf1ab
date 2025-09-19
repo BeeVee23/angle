@@ -118,6 +118,30 @@
       },
       "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace6179d_cda7cfe5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T16:22:53Z",
+      "side": 1,
+      "message": "That should be correct (FYI, `VK_PIPELINE_CACHE_CREATE_INTERNALLY_SYNCHRONIZED_MERGE_BIT_KHR` from VK_KHR_maintenance8 also makes merge internally synchronized).",
+      "parentUuid": "3bc7a5fe_46dcb9f9",
+      "range": {
+        "startLine": 6332,
+        "startChar": 16,
+        "endLine": 6332,
+        "endChar": 72
+      },
+      "revId": "a3b20796dca59f8554dac11f26e1585c5a9cf1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
