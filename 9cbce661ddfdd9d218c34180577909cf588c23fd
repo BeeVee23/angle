@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "732ddf37_6426af77",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T17:49:28Z",
+      "side": 1,
+      "message": "If nothing else, I think a shorter name would be less strident.  Maybe `gCurrentPrograms`, or `gCurrentCprogramArray`, or even `gCurrentProgam2`.",
+      "parentUuid": "6d792e6e_d7a25f38",
+      "range": {
+        "startLine": 3128,
+        "startChar": 32,
+        "endLine": 3128,
+        "endChar": 97
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e906f39_90dd9cc5",
         "filename": "src/libANGLE/capture/FrameCapture.cpp",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-19T02:38:10Z",
       "side": 1,
       "message": "Good opportunity to explain what a sync point is.  i.e. These calls compel us to cycle through buffered calls per context.",
+      "range": {
+        "startLine": 6824,
+        "startChar": 0,
+        "endLine": 6824,
+        "endChar": 34
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5f231f_16e1a41c",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6824,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T17:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e906f39_90dd9cc5",
       "range": {
         "startLine": 6824,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec451fb8_5239b0e6",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T17:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e57635a_010dff9c",
+      "range": {
+        "startLine": 122,
+        "startChar": 30,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37bc7020_6cf9affb",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-09-19T02:38:10Z",
       "side": 1,
       "message": "We\u0027ll always have a gMaxContexts, won\u0027t we?\nAnd its already set to `maxContext + 1`\nI think we can just use it directly.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 6
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c3aac4_97f7b07f",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-19T17:49:28Z",
+      "side": 1,
+      "message": "If `InitializeReplay3`, `InitializeReplay2`, or `InitializeReplay` are called in an older trace it will not be set. Because the TraceInterpreter codegen needs to be the same for all traces (unless we used the class up above), `gCurrentProgramPerContext` will always need to be valid.  For newer traces we need to initialize it with `gMaxContexts`, or if it\u0027s _not_ set then it\u0027s an older trace and we set it to 1.",
+      "parentUuid": "37bc7020_6cf9affb",
       "range": {
         "startLine": 380,
         "startChar": 0,
