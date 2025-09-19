@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184727a4_4b2fb72a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6111,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T18:15:55Z",
+      "side": 1,
+      "message": "I liked your original change, it made sense. How about this?\n\n```suggestion\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, mergeProgramPipelineCachesToGlobalCache,\n                            !mFeatures.preferGlobalPipelineCache.enabled \u0026\u0026\n                            (!mFeatures.supportsGraphicsPipelineLibrary.enabled ||\n                             (mFeatures.preferMonolithicPipelinesOverLibraries.enabled \u0026\u0026\n                              libraryBlobsAreReusedByMonolithicPipelines) ||\n                              (isNvidia \u0026\u0026 driverVersion \u003c angle::VersionTriple(441, 0, 0)));\n```",
+      "range": {
+        "startLine": 6107,
+        "startChar": 0,
+        "endLine": 6111,
+        "endChar": 44
+      },
+      "revId": "d5d89e04a39fadef8caec582828565e520149799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
