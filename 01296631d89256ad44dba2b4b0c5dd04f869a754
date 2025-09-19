@@ -16,6 +16,24 @@
       "message": "Not sure about this one, other structs in this file don\u0027t seem to have initializers.",
       "revId": "01296631d89256ad44dba2b4b0c5dd04f869a754",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbd1826_cd710b2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-19T19:27:43Z",
+      "side": 1,
+      "message": "Yeah, I wouldn\u0027t land a half job TBH. If you\u0027d like to do a clean up, that\u0027d be great, but please do it for all the structs.",
+      "parentUuid": "41e24c53_3f11b88b",
+      "revId": "01296631d89256ad44dba2b4b0c5dd04f869a754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
