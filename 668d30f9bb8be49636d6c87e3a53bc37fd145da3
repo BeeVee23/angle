@@ -33,6 +33,24 @@
       "message": "Since Charlie was asking before, did you intend to make this also use `bindVertexBuffers2` when possible?\n\nI\u0027m personally fine doing that in a follow up CL, but we should look into it for sure. Charlie is right that this would be the path that\u0027s most often taken.",
       "revId": "668d30f9bb8be49636d6c87e3a53bc37fd145da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76e60dd_93edb147",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 26
+      },
+      "lineNbr": 2684,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T19:28:48Z",
+      "side": 1,
+      "message": "Yes, it is being tested in this CL: https://chromium-review.googlesource.com/c/angle/angle/+/6944912\nHowever, there are failures, mainly related to the set-up pipeline flags.",
+      "parentUuid": "b9680345_18f44730",
+      "revId": "668d30f9bb8be49636d6c87e3a53bc37fd145da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
