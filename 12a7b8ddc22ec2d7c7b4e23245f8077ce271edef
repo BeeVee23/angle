@@ -687,6 +687,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef4ab64_71cce26e",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-19T16:25:29Z",
+      "side": 1,
+      "message": "\u003e specifically to this point - this is only true if you need to render to the YUV image, just sampling from it (which i believe is 90% of the YUV usecases) you wont use up a slot\n\nThat is not true. As long as you do not use bufferFormatProperties.format, if means you will have to use one of the angle::FormatID::EXTERNALn slots.\n\n\u003e instead of talking in abstract terms, can you provide an end2end test that specifically covers this \"1% problem\"?\n\nAny rendering to that specific format will fail on new pixel device. They current worked around it in vulkan driver by checking \"isANGLE\", which they try to remove. Most of formats in all drivers I tested either both format has same features (externalFormat literary is the driver internal format of the VkFormat), or bufferFormatProperties.format is invalid. I do not know why this devbice has to expose bufferFormatProperties.format also as valid. IMO they could also expose it as externalFormat only, which is also another alternative solution. But no matter what, I think expose both as valid format and externalFormat has more feature bit is not out of spec, which means ANGLE has to support it.",
+      "parentUuid": "794c3ba2_76f35189",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
