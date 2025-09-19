@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad12fff5_cde4aa44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-19T02:38:10Z",
+      "side": 1,
+      "message": "Mark, still kicking the tires on this.  Thanks for putting it together.",
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d792e6e_d7a25f38",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-19T02:38:10Z",
+      "side": 1,
+      "message": "I\u0027m having a hard time with how goofy this lookup is, showing up directly in the trace.\n\nI explored a bit ways to keep using `gCurrentProgram` but make it smart enough to correctly reflect the current context.  I came up with this below (Gemini assisted), but I __don\u0027t__ think we should use it. I don\u0027t want introduce a class like this.  We want the traces to be easily debuggable/hackable.\n\nSharing it here for posterity:\n\n```\n// Your existing per-context globals must be visible (or passed into the class)\nextern GLuint gCurrentContext;\nextern GLuint *gCurrentProgramPerContext;\n\n// The class that will replace your int\nclass ContextAwareProgram\n{\npublic:\n    // This function is called when you *read* from gCurrentProgram\n    // e.g., gUniformLocations[gCurrentProgram]\n    operator GLuint() const\n    {\n        return gCurrentProgramPerContext[gCurrentContext];\n    }\n\n    // This function is called when you *write* to gCurrentProgram\n    // e.g., gCurrentProgram \u003d myProgram;\n    ContextAwareProgram\u0026 operator\u003d(GLuint programId)\n    {\n        gCurrentProgramPerContext[gCurrentContext] \u003d programId;\n        return *this;\n    }\n};\n\n// Replace the old declaration:\n// extern GLuint gCurrentProgram;\n// With the new one:\nextern ContextAwareProgram gCurrentProgram;\n```",
+      "range": {
+        "startLine": 3128,
+        "startChar": 32,
+        "endLine": 3128,
+        "endChar": 97
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e906f39_90dd9cc5",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6824,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-19T02:38:10Z",
+      "side": 1,
+      "message": "Good opportunity to explain what a sync point is.  i.e. These calls compel us to cycle through buffered calls per context.",
+      "range": {
+        "startLine": 6824,
+        "startChar": 0,
+        "endLine": 6824,
+        "endChar": 34
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e57635a_010dff9c",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-19T02:38:10Z",
+      "side": 1,
+      "message": "Let\u0027s just use zero here to make it explicit.",
+      "range": {
+        "startLine": 122,
+        "startChar": 30,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bc7020_6cf9affb",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-19T02:38:10Z",
+      "side": 1,
+      "message": "We\u0027ll always have a gMaxContexts, won\u0027t we?\nAnd its already set to `maxContext + 1`\nI think we can just use it directly.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 6
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
