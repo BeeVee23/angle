@@ -70,6 +70,24 @@
       "parentUuid": "bcac0a0f_0d4bf645",
       "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492c6de3_0b16ab21",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1603052
+      },
+      "writtenOn": "2025-09-19T18:00:49Z",
+      "side": 1,
+      "message": "Fair enough. Here it\u0027s making an assumption that the user of the function is also aware of this. Making that explicit sounds good - enforce either both are set or set to zero to remove ambiguity.\n\n```\nASSERT((bufferRowLength \u003d\u003d 0 \u0026\u0026 bufferImageHeight \u003d\u003d 0) || (bufferRowLength \u003e\u003d imageExtent.getWidth() \u0026\u0026 bufferImageHeight \u003e\u003d imageExtent.getHeight());\n```",
+      "parentUuid": "61188abc_031d3cfd",
+      "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
