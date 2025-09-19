@@ -22,6 +22,30 @@
       },
       "revId": "d5d89e04a39fadef8caec582828565e520149799",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c19327b_d890c7c4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6111,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-19T19:26:46Z",
+      "side": 1,
+      "message": "if the goal is to enable `mergeProgramPipelineCachesToGlobalCache` for old nvidia drivers the proposed suggestion wouldn\u0027t work because `preferGlobalPipelineCache` is enabled for **all** nvidia drivers\n\ngoing through the bot failures in the original change i see timeouts in swiftshader bots as well -\u003e https://ci.chromium.org/ui/p/angle/builders/try/win-x86-test/28104/overview\nso swiftshader also has buggy pipeline cache implementation?",
+      "parentUuid": "184727a4_4b2fb72a",
+      "range": {
+        "startLine": 6107,
+        "startChar": 0,
+        "endLine": 6111,
+        "endChar": 44
+      },
+      "revId": "d5d89e04a39fadef8caec582828565e520149799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
