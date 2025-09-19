@@ -70,6 +70,30 @@
       },
       "revId": "dbb344d347c2fa57a1ea0649a3ecf52ffba656a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b2cfd6_c00bb1bb",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2685,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-19T20:40:18Z",
+      "side": 1,
+      "message": "To clarify, the VVL above was related to the pipeline flags, not the error caused by `pStrides \u003d nullptr`",
+      "parentUuid": "2f72c812_217c6288",
+      "range": {
+        "startLine": 2685,
+        "startChar": 57,
+        "endLine": 2685,
+        "endChar": 64
+      },
+      "revId": "dbb344d347c2fa57a1ea0649a3ecf52ffba656a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
