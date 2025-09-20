@@ -759,6 +759,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd58bfe_747da6c9",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-20T00:28:23Z",
+      "side": 1,
+      "message": "\u003e That is not true. As long as you do not use bufferFormatProperties.format, if means you will have to use one of the angle::FormatID::EXTERNALn slots\n\nsurprising, the whole point of this change -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6797965/5/src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp#411 (assuming we continue to honor the meaning of `isExternal`) was that we call `getOrAllocExternalFormatID` only when we need `VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT` usage. what am i missing?",
+      "parentUuid": "77816246_06b92311",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
