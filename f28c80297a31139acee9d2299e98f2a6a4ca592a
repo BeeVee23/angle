@@ -16,6 +16,24 @@
       "message": "fyi - this has caused significant regression in internal CI, will go ahead and disable the feature for samsung",
       "revId": "f28c80297a31139acee9d2299e98f2a6a4ca592a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193adee4_14481a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-20T21:40:12Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/6970446",
+      "parentUuid": "a51aff32_cbcb4740",
+      "revId": "f28c80297a31139acee9d2299e98f2a6a4ca592a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
