@@ -807,6 +807,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d6492f_e0bfeef4",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-21T13:11:27Z",
+      "side": 1,
+      "message": "\u003e If you expand isExternal to including RGBA formats, then you will quickly run out of external format slots\n\nis your RGB usecase trying to render to an RGB image via external format? is the AHB\u0027s format not present in the \"Format Equivalence table\"?\n\nAnyways, we could narrow the condition from -\n```\nif ((usage \u0026 VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) !\u003d 0)\n```\nto -\n```\nif (externalRenderTargetSupported \u0026\u0026 (usage \u0026 VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT) !\u003d 0)\n```\nthis way we end up calling `getOrAllocExternalFormatID` for only YUV target usecases\n\nalso, expanding `isExternal` to include RGB formats is not quite valid because the rest of the method strongly assumes \"`isExternal` means yuv\" (see how we initialize a `YcbcrConversionDesc` when `isExternal \u003d\u003d true`)",
+      "parentUuid": "aa47cd6a_4c459253",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
