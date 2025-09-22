@@ -7303,6 +7303,13 @@ bool ValidateGetTexParameterBase(const Context *context,
                 return false;
             }
             break;
+        case GL_TEXTURE_UNNORMALIZED_COORDINATES_ARM:
+            if (!context->getExtensions().textureUnnormalizedCoordinatesARM)
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kTextureUnnormalizedCoordinatesRequired);
+                return false;
+            }
+            break;
 
         default:
             ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kEnumNotSupported, pname);
@@ -8139,6 +8146,13 @@ bool ValidateTexParameterBase(const Context *context,
                     return false;
             }
             break;
+        case GL_TEXTURE_UNNORMALIZED_COORDINATES_ARM:
+            if (!context->getExtensions().textureUnnormalizedCoordinatesARM)
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kTextureUnnormalizedCoordinatesRequired);
+                return false;
+            }
+            break;
         default:
             ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kEnumNotSupported, pname);
             return false;
@@ -8330,6 +8344,13 @@ bool ValidateSamplerParameterBase(const Context *context,
                 return false;
             }
             break;
+        case GL_TEXTURE_UNNORMALIZED_COORDINATES_ARM:
+            if (!context->getExtensions().textureUnnormalizedCoordinatesARM)
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kTextureUnnormalizedCoordinatesRequired);
+                return false;
+            }
+            break;
 
         default:
             ANGLE_VALIDATION_ERRORF(GL_INVALID_ENUM, kEnumNotSupported, pname);
@@ -8413,6 +8434,13 @@ bool ValidateGetSamplerParameterBase(const Context *context,
                 context->getClientVersion() < ES_3_2)
             {
                 ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kExtensionNotEnabled);
+                return false;
+            }
+            break;
+        case GL_TEXTURE_UNNORMALIZED_COORDINATES_ARM:
+            if (!context->getExtensions().textureUnnormalizedCoordinatesARM)
+            {
+                ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kTextureUnnormalizedCoordinatesRequired);
                 return false;
             }
             break;

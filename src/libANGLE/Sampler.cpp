@@ -184,6 +184,17 @@ const ColorGeneric &Sampler::getBorderColor() const
     return mState.getBorderColor();
 }
 
+void Sampler::setUnnormalizedCoordinates(const Context *context, bool useUnnormalizedCoordinates)
+{
+    mState.setUnnormalizedCoordinates(useUnnormalizedCoordinates);
+    signalDirtyState();
+}
+
+bool Sampler::getUnnormalizedCoordinates() const
+{
+    return mState.getUnnormalizedCoordinates();
+}
+
 rx::SamplerImpl *Sampler::getImplementation() const
 {
     return mSampler;
