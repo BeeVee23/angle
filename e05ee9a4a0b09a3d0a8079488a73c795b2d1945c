@@ -94,6 +94,30 @@
       },
       "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f124fa2_3b333a76",
+        "filename": "src/tests/egl_tests/EGLPrintEGLinfoTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-22T20:20:27Z",
+      "side": 1,
+      "message": "\u003e  would it be better to enforce that system angle shouldn\u0027t expose EGL_ANGLE_feature_control extension instead?\n\nNo, that\u0027s unnecessary, and would actually break us because the Android platform loader *does* use `EGL_ANGLE_feature_control` to enable/disable ANGLE features, so we don\u0027t want to disable the extension in ANGLE. The difference is that it doesn\u0027t expose it to apps, like the ANGLE end2end tests.\n\nThis test is fine as-is, we just can\u0027t enforce `EGL_ANGLE_feature_control` is available when testing the system EGL. Note that \"system EGL\" can mean anything: either ANGLE or any other vendor\u0027s driver (Nvidia, Mesa, etc.).",
+      "parentUuid": "c32f020f_4540f17d",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 539,
+        "endChar": 22
+      },
+      "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
