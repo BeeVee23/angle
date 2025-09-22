@@ -20,6 +20,332 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8b1f38b_1f34efc8",
+        "filename": "src/libANGLE/Sampler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\nvoid Sampler::setUnnormalizedCoordinates(const Context *context,\n                                         bool useUnnormalizedCoordinates)\n{\n    mState.setUnnormalizedCoordinates(useUnnormalizedCoordinates);\n    signalDirtyState();\n}\n\nbool Sampler::getUnnormalizedCoordinates() const\n{\n    return mState.getUnnormalizedCoordinates();\n```",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 50
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ba1dfe_8b60f920",
+        "filename": "src/libANGLE/Sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n    void setUnnormalizedCoordinates(const Context *context, bool useUnnormalizedCoordinates);\n    bool getUnnormalizedCoordinates() const;\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f77f9e_85b0dfac",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n    if (samplerState.getUnnormalizedCoordinates())\n```",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eec7037_1216aec7",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\nvoid Texture::setUnnormalizedCoordinates(Context *context, bool useUnnormalizedCoordinates)\n{\n    if (mState.mSamplerState.setUnnormalizedCoordinates(useUnnormalizedCoordinates))\n    {\n        signalDirtyState(DIRTY_BIT_UNNORMALIZED_COORDINATES);\n    }\n}\n\nbool Texture::getUnnormalizedCoordinates() const\n{\n    return mState.mSamplerState.getUnnormalizedCoordinates();\n```",
+      "range": {
+        "startLine": 1227,
+        "startChar": 0,
+        "endLine": 1237,
+        "endChar": 64
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7273ad25_18fac84e",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n    void setUnnormalizedCoordinates(Context *context, bool useUnnormalizedCoordinates);\n    bool getUnnormalizedCoordinates() const;\n```",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 47
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355b2deb_db528fb3",
+        "filename": "src/libANGLE/angletypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\nbool SamplerState::setUnnormalizedCoordinates(bool useUnnormalizedCoordinates)\n{\n    if (mUnnormalizedCoordinates !\u003d useUnnormalizedCoordinates)\n    {\n        mUnnormalizedCoordinates \u003d useUnnormalizedCoordinates;\n        return true;\n    }\n```",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 5
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d44d100_920e1204",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "Nit: Except when there are conflicting extensions, we strip the information regarding where functionality is coming from (i.e. unnormalized coordinates are just that, regardless of whether it\u0027s an ARM extension, EXT, KHR or core that is exposing the functionality):\n\n```suggestion\n    bool setUnnormalizedCoordinates(bool useUnnormalizedCoordinates);\n    bool getUnnormalizedCoordinates() const { return mUnnormalizedCoordinates; }\n```",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 83
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8149a5_cfbea3d9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n    // Some requirement gap between gles and vulkan.\n```",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e899c80f_8dcd27d4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5810,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "Somehow all the VUIDs are off by one:\n\n```suggestion\n        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01074\n```",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32bd6e5_87eeb055",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5815,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01073\n```",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a362e89d_4fe7dfa1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5820,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01075\n```",
+      "range": {
+        "startLine": 5820,
+        "startChar": 11,
+        "endLine": 5820,
+        "endChar": 65
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd3b7a1_c4f82dd0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5823,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these only override the address mode if they are not `VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER`?\n\nPlease add a test for that. Set the texture to use `GL_CLAMP_TO_BORDER`, sample once (make sure border color is returned), then switch to unnormalized coordinates and sample again (and make sure border color is still returned).",
+      "range": {
+        "startLine": 5821,
+        "startChar": 0,
+        "endLine": 5823,
+        "endChar": 0
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22fcf8e_9a7ddfda",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "```suggestion\n        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01076\n```",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff24445_3320412a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5827,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "All these said, I don\u0027t think you really need this block. The ARM_texture_unnormalized_coordinates extension says:\n\n```\n   Add to the conditions for texture completeness below \"Using the preceding\n   definitions, a texture is complete unless any of the following conditions\n   hold true:\":\n\n   * The value of TEXTURE_UNNORMALIZED_COORDINATES_ARM is TRUE, and any of\n   ** the texture is not a two-dimensional texture\n   ** the minification filter is not NEAREST\n   ** the magnification is not NEAREST\n   ** the value of TEXTURE_BASE_LEVEL is not 0\n   ** the value of TEXTURE_WRAP_S and TEXTURE_WRAP_T is not CLAMP_TO_EDGE nor CLAMP_TO_BORDER\n   ** the value of TEXTURE_COMPARE_MODE is not NONE\n```\n\nThis means that the parameters here should already conform to what Vulkan similarly requires. You should be able to ASSERT this, given the texture incompleteness implementation.\n\n---\n\nVulkan doesn\u0027t allow anisotropic filtering, but the GL spec doesn\u0027t say anything about that. If that\u0027s supposed to be work with GLES, overriding it here (and accepting the technical incorrectness is fine). If it isn\u0027t, you should look into amending the GL extension similarly to make the texture incomplete.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729bbd79_599698fb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "Super nit, there\u0027s already a padding you can use:\n\n```suggestion\n    // 1 bit for unnormalized coordinates\n    uint32_t mUnnormalizedCoordinates : 1;\n\n    uint16_t mPadding : 13;\n\n    // 16*8 bits for BorderColor\n    angle::ColorF mBorderColor;\n\n    // 32 bits reserved for future use.\n    uint32_t mReserved\n```",
+      "range": {
+        "startLine": 1433,
+        "startChar": 0,
+        "endLine": 1443,
+        "endChar": 28
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c1b874_7d27c304",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t provide much value, it\u0027s rather obvious what extension this is. What would be more hopeful is a justification why it\u0027s always true. Like \"// Vulkan 1.1 supports unnormalized coordinates unconditionally\"",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc818f1d_cab816bf",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 1
@@ -82,6 +408,23 @@
       "writtenOn": "2025-09-22T12:19:33Z",
       "side": 1,
       "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cb0279_6bc5a0e0",
+        "filename": "src/tests/gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:21:32Z",
+      "side": 1,
+      "message": "Note: these are GLES tests, they should not need to take the Vulkan spec into account. The ARM extension already says:\n\n```\n   When the value of TEXTURE_UNNORMALIZED_COORDINATES_ARM is TRUE, results of\n   a texture lookup are undefined if any of the following conditions is true:\n   - the texture access is performed with a lookup functions that supports\n     texel offsets\n   - the texture access is performed with a lookup functions with projection\n```\n\nSo the restrictions should be attributed to the GL extension itself.\n\nI haven\u0027t verified all this, but if there\u0027s a restriction in Vulkan that doesn\u0027t exist in the GL extension, then:\n\n* Either the GL extension should be amended to add the restriction, or\n* The ANGLE implementation should emulate missing functionality",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
