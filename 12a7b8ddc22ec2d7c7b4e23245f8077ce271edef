@@ -831,6 +831,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a71824c_27eb0904",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-22T15:46:32Z",
+      "side": 1,
+      "message": "\u003e is your RGB usecase trying to render to an RGB image via external format?\n\nIf you expand isExternal to not look at `bufferFormatProperties.format`, then it will go down as isExternal code path and use external format.\n\nHonestly I am not seeing problem with this CL. But feel free to come up with another CL/patch if there is better solutions.",
+      "parentUuid": "e0d6492f_e0bfeef4",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
