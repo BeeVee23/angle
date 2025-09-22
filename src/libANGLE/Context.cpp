@@ -3919,6 +3919,9 @@ Extensions Context::generateSupportedExtensions() const
         // Multisample arrays could be supported on ES 3.0
         // although the extension spec requires ES 3.1.
         supportedExtensions.textureStorageMultisample2dArrayOES = false;
+
+        // ARM_texture_unnormalized_coordinates requires ES 3.0
+        supportedExtensions.textureUnnormalizedCoordinatesARM = false;
     }
 
     if (getClientVersion() < ES_3_1)
