@@ -166,6 +166,7 @@ angle_end2end_tests_sources = [
   "gl_tests/TextureMultisampleTest.cpp",
   "gl_tests/TextureRectangleTest.cpp",
   "gl_tests/TextureTest.cpp",
+  "gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
   "gl_tests/TextureUploadFormatTest.cpp",
   "gl_tests/TiledRenderingTest.cpp",
   "gl_tests/TimeoutDrawTest.cpp",
