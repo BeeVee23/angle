@@ -70,6 +70,30 @@
       },
       "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32f020f_4540f17d",
+        "filename": "src/tests/egl_tests/EGLPrintEGLinfoTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T18:32:00Z",
+      "side": 1,
+      "message": "re: purpose of the test - when we run internal CI it will be with the angle libs packaged in the APK, so it should print out the list of features and extensions. It will be valuable for A/B testing of enabled features / extensions\n\n\u003e anything that relies on EGL_ANGLE_feature_control cannot be tested when ANGLE is the system driver in Android\n\n@timvp@google.com - would it be better to enforce that system angle shouldn\u0027t expose `EGL_ANGLE_feature_control` extension instead?",
+      "parentUuid": "9ab76a56_5f880e89",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 539,
+        "endChar": 22
+      },
+      "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
