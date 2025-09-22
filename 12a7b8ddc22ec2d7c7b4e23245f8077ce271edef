@@ -879,6 +879,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7541f4_f0f54694",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1331776
+      },
+      "writtenOn": "2025-09-22T21:13:17Z",
+      "side": 1,
+      "message": "My patch started having trouble with RGB formats.  There\u0027s more that would need to change, as cclao@ suspected.\n\nI also spoke to a colleague who was involved in writing these specifications, and he said that I was overzealous in my interpration.\n\n\u003e We provide VkExternalFormatANDROID for any AHB, right? If so, this suggests that we cannot \"override\" the external format with a VkFormat and expect to get different features. We can only look at what features are supplied in formatFeatures, and considering the internal format\u0027s capabilities at all is wrong.\n\nStrictly speaking we may provide `VkExternalFormatANDROID` with a zero `externalFormat` or no `VkExternalFormatANDROID` at all -- both of these would permit us to create external-format images with our own `VkFormat` at which point the features of the foermat would take precedence.  It is our choise (and possibly a bug) if we always provide the `VkExternalFormatANDROID` with `externalFormat` set in all cases.  It would be better to\n\n1. check both sets of capabilities as in this patch, and\n2. ensure that if we detect that the internal format has the features we want, we ensure that no `VkExternalFormatANDROID` with a nonzero `externalFormat` is provided at image creation.",
+      "parentUuid": "6a71824c_27eb0904",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
