@@ -22,6 +22,30 @@
       },
       "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2394335a_e13db780",
+        "filename": "src/tests/egl_tests/EGLPrintEGLinfoTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-22T18:00:38Z",
+      "side": 1,
+      "message": "This has come up several times already but to reiterate, anything that relies on `EGL_ANGLE_feature_control` cannot be tested when ANGLE is the system driver in Android.\n\nThese tests still provide value in upstream ANGLE though.\n\n\u003e Do we need to worry about testing the extensions of the system ANGLE?\n\nI don\u0027t understand this question.",
+      "parentUuid": "471ff4b0_ba51dea2",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 539,
+        "endChar": 22
+      },
+      "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
