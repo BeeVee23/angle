@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21314e86_9bdf5066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T13:07:00Z",
+      "side": 1,
+      "message": "Thanks for the clean up",
+      "revId": "8265b3533ec26a3f840d07fa2cc47c80e843adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2be9b1f_be3fd9f9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T13:07:00Z",
+      "side": 1,
+      "message": "nit: Given how large the file is, `buggyNvidiaDrivers` gives too little context. Either that name should include what bug it refers to, or just inline that logic like elsewhere:\n\n```suggestion\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, externallySynchronizePipelineCacheAccess,\n                            mFeatures.mergeProgramPipelineCachesToGlobalCache.enabled ||\n                                mFeatures.preferMonolithicPipelinesOverLibraries.enabled ||\n                                (isNvidia \u0026\u0026 driverVersion \u003c angle::VersionTriple(441, 0, 0)));\n```",
+      "range": {
+        "startLine": 6118,
+        "startChar": 0,
+        "endLine": 6122,
+        "endChar": 52
+      },
+      "revId": "8265b3533ec26a3f840d07fa2cc47c80e843adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
