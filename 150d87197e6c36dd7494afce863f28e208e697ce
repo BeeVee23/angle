@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9aed642_15d2b0c9",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3932,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-22T12:19:33Z",
+      "side": 1,
+      "message": "nit: Please add an empty line above the comment.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc818f1d_cab816bf",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7308,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-22T12:19:33Z",
+      "side": 1,
+      "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173724e2_5eca0418",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8152,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-22T12:19:33Z",
+      "side": 1,
+      "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842c77cf_cd0d3b43",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8351,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-22T12:19:33Z",
+      "side": 1,
+      "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac0a06b_5c2e9d01",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8445,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-22T12:19:33Z",
+      "side": 1,
+      "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
