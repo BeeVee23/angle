@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6dc349_819d1551",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-09-22T14:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c3b7af_41bb7816",
+      "range": {
+        "startLine": 3128,
+        "startChar": 32,
+        "endLine": 3128,
+        "endChar": 97
+      },
+      "revId": "9cbce661ddfdd9d218c34180577909cf588c23fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e906f39_90dd9cc5",
