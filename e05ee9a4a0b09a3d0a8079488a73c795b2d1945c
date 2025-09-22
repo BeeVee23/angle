@@ -118,6 +118,30 @@
       },
       "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce751ba8_ab4127d8",
+        "filename": "src/tests/egl_tests/EGLPrintEGLinfoTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T20:40:06Z",
+      "side": 1,
+      "message": "\u003e we just can\u0027t enforce EGL_ANGLE_feature_control is available when testing the system EGL\n\nthen it might be better to just do -\n`ANGLE_SKIP_TEST_IF(!IsEGLClientExtensionEnabled(\"EGL_ANGLE_feature_control\");`\nright?",
+      "parentUuid": "7f124fa2_3b333a76",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 539,
+        "endChar": 22
+      },
+      "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
