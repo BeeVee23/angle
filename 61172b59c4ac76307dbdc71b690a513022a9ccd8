@@ -16,6 +16,23 @@
       "message": "Avi: PTAL, some of our users (Dawn in this case) use older SDKs still.",
       "revId": "61172b59c4ac76307dbdc71b690a513022a9ccd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a054ea5_7bcadd38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000023
+      },
+      "writtenOn": "2025-09-22T17:45:39Z",
+      "side": 1,
+      "message": "Gotcha.",
+      "revId": "61172b59c4ac76307dbdc71b690a513022a9ccd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
