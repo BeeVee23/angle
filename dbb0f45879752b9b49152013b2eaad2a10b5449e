@@ -16,6 +16,24 @@
       "message": "Thank you, the change is shaping up nicely. There are lots of failures, but that should be pretty much all because of the other backends. They have a `switch` on the extended dirty bits too, and they should just add the new bit and do nothing about it (since they don\u0027t expose the extension).",
       "revId": "dbb0f45879752b9b49152013b2eaad2a10b5449e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2867cb1_be84b4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3653504
+      },
+      "writtenOn": "2025-09-22T07:24:01Z",
+      "side": 1,
+      "message": "Hi @syoussefi@chromium.org, FragmentShadingRate and FragmentShadingRatePrimitive are already enabled on ANGLE. I rebased my patch on top of the main branch. I ran a dry run and saw a lot of failures. Is there anything else I need to do? Thanks",
+      "parentUuid": "c7fc9418_8ae7bb99",
+      "revId": "dbb0f45879752b9b49152013b2eaad2a10b5449e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
