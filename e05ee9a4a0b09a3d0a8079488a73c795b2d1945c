@@ -142,6 +142,30 @@
       },
       "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b64596_131549eb",
+        "filename": "src/tests/egl_tests/EGLPrintEGLinfoTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-22T21:14:25Z",
+      "side": 1,
+      "message": "You\u0027re right that there are two ways to approach these types of tests:\n\n1. Skip if `isDriverSystemEgl()`\n2. Skip if `!IsEGLClientExtensionEnabled()`\n\nThe high level goal is to be notified when something starts failing, like if ANGLE stops exposing `EGL_ANGLE_feature_control`.\n\nBeing the system driver on Android is a relatively new (and niche) use-case for ANGLE, so we\u0027ve been using option (1) to allow the tests to enforce the expected behavior everywhere else. For example, Chromium relies on `EGL_ANGLE_feature_control`, along with many of ANGLE\u0027s own tests.\n\nIf we use option (2), these tests could stop running without any indication that something larger is going wrong. Instead, we\u0027d have to rely on someone noticing that the number of running tests has reduced, and then track down why.\n\nAs I stated earlier though, the Android loader uses `EGL_ANGLE_feature_control`. so the (obvious) gap in testing is we can\u0027t verify that extension works correctly and the loader can enable/disable ANGLE features. This may be something we need to address at some point in the future, but for now we can rely on ANGLE\u0027s upstream CQ testing to validate `EGL_ANGLE_feature_control` (a) exists and (b) toggles features correctly.\n\n----\n\nAll that being said, this CL is still my recommendation for how to handle this.",
+      "parentUuid": "ce751ba8_ab4127d8",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 539,
+        "endChar": 22
+      },
+      "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
