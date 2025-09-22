@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14b1fa29_e4ec0ac4",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T12:48:46Z",
+      "side": 1,
+      "message": "nit:\n\n```suggestion\n    vk::ImageAccess srcImagelayout \u003d src-\u003eisDepthOrStencil() ?\n        vk::ImageAccess::FragmentShaderReadOnly :\n        vk::ImageAccess::DepthReadStencilReadFragmentShaderRead;\n```",
+      "range": {
+        "startLine": 2971,
+        "startChar": 0,
+        "endLine": 2972,
+        "endChar": 95
+      },
+      "revId": "719db0ea4e115e23af3ab93a9ed51d3e0319ce52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7449ea92_fa403028",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T12:48:46Z",
+      "side": 1,
+      "message": "```suggestion\n                srcImagelayout \u003d vk::ImageAccess::ColorWriteFragmentShaderFeedback;\n```",
+      "revId": "719db0ea4e115e23af3ab93a9ed51d3e0319ce52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da82bd7_49eda042",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T12:48:46Z",
+      "side": 1,
+      "message": "```suggestion\n        srcImagelayout \u003d vk::ImageAccess::DepthStencilFragmentShaderFeedback;\n```",
+      "revId": "719db0ea4e115e23af3ab93a9ed51d3e0319ce52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
