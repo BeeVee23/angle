@@ -94,6 +94,30 @@
       },
       "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f6fe08_239de347",
+        "filename": "src/tests/deqp_support/deqp_gles3_test_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-09-22T17:11:10Z",
+      "side": 1,
+      "message": "CI: the last instance was on 09/15\nTry: the last instance was on 09/16\n\nSomehow the flaky timeout disappeared in the past few days.   Abandoning this change.",
+      "parentUuid": "a8d9b72e_17ad926b",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 126
+      },
+      "revId": "c68baeef1ab0ed5006b47fe4d083a5ea92f4e43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
