@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb6b3ec_e04b677e",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4558,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-22T15:17:59Z",
+      "side": 1,
+      "message": "Based on the crashing test:\n```\nautoninja -C out/DebugWithCapture angle_end2end_tests\nout/DebugWithCapture$ ../../src/tests/capture_tests/capture_tests.py\n```\nLooks like you need to check whether `getElementArrayBuffer` is actually bound before dereferencing it, i.e.:\n```\n    gl::Buffer *elementArrayBuffer \u003d currentVertexArray-\u003egetElementArrayBuffer();\n    if (elementArrayBuffer)\n    {\n        resetHelper.setStartingBufferBinding(gl::BufferBinding::ElementArray,\n                                             currentVertexArray-\u003egetElementArrayBuffer()-\u003eid());\n    }\n```",
+      "range": {
+        "startLine": 4558,
+        "startChar": 61,
+        "endLine": 4558,
+        "endChar": 82
+      },
+      "revId": "596f4e1ff99dc86e4f39f3c500dadfd46cc5cfec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
