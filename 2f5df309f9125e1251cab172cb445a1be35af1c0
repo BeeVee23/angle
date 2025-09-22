@@ -145,6 +145,24 @@
       },
       "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d40e66_2de9d84a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-22T17:31:31Z",
+      "side": 1,
+      "message": "See the existing test\n```\nTEST_P(StateChangeTest, DisablingBufferedVertexAttribute)\n```\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/StateChangeTest.cpp;l\u003d329?q\u003dDisablingBufferedVertexAttribute\u0026ss\u003dchromium",
+      "parentUuid": "ea17ac8e_1d900880",
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
