@@ -70,6 +70,24 @@
       "parentUuid": "0b3c0b8a_aac74823",
       "revId": "56496a0c81f54a830d0845879de0011a98d92141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627d4d37_c4948a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2025-09-22T17:46:18Z",
+      "side": 1,
+      "message": "[CI](https://ci.chromium.org/ui/p/angle/builders/ci/linux-test?limit\u003d200) bot: the last instance of \"matrix_to_matrix\" timeout was on 09/15.\n[Try](https://ci.chromium.org/ui/p/angle/builders/try/linux-test?limit\u003d200) bot: the last instance of \"matrix_to_matrix\" timeout was on 09/16.\n\nSomehow the sporadic timeouts disappeared in the past few days.  We can abandon this revert for now.  If it shows up again, we can re-visit the issue.\n\nCC next oncall @geofflang@chromium.org",
+      "parentUuid": "8efe8e01_cc138e4c",
+      "revId": "56496a0c81f54a830d0845879de0011a98d92141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
