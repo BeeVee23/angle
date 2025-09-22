@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6472d274_48c34523",
+        "filename": "src/libANGLE/renderer/metal/mtl_utils.mm",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-22T18:32:35Z",
+      "side": 1,
+      "message": "This line is not quite correct. It should be:\n```\n(TARGET_OS_OSX \u0026\u0026 (__MAC_OS_X_VERSION_MAX_ALLOWED \u003e\u003d 150000)) ||\n(TARGET_OS_IOS \u0026\u0026 (__IPHONE_OS_VERSION_MAX_ALLOWED \u003e\u003d 180000)) ||\n(TARGET_OS_TV \u0026\u0026 (__TV_OS_VERSION_MAX_ALLOWED \u003e\u003d 180000)) ||\nTARGET_OS_VISION\n```",
+      "revId": "0e7195082ea867e6388587082ce7f3bbcf81e601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
