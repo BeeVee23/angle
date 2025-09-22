@@ -456,6 +456,9 @@ class SamplerState final
         return mCompleteness.packed == samplerState.mCompleteness.packed;
     }
 
+    bool setUnnormalizedCoordinatesArm(bool useUnnormalizedCoordinatesArm);
+    bool getUnnormalizedCoordinatesArm() const { return mUnnormalizedCoordinates; }
+
   private:
     void updateWrapTCompareMode();
 
@@ -486,6 +489,7 @@ class SamplerState final
     };
 
     Completeness mCompleteness;
+    bool mUnnormalizedCoordinates;
 };
 
 bool operator==(const SamplerState &a, const SamplerState &b);

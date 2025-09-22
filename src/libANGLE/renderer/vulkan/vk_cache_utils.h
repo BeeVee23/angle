@@ -1436,8 +1436,11 @@ class SamplerDesc final
     // 16*8 bits for BorderColor
     angle::ColorF mBorderColor;
 
-    // 32 bits reserved for future use.
-    uint32_t mReserved;
+    // 1 bit for unnormalized coordinates
+    uint32_t mUnnormalizedCoordinates : 1;
+
+    // 31 bits reserved for future use.
+    uint32_t mReserved : 31;
 };
 
 static_assert(sizeof(SamplerDesc) == 56, "Unexpected SamplerDesc size");

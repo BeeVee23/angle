@@ -1474,6 +1474,9 @@ void Renderer::ensureCapsInitialized() const
             mFragmentShadingRateProperties.fragmentShadingRateNonTrivialCombinerOps);
     }
 
+    // GL_ARM_texture_unnormalized_coordinates
+    mNativeExtensions.textureUnnormalizedCoordinatesARM = true;
+
     // Log any missing extensions required for GLES 3.2.
     LogMissingExtensionsForGLES32(mNativeExtensions);
 }

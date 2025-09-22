@@ -374,6 +374,16 @@ void SamplerState::updateWrapTCompareMode()
     mCompleteness.typed.wrapTCompareMode = wrap | compare;
 }
 
+bool SamplerState::setUnnormalizedCoordinatesArm(bool useUnnormalizedCoordinatesArm)
+{
+    if (mUnnormalizedCoordinates != useUnnormalizedCoordinatesArm)
+    {
+        mUnnormalizedCoordinates = useUnnormalizedCoordinatesArm;
+        return true;
+    }
+    return false;
+}
+
 ImageUnit::ImageUnit()
     : texture(), level(0), layered(false), layer(0), access(GL_READ_ONLY), format(GL_R32UI)
 {}

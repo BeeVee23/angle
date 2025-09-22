@@ -71,6 +71,9 @@ class Sampler final : public RefCountObject<SamplerID>, public LabeledObject, pu
     void setBorderColor(const Context *context, const ColorGeneric &color);
     const ColorGeneric &getBorderColor() const;
 
+    void setUnnormalizedCoordinatesArm(const Context *context, bool useUnnormalizedCoordinatesArm);
+    bool getUnnormalizedCoordinatesArm() const;
+
     const SamplerState &getSamplerState() const { return mState; }
 
     rx::SamplerImpl *getImplementation() const;

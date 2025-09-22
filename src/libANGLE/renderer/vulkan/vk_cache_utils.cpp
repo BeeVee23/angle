@@ -5650,6 +5650,7 @@ void SamplerDesc::reset()
     mBorderColor.alpha = 0.0f;
     mReserved          = 0;
     mUsesSecondComponentForStencil = 0;
+    mUnnormalizedCoordinates       = 0;
 }
 
 void SamplerDesc::update(Renderer *renderer,
@@ -5743,6 +5744,7 @@ void SamplerDesc::update(Renderer *renderer,
     SetBitField(mAddressModeW, gl_vk::GetSamplerAddressMode(samplerState.getWrapR()));
     SetBitField(mCompareEnabled, compareEnable);
     SetBitField(mCompareOp, compareOp);
+    SetBitField(mUnnormalizedCoordinates, samplerState.getUnnormalizedCoordinatesArm());
 
     if (!gl::IsMipmapFiltered(minFilter))
     {
@@ -5799,7 +5801,30 @@ angle::Result SamplerDesc::init(ContextVk *contextVk, Sampler *sampler) const
     createInfo.minLod                  = mMinLod;
     createInfo.maxLod                  = mMaxLod;
     createInfo.borderColor             = VK_BORDER_COLOR_INT_TRANSPARENT_BLACK;
-    createInfo.unnormalizedCoordinates = VK_FALSE;
+    createInfo.unnormalizedCoordinates = static_cast<VkBool32>(mUnnormalizedCoordinates);
+
+    // Some requirment gap between gles and vulkan.
+    if (mUnnormalizedCoordinates)
+    {
+        // If unnormalizedCoordinates is VK_TRUE, minLod and maxLod must be zero
+        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01075
+        createInfo.minLod = 0;
+        createInfo.maxLod = 0;
+
+        // If unnormalizedCoordinates is VK_TRUE, mipmapMode must be VK_SAMPLER_MIPMAP_MODE_NEAREST
+        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01074
+        createInfo.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
+
+        // If unnormalizedCoordinates is VK_TRUE, addressModeU and addressModeV must each be either
+        // VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE or VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER
+        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01076
+        createInfo.addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+        createInfo.addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+
+        // If unnormalizedCoordinates is VK_TRUE, anisotropyEnable must be VK_FALSE
+        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01077
+        createInfo.anisotropyEnable = VK_FALSE;
+    }
 
     VkSamplerYcbcrConversionInfo samplerYcbcrConversionInfo = {};
     if (mYcbcrConversionDesc.valid())
