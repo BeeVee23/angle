@@ -166,6 +166,30 @@
       },
       "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc44383_378dd059",
+        "filename": "src/tests/egl_tests/EGLPrintEGLinfoTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T21:25:29Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "52b64596_131549eb",
+      "range": {
+        "startLine": 539,
+        "startChar": 4,
+        "endLine": 539,
+        "endChar": 22
+      },
+      "revId": "e05ee9a4a0b09a3d0a8079488a73c795b2d1945c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
