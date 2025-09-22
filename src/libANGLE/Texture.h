@@ -404,6 +404,10 @@ class Texture final : public RefCountObject<TextureID>,
 
     void setProtectedContent(Context *context, bool hasProtectedContent);
     bool hasProtectedContent() const override;
+
+    void setUnnormalizedCoordinates(Context *context, bool useUnnormalizedCoordinates);
+    bool getUnnormalizedCoordinates() const;
+
     bool hasFoveatedRendering() const override { return isFoveationEnabled(); }
     const gl::FoveationState *getFoveationState() const override { return &mState.mFoveationState; }
 
@@ -726,6 +730,7 @@ class Texture final : public RefCountObject<TextureID>,
         DIRTY_BIT_SRGB_DECODE,
         DIRTY_BIT_SRGB_OVERRIDE,
         DIRTY_BIT_BORDER_COLOR,
+        DIRTY_BIT_UNNORMALIZED_COORDINATES,
 
         // Texture state
         DIRTY_BIT_SWIZZLE_RED,
