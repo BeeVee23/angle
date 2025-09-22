@@ -69,6 +69,24 @@
       "parentUuid": "c87f5f92_8fbb41ff",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2f5395_2836894e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T16:47:23Z",
+      "side": 1,
+      "message": "ah, got it. will wait for +2 from @cnorthrop@google.com\n\n\u003e not the 3-plane version of it\n\nfyi - android uses the `YV12` name for the 3-plane version",
+      "parentUuid": "94e545d9_457b48ce",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
