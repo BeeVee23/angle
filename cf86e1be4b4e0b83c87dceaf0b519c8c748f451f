@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e8185b_da50804e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-22T19:08:19Z",
+      "side": 1,
+      "message": "This will not be true here. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d5917?q\u003duseVertexInputBindingStrideDynamicState\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "range": {
+        "startLine": 2683,
+        "startChar": 26,
+        "endLine": 2683,
+        "endChar": 65
+      },
+      "revId": "cf86e1be4b4e0b83c87dceaf0b519c8c748f451f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
