@@ -87,6 +87,24 @@
       "parentUuid": "94e545d9_457b48ce",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0fcd053_0d997fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-09-22T18:39:07Z",
+      "side": 1,
+      "message": "Having a hard time finding a definitive source for it being three plane, but multiple anecdotal sources, including in SwiftShader in our tree:\n```\nint AHardwareBufferExternalMemory::externalImageRowPitchBytes(VkImageAspectFlagBits aspect) const\n{\n        ASSERT(allocateInfo.dedicatedImageHandle !\u003d nullptr);\n\n        switch(ahbDesc.format)\n        {\n        case AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420:\n        case AHARDWAREBUFFER_FORMAT_YV12:\n        case AHARDWAREBUFFER_FORMAT_YCbCr_P010:\n                switch(aspect)\n                {\n                case VK_IMAGE_ASPECT_PLANE_0_BIT:\n                        return static_cast\u003cint\u003e(ahbPlanes.planes[0].rowStride);\n                case VK_IMAGE_ASPECT_PLANE_1_BIT:\n                        return static_cast\u003cint\u003e(ahbPlanes.planes[1].rowStride);\n                case VK_IMAGE_ASPECT_PLANE_2_BIT:\n                        return static_cast\u003cint\u003e(ahbPlanes.planes[2].rowStride);\n```",
+      "parentUuid": "0a2f5395_2836894e",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
