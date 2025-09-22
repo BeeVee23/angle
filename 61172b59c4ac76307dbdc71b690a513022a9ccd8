@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c66a93e_56586776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-09-22T16:39:19Z",
+      "side": 1,
+      "message": "Avi: PTAL, some of our users (Dawn in this case) use older SDKs still.",
+      "revId": "61172b59c4ac76307dbdc71b690a513022a9ccd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
