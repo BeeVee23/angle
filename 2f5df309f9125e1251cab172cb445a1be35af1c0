@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da7fb0b_41e59dfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-22T17:00:35Z",
+      "side": 1,
+      "message": "`updateDefaultAttrib` and `onVertexAttributeChange`. And reduce the code duplication as well.",
+      "parentUuid": "74ea7165_d8a91dfd",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b70bb9e_9d58e1a5",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "The last draw will trigger `VertexArrayVk::syncState`, which trigger `VertexArrayVk::syncDirtyDisabledAttrib`, which calls `contextVk-\u003einvalidateDefaultAttribute(attribIndex);`. I don\u0027t see how this will no work?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/VertexArrayVk.cpp;l\u003d1087;drc\u003d89f6321d4c72ccc4b16de1d3e700e66b878e624b;bpv\u003d1;bpt\u003d1",
       "parentUuid": "d15f0722_f799e8e2",
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f76a65_851db2c2",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-22T17:00:35Z",
+      "side": 1,
+      "message": "I don\u0027t think there is behavior change here before and after this CL. But yes, the enabled attributes are handled by onVertexArrayChange.",
+      "parentUuid": "5083589b_19c2a4c8",
+      "range": {
+        "startLine": 2121,
+        "startChar": 4,
+        "endLine": 2121,
+        "endChar": 69
+      },
       "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
