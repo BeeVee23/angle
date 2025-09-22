@@ -424,6 +424,33 @@ bool TextureState::computeSamplerCompleteness(const SamplerState &samplerState,
         }
     }
 
+    if (samplerState.getUnnormalizedCoordinates())
+    {
+        if (getType() != TextureType::_2D)
+        {
+            return false;
+        }
+        if (samplerState.getMinFilter() != GL_NEAREST || samplerState.getMinFilter() != GL_NEAREST)
+        {
+            return false;
+        }
+        if (getBaseLevel() != 0)
+        {
+            return false;
+        }
+        if (samplerState.getWrapS() != GL_CLAMP_TO_EDGE ||
+            samplerState.getWrapS() != GL_CLAMP_TO_BORDER ||
+            samplerState.getWrapT() != GL_CLAMP_TO_EDGE ||
+            samplerState.getWrapT() != GL_CLAMP_TO_BORDER)
+        {
+            return false;
+        }
+        if (samplerState.getCompareMode() != GL_NONE)
+        {
+            return false;
+        }
+    }
+
     return true;
 }
 
@@ -1195,6 +1222,19 @@ void Texture::setProtectedContent(Context *context, bool hasProtectedContent)
 bool Texture::hasProtectedContent() const
 {
     return mState.mHasProtectedContent;
+}
+
+void Texture::setUnnormalizedCoordinates(Context *context, bool useUnnormalizedCoordinates)
+{
+    if (mState.mSamplerState.setUnnormalizedCoordinates(useUnnormalizedCoordinates))
+    {
+        signalDirtyState(DIRTY_BIT_UNNORMALIZED_COORDINATES);
+    }
+}
+
+bool Texture::getUnnormalizedCoordinates() const
+{
+    return mState.mSamplerState.getUnnormalizedCoordinates();
 }
 
 void Texture::setRenderabilityValidation(Context *context, bool renderabilityValidation)
