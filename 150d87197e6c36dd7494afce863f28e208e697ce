@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "089e3e7f_fb0bdf17",
+        "filename": "src/libANGLE/Sampler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "c8b1f38b_1f34efc8",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 50
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ba1dfe_8b60f920",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-22T16:21:32Z",
       "side": 1,
       "message": "```suggestion\n    void setUnnormalizedCoordinates(const Context *context, bool useUnnormalizedCoordinates);\n    bool getUnnormalizedCoordinates() const;\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc38657_509ae8ae",
+        "filename": "src/libANGLE/Sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "74ba1dfe_8b60f920",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cab6023_9d1727c3",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e9f77f9e_85b0dfac",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eec7037_1216aec7",
@@ -94,6 +160,30 @@
       "writtenOn": "2025-09-22T16:21:32Z",
       "side": 1,
       "message": "```suggestion\nvoid Texture::setUnnormalizedCoordinates(Context *context, bool useUnnormalizedCoordinates)\n{\n    if (mState.mSamplerState.setUnnormalizedCoordinates(useUnnormalizedCoordinates))\n    {\n        signalDirtyState(DIRTY_BIT_UNNORMALIZED_COORDINATES);\n    }\n}\n\nbool Texture::getUnnormalizedCoordinates() const\n{\n    return mState.mSamplerState.getUnnormalizedCoordinates();\n```",
+      "range": {
+        "startLine": 1227,
+        "startChar": 0,
+        "endLine": 1237,
+        "endChar": 64
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f7230d_107b2208",
+        "filename": "src/libANGLE/Texture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9eec7037_1216aec7",
       "range": {
         "startLine": 1227,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56266187_e2ad7d9a",
+        "filename": "src/libANGLE/Texture.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7273ad25_18fac84e",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 47
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "355b2deb_db528fb3",
@@ -140,6 +254,30 @@
       "writtenOn": "2025-09-22T16:21:32Z",
       "side": 1,
       "message": "```suggestion\nbool SamplerState::setUnnormalizedCoordinates(bool useUnnormalizedCoordinates)\n{\n    if (mUnnormalizedCoordinates !\u003d useUnnormalizedCoordinates)\n    {\n        mUnnormalizedCoordinates \u003d useUnnormalizedCoordinates;\n        return true;\n    }\n```",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 5
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e28b8220_be4463be",
+        "filename": "src/libANGLE/angletypes.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "355b2deb_db528fb3",
       "range": {
         "startLine": 377,
         "startChar": 0,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3871b95_343a2a20",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1d44d100_920e1204",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 83
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8149a5_cfbea3d9",
@@ -186,6 +348,24 @@
       "writtenOn": "2025-09-22T16:21:32Z",
       "side": 1,
       "message": "```suggestion\n    // Some requirement gap between gles and vulkan.\n```",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09551767_64579315",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5806,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "be8149a5_cfbea3d9",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +387,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37796866_1685b914",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5810,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e899c80f_8dcd27d4",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d32bd6e5_87eeb055",
@@ -224,6 +422,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a4ca05_905fff51",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5815,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d32bd6e5_87eeb055",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a362e89d_4fe7dfa1",
@@ -237,6 +453,30 @@
       "writtenOn": "2025-09-22T16:21:32Z",
       "side": 1,
       "message": "```suggestion\n        // VUID-VkSamplerCreateInfo-unnormalizedCoordinates-01075\n```",
+      "range": {
+        "startLine": 5820,
+        "startChar": 11,
+        "endLine": 5820,
+        "endChar": 65
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73e6bbe_7947c7d0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5820,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a362e89d_4fe7dfa1",
       "range": {
         "startLine": 5820,
         "startChar": 11,
@@ -287,6 +527,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff7ad74_5bb08607",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5825,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b22fcf8e_9a7ddfda",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff24445_3320412a",
@@ -317,6 +575,30 @@
       "writtenOn": "2025-09-22T16:21:32Z",
       "side": 1,
       "message": "Super nit, there\u0027s already a padding you can use:\n\n```suggestion\n    // 1 bit for unnormalized coordinates\n    uint32_t mUnnormalizedCoordinates : 1;\n\n    uint16_t mPadding : 13;\n\n    // 16*8 bits for BorderColor\n    angle::ColorF mBorderColor;\n\n    // 32 bits reserved for future use.\n    uint32_t mReserved\n```",
+      "range": {
+        "startLine": 1433,
+        "startChar": 0,
+        "endLine": 1443,
+        "endChar": 28
+      },
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2a895c_2bcb0f3e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-22T23:48:09Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "729bbd79_599698fb",
       "range": {
         "startLine": 1433,
         "startChar": 0,
