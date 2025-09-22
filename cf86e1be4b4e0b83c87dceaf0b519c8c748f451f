@@ -70,6 +70,30 @@
       },
       "revId": "cf86e1be4b4e0b83c87dceaf0b519c8c748f451f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431fe0c3_d8d32e6b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2683,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-22T20:04:09Z",
+      "side": 1,
+      "message": "Right now, setting `pStrides \u003d nullptr` results in failure due to the value not being correctly passed to `SecondaryCommandBuffer`. A draft for this is added here: https://chromium-review.googlesource.com/c/angle/angle/+/6969488\nHowever, in that CL, we are currently setting the passed value to a special value in case we want to pass `nullptr`.\nIt is also possible to merge the two changes.",
+      "parentUuid": "e89802b8_e96f9262",
+      "range": {
+        "startLine": 2683,
+        "startChar": 26,
+        "endLine": 2683,
+        "endChar": 65
+      },
+      "revId": "cf86e1be4b4e0b83c87dceaf0b519c8c748f451f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
