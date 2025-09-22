@@ -51,6 +51,24 @@
       "parentUuid": "d2b40c75_75c88638",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94e545d9_457b48ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T16:27:48Z",
+      "side": 1,
+      "message": "What I meant is, for example just looking at this name: `AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420`, I can\u0027t tell off hand that this is definitely the 2-plane format (`VK_FORMAT_G8_B8R8_2PLANE_420_UNORM_KHR`), and not the 3-plane version of it (`VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM_KHR`)",
+      "parentUuid": "c87f5f92_8fbb41ff",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
