@@ -52,6 +52,24 @@
       "parentUuid": "cca83caf_05e7111d",
       "revId": "56496a0c81f54a830d0845879de0011a98d92141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8efe8e01_cc138e4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T17:06:23Z",
+      "side": 1,
+      "message": "@solti@google.com or @ynovikov@chromium.org - i landed a change just now here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6969910 which should resolve the timeout issues. Could you please confirm it form your side (so this revert can be abandoned)?",
+      "parentUuid": "0b3c0b8a_aac74823",
+      "revId": "56496a0c81f54a830d0845879de0011a98d92141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
