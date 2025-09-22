@@ -176,6 +176,24 @@
       "parentUuid": "08ce2eb1_9be5587e",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab0806b_cbd6d72a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T22:22:26Z",
+      "side": 1,
+      "message": "this is the closest to a documentation i can see -\u003e https://cs.android.com/android/platform/superproject/main/+/main:hardware/interfaces/graphics/common/aidl/android/hardware/graphics/common/PixelFormat.aidl;l\u003d173\n\nit does say `While called YCbCr, it can be used to describe formats with ... whole planar or semiplanar layouts`\n\nit looks like vendor gralloc has the final say on whether it wants to alloc a 2-plane or 3-plane layout\n\nall that said, ANGLE treats it as 2-plane during testing",
+      "parentUuid": "02d3602e_8289a3eb",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
