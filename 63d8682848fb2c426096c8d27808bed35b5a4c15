@@ -88,6 +88,24 @@
       "parentUuid": "61188abc_031d3cfd",
       "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484bab2e_34e97fce",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-22T20:36:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "492c6de3_0b16ab21",
+      "revId": "63d8682848fb2c426096c8d27808bed35b5a4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
