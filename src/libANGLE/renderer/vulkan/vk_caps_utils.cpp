@@ -1474,6 +1474,9 @@ void Renderer::ensureCapsInitialized() const
             mFragmentShadingRateProperties.fragmentShadingRateNonTrivialCombinerOps);
     }
 
+    // vulkan supports unnormalized coordinates since vulkan 1.0
+    mNativeExtensions.textureUnnormalizedCoordinatesARM = true;
+
     // Log any missing extensions required for GLES 3.2.
     LogMissingExtensionsForGLES32(mNativeExtensions);
 }

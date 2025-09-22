@@ -1430,14 +1430,16 @@ class SamplerDesc final
     uint16_t mBorderColorType : 1;
 
     uint16_t mUsesSecondComponentForStencil : 1;
+    // 1 bit for unnormalized coordinates
+    uint32_t mUnnormalizedCoordinates : 1;
 
-    uint16_t mPadding : 14;
+    uint16_t mPadding : 13;
 
     // 16*8 bits for BorderColor
     angle::ColorF mBorderColor;
 
     // 32 bits reserved for future use.
-    uint32_t mReserved;
+    uint32_t mReserved
 };
 
 static_assert(sizeof(SamplerDesc) == 56, "Unexpected SamplerDesc size");
