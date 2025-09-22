@@ -140,6 +140,24 @@
       "message": "thanks, landing this",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ce2eb1_9be5587e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T22:00:05Z",
+      "side": 1,
+      "message": "Wait, isn\u0027t that contradictory to this change?\n\nThis change says:\n\n* `AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420` maps to 2-plane\n* `AHARDWAREBUFFER_FORMAT_YV12` maps to 3-plane\n\nThe swiftshader snippet puts them all in the same looks-like-3-plane case.",
+      "parentUuid": "4816cca4_64d9eb58",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
