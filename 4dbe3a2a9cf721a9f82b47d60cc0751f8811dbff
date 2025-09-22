@@ -16,6 +16,24 @@
       "message": "nit: remove debug log",
       "revId": "4dbe3a2a9cf721a9f82b47d60cc0751f8811dbff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95e89bb_475bb84e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-22T22:07:19Z",
+      "side": 1,
+      "message": "great catch, my mistake 🤦‍♂️",
+      "parentUuid": "59719b88_1425cd19",
+      "revId": "4dbe3a2a9cf721a9f82b47d60cc0751f8811dbff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
