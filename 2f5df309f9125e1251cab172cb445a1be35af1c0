@@ -79,6 +79,24 @@
       "message": "There\u0027s a possibility for a missed dirty bit processing here. Could you please verify that this scenario works?\n\n* Set default attribs for attributes 0, 1 and 2 to something specific\n* Use a program that reads from all three attribs\n* Use a vertex array that enables attributes 1 and 2 only (not using default)\n* Draw\n  * `handleDirtyGraphicsDefaultAttribs` will get called\n  * only attrib 0 is processed\n  * `DIRTY_BIT_DEFAULT_ATTRIBS` is cleared\n* Disable attrib 2 in vertex array\n* Draw\n  * If `handleDirtyGraphicsDefaultAttribs` is not called again, attrib 2 is never processed to use default value.",
       "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea17ac8e_1d900880",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-22T16:43:25Z",
+      "side": 1,
+      "message": "The last draw will trigger `VertexArrayVk::syncState`, which trigger `VertexArrayVk::syncDirtyDisabledAttrib`, which calls `contextVk-\u003einvalidateDefaultAttribute(attribIndex);`. I don\u0027t see how this will no work?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/VertexArrayVk.cpp;l\u003d1087;drc\u003d89f6321d4c72ccc4b16de1d3e700e66b878e624b;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "d15f0722_f799e8e2",
+      "revId": "2f5df309f9125e1251cab172cb445a1be35af1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
