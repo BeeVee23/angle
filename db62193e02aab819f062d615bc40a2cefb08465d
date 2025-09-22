@@ -16,6 +16,23 @@
       "message": "PTAL - trivial change",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b40c75_75c88638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-22T15:54:56Z",
+      "side": 1,
+      "message": "I can stamp this, but no idea if the 2-plane, 3-plane mappings are correct. Hopefully Cody can look at the Android side and verify these mappings.",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
