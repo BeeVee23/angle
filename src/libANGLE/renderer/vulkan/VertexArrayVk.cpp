@@ -1084,7 +1084,7 @@ angle::Result VertexArrayVk::syncDirtyDisabledAttrib(ContextVk *contextVk,
 {
     ASSERT(!attrib.enabled);
     ASSERT(mCurrentEnabledAttributesMask.test(attribIndex));
-    contextVk->invalidateDefaultAttribute(attribIndex);
+    // contextVk->invalidateDefaultAttribute(attribIndex);
 
     // These will be filled out by the ContextVk.
     vk::BufferHelper &emptyBuffer                   = contextVk->getEmptyBuffer();
