@@ -158,6 +158,24 @@
       "parentUuid": "4816cca4_64d9eb58",
       "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d3602e_8289a3eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T22:11:55Z",
+      "side": 1,
+      "message": "\u003e The swiftshader snippet puts them all in the same looks-like-3-plane case\n\nangle treats YCbCr_420 AHB formats as semi-planar(see various YUV related tests in `ImageTest`)",
+      "parentUuid": "08ce2eb1_9be5587e",
+      "revId": "db62193e02aab819f062d615bc40a2cefb08465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
