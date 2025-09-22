@@ -855,6 +855,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c66344c_bd862834",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-22T20:58:18Z",
+      "side": 1,
+      "message": "\u003e But feel free to come up with another CL/patch if there is better solutions\n\ni dont mind doing that but i dont want to intercept @spyffe@google.com\u0027s work since he wanted to update the patch like so -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6944813/2..4#message-7bcf19ba9a36abceb285f6b1982fbef60da3429a\n\nSean, do you mind uploading a change with the modifications you had in mind? we can deduplicate effort if your modifications aligns with our expectations",
+      "parentUuid": "6a71824c_27eb0904",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
