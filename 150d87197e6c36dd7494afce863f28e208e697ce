@@ -835,6 +835,24 @@
       "parentUuid": "c8cb0279_6bc5a0e0",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c60096e_7665ca43",
+        "filename": "src/tests/gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:37:58Z",
+      "side": 1,
+      "message": "Seems to me spirv result for ```texture``` function in the shader is ```OpImageSampleImplicitLod```. So I chose to use ```textureLod``` to meet the requirement.",
+      "parentUuid": "d165f4ca_d873ba15",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
