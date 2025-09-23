@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb714a3_44d77961",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-23T19:45:08Z",
+      "side": 1,
+      "message": "Ah thanks, I added new tests.",
+      "parentUuid": "236e33e7_6414926b",
+      "revId": "da51f23dc120a2d965740b5bd98834c4346ea4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e31aae4_a1d22d16",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-18T22:58:15Z",
       "side": 1,
       "message": "can just pass this to rx::CheckedRoundUp directly, I don\u0027t think we need double the ERR() logging for this very rare (probably impossible) case.\n\nInstead of creating individual CheckNumeric variables you could also probably use CheckMul(rowBytes, width)\nhttps://chromium.googlesource.com/chromium/src/+/main/base/numerics/README.md#checkednumeric_in-checked_math_h-non_member-helper-functions\n\nTechnically I think CheckMul is recommended over using the operator overloads, according to the docs, though I tend to think it\u0027s less readable than operator overloads.",
+      "range": {
+        "startLine": 82,
+        "startChar": 62,
+        "endLine": 82,
+        "endChar": 92
+      },
+      "revId": "da51f23dc120a2d965740b5bd98834c4346ea4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c0749b_564afde3",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-23T19:45:08Z",
+      "side": 1,
+      "message": "Yeah I was debating between using it for that reason, but it does overall make this cleaner so you\u0027re right it\u0027s a good suggestion.",
+      "parentUuid": "2e31aae4_a1d22d16",
       "range": {
         "startLine": 82,
         "startChar": 62,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9336dcf8_d3faffdb",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-23T19:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304a0887_4f1920dc",
+      "range": {
+        "startLine": 101,
+        "startChar": 60,
+        "endLine": 101,
+        "endChar": 97
+      },
+      "revId": "da51f23dc120a2d965740b5bd98834c4346ea4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4113517c_9e716c1b",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-09-18T22:58:15Z",
       "side": 1,
       "message": "Can use AssignIfValid() instead of IsValid() + ValueOrDie(). Same with the other",
+      "range": {
+        "startLine": 118,
+        "startChar": 47,
+        "endLine": 118,
+        "endChar": 57
+      },
+      "revId": "da51f23dc120a2d965740b5bd98834c4346ea4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cff543_b81ef8fb",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-09-23T19:45:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4113517c_9e716c1b",
       "range": {
         "startLine": 118,
         "startChar": 47,
