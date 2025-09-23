@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9b9c25_b65f64bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-23T22:46:32Z",
+      "side": 1,
+      "message": "Thank you Tim",
+      "revId": "2a2159a20c7e5548a88aba4166dacc9e30d9aa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b823872_9505b987",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-23T22:46:32Z",
+      "side": 1,
+      "message": "nit: `Test EXT_fragment_shading_rate and EXT_fragment_shading_rate_primitive state change with Blend`?",
+      "range": {
+        "startLine": 151,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 57
+      },
+      "revId": "2a2159a20c7e5548a88aba4166dacc9e30d9aa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
