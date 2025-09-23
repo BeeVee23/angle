@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "487aaeea_5aad9efd",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-23T02:09:42Z",
+      "side": 1,
+      "message": "Yes, I found it and it\u0027s correct now.",
+      "parentUuid": "863dcfbf_7d4269ad",
+      "range": {
+        "startLine": 2971,
+        "startChar": 0,
+        "endLine": 2972,
+        "endChar": 95
+      },
+      "revId": "719db0ea4e115e23af3ab93a9ed51d3e0319ce52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7449ea92_fa403028",
         "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
         "patchSetId": 33
