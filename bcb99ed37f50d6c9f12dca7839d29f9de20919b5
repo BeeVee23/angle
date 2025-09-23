@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61944056_812d67ae",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-23T18:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31d6868_846586c6",
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f491f62_f99f4eb3",
@@ -71,6 +89,30 @@
       "writtenOn": "2025-09-23T16:51:14Z",
       "side": 1,
       "message": "Not needed.",
+      "range": {
+        "startLine": 3772,
+        "startChar": 30,
+        "endLine": 3772,
+        "endChar": 34
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b38630_457975bf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 3772,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-23T18:03:53Z",
+      "side": 1,
+      "message": "It seems to use this initialization in the `else` path to set `bindingDesc` and `attribDesc`",
+      "parentUuid": "02c033f9_300177a6",
       "range": {
         "startLine": 3772,
         "startChar": 30,
