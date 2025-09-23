@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "863dcfbf_7d4269ad",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 2972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T02:07:00Z",
+      "side": 1,
+      "message": "Oops, sorry I had a typo here. The layouts are inverted which is what the failures are about.",
+      "parentUuid": "999fbcc9_48e5a9cf",
+      "range": {
+        "startLine": 2971,
+        "startChar": 0,
+        "endLine": 2972,
+        "endChar": 95
+      },
+      "revId": "719db0ea4e115e23af3ab93a9ed51d3e0319ce52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7449ea92_fa403028",
         "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
         "patchSetId": 33
