@@ -217,6 +217,30 @@
       },
       "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becb5d50_3b397be4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 3772,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T20:53:15Z",
+      "side": 1,
+      "message": "Ack. We must be also skipping the call to `vkCmdBindVertexBuffers` if vertex count is 0, so a minor tweak there would also be needed.\n\nMaybe don\u0027t try to that in the same CL then.",
+      "parentUuid": "427608dc_7d6277ef",
+      "range": {
+        "startLine": 3772,
+        "startChar": 30,
+        "endLine": 3772,
+        "endChar": 34
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
