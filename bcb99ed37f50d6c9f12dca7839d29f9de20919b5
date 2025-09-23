@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9454110_8a4a4bc4",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-23T20:30:52Z",
+      "side": 1,
+      "message": "Sounds good. Thanks!\nAdded `BindVertexBuffers2NoStride` and the related params and wrapper function.",
+      "parentUuid": "b00b6236_c2042994",
+      "range": {
+        "startLine": 1465,
+        "startChar": 42,
+        "endLine": 1465,
+        "endChar": 60
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c033f9_300177a6",
@@ -161,6 +185,30 @@
       "side": 1,
       "message": "FWIW, all it needs is a boolean. Actually, even better is to set `VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE` irrespective of what `vertexAttribCount` is, otherwise stride becomes static state when it doesn\u0027t have data.",
       "parentUuid": "15b38630_457975bf",
+      "range": {
+        "startLine": 3772,
+        "startChar": 30,
+        "endLine": 3772,
+        "endChar": 34
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427608dc_7d6277ef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 3772,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-23T20:30:52Z",
+      "side": 1,
+      "message": "When `vertexAttribCount \u003e 0` is removed from the pipeline flag condition, we get the following error:\n```\n[ VUID-vkCmdDraw-pStrides-04913 ] vkCmdDraw(): VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE state is dynamic, but the command buffer never called vkCmdBindVertexBuffers2.\nThe Vulkan spec states: If the bound graphics pipeline was created with the VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE dynamic state enabled, but without the VK_DYNAMIC_STATE_VERTEX_INPUT_EXT dynamic state enabled, then vkCmdBindVertexBuffers2 must have been called and not subsequently invalidated in the current command buffer prior to this draw command, and the pStrides parameter of vkCmdBindVertexBuffers2 must not be NULL (https://docs.vulkan.org/spec/latest/chapters/drawing.html#VUID-vkCmdDraw-pStrides-04913)\n                            Object: 0x1154355e278 (type \u003d Command Buffer(6))\n                            Object: 0x970000000097 (type \u003d Pipeline(19))\n```\nI have changed checking the count to checking the active flags, and moved `vertexAttribCount` inside the scope.",
+      "parentUuid": "fd816986_c3e01ce7",
       "range": {
         "startLine": 3772,
         "startChar": 30,
