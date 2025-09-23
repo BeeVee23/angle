@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf9e14a_97033873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T01:44:33Z",
+      "side": 1,
+      "message": "🎉",
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31d6868_846586c6",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T01:44:33Z",
+      "side": 1,
+      "message": "Naming nit (here and elsewhere)\n\n```suggestion\n    VkBool32 hasStrides;\n```",
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
