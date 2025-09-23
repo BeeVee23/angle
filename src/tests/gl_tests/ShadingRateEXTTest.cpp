@@ -45,6 +45,7 @@ const char *kSimplePrimitiveShadingRateVS()
 {
     return R"(#version 310 es
 #extension GL_EXT_fragment_shading_rate : require
+#extension GL_EXT_fragment_shading_rate_primitive : require
 in vec4 a_position;
 void main()
 {
@@ -58,6 +59,7 @@ const char *kSimplePrimitiveShadingRateGS()
     return R"(#version 310 es
 #extension GL_EXT_geometry_shader : require
 #extension GL_EXT_fragment_shading_rate : require
+#extension GL_EXT_fragment_shading_rate_primitive : require
 layout (triangles) in;
 layout (triangle_strip, max_vertices = 3) out;
 void main()
@@ -146,10 +148,11 @@ TEST_P(ShadingRateEXTTest, FragmentShadingRate)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
 }
 
-// Test EXT_fragment_shading_rate state change with Blend
+// Test EXT_fragment_shading_rate and EXT_fragment_shading_rate_primitive state change with Blend
 TEST_P(ShadingRateEXTTest, FragmentShadingRateBlend)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_fragment_shading_rate"));
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_fragment_shading_rate_primitive"));
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
