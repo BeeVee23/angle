@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b00b6236_c2042994",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T18:07:04Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "5f491f62_f99f4eb3",
+      "range": {
+        "startLine": 1465,
+        "startChar": 42,
+        "endLine": 1465,
+        "endChar": 60
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02c033f9_300177a6",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 22
@@ -113,6 +137,30 @@
       "side": 1,
       "message": "It seems to use this initialization in the `else` path to set `bindingDesc` and `attribDesc`",
       "parentUuid": "02c033f9_300177a6",
+      "range": {
+        "startLine": 3772,
+        "startChar": 30,
+        "endLine": 3772,
+        "endChar": 34
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd816986_c3e01ce7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 3772,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T18:07:04Z",
+      "side": 1,
+      "message": "FWIW, all it needs is a boolean. Actually, even better is to set `VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE` irrespective of what `vertexAttribCount` is, otherwise stride becomes static state when it doesn\u0027t have data.",
+      "parentUuid": "15b38630_457975bf",
       "range": {
         "startLine": 3772,
         "startChar": 30,
