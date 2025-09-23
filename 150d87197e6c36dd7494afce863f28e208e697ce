@@ -871,6 +871,24 @@
       "parentUuid": "2c60096e_7665ca43",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18245453_e729bd3f",
+        "filename": "src/tests/gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T05:05:22Z",
+      "side": 1,
+      "message": "So the question is what does the ARM GL extension require here? Undefined values? If it\u0027s undefined values, having a VVL error is acceptable IMO. If the ARM GL extension expects unnormalized coordinates to work with `texture()`, then we should look into what that means and how to (or whether we\u0027d want to) emulate it.",
+      "parentUuid": "107e2671_9140e6b1",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
