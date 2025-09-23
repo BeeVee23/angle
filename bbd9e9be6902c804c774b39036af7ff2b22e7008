@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf21be1_b57906bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2025-09-23T14:11:42Z",
+      "side": 1,
+      "message": "@Shahbaz and Geoff, this is a follow up to [Remove multisampledRenderToTextureEXT from D3D](https://chromium-review.googlesource.com/c/angle/angle/+/6915970). PTAL.\n\nDo you think the test failure is caused by my removal?",
+      "revId": "bbd9e9be6902c804c774b39036af7ff2b22e7008",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
