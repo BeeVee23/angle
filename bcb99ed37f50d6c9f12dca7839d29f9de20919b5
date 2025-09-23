@@ -33,6 +33,52 @@
       "message": "Naming nit (here and elsewhere)\n\n```suggestion\n    VkBool32 hasStrides;\n```",
       "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f491f62_f99f4eb3",
+        "filename": "src/libANGLE/renderer/vulkan/SecondaryCommandBuffer.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-23T16:51:14Z",
+      "side": 1,
+      "message": "Given that most draw call triggers this, and most drivers will get into this code path, suggest to add another token CommandID::BindVertexBuffers2NoStride and BindVertexBuffers2NoStrideParams so that you get rid of all if check here.",
+      "range": {
+        "startLine": 1465,
+        "startChar": 42,
+        "endLine": 1465,
+        "endChar": 60
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c033f9_300177a6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 3772,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-23T16:51:14Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 3772,
+        "startChar": 30,
+        "endLine": 3772,
+        "endChar": 34
+      },
+      "revId": "bcb99ed37f50d6c9f12dca7839d29f9de20919b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
