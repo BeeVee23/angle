@@ -817,6 +817,24 @@
       "message": "Note: these are GLES tests, they should not need to take the Vulkan spec into account. The ARM extension already says:\n\n```\n   When the value of TEXTURE_UNNORMALIZED_COORDINATES_ARM is TRUE, results of\n   a texture lookup are undefined if any of the following conditions is true:\n   - the texture access is performed with a lookup functions that supports\n     texel offsets\n   - the texture access is performed with a lookup functions with projection\n```\n\nSo the restrictions should be attributed to the GL extension itself.\n\nI haven\u0027t verified all this, but if there\u0027s a restriction in Vulkan that doesn\u0027t exist in the GL extension, then:\n\n* Either the GL extension should be amended to add the restriction, or\n* The ANGLE implementation should emulate missing functionality",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d165f4ca_d873ba15",
+        "filename": "src/tests/gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:19:52Z",
+      "side": 1,
+      "message": "If we use ```texture``` function here in the shader, then an error occurred during the run:\n```\nERR: vk_renderer.cpp:844 (DebugUtilsMessenger): [ VUID-vkCmdDrawIndexed-None-08610 ] vkCmdDrawIndexed(): the combined image sampler descriptor [VkDescriptorSet 0x320000000032, Set 1, Binding 0, Index 0, variable \"diffuse\"] (VkImageView 0x1f000000001f) is used by VkSampler 0x210000000021 that uses invalid operator.\nThe Vulkan spec states: If a VkSampler created with unnormalizedCoordinates equal to VK_TRUE is used to sample a VkImageView as a result of this command, then the sampler must not be used with any of the SPIR-V OpImageSample* or OpImageSparseSample* instructions with ImplicitLod, Dref or Proj in their name (https://docs.vulkan.org/spec/latest/chapters/drawing.html#VUID-vkCmdDrawIndexed-None-08610)\n                            \u003cCommand Buffer Label Hierarchy:\u003e\n                             First Swap Image Use\n                              Object: 0x55556034f570 (type \u003d Command Buffer(6))\n                              Object: 0x2e000000002e (type \u003d Pipeline(19))\n                              Object: 0x320000000032 (type \u003d Descriptor Set(23))\n                              Object: 0x1f000000001f (type \u003d Image View(14))\n                              Object: 0x210000000021 (type \u003d Sampler(21))\n```\nSo I have to limit the usage here.",
+      "parentUuid": "c8cb0279_6bc5a0e0",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
