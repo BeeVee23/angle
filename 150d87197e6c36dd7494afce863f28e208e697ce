@@ -853,6 +853,24 @@
       "parentUuid": "d165f4ca_d873ba15",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107e2671_9140e6b1",
+        "filename": "src/tests/gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:49:22Z",
+      "side": 1,
+      "message": "\u003e The ANGLE implementation should emulate missing functionality\n\nSeems that we cannnot. When shader is compiled, we don\u0027t know whether unnormalized coordinates are used in that shader. This is set in API ```glTexParameter``` or ```glSamplerParameter```.",
+      "parentUuid": "2c60096e_7665ca43",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
