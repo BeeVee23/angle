@@ -33,6 +33,23 @@
       "message": "Mohan, meet Rubber Stamper!",
       "revId": "bb6679db0269ae0c9fc919581c3e6152a9379eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd17a8b4_8ef9dada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-23T16:01:08Z",
+      "side": 1,
+      "message": "thanks, landing this\n\nwhat is rubber stamper?",
+      "revId": "bb6679db0269ae0c9fc919581c3e6152a9379eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
