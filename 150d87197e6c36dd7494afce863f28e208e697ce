@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eac97fa_18f83bdd",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3932,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9aed642_15d2b0c9",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8b1f38b_1f34efc8",
@@ -626,6 +644,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb3ea7b_beb590d3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c1b874_7d27c304",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc818f1d_cab816bf",
@@ -639,6 +675,24 @@
       "writtenOn": "2025-09-22T12:19:33Z",
       "side": 1,
       "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11a4203_c5cdafd9",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7308,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc818f1d_cab816bf",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -660,6 +714,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c7c5f0_6eeaf1ae",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8152,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "173724e2_5eca0418",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "842c77cf_cd0d3b43",
@@ -677,6 +749,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85741064_24bd07a9",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8351,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842c77cf_cd0d3b43",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac0a06b_5c2e9d01",
@@ -690,6 +780,24 @@
       "writtenOn": "2025-09-22T12:19:33Z",
       "side": 1,
       "message": "Version check is not needed here because the extension won\u0027t be enabled on lower context versions.",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db404e99_10742633",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8445,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-23T00:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac0a06b_5c2e9d01",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
