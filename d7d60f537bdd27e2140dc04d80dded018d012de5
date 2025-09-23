@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd700d3_c551972d",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-23T01:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ea2046_5fb7d7b1",
+      "range": {
+        "startLine": 1574,
+        "startChar": 33,
+        "endLine": 1574,
+        "endChar": 41
+      },
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa0f156_87d723fe",
@@ -115,6 +139,24 @@
       "side": 1,
       "message": "got it, thank you.",
       "parentUuid": "13b12d62_59703259",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2381db03_7f7f8ab4",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2946,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-23T01:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8059866_01424d5a",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f88d28a_37d5f55f",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-23T01:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0eab75_e4c58209",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d383bc4c_d03cebba",
@@ -257,6 +317,24 @@
       "side": 1,
       "message": "ok",
       "parentUuid": "a269b950_646e92b2",
+      "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c15da05_976cd4a8",
+        "filename": "src/tests/gl_tests/FramebufferTest.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 1893,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-09-23T01:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f532f8_74d78e48",
       "revId": "d7d60f537bdd27e2140dc04d80dded018d012de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
