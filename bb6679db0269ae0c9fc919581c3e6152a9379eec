@@ -50,6 +50,24 @@
       "message": "thanks, landing this\n\nwhat is rubber stamper?",
       "revId": "bb6679db0269ae0c9fc919581c3e6152a9379eec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15d9f9e_4048e6ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-23T16:03:27Z",
+      "side": 1,
+      "message": "It\u0027s what rubber stamps :P\n\nhttps://chromium.googlesource.com/angle/angle/+/main/doc/TestingAndProcesses.md#rubber-stamping-expectations-cls",
+      "parentUuid": "cd17a8b4_8ef9dada",
+      "revId": "bb6679db0269ae0c9fc919581c3e6152a9379eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
