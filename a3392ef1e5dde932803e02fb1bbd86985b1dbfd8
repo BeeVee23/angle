@@ -122,6 +122,30 @@
       },
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875f94e8_e50faaf9",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-24T18:56:13Z",
+      "side": 1,
+      "message": "that is added by an angle private extension - `GL_ANGLE_yuv_internal_format` which vendors dont need to support and moreover that extension doesnt add the full list of supported vulkan yuv formats\n\ni still believe there is a bug here but dont want to hold the review any longer, resolving this comment",
+      "parentUuid": "ba1019a7_7584588b",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
