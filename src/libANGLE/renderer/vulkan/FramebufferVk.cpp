@@ -2371,6 +2371,8 @@ angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
 
     // Update cached masks for masked clears.
     RenderTargetVk *renderTarget = mRenderTargetCache.getColors()[colorIndexGL];
+    //    WARN() << "UPDATE RT BEFORE: " << renderTarget->getExtents().width << "x"
+    //           << renderTarget->getExtents().height;
     if (renderTarget)
     {
         const angle::Format &actualFormat = renderTarget->getImageActualFormat();
@@ -2415,6 +2417,8 @@ angle::Result FramebufferVk::updateColorAttachment(const gl::Context *context,
         mCurrentFramebufferDesc.updateColorResolve(colorIndexGL,
                                                    vk::kInvalidImageOrBufferViewSubresourceSerial);
     }
+    //    WARN() << "UPDATE RT AFTER: " << renderTarget->getExtents().width << "x"
+    //           << renderTarget->getExtents().height;
 
     return angle::Result::Continue;
 }
@@ -2553,6 +2557,7 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
     bool shouldUpdateLayerCount        = false;
 
     // Cache new foveation state, if any
+    bool shouldClearAttachmentCache             = false;
     const gl::FoveationState *newFoveationState = nullptr;
     gl::Extents foveatedAttachmentSize;
 
@@ -2563,8 +2568,13 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
         switch (dirtyBit)
         {
             case gl::Framebuffer::DIRTY_BIT_DEPTH_ATTACHMENT:
-            case gl::Framebuffer::DIRTY_BIT_DEPTH_BUFFER_CONTENTS:
             case gl::Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT:
+                ANGLE_TRY(updateDepthStencilAttachment(context));
+                shouldUpdateLayerCount      = true;
+                dirtyDepthStencilAttachment = true;
+                shouldClearAttachmentCache  = true;
+                break;
+            case gl::Framebuffer::DIRTY_BIT_DEPTH_BUFFER_CONTENTS:
             case gl::Framebuffer::DIRTY_BIT_STENCIL_BUFFER_CONTENTS:
                 ANGLE_TRY(updateDepthStencilAttachment(context));
                 shouldUpdateLayerCount      = true;
@@ -2586,6 +2596,7 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                 releaseCurrentFramebuffer(contextVk);
                 break;
             case gl::Framebuffer::DIRTY_BIT_FRAMEBUFFER_SRGB_WRITE_CONTROL_MODE:
+                shouldClearAttachmentCache = true;
                 break;
             case gl::Framebuffer::DIRTY_BIT_DEFAULT_LAYERS:
                 shouldUpdateLayerCount = true;
@@ -2605,6 +2616,8 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                 {
                     colorIndexGL = static_cast<uint32_t>(
                         dirtyBit - gl::Framebuffer::DIRTY_BIT_COLOR_ATTACHMENT_0);
+                    shouldClearAttachmentCache = true;
+                    //                    WARN() << "COLOR ATTACHMENT CHANGE";
                 }
                 else
                 {
@@ -2612,6 +2625,7 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                            dirtyBit < gl::Framebuffer::DIRTY_BIT_COLOR_BUFFER_CONTENTS_MAX);
                     colorIndexGL = static_cast<uint32_t>(
                         dirtyBit - gl::Framebuffer::DIRTY_BIT_COLOR_BUFFER_CONTENTS_0);
+                    //                    WARN() << "COLOR BUFFER CONTENT CHANGE";
                 }
 
                 ANGLE_TRY(updateColorAttachment(context, colorIndexGL));
@@ -2619,6 +2633,9 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
                 // Check if attachment has foveated rendering, if so grab foveation state
                 const gl::FramebufferAttachment *attachment =
                     mState.getColorAttachment(colorIndexGL);
+                //                WARN() << "ATTACHMENT SIZE: " << attachment->getSize().width <<
+                //                "x"
+                //                       << attachment->getSize().height;
                 if (attachment && attachment->hasFoveatedRendering())
                 {
                     // If attachment is foveated the framebuffer must not be.
@@ -2731,6 +2748,12 @@ angle::Result FramebufferVk::syncState(const gl::Context *context,
     // If we have deferred clears, a flushDeferredClears() or restageDeferredClears() call is
     // missing somewhere.  ASSERT this to catch these bugs.
     ASSERT(mDeferredClears.empty());
+
+    // If the framebuffer attachments has been updated, the cached data should be cleared.
+    if (shouldClearAttachmentCache)
+    {
+        clearCachedAttachmentData();
+    }
 
     for (size_t colorIndexGL : dirtyColorAttachments)
     {
@@ -2868,11 +2891,84 @@ void FramebufferVk::updateRenderPassDesc(ContextVk *contextVk)
     updateLegacyDither(contextVk);
 }
 
-angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
-    ContextVk *contextVk,
-    vk::FramebufferAttachmentsVector<VkImageView> *unpackedAttachments,
-    vk::FramebufferAttachmentsVector<RenderTargetInfo> *packedRenderTargetsInfoOut)
+angle::Result FramebufferVk::getAttachmentsAndRenderTargets(ContextVk *contextVk)
 {
+    // clearCachedAttachmentData(); // TODO: Temp
+    // TODO: How to determine that an imageview is now invalid/destroyed.
+    // If the attachments are populated and not dirty, there is no need to recreate them.
+    if (!mUnpackedAttachments.empty())
+    {
+        bool canReuseAttachments = true;
+        for (auto &renderTargetInfo : mPackedRenderTargetsInfo)
+        {
+            if (renderTargetInfo.renderTarget == nullptr)
+            {
+                continue;
+            }
+
+            bool isFSR =
+                renderTargetInfo.renderTargetImage == RenderTargetImage::FragmentShadingRate;
+            if (isFSR &&
+                mFragmentShadingRateImageView.getColorspaceForRead() ==
+                    vk::ImageViewColorspace::Invalid &&
+                mFragmentShadingRateImageView.getColorspaceForWrite() ==
+                    vk::ImageViewColorspace::Invalid)
+            {
+                canReuseAttachments = false;
+                break;
+            }
+
+            bool isResolve = renderTargetInfo.renderTargetImage == RenderTargetImage::Resolve;
+            if (!renderTargetInfo.renderTarget->isImageViewValid(isResolve))
+            {
+                canReuseAttachments = false;
+                break;
+            }
+        }
+
+        uint32_t rtInfoIndex = 0;
+        for (auto &attachment : mUnpackedAttachments)
+        {
+            if (attachment == VK_NULL_HANDLE)
+            {
+                continue;
+            }
+
+            auto &rtInfo = mPackedRenderTargetsInfo[rtInfoIndex];
+
+            bool isResolve = rtInfo.renderTargetImage == RenderTargetImage::Resolve;
+
+            const vk::ImageView *imageView = nullptr;
+
+            if (!isResolve)
+            {
+                ANGLE_TRY(rtInfo.renderTarget->getImageView(contextVk, &imageView));
+            }
+            else
+            {
+                ANGLE_TRY(rtInfo.renderTarget->getResolveImageView(contextVk, &imageView));
+            }
+
+            if (imageView->getHandle() != attachment)
+            {
+                //                WARN() << "HANDLE DIFF: " << attachment << " VS " <<
+                //                imageView->getHandle();
+                canReuseAttachments = false;
+                break;
+            }
+            rtInfoIndex++;
+        }
+
+        if (canReuseAttachments)
+        {
+            //                        WARN() << "REUSED ATTACHMENTS";
+            return angle::Result::Continue;
+        }
+        clearCachedAttachmentData();
+    }
+
+    //        WARN() << "NEW ATTACHMENTS";
+
     bool anyResolveAttachments = false;
 
     // Color attachments.
@@ -2894,9 +2990,8 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
                 // ops and clearValues.
                 const vk::ImageView *resolveImageView = nullptr;
                 ANGLE_TRY(colorRenderTarget->getResolveImageView(contextVk, &resolveImageView));
-                unpackedAttachments->push_back(resolveImageView->getHandle());
-
-                packedRenderTargetsInfoOut->emplace_back(
+                mUnpackedAttachments.push_back(resolveImageView->getHandle());
+                mPackedRenderTargetsInfo.emplace_back(
                     RenderTargetInfo(colorRenderTarget, RenderTargetImage::Resolve));
 
                 anyResolveAttachments = true;
@@ -2906,9 +3001,8 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
         const vk::ImageView *imageView = nullptr;
         ANGLE_TRY(colorRenderTarget->getImageViewWithColorspace(
             contextVk, mCurrentFramebufferDesc.getWriteControlMode(), &imageView));
-        unpackedAttachments->push_back(imageView->getHandle());
-
-        packedRenderTargetsInfoOut->emplace_back(
+        mUnpackedAttachments.push_back(imageView->getHandle());
+        mPackedRenderTargetsInfo.emplace_back(
             RenderTargetInfo(colorRenderTarget, RenderTargetImage::Attachment));
     }
 
@@ -2919,8 +3013,8 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
         const vk::ImageView *imageView = nullptr;
         ANGLE_TRY(depthStencilRenderTarget->getImageView(contextVk, &imageView));
 
-        unpackedAttachments->push_back(imageView->getHandle());
-        packedRenderTargetsInfoOut->emplace_back(
+        mUnpackedAttachments.push_back(imageView->getHandle());
+        mPackedRenderTargetsInfo.emplace_back(
             RenderTargetInfo(depthStencilRenderTarget, RenderTargetImage::Attachment));
     }
 
@@ -2928,14 +3022,14 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
     if (mCurrentFramebufferDesc.hasFragmentShadingRateAttachment())
     {
         const vk::ImageViewHelper *imageViewHelper = &mFragmentShadingRateImageView;
-        unpackedAttachments->push_back(
+        mUnpackedAttachments.push_back(
             imageViewHelper->getFragmentShadingRateImageView().getHandle());
-        packedRenderTargetsInfoOut->emplace_back(nullptr, RenderTargetImage::FragmentShadingRate);
+        mPackedRenderTargetsInfo.emplace_back(nullptr, RenderTargetImage::FragmentShadingRate);
     }
 
     // Color resolve attachments.  From here on, the views are placed at sparse indices because of
     // |RenderPassFramebuffer|.  That allows more resolve attachments to be added later.
-    unpackedAttachments->resize(vk::kMaxFramebufferAttachments, VK_NULL_HANDLE);
+    mUnpackedAttachments.resize(vk::kMaxFramebufferAttachments, VK_NULL_HANDLE);
     static_assert(vk::RenderPassFramebuffer::kColorResolveAttachmentBegin <
                   vk::kMaxFramebufferAttachments);
     static_assert(vk::RenderPassFramebuffer::kDepthStencilResolveAttachment <
@@ -2958,8 +3052,8 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
             ANGLE_TRY(colorRenderTarget->getResolveImageView(contextVk, &resolveImageView));
 
             constexpr size_t kBaseIndex = vk::RenderPassFramebuffer::kColorResolveAttachmentBegin;
-            (*unpackedAttachments)[kBaseIndex + colorIndexGL] = resolveImageView->getHandle();
-            packedRenderTargetsInfoOut->emplace_back(
+            mUnpackedAttachments[kBaseIndex + colorIndexGL] = resolveImageView->getHandle();
+            mPackedRenderTargetsInfo.emplace_back(
                 RenderTargetInfo(colorRenderTarget, RenderTargetImage::Resolve));
 
             anyResolveAttachments = true;
@@ -2972,9 +3066,9 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
         const vk::ImageView *imageView = nullptr;
         ANGLE_TRY(depthStencilRenderTarget->getResolveImageView(contextVk, &imageView));
 
-        (*unpackedAttachments)[vk::RenderPassFramebuffer::kDepthStencilResolveAttachment] =
+        mUnpackedAttachments[vk::RenderPassFramebuffer::kDepthStencilResolveAttachment] =
             imageView->getHandle();
-        packedRenderTargetsInfoOut->emplace_back(
+        mPackedRenderTargetsInfo.emplace_back(
             RenderTargetInfo(depthStencilRenderTarget, RenderTargetImage::Resolve));
 
         anyResolveAttachments = true;
@@ -2990,13 +3084,10 @@ angle::Result FramebufferVk::getAttachmentsAndRenderTargets(
     return angle::Result::Continue;
 }
 
-angle::Result FramebufferVk::createNewFramebuffer(
-    ContextVk *contextVk,
-    uint32_t framebufferWidth,
-    const uint32_t framebufferHeight,
-    const uint32_t framebufferLayers,
-    const vk::FramebufferAttachmentsVector<VkImageView> &unpackedAttachments,
-    const vk::FramebufferAttachmentsVector<RenderTargetInfo> &renderTargetsInfo)
+angle::Result FramebufferVk::createNewFramebuffer(ContextVk *contextVk,
+                                                  uint32_t framebufferWidth,
+                                                  const uint32_t framebufferHeight,
+                                                  const uint32_t framebufferLayers)
 {
     ASSERT(!contextVk->getFeatures().preferDynamicRendering.enabled);
 
@@ -3028,7 +3119,7 @@ angle::Result FramebufferVk::createNewFramebuffer(
     framebufferInfo.sType                   = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
     framebufferInfo.flags                   = 0;
     framebufferInfo.renderPass              = compatibleRenderPass->getHandle();
-    framebufferInfo.attachmentCount         = static_cast<uint32_t>(renderTargetsInfo.size());
+    framebufferInfo.attachmentCount = static_cast<uint32_t>(mPackedRenderTargetsInfo.size());
     framebufferInfo.width                   = framebufferWidth;
     framebufferInfo.height                  = framebufferHeight;
     framebufferInfo.layers                  = framebufferLayers;
@@ -3036,15 +3127,15 @@ angle::Result FramebufferVk::createNewFramebuffer(
     // Check that our description matches our attachments. Can catch implementation bugs.
     ASSERT((mIsYUVResolve &&
             contextVk->getRenderer()->nullColorAttachmentWithExternalFormatResolve()) ||
-           static_cast<uint32_t>(renderTargetsInfo.size()) ==
+           static_cast<uint32_t>(mPackedRenderTargetsInfo.size()) ==
                mCurrentFramebufferDesc.attachmentCount());
 
     if (!useImagelessFramebuffer)
     {
-        vk::FramebufferAttachmentsVector<VkImageView> packedAttachments = unpackedAttachments;
+        vk::FramebufferAttachmentsVector<VkImageView> packedAttachments = mUnpackedAttachments;
         vk::RenderPassFramebuffer::PackViews(&packedAttachments);
 
-        ASSERT(renderTargetsInfo.size() == packedAttachments.size());
+        ASSERT(mPackedRenderTargetsInfo.size() == packedAttachments.size());
         framebufferInfo.pAttachments = packedAttachments.data();
 
         // The cache key (|FramebufferDesc|) can't distinguish between two framebuffers with 0
@@ -3072,11 +3163,11 @@ angle::Result FramebufferVk::createNewFramebuffer(
     // For imageless framebuffers, attachment image and create info objects should be defined
     // when creating the new framebuffer.
     vk::FramebufferAttachmentsVector<VkFramebufferAttachmentImageInfo> attachmentImageInfos(
-        renderTargetsInfo.size(), {});
+        mPackedRenderTargetsInfo.size(), {});
 
-    for (size_t index = 0; index < renderTargetsInfo.size(); ++index)
+    for (size_t index = 0; index < mPackedRenderTargetsInfo.size(); ++index)
     {
-        const RenderTargetInfo &info                     = renderTargetsInfo[index];
+        const RenderTargetInfo &info                     = mPackedRenderTargetsInfo[index];
         VkFramebufferAttachmentImageInfo &attachmentInfo = attachmentImageInfos[index];
 
         attachmentInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO;
@@ -3155,9 +3246,8 @@ angle::Result FramebufferVk::getFramebuffer(ContextVk *contextVk,
                                            ? std::max(mCurrentFramebufferDesc.getLayerCount(), 1u)
                                            : 1;
 
-    vk::FramebufferAttachmentsVector<VkImageView> unpackedAttachments;
-    vk::FramebufferAttachmentsVector<RenderTargetInfo> renderTargetsInfo;
-    ANGLE_TRY(getAttachmentsAndRenderTargets(contextVk, &unpackedAttachments, &renderTargetsInfo));
+    ANGLE_TRY(getAttachmentsAndRenderTargets(contextVk));
+    vk::FramebufferAttachmentsVector<VkImageView> unpackedAttachments = mUnpackedAttachments;
 
     vk::Framebuffer framebufferHandle;
     if (contextVk->getFeatures().preferDynamicRendering.enabled)
@@ -3182,8 +3272,7 @@ angle::Result FramebufferVk::getFramebuffer(ContextVk *contextVk,
         {
             // Create a new framebuffer
             ANGLE_TRY(createNewFramebuffer(contextVk, framebufferWidth, framebufferHeight,
-                                           framebufferLayers, unpackedAttachments,
-                                           renderTargetsInfo));
+                                           framebufferLayers));
             ASSERT(mCurrentFramebuffer.valid());
             framebufferHandle.setHandle(mCurrentFramebuffer.getHandle());
         }
@@ -3204,8 +3293,8 @@ angle::Result FramebufferVk::getFramebuffer(ContextVk *contextVk,
     if (mBackbuffer != nullptr)
     {
         // Account for swapchain pre-rotation
-        framebufferWidth  = renderTargetsInfo[0].renderTarget->getRotatedExtents().width;
-        framebufferHeight = renderTargetsInfo[0].renderTarget->getRotatedExtents().height;
+        framebufferWidth  = mPackedRenderTargetsInfo[0].renderTarget->getRotatedExtents().width;
+        framebufferHeight = mPackedRenderTargetsInfo[0].renderTarget->getRotatedExtents().height;
     }
 
     const vk::ImagelessFramebuffer imagelessFramebuffer =

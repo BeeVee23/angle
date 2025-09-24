@@ -1580,7 +1580,9 @@ ANGLE_INLINE void ImageView::destroy(VkDevice device)
 
 ANGLE_INLINE VkResult ImageView::init(VkDevice device, const VkImageViewCreateInfo &createInfo)
 {
-    return vkCreateImageView(device, &createInfo, nullptr, &mHandle);
+    VkResult result = vkCreateImageView(device, &createInfo, nullptr, &mHandle);
+    //    WARN() << "IMAGEVIEW CREATED: " << mHandle;
+    return result;
 }
 
 // Semaphore implementation.

@@ -825,6 +825,7 @@ void GarbageObject::destroy(Renderer *renderer)
             vkDestroyImage(device, (VkImage)mHandle, nullptr);
             break;
         case HandleType::ImageView:
+            //            WARN() << "IMAGEVIEW DESTROYED " << mHandle;
             vkDestroyImageView(device, (VkImageView)mHandle, nullptr);
             break;
         case HandleType::ShaderModule:
