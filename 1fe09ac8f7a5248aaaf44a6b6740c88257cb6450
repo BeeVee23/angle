@@ -70,6 +70,24 @@
       "parentUuid": "b7d10e94_b1428665",
       "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705d91cb_2eb7d76b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4859,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-24T23:39:39Z",
+      "side": 1,
+      "message": "Yes, something like that. The condition for `getBufferForVertexArray` should match the condition to use `vkCmdBindVertexBuffers2` (+ account for the index buffer situation).\n\nToo many flags are involved, lol. My suggestion is to write down a truth table for all (valid) combinations of these flags, determine when `vkCmdBindVertexBuffers2` gets called and when not, so you can come up with the right condition to put here.\n\n(of course, we don\u0027t use `bindVertexBuffers2NoStride` right now with `supportsExtendedDynamicState \u0026\u0026 !supportsVertexInputDynamicState`, so the condition changes after you do that)",
+      "parentUuid": "640b39b2_9189c5a1",
+      "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
