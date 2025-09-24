@@ -16,6 +16,23 @@
       "message": "Added a tryjob on S24.  Comparing with https://ci.chromium.org/ui/p/angle/builders/luci.angle.ci/android-arm64-exp-s24-test",
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faac46f4_3f0e4e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-24T13:06:35Z",
+      "side": 1,
+      "message": "The change LGTM. @m.maiya@samsung.com I\u0027m sorry I haven\u0027t followed the other thread. Lots of back and forth, do you still have concerns about this change? On its own, the change looks reasonable. If you have clean ups in mind, we could always consider following up.",
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
