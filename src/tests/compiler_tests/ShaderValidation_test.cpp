@@ -3325,17 +3325,7 @@ TEST_F(FragmentShaderValidationTest, SamplerAsTernaryOperand)
 // Precision must be specified for floats. Test this with a declaration with no qualifiers.
 TEST_F(FragmentShaderValidationTest, FloatDeclarationNoQualifiersNoPrecision)
 {
-    const std::string &shaderString =
-        "vec4 foo = vec4(0.0);\n"
-        "void main()\n"
-        "{\n"
-        "    gl_FragColor = foo;\n"
-        "}\n";
-
-    if (compile(shaderString))
-    {
         FAIL() << "Shader compilation succeeded, expecting failure:\n" << mInfoLog;
-    }
 }
 
 // Precision must be specified for floats. Test this with a function argument no qualifiers.
