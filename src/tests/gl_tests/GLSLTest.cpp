@@ -4133,6 +4133,37 @@ TEST_P(GLSLTest, NestedSequenceOperatorWithTernaryInside)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+// Tests that function arguments are evaluated left to right, specifically when one argument is a
+// ternary that modifies a variable used by an earlier function argument.
+TEST_P(GLSLTest, TernaryModifiesVariableInSameStatement)
+{
+    constexpr char kFS[] = R"(
+precision mediump float;
+uniform bool u;
+
+int outVar1, outVar2;
+
+void f (int arg1, int arg2) {
+    outVar1 = arg1;
+    outVar2 = arg2;
+}
+
+void main()
+{
+    int a = u ? 1 : 2;      // will be 2
+    f (a, a == 2 ? a++ : a + 1); // Ternary causes `a` to be incremented.
+
+    // Verify that both args were 2 but a was incremented aferwards.
+    gl_FragColor = vec4(outVar1 == 2, outVar2 == 2, a == 3, 1);
+})";
+
+    ANGLE_GL_PROGRAM(prog, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(prog, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX test this when x = 0 is implemented as an expression.
+
 // Test that nesting ternary and short-circuitting operators work.
 TEST_P(GLSLTest, NestedTernaryAndShortCircuit)
 {
@@ -4164,6 +4195,53 @@ void main()
 
     // Verify that a is 7, b is 4 and c is 15.
     gl_FragColor = vec4(a == 7, b == 4, c == 15, 1);
+})";
+
+    ANGLE_GL_PROGRAM(prog, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(prog, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// Test that nesting ternary and short-circuitting operators work, but using function calls
+// instead of assignments for side effects.
+TEST_P(GLSLTest, NestedTernaryAndShortCircuitWithFunctionCalls)
+{
+    // Note that the uniform doesn't need to be set, and will contain the default value of false.
+    constexpr char kFS[] = R"(
+precision mediump float;
+uniform bool u;
+
+int globVar = 0;
+
+int f () {
+    globVar++;
+    return globVar;
+}
+
+void main()
+{
+    int a = u ? 12345 : 2;      // will be 2
+    int b = u ? 12345 : 4;      // will be 4
+    int c = u ? 12345 : 0;      // will be 0
+
+    if (a == 2                  // true path is taken
+        ? (b == 3               // false path is taken
+            ? f() != 0
+            : b != 0            // true
+          ) && (                // short-circuit evaluates RHS
+            f() == 1          // true, modifies globVar
+            ||                  // short-circuit doesn't evaluate RHS
+            f() == 8
+          )
+        : (a == 0 && b == 0
+            ? (int(f() == 2 && f() == 0)) != 0
+            : (int(f() != 2 && f() != 0)) != 0))
+    {
+        c += 15;                // will execute
+    }
+
+    // Verify that a is 7, b is 4 and c is 15.
+    gl_FragColor = vec4(a == 2, b == 4, c == 15, globVar == 1);
 })";
 
     ANGLE_GL_PROGRAM(prog, essl1_shaders::vs::Simple(), kFS);
@@ -22754,7 +22832,317 @@ void main() {})";
         glDeleteShader(shader);
     }
 }
+
+using WgpuGLSLTest = GLSLTest;
+
+// TODO XXX comment
+
+// TODO XXX need to pass GLSLTest.SwizzledChainedAssignIncrement
+
+// TODO XXX also add x[i++].a[i++] or something, with inout variables.
+// Maybe also something dumb like x[indices[i++]].y[indices2[j++]];
+// Or x[f(n++, indices[i++])] where f's second arg is an outparam and this is also used as an
+// outparam.
+
+// g(x[f(n++, indices[i++])]); (g takes inout and f takes inout second arg)
+// Translate to (make all variables global):
+/*  gWrapper();
+    void gWrapper() {
+        var arg1 =
+    }
+*/
+
+// TODO also need multiple functions with local variables named the same thing. Maybe want to prefix
+// with function name.
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, OutparamWorksGlobal)
+{
+
+    constexpr char kFS[] =
+        R"(
+        precision mediump float;
+        float globalX = 0.5;
+        void f(inout float x) {
+            x += x;
+        }
+        void main() {
+            f (globalX);
+            gl_FragColor = vec4(globalX, 1.0, 1.0, 1.0); // white
+        })";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, OutparamWorksTempArray)
+{
+
+    constexpr char kFS[] =
+        R"(
+        precision mediump float;
+        void f(inout float x, out float y, in float val) {
+            y = x;
+            x = val;
+        }
+        void main() {
+            float arr[3];
+            arr[0] = 1.0;
+            arr[1] = 0.25;
+            arr[2] = 0.5;
+            f (arr[0], arr[1], arr[2]);
+            // arr[1] = arr[0] = 1.0;
+            // arr[0] = arr[2] = 0.5;
+            gl_FragColor = vec4(0.5, 1.0, 0.5, 1.0);
+        })";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor(255u / 2, 255u, 255u / 2, 255u));
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, ComplicatedMultielementSwizzle1)
+{
+
+    constexpr char kFS[] =
+        R"(
+        precision mediump float;
+        void main() {
+            int i = 0;
+            float a = 0.0;
+            vec4 vecs[2];// = vec4[2](vec4(0.0), vec4(1.0));
+            vecs[0] = vec4(0.0);
+            vecs[1] = vec4(1.0);
+            vecs[++i].yz += vec2(a++, a++); // vecs[1].yz += vec2(0.0, 1.0);
+
+            gl_FragColor = vecs[1]/255.0;  // 1, 1, 2, 1
+        })";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor(1, 1, 2, 1));
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, ComplicatedMultielementSwizzle2)
+{
+
+    constexpr char kFS[] =
+        R"(
+        precision mediump float;
+        void main() {
+            int i = 0;
+            float a = 0.0;
+            vec4 vecs[2];// = vec4[2](vec4(0.0), vec4(1.0));
+            vecs[0] = vec4(0.0);
+            vecs[1] = vec4(1.0);
+            // Essentially vecs[0].yz = (vecs[1].xy += vec2(0.0, 1.0));
+            // Resulting in:
+            // vecs[1] = vec4(1.0, 2.0, 1.0, 1.0);
+            // So vecs[1].xy = vec2(1.0, 2.0);
+            // So vecs[0] = vec4(0.0, 1.0, 2.0, 0.0);
+            vecs[i++].yz = (vecs[i++].xy += vec2(a++, a++));
+
+            gl_FragColor = vec4(vecs[0].yz, vecs[1].zw)/255.;  // 1, 2, 1, 1
+        })";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor(1, 2, 1, 1));
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, TernariesWithParams1)
+{
+    constexpr char kFS[] =
+        R"(precision mediump float;
+
+float func (in float a, in float b)
+{
+    return a > b ? -1.0 : 1.0;
+}
+
+void main()
+{
+    float x = 1.0;
+    float m = func(x, x); // returns 1.0
+    gl_FragColor = vec4(m, m, m, 1.0);
+}
+
+)";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, TernariesWithParams2)
+{
+    constexpr char kFS[] =
+        R"(precision mediump float;
+
+void func (in float a, in float b, out float ret)
+{
+    ret = a > b ? -1.0 : 1.0;
+}
+
+void main()
+{
+    float x = 1.0;
+    float m;
+    func(x, x, m); // returns 1.0
+    gl_FragColor = vec4(m, m, m, 1.0);
+}
+
+)";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, TernariesWithParams3)
+{
+    constexpr char kFS[] =
+        R"(precision mediump float;
+
+void func (in float a, inout float b)
+{
+    b = a > b ? -1.0 : 1.0;
+}
+
+void main()
+{
+    float x = 1.0;
+    func(x, x); // x = 1.0
+    gl_FragColor = vec4(x, x, x, 1.0);
+}
+
+)";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, NestedInoutVars1)
+{
+
+    constexpr char kFS[] =
+        R"(precision mediump float;
+
+void negate (inout float x);
+
+float func (in float a, in float b)
+{
+    negate(a);
+    if (abs(a-b) < 0.1) {
+        return -1.0;
+    } else {
+        return 1.0;
+    }
+}
+
+void main()
+{
+    float x = 1.0;
+    float m = func(x, x); // returns 1.0
+    gl_FragColor = vec4(m, m, m, 1.0);
+}
+
+void negate (inout float x) { x = -x; }
+
+)";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, NestedInoutVars2)
+{
+    constexpr char kFS[] =
+        R"(precision mediump float;
+
+    float get (in float x);
+    void set (out float x, in float val);
+    void negate (inout float x);
+
+    float func (inout float a, inout float b)
+    {
+        negate(a);
+        return abs(a - b) < 0.1 ? -1.0 : 1.0;
+    }
+
+    void main()
+    {
+        float x;
+        set(x, 1.0);
+        float m = func(x, x); // returns 1.0
+        gl_FragColor = vec4(m, m, m, 1.0);
+    }
+
+    float get (in float x) { return x; }
+    void set (out float x, in float val) { x = val; }
+    void negate (inout float x) { set(x, -get(x)); }
+
+    )";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
+// TODO XXX comment test
+TEST_P(WgpuGLSLTest, NestedInoutVars3)
+{
+    constexpr char kFS[] =
+        R"(precision mediump float;
+
+    float globVar;
+
+    void g (out float x, out float y) {
+        x = 0.0;
+        y = 1.0;
+    }
+
+    void f (out float x) {
+        g(x, x);
+    }
+
+    void main()
+    {
+        f (globVar);
+        gl_FragColor = vec4(globVar, globVar, globVar, 1.0);
+    }
+
+    )";
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
 }  // anonymous namespace
+
+ANGLE_INSTANTIATE_TEST(WgpuGLSLTest, ES2_WEBGPU());
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32(
     GLSLTest,
@@ -22764,7 +23152,8 @@ ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND_ES31_AND_ES32(
     ES3_VULKAN().enable(Feature::AvoidOpSelectWithMismatchingRelaxedPrecision),
     ES3_VULKAN().enable(Feature::ForceInitShaderVariables),
     ES3_VULKAN().disable(Feature::SupportsSPIRV14),
-    ES2_VULKAN().enable(Feature::VaryingsRequireMatchingPrecisionInSpirv));
+    ES2_VULKAN().enable(Feature::VaryingsRequireMatchingPrecisionInSpirv),
+    ES2_WEBGPU());
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(GLSLTestNoValidation);
 

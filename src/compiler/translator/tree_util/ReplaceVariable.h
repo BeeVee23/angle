@@ -17,6 +17,7 @@ namespace sh
 
 class TCompiler;
 class TIntermBlock;
+class TIntermNode;
 class TIntermTyped;
 class TSymbolTable;
 class TSymbolUniqueId;
@@ -35,8 +36,13 @@ using VariableReplacementMap = angle::HashMap<TSymbolUniqueId, const TIntermType
 
 // Replace a set of variables with their corresponding expression.
 [[nodiscard]] bool ReplaceVariables(TCompiler *compiler,
-                                    TIntermBlock *root,
+                                    TIntermNode *root,
                                     const VariableReplacementMap &variableMap);
+
+// Same as above but leaves TIntermDeclarations alone.
+[[nodiscard]] bool ReplaceVariablesIgnoreDeclarators(TCompiler *compiler,
+                                                     TIntermBlock *root,
+                                                     const VariableReplacementMap &variableMap);
 
 // Find all declarators, and replace the TVariable they are declaring with a duplicate.  This is
 // used to support deepCopy of TIntermBlock and TIntermLoop nodes that include declarations.

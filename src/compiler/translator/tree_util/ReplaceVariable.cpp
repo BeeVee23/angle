@@ -11,12 +11,19 @@
 #include "compiler/translator/IntermNode.h"
 #include "compiler/translator/Symbol.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
+#include "compiler/translator/util.h"
 
 namespace sh
 {
 
 namespace
 {
+
+enum class IgnoreDeclarators
+{
+    kYes,
+    kNo
+};
 
 class ReplaceVariableTraverser : public TIntermTraverser
 {
@@ -43,9 +50,32 @@ class ReplaceVariableTraverser : public TIntermTraverser
 class ReplaceVariablesTraverser : public TIntermTraverser
 {
   public:
-    ReplaceVariablesTraverser(const VariableReplacementMap &variableMap)
-        : TIntermTraverser(true, false, false), mVariableMap(variableMap)
+    ReplaceVariablesTraverser(const VariableReplacementMap &variableMap,
+                              IgnoreDeclarators ignoreDeclarators)
+        : TIntermTraverser(true, false, false),
+          mVariableMap(variableMap),
+          mIgnoreDeclarators(ignoreDeclarators)
     {}
+
+    bool visitDeclaration(Visit visit, TIntermDeclaration *decl) override
+    {
+        if (mIgnoreDeclarators == IgnoreDeclarators::kNo)
+        {
+            return true;  // Traverse through each declarator fully.
+        }
+
+        for (uint32_t i = 0; i < decl->getChildCount(); i++)
+        {
+            // Traverse all of the init expressions
+            if (TIntermTyped *initExpr = ViewDeclaration(*decl, i).initExpr)
+            {
+                initExpr->traverse(this);
+            }
+        }
+
+        // Do not traverse children, that's already been done above.
+        return false;
+    }
 
     void visitSymbol(TIntermSymbol *node) override
     {
@@ -58,6 +88,7 @@ class ReplaceVariablesTraverser : public TIntermTraverser
 
   private:
     const VariableReplacementMap &mVariableMap;
+    IgnoreDeclarators mIgnoreDeclarators;
 };
 
 class GetDeclaratorReplacementsTraverser : public TIntermTraverser
@@ -116,10 +147,19 @@ class GetDeclaratorReplacementsTraverser : public TIntermTraverser
 }
 
 [[nodiscard]] bool ReplaceVariables(TCompiler *compiler,
-                                    TIntermBlock *root,
+                                    TIntermNode *root,
                                     const VariableReplacementMap &variableMap)
 {
-    ReplaceVariablesTraverser traverser(variableMap);
+    ReplaceVariablesTraverser traverser(variableMap, IgnoreDeclarators::kNo);
+    root->traverse(&traverser);
+    return traverser.updateTree(compiler, root);
+}
+
+[[nodiscard]] bool ReplaceVariablesIgnoreDeclarators(TCompiler *compiler,
+                                                     TIntermBlock *root,
+                                                     const VariableReplacementMap &variableMap)
+{
+    ReplaceVariablesTraverser traverser(variableMap, IgnoreDeclarators::kYes);
     root->traverse(&traverser);
     return traverser.updateTree(compiler, root);
 }

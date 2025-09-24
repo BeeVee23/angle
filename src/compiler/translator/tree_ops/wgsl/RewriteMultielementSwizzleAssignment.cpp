@@ -22,22 +22,6 @@ namespace sh
 {
 namespace
 {
-bool IsMultielementSwizzleAssignment(TOperator op, TIntermTyped *assignedNode)
-{
-
-    if (!IsAssignment(op))
-    {
-        return false;
-    }
-
-    TIntermSwizzle *leftSwizzleNode = assignedNode->getAsSwizzleNode();
-    if (!leftSwizzleNode || leftSwizzleNode->getSwizzleOffsets().size() <= 1)
-    {
-        return false;
-    }
-
-    return true;
-}
 
 // Splits multielement swizzles into single-element swizzles.
 class MultielementSwizzleAssignmentTraverser : public TIntermTraverser
@@ -87,20 +71,15 @@ bool MultielementSwizzleAssignmentTraverser::visitBinary(Visit visit, TIntermBin
         return true;
     }
 
-    if (!getParentNode()->getAsBlock())
+    if (!CanRewriteMultiElementSwizzleAssignmentEasily(parentBinNode, getParentNode()))
     {
-        // TODO(anglebug.com/42267100): Cannot yet handle assignments to swizzles that are nested
-        // inside other expressions.
-        UNIMPLEMENTED();
+        UNREACHABLE();
         return false;
     }
 
     TIntermSequence insertionsBefore;
 
     TIntermSwizzle *leftSwizzleNode = parentBinNode->getLeft()->getAsSwizzleNode();
-
-    // TODO(anglebug.com/42267100): The deepCopied node below would need to be traversed, but
-    // this doesn't yet handle assignments to swizzles that are nested in other expressions anyway.
 
     // Store the RHS in a temp in case of side effects, since it will be duplicated.
     TIntermDeclaration *rhsTempDeclaration;
@@ -123,10 +102,9 @@ bool MultielementSwizzleAssignmentTraverser::visitBinary(Visit visit, TIntermBin
         // x[i++].y = vec(0.0, 0.0).y;
         //
         // Which obviously increments `i` an extra time.
-        if (leftSwizzleNode->getOperand()->hasSideEffects())
-        {
-            UNIMPLEMENTED();
-        }
+
+        // TODO XXX remove the TODOs
+        // if (leftSwizzleNode->getOperand()->hasSideEffects())
         TIntermTyped *swizzleOperandCopy = leftSwizzleNode->getOperand()->deepCopy();
         TIntermSwizzle *leftSideNewSwizzle =
             new TIntermSwizzle(swizzleOperandCopy, {leftSwizzleNode->getSwizzleOffsets()[i]});
@@ -151,8 +129,6 @@ bool MultielementSwizzleAssignmentTraverser::visitBinary(Visit visit, TIntermBin
 
                 // TODO(anglebug.com/42267100): this matrix multiplication could be kept in a temp
                 // var.
-                // TODO(anglebug.com/42267100): as above this does not work if the deepCopied AST
-                // subtrees have side effects.
                 newRightSide = new TIntermBinary(EOpVectorTimesMatrix, leftSwizzleNode->deepCopy(),
                                                  newRightSide);
             }
@@ -196,4 +172,32 @@ bool RewriteMultielementSwizzleAssignment(TCompiler *compiler, TIntermBlock *roo
     root->traverse(&traverser);
     return traverser.updateTree(compiler, root);
 }
+
+bool IsMultielementSwizzleAssignment(TOperator op, TIntermTyped *assignedNode)
+{
+    if (!IsAssignment(op))
+    {
+        return false;
+    }
+
+    TIntermSwizzle *leftSwizzleNode = assignedNode->getAsSwizzleNode();
+    if (!leftSwizzleNode || leftSwizzleNode->getSwizzleOffsets().size() <= 1)
+    {
+        return false;
+    }
+
+    return true;
+}
+
+bool CanRewriteMultiElementSwizzleAssignmentEasily(TIntermBinary *multielementSwizzleAssignment,
+                                                   TIntermNode *parent)
+{
+    ASSERT(IsMultielementSwizzleAssignment(multielementSwizzleAssignment->getOp(),
+                                           multielementSwizzleAssignment->getLeft()));
+    return parent->getAsBlock() != nullptr && !multielementSwizzleAssignment->getLeft()
+                                                   ->getAsSwizzleNode()
+                                                   ->getOperand()
+                                                   ->hasSideEffects();
+}
+
 }  // namespace sh
