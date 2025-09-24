@@ -51,6 +51,29 @@
       "parentUuid": "faac46f4_3f0e4e8b",
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044a5d53_37ee9f0b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-24T13:35:17Z",
+      "side": 1,
+      "message": "for my own clarity -\n\n1. when both `externalFormatHasNecessaryFormatSupport` and `formatHasNecessaryFormatSupport` are `true` this change will now begin creating the image as a \"non-external-format\" image, right?\n2. for YUV format usecases to continue working properly (`YcbcrConversionDesc` is setup) this change is now going to **require** that vulkan drivers return either `bufferFormatProperties.format \u003d\u003d VK_FORMAT_UNDEFINED` or `bufferFormatProperties.format` such that `imageFormat.isYUV` is `true`. Has this been confirmed?",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
