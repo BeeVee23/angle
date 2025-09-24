@@ -4855,8 +4855,11 @@ const Buffer &BufferHelper::getBufferForVertexArray(ContextVk *contextVk,
     ASSERT(mSuballocation.valid());
     ASSERT(actualDataSize <= mSuballocation.getSize());
 
-    if (!contextVk->hasRobustAccess() || !mSuballocation.isSuballocated() ||
-        actualDataSize == mSuballocation.getSize())
+    const bool usesSuballocationForVertexBuffer =
+        (contextVk->getFeatures().useVertexInputBindingStrideDynamicState.enabled &&
+         contextVk->getFeatures().supportsMaintenance5.enabled) ||
+        !contextVk->hasRobustAccess() || !mSuballocation.isSuballocated();
+    if (usesSuballocationForVertexBuffer || actualDataSize == mSuballocation.getSize())
     {
         *offsetOut = mSuballocation.getOffset();
         return mSuballocation.getBuffer();
