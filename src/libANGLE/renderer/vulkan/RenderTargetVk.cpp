@@ -235,6 +235,17 @@ angle::Result RenderTargetVk::getDepthOrStencilImageViewForCopy(
                : getDepthOrStencilImageView(contextVk, aspect, imageViewOut);
 }
 
+bool RenderTargetVk::isImageViewValid(bool isResolve) const
+{
+    if (isResolve)
+    {
+        return mResolveImageViews->getColorspaceForRead() != vk::ImageViewColorspace::Invalid &&
+               mResolveImageViews->getColorspaceForWrite() != vk::ImageViewColorspace::Invalid;
+    }
+    return mImageViews->getColorspaceForRead() != vk::ImageViewColorspace::Invalid &&
+           mImageViews->getColorspaceForWrite() != vk::ImageViewColorspace::Invalid;
+}
+
 angle::Result RenderTargetVk::getResolveDepthOrStencilImageView(
     ContextVk *contextVk,
     VkImageAspectFlagBits aspect,
