@@ -106,6 +106,24 @@
       "parentUuid": "c189dcc0_294853c3",
       "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e50bed_67284163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2025-09-24T20:14:45Z",
+      "side": 1,
+      "message": "Issue addressed as part of [Remove SubjectMessage::ContentsChanged handler from gl::Texture](https://chromium-review.googlesource.com/c/angle/angle/+/6975022)",
+      "parentUuid": "fd2c425d_b15002db",
+      "revId": "3bdcadc182d5a4eb42e1e0066d42944cb93bef59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
