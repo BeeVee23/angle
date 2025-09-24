@@ -170,6 +170,30 @@
       },
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ea21c8_1c84f3c5",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-24T22:39:53Z",
+      "side": 1,
+      "message": "\u003e So this is the only usage case I can see\n\nthese formats are common with video usecases but my point was a bit broader. There is another AHB format called `YCBCR_P210`which is a 4:2:2 YCbCr semiplanar format and the equivalent vulkan format is not present in the format table (even when supporting `GL_ANGLE_yuv_internal_format`) so `isYUV` will be `false`",
+      "parentUuid": "4dc80036_1c53d494",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
