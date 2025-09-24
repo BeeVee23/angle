@@ -70,6 +70,30 @@
       },
       "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d2a5f4_fd7ebce3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4851,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T21:51:52Z",
+      "side": 1,
+      "message": "I think cache it in BufferHelper will be better, given this is quite complicated logic and get called a lot.",
+      "parentUuid": "c6f6a1ef_4bc6d59d",
+      "range": {
+        "startLine": 4851,
+        "startChar": 28,
+        "endLine": 4851,
+        "endChar": 51
+      },
+      "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
