@@ -34,6 +34,24 @@
       "parentUuid": "53181f52_7dd2cf9a",
       "revId": "35de1abd8f6512049aea0910269496a7405ac549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b1d6c2_b8430230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-24T22:27:02Z",
+      "side": 1,
+      "message": "The failure is just a precision issue:\n\n```\n  GLColor(255, 128, 255, 255)\n    Which is: (255, 128, 255, 255)\n  angle::ReadColor(0, 0)\n    Which is: (255, 127, 255, 255)\n```\n\nUsing `GL_PIXEL_COLOR_NEAR` with a margin of 1 instead of `GL_PIXEL_COLOR_EQ` should fix it. The source of issue is using `0.5` in the uniform, which cannot be represented in unorm8. Using `0.502` would also fix the issue, but `GL_PIXEL_COLOR_NEAR` is preferred.",
+      "parentUuid": "92e73aa1_d3122863",
+      "revId": "35de1abd8f6512049aea0910269496a7405ac549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
