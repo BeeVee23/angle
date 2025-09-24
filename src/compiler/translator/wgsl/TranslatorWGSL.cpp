@@ -36,6 +36,7 @@
 #include "compiler/translator/tree_ops/SeparateDeclarations.h"
 #include "compiler/translator/tree_ops/SeparateStructFromUniformDeclarations.h"
 #include "compiler/translator/tree_ops/wgsl/EmulateMutableFunctionParams.h"
+#include "compiler/translator/tree_ops/wgsl/PullExpressionsIntoFunctions.h"
 #include "compiler/translator/tree_ops/wgsl/RewriteMixedTypeMathExprs.h"
 #include "compiler/translator/tree_ops/wgsl/RewriteMultielementSwizzleAssignment.h"
 #include "compiler/translator/tree_util/BuiltIn_autogen.h"
@@ -2637,6 +2638,12 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root,
     {
         return false;
     }
+
+    if (!PullExpressionsIntoFunctions(this, root))
+    {
+        return false;
+    }
+
     return true;
 }
 
