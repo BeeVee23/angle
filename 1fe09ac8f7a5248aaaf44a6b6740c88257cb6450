@@ -34,6 +34,24 @@
       "parentUuid": "b11aaac3_564babce",
       "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d10e94_b1428665",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4859,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-24T22:53:11Z",
+      "side": 1,
+      "message": "Ah ack. Now that you have a no-strides version of that, you could also consider using `bindVertexBuffers2` even without `useVertexInputBindingStrideDynamicState`.",
+      "parentUuid": "1a51b01e_89a0873d",
+      "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
