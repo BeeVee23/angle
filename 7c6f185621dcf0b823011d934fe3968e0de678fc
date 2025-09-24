@@ -22,6 +22,30 @@
       },
       "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f936fed_04539320",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4851,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T21:17:46Z",
+      "side": 1,
+      "message": "Good point. Two possible solutions: A) duplicate this function for IndexBuffer and check supportsMaintenance5 for getIndexBufferForVertexArray. or B) add another boolean in `BufferHelper::mUseSuballocationForVertexBuffer and mUseSuballocationForVertexBuffer\u003d (useVertexInputBindingStrideDynamicState.enabled \u0026\u0026 supportsMaintenance5.enabled) || !contextVk-\u003ehasRobustAccess() || !mSuballocation.isSuballocated();`, and then this will be `if(mUseSuballocationForVertexBuffer || actualDataSize \u003d\u003d mSuballocation.getSize())`\n\nEither way sounds okay to me, B) is cleaner IMO.",
+      "parentUuid": "daba677b_a2d80749",
+      "range": {
+        "startLine": 4851,
+        "startChar": 28,
+        "endLine": 4851,
+        "endChar": 51
+      },
+      "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
