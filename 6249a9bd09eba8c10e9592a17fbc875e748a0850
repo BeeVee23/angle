@@ -22,6 +22,29 @@
       },
       "revId": "6249a9bd09eba8c10e9592a17fbc875e748a0850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac7caf7_0fb201b9",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-09-24T02:46:09Z",
+      "side": 1,
+      "message": "It should be needed, thanks.",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 155,
+        "endChar": 88
+      },
+      "revId": "6249a9bd09eba8c10e9592a17fbc875e748a0850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
