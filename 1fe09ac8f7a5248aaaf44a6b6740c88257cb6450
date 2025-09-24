@@ -52,6 +52,24 @@
       "parentUuid": "1a51b01e_89a0873d",
       "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640b39b2_9189c5a1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4859,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-24T23:29:12Z",
+      "side": 1,
+      "message": "I see. Thanks. So `bindVertexBuffers2NoStride()` would be conditioned on `supportsExtendedDynamicState` instead.\n\nHowever, in that case, would the condition in `getBufferForVertexArray()` need to change as well?\n\nAlthough, `useVertexInputBindingStrideDynamicState` is basically `XDS \u0026\u0026 ifNotBuggy`",
+      "parentUuid": "b7d10e94_b1428665",
+      "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
