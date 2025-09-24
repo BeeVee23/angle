@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94ed4ed_39690ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T16:59:03Z",
+      "side": 1,
+      "message": "With this CL landed, you can change `BufferHelper::getBufferForVertexArray` to something like this:\n\n```\n    if (useVertexInputBindingStrideDynamicState.enabled || !contextVk-\u003ehasRobustAccess() || !mSuballocation.isSuballocated() ||\n        actualDataSize \u003d\u003d mSuballocation.getSize())\n    {\n        *offsetOut \u003d mSuballocation.getOffset();\n        return mSuballocation.getBuffer();\n    }\n```",
+      "revId": "dd51c3e5860ab49319512b1eb6842a2e09cdffb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
