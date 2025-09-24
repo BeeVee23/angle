@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489d11c4_dbe278bb",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3603174
+      },
+      "writtenOn": "2025-09-24T02:43:59Z",
+      "side": 1,
+      "message": "There is no \u0027#extension GL_EXT_fragment_shading_rate_primitive : require\u0027 in GLSL extension spec, Please\nsee https://github.com/KhronosGroup/GLSL/blob/main/extensions/ext/GLSL_EXT_fragment_shading_rate.txt",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "6249a9bd09eba8c10e9592a17fbc875e748a0850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
