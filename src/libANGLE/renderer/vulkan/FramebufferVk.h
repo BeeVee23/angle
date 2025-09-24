@@ -162,6 +162,13 @@ class FramebufferVk : public FramebufferImpl
 
     bool isFoveationEnabled() { return mFoveationState.isFoveated(); }
 
+    // TODO: Needed?
+    [[maybe_unused]] void clearCachedAttachmentData()
+    {
+        mUnpackedAttachments.clear();
+        mPackedRenderTargetsInfo.clear();
+    }
+
   private:
     enum class ClearWithCommand
     {
@@ -192,18 +199,12 @@ class FramebufferVk : public FramebufferImpl
     // |packedRenderTargetsInfoOut| are.  In particular, the resolve attachment views need to stay
     // sparse to be placed in |RenderPassFramebuffer|, but the calling function will have to pack
     // them to match the render buffers before creating a framebuffer.
-    angle::Result getAttachmentsAndRenderTargets(
-        ContextVk *contextVk,
-        vk::FramebufferAttachmentsVector<VkImageView> *unpackedAttachments,
-        vk::FramebufferAttachmentsVector<RenderTargetInfo> *packedRenderTargetsInfoOut);
+    angle::Result getAttachmentsAndRenderTargets(ContextVk *contextVk);
 
-    angle::Result createNewFramebuffer(
-        ContextVk *contextVk,
-        uint32_t framebufferWidth,
-        const uint32_t framebufferHeight,
-        const uint32_t framebufferLayers,
-        const vk::FramebufferAttachmentsVector<VkImageView> &unpackedAttachments,
-        const vk::FramebufferAttachmentsVector<RenderTargetInfo> &renderTargetsInfo);
+    angle::Result createNewFramebuffer(ContextVk *contextVk,
+                                       uint32_t framebufferWidth,
+                                       const uint32_t framebufferHeight,
+                                       const uint32_t framebufferLayers);
 
     // The 'in' rectangles must be clipped to the scissor and FBO. The clipping is done in 'blit'.
     angle::Result blitWithCommand(ContextVk *contextVk,
@@ -364,6 +365,10 @@ class FramebufferVk : public FramebufferImpl
 
     // Cached value of rasterization samples
     GLint mRasterizationSamples;
+
+    // Cached values of unpacked attachments and render target info for the framebuffer.
+    vk::FramebufferAttachmentsVector<VkImageView> mUnpackedAttachments;
+    vk::FramebufferAttachmentsVector<RenderTargetInfo> mPackedRenderTargetsInfo;
 };
 }  // namespace rx
 
