@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1045bfe1_52f52561",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-24T15:55:05Z",
+      "side": 1,
+      "message": "Ah, good catch. Looks like we just need `GL_EXT_fragment_shading_rate` here:\n\nhttps://registry.khronos.org/OpenGL/extensions/EXT/EXT_fragment_shading_rate.txt\n\u003e         When the GL_EXT_fragment_shading_rate_primitive extension is advertised,\n        the implementation must also advertise GLSL\n        extension \"GL_EXT_fragment_shading_rate\" (documented separately), which\n        provides new built-in variables that allow vertex and geometry shaders to\n        specify the fragment shading per primitive and also allow fragment shaders to\n        determine the effective shading rate used for fragment invocations.",
+      "parentUuid": "489d11c4_dbe278bb",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "6249a9bd09eba8c10e9592a17fbc875e748a0850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3ac7caf7_0fb201b9",
         "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
         "patchSetId": 2
