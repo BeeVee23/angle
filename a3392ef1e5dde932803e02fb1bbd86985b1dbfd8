@@ -98,6 +98,30 @@
       },
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1019a7_7584588b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T17:21:04Z",
+      "side": 1,
+      "message": "I don\u0027t think any logic affects this format has changed in this CL. If the externalFormat\u0027s feature bit does not have VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT, then yes, isExternal is false. But `imageFormat.isYUV` is true (see the link bellow), so it should still initialize YcbcrConversionDesc.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/Format_table_autogen.cpp;l\u003d135;drc\u003d5b7a3b2777a0c5ec94d1635a1c7fdc13442a1e9d;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "3aeac422_b9181a5b",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
