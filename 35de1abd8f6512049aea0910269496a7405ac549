@@ -16,6 +16,24 @@
       "message": "The test is failing on nvidia driver.",
       "revId": "35de1abd8f6512049aea0910269496a7405ac549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e73aa1_d3122863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T21:45:39Z",
+      "side": 1,
+      "message": "my glinux has nvidia GPU (NVIDIA device id: 0x1CB1, Driver Version: 550.163.01\n), but `mFragmentShadingRateFeatures.pipelineFragmentShadingRate` \u003d\u003d false. Since the bots is failing the test, it must support pipelineFragmentShadingRate. But that bot has very old GPU (NVIDIA device id: 0x2184, Driver Version: 31.0.15.4601). I am not sure if my nvidia GPU is less capable or new driver turned off the feature. You can try to file a bug for nvidia and skip the test on nvidia to get this CL landed.",
+      "parentUuid": "53181f52_7dd2cf9a",
+      "revId": "35de1abd8f6512049aea0910269496a7405ac549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
