@@ -998,6 +998,12 @@ class BufferHelper : public ReadWriteResource
     const Buffer &getBufferForVertexArray(ContextVk *contextVk,
                                           VkDeviceSize actualDataSize,
                                           VkDeviceSize *offsetOut);
+    const Buffer &getIndexBufferForVertexArray(ContextVk *contextVk,
+                                               VkDeviceSize actualDataSize,
+                                               VkDeviceSize *offsetOut);
+    const Buffer &getBufferForVertexArrayImpl(ContextVk *contextVk,
+                                              VkDeviceSize actualDataSize,
+                                              VkDeviceSize *offsetOut);
 
     void onNewDescriptorSet(const SharedDescriptorSetCacheKey &sharedCacheKey)
     {

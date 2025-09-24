@@ -4855,12 +4855,43 @@ const Buffer &BufferHelper::getBufferForVertexArray(ContextVk *contextVk,
     ASSERT(mSuballocation.valid());
     ASSERT(actualDataSize <= mSuballocation.getSize());
 
+    if (contextVk->getFeatures().useVertexInputBindingStrideDynamicState.enabled ||
+        !contextVk->hasRobustAccess() || !mSuballocation.isSuballocated() ||
+        actualDataSize == mSuballocation.getSize())
+    {
+        *offsetOut = mSuballocation.getOffset();
+        return mSuballocation.getBuffer();
+    }
+
+    return getBufferForVertexArrayImpl(contextVk, actualDataSize, offsetOut);
+}
+
+const Buffer &BufferHelper::getIndexBufferForVertexArray(ContextVk *contextVk,
+                                                         VkDeviceSize actualDataSize,
+                                                         VkDeviceSize *offsetOut)
+{
+    ASSERT(!contextVk->getFeatures().supportsMaintenance5.enabled);
+    ASSERT(mSuballocation.valid());
+    ASSERT(actualDataSize <= mSuballocation.getSize());
+
     if (!contextVk->hasRobustAccess() || !mSuballocation.isSuballocated() ||
         actualDataSize == mSuballocation.getSize())
     {
         *offsetOut = mSuballocation.getOffset();
         return mSuballocation.getBuffer();
     }
+
+    return getBufferForVertexArrayImpl(contextVk, actualDataSize, offsetOut);
+}
+
+const Buffer &BufferHelper::getBufferForVertexArrayImpl(ContextVk *contextVk,
+                                                        VkDeviceSize actualDataSize,
+                                                        VkDeviceSize *offsetOut)
+{
+    ASSERT(mSuballocation.valid());
+    ASSERT(actualDataSize <= mSuballocation.getSize());
+    ASSERT(contextVk->hasRobustAccess() && mSuballocation.isSuballocated() &&
+           actualDataSize != mSuballocation.getSize());
 
     if (!mBufferWithUserSize.valid())
     {
