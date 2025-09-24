@@ -94,6 +94,30 @@
       },
       "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7cc6f1_5593b5b3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4851,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-24T22:43:21Z",
+      "side": 1,
+      "message": "I see. Thanks for the clarification.\nHowever, I was unable to find the best place to set this flag to the value above, since we need `ContextVk` (when initializing `BufferHelper`) that can also return `hasRobustAccess()` (unlike `ErrorContext`).\nFor now, in the latest draft, I have switched to method (A), which involves splitting the function used for the index buffer, and unified the common part in `~Impl()`.",
+      "parentUuid": "25d2a5f4_fd7ebce3",
+      "range": {
+        "startLine": 4851,
+        "startChar": 28,
+        "endLine": 4851,
+        "endChar": 51
+      },
+      "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
