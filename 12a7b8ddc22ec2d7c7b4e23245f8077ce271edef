@@ -927,6 +927,30 @@
       },
       "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a78ede_567da628",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-24T13:23:27Z",
+      "side": 1,
+      "message": "\u003e We provide VkExternalFormatANDROID for any AHB, right?\n\u003e It would be better to\n\ncreating image without any \"external format\" struct when the vkFormat has more / better / preferable features sounds fine to me\n\nPS: i\u0027d prefer (1) and (2) to be in a single patch since it best reflects intent and is the full \"bug\" fix but will defer to you",
+      "parentUuid": "aa83c868_fdceaebf",
+      "range": {
+        "startLine": 337,
+        "startChar": 15,
+        "endLine": 337,
+        "endChar": 26
+      },
+      "revId": "12a7b8ddc22ec2d7c7b4e23245f8077ce271edef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

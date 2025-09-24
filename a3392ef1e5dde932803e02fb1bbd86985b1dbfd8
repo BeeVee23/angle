@@ -33,6 +33,24 @@
       "message": "The change LGTM. @m.maiya@samsung.com I\u0027m sorry I haven\u0027t followed the other thread. Lots of back and forth, do you still have concerns about this change? On its own, the change looks reasonable. If you have clean ups in mind, we could always consider following up.",
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6826725f_32719ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-24T13:23:27Z",
+      "side": 1,
+      "message": "\u003e \n\n@spyffe@google.com suggested the following in the other comment -\n```\n... It would be better to\n\n1. check both sets of capabilities as in this patch, and\n2. ensure that if we detect that the internal format has the features we want,\n   we ensure that no VkExternalFormatANDROID with a nonzero externalFormat is\n   provided at image creation.\n```\n\nthis suggestion sounds fine to me",
+      "parentUuid": "faac46f4_3f0e4e8b",
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
