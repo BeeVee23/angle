@@ -450,6 +450,13 @@ class RefCountedEventRecycler final
             mEventsToReset.emplace_back();
         }
         mEventsToReset.back().emplace_back(std::move(garbageObject));
+        if ((mEventsToReset.size() % 10) == 1)
+        {
+            ALOG(
+                "RefCountedEventRecycler::recycle mEventsToReset.size=%zu mResettingQueue.size=%zu "
+                "mEventsToReuse.size=%zu",
+                mEventsToReset.size(), mResettingQueue.size(), mEventsToReuse.size());
+        }
     }
 
     // Add a list of events to the toReset list
@@ -506,6 +513,13 @@ class RefCountedEventsGarbageRecycler final
     {
         mGarbageCount += refCountedEvents.size();
         mGarbageQueue.emplace(queueSerial, std::move(refCountedEvents));
+        if ((mGarbageCount % 10) == 1)
+        {
+            ALOG(
+                "RefCountedEventsGarbageRecycler::collectGarbage mGarbageQueue.size=%zu "
+                "mEventsToReuse.size=%zu",
+                mGarbageQueue.size(), mEventsToReuse.size());
+        }
     }
 
     void recycle(RefCountedEvent &&garbageObject)
