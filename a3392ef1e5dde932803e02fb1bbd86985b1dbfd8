@@ -74,6 +74,30 @@
       },
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aeac422_b9181a5b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-24T16:39:21Z",
+      "side": 1,
+      "message": "providing an example for a bit more clarity - say we have an AHB with format `YCBCR_P010` and the vulkan format that it maps to is `VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16` and the intent is to sample from that format. The proposed change (lets assume the vkFormat has sampling format feature) will set `isExternal` to `false` but `imageFormat.isYUV` will also be `false` in which case we will end up not initializing the `YcbcrConversionDesc`\n\nplease let me know if this is not the case",
+      "parentUuid": "044a5d53_37ee9f0b",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
