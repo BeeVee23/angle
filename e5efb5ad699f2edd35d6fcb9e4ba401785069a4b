@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76de2559_3db8a8d6",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3199,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-24T22:21:26Z",
+      "side": 1,
+      "message": "This has only one caller (`Context::bindVertexArray`), it\u0027d be good to add a comment that this function should only be called by the thread where the context is current (i.e. it\u0027s not thread safe)",
+      "revId": "e5efb5ad699f2edd35d6fcb9e4ba401785069a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
