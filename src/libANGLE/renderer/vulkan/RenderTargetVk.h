@@ -206,6 +206,8 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
         return mImageViews->getColorspaceOverrideFormatForWrite(format);
     }
 
+    bool isImageViewValid(bool isResolve) const;
+
   private:
     void reset();
 

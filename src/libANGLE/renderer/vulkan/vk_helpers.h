@@ -3559,6 +3559,7 @@ class ImageViewHelper final : angle::NonCopyable
 
     // Helpers for colorspace state
     ImageViewColorspace getColorspaceForRead() const { return mReadColorspace; }
+    ImageViewColorspace getColorspaceForWrite() const { return mWriteColorspace; }
 
     bool hasColorspaceOverrideForRead(const ImageHelper &image) const
     {
