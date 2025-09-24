@@ -16,6 +16,24 @@
       "message": "With this CL landed, you can change `BufferHelper::getBufferForVertexArray` to something like this:\n\n```\n    if (useVertexInputBindingStrideDynamicState.enabled || !contextVk-\u003ehasRobustAccess() || !mSuballocation.isSuballocated() ||\n        actualDataSize \u003d\u003d mSuballocation.getSize())\n    {\n        *offsetOut \u003d mSuballocation.getOffset();\n        return mSuballocation.getBuffer();\n    }\n```",
       "revId": "dd51c3e5860ab49319512b1eb6842a2e09cdffb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdbdc35_7e5bebe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-24T19:05:47Z",
+      "side": 1,
+      "message": "Thanks! This has been added in this change: https://chromium-review.googlesource.com/c/angle/angle/+/6980316",
+      "parentUuid": "c94ed4ed_39690ad2",
+      "revId": "dd51c3e5860ab49319512b1eb6842a2e09cdffb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
