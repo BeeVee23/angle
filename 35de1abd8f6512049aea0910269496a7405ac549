@@ -52,6 +52,24 @@
       "parentUuid": "92e73aa1_d3122863",
       "revId": "35de1abd8f6512049aea0910269496a7405ac549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145d84a4_c37d1e49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T22:43:37Z",
+      "side": 1,
+      "message": "Good point, Shabi!\nWill +2 once the test is fixed.",
+      "parentUuid": "b9b1d6c2_b8430230",
+      "revId": "35de1abd8f6512049aea0910269496a7405ac549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
