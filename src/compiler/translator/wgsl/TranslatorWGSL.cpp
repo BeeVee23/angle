@@ -5,6 +5,7 @@
 //
 
 #include "compiler/translator/tree_ops/wgsl/EmulateMutableFunctionParams.h"
+#include "compiler/translator/tree_ops/wgsl/PullExpressionsIntoFunctions.h"
 #include "compiler/translator/wgsl/WGSLProgramPrelude.h"
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
@@ -2605,6 +2606,12 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root,
     {
         return false;
     }
+
+    if (!PullExpressionsIntoFunctions(this, root))
+    {
+        return false;
+    }
+
     return true;
 }
 
