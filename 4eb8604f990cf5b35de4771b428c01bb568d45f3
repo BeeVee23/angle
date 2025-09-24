@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629b217b_30f6e695",
+        "filename": "src/compiler/translator/msl/Pipeline.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-24T22:39:01Z",
+      "side": 1,
+      "message": "The name check is not needed anymore given the unique qualifier.",
+      "revId": "4eb8604f990cf5b35de4771b428c01bb568d45f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
