@@ -146,6 +146,30 @@
       },
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc80036_1c53d494",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-09-24T21:40:50Z",
+      "side": 1,
+      "message": "Since you are asking `VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16`, from I read, this maps from `angle::FormatID::G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16`, which maps from `GL_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16_ANGLE`. So this is the only usage case I can see, and `isYUV\u003d\u003dtrue`. Are you seeing different? Feel free contribute a test if you believe there is a bug here.",
+      "parentUuid": "875f94e8_e50faaf9",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
