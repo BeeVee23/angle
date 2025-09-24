@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daba677b_a2d80749",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4851,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-24T20:49:57Z",
+      "side": 1,
+      "message": "This function is also called in `handleDirtyGraphicsIndexBuffer()` if `supportsMaintenance5` is disabled, which seems independent from `useVertexInputBindingStrideDynamicState`.",
+      "range": {
+        "startLine": 4851,
+        "startChar": 28,
+        "endLine": 4851,
+        "endChar": 51
+      },
+      "revId": "7c6f185621dcf0b823011d934fe3968e0de678fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
