@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86570785_003db38d",
+        "filename": "third_party/VK-GL-CTS/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-09-25T22:04:08Z",
+      "side": 1,
+      "message": "Oh thanks! Updated.",
+      "parentUuid": "1359b246_57ed3d90",
+      "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ebe5661_992896e5",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-25T19:22:40Z",
       "side": 1,
       "message": "Does this need to have a value?",
+      "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3463b07_f989f387",
+        "filename": "third_party/libdrm/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-09-25T22:04:08Z",
+      "side": 1,
+      "message": "Yes it does. I think I\u0027ll remove this field for now, since there\u0027s already a version and I think this is one of the ones which gets subtreed in from Chromium. I think this file and some others will eventually get overwritten but easier to clean them up on this side as well for the time being so we don\u0027t end up with gaps.",
+      "parentUuid": "5ebe5661_992896e5",
       "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
