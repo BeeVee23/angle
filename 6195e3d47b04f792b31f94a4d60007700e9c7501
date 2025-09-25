@@ -16,6 +16,24 @@
       "message": "So, the two functions are exactly the same, except one ASSERTs that maint5 is not supported, the other has an if on its feature.\n\nHow about adding the `if` to the caller similar to the `getIndexBufferForVertexArray` case? Then you can also assert `!useVertexInputBindingStrideDynamicState` in this function, and then everything in the function other than the first ASSERT goes in `getBufferForVertexArrayImpl`.\n\nBit of a nitpick, feel free to ignore.",
       "revId": "6195e3d47b04f792b31f94a4d60007700e9c7501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e73691c_4473a92e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4858,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-25T20:19:10Z",
+      "side": 1,
+      "message": "Thanks. Updated.\nThis way, the check is performed in `VertexArrayVk`, and `getBufferForVertexArray()` can now assert that the feature is disabled, enabling us to move the rest of the code to `getBufferForVertexArrayImpl()` as well.",
+      "parentUuid": "863375a9_c04bd8be",
+      "revId": "6195e3d47b04f792b31f94a4d60007700e9c7501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
