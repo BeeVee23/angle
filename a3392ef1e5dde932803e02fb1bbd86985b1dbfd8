@@ -194,6 +194,30 @@
       },
       "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc53b4f3_e0cbcbfb",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T18:55:11Z",
+      "side": 1,
+      "message": "\u003e i still believe there is a bug here but dont want to hold the review any longer, resolving this comment\n\nThanks Mohan, we can never get enough tests, and thinking about how to break things is always helpful. Probably the best first step would be if you can write a test that breaks this. If you can\u0027t, at least we\u0027d have a decent test that verifies the implementation is correct.",
+      "parentUuid": "75ea21c8_1c84f3c5",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 84
+      },
+      "revId": "a3392ef1e5dde932803e02fb1bbd86985b1dbfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
