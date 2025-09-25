@@ -195,6 +195,8 @@ class VertexArrayVk : public VertexArrayImpl
                                size_t attribIndex,
                                angle::FormatID *formatOut);
 
+    void setAttribWithEmptyBuffer(ContextVk *contextVk, size_t attribIndex);
+
     angle::Result convertVertexBufferGPU(ContextVk *contextVk,
                                          BufferVk *srcBuffer,
                                          VertexConversionBuffer *conversion,
@@ -212,6 +214,12 @@ class VertexArrayVk : public VertexArrayImpl
                                          const gl::VertexBinding &binding,
                                          size_t attribIndex,
                                          bool bufferOnly);
+
+    angle::Result syncDirtyEnabledStreamAttrib(ContextVk *contextVk,
+                                               const gl::VertexAttribute &attrib,
+                                               const gl::VertexBinding &binding,
+                                               size_t attribIndex,
+                                               bool bufferOnly);
 
     angle::Result syncDirtyDisabledAttrib(ContextVk *contextVk,
                                           const gl::VertexAttribute &attrib,
