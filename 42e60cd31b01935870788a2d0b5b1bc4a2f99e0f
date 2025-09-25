@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6989d429_e091c219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T20:56:45Z",
+      "side": 1,
+      "message": "Some GL driver bugs are encountered, I need to suppress some tests. Otherwise the change is good for review.",
+      "revId": "42e60cd31b01935870788a2d0b5b1bc4a2f99e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
