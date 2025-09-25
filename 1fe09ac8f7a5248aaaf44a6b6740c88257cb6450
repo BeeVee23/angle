@@ -124,6 +124,24 @@
       "parentUuid": "be742779_d8e6c14e",
       "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914e4b8b_326c3632",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4859,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-25T18:22:05Z",
+      "side": 1,
+      "message": "Sounds good. We can look into it in a follow-up CL.",
+      "parentUuid": "d85ed7d8_e940c6b6",
+      "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
