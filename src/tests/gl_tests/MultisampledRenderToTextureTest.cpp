@@ -203,7 +203,6 @@ class MultisampledRenderToTextureES3Test : public MultisampledRenderToTextureTes
 class MultisampledRenderToTextureES31Test : public MultisampledRenderToTextureTest
 {
   protected:
-    void blitFramebufferAttachment1Common(bool useRenderbuffer);
     void drawCopyThenBlendAllAttachmentsMixed(bool useRenderbuffer);
 };
 
@@ -3431,174 +3430,100 @@ TEST_P(MultisampledRenderToTextureES3Test, DepthStencilInvalidate)
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
-// Draw, copy, then blend.  The copy will make sure an implicit resolve happens.  Regardless, the
-// following draw should retain the data written by the first draw command.
-// Uses color attachments 0 and 1.  Attachment 0 is a normal multisampled texture, while attachment
-// 1 is a multisampled-render-to-texture texture.
-TEST_P(MultisampledRenderToTextureES31Test, MixedMultisampledAndMultisampledRenderToTexture)
+// Checking for framebuffer completeness mixing regular/MSRTT multisampled renderbuffers.
+TEST_P(MultisampledRenderToTextureES3Test, FramebufferCompletenessMixedMultisamplingMode)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
-    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture2"));
-    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_draw_buffers"));
 
-    constexpr GLsizei kSize = 64;
+    typedef struct attachment_combinations_struct
+    {
+        uint32_t attach1;     /* MultisamplingMode of the first surface:
+                               * 0 == Regular; 1 == MultisampledRenderToTexture */
+        uint32_t attach2;     /* MultisamplingMode of the second surface */
+        GLenum attach1_point; /* The attachment point of the first surface */
+        GLenum attach2_point; /* The attachment point of the second surface */
+    } attachment_combinations_struct;
 
-    setupCopyTexProgram();
+    attachment_combinations_struct attachment_combinations[] = {
+        /* INVALID combinations */
+        {0, 1, GL_COLOR_ATTACHMENT0,
+         GL_DEPTH_ATTACHMENT}, /* first = Regular; second = MultisampledRenderToTexture */
+        {0, 1, GL_COLOR_ATTACHMENT0,
+         GL_STENCIL_ATTACHMENT}, /* first = Regular; second = MultisampledRenderToTexture */
+        {1, 0, GL_COLOR_ATTACHMENT0,
+         GL_DEPTH_ATTACHMENT}, /* first = MultisampledRenderToTexture; second = Regular */
+        {1, 0, GL_COLOR_ATTACHMENT0,
+         GL_STENCIL_ATTACHMENT}, /* first = MultisampledRenderToTexture; second = Regular */
+    };
 
-    // Create multisampled framebuffer to draw into, use color attachment 1
-    GLTexture colorMS0;
-    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, colorMS0);
-    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_RGBA8, kSize, kSize, true);
+    for (uint32_t i = 0; i < sizeof(attachment_combinations) / sizeof((attachment_combinations)[0]);
+         i++)
+    {
+        GLsizei samples = 0;
+        glGetIntegerv(GL_MAX_SAMPLES, &samples);
 
-    GLTexture colorMS1;
-    glBindTexture(GL_TEXTURE_2D, colorMS1);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+        // Texture attachment for color attachment 0.  Framebuffer should be complete.
+        GLFramebuffer FBO;
+        glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 
-    GLFramebuffer fboMS;
-    glBindFramebuffer(GL_FRAMEBUFFER, fboMS);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D_MULTISAMPLE,
-                           colorMS0, 0);
-    glFramebufferTexture2DMultisampleEXT(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D,
-                                         colorMS1, 0, 4);
-    ASSERT_GL_NO_ERROR();
+        GLRenderbuffer colorRenderbuffer;
+        glBindRenderbuffer(GL_RENDERBUFFER, colorRenderbuffer);
+        if (attachment_combinations[i].attach1 == 0)
+        {
+            // Regular multisampling
+            glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_RGBA4, 64, 64);
+        }
+        else
+        {
+            // Multisampled render to texture
+            glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, samples, GL_RGBA4, 64, 64);
+        }
+        ASSERT_GL_NO_ERROR();
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment_combinations[i].attach1_point,
+                                  GL_RENDERBUFFER, colorRenderbuffer);
+        EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
 
-    // Setup program to render into attachments 0 and 1.
-    constexpr bool kBuffersEnabled[8] = {true, true};
-
-    GLuint drawColor;
-    setupUniformColorProgramMultiRenderTarget(kBuffersEnabled, &drawColor);
-    glUseProgram(drawColor);
-    GLint colorUniformLocation =
-        glGetUniformLocation(drawColor, angle::essl1_shaders::ColorUniform());
-    ASSERT_NE(colorUniformLocation, -1);
-
-    constexpr GLenum kDrawBuffers[] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1};
-    glDrawBuffers(2, kDrawBuffers);
-    glReadBuffer(GL_COLOR_ATTACHMENT1);
-    ASSERT_GL_NO_ERROR();
-
-    // Draw red into the multisampled color buffers.
-    glUniform4f(colorUniformLocation, 1.0f, 0.0f, 0.0f, 1.0f);
-    drawQuad(drawColor, essl1_shaders::PositionAttrib(), 0.5f);
-    ASSERT_GL_NO_ERROR();
-
-    // Create a texture and copy from one of them.
-    GLTexture texture;
-    glBindTexture(GL_TEXTURE_2D, texture);
-    glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 0, 0, kSize, kSize, 0);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    ASSERT_GL_NO_ERROR();
-
-    // Blend half-transparent green into the multisampled color buffers.
-    glUniform4f(colorUniformLocation, 0.0f, 1.0f, 0.0f, 0.5f);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    drawQuad(drawColor, essl1_shaders::PositionAttrib(), 0.5f);
-    ASSERT_GL_NO_ERROR();
-
-    // Verify that the textures are now yellow
-    const GLColor kExpected(127, 127, 0, 191);
-    EXPECT_PIXEL_COLOR_NEAR(0, 0, kExpected, 1);
-    EXPECT_PIXEL_COLOR_NEAR(kSize - 1, 0, kExpected, 1);
-    EXPECT_PIXEL_COLOR_NEAR(0, kSize - 1, kExpected, 1);
-    EXPECT_PIXEL_COLOR_NEAR(kSize - 1, kSize - 1, kExpected, 1);
-
-    // For completeness, verify that the texture used as copy target is red.
-    verifyResults(texture, GLColor::red, kSize, 0, 0, kSize, kSize);
-
-    ASSERT_GL_NO_ERROR();
-
-    glDeleteProgram(drawColor);
-}
-
-void MultisampledRenderToTextureES31Test::blitFramebufferAttachment1Common(bool useRenderbuffer)
-{
-    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
-    ANGLE_SKIP_TEST_IF(!useRenderbuffer &&
-                       !EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture2"));
-    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_draw_buffers"));
-
-    constexpr GLsizei kSize = 16;
-
-    GLFramebuffer fboMS;
-    glBindFramebuffer(GL_FRAMEBUFFER, fboMS);
-
-    // Create multisampled framebuffer to draw into, use color attachment 1
-    GLTexture colorMS0;
-    glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, colorMS0);
-    glTexStorage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, 4, GL_RGBA8, kSize, kSize, true);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D_MULTISAMPLE,
-                           colorMS0, 0);
-
-    GLTexture textureMS1;
-    GLRenderbuffer renderbufferMS1;
-    createAndAttachColorAttachment(useRenderbuffer, kSize, GL_COLOR_ATTACHMENT1, nullptr,
-                                   mTestSampleCount, &textureMS1, &renderbufferMS1);
-    EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
-
-    // Setup program to render into attachments 0 and 1.
-    constexpr bool kBuffersEnabled[8] = {true, true};
-
-    GLuint drawColor;
-    setupUniformColorProgramMultiRenderTarget(kBuffersEnabled, &drawColor);
-    glUseProgram(drawColor);
-    GLint colorUniformLocation =
-        glGetUniformLocation(drawColor, angle::essl1_shaders::ColorUniform());
-    ASSERT_NE(colorUniformLocation, -1);
-
-    constexpr GLenum kDrawBuffers[] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1};
-    glDrawBuffers(2, kDrawBuffers);
-    glReadBuffer(GL_COLOR_ATTACHMENT1);
-    ASSERT_GL_NO_ERROR();
-
-    // Draw red into the multisampled color buffers.
-    glUniform4f(colorUniformLocation, 1.0f, 0.0f, 0.0f, 1.0f);
-    drawQuad(drawColor, essl1_shaders::PositionAttrib(), 0.5f);
-    ASSERT_GL_NO_ERROR();
-
-    // Create single sampled framebuffer to use as dest.
-    GLFramebuffer fboSS;
-    glBindFramebuffer(GL_FRAMEBUFFER, fboSS);
-    GLTexture colorSS;
-    glBindTexture(GL_TEXTURE_2D, colorSS);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorSS, 0);
-    ASSERT_GL_NO_ERROR();
-
-    // Bind MS to READ as SS is already bound to DRAW.
-    glBindFramebuffer(GL_READ_FRAMEBUFFER, fboMS);
-    glReadBuffer(GL_COLOR_ATTACHMENT1);
-    glBlitFramebuffer(0, 0, kSize, kSize, 0, 0, kSize, kSize, GL_COLOR_BUFFER_BIT, GL_NEAREST);
-    ASSERT_GL_NO_ERROR();
-
-    // Bind SS to READ so we can readPixels from it
-    glBindFramebuffer(GL_FRAMEBUFFER, fboSS);
-
-    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-    EXPECT_PIXEL_COLOR_EQ(kSize - 1, 0, GLColor::red);
-    EXPECT_PIXEL_COLOR_EQ(0, kSize - 1, GLColor::red);
-    EXPECT_PIXEL_COLOR_EQ(kSize - 1, kSize - 1, GLColor::red);
-    EXPECT_PIXEL_COLOR_EQ(kSize / 2, kSize / 2, GLColor::red);
-    ASSERT_GL_NO_ERROR();
-}
-
-// BlitFramebuffer functionality test with mixed color attachments where multisampled render to
-// texture as attachment 1 and is the read buffer.  This test makes sure the fact that attachment 0
-// is a true multisampled texture doesn't cause issues.
-// Uses EXT_multisampled_render_to_texture2.
-TEST_P(MultisampledRenderToTextureES31Test, BlitFramebufferAttachment1)
-{
-    blitFramebufferAttachment1Common(false);
-}
-
-// BlitFramebuffer functionality test with mixed color attachments where multisampled render to
-// texture as attachment 1 and is the read buffer.  This test makes sure the fact that attachment 0
-// is a true multisampled texture doesn't cause issues.
-// Uses renderbuffer.
-TEST_P(MultisampledRenderToTextureES31Test, RenderbufferBlitFramebufferAttachment1)
-{
-    blitFramebufferAttachment1Common(true);
+        // Depth/stencil renderbuffer, potentially with a different sample count.
+        GLRenderbuffer dsRenderbuffer;
+        glBindRenderbuffer(GL_RENDERBUFFER, dsRenderbuffer);
+        if (attachment_combinations[i].attach2 == 0)
+        {
+            // Regular multisampling mode
+            if (attachment_combinations[i].attach2_point == GL_DEPTH_ATTACHMENT)
+            {
+                // GL_DEPTH_ATTACHMENT
+                glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH_COMPONENT16, 64,
+                                                 64);
+            }
+            else
+            {
+                // GL_STENCIL_ATTACHMENT
+                glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8, 64,
+                                                 64);
+            }
+        }
+        else
+        {
+            // Multisampled render to texture mode
+            if (attachment_combinations[i].attach2_point == GL_DEPTH_ATTACHMENT)
+            {
+                // GL_DEPTH_ATTACHMENT
+                glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, samples, GL_DEPTH_COMPONENT16,
+                                                    64, 64);
+            }
+            else
+            {
+                // GL_STENCIL_ATTACHMENT
+                glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8,
+                                                    64, 64);
+            }
+        }
+        ASSERT_GL_NO_ERROR();
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment_combinations[i].attach2_point,
+                                  GL_RENDERBUFFER, dsRenderbuffer);
+        EXPECT_GLENUM_EQ(GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE,
+                         glCheckFramebufferStatus(GL_FRAMEBUFFER));
+    }
 }
 
 void MultisampledRenderToTextureES3Test::blitFramebufferMixedColorAndDepthCommon(
