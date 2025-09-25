@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cae1944_a23511f8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T18:23:03Z",
+      "side": 1,
+      "message": "```suggestion\n// - VK_KHR_shader_atomic_int64:            shaderBufferAtomicInt64 (feature)\n//                                          shaderSharedAtomicInt64 (feature)\n```",
+      "revId": "bbe7073f9163fbd01ed1fca60bfc6a3a1aeeca2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
