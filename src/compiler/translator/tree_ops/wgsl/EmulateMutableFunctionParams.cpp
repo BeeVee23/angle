@@ -21,6 +21,7 @@
 #include "compiler/translator/tree_util/IntermNode_util.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
 #include "compiler/translator/tree_util/Visit.h"
+#include "compiler/translator/util.h"
 
 namespace sh
 {
@@ -56,7 +57,9 @@ class EmulateMutableFunctionParamsTraverser : public TLValueTrackingTraverser
     {
         const TVariable *paramVar = &node->variable();
         // Only looking at params used within functions.
-        if (mInGlobalScope || !IsParam(paramVar, mCurrentFunc->getFunction()))
+        // Outparams are translated as pointers and don't need any extra mutability.
+        if (mInGlobalScope || !IsParam(paramVar, mCurrentFunc->getFunction()) ||
+            IsParamOut(paramVar->getType().getQualifier()))
         {
             return;
         }

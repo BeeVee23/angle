@@ -6,6 +6,7 @@
 
 #include "compiler/translator/tree_ops/wgsl/EmulateMutableFunctionParams.h"
 #include "compiler/translator/tree_ops/wgsl/PullExpressionsIntoFunctions.h"
+#include "compiler/translator/util.h"
 #include "compiler/translator/wgsl/WGSLProgramPrelude.h"
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
@@ -318,7 +319,18 @@ void OutputWGSLTraverser::visitSymbol(TIntermSymbol *symbolNode)
         }
         else
         {
+            // If this symbol refers to an outparam, that param was translated as a pointer and must
+            // be dereferenced to be accessed.
+            bool isOutParam = IsParamOut(var.getType().getQualifier());
+            if (isOutParam)
+            {
+                mSink << "(*";
+            }
             WriteNameOf(mSink, var);
+            if (isOutParam)
+            {
+                mSink << ")";
+            }
         }
 
         if (var.symbolType() == SymbolType::BuiltIn)
@@ -1925,19 +1937,26 @@ void OutputWGSLTraverser::emitTextureBuiltin(const TOperator op, const TIntermSe
 bool OutputWGSLTraverser::visitAggregate(Visit, TIntermAggregate *aggregateNode)
 {
     const TIntermSequence &args = *aggregateNode->getSequence();
+    const TFunction *callee     = aggregateNode->getFunction();  // Can be nullptr
 
     auto emitArgList = [&]() {
         mSink << "(";
 
         bool emitComma = false;
-        for (TIntermNode *arg : args)
+        for (size_t i = 0; i < args.size(); i++)
         {
             if (emitComma)
             {
                 mSink << ", ";
             }
             emitComma = true;
-            arg->traverse(this);
+
+            // If outparams, must pass a pointer.
+            if (callee && IsParamOut(callee->getParam(i)->getType().getQualifier()))
+            {
+                mSink << "&";
+            }
+            args[i]->traverse(this);
         }
 
         mSink << ")";
@@ -1959,7 +1978,7 @@ bool OutputWGSLTraverser::visitAggregate(Visit, TIntermAggregate *aggregateNode)
         switch (op)
         {
             case TOperator::EOpCallFunctionInAST:
-                WriteNameOf(mSink, *aggregateNode->getFunction());
+                WriteNameOf(mSink, *callee);
                 emitArgList();
                 return false;
 
@@ -2238,7 +2257,21 @@ void OutputWGSLTraverser::emitVariableDeclaration(const VarDecl &decl,
         emitNameOf(decl);
     }
     mSink << " : ";
+
+    // Is this a function parameter
+    bool isOutParam = evdConfig.isParameter && IsParamOut(decl.type.getQualifier());
+    if (isOutParam)
+    {
+        // Arguments to outparams will always be function-local due to AST pre-passes.
+        mSink << "ptr<function, ";
+    }
+
     WriteWgslType(mSink, decl.type, evdConfig.typeConfig);
+
+    if (isOutParam)
+    {
+        mSink << ">";
+    }
 }
 
 bool OutputWGSLTraverser::visitDeclaration(Visit, TIntermDeclaration *declNode)
