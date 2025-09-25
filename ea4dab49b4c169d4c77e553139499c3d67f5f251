@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bc6db7_29b240f4",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T17:03:25Z",
+      "side": 0,
+      "message": "Could also `ASSERT` that it\u0027s empty, if you are worried there may be a bug somewhere.",
+      "revId": "ea4dab49b4c169d4c77e553139499c3d67f5f251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
