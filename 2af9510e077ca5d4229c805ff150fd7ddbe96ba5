@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549e05dc_14327540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553262
+      },
+      "writtenOn": "2025-09-25T03:02:43Z",
+      "side": 1,
+      "message": "Filled out the Update Mechanisms for these to the best of my ability using the git history to verify, plus did some random cleanup where I noticed other fields which needed tidying. \n\nErred on the side of marking the deps which appear to be rolled in from Chromium deps as autoroll for the time being, even if they aren\u0027t regularly updated. This is just initial backfill and further verification will come later.",
+      "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
