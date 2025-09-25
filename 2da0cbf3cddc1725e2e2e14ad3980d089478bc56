@@ -16,6 +16,24 @@
       "message": "```suggestion\nclass VulkanPerformanceCounterTest_RGBSurface : public VulkanPerformanceCounterTest\n```",
       "revId": "2da0cbf3cddc1725e2e2e14ad3980d089478bc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af04f09b_8b1d5aac",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-09-25T03:45:29Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "3cfda5d6_4424242f",
+      "revId": "2da0cbf3cddc1725e2e2e14ad3980d089478bc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
