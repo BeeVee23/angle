@@ -16,6 +16,40 @@
       "message": "Filled out the Update Mechanisms for these to the best of my ability using the git history to verify, plus did some random cleanup where I noticed other fields which needed tidying. \n\nErred on the side of marking the deps which appear to be rolled in from Chromium deps as autoroll for the time being, even if they aren\u0027t regularly updated. This is just initial backfill and further verification will come later.",
       "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1359b246_57ed3d90",
+        "filename": "third_party/VK-GL-CTS/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T19:22:40Z",
+      "side": 1,
+      "message": "This actually gets autorolled\n\n```suggestion\nUpdate Mechanism: Autoroll\n```",
+      "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebe5661_992896e5",
+        "filename": "third_party/libdrm/README.chromium",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T19:22:40Z",
+      "side": 1,
+      "message": "Does this need to have a value?",
+      "revId": "2af9510e077ca5d4229c805ff150fd7ddbe96ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
