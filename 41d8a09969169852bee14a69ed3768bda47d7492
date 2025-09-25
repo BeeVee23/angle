@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea06824f_7d84176f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T18:08:17Z",
+      "side": 1,
+      "message": "Presumably TODO is done now",
+      "revId": "41d8a09969169852bee14a69ed3768bda47d7492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e15956_bf5520fb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T18:08:17Z",
+      "side": 1,
+      "message": "... but, we found the best choice here really depends on the platform. Like UMA vs NUMA makes a big difference. On the GL side, we have `preferHostCachedForNonStaticBufferUsage` (overriden by downstream users) and `preferCachedNoncoherentForDynamicStreamBufferUsage`.\n\nWhat I\u0027m driving at is, maybe the choice of which flags to use should be driven by some feature flags.",
+      "revId": "41d8a09969169852bee14a69ed3768bda47d7492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
