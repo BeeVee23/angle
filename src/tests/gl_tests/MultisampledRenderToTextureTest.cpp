@@ -3512,6 +3512,102 @@ TEST_P(MultisampledRenderToTextureES31Test, MixedMultisampledAndMultisampledRend
     glDeleteProgram(drawColor);
 }
 
+// Checking for framebuffer completeness mixing regular/MSRTT multisampled renderbuffers.
+TEST_P(MultisampledRenderToTextureES3Test, FramebufferCompletenessMixedMultisamplingMode)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
+
+    typedef struct attachment_combinations_struct
+    {
+        uint32_t attach1;     /* MultisamplingMode of the first surface:
+                               * 0 == Regular; 1 == MultisampledRenderToTexture */
+        uint32_t attach2;     /* MultisamplingMode of the second surface */
+        GLenum attach1_point; /* The attachment point of the first surface */
+        GLenum attach2_point; /* The attachment point of the second surface */
+    } attachment_combinations_struct;
+
+    attachment_combinations_struct attachment_combinations[] = {
+        /* INVALID combinations */
+        {0, 1, GL_COLOR_ATTACHMENT0,
+         GL_DEPTH_ATTACHMENT}, /* first = Regular; second = MultisampledRenderToTexture */
+        {0, 1, GL_COLOR_ATTACHMENT0,
+         GL_STENCIL_ATTACHMENT}, /* first = Regular; second = MultisampledRenderToTexture */
+        {1, 0, GL_COLOR_ATTACHMENT0,
+         GL_DEPTH_ATTACHMENT}, /* first = MultisampledRenderToTexture; second = Regular */
+        {1, 0, GL_COLOR_ATTACHMENT0,
+         GL_STENCIL_ATTACHMENT}, /* first = MultisampledRenderToTexture; second = Regular */
+    };
+
+    for (uint32_t i = 0; i < sizeof(attachment_combinations) / sizeof((attachment_combinations)[0]);
+         i++)
+    {
+        GLsizei samples = 0;
+        glGetIntegerv(GL_MAX_SAMPLES, &samples);
+
+        // Texture attachment for color attachment 0.  Framebuffer should be complete.
+        GLFramebuffer FBO;
+        glBindFramebuffer(GL_FRAMEBUFFER, FBO);
+
+        GLRenderbuffer colorRenderbuffer;
+        glBindRenderbuffer(GL_RENDERBUFFER, colorRenderbuffer);
+        if (attachment_combinations[i].attach1 == 0)
+        {
+            // Regular multisampling
+            glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_RGBA4, 64, 64);
+        }
+        else
+        {
+            // Multisampled render to texture
+            glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, samples, GL_RGBA4, 64, 64);
+        }
+        ASSERT_GL_NO_ERROR();
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment_combinations[i].attach1_point,
+                                  GL_RENDERBUFFER, colorRenderbuffer);
+        EXPECT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+        // Depth/stencil renderbuffer, potentially with a different sample count.
+        GLRenderbuffer dsRenderbuffer;
+        glBindRenderbuffer(GL_RENDERBUFFER, dsRenderbuffer);
+        if (attachment_combinations[i].attach2 == 0)
+        {
+            // Regular multisampling mode
+            if (attachment_combinations[i].attach2_point == GL_DEPTH_ATTACHMENT)
+            {
+                // GL_DEPTH_ATTACHMENT
+                glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH_COMPONENT16, 64,
+                                                 64);
+            }
+            else
+            {
+                // GL_STENCIL_ATTACHMENT
+                glRenderbufferStorageMultisample(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8, 64,
+                                                 64);
+            }
+        }
+        else
+        {
+            // Multisampled render to texture mode
+            if (attachment_combinations[i].attach2_point == GL_DEPTH_ATTACHMENT)
+            {
+                // GL_DEPTH_ATTACHMENT
+                glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, samples, GL_DEPTH_COMPONENT16,
+                                                    64, 64);
+            }
+            else
+            {
+                // GL_STENCIL_ATTACHMENT
+                glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, samples, GL_DEPTH24_STENCIL8,
+                                                    64, 64);
+            }
+        }
+        ASSERT_GL_NO_ERROR();
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, attachment_combinations[i].attach2_point,
+                                  GL_RENDERBUFFER, dsRenderbuffer);
+        EXPECT_GLENUM_EQ(GL_FRAMEBUFFER_INCOMPLETE_MULTISAMPLE,
+                         glCheckFramebufferStatus(GL_FRAMEBUFFER));
+    }
+}
+
 void MultisampledRenderToTextureES31Test::blitFramebufferAttachment1Common(bool useRenderbuffer)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
