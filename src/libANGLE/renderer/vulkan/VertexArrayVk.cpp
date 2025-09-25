@@ -997,13 +997,15 @@ angle::Result VertexArrayVk::syncDirtyEnabledAttrib(ContextVk *contextVk,
 
     mNeedsConversionAttribMask.reset(attribIndex);
 
-    if (!isStreamingVertexAttrib && bufferGL->getSize() > 0)
+    if (!isStreamingVertexAttrib)
     {
         BufferVk *bufferVk             = vk::GetImpl(bufferGL);
         const angle::Format &srcFormat = vertexFormat.getIntendedFormat();
         unsigned srcFormatSize         = srcFormat.pixelBytes;
         uint32_t srcStride       = binding.getStride() == 0 ? srcFormatSize : binding.getStride();
         bool hasAtLeastOneVertex = (bufferGL->getSize() - binding.getOffset()) >= srcFormatSize;
+        ASSERT(bufferGL->getSize() > 0 || hasAtLeastOneVertex == false);
+
         bool bindingIsAligned =
             BindingIsAligned(srcFormat, binding.getOffset() + attrib.relativeOffset, srcStride);
 
