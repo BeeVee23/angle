@@ -54,6 +54,24 @@ const TType *GetHelperType(const TType &type, std::optional<TQualifier> qualifie
     return newType;
 }
 
+// `expr` must be an lvalue. This will return the root variable, e.g. the root variable of
+// `a[0].b[0].xy` is `a`,
+const TVariable *FindRootVariable(TIntermNode *expr)
+{
+    if (TIntermBinary *binNode = expr->getAsBinaryNode())
+    {
+        return FindRootVariable(binNode->getLeft());
+    }
+    if (TIntermSwizzle *swizzle = expr->getAsSwizzleNode())
+    {
+        return FindRootVariable(swizzle->getOperand());
+    }
+
+    TIntermSymbol *sym = expr->getAsSymbolNode();
+    ASSERT(sym);
+    return &sym->variable();
+}
+
 // Converts a ternary into an if/else block within a new function.
 // Adds a new function prototype and a new function definition to the respective TIntermSequences.
 TFunction *ReplaceTernary(TIntermTernary *ternary,
@@ -76,6 +94,46 @@ TFunction *ReplaceTernary(TIntermTernary *ternary,
     TFunction *substituteFunction =
         new TFunction(symbolTable, kEmptyImmutableString, SymbolType::AngleInternal,
                       GetHelperType(ternary->getType(), EvqTemporary), !ternary->hasSideEffects());
+
+    // Make sure to insert new function definitions and prototypes.
+    newFunctionPrototypes.push_back(new TIntermFunctionPrototype(substituteFunction));
+    newFunctionDefinitions.push_back(new TIntermFunctionDefinition(
+        new TIntermFunctionPrototype(substituteFunction), substituteFunctionBody));
+
+    return substituteFunction;
+}
+
+TFunction *ReplaceCallToFuncWithOutparams(TIntermAggregate *funcCall,
+                                          TSymbolTable *symbolTable,
+                                          TIntermSequence &newFunctionPrototypes,
+                                          TIntermSequence &newFunctionDefinitions)
+{
+    TIntermSequence callSequence;
+    TIntermSequence newCallArgs;
+
+    // Create temporaries for all the parameters (TODO XXX re-evluate if all params are necessary).
+    const TFunction *callee = funcCall->getFunction();
+    for (size_t i = 0; i < callee->getParamCount(); i++)
+    {
+        TIntermTyped *arg = funcCall->getChildNode(i)->getAsTyped();
+        ASSERT(arg);
+        const TVariable *param = callee->getParam(i);
+        // Create temp variable and initialize it with arg, which will only reference globals.
+        TVariable *newArg = CreateTempVariable(symbolTable, &param->getType(), EvqTemporary);
+        callSequence.push_back(CreateTempInitDeclarationNode(newArg, arg));
+        newCallArgs.push_back(new TIntermSymbol(newArg));
+    }
+
+    TIntermAggregate *newCall = TIntermAggregate::CreateFunctionCall(*callee, &newCallArgs);
+    callSequence.push_back(new TIntermBranch(TOperator::EOpReturn, newCall));
+
+    // TODO XXX a lot of duplicates with the Ternary case.
+    TIntermBlock *substituteFunctionBody = new TIntermBlock(std::move(callSequence));
+
+    TFunction *substituteFunction =
+        new TFunction(symbolTable, kEmptyImmutableString, SymbolType::AngleInternal,
+                      GetHelperType(funcCall->getFunction()->getReturnType(), std::nullopt),
+                      funcCall->getFunction()->isKnownToNotHaveSideEffects());
 
     // Make sure to insert new function definitions and prototypes.
     newFunctionPrototypes.push_back(new TIntermFunctionPrototype(substituteFunction));
@@ -149,7 +207,73 @@ class PullExpressionsIntoFunctionsTraverser : public TIntermTraverser
         return true;
     }
 
-    bool foundUntranslatableConstruct() const { return !mTernaries.empty(); }
+    bool visitAggregate(Visit visit, TIntermAggregate *aggregate) override
+    {
+        const TFunction *calledFunction = aggregate->getFunction();
+        if (aggregate->getOp() != EOpCallFunctionInAST || !calledFunction)
+        {
+            return true;
+        }
+
+        TSet<const TVariable *> outparamVars;
+        bool foundIncompatibleOutparam = false;
+        for (size_t i = 0; i < calledFunction->getParamCount(); ++i)
+        {
+            TQualifier paramQualifier = calledFunction->getParam(i)->getType().getQualifier();
+            if (IsParamOut(paramQualifier))
+            {
+                const TVariable *argRootVariable = FindRootVariable(aggregate->getChildNode(i));
+                // Any global vars as outparams can conflict (in terms of WGSL's pointer alias
+                // analysis) with accesses to the actual global var, so to be safe, any
+                // non-temporary vars as outparams are consider to be incompatible.
+                // WGSL also requires pointer to specifiy whether they are pointers to temporaries
+                // or module-scope variables, which makes WGSL output more complicated unless we
+                // only ever allow temporaries as outparams.
+                if (argRootVariable->getType().getQualifier() != EvqTemporary)
+                {
+                    foundIncompatibleOutparam = true;
+                    break;
+                }
+                // Different temporary variables can all be used as outparams to the same function.
+                // In fact this is what the translation will do for incompatible calls.
+                if (!outparamVars.insert(argRootVariable).second)
+                {
+                    foundIncompatibleOutparam = true;
+                    break;
+                }
+            }
+        }
+        if (!foundIncompatibleOutparam)
+        {
+            return true;
+        }
+
+        // Untranslatable construct.
+        // TODO XXX maybe use a variant and an IsUntranslatableConstruct() helper. Also the rest of
+        // this structure is duplicated below.
+        if (visit == PostVisit)
+        {
+            mUntranslatableConstructDepth--;
+            return true;
+        }
+
+        ASSERT(visit == PreVisit);
+
+        // If inside another untranslatable construct, continue to traverse to find symbols and
+        // declarations but do not record more untranslatable constructs. One layer at a time!
+        if (mUntranslatableConstructDepth++ > 0)
+        {
+            return true;
+        }
+
+        mFunctionCallsWithOutparams.push_back({aggregate, getParentNode()});
+        return true;
+    }
+
+    bool foundUntranslatableConstruct() const
+    {
+        return !mTernaries.empty() || !mFunctionCallsWithOutparams.empty();
+    }
 
     bool update(TCompiler *compiler, TIntermBlock *root)
     {
@@ -205,6 +329,13 @@ class PullExpressionsIntoFunctionsTraverser : public TIntermTraverser
                         mTernaries[i].second = newAssignment;
                     }
                 }
+                for (size_t i = 0; i < mFunctionCallsWithOutparams.size(); i++)
+                {
+                    if (mFunctionCallsWithOutparams[i].second == binaryInitExpr)
+                    {
+                        mFunctionCallsWithOutparams[i].second = newAssignment;
+                    }
+                }
             }
 
             // For ReplaceVariables() to replace the temp variable with a reference to the global.
@@ -252,6 +383,20 @@ class PullExpressionsIntoFunctionsTraverser : public TIntermTraverser
                 OriginalNode::IS_DROPPED);
         }
 
+        for (auto &funcCallWithOutParamAndParent : mFunctionCallsWithOutparams)
+        {
+            TIntermAggregate *aggregate = funcCallWithOutParamAndParent.first;
+
+            TFunction *substituteFunction = ReplaceCallToFuncWithOutparams(
+                aggregate, mSymbolTable, newFunctionPrototypes, newFunctionDefinitions);
+
+            // Queue replacement of ternary with function call.
+            queueReplacementWithParent(
+                funcCallWithOutParamAndParent.second, aggregate,
+                TIntermAggregate::CreateFunctionCall(*substituteFunction, {}),
+                OriginalNode::IS_DROPPED);
+        }
+
         // Insert new function prototypes so they are defined for all the following functions.
         const size_t firstFunctionIndex = FindFirstFunctionDefinitionIndex(root);
         root->insertChildNodes(firstFunctionIndex, newFunctionPrototypes);
@@ -266,6 +411,8 @@ class PullExpressionsIntoFunctionsTraverser : public TIntermTraverser
 
     // All ternaries and their parent nodes.
     TVector<std::pair<TIntermTernary *, TIntermNode *>> mTernaries;
+    // All calls to functions with outparams.
+    TVector<std::pair<TIntermAggregate *, TIntermNode *>> mFunctionCallsWithOutparams;
 
     // Keeps track of all temporary variables used in untranslatable constructs.
     TSet<const TVariable *> mSymbolsInsideUntranslatableConstructs;
