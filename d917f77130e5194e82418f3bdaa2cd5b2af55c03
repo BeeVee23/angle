@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42419a0f_8b359096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-25T22:26:07Z",
+      "side": 1,
+      "message": "@sywow.choi@samsung.com, this change was reported to cause function regression in Google Meet. I will revert it first to address the release blocker.",
+      "revId": "d917f77130e5194e82418f3bdaa2cd5b2af55c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
