@@ -88,6 +88,24 @@
       "parentUuid": "640b39b2_9189c5a1",
       "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be742779_d8e6c14e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4859,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-25T00:23:35Z",
+      "side": 1,
+      "message": "Many flags indeed :) Currently for `getIndexBufferForVertexArray()`, we can just assert that `maintenance5` is not supported.\n\nFor the vertex buffers, we could define a new flag, set in `vk_renderer`, to be used in `getBufferForVertexArray()`, e.g.:\n```\nusesBindVertexBuffers2 \u003d `(supportsVertexInputDynamicState \u0026\u0026 supportsExtendedDynamicState) || (!supportsVertexInputDynamicState \u0026\u0026 useVertexInputBindingStrideDynamicState)`\n```\nThen we could update the if-conditions in `handleDirtyGraphicsVertexBuffers*()` to use this flag as well?",
+      "parentUuid": "705d91cb_2eb7d76b",
+      "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
