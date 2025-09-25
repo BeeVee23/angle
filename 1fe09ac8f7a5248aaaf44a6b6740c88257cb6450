@@ -106,6 +106,24 @@
       "parentUuid": "705d91cb_2eb7d76b",
       "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85ed7d8_e940c6b6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4859,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T15:39:38Z",
+      "side": 1,
+      "message": "That condition seems correct (though I haven\u0027t inspected too closely). I think that\u0027ll be simplified once the we use `vkCmdBindVertexBuffers2` more often per the above discussion, maybe even as simple as `supportsExtendedDynamicState`!",
+      "parentUuid": "be742779_d8e6c14e",
+      "revId": "1fe09ac8f7a5248aaaf44a6b6740c88257cb6450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
