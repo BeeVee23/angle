@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479577b7_bb5a1692",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T18:17:06Z",
+      "side": 1,
+      "message": "None of these can fail:\n\n```suggestion\n    void addPrintfBuffer(const QueueSerial queueSerial, cl::Memory *printfBuffer)\n    {\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        mCommandsState[queueSerial].mPrintfBuffer \u003d cl::MemoryPtr(printfBuffer);\n    }\n    void addMemory(const QueueSerial queueSerial, cl::Memory *mem)\n    {\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        mCommandsState[queueSerial].mMemories.emplace_back(mem);\n    }\n    void addEvent(const QueueSerial queueSerial, cl::EventPtr event)\n    {\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        mCommandsState[queueSerial].mEvents.push_back(event);\n    }\n    void addKernel(const QueueSerial queueSerial, cl::Kernel *kernel)\n    {\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        mCommandsState[queueSerial].mKernels.emplace_back(kernel);\n    }\n    void addSampler(const QueueSerial queueSerial, cl::SamplerPtr sampler)\n    {\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        mCommandsState[queueSerial].mSamplers.push_back(sampler);\n    }\n    void addHostTransferEntry(const QueueSerial queueSerial,\n                                       HostTransferEntry hostTransferEntry)\n    {\n        std::unique_lock\u003cangle::SimpleMutex\u003e lock(mMutex);\n        mCommandsState[queueSerial].mHostTransferList.push_back(hostTransferEntry);\n    }\n```",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 5
+      },
+      "revId": "72fc1262447b05ed08ff0b255ab9885ed5a37d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c350eeb_e22e009a",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-25T18:17:06Z",
+      "side": 1,
+      "message": "These too it seems.\n\n```suggestion\n    void erase(const QueueSerial queueSerial);\n    void clear();\n```",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "72fc1262447b05ed08ff0b255ab9885ed5a37d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
