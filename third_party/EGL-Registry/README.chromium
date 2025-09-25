@@ -2,14 +2,16 @@ Name: Khronos EGL API and Extension Registry
 Short Name: EGL-Registry
 Version: N/A
 URL: https://github.com/KhronosGroup/EGL-Registry
-SOURCE CODE: git clone -b EGL-Registry https://github.com/KhronosGroup/EGL-Registry
 Revision: DEPS
+Update Mechanism: Manual
 Security Critical: no
 Shipped: yes
 License: Apache-2.0
 License File: Not Included
 
 Description:
+
+SOURCE CODE: git clone -b EGL-Registry https://github.com/KhronosGroup/EGL-Registry
 
 The EGL-Registry repository contains the EGL API and Extension Registry,
 including specifications, reference pages and reference cards, and the

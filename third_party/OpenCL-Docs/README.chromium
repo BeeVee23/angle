@@ -2,14 +2,16 @@ Name: Khronos OpenCL API, OpenCL C, Extensions, SPIR-V Environment Specs, Ref pa
 Short Name: OpenCL-Docs
 Version: N/A
 URL: https://github.com/KhronosGroup/OpenCL-Docs
-SOURCE CODE: git clone -b OpenCL-Docs https://github.com/KhronosGroup/OpenCL-Docs
 Revision: DEPS
+Update Mechanism: Manual
 Security Critical: no
 Shipped: yes
 License: Apache-2.0
 License File: Not Included
 
 Description:
+
+SOURCE CODE: git clone -b OpenCL-Docs https://github.com/KhronosGroup/OpenCL-Docs
 
 This repository contains the source and tool chain used to generate the formal
 OpenCL API, OpenCL C, OpenCL Extensions, OpenCL SPIR-V Environment, OpenCL C
