@@ -41,6 +41,8 @@ bool strtof_clamp(const std::string &str, float *value, bool preserveDenorms);
 
 GLenum GLVariableType(const TType &type);
 GLenum GLVariablePrecision(const TType &type);
+// Returns true if `out` or `inout` function parameter.
+bool IsParamOut(TQualifier qualifier);
 bool IsVaryingIn(TQualifier qualifier);
 bool IsVaryingOut(TQualifier qualifier);
 bool IsVarying(TQualifier qualifier);
