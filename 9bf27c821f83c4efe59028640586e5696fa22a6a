@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "261cc80f_0dd1d04a",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMixedTypeMathExprs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-09-26T18:50:37Z",
+      "side": 1,
+      "message": "nit: Not needed with the include above.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6699a863_a1d96864",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMixedTypeMathExprs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-09-26T18:50:37Z",
+      "side": 1,
+      "message": "nit: not needed.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "878f955b_dbba424f",
         "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
         "patchSetId": 6
