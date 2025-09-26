@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878f955b_dbba424f",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-26T15:23:13Z",
+      "side": 1,
+      "message": "Maybe this should be local to the new transformation; at least the name by itself is quite confusing. In particular, the \"just set precision to high\" isn\u0027t something I\u0027d like to see spread through the AST.\n\nThe AST validation has this, which means you aren\u0027t expected to encounter precision-less nodes really outside a few built-ins, what prompted this helper?\n\n```\n    if (mOptions.validatePrecision)\n    {\n        if (!isBuiltIn \u0026\u0026 IsPrecisionApplicableToType(node-\u003egetBasicType()) \u0026\u0026\n            node-\u003egetType().getPrecision() \u003d\u003d EbpUndefined)\n        {\n            // Note that some built-ins don\u0027t have a precision.\n            mDiagnostics-\u003eerror(node-\u003egetLine(),\n                                \"Found symbol with undefined precision \u003cvalidatePrecision\u003e\",\n                                variable-\u003ename().data());\n            mPrecisionFailed \u003d true;\n        }\n    }\n```",
+      "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
