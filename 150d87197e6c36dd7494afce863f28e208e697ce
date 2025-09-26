@@ -624,6 +624,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53396ef2_ae88aaab",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5827,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-26T15:39:21Z",
+      "side": 1,
+      "message": "The max level is fine. I\u0027d keep the anisotropyEnable\u003dfalse also there, _that_ would be the gap to resolve with GLES, but at least we\u0027d stay conformant with Vulkan, and sure we can leave that to the future.\n\nFor the others, given the texture completeness rules, I think you can `ASSERT()` them?",
+      "parentUuid": "678be84b_30686c55",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729bbd79_599698fb",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
         "patchSetId": 1
