@@ -606,6 +606,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "678be84b_30686c55",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5827,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-26T04:28:48Z",
+      "side": 1,
+      "message": "I have stripped ```createInfo.anisotropyEnable \u003d VK_FALSE;``` but I have to keep ```createInfo.maxLod \u003d 0.0f;``` otherwise vulkan validation layer gives an error.\nCan we first merge this patch and leave some GLES/vulkan gaps to future patches?",
+      "parentUuid": "dff24445_3320412a",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729bbd79_599698fb",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
         "patchSetId": 1
