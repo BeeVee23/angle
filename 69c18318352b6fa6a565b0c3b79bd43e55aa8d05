@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e555633f_dee13637",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-09-26T12:54:03Z",
+      "side": 1,
+      "message": "nit: Please update the commit message to more precisely match the behavior change, like:\n\u003e Recompute vertex capacity when resuming transform feedback",
+      "revId": "69c18318352b6fa6a565b0c3b79bd43e55aa8d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
