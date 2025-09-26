@@ -244,6 +244,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a665a0dc_3e452797",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-09-26T00:10:37Z",
+      "side": 1,
+      "message": "IANAGLL; There\u0027s many ways to try to interpret what the specs means. I\u0027m happy if that\u0027s the interpretation you want to make and have changed the code accordingly.",
+      "parentUuid": "92b11146_9ee352bf",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 71
+      },
+      "revId": "2218162a4ec7aba175df8ab3f8e39e145e482099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "710786bd_982be1a7",

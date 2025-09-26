@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cc6ba7_8297938f",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-09-26T00:10:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95bf63dd_b0289d65",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 0
+      },
+      "revId": "8ecb01d2b286075760b13e85c5a0a76b412cd9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c91e4e4_0d0d06ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-14T22:05:39Z",
       "side": 1,
       "message": "I don\u0027t think you should mVerticesDrawn here.",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 84
+      },
+      "revId": "8ecb01d2b286075760b13e85c5a0a76b412cd9c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "358f998f_7bd0a959",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-09-26T00:10:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c91e4e4_0d0d06ca",
       "range": {
         "startLine": 261,
         "startChar": 0,
