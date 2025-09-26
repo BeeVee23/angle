@@ -16,6 +16,24 @@
       "message": "Does this affect backends that doesn\u0027t support `EXT_separate_shader_objects`?",
       "revId": "5bdde536cf753d7952d51c2b1e6967b69e82a1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96abf12d_ac17ca6c",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-26T15:42:19Z",
+      "side": 1,
+      "message": "Only the Vulkan backend supports it, and redeclaring gl_Position/gl_PointSize without the extension is illegal (i.e. no it doesn\u0027t affect anything). However, I _did_ test this with the GLES backend when I was debugging something with the IR, but making the GLES backend pretend it supports the extension (just so it gets through with compilation).\n\nAs I described in the commit message, what happened in that case was that the translator produced `_ugl_Position` in GLSL. So clearly the AST had the wrong impression of these variables, even if the SPIR-V gen had hacked around it.",
+      "parentUuid": "7910e46f_329ef434",
+      "revId": "5bdde536cf753d7952d51c2b1e6967b69e82a1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
