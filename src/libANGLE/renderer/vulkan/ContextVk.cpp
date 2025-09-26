@@ -65,6 +65,10 @@ static constexpr VkDeviceSize kMaxRenderPassCountPerCommandBuffer = 128;
 // RenderPassCommands.
 static constexpr size_t kMaxReservedOutsideRenderPassQueueSerials = 15;
 
+// The number of minimum write commands in the command buffer to trigger one submission of
+// pending commands at draw call time
+static constexpr uint32_t kMinRPWriteCommandCountToEarlySubmit = 128;
+
 // Dumping the command stream is disabled by default.
 static constexpr bool kEnableCommandStreamDiagnostics = false;
 
@@ -1581,6 +1585,16 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
         invalidateCurrentGraphicsPipeline();
         mCurrentDrawMode = mode;
         mGraphicsPipelineDesc->updateTopology(&mGraphicsPipelineTransition, mCurrentDrawMode);
+    }
+
+    // Submit pending commands if the number of write-commands in the current render pass reaches a
+    // threshold to avoid delaying the submission too much.
+    if (getFeatures().earlySubmitAtDrawCall.enabled && mCommandsPendingSubmissionCount > 0 &&
+        mRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount() >
+            kMinRPWriteCommandCountToEarlySubmit)
+    {
+        ANGLE_TRY(submitCommands(nullptr, nullptr));
+        mCommandsPendingSubmissionCount = 0;
     }
 
     // Must be called before the command buffer is started. Can call finish.

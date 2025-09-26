@@ -554,6 +554,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo earlySubmitAtDrawCall = {
+        "earlySubmitAtDrawCall",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
     FeatureInfo useMultipleDescriptorsForExternalFormats = {
         "useMultipleDescriptorsForExternalFormats",
         FeatureCategory::VulkanWorkarounds,
