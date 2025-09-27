@@ -113,6 +113,12 @@ bool IsVulkan11(uint32_t apiVersion)
     return apiVersion >= VK_API_VERSION_1_1;
 }
 
+bool IsPanVK(uint32_t driverId)
+{
+    // rely on VkDriverId alone to identify PanVK driver
+    return driverId == VK_DRIVER_ID_MESA_PANVK;
+}
+
 bool IsRADV(uint32_t vendorId, uint32_t driverId, const char *deviceName)
 {
     // Check against RADV driver id first.
@@ -5107,6 +5113,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // Distinguish between the mesa and proprietary drivers
     const bool isRADV = IsRADV(mPhysicalDeviceProperties.vendorID, mDriverProperties.driverID,
                                mPhysicalDeviceProperties.deviceName);
+    const bool isPanVK = IsPanVK(mDriverProperties.driverID);
 
     angle::VersionInfo driverVersion = {};
     if (isARM)
@@ -6262,9 +6269,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT flag.
     ANGLE_FEATURE_CONDITION(&mFeatures, useResetCommandBufferBitForSecondaryPools, isARM);
 
-    // Intel and AMD mesa drivers need depthBiasConstantFactor to be doubled to align with GL.
+    // Intel, Mali and AMD mesa drivers need depthBiasConstantFactor to be doubled to align with GL.
     ANGLE_FEATURE_CONDITION(&mFeatures, doubleDepthBiasConstantFactor,
-                            (isIntel && !IsWindows()) || isRADV || isNvidia);
+                            (isIntel && !IsWindows()) || isPanVK || isRADV || isNvidia);
 
     // Required to pass android.media.codec.cts.EncodeDecodeTest
     // https://issuetracker.google.com/246218584
