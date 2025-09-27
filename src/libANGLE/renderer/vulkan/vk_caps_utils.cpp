@@ -1356,8 +1356,11 @@ void Renderer::ensureCapsInitialized() const
     mNativeExtensions.shadingRateQCOM = mFeatures.supportsFragmentShadingRate.enabled;
 
     // GL_EXT_fragment_shading_rate
-    mNativeExtensions.fragmentShadingRateEXT = mFeatures.supportsFragmentShadingRate.enabled;
+    mNativeExtensions.fragmentShadingRateEXT =
+        mFeatures.allowFragmentShadingRateExtExtensions.enabled &&
+        mFeatures.supportsFragmentShadingRate.enabled;
     mNativeExtensions.fragmentShadingRatePrimitiveEXT =
+        mFeatures.allowFragmentShadingRateExtExtensions.enabled &&
         mFeatures.supportsPrimitiveFragmentShadingRate.enabled;
 
     // GL_QCOM_framebuffer_foveated

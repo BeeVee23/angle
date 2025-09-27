@@ -14973,7 +14973,7 @@ void main()
     glReadPixels(0, 0, kSizeW, kSizeH, GL_RGBA, GL_UNSIGNED_BYTE, referenceData.data());
 
     // Foveated rendering should produce content that differs from original data
-    ASSERT(originalData != referenceData);
+    EXPECT_NE(originalData, referenceData);
 
     // Verify rest of the attachments
     for (size_t index = 1; index < colorAttachments.size(); index++)

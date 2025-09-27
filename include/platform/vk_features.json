@@ -1069,6 +1069,17 @@
             "issue": "http://anglebug.com/42266906"
         },
         {
+            "name": "allow_fragment_shading_rate_ext_extensions",
+            "category": "Features",
+            "description": [
+                "Allow exposing these fragment shading rate extensions:",
+                "- GL_EXT_fragment_shading_rate",
+                "- GL_EXT_fragment_shading_rate_primitive",
+                "- GL_EXT_fragment_shading_rate_attachment"
+            ],
+            "issue": "http://anglebug.com/397255625"
+        },
+        {
             "name": "generate_fragment_shading_rate_attchement_with_cpu",
             "category": "Features",
             "description": [

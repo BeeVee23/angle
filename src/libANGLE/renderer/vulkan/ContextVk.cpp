@@ -963,7 +963,12 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
     }
     if (getFeatures().supportsFragmentShadingRate.enabled)
     {
+        // GL_QCOM_shading_rate
         mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_QCOM);
+    }
+    if (getFeatures().allowFragmentShadingRateExtExtensions.enabled &&
+        getFeatures().supportsFragmentShadingRate.enabled)
+    {
         // EXT_fragment_shading_rate
         mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_EXT);
     }
@@ -6145,7 +6150,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                             break;
                         case gl::state::EXTENDED_DIRTY_BIT_FETCH_PER_SAMPLE_ENABLED:
                         case gl::state::EXTENDED_DIRTY_BIT_SHADING_RATE_EXT:
-                            if (getFeatures().supportsFragmentShadingRate.enabled)
+                            if (getFeatures().allowFragmentShadingRateExtExtensions.enabled &&
+                                getFeatures().supportsFragmentShadingRate.enabled)
                             {
                                 mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE_EXT);
                             }

@@ -5995,6 +5995,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsFragmentShadingRate,
                             canSupportFragmentShadingRate());
 
+    // Disable GL_EXT_fragment_shading_rate* extensions on Samsung
+    ANGLE_FEATURE_CONDITION(&mFeatures, allowFragmentShadingRateExtExtensions, !isSamsung);
+
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsPrimitiveFragmentShadingRate,
                             mFragmentShadingRateFeatures.primitiveFragmentShadingRate == VK_TRUE);
 

@@ -824,6 +824,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo allowFragmentShadingRateExtExtensions = {
+        "allowFragmentShadingRateExtExtensions",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
     FeatureInfo generateFragmentShadingRateAttchementWithCpu = {
         "generateFragmentShadingRateAttchementWithCpu",
         FeatureCategory::VulkanFeatures,
