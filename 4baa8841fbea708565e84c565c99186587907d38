@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0883eab_75a7a59f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2025-09-29T23:55:58Z",
+      "side": 1,
+      "message": "Updated to `isMesaPanVK` per offline chat.",
+      "parentUuid": "2b8cbf73_42f0ad39",
+      "revId": "4baa8841fbea708565e84c565c99186587907d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7aa705_2f42a159",
@@ -85,6 +103,30 @@
       "writtenOn": "2025-09-29T23:14:11Z",
       "side": 1,
       "message": "Should this also change? (And `limitMaxStorageBufferSize` which uses it?)",
+      "range": {
+        "startLine": 5114,
+        "startChar": 9,
+        "endLine": 5114,
+        "endChar": 33
+      },
+      "revId": "4baa8841fbea708565e84c565c99186587907d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8f893a_0b508a8d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 5114,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2025-09-29T23:55:58Z",
+      "side": 1,
+      "message": "No need to update here. Resolved offline.",
+      "parentUuid": "3a7aa705_2f42a159",
       "range": {
         "startLine": 5114,
         "startChar": 9,
