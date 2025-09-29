@@ -16,6 +16,24 @@
       "message": "```suggestion\n                arg.handleSize \u003d std::min(argSize, arg.pushConstantSize);\n```",
       "revId": "6e3911b7317be46a8a1435c34faf6a13e29fd340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5dd8f1_771ff1e6",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T19:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30bbd0f_2f8d1a7b",
+      "revId": "6e3911b7317be46a8a1435c34faf6a13e29fd340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
