@@ -16,6 +16,24 @@
       "message": "I\u0027ll do a deeper separation of ARM proprietary v.s. MESA PanVK",
       "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7efcdf_6d64d23e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T16:59:16Z",
+      "side": 1,
+      "message": "Ack. Also, wasn\u0027t there an extension for this so we can check if we need `doubleDepthBiasConstantFactor` or not based on that?",
+      "parentUuid": "be37980e_578e4da5",
+      "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
