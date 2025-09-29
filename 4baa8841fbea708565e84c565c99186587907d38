@@ -34,6 +34,24 @@
       "parentUuid": "4d23f24b_94cbe4b2",
       "revId": "4baa8841fbea708565e84c565c99186587907d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7ec21d_4fadd293",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-29T21:09:47Z",
+      "side": 1,
+      "message": "\u003e Lol, I just asked the opposite\n\nAh, oops, sorry for the ~churn~ bikeshedding here then.\n\n\u003e The flip side is also true, that we currently assume there\u0027s only one proprietary ARM driver.\n\nYeah, I was trying to find if there\u0027s a name for the proprietary driver, but there isn\u0027t really anything useful/unique listed on their download page so `isARMProprietary` is probably the best we can do there:\n\nhttps://developer.arm.com/downloads/-/Mali%20GPUs%20User-Space%20Binary%20Drivers\n\nAnd yeah, I suppose I missed the QC right beneath here (`IsQualcommOpenSource`), which should be `IsFreedreno()`(?), although I don\u0027t know the specifics there either. Seems there\u0027s precedent either way.",
+      "parentUuid": "4d008b46_af21b004",
+      "revId": "4baa8841fbea708565e84c565c99186587907d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
