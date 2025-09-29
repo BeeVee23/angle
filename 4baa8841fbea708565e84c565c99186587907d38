@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d23f24b_94cbe4b2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-29T20:57:20Z",
+      "side": 1,
+      "message": "drive-by nit: Match RADV above and call this `IsPanVK()` (or similar) so it\u0027s as specific as possible and matches the driver ID being checked.\n\nOtherwise, the implication is that Mesa\u0027s PanVK driver is the only open source ARM driver ANGLE can (or will ever) support.",
+      "revId": "4baa8841fbea708565e84c565c99186587907d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
