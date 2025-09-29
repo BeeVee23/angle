@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80b45bf0_38ab5239",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T17:14:27Z",
+      "side": 1,
+      "message": "Yeah, at least this ticket. We still want to revisit this to selectively set HOST bits for some platforms to benefit (but that will require a decent amount of rework).",
+      "parentUuid": "ea06824f_7d84176f",
+      "revId": "41d8a09969169852bee14a69ed3768bda47d7492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e15956_bf5520fb",
         "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.cpp",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Yeah, I agree with you on this one as well - feature flag sounds good to me here.\n\n\u003e On the GL side, we have `preferHostCachedForNonStaticBufferUsage` (overriden by downstream users) and `preferCachedNoncoherentForDynamicStreamBufferUsage`\n\nWas this a forced environment setting (from user)? Interested on what is the canonical way for user-overrides in ANGLE here.",
       "parentUuid": "76e15956_bf5520fb",
+      "revId": "41d8a09969169852bee14a69ed3768bda47d7492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46983191_b4f31cf8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cl_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T17:14:27Z",
+      "side": 1,
+      "message": "Also, in OpenCL there are the `CL_MEM_USE_HOST_PTR` and `CL_MEM_ALLOC_HOST_PTR` flags the user can specify on buffer creation. The former being user-provided pointer and latter being driver-provided.\n\nThinking these might also be good candidates for influencing these VK flags.",
+      "parentUuid": "80c9f949_923d4fca",
       "revId": "41d8a09969169852bee14a69ed3768bda47d7492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
