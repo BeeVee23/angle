@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91ca62f_257c32a4",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMixedTypeMathExprs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-29T22:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261cc80f_0dd1d04a",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6699a863_a1d96864",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "971c8de5_6580760b",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMixedTypeMathExprs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-29T22:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6699a863_a1d96864",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878f955b_dbba424f",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-09-26T15:23:13Z",
       "side": 1,
       "message": "Maybe this should be local to the new transformation; at least the name by itself is quite confusing. In particular, the \"just set precision to high\" isn\u0027t something I\u0027d like to see spread through the AST.\n\nThe AST validation has this, which means you aren\u0027t expected to encounter precision-less nodes really outside a few built-ins, what prompted this helper?\n\n```\n    if (mOptions.validatePrecision)\n    {\n        if (!isBuiltIn \u0026\u0026 IsPrecisionApplicableToType(node-\u003egetBasicType()) \u0026\u0026\n            node-\u003egetType().getPrecision() \u003d\u003d EbpUndefined)\n        {\n            // Note that some built-ins don\u0027t have a precision.\n            mDiagnostics-\u003eerror(node-\u003egetLine(),\n                                \"Found symbol with undefined precision \u003cvalidatePrecision\u003e\",\n                                variable-\u003ename().data());\n            mPrecisionFailed \u003d true;\n        }\n    }\n```",
+      "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a02913a_e29e49b2",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-29T22:24:03Z",
+      "side": 1,
+      "message": "I could\u0027ve sworn there was a reason, but I can\u0027t find or write a test that triggers the assertion. I did have to use this for rewriting ternaries as if/else blocks in helper functions. I think something like (u ? 1.0 : 2.0) doesn\u0027t have precision and so I couldn\u0027t use `TIntermTernary::getType()` for the return value of the helper function.\n\nJust deleting this for now but it may make a return 😊",
+      "parentUuid": "878f955b_dbba424f",
       "revId": "9bf27c821f83c4efe59028640586e5696fa22a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
