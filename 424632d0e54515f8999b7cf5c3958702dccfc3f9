@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5d1e37_ebede5b1",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8552,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-09-29T03:38:37Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d1ec261e_59ce4dac",
+      "revId": "424632d0e54515f8999b7cf5c3958702dccfc3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a81ad17_96dfe056",
