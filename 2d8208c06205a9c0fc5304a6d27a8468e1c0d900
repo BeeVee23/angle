@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbbdba13_97b645e5",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T19:58:40Z",
+      "side": 1,
+      "message": "That\u0027s the thing, union to me does not make sense here (user gets a false promise that every device in context can support a certain format-type config) - intersection prevents that.\n\nAnyways, will ping working group on the OpenCL Slack and see if I can get\nsome answers there.",
+      "parentUuid": "18f55789_eb76288d",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "2d8208c06205a9c0fc5304a6d27a8468e1c0d900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93589d56_8036fde3",
         "filename": "src/libANGLE/renderer/vulkan/CLContextVk.cpp",
         "patchSetId": 3
