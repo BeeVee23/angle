@@ -33,6 +33,23 @@
       "message": "+ @yuxinhu@google.com incase shabi is still out for khronos f2f work",
       "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50380795_10d4badf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5998,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-29T18:00:10Z",
+      "side": 1,
+      "message": "Is there a bug tracking the reason for disabling GL_EXT_fragment_shading_rate?",
+      "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
