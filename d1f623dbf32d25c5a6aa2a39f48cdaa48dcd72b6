@@ -52,6 +52,24 @@
       "parentUuid": "f4cc8f35_32d6d6f0",
       "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923df299_e460f677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-29T20:21:58Z",
+      "side": 1,
+      "message": "\u003e does this change fix\n\nyes, it does look like `Texture2DTestES3Foveation.DrawWithMultipleAttachments/ES3_Vulkan` gets fixed, not sure why though",
+      "parentUuid": "f0b5647e_e26e9409",
+      "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
