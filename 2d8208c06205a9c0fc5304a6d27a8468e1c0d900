@@ -110,6 +110,24 @@
       "message": "```suggestion\n    constexpr VkFlags kDepthFeatures \u003d\n```",
       "revId": "2d8208c06205a9c0fc5304a6d27a8468e1c0d900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ece6abd_11d0a040",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T19:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0f49e2b_be38a122",
+      "revId": "2d8208c06205a9c0fc5304a6d27a8468e1c0d900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
