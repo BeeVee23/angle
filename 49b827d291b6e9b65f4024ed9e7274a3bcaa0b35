@@ -68,6 +68,24 @@
       "message": "Is there a bug tracking the reason for disabling GL_EXT_fragment_shading_rate?",
       "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e0e0b1_d68de529",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5998,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T18:18:11Z",
+      "side": 1,
+      "message": "@m.maiya@samsung.com before landing this change, please give me a chance to review the response to this question. Is it a buggy implementation?",
+      "parentUuid": "50380795_10d4badf",
+      "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
