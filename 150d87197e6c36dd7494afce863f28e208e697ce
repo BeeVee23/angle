@@ -640,6 +640,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0d866c_dd04f326",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5827,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-29T22:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53396ef2_ae88aaab",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729bbd79_599698fb",
@@ -983,6 +1001,24 @@
       "side": 1,
       "message": "I\u0027m going to reopen this. The request in particular was that the _GLES_ test shouldn\u0027t quote _Vulkan_ as to why something is doable or not. It should quote _GLES_ rules.\n\nWhat does the GLES extension say the behavior of `texture()` should be? Disallowed? Undefined values?",
       "parentUuid": "8dc31a7d_27fb186c",
+      "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f5ced3_60d0cc99",
+        "filename": "src/tests/gl_tests/TextureUnnormalizedCoordinatesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2025-09-29T22:42:55Z",
+      "side": 1,
+      "message": "It does not say anything about what the behavior ```texture()``` should be. A GLES test that uses ```texture()``` function works on native GLES driver but fails during vulkan validation because of GLES and vulkan inconsistency. This is another thing I think need to be solved in the future.",
+      "parentUuid": "5c13ebc7_8c8c93cf",
       "revId": "150d87197e6c36dd7494afce863f28e208e697ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
