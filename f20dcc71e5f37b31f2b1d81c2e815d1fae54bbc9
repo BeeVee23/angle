@@ -70,6 +70,24 @@
       "parentUuid": "a5b196a5_0b57c7bb",
       "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d2162a_c193cebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2025-09-29T18:30:22Z",
+      "side": 1,
+      "message": "PanVK support of `VK_EXT_depth_bias_control` has been added in MESA 25.2 release. So yeah, since we added compat now, the later ANGLE cleanup of `doubleDepthBiasConstantFactor` can just assume panvk always has it.\n\nMeanwhile, `ANV` and `RADV` has long supported `VK_EXT_depth_bias_control` (more than 2 years), so it\u0027s fine to drop the check for them as well.\n\n`Venus` has supported the same since 25.2 release (no need to worry about this combo at all).",
+      "parentUuid": "c6875ecf_e2f4e162",
+      "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
