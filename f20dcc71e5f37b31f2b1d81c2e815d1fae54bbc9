@@ -52,6 +52,24 @@
       "parentUuid": "ae7efcdf_6d64d23e",
       "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6875ecf_e2f4e162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T18:08:33Z",
+      "side": 1,
+      "message": "The driver-check is fine for older devices; I was hoping panvk always has the ext, so we can stop naming drivers at this point and just check the ext 😊",
+      "parentUuid": "a5b196a5_0b57c7bb",
+      "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
