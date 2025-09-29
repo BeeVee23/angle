@@ -46,6 +46,30 @@
       },
       "revId": "3aafed5e0fd830114ec4b55153dc621d27fa9faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febd8d7e_06e9f0ad",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T18:04:00Z",
+      "side": 1,
+      "message": "This looks like debug logs (including the existing `printf`). You\u0027ll probably just want to remove it. Or you can put it under an always-false condition that\u0027s set like `constexpr bool kDebugWhatever \u003d false;`, so the logs are there, but don\u0027t show in release builds.\n\nAs for the tag, I guess it depends on the purpose. If you want to be able to `grep`, then `INFO() \u003c\u003c \"ANGLE-CL.Kernel: \" \u003c\u003c printfOutput;` works too? If not, we should come up with something more generic alongside `#define INFO()` instead of adhoc printf/logcat logs.",
+      "parentUuid": "5f6fba05_65aa8696",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 6
+      },
+      "revId": "3aafed5e0fd830114ec4b55153dc621d27fa9faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
