@@ -86,6 +86,24 @@
       "parentUuid": "50380795_10d4badf",
       "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ceeffb_a128f82e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5998,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-29T18:59:25Z",
+      "side": 1,
+      "message": "\u003e Is it a buggy implementation?\n\nthere is a bug somewhere in angle and this test fails because of it -\n```\nTexture2DTestES3Foveation.DrawWithMultipleAttachments/ES3_Vulkan\n```\n\nthe bug was instroduced when `GL_EXT_fragment_shading_rate` was implemented to the point where just disabling the extension is no longer sufficient. The dirty bit handling is buggy",
+      "parentUuid": "a8e0e0b1_d68de529",
+      "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
