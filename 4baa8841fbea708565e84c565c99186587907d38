@@ -70,6 +70,29 @@
       "parentUuid": "bd7ec21d_4fadd293",
       "revId": "4baa8841fbea708565e84c565c99186587907d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7aa705_2f42a159",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 5114,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-09-29T23:14:11Z",
+      "side": 1,
+      "message": "Should this also change? (And `limitMaxStorageBufferSize` which uses it?)",
+      "range": {
+        "startLine": 5114,
+        "startChar": 9,
+        "endLine": 5114,
+        "endChar": 33
+      },
+      "revId": "4baa8841fbea708565e84c565c99186587907d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
