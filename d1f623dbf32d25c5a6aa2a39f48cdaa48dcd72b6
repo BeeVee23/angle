@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a8ba0e_fac70cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-29T18:56:21Z",
+      "side": 1,
+      "message": "this test still fails on our platform -\n```\nShadingRateEXTTest.FragmentShadingRatePrimitive/ES3_1_Vulkan\n```",
+      "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
