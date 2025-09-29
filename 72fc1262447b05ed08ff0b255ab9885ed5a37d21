@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "612e8db3_f2fa9a82",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T19:47:42Z",
+      "side": 1,
+      "message": "Done - also, should these be `inline` too? Or can that potentially mess with the `unique_lock` here?",
+      "parentUuid": "479577b7_bb5a1692",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 5
+      },
+      "revId": "72fc1262447b05ed08ff0b255ab9885ed5a37d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c350eeb_e22e009a",
         "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-25T18:17:06Z",
       "side": 1,
       "message": "These too it seems.\n\n```suggestion\n    void erase(const QueueSerial queueSerial);\n    void clear();\n```",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "72fc1262447b05ed08ff0b255ab9885ed5a37d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a273e486_935e8488",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T19:47:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c350eeb_e22e009a",
       "range": {
         "startLine": 244,
         "startChar": 0,
