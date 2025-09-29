@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fccb1266_1054e103",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5109,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T17:54:16Z",
+      "side": 1,
+      "message": "Following the Qualcomm one:\n\n```suggestion\n    const bool isARMProprietary \u003d isARM \u0026\u0026 !isPanVK;\n```\n\nYou could also call it `isARMOpenSource` instead of `isPanVK`, which is clearer about the device being ARM.",
+      "range": {
+        "startLine": 5109,
+        "startChar": 0,
+        "endLine": 5109,
+        "endChar": 45
+      },
+      "revId": "500a0a45d68a4cbba075ace45d5e0d95141ba227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfed785_8a3637ce",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5192,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T17:54:16Z",
+      "side": 1,
+      "message": "Similar comments about Mali DDK -\u003e ARM proprietary.\n\n```suggestion\n    // http://b/208458772. ARM proprietary driver supports this protected memory extension but we are seeing\n```",
+      "revId": "500a0a45d68a4cbba075ace45d5e0d95141ba227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
