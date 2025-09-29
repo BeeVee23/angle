@@ -16,6 +16,24 @@
       "message": "nit:\n\n```suggestion\n    \"ImageChannelOrder\": {\n```",
       "revId": "998f1833cbfe798610e6ea23255edbb7488ee736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbec30b6_95cd2e1b",
+        "filename": "src/common/packed_cl_enums.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-09-29T19:48:12Z",
+      "side": 1,
+      "message": "typo for sure! done.",
+      "parentUuid": "47a529dc_f725ae88",
+      "revId": "998f1833cbfe798610e6ea23255edbb7488ee736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
