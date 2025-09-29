@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d521266_d62bf559",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-29T18:41:01Z",
+      "side": 1,
+      "message": "\u003e The AST generated before IR is logically only used for validation\npurposes, so the compiler cannot rely on it to generate an error.\n\nIf the AST is not generated due to any reason, doesn\u0027t it mean the shader code is buggy? If we are not failing the compilation, how will the shader error be caught?",
+      "revId": "38b155f086dd7c1488656095b7219a284d015c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4fe659_bf6886ff",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4718,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-29T18:41:01Z",
+      "side": 1,
+      "message": "Why do we need to declare another bool `mIsMainDeclared`, why not just using `mDeclaringMain`?",
+      "revId": "38b155f086dd7c1488656095b7219a284d015c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
