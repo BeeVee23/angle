@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e340ced_7c6cbfd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T19:17:36Z",
+      "side": 1,
+      "message": "Yes it does. But not all errors can be caught at parse time (or maybe some code, I haven\u0027t verified them all), like some validation that looks over the whole shader before deciding if it\u0027s good or not.\n\nSo:\n\n* If AST is not generated, we don\u0027t attempt to compile. That\u0027s all good, and this change makes it so that missing main() leads to this situation.\n* If AST is generated, the compiler may still fail compilation by checking things after parse. In an IR world, that means compiler errors would be produced from the IR, not the AST that was generated during parse. Ultimately, that AST would go away once I\u0027m done with the IR.",
+      "parentUuid": "5d521266_d62bf559",
+      "revId": "38b155f086dd7c1488656095b7219a284d015c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d4fe659_bf6886ff",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-29T18:41:01Z",
       "side": 1,
       "message": "Why do we need to declare another bool `mIsMainDeclared`, why not just using `mDeclaringMain`?",
+      "revId": "38b155f086dd7c1488656095b7219a284d015c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f245d7ba_274e7025",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4718,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T19:17:36Z",
+      "side": 1,
+      "message": "`mIsMainDeclared` is ephemeral, it\u0027s only true while parsing the contents of `main()`. We need a flag that says if `main()` was ever declared.",
+      "parentUuid": "2d4fe659_bf6886ff",
       "revId": "38b155f086dd7c1488656095b7219a284d015c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
