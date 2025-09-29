@@ -913,25 +913,22 @@ bool CLProgramVk::buildInternal(const cl::DevicePtrs &devices,
     // Cache original options string
     mProgramOpts = options;
 
-    // Process options and append any other internal (required) options for clspv
-    std::vector<std::string> optionTokens;
-    angle::SplitStringAlongWhitespace(options + " " + internalOptions, &optionTokens);
-    const bool createLibrary     = std::find(optionTokens.begin(), optionTokens.end(),
-                                             "-create-library") != optionTokens.end();
-    std::string processedOptions = ProcessBuildOptions(optionTokens, buildType);
-
     // Build for each associated device
     for (size_t i = 0; i < devices.size(); ++i)
     {
         const cl::RefPointer<cl::Device> &device = devices.at(i);
         DeviceProgramData &deviceProgramData     = mAssociatedDevicePrograms[device->getNative()];
         deviceProgramData.spirvVersion           = device->getImpl<CLDeviceVk>().getSpirvVersion();
-
-        // add clspv compiler options based on device features
-        processedOptions += ClspvGetCompilerOptions(&device->getImpl<CLDeviceVk>());
-
         if (buildType != BuildType::BINARY)
         {
+            // Process options and append any other internal (required) options for clspv
+            std::vector<std::string> optionTokens;
+            angle::SplitStringAlongWhitespace(options + " " + internalOptions, &optionTokens);
+            const bool createLibrary     = std::find(optionTokens.begin(), optionTokens.end(),
+                                                     "-create-library") != optionTokens.end();
+            std::string processedOptions = ProcessBuildOptions(optionTokens, buildType);
+            // add clspv compiler options based on device features
+            processedOptions += ClspvGetCompilerOptions(&device->getImpl<CLDeviceVk>());
             // Invoke clspv
             switch (buildType)
             {
