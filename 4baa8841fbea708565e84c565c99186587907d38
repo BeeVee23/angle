@@ -16,6 +16,24 @@
       "message": "drive-by nit: Match RADV above and call this `IsPanVK()` (or similar) so it\u0027s as specific as possible and matches the driver ID being checked.\n\nOtherwise, the implication is that Mesa\u0027s PanVK driver is the only open source ARM driver ANGLE can (or will ever) support.",
       "revId": "4baa8841fbea708565e84c565c99186587907d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d008b46_af21b004",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T21:02:59Z",
+      "side": 1,
+      "message": "Lol, I just asked the opposite, though I was divided on that (I only specifically asked to change \"Mali DDK\" though, mentioning this in passing). The flip side is also true, that we currently assume there\u0027s only one proprietary ARM driver.\n\nAnyway, I\u0027m fine either way. Ultimately if we want to really clean this whole thing up, we should match the names with VkDriverId, so I guess panvk is the better choice, even if it\u0027s more cryptic than \"ARM open source\".",
+      "parentUuid": "4d23f24b_94cbe4b2",
+      "revId": "4baa8841fbea708565e84c565c99186587907d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
