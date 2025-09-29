@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cea805a_cfe5b5dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T18:16:39Z",
+      "side": 1,
+      "message": "I\u0027m around 😊",
+      "parentUuid": "f62335b7_101e10b9",
+      "revId": "49b827d291b6e9b65f4024ed9e7274a3bcaa0b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50380795_10d4badf",
