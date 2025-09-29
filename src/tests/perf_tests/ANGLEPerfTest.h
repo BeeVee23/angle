@@ -138,6 +138,8 @@ class ANGLEPerfTest : public testing::Test, angle::NonCopyable
     std::string mStory;
     Timer mTrialTimer;
     uint64_t mGPUTimeNs;
+    uint64_t mGPUTimeElapsedNs;
+    GLint mDisjointOccurred;
     bool mSkipTest;
     std::string mSkipTestReason;
     std::unique_ptr<perf_test::PerfResultReporter> mReporter;
@@ -274,7 +276,9 @@ class ANGLERenderTest : public ANGLEPerfTest
     };
 
     GLuint mCurrentTimestampBeginQuery = 0;
+    GLuint mCurrentTimeElapsedQuery    = 0;
     std::queue<TimestampSample> mTimestampQueries;
+    std::queue<GLuint> mTimeElapsedQueries;
 
     // Trace event record that can be output.
     std::vector<TraceEvent> mTraceEventBuffer;
