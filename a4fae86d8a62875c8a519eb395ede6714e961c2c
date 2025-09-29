@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44314ef_6c6b9300",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-29T13:41:59Z",
+      "side": 1,
+      "message": "FYI, `setupDraw` is the hottest function. We prefer not to add `if`s to it unless we have to; everything that\u0027s here either cannot be handled by dirty bits, or is verified to be faster with an `if` check.\n\nIn this case, I don\u0027t believe you can do any better than this `if` unfortunately, given `getRenderPassWriteCommandCount()` increments with every draw with no other triggers. Unfortunate.\n\nSo let\u0027s try to minimize the effect at least, since this case is very rarely hit:\n\n```suggestion\n    if (ANGLE_UNLIKELY(getFeatures().earlySubmitAtDrawCall.enabled) \u0026\u0026 ANGLE_UNLIKELY(mCommandsPendingSubmissionCount \u003e 0) \u0026\u0026\n        ANGLE_UNLIKELY(mRenderPassCommands-\u003egetCommandBuffer().getRenderPassWriteCommandCount() \u003e\n            kMinRPWriteCommandCountToEarlySubmit))\n```",
+      "range": {
+        "startLine": 1592,
+        "startChar": 0,
+        "endLine": 1594,
+        "endChar": 49
+      },
+      "revId": "a4fae86d8a62875c8a519eb395ede6714e961c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
