@@ -34,6 +34,24 @@
       "parentUuid": "be37980e_578e4da5",
       "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b196a5_0b57c7bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2025-09-29T17:11:22Z",
+      "side": 1,
+      "message": "`VK_EXT_depth_bias_control` was said to be the one, but that requires proper hookup in ANGLE, and still have to workaround when that extension is missed (can also be conditioned upon mesa release, but how will ANGLE deprecate old mesa release support? 1 year? 2 years?). I\u0027d defer this option to you ; )\n\n(https://chromium-review.googlesource.com/c/angle/angle/+/6992252 is the official PanVK compat support)",
+      "parentUuid": "ae7efcdf_6d64d23e",
+      "revId": "f20dcc71e5f37b31f2b1d81c2e815d1fae54bbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
