@@ -310,6 +310,7 @@ ANGLEPerfTest::ANGLEPerfTest(const std::string &name,
       mBackend(backend),
       mStory(story),
       mGPUTimeNs(0),
+      mGPUTimeElapsedNs(0),
       mSkipTest(false),
       mStepsToRun(std::max(gStepsPerTrial, gMaxStepsPerformed)),
       mTrialNumStepsPerformed(0),
@@ -330,6 +331,7 @@ ANGLEPerfTest::ANGLEPerfTest(const std::string &name,
     mReporter->RegisterImportantMetric(".wall_time", units);
     mReporter->RegisterImportantMetric(".cpu_time", units);
     mReporter->RegisterImportantMetric(".gpu_time", units);
+    mReporter->RegisterImportantMetric(".gpu_time_elapsed", units);
     mReporter->RegisterFyiMetric(".trial_steps", "count");
     mReporter->RegisterFyiMetric(".total_steps", "count");
 
@@ -420,6 +422,7 @@ void ANGLEPerfTest::runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolic
     mTrialNumStepsPerformed = 0;
     mRunning                = true;
     mGPUTimeNs              = 0;
+    mGPUTimeElapsedNs       = 0;
     int stepAlignment       = getStepAlignment();
     mTrialTimer.start();
     startTest();
@@ -592,6 +595,11 @@ void ANGLEPerfTest::processResults()
     if (mGPUTimeNs > 0)
     {
         processClockResult(".gpu_time", mGPUTimeNs * 1e-9);
+    }
+
+    if (mGPUTimeElapsedNs > 0)
+    {
+        processClockResult(".gpu_time_elapsed", mGPUTimeElapsedNs * 1e-9);
     }
 
     if (gVerboseLogging)
@@ -1297,6 +1305,9 @@ void ANGLERenderTest::startGpuTimer()
     {
         glGenQueriesEXT(1, &mCurrentTimestampBeginQuery);
         glQueryCounterEXT(mCurrentTimestampBeginQuery, GL_TIMESTAMP_EXT);
+
+        glGenQueries(1, &mCurrentTimeElapsedQuery);
+        glBeginQuery(GL_TIME_ELAPSED_EXT, mCurrentTimeElapsedQuery);
     }
 }
 
@@ -1308,6 +1319,9 @@ void ANGLERenderTest::stopGpuTimer()
         glGenQueriesEXT(1, &endQuery);
         glQueryCounterEXT(endQuery, GL_TIMESTAMP_EXT);
         mTimestampQueries.push({mCurrentTimestampBeginQuery, endQuery});
+
+        glEndQuery(GL_TIME_ELAPSED_EXT);
+        mTimeElapsedQueries.push(mCurrentTimeElapsedQuery);
     }
 }
 
@@ -1341,6 +1355,30 @@ void ANGLERenderTest::computeGPUTime()
 
             // compute GPU time
             mGPUTimeNs += endGLTimeNs - beginGLTimeNs;
+        }
+
+        while (!mTimeElapsedQueries.empty())
+        {
+            GLuint query     = mTimeElapsedQueries.front();
+            GLuint available = GL_FALSE;
+            glGetQueryObjectuivEXT(query, GL_QUERY_RESULT_AVAILABLE_EXT, &available);
+            if (available != GL_TRUE)
+            {
+                // query is not completed yet, bail out
+                break;
+            }
+
+            // NOTE: We're not checking for GL_GPU_DISJOINT_EXT yet.
+            // We need to discard samples that include it.
+
+            // Retrieve query result
+            uint64_t timeElapsed = 0;
+            glGetQueryObjectui64vEXT(query, GL_QUERY_RESULT_EXT, &timeElapsed);
+            glDeleteQueriesEXT(1, &query);
+            mTimeElapsedQueries.pop();
+
+            // compute GPU time
+            mGPUTimeElapsedNs += timeElapsed;
         }
     }
 }
