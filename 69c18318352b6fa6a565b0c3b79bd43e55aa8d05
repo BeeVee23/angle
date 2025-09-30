@@ -16,6 +16,24 @@
       "message": "nit: Please update the commit message to more precisely match the behavior change, like:\n\u003e Recompute vertex capacity when resuming transform feedback",
       "revId": "69c18318352b6fa6a565b0c3b79bd43e55aa8d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63798753_4555c787",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1546942
+      },
+      "writtenOn": "2025-09-30T02:34:19Z",
+      "side": 1,
+      "message": "Done.\n\nIf you\u0027re happy with the change, can you please land it since I don\u0027t have permission to.",
+      "parentUuid": "e555633f_dee13637",
+      "revId": "69c18318352b6fa6a565b0c3b79bd43e55aa8d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
