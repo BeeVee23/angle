@@ -106,6 +106,24 @@
       "parentUuid": "d6039c11_91063c8a",
       "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6c9c02_4818802e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-09-30T15:29:00Z",
+      "side": 1,
+      "message": "unfortunately this causes regressions in one of the `ShadingRateEXTTest` tests and breaks our internal CI -\n```\n[ RUN      ] ShadingRateEXTTest.FragmentShadingRatePrimitive/ES3_1_Vulkan\n../../src/tests/gl_tests/ShadingRateEXTTest.cpp:198: Failure\nExpected equality of these values:\n  GLColor::green\n    Which is: Green\n  angle::ReadColor(0, 0)\n    Which is: Transparent Black\n\n../../src/tests/gl_tests/ShadingRateEXTTest.cpp:229: Failure\nExpected equality of these values:\n  GLColor::green\n    Which is: Green\n  angle::ReadColor(0, 0)\n    Which is: Transparent Black\n\n[  FAILED  ] ShadingRateEXTTest.FragmentShadingRatePrimitive/ES3_1_Vulkan, where GetParam() \u003d ES3_1_Vulkan (57 ms)\n```",
+      "parentUuid": "9591de31_f4b4e6d3",
+      "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
