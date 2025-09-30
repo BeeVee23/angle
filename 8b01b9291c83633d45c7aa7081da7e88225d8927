@@ -16,6 +16,24 @@
       "message": "Does wgsl have any rules forbidding `_[A-Z]` like C and GLSL do?\n\nYou could consider a prefix before `_` if so. I\u0027d say `ANGLE`, but that would collide with our internal names. Anything else should be good though, `ANGLEWGSL`?",
       "revId": "8b01b9291c83633d45c7aa7081da7e88225d8927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8fb10c_6c2143d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-09-30T18:53:26Z",
+      "side": 1,
+      "message": "Just double underscores: https://www.w3.org/TR/WGSL/#syntax-ident:~:text\u003dAn%20identifier%20must%20not%20start%20with%20__%20(two%20underscores%2C%20U%2B005F%20followed%20by%20U%2B005F).",
+      "parentUuid": "20abb497_ed832b08",
+      "revId": "8b01b9291c83633d45c7aa7081da7e88225d8927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
