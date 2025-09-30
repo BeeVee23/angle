@@ -70,6 +70,24 @@
       "parentUuid": "f0b5647e_e26e9409",
       "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6039c11_91063c8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-30T03:44:29Z",
+      "side": 1,
+      "message": "Probably because both handlers were called, setting shading rate twice. The first one handled foveation, then the second one trumped over the first one.",
+      "parentUuid": "923df299_e460f677",
+      "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
