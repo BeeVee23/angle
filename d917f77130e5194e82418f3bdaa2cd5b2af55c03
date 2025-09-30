@@ -34,6 +34,24 @@
       "parentUuid": "42419a0f_8b359096",
       "revId": "d917f77130e5194e82418f3bdaa2cd5b2af55c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376daf76_0045b050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-09-30T17:23:43Z",
+      "side": 1,
+      "message": "@sywow.choi@samsung.com no worries! I have added the bug regression repro steps in https://g-issues.angleproject.org/issues/442313595#comment4.",
+      "parentUuid": "91177fa9_410aefb6",
+      "revId": "d917f77130e5194e82418f3bdaa2cd5b2af55c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
