@@ -258,6 +258,10 @@ void ResetExtensionBehavior(const ShBuiltInResources &resources,
             extBehavior[TExtension::ARB_texture_rectangle] = EBhEnable;
         }
     }
+    if (resources.ANGLE_texture_multisample)
+    {
+        extBehavior[TExtension::ANGLE_texture_multisample] = EBhEnable;
+    }
 }
 
 }  // namespace sh
