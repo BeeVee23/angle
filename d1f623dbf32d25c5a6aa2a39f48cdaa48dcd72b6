@@ -124,6 +124,24 @@
       "parentUuid": "9591de31_f4b4e6d3",
       "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9903690_197c923b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-30T17:32:49Z",
+      "side": 1,
+      "message": "As I mentioned, that test has a bug, and it\u0027s failing in other places as well (regardless of this CL): anglebug.com/444980424\n\nI believe that\u0027s a test bug (see a few messages above)",
+      "parentUuid": "2f6c9c02_4818802e",
+      "revId": "d1f623dbf32d25c5a6aa2a39f48cdaa48dcd72b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
