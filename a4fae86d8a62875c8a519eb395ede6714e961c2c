@@ -22,6 +22,30 @@
       },
       "revId": "a4fae86d8a62875c8a519eb395ede6714e961c2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4a98fd_82f69ff7",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 3885228
+      },
+      "writtenOn": "2025-09-30T05:11:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a44314ef_6c6b9300",
+      "range": {
+        "startLine": 1592,
+        "startChar": 0,
+        "endLine": 1594,
+        "endChar": 49
+      },
+      "revId": "a4fae86d8a62875c8a519eb395ede6714e961c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
