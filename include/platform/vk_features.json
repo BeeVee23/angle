@@ -717,6 +717,14 @@
             "issue": "https://issuetracker.google.com/422507974"
         },
         {
+            "name": "early_submit_at_draw_call",
+            "category": "Workarounds",
+            "description": [
+                "Submit pending commands at the draw call time for performance improvements."
+            ],
+            "issue": "https://issues.angleproject.org/issues/447444701"
+        },
+        {
             "name": "use_multiple_descriptors_for_external_formats",
             "category": "Workarounds",
             "description": [

@@ -118,6 +118,7 @@ enum class Feature
     DoubleDepthBiasConstantFactor,
     DumpShaderSource,
     DumpTranslatedShaders,
+    EarlySubmitAtDrawCall,
     EglColorspaceAttributePassthrough,
     EmulateAbsIntFunction,
     EmulateAdvancedBlendEquations,
