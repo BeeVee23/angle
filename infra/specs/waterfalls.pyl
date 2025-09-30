@@ -96,9 +96,12 @@
       'linux-amd': {
         'os_type': 'linux',
         'mixins': [
-          'linux_amd_rx_5500_xt',
+          'linux_amd_780m_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
+          'gtest_tests': 'linux_nvidia_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'linux-exp-intel': {
@@ -106,8 +109,7 @@
         'mixins': [
           'linux_intel_uhd_630_experimental',
         ],
-        'test_suites': {
-        },
+        'test_suites': {},
       },
       'linux-exp-nvidia': {
         'os_type': 'linux',
