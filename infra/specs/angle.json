@@ -8134,10 +8134,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_egl_tests",
@@ -8157,10 +8158,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_egl_tests",
@@ -8179,10 +8181,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8202,10 +8205,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -8224,10 +8228,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -8246,10 +8251,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -8268,10 +8274,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles2_tests",
@@ -8290,10 +8297,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8313,10 +8321,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8336,10 +8345,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_multisample_tests",
@@ -8358,10 +8368,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_rotate180_tests",
@@ -8380,10 +8391,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_rotate270_tests",
@@ -8402,10 +8414,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles31_rotate90_tests",
@@ -8424,10 +8437,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8447,10 +8461,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8470,10 +8485,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8493,10 +8509,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_gles3_multisample_tests",
@@ -8515,10 +8532,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8538,10 +8556,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8561,10 +8580,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -8584,10 +8604,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 4
         },
@@ -8610,10 +8631,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles2_tests",
@@ -8635,10 +8657,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles31_tests",
@@ -8660,10 +8683,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -8685,10 +8709,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -8711,10 +8736,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -8737,10 +8763,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles32_tests",
@@ -8762,10 +8789,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_gles3_tests",
@@ -8787,10 +8815,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_glesext_tests",
@@ -8809,10 +8838,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_noctx_gles2_tests",
@@ -8831,10 +8861,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_noctx_gles32_tests",
@@ -8853,10 +8884,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_deqp_khr_single_gles32_tests",
@@ -8875,10 +8907,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 3
         },
@@ -8899,10 +8932,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_gles1_conformance_tests",
@@ -8918,10 +8952,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_unittests",
@@ -8937,10 +8972,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_white_box_tests",
@@ -8961,10 +8997,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com"
         },
         "test": "angle_capture_tests",
@@ -8987,10 +9024,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -9017,10 +9055,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 3
         },
@@ -9046,10 +9085,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },
@@ -9075,10 +9115,11 @@
           "containment_type": "AUTO",
           "dimensions": {
             "display_attached": "1",
-            "gpu": "10de:2184-31.0.15.4601",
-            "os": "Windows-10-19045",
-            "pool": "chromium.tests.gpu"
+            "gpu": "1002:1900-32.0.21025.10016",
+            "os": "Windows-11-26100",
+            "pool": "chromium.tests.gpu.experimental"
           },
+          "expiration": 43200,
           "service_account": "chromium-tester@chops-service-accounts.iam.gserviceaccount.com",
           "shards": 2
         },

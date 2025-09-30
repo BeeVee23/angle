@@ -320,7 +320,8 @@
       'win10-x64-nvidia': {
         'os_type': 'win',
         'mixins': [
-          'win10_nvidia_gtx_1660_stable',
+          'win11_amd_780m_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
           'gtest_tests': 'win10_nvidia_gtests',
