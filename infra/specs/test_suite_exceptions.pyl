@@ -27,6 +27,15 @@
       },
     },
   },
+  'angle_deqp_gles31_vulkan_tests': {
+    'modifications': {
+      'linux-amd': {
+        'args': [
+          '--max-processes=1',
+        ],
+      },
+    },
+  },
   'angle_end2end_tests': {
     'modifications': {
       # anglebug.com/352528974 suspecting OOM caused by multiprocess
