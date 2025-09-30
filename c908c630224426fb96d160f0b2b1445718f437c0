@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae11967_c6d9323f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-30T18:54:27Z",
+      "side": 1,
+      "message": "I didn\u0027t actually find a print function for the options; the shader hash directly reads from \u0026options (which is scary, given the padding)",
+      "revId": "c908c630224426fb96d160f0b2b1445718f437c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
