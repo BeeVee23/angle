@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20abb497_ed832b08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-09-30T14:59:07Z",
+      "side": 1,
+      "message": "Does wgsl have any rules forbidding `_[A-Z]` like C and GLSL do?\n\nYou could consider a prefix before `_` if so. I\u0027d say `ANGLE`, but that would collide with our internal names. Anything else should be good though, `ANGLEWGSL`?",
+      "revId": "8b01b9291c83633d45c7aa7081da7e88225d8927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
