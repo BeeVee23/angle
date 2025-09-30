@@ -18,7 +18,7 @@
 
 // Synchronization experiment toggles:
 #define FORCE_UNIFIED_IMAGE_LAYOUTS 1
-#define AVOID_IMAGE_MEMORY_BARRIERS 0
+#define AVOID_IMAGE_MEMORY_BARRIERS 1
 #define REMOVE_ACCESS_MASKS 0
 
 #if REMOVE_ACCESS_MASKS
