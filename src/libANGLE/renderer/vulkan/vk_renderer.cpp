@@ -6820,6 +6820,13 @@ angle::Result Renderer::syncPipelineCacheVk(vk::ErrorContext *context,
     return angle::Result::Continue;
 }
 
+angle::Result Renderer::onFrameBoundary(vk::ErrorContext *context, const gl::Context *contextGL)
+{
+    ASSERT(context);
+    ASSERT(contextGL);
+    return syncPipelineCacheVk(context, getGlobalOps(), contextGL);
+}
+
 // These functions look at the mandatory format for support, and fallback to querying the device (if
 // necessary) to test the availability of the bits.
 bool Renderer::hasLinearImageFormatFeatureBits(angle::FormatID formatID,
