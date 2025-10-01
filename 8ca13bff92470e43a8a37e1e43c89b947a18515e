@@ -16,6 +16,24 @@
       "message": "Yeah this causes a slew of Internal Webgpu errors in mapImmediate. I don\u0027t know why",
       "revId": "8ca13bff92470e43a8a37e1e43c89b947a18515e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3014e7_31027d2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T22:23:06Z",
+      "side": 1,
+      "message": "Okay it was because my miscompilation of do-while loops with embedded \u0027continue\u0027 statements was causing an infinite loop in a shader and somehow that appears as mapImmediate errors on the trybots. Before this CL, those shaders just failed to compile. I rebased this on top of the do-while fix.",
+      "parentUuid": "74e68d26_057ba72f",
+      "revId": "8ca13bff92470e43a8a37e1e43c89b947a18515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
