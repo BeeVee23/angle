@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "490f4a46_79520e55",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T08:39:24Z",
+      "side": 1,
+      "message": "This is actually WESL, a higher level language on top of WGSL.",
+      "parentUuid": "655754b6_bbba4847",
+      "revId": "b7f7be672955ac080f8775cf3155da2aaf9ab670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e3e00b73_5ab3e2e7",
         "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
         "patchSetId": 15
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-01T03:12:34Z",
       "side": 1,
       "message": "FWIW, this is another issue that goes away with IR. The reason I\u0027m bringing it up though is to mention that with the IR, all the functions (except `main()`) will get their \"id\" appended to the name. You could use a similar strategy here; instead of mangling the names, just walk the function declarations, and append `_%u` to their names based on declaration order and overloading goes away with little effort.",
+      "revId": "b7f7be672955ac080f8775cf3155da2aaf9ab670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e14bfe_3a2e2106",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T08:39:24Z",
+      "side": 1,
+      "message": "Ah yes, I don\u0027t need to mangle as there aren\u0027t separate translation units or shared objects in WGSL. I will probably just abandon this.",
+      "parentUuid": "e3e00b73_5ab3e2e7",
       "revId": "b7f7be672955ac080f8775cf3155da2aaf9ab670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
