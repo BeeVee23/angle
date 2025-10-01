@@ -485,6 +485,17 @@ void SetStencilStateForWrite(vk::Renderer *renderer, vk::GraphicsPipelineDesc *d
     }
 }
 
+void SetStencilStateWriteMask(vk::Renderer *renderer,
+                              vk::GraphicsPipelineDesc *desc,
+                              const uint8_t stencilWriteMask)
+{
+    if (!renderer->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+    {
+        desc->setStencilFrontWriteMask(stencilWriteMask);
+        desc->setStencilBackWriteMask(stencilWriteMask);
+    }
+}
+
 void SetStencilDynamicStateForWrite(vk::Renderer *renderer,
                                     vk::RenderPassCommandBuffer *commandBuffer)
 {
@@ -520,7 +531,10 @@ void SetStencilDynamicStateForUnused(vk::Renderer *renderer,
                                     VK_COMPARE_OP_ALWAYS);
     }
     commandBuffer->setStencilCompareMask(0x00, 0x00);
-    commandBuffer->setStencilWriteMask(0x00, 0x00);
+    if (renderer->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+    {
+        commandBuffer->setStencilWriteMask(0x00, 0x00);
+    }
     commandBuffer->setStencilReference(0x00, 0x00);
 }
 
@@ -2615,6 +2629,7 @@ angle::Result UtilsVk::clearFramebuffer(ContextVk *contextVk,
     if (params.clearStencil)
     {
         SetStencilStateForWrite(renderer, &pipelineDesc);
+        SetStencilStateWriteMask(renderer, &pipelineDesc, params.stencilMask);
     }
 
     vk::ShaderLibrary &shaderLibrary                 = contextVk->getShaderLibrary();
@@ -2674,7 +2689,10 @@ angle::Result UtilsVk::clearFramebuffer(ContextVk *contextVk,
             static_cast<uint8_t>(params.depthStencilClearValue.stencil);
 
         commandBuffer->setStencilCompareMask(kCompareMask, kCompareMask);
-        commandBuffer->setStencilWriteMask(params.stencilMask, params.stencilMask);
+        if (contextVk->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+        {
+            commandBuffer->setStencilWriteMask(params.stencilMask, params.stencilMask);
+        }
         commandBuffer->setStencilReference(clearStencilValue, clearStencilValue);
 
         SetStencilDynamicStateForWrite(renderer, commandBuffer);
@@ -3006,6 +3024,9 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
     if (blitStencil)
     {
         SetStencilStateForWrite(renderer, &pipelineDesc);
+
+        constexpr uint8_t completeMask = 0xFF;
+        SetStencilStateWriteMask(renderer, &pipelineDesc, completeMask);
     }
 
     if ((blitDepth || blitStencil) &&
@@ -3142,7 +3163,10 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
         constexpr uint8_t kUnusedReference = 0x00;
 
         commandBuffer->setStencilCompareMask(kCompleteMask, kCompleteMask);
-        commandBuffer->setStencilWriteMask(kCompleteMask, kCompleteMask);
+        if (contextVk->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+        {
+            commandBuffer->setStencilWriteMask(kCompleteMask, kCompleteMask);
+        }
         commandBuffer->setStencilReference(kUnusedReference, kUnusedReference);
 
         SetStencilDynamicStateForWrite(renderer, commandBuffer);
@@ -4549,6 +4573,9 @@ angle::Result UtilsVk::unresolve(ContextVk *contextVk,
         if (unresolveStencilWithShaderExport)
         {
             SetStencilStateForWrite(renderer, &pipelineDesc);
+
+            constexpr uint8_t completeMask = 0xFF;
+            SetStencilStateWriteMask(renderer, &pipelineDesc, completeMask);
         }
 
         VkDescriptorSet descriptorSet;
@@ -4618,7 +4645,10 @@ angle::Result UtilsVk::unresolve(ContextVk *contextVk,
             constexpr uint8_t kUnusedReference = 0x00;
 
             commandBuffer->setStencilCompareMask(kCompleteMask, kCompleteMask);
-            commandBuffer->setStencilWriteMask(kCompleteMask, kCompleteMask);
+            if (contextVk->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+            {
+                commandBuffer->setStencilWriteMask(kCompleteMask, kCompleteMask);
+            }
             commandBuffer->setStencilReference(kUnusedReference, kUnusedReference);
 
             SetStencilDynamicStateForWrite(renderer, commandBuffer);
@@ -4638,6 +4668,10 @@ angle::Result UtilsVk::unresolve(ContextVk *contextVk,
     // requires that the stencil is cleared to 0 beforehand.
     if (params.unresolveStencil && !unresolveStencilWithShaderExport)
     {
+        // Need to enable the stencil write mask dynamic state if the stencil export is not
+        // supported.
+        ASSERT(renderer->getFeatures().supportDynamicStateForStencilWriteMask.enabled);
+
         ANGLE_TRY(ensureExportStencilResourcesInitialized(contextVk));
 
         // Disable color and depth output, and only let stencil through.

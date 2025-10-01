@@ -793,6 +793,7 @@ void UnpackFragmentShadingRateAttachmentDesc(Renderer *renderer, VkAttachmentDes
 }
 
 void UnpackStencilState(const PackedStencilOpState &packedState,
+                        uint8_t writeMask,
                         VkStencilOpState *stateOut,
                         bool writeMaskWorkaround)
 {
@@ -805,7 +806,7 @@ void UnpackStencilState(const PackedStencilOpState &packedState,
     stateOut->depthFailOp = static_cast<VkStencilOp>(packedState.depthFail);
     stateOut->compareOp   = static_cast<VkCompareOp>(packedState.compare);
     stateOut->compareMask = 0;
-    stateOut->writeMask   = writeMaskWorkaround ? kNonZeroWriteMaskForWorkaround : 0;
+    stateOut->writeMask   = writeMaskWorkaround ? kNonZeroWriteMaskForWorkaround : writeMask;
     stateOut->reference   = 0;
 }
 
@@ -3401,6 +3402,13 @@ void GraphicsPipelineDesc::initDefaults(const ErrorContext *context,
         SetBitField(mShaders.shaders.back.pass, VK_STENCIL_OP_KEEP);
         SetBitField(mShaders.shaders.back.depthFail, VK_STENCIL_OP_KEEP);
         SetBitField(mShaders.shaders.back.compare, VK_COMPARE_OP_ALWAYS);
+
+        if (!context->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+        {
+            SetBitField(mShaders.shaders.stencilWriteMask.front, 0xFF);
+            SetBitField(mShaders.shaders.stencilWriteMask.back, 0xFF);
+            SetBitField(mShaders.shaders.stencilWriteMask.padding, 0);
+        }
     }
 
     if (GraphicsPipelineHasShadersOrFragmentOutput(subset))
@@ -4023,9 +4031,11 @@ void GraphicsPipelineDesc::initializePipelineShadersState(
         static_cast<VkBool32>(mShaders.shaders.bits.depthBoundsTest);
     stateOut->depthStencilState.stencilTestEnable =
         static_cast<VkBool32>(mShaders.shaders.bits.stencilTest);
-    UnpackStencilState(mShaders.shaders.front, &stateOut->depthStencilState.front,
+    UnpackStencilState(mShaders.shaders.front, mShaders.shaders.stencilWriteMask.front,
+                       &stateOut->depthStencilState.front,
                        mShaders.shaders.bits.nonZeroStencilWriteMaskWorkaround);
-    UnpackStencilState(mShaders.shaders.back, &stateOut->depthStencilState.back,
+    UnpackStencilState(mShaders.shaders.back, mShaders.shaders.stencilWriteMask.back,
+                       &stateOut->depthStencilState.back,
                        mShaders.shaders.bits.nonZeroStencilWriteMaskWorkaround);
     stateOut->depthStencilState.minDepthBounds = 0;
     stateOut->depthStencilState.maxDepthBounds = 0;
@@ -4060,8 +4070,11 @@ void GraphicsPipelineDesc::initializePipelineShadersState(
     dynamicStateListOut->push_back(VK_DYNAMIC_STATE_DEPTH_BIAS);
     dynamicStateListOut->push_back(VK_DYNAMIC_STATE_DEPTH_BOUNDS);
     dynamicStateListOut->push_back(VK_DYNAMIC_STATE_STENCIL_COMPARE_MASK);
-    dynamicStateListOut->push_back(VK_DYNAMIC_STATE_STENCIL_WRITE_MASK);
     dynamicStateListOut->push_back(VK_DYNAMIC_STATE_STENCIL_REFERENCE);
+    if (context->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+    {
+        dynamicStateListOut->push_back(VK_DYNAMIC_STATE_STENCIL_WRITE_MASK);
+    }
     if (context->getFeatures().useCullModeDynamicState.enabled)
     {
         dynamicStateListOut->push_back(VK_DYNAMIC_STATE_CULL_MODE_EXT);
@@ -4655,6 +4668,16 @@ void GraphicsPipelineDesc::setStencilBackOps(VkStencilOp failOp,
     SetBitField(mShaders.shaders.back.depthFail, depthFailOp);
 }
 
+void GraphicsPipelineDesc::setStencilFrontWriteMask(uint8_t mask)
+{
+    mShaders.shaders.stencilWriteMask.front = mask;
+}
+
+void GraphicsPipelineDesc::setStencilBackWriteMask(uint8_t mask)
+{
+    mShaders.shaders.stencilWriteMask.back = mask;
+}
+
 void GraphicsPipelineDesc::updateDepthTestEnabled(GraphicsPipelineTransitionBits *transition,
                                                   const gl::DepthStencilState &depthStencilState,
                                                   const gl::Framebuffer *drawFramebuffer)
@@ -4733,6 +4756,28 @@ void GraphicsPipelineDesc::updateStencilBackOps(GraphicsPipelineTransitionBits *
                       gl_vk::GetStencilOp(depthStencilState.stencilBackPassDepthPass),
                       gl_vk::GetStencilOp(depthStencilState.stencilBackPassDepthFail));
     transition->set(ANGLE_GET_TRANSITION_BIT(mShaders.shaders.back));
+}
+
+void GraphicsPipelineDesc::updateStencilFrontWriteMask(
+    GraphicsPipelineTransitionBits *transition,
+    const gl::DepthStencilState &depthStencilState,
+    const gl::Framebuffer *drawFramebuffer)
+{
+    // Don't write to stencil buffers that should not exist
+    setStencilFrontWriteMask(static_cast<uint8_t>(
+        drawFramebuffer->hasStencil() ? depthStencilState.stencilWritemask : 0));
+    transition->set(ANGLE_GET_TRANSITION_BIT(mShaders.shaders.stencilWriteMask.front));
+}
+
+void GraphicsPipelineDesc::updateStencilBackWriteMask(
+    GraphicsPipelineTransitionBits *transition,
+    const gl::DepthStencilState &depthStencilState,
+    const gl::Framebuffer *drawFramebuffer)
+{
+    // Don't write to stencil buffers that should not exist
+    setStencilBackWriteMask(static_cast<uint8_t>(
+        drawFramebuffer->hasStencil() ? depthStencilState.stencilBackWritemask : 0));
+    transition->set(ANGLE_GET_TRANSITION_BIT(mShaders.shaders.stencilWriteMask.back));
 }
 
 void GraphicsPipelineDesc::updatePolygonOffsetEnabled(GraphicsPipelineTransitionBits *transition,

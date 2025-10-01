@@ -575,6 +575,16 @@ struct PackedStencilOpState final
 constexpr size_t kPackedStencilOpSize = sizeof(PackedStencilOpState);
 static_assert(kPackedStencilOpSize == 2, "Size check failed");
 
+struct PackedDynamicStencilWriteMask final
+{
+    uint8_t front;
+    uint8_t back;
+    uint16_t padding;
+};
+
+constexpr size_t kPackedDynamicStencilWriteMaskSize = sizeof(PackedDynamicStencilWriteMask);
+static_assert(kPackedDynamicStencilWriteMaskSize == 4, "Size check failed");
+
 struct PackedPreRasterizationAndFragmentStates final
 {
     struct
@@ -623,11 +633,14 @@ struct PackedPreRasterizationAndFragmentStates final
     // Dynamic in VK_EXT_extended_dynamic_state
     PackedStencilOpState front;
     PackedStencilOpState back;
+
+    // Dynamic in supportDynamicStateForStencilWriteMask
+    PackedDynamicStencilWriteMask stencilWriteMask;
 };
 
 constexpr size_t kPackedPreRasterizationAndFragmentStatesSize =
     sizeof(PackedPreRasterizationAndFragmentStates);
-static_assert(kPackedPreRasterizationAndFragmentStatesSize == 12, "Size check failed");
+static_assert(kPackedPreRasterizationAndFragmentStatesSize == 16, "Size check failed");
 
 struct PackedMultisampleAndSubpassState final
 {
@@ -1083,6 +1096,12 @@ class GraphicsPipelineDesc final
                                const gl::DepthStencilState &depthStencilState);
     void updateStencilBackOps(GraphicsPipelineTransitionBits *transition,
                               const gl::DepthStencilState &depthStencilState);
+    void updateStencilFrontWriteMask(GraphicsPipelineTransitionBits *transition,
+                                     const gl::DepthStencilState &depthStencilState,
+                                     const gl::Framebuffer *drawFramebuffer);
+    void updateStencilBackWriteMask(GraphicsPipelineTransitionBits *transition,
+                                    const gl::DepthStencilState &depthStencilState,
+                                    const gl::Framebuffer *drawFramebuffer);
 
     // Depth offset.
     void updatePolygonOffsetEnabled(GraphicsPipelineTransitionBits *transition, bool enabled);

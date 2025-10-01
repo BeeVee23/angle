@@ -1406,6 +1406,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void updateDepthWriteEnabled(const gl::State &glState);
     void updateDepthFunc(const gl::State &glState);
     void updateStencilTestEnabled(const gl::State &glState);
+    void updateStencilFrontWriteMaskEnabled(const gl::State &glState);
+    void updateStencilBackWriteMaskEnabled(const gl::State &glState);
 
     void updateSampleShadingWithRasterizationSamples(const uint32_t rasterizationSamples);
     void updateRasterizationSamples(const uint32_t rasterizationSamples);
