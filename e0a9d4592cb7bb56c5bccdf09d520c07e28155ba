@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f997f0e_fe031da2",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T23:28:18Z",
+      "side": 1,
+      "message": "Probably not possible to overflow, worth checking?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdff38d_e7585305",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T23:28:18Z",
+      "side": 1,
+      "message": "overflow?",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 92
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dfbb6b_9646961a",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T23:28:18Z",
+      "side": 1,
+      "message": "If I understand correctly, dynamicOffsets is sorted by bind group index, so this kind of relies on the fact that these are 0 and 1: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/wgsl/OutputUniformBlocks.h;l\u003d28-29.\n\ndo we want to bother to make that more explicit?\n\nThis looks out of date, seems like there\u0027s been some change here: https://www.w3.org/TR/webgpu/#gpubindingcommandsmixin-setbindgroup:~:text\u003d%5B%5Bdynamic_offsets%5D%5D%2C%20of,%5B%5Bbind_groups%5D%5D%20entry.",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
