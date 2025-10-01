@@ -16,6 +16,24 @@
       "message": "@syoussefi@chromium.org \nCould you please help me submit this patch?\nI\u0027m still learning the patch review process, and I guess I need to ask more review to someone else? Thanks in advance.",
       "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a232e6f2_495a3ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-01T14:13:59Z",
+      "side": 1,
+      "message": "It needs two reviewer +1\u0027s (the second of which should do +2). I wouldn\u0027t be able to submit until then.\n\nMohan had previously +1\u0027ed but that was lost during rebase, so he\u0027d need to do that again.",
+      "parentUuid": "e8685d37_f5282a4d",
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
