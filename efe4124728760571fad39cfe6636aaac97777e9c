@@ -57,6 +57,30 @@
       },
       "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b05480_f572dbc3",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-10-01T23:32:18Z",
+      "side": 1,
+      "message": "Your question got me thinking about this -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/6945861/comment/215f3bce_eb75b325/ \n\nThe purpose is that I wanted to handle `mustFlush \u003d true` and `canFlushStagedUpdates  \u003d false` case of the if-check on line #1115.\n\nIn terms of the issue cases that I want to fix with this commit, I believe that we don\u0027t need to call *submitStagedTextureUpdates()* on line #1127 for `mustFlush \u003d true and canFlushStagedUpdates \u003d false` case .\nSo checking `canFlushStagedUpdates` here could be a way to minimize extra calling *submitStagedTextureUpdates()* as much as we could.",
+      "parentUuid": "e45d4e2a_7a5c0fd5",
+      "range": {
+        "startLine": 1123,
+        "startChar": 12,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
