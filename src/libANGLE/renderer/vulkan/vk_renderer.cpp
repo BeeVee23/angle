@@ -5926,7 +5926,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // Vertex input binding stride is buggy for Windows/Intel drivers before 100.9684.
     const bool isVertexInputBindingStrideBuggy =
-        IsWindows() && isIntel && driverVersion < angle::VersionTriple(100, 9684, 0);
+        (IsWindows() && isIntel && driverVersion < angle::VersionTriple(100, 9684, 0)) || isSamsung;
 
     // Intel driver has issues with VK_EXT_vertex_input_dynamic_state
     // http://anglebug.com/42265637#comment9
