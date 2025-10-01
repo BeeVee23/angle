@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e68d26_057ba72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-01T20:01:57Z",
+      "side": 1,
+      "message": "Yeah this causes a slew of Internal Webgpu errors in mapImmediate. I don\u0027t know why",
+      "revId": "8ca13bff92470e43a8a37e1e43c89b947a18515e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
