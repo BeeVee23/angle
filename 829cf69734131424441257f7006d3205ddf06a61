@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3dbe60_a219235e",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-01T13:52:30Z",
+      "side": 1,
+      "message": "This could use a comment. Why these configurations?",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 9
+      },
+      "revId": "829cf69734131424441257f7006d3205ddf06a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd653eb_b29d3395",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 8566,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-01T13:52:30Z",
+      "side": 1,
+      "message": "This should be in the expectations file instead of directly in the test.",
+      "range": {
+        "startLine": 8566,
+        "startChar": 4,
+        "endLine": 8566,
+        "endChar": 46
+      },
+      "revId": "829cf69734131424441257f7006d3205ddf06a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
