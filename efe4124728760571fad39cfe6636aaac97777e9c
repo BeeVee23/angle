@@ -34,6 +34,29 @@
       "parentUuid": "e8685d37_f5282a4d",
       "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45d4e2a_7a5c0fd5",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-01T15:18:17Z",
+      "side": 1,
+      "message": "what is the purpose of checking for `canFlushStagedUpdates` here?",
+      "range": {
+        "startLine": 1123,
+        "startChar": 12,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
