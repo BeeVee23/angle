@@ -26,6 +26,10 @@ namespace rx
 {
 namespace vk
 {
+namespace
+{
+constexpr size_t MAX_EVENT_TO_RESET_SIZE = 20;
+}
 class Context;
 enum class ImageAccess;
 
@@ -430,7 +434,7 @@ class RefCountedEventsGarbage final
 class RefCountedEventRecycler final
 {
   public:
-    RefCountedEventRecycler() {}
+    RefCountedEventRecycler() : mMaxEventsToResetCount(MAX_EVENT_TO_RESET_SIZE) {}
     ~RefCountedEventRecycler()
     {
         ASSERT(mEventsToReset.empty());
@@ -441,28 +445,27 @@ class RefCountedEventRecycler final
     void destroy(VkDevice device);
 
     // Add single event to the toReset list
-    void recycle(RefCountedEvent &&garbageObject)
+    void recycle(RefCountedEvent &&garbageObject, VkDevice device)
     {
         ASSERT(garbageObject.validAndNoReference());
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
-        if (mEventsToReset.empty())
+        INFO() << "mEventsToReset.size(): " << mEventsToReset.size();
+        if (mEventsToReset.size() >= mMaxEventsToResetCount)
         {
-            mEventsToReset.emplace_back();
+            garbageObject.destroy(device);
         }
-        mEventsToReset.back().emplace_back(std::move(garbageObject));
+        else
+        {
+            if (mEventsToReset.empty())
+            {
+                mEventsToReset.emplace_back();
+            }
+            mEventsToReset.back().emplace_back(std::move(garbageObject));
+        }
     }
 
     // Add a list of events to the toReset list
-    void recycle(RefCountedEventCollector &&garbageObjects)
-    {
-        ASSERT(!garbageObjects.empty());
-        for (const RefCountedEvent &event : garbageObjects)
-        {
-            ASSERT(event.validAndNoReference());
-        }
-        std::lock_guard<angle::SimpleMutex> lock(mMutex);
-        mEventsToReset.emplace_back(std::move(garbageObjects));
-    }
+    void recycle(RefCountedEventCollector &&garbageObjects, VkDevice device);
 
     // Reset all events in the toReset list and move them to the toReuse list
     void resetEvents(ErrorContext *context,
@@ -478,6 +481,7 @@ class RefCountedEventRecycler final
     bool fetchEventsToReuse(RefCountedEventCollector *eventsToReuseOut);
 
   private:
+    size_t mMaxEventsToResetCount;
     angle::SimpleMutex mMutex;
     // RefCountedEvent list that has been released, needs to be reset.
     std::deque<RefCountedEventCollector> mEventsToReset;
@@ -508,7 +512,7 @@ class RefCountedEventsGarbageRecycler final
         mGarbageQueue.emplace(queueSerial, std::move(refCountedEvents));
     }
 
-    void recycle(RefCountedEvent &&garbageObject)
+    void recycle(RefCountedEvent &&garbageObject, VkDevice device)
     {
         ASSERT(garbageObject.validAndNoReference());
         mEventsToReset.emplace_back(std::move(garbageObject));
