@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8685d37_f5282a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-10-01T06:54:07Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org \nCould you please help me submit this patch?\nI\u0027m still learning the patch review process, and I guess I need to ask more review to someone else? Thanks in advance.",
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
