@@ -2987,7 +2987,7 @@ TEST_P(ImageTestES3, Source3DTarget3DStorageOrphan)
     EGLImageKHR image;
 
     createEGLImage3DTextureSource(1, 1, depth, GL_RGBA, GL_UNSIGNED_BYTE, attribs,
-                                  static_cast<void *>(&kLinearColor), source, &image);
+                                  static_cast<void *>(&kLinearColor3D), source, &image);
 
     // Create the target
     GLTexture target;
@@ -2996,7 +2996,7 @@ TEST_P(ImageTestES3, Source3DTarget3DStorageOrphan)
     for (size_t layer = 0; layer < depth; layer++)
     {
         // Expect that the target texture has the same color as the source texture
-        verifyResults3D(target, kLinearColor);
+        verifyResults3D(target, &kLinearColor3D[layer * 4]);
     }
 
     // Try to orphan this target texture
