@@ -728,6 +728,8 @@ class Renderer : angle::NonCopyable
 
     uint32_t getMinCommandCountToSubmit() const { return mMinCommandCountToSubmit; }
 
+    angle::Result onFrameBoundary(vk::ErrorContext *context, const gl::Context *contextGL);
+
   private:
     angle::Result setupDevice(vk::ErrorContext *context,
                               const angle::FeatureOverrides &featureOverrides,
