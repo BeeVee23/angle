@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb2496a_f1c6cff5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-01T21:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc89d44_49f9a0a2",
+      "revId": "3dfdbe12c7eaaf3d350ac5b3f599cc9b5128e276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037bbad3_a44dbb63",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-01T20:42:07Z",
       "side": 1,
       "message": "nit: I\u0027d not bother with a member variable, just use the constant directly.",
+      "range": {
+        "startLine": 438,
+        "startChar": 32,
+        "endLine": 438,
+        "endChar": 54
+      },
+      "revId": "3dfdbe12c7eaaf3d350ac5b3f599cc9b5128e276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c736563_f3537ea8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_ref_counted_event.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-01T21:51:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037bbad3_a44dbb63",
       "range": {
         "startLine": 438,
         "startChar": 32,
