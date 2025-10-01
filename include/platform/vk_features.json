@@ -931,6 +931,13 @@
                 "Prefer adding HOST_VISIBLE flag for DEVICE_LOCAL memory when picking memory types"
             ],
             "issue": "http://anglebug.com/42265516"
+       },
+       {
+            "name": "support_dynamic_state_for_stencil_write_mask",
+            "category": "Features",
+            "description": [
+                "Support the stencil write mask dynamically for a command buffer"
+            ]
         },
         {
             "name": "supports_extended_dynamic_state",

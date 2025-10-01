@@ -299,6 +299,7 @@ enum class Feature
     SkipVSConstantRegisterZero,
     SlowDownMonolithicPipelineCreationForTesting,
     SrgbBlendingBroken,
+    SupportDynamicStateForStencilWriteMask,
     Supports16BitInputOutput,
     Supports16BitPushConstant,
     Supports16BitStorageBuffer,

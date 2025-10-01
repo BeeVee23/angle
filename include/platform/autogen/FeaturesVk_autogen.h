@@ -722,6 +722,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo supportDynamicStateForStencilWriteMask = {
+        "supportDynamicStateForStencilWriteMask",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
     FeatureInfo supportsExtendedDynamicState = {
         "supportsExtendedDynamicState",
         FeatureCategory::VulkanFeatures,

@@ -907,11 +907,15 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
                   DIRTY_BIT_SHADER_RESOURCES, DIRTY_BIT_DESCRIPTOR_SETS, DIRTY_BIT_DRIVER_UNIFORMS};
 
     mDynamicStateDirtyBits = DirtyBits{
-        DIRTY_BIT_DYNAMIC_VIEWPORT,           DIRTY_BIT_DYNAMIC_SCISSOR,
-        DIRTY_BIT_DYNAMIC_LINE_WIDTH,         DIRTY_BIT_DYNAMIC_DEPTH_BIAS,
-        DIRTY_BIT_DYNAMIC_BLEND_CONSTANTS,    DIRTY_BIT_DYNAMIC_STENCIL_COMPARE_MASK,
-        DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK, DIRTY_BIT_DYNAMIC_STENCIL_REFERENCE,
+        DIRTY_BIT_DYNAMIC_VIEWPORT,          DIRTY_BIT_DYNAMIC_SCISSOR,
+        DIRTY_BIT_DYNAMIC_LINE_WIDTH,        DIRTY_BIT_DYNAMIC_DEPTH_BIAS,
+        DIRTY_BIT_DYNAMIC_BLEND_CONSTANTS,   DIRTY_BIT_DYNAMIC_STENCIL_COMPARE_MASK,
+        DIRTY_BIT_DYNAMIC_STENCIL_REFERENCE,
     };
+    if (mRenderer->getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+    {
+        mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK);
+    }
     if (mRenderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled ||
         getFeatures().supportsVertexInputDynamicState.enabled)
     {
@@ -5168,7 +5172,8 @@ void ContextVk::updateDepthStencil(const gl::State &glState)
     updateDepthTestEnabled(glState);
     updateDepthWriteEnabled(glState);
     updateStencilTestEnabled(glState);
-    mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK);
+    updateStencilFrontWriteMaskEnabled(glState);
+    updateStencilBackWriteMaskEnabled(glState);
 }
 
 void ContextVk::updateDepthTestEnabled(const gl::State &glState)
@@ -5229,6 +5234,38 @@ void ContextVk::updateStencilTestEnabled(const gl::State &glState)
     {
         mGraphicsPipelineDesc->updateStencilTestEnabled(&mGraphicsPipelineTransition,
                                                         depthStencilState, drawFramebuffer);
+    }
+}
+
+void ContextVk::updateStencilFrontWriteMaskEnabled(const gl::State &glState)
+{
+    const gl::DepthStencilState depthStencilState = glState.getDepthStencilState();
+    gl::Framebuffer *drawFramebuffer              = glState.getDrawFramebuffer();
+
+    if (getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+    {
+        mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK);
+    }
+    else
+    {
+        mGraphicsPipelineDesc->updateStencilFrontWriteMask(&mGraphicsPipelineTransition,
+                                                           depthStencilState, drawFramebuffer);
+    }
+}
+
+void ContextVk::updateStencilBackWriteMaskEnabled(const gl::State &glState)
+{
+    const gl::DepthStencilState depthStencilState = glState.getDepthStencilState();
+    gl::Framebuffer *drawFramebuffer              = glState.getDrawFramebuffer();
+
+    if (getFeatures().supportDynamicStateForStencilWriteMask.enabled)
+    {
+        mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK);
+    }
+    else
+    {
+        mGraphicsPipelineDesc->updateStencilBackWriteMask(&mGraphicsPipelineTransition,
+                                                          depthStencilState, drawFramebuffer);
     }
 }
 
@@ -5693,8 +5730,11 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 onDepthStencilAccessChange();
                 break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_FRONT:
+                updateStencilFrontWriteMaskEnabled(glState);
+                onDepthStencilAccessChange();
+                break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_BACK:
-                mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK);
+                updateStencilBackWriteMaskEnabled(glState);
                 onDepthStencilAccessChange();
                 break;
             case gl::state::DIRTY_BIT_CULL_FACE_ENABLED:

@@ -5996,6 +5996,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             !(IsLinux() && isIntel && driverVersion < angle::VersionTriple(22, 2, 0)) &&
             !(IsAndroid() && isGalaxyS23));
 
+    ANGLE_FEATURE_CONDITION(&mFeatures, supportDynamicStateForStencilWriteMask,
+                            mFeatures.supportsShaderStencilExport.enabled);
+
     // Older Samsung drivers with version < 24.0.0 have a bug in imageless framebuffer support.
     const bool isSamsungDriverWithImagelessFramebufferBug =
         isSamsung && driverVersion < angle::VersionTriple(24, 0, 0);
