@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938726b6_ead3a05a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-10-02T13:10:09Z",
+      "side": 1,
+      "message": "I don\u0027t believe the crash is caused by this change, right?\n\n```\n    DebugReport::LogMessage (o:\\third_party\\vulkan-validation-layers\\src\\layers\\error_message\\logging.cpp:128)\n    DebugReport::LogMessageVaList (o:\\third_party\\vulkan-validation-layers\\src\\layers\\error_message\\logging.cpp:709)\n    Logger::LogPerformanceWarning (o:\\third_party\\vulkan-validation-layers\\src\\layers\\error_message\\logging.h:317)\n    CoreChecks::ValidateInterfaceBetweenStages (o:\\third_party\\vulkan-validation-layers\\src\\layers\\core_checks\\cc_shader_interface.cpp:377)\n    CoreChecks::ValidateGraphicsPipelineShaderState (o:\\third_party\\vulkan-validation-layers\\src\\layers\\core_checks\\cc_shader_interface.cpp:824)\n    CoreChecks::ValidateGraphicsPipeline (o:\\third_party\\vulkan-validation-layers\\src\\layers\\core_checks\\cc_pipeline_graphics.cpp:144)\n    CoreChecks::PreCallValidateCreateGraphicsPipelines (o:\\third_party\\vulkan-validation-layers\\src\\layers\\core_checks\\cc_pipeline_graphics.cpp:55)\n    vulkan_layer_chassis::CreateGraphicsPipelines (o:\\third_party\\vulkan-validation-layers\\src\\layers\\chassis\\chassis_manual.cpp:524)\n    rx::vk::PipelineCacheAccess::createGraphicsPipeline (o:\\src\\libANGLE\\renderer\\vulkan\\vk_cache_utils.cpp:7153)\n    rx::vk::GraphicsPipelineDesc::initializePipeline (o:\\src\\libANGLE\\renderer\\vulkan\\vk_cache_utils.cpp:3643)\n    rx::GraphicsPipelineCache\u003crx::GraphicsPipelineDescShadersHash\u003e::createPipeline (o:\\src\\libANGLE\\renderer\\vulkan\\vk_cache_utils.cpp:8265)\n    rx::ProgramExecutableVk::createGraphicsPipelineImpl (o:\\src\\libANGLE\\renderer\\vulkan\\ProgramExecutableVk.cpp:1579)\n    rx::ProgramExecutableVk::createGraphicsPipeline (o:\\src\\libANGLE\\renderer\\vulkan\\ProgramExecutableVk.cpp:1646)\n    rx::ContextVk::createGraphicsPipeline (o:\\src\\libANGLE\\renderer\\vulkan\\ContextVk.cpp:2194)\n    rx::ContextVk::handleDirtyGraphicsPipelineDesc (o:\\src\\libANGLE\\renderer\\vulkan\\ContextVk.cpp:2256)\n    rx::ContextVk::setupDraw (o:\\src\\libANGLE\\renderer\\vulkan\\ContextVk.cpp:1621)\n    rx::ContextVk::drawArrays (o:\\src\\libANGLE\\renderer\\vulkan\\ContextVk.cpp:4132)\n    GL_DrawArrays (o:\\src\\libGLESv2\\entry_points_gles_2_0_autogen.cpp:1794)\n```",
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e45d4e2a_7a5c0fd5",
