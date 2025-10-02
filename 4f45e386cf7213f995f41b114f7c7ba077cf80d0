@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00e3ad2e_3e5206a7",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-02T00:12:57Z",
+      "side": 1,
+      "message": "Do you have to do it in setupDraw? Would it possible to do a bit coarse level, like in FBO bind time and soley rely on mCommandsPendingSubmissionCount? \n\nMy concern is that this submission logic has become way too complicated and I doubt it needs to be this complicated. We should consolidate all these logics and come up with a simple logic to decide if we should do a submission or not. What I am thinking is get rid of preferSubmitAtFBOBoundary and earlySubmitAtDrawCall feature flags and soley rely on mCommandsPendingSubmissionCount. Originally we have preferSubmitAtFBOBoundary because ARM native GLES has this behavior and we try not to get penalty because ANGLE has different behavior. But now if ARM want use differewnt behavior, we should consider get rid of preferSubmitAtFBOBoundary and use a simple logic for everyone.",
+      "range": {
+        "startLine": 1592,
+        "startChar": 4,
+        "endLine": 1595,
+        "endChar": 61
+      },
+      "revId": "4f45e386cf7213f995f41b114f7c7ba077cf80d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a84de357_5b8d44be",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 3
