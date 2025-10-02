@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b34d63c_91ce2665",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 8348,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-10-02T21:49:22Z",
+      "side": 1,
+      "message": "It seems the built-in arrays are treated as having max sizes during parsing so these conditions would never be true.\n\nThe existing `ClipCullDistanceTest.OutOfRangeArraySize` test covers that and it passed on Patchset 2.",
+      "range": {
+        "startLine": 8330,
+        "startChar": 0,
+        "endLine": 8348,
+        "endChar": 5
+      },
+      "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
