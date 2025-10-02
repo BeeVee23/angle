@@ -145,6 +145,30 @@
       },
       "revId": "51db3c5b282e2d556be277befaea09fb7e16900d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a328d584_7555a8d6",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4644,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-02T00:30:20Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "5fdc31e1_1eed8381",
+      "range": {
+        "startLine": 4644,
+        "startChar": 21,
+        "endLine": 4644,
+        "endChar": 58
+      },
+      "revId": "51db3c5b282e2d556be277befaea09fb7e16900d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
