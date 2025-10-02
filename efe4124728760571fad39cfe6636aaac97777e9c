@@ -105,6 +105,30 @@
       },
       "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e162874_a6fa8163",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-10-02T04:18:12Z",
+      "side": 1,
+      "message": "I was thinking something like this -\n- mustFlush \u003d true -\u003e EGLImage case\n- mustStage \u003d false -\u003e this means mImage is valid.\n- mImage-\u003evalid() \u003d true\n- hasBufferSourcedStagedUpdatesInAllLevels \u003d false , when the function returns false -\u003e https://cs.android.com/android/platform/superproject/+/android-latest-release:external/angle/src/libANGLE/renderer/vulkan/vk_helpers.cpp;drc\u003dac251fa88ae14c222d9194d228614ab14ee10f60;l\u003d10964\n\nIt would not be a nice example in terms of the app issues that I\u0027m aiming to fix, but the following e2e would show the above condition combination. -\u003e\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/tests/gl_tests/ImageTest.cpp;drc\u003d34db1c20f81720df8694d55849951d99c0ec2585;l\u003d6122",
+      "parentUuid": "56c09049_594b3429",
+      "range": {
+        "startLine": 1123,
+        "startChar": 12,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
