@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00071db7_351f0d57",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-02T19:16:33Z",
+      "side": 1,
+      "message": "Apparently not 😊",
+      "parentUuid": "823532fb_2dee9f53",
+      "range": {
+        "startLine": 271,
+        "startChar": 17,
+        "endLine": 271,
+        "endChar": 23
+      },
+      "revId": "d5449720c1d134e8ddd13e539e2f36324ecd3f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6811d42_fe18bb4a",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-02T18:36:15Z",
       "side": 1,
       "message": "Question: Shouldn\u0027t the original also work fine?",
+      "range": {
+        "startLine": 2112,
+        "startChar": 8,
+        "endLine": 2114,
+        "endChar": 59
+      },
+      "revId": "d5449720c1d134e8ddd13e539e2f36324ecd3f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e8597e_8e30ccf6",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-02T19:16:33Z",
+      "side": 1,
+      "message": "Yes it should, but we have _lots_ of tests that don\u0027t forward declare.\n\nSo, I just hijacked this one and made it slightly more complicated.",
+      "parentUuid": "b6811d42_fe18bb4a",
       "range": {
         "startLine": 2112,
         "startChar": 8,
