@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d64b68_19a04877",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17087,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-02T05:41:53Z",
+      "side": 1,
+      "message": "This test does not seem to involve \"for loop\"?",
+      "revId": "cbfaa474f2119f22b9c4a920d8bc13696d1cf065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
