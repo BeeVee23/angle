@@ -129,6 +129,30 @@
       },
       "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a048f878_ab8c9d84",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-02T12:11:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5e162874_a6fa8163",
+      "range": {
+        "startLine": 1123,
+        "startChar": 12,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
