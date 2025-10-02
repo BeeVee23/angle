@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec16f5d3_5e215f0c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-02T21:10:40Z",
+      "side": 1,
+      "message": "Suggest you get rid of this feature flag, and replace it with `vk::Renderer::mMinRPWriteCommandCountToEarlySubmit`, then this can be\n\n```\nif(ANGLE_UNLIKELY(mRenderPassCommands-\u003egetCommandBuffer().getRenderPassWriteCommandCount() \u003e\n                       mRenderer-\u003egetMinRPWriteCommandCountToEarlySubmit()) \u0026\u0026 mCommandsPendingSubmissionCount \u003e 0))\n{\n        ANGLE_TRY(submitCommands(nullptr, nullptr));\n        mCommandsPendingSubmissionCount \u003d 0;\n}\n```\n\nmMinRPWriteCommandCountToEarlySubmit will set to UINT32_MAX on other GPUs.\n\nThis reduces one if check.",
+      "range": {
+        "startLine": 1592,
+        "startChar": 23,
+        "endLine": 1592,
+        "endChar": 67
+      },
+      "revId": "4f45e386cf7213f995f41b114f7c7ba077cf80d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00e3ad2e_3e5206a7",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 3
@@ -55,6 +78,30 @@
       "side": 1,
       "message": "I think ARM\u0027s idea here is something like:\n\n* Bunch of little RPs flushed but not submitted (under threshold)\n* New render pass starts\n* Bunch of draws start to accumulate\n* Mid-render-pass, we realize _this_ RP is going to be large, so let\u0027s submit the existing RPs while we record the rest of this RP\n\nIf we want to implement that specific behavior, I\u0027m not sure where else we could put this.\n\nNot advocating for this heuristics itself though, just staying. IMO, the best way is to stop relying on heuristics and do something adaptive; measure and record RP exec time in a frame, and use it in the next frame to predict when it\u0027s best to submit and let the system converge to the optimal submit points to minimize something like frame wall time. It\u0027s a classic control system problem.",
       "parentUuid": "00e3ad2e_3e5206a7",
+      "range": {
+        "startLine": 1592,
+        "startChar": 4,
+        "endLine": 1595,
+        "endChar": 61
+      },
+      "revId": "4f45e386cf7213f995f41b114f7c7ba077cf80d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe0a6f7_118b4901",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-02T21:10:40Z",
+      "side": 1,
+      "message": "We will follow up after this CL to bring different code paths together.",
+      "parentUuid": "42606ac4_ae30cdc4",
       "range": {
         "startLine": 1592,
         "startChar": 4,
