@@ -22,6 +22,30 @@
       },
       "revId": "40bcbe7340439caf15139f5dac1615e03a7c986e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d28a3dc_6aef0e09",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-02T16:29:36Z",
+      "side": 1,
+      "message": "Thanks, will try on pixel device and go from there.",
+      "parentUuid": "5b5d5b26_3f7abf58",
+      "range": {
+        "startLine": 141,
+        "startChar": 37,
+        "endLine": 141,
+        "endChar": 47
+      },
+      "revId": "40bcbe7340439caf15139f5dac1615e03a7c986e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
