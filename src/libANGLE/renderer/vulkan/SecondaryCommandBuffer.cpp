@@ -328,7 +328,7 @@ void SecondaryCommandBuffer::executeCommands(PrimaryCommandBuffer *primary)
                     const VkDeviceSize *strides =
                         GetNextArrayParameter<VkDeviceSize>(sizes, params->bindingCount);
                     vkCmdBindVertexBuffers2EXT(cmdBuffer, 0, params->bindingCount, buffers, offsets,
-                                               sizes, strides);
+                                               nullptr, strides);
                     break;
                 }
                 case CommandID::BindVertexBuffers2NoStride:
@@ -338,10 +338,10 @@ void SecondaryCommandBuffer::executeCommands(PrimaryCommandBuffer *primary)
                     const VkBuffer *buffers = GetFirstArrayParameter<VkBuffer>(params);
                     const VkDeviceSize *offsets =
                         GetNextArrayParameter<VkDeviceSize>(buffers, params->bindingCount);
-                    const VkDeviceSize *sizes =
-                        GetNextArrayParameter<VkDeviceSize>(offsets, params->bindingCount);
+                    // const VkDeviceSize *sizes =
+                    //    GetNextArrayParameter<VkDeviceSize>(offsets, params->bindingCount);
                     vkCmdBindVertexBuffers2EXT(cmdBuffer, 0, params->bindingCount, buffers, offsets,
-                                               sizes, nullptr);
+                                               nullptr, nullptr);
                     break;
                 }
                 case CommandID::BlitImage:
