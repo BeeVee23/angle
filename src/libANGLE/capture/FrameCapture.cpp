@@ -2710,6 +2710,7 @@ void CaptureVertexArrayState(std::vector<CallCapture> *setupCalls,
         const gl::VertexAttribute &attrib = vertexAttribs[attribIndex];
         const gl::VertexBinding &binding  = vertexBindings[attrib.bindingIndex];
         gl::Buffer *buffer                = vertexArray->getVertexArrayBuffer(attrib.bindingIndex);
+        const gl::BufferManager &capturedBuffers = context->getState().getBufferManagerForCapture();
 
         if (attrib.enabled != defaultAttrib.enabled)
         {
@@ -2746,6 +2747,13 @@ void CaptureVertexArrayState(std::vector<CallCapture> *setupCalls,
                 {
                     bufferID = buffer->id();
                 }
+
+                if (!capturedBuffers.isHandleGenerated(bufferID))
+                {
+                    WARN()
+                        << "One of the array buffers bound to the vertex array object was deleted.";
+                }
+
                 Capture(setupCalls,
                         CaptureBindBuffer(*replayState, true, gl::BufferBinding::Array, bufferID));
             }
