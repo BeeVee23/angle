@@ -33,6 +33,24 @@
       "message": "nit: You can take only `contextGL`, and `vk::GetImpl` the error context (which is ContextVk)",
       "revId": "8df42a351e3e0504fce66986af2e47fa570b649f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec7811c_041f0bc5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6826,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-02T19:45:09Z",
+      "side": 1,
+      "message": "i can actually go 1 step further and thin down `syncPipelineCacheVk` as well since we no longer need that to be a public method\n\ndone",
+      "parentUuid": "bda4f20c_ff7e1879",
+      "revId": "8df42a351e3e0504fce66986af2e47fa570b649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
