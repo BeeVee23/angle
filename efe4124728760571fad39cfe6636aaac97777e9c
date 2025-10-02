@@ -81,6 +81,30 @@
       },
       "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c09049_594b3429",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-02T00:25:08Z",
+      "side": 1,
+      "message": "\u003e we don\u0027t need to call submitStagedTextureUpdates() on line #1127 for mustFlush \u003d true and canFlushStagedUpdates \u003d false case\n\njust for clarity, could you provide an example usecase where `mustFlush \u003d\u003d true` and `canFlushStagedUpdates \u003d\u003d false`",
+      "parentUuid": "35b05480_f572dbc3",
+      "range": {
+        "startLine": 1123,
+        "startChar": 12,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "efe4124728760571fad39cfe6636aaac97777e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
