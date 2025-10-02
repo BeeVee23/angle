@@ -1395,6 +1395,9 @@ EXPORTS
     EGL_QueryDisplayAttribANGLE
     EGL_QueryStringiANGLE
 
+    ; EGL_ANGLE_metal_command_buffer_scheduled_waiter
+    EGL_GetMetalCommandBufferScheduledWaiterANGLE
+
     ; EGL_ANGLE_metal_shared_event_sync
     EGL_CopyMetalSharedEventANGLE
 

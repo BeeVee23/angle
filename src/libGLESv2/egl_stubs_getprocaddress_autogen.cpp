@@ -92,6 +92,7 @@ const ProcEntry g_procTable[] = {
     {"eglGetError", P(EGL_GetError)},
     {"eglGetFrameTimestampSupportedANDROID", P(EGL_GetFrameTimestampSupportedANDROID)},
     {"eglGetFrameTimestampsANDROID", P(EGL_GetFrameTimestampsANDROID)},
+    {"eglGetMetalCommandBufferScheduledWaiterANGLE", P(EGL_GetMetalCommandBufferScheduledWaiterANGLE)},
     {"eglGetMscRateANGLE", P(EGL_GetMscRateANGLE)},
     {"eglGetNativeClientBufferANDROID", P(EGL_GetNativeClientBufferANDROID)},
     {"eglGetNextFrameIdANDROID", P(EGL_GetNextFrameIdANDROID)},

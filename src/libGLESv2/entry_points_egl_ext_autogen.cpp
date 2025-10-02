@@ -668,6 +668,44 @@ EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
     return returnValue;
 }
 
+// EGL_ANGLE_metal_command_buffer_scheduled_waiter
+void *EGLAPIENTRY EGL_GetMetalCommandBufferScheduledWaiterANGLE(EGLDisplay dpy, EGLContext ctx)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    void *returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(GetMetalCommandBufferScheduledWaiterANGLE,
+                  "dpy = 0x%016" PRIxPTR ", ctx = 0x%016" PRIxPTR "", (uintptr_t)dpy,
+                  (uintptr_t)ctx);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        gl::ContextID ctxPacked = PackParam<gl::ContextID>(ctx);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(GetMetalCommandBufferScheduledWaiterANGLE, thread,
+                                          dpyPacked, ctxPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, GetMetalCommandBufferScheduledWaiterANGLE,
+                                   GetDisplayIfValid(dpyPacked), void *, dpyPacked, ctxPacked);
+            }
+            else
+            {
+            }
+
+            returnValue = GetMetalCommandBufferScheduledWaiterANGLE(thread, dpyPacked, ctxPacked);
+        }
+
+        ANGLE_CAPTURE_EGL(GetMetalCommandBufferScheduledWaiterANGLE, true, thread, dpyPacked,
+                          ctxPacked, returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {

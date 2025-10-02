@@ -1,0 +1,56 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+Name: EGL_ANGLE_metal_command_buffer_scheduled_waiter
+Short_name: EGL_ANGLE_metal_command_buffer_scheduled_waiter
+
+Version: 1
+Contact: Sunny Sachanandani, Google (sunnyps 'at' google.com)
+Status: Draft
+Last_Update: 2025-10-01
+Dependencies: EGL 1.5 is required.
+              This extension is written against the EGL 1.5 specification.
+
+Overview
+
+  This extension provides a new function,
+  eglGetMetalCommandBufferScheduledWaiterANGLE, that returns a thread-safe
+  callable object that can be used to wait until any pending command buffer on
+  the specified context is scheduled to run on the GPU. If there is pending work
+  that hasn't been submitted, this function will submit by committing the Metal
+  command buffer. This is useful for sharing IOSurfaces which require pending
+  work to be scheduled for synchronization between different devices in a
+  thread-safe manner.
+
+New Functions
+
+  void* eglGetMetalCommandBufferScheduledWaiterANGLE(EGLDisplay dpy, EGLContext ctx);
+
+New Tokens
+
+  None
+
+Additions to Chapter 3 of the EGL 1.5 Specification (EGL Functions and Commands)
+
+  The following function is added:
+
+  void* eglGetMetalCommandBufferScheduledWaiterANGLE(EGLDisplay dpy, EGLContext ctx)
+
+  If `dpy` is not the handle of a valid EGLDisplay object, an EGL_BAD_DISPLAY
+  error is generated.
+
+  If `ctx` is not a valid EGLContext, an EGL_BAD_CONTEXT error is generated.
+
+  Otherwise, a pointer to a `void (^)()` Objective-C block is returned. This
+  block can be called from any thread to wait until the command buffer is
+  scheduled. The caller is responsible for releasing the returned block.
+
+Issues
+
+  None
+
+Revision History
+
+  Version 1 (2025-10-01):
+    - Initial draft.

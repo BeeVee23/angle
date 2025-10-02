@@ -315,6 +315,14 @@ EGLAPI void EGLAPIENTRY eglWaitUntilWorkScheduledANGLE(EGLDisplay dpy);
 #endif
 #endif /* EGL_ANGLE_wait_until_work_scheduled */
 
+#ifndef EGL_ANGLE_command_buffer_scheduled_function
+#define EGL_ANGLE_command_buffer_scheduled_function 1
+typedef void*(EGLAPIENTRYP PFNEGLGETMETALCOMMANDBUFFERSCHEDULEDWAITERANGLEPROC) (EGLDisplay dpy, EGLContext ctx);
+#ifdef EGL_EGLEXT_PROTOTYPES
+EGLAPI void *EGLAPIENTRY eglGetMetalCommandBufferScheduledWaiterANGLE(EGLDisplay dpy, EGLContext ctx);
+#endif
+#endif /* EGL_ANGLE_metal_command_buffer_scheduled_waiter */
+
 #ifndef EGL_ANGLE_feature_control
 #define EGL_ANGLE_feature_control 1
 #define EGL_FEATURE_NAME_ANGLE 0x3460

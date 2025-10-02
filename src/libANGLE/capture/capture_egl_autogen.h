@@ -351,6 +351,11 @@ angle::CallCapture CaptureQueryDisplayAttribANGLE(egl::Thread *thread,
                                                   EGLint attribute,
                                                   EGLAttrib *value,
                                                   EGLBoolean returnValue);
+angle::CallCapture CaptureGetMetalCommandBufferScheduledWaiterANGLE(egl::Thread *thread,
+                                                                    bool isCallValid,
+                                                                    egl::Display *dpyPacked,
+                                                                    gl::ContextID ctxPacked,
+                                                                    void *returnValue);
 angle::CallCapture CaptureCopyMetalSharedEventANGLE(egl::Thread *thread,
                                                     bool isCallValid,
                                                     egl::Display *dpyPacked,

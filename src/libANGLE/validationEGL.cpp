@@ -1300,7 +1300,7 @@ bool ValidateDisplayPointer(const ValidationContext *val, const Display *display
     {
         if (val)
         {
-            val->setError(EGL_BAD_DISPLAY, "display is not a valid display: 0x%p", display);
+            val->setError(EGL_BAD_DISPLAY, "display is not a valid display: %p", display);
         }
         return false;
     }
@@ -6858,6 +6858,13 @@ bool ValidateForceGPUSwitchANGLE(const ValidationContext *val,
 bool ValidateWaitUntilWorkScheduledANGLE(const ValidationContext *val, const Display *display)
 {
     ANGLE_VALIDATION_TRY(ValidateDisplay(val, display));
+    return true;
+}
+bool ValidateGetMetalCommandBufferScheduledWaiterANGLE(const ValidationContext *val,
+                                                       const Display *display,
+                                                       gl::ContextID contextID)
+{
+    ANGLE_VALIDATION_TRY(ValidateContext(val, display, contextID));
     return true;
 }
 

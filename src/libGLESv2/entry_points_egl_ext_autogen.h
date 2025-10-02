@@ -83,6 +83,10 @@ ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
                                                                 EGLint attribute,
                                                                 EGLAttrib *value);
 
+// EGL_ANGLE_metal_command_buffer_scheduled_waiter
+ANGLE_EXPORT void *EGLAPIENTRY EGL_GetMetalCommandBufferScheduledWaiterANGLE(EGLDisplay dpy,
+                                                                             EGLContext ctx);
+
 // EGL_ANGLE_metal_shared_event_sync
 ANGLE_EXPORT void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync);
 

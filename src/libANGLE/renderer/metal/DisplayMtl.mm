@@ -341,6 +341,16 @@ egl::Error DisplayMtl::waitUntilWorkScheduled()
     return egl::NoError();
 }
 
+egl::Error DisplayMtl::getMetalCommandBufferScheduledWaiter(gl::Context *context, void **outWaiter)
+{
+    auto contextMtl = GetImplAs<ContextMtl>(context);
+    if (contextMtl->getCommandBufferScheduledWaiter(outWaiter) != angle::Result::Continue)
+    {
+        return egl::Error(EGL_CONTEXT_LOST);
+    }
+    return egl::NoError();
+}
+
 SurfaceImpl *DisplayMtl::createWindowSurface(const egl::SurfaceState &state,
                                              EGLNativeWindowType window,
                                              const egl::AttributeMap &attribs)
@@ -471,6 +481,9 @@ void DisplayMtl::generateExtensions(egl::DisplayExtensions *outExtensions) const
     outExtensions->displaySemaphoreShareGroup = true;
     outExtensions->mtlTextureClientBuffer     = true;
     outExtensions->waitUntilWorkScheduled     = true;
+
+    // EGL_ANGLE_metal_command_buffer_scheduler_waiter
+    outExtensions->metalCommandBufferScheduledWaiter = true;
 
     if (mFeatures.hasEvents.enabled)
     {

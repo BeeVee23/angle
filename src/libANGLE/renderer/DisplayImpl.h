@@ -117,6 +117,8 @@ class DisplayImpl : public EGLImplFactory, public angle::Subject
 
     virtual egl::Error waitUntilWorkScheduled();
 
+    virtual egl::Error getMetalCommandBufferScheduledWaiter(gl::Context *context, void **outWaiter);
+
     virtual void lockVulkanQueue() { UNREACHABLE(); }
     virtual void unlockVulkanQueue() { UNREACHABLE(); }
 

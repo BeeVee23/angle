@@ -79,6 +79,11 @@ egl::Error DisplayImpl::waitUntilWorkScheduled()
     return egl::NoError();
 }
 
+egl::Error DisplayImpl::getMetalCommandBufferScheduledWaiter(gl::Context *context, void **outWaiter)
+{
+    return egl::NoError();
+}
+
 egl::Error DisplayImpl::validateClientBuffer(const egl::Config *configuration,
                                              EGLenum buftype,
                                              EGLClientBuffer clientBuffer,

@@ -1881,6 +1881,25 @@ angle::Result ContextMtl::finishCommandBuffer()
     return checkCommandBufferError();
 }
 
+angle::Result ContextMtl::getCommandBufferScheduledWaiter(void **outWaiter)
+{
+    id<MTLCommandBuffer> commandBuffer = mCmdBuffer.get();
+    if (commandBuffer)
+    {
+        flushCommandBuffer(mtl::NoWait);
+        ANGLE_TRY(checkCommandBufferError());
+    }
+    void (^block)() = ^{
+      // Do nothing if no work has been issued yet.
+      if (commandBuffer)
+      {
+          [commandBuffer waitUntilScheduled];
+      }
+    };
+    *outWaiter = Block_copy(block);
+    return angle::Result::Continue;
+}
+
 bool ContextMtl::hasStartedRenderPass(const mtl::RenderPassDesc &desc)
 {
     return mRenderEncoder.valid() &&

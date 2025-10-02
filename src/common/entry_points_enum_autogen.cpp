@@ -352,6 +352,8 @@ const char *GetEntryPointName(EntryPoint ep)
             return "eglGetFrameTimestampSupportedANDROID";
         case EntryPoint::EGLGetFrameTimestampsANDROID:
             return "eglGetFrameTimestampsANDROID";
+        case EntryPoint::EGLGetMetalCommandBufferScheduledWaiterANGLE:
+            return "eglGetMetalCommandBufferScheduledWaiterANGLE";
         case EntryPoint::EGLGetMscRateANGLE:
             return "eglGetMscRateANGLE";
         case EntryPoint::EGLGetNativeClientBufferANDROID:

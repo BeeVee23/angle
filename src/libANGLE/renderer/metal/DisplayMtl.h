@@ -65,6 +65,9 @@ class DisplayMtl : public DisplayImpl
 
     egl::Error waitUntilWorkScheduled() override;
 
+    egl::Error getMetalCommandBufferScheduledWaiter(gl::Context *context,
+                                                    void **outWaiter) override;
+
     SurfaceImpl *createWindowSurface(const egl::SurfaceState &state,
                                      EGLNativeWindowType window,
                                      const egl::AttributeMap &attribs) override;
