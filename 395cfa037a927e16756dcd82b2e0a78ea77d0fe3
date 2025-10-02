@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "807391ae_7a6b1889",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-02T17:48:52Z",
+      "side": 1,
+      "message": "Nothing good, but that\u0027s not a bug in this CL. The existing code (deleted in https://chromium-review.googlesource.com/c/angle/angle/+/7003832/3/src/compiler/translator/ValidateClipCullDistance.cpp) also didn\u0027t handle it (it cast to 8-bit, which lost more information).",
+      "parentUuid": "0fdae620_c227b07c",
+      "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b1d8d02_bdc802a0",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-02T09:24:07Z",
       "side": 1,
       "message": "Please name them `used*Distances` because `enabledClipDistances` is a frontend state.",
+      "range": {
+        "startLine": 8195,
+        "startChar": 0,
+        "endLine": 8196,
+        "endChar": 81
+      },
+      "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8518872_dc57240a",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8196,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-02T17:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1d8d02_bdc802a0",
       "range": {
         "startLine": 8195,
         "startChar": 0,
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fe95db_551f2da0",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-02T17:48:52Z",
+      "side": 1,
+      "message": "Thanks, fixed.\n\n\u003e Please also make sure that sizes are checked against their individual limits\n\nAlso done, looks like this was missing from the existing pass too (which I had copied here).",
+      "parentUuid": "8d22a163_0e541279",
+      "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a445399_548fceca",
@@ -89,6 +149,30 @@
       "writtenOn": "2025-10-02T08:01:49Z",
       "side": 1,
       "message": "Maybe switch to `uint8_t` and `int8_t` for better struct alignment. `TSourceLoc` is `4 * int32_t`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0cb502e_19501e99",
+        "filename": "src/compiler/translator/ParseContext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-02T17:48:52Z",
+      "side": 1,
+      "message": "Nack, that\u0027ll lead to bunch of casts, and besides the values are not validated yet so they could be too large.",
+      "parentUuid": "2a445399_548fceca",
       "range": {
         "startLine": 31,
         "startChar": 0,
