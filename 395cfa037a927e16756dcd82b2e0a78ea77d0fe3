@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fdae620_c227b07c",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-10-02T08:15:55Z",
+      "side": 1,
+      "message": "What if a shader says `gl_ClipDistance[2147483648u]`?",
+      "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c35f3a_7d79adb7",
         "filename": "src/compiler/translator/ParseContext.cpp",
         "patchSetId": 2
@@ -14,6 +31,24 @@
       "writtenOn": "2025-10-02T08:01:49Z",
       "side": 1,
       "message": "This condition doesn\u0027t work properly on platforms that do not support cull distances because the combined limit is zero in such a case (by the spec). \n\nPlease also make sure that sizes are checked against their individual limits because they could be 8 each but the combined limit could be 16.",
+      "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d22a163_0e541279",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8208,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-10-02T08:15:55Z",
+      "side": 1,
+      "message": "In practice, the limits are\n- max clip distances: 8\n- max cull distances: 0 or 8\n- max combined: 0, 8, or 16",
+      "parentUuid": "55c35f3a_7d79adb7",
       "revId": "395cfa037a927e16756dcd82b2e0a78ea77d0fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
