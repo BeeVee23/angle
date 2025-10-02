@@ -613,6 +613,9 @@ struct DisplayExtensions
     // EGL_ANGLE_wait_until_work_scheduled
     bool waitUntilWorkScheduled = false;
 
+    // EGL_ANGLE_metal_command_buffer_scheduled_waiter
+    bool metalCommandBufferScheduledWaiter = false;
+
     // EGL_ANGLE_image_d3d11_texture
     bool imageD3D11Texture = false;
 

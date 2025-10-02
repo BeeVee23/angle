@@ -521,6 +521,13 @@ EGLBoolean EGLAPIENTRY eglQueryDisplayAttribANGLE(EGLDisplay dpy,
     return EGL_QueryDisplayAttribANGLE(dpy, attribute, value);
 }
 
+// EGL_ANGLE_metal_command_buffer_scheduled_waiter
+void *EGLAPIENTRY eglGetMetalCommandBufferScheduledWaiterANGLE(EGLDisplay dpy, EGLContext ctx)
+{
+    EnsureEGLLoaded();
+    return EGL_GetMetalCommandBufferScheduledWaiterANGLE(dpy, ctx);
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY eglCopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {

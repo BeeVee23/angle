@@ -326,6 +326,14 @@ CallCapture ParseCallCapture(const Token &nameToken,
                 paramTokens, strings);
         return CallCapture(EntryPoint::EGLGetFrameTimestampsANDROID, std::move(params));
     }
+    if (strcmp(nameToken, "eglGetMetalCommandBufferScheduledWaiterANGLE") == 0)
+    {
+        ParamBuffer params = ParseParameters<
+            std::remove_pointer<PFNEGLGETMETALCOMMANDBUFFERSCHEDULEDWAITERANGLEPROC>::type>(
+            paramTokens, strings);
+        return CallCapture(EntryPoint::EGLGetMetalCommandBufferScheduledWaiterANGLE,
+                           std::move(params));
+    }
     if (strcmp(nameToken, "eglGetMscRateANGLE") == 0)
     {
         ParamBuffer params = ParseParameters<std::remove_pointer<PFNEGLGETMSCRATEANGLEPROC>::type>(

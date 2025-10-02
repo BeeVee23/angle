@@ -2657,6 +2657,11 @@ Error Display::waitUntilWorkScheduled()
     return NoError();
 }
 
+Error Display::getMetalCommandBufferScheduledWaiter(gl::Context *context, void **outWaiter)
+{
+    return mImplementation->getMetalCommandBufferScheduledWaiter(context, outWaiter);
+}
+
 void Display::lockVulkanQueue()
 {
     return mImplementation->lockVulkanQueue();

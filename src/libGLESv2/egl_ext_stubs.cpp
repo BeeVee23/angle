@@ -917,6 +917,22 @@ void WaitUntilWorkScheduledANGLE(Thread *thread, Display *display)
     thread->setSuccess();
 }
 
+void *GetMetalCommandBufferScheduledWaiterANGLE(Thread *thread,
+                                                Display *display,
+                                                gl::ContextID contextID)
+{
+    gl::Context *context = display->getContext(contextID);
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, display->prepareForCall(),
+                                          "eglGetMetalCommandBufferScheduledWaiterANGLE",
+                                          GetDisplayIfValid(display), nullptr);
+    void *waiter = nullptr;
+    ANGLE_EGL_TRY_RETURN(thread, display->getMetalCommandBufferScheduledWaiter(context, &waiter),
+                         "eglGetMetalCommandBufferScheduledWaiterANGLE", GetDisplayIfValid(display),
+                         nullptr);
+    thread->setSuccess();
+    return waiter;
+}
+
 EGLBoolean QueryDisplayAttribANGLE(Thread *thread,
                                    Display *display,
                                    EGLint attribute,

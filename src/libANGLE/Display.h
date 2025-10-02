@@ -296,6 +296,8 @@ class Display final : public LabeledObject,
 
     egl::Error waitUntilWorkScheduled();
 
+    Error getMetalCommandBufferScheduledWaiter(gl::Context *context, void **outWaiter);
+
     angle::SimpleMutex &getDisplayGlobalMutex() { return mDisplayGlobalMutex; }
     angle::SimpleMutex &getProgramCacheMutex() { return mProgramCacheMutex; }
 

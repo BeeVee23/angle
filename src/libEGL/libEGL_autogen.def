@@ -99,6 +99,9 @@ EXPORTS
     eglQueryDisplayAttribANGLE
     eglQueryStringiANGLE
 
+    ; EGL_ANGLE_metal_command_buffer_scheduled_waiter
+    eglGetMetalCommandBufferScheduledWaiterANGLE
+
     ; EGL_ANGLE_metal_shared_event_sync
     eglCopyMetalSharedEventANGLE
 
