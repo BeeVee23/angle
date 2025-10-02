@@ -8,6 +8,7 @@
 #include "common/log_utils.h"
 #include "compiler/translator/BaseTypes.h"
 #include "compiler/translator/ImmutableString.h"
+#include "compiler/translator/ImmutableStringBuilder.h"
 #include "compiler/translator/util.h"
 #include "compiler/translator/wgsl/Utils.h"
 
@@ -39,81 +40,81 @@ void EmitConstructorList(TInfoSinkBase &sink, const TType &type, ImmutableString
     }
     sink << ")";
 }
+
+ImmutableString ConcatBuiltinTypeName(const char *prefix, const TType &type)
+{
+    return BuildConcatenatedImmutableString(prefix, '_', type.getBuiltInTypeNameString());
+}
 }  // namespace
 
 WGSLWrapperFunction WGSLProgramPrelude::preIncrement(const TType &incrementedType)
 {
+    ASSERT(incrementedType.getBasicType() == EbtInt || incrementedType.getBasicType() == EbtUInt ||
+           incrementedType.getBasicType() == EbtFloat);
+
     mPreIncrementedTypes.insert(incrementedType);
-    switch (incrementedType.getQualifier())
+    switch (GetWgslAddressSpaceForPointer(incrementedType))
     {
-        case EvqTemporary:
-        // NOTE: As of Sept 2025, parameters are immutable in WGSL (and are handled by an AST pass
-        // that copies parameters to temporaries). Include these here in case parameters become
-        // mutable in the future.
-        case EvqParamIn:
-        case EvqParamOut:
-        case EvqParamInOut:
-            return {ImmutableString("preIncFunc(&"), kEndParanthesis};
-        default:
+        case WgslPointerAddressSpace::Function:
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("preIncFunc", incrementedType), "(&"),
+                    kEndParanthesis};
+        case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {ImmutableString("preIncPriv(&"), kEndParanthesis};
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("preIncPriv", incrementedType), "(&"),
+                    kEndParanthesis};
     }
 }
 
 WGSLWrapperFunction WGSLProgramPrelude::preDecrement(const TType &decrementedType)
 {
     mPreDecrementedTypes.insert(decrementedType);
-    switch (decrementedType.getQualifier())
+    switch (GetWgslAddressSpaceForPointer(decrementedType))
     {
-        case EvqTemporary:
-        // NOTE: As of Sept 2025, parameters are immutable in WGSL (and are handled by an AST pass
-        // that copies parameters to temporaries). Include these here in case parameters become
-        // mutable in the future.
-        case EvqParamIn:
-        case EvqParamOut:
-        case EvqParamInOut:
-            return {ImmutableString("preDecFunc(&"), kEndParanthesis};
-        default:
+        case WgslPointerAddressSpace::Function:
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("preDecFunc", decrementedType), "(&"),
+                    kEndParanthesis};
+        case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {ImmutableString("preDecPriv(&"), kEndParanthesis};
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("preDecPriv", decrementedType), "(&"),
+                    kEndParanthesis};
     }
 }
 
 WGSLWrapperFunction WGSLProgramPrelude::postIncrement(const TType &incrementedType)
 {
     mPostIncrementedTypes.insert(incrementedType);
-    switch (incrementedType.getQualifier())
+    switch (GetWgslAddressSpaceForPointer(incrementedType))
     {
-        case EvqTemporary:
-        // NOTE: As of Sept 2025, parameters are immutable in WGSL (and are handled by an AST pass
-        // that copies parameters to temporaries). Include these here in case parameters become
-        // mutable in the future.
-        case EvqParamIn:
-        case EvqParamOut:
-        case EvqParamInOut:
-            return {ImmutableString("postIncFunc(&"), kEndParanthesis};
-        default:
+        case WgslPointerAddressSpace::Function:
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("postIncFunc", incrementedType), "(&"),
+                    kEndParanthesis};
+        case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {ImmutableString("postIncPriv(&"), kEndParanthesis};
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("postIncPriv", incrementedType), "(&"),
+                    kEndParanthesis};
     }
 }
 
 WGSLWrapperFunction WGSLProgramPrelude::postDecrement(const TType &decrementedType)
 {
     mPostDecrementedTypes.insert(decrementedType);
-    switch (decrementedType.getQualifier())
+    switch (GetWgslAddressSpaceForPointer(decrementedType))
     {
-        case EvqTemporary:
-        // NOTE: As of Sept 2025, parameters are immutable in WGSL (and are handled by an AST pass
-        // that copies parameters to temporaries). Include these here in case parameters become
-        // mutable in the future.
-        case EvqParamIn:
-        case EvqParamOut:
-        case EvqParamInOut:
-            return {ImmutableString("postDecFunc(&"), kEndParanthesis};
-        default:
+        case WgslPointerAddressSpace::Function:
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("postDecFunc", decrementedType), "(&"),
+                    kEndParanthesis};
+        case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {ImmutableString("postDecPriv(&"), kEndParanthesis};
+            return {BuildConcatenatedImmutableString(
+                        ConcatBuiltinTypeName("postDecPriv", decrementedType), "(&"),
+                    kEndParanthesis};
     }
 }
 
@@ -140,9 +141,9 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
         genPreIncOrDec(ImmutableString("private"), type, ImmutableString("+="),
-                       ImmutableString("preIncPriv"));
+                       ConcatBuiltinTypeName("preIncPriv", type));
         genPreIncOrDec(ImmutableString("function"), type, ImmutableString("+="),
-                       ImmutableString("preIncFunc"));
+                       ConcatBuiltinTypeName("preIncFunc", type));
     }
     for (const TType &type : mPreDecrementedTypes)
     {
@@ -152,9 +153,9 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
         genPreIncOrDec(ImmutableString("private"), type, ImmutableString("-="),
-                       ImmutableString("preDecPriv"));
+                       ConcatBuiltinTypeName("preDecPriv", type));
         genPreIncOrDec(ImmutableString("function"), type, ImmutableString("-="),
-                       ImmutableString("preDecFunc"));
+                       ConcatBuiltinTypeName("preDecFunc", type));
     }
 
     auto genPostIncOrDec = [&](ImmutableString addressSpace, const TType &type, ImmutableString op,
@@ -178,9 +179,9 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
         genPostIncOrDec(ImmutableString("private"), type, ImmutableString("+="),
-                        ImmutableString("postIncPriv"));
+                        ConcatBuiltinTypeName("postIncPriv", type));
         genPostIncOrDec(ImmutableString("function"), type, ImmutableString("+="),
-                        ImmutableString("postIncFunc"));
+                        ConcatBuiltinTypeName("postIncFunc", type));
     }
     for (const TType &type : mPostDecrementedTypes)
     {
@@ -189,9 +190,9 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
         genPostIncOrDec(ImmutableString("private"), type, ImmutableString("-="),
-                        ImmutableString("postDecPriv"));
+                        ConcatBuiltinTypeName("postDecPriv", type));
         genPostIncOrDec(ImmutableString("function"), type, ImmutableString("-="),
-                        ImmutableString("postDecFunc"));
+                        ConcatBuiltinTypeName("postDecFunc", type));
     }
 }
 
