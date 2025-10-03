@@ -2127,6 +2127,22 @@
                 "- GL_EXT_fragment_shading_rate_attachment"
             ],
             "issue": "https://anglebug.com/397255625"
+    	  },
+	      {
+            "name": "supports_tile_memory_heap",
+            "category": "Features",
+            "description": [
+                "VkDevice supports VK_QCOM_tile_memory_heap extension."
+            ],
+            "issue": "https://issuetracker.google.com/447633563"
+        },
+	      {
+            "name": "simulate_tile_memory_for_testing",
+            "category": "Features",
+            "description": [
+                "Simulate VK_QCOM_tile_memory_heap for images on other GPUs for testing purpose."
+            ],
+            "issue": "https://issuetracker.google.com/447633563"
         }
     ]
 }
