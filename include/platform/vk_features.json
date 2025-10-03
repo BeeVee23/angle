@@ -2108,6 +2108,22 @@
                 "Make sure the pSizes pointer to BindVertexBuffers2 is provided"
             ],
             "issue": "https://anglebug.com/448047351"
+    	  },
+	      {
+            "name": "supports_tile_memory_heap",
+            "category": "Features",
+            "description": [
+                "VkDevice supports VK_QCOM_tile_memory_heap extension."
+            ],
+            "issue": "http://b/447633563"
+        },
+	      {
+            "name": "force_aggresive_tile_memory_use_for_testing",
+            "category": "Features",
+            "description": [
+                "Aggressively use VK_QCOM_tile_memory_heap for images and simulate it on other GPUs for testing purpose."
+            ],
+            "issue": "http://b/447633563"
         }
     ]
 }
