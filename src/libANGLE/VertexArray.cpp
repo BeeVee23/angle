@@ -479,8 +479,13 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
 
     Buffer *oldBuffer = mVertexArrayBuffers[bindingIndex].get();
 
+    GLint64 bufferSize = boundBuffer ? boundBuffer->getSize() : 0;
+
     DirtyBindingBits dirtyBindingBits;
-    dirtyBindingBits.set(DIRTY_BINDING_BUFFER, oldBuffer != boundBuffer);
+    // TODO: Limit size bit to robustness
+    dirtyBindingBits.set(DIRTY_BINDING_BUFFER,
+                         oldBuffer != boundBuffer || bufferSize != binding->getBufferSize());
+    WARN() << "BUFFER VALIDATION: " << mBufferAccessValidationEnabled;
     dirtyBindingBits.set(DIRTY_BINDING_STRIDE, static_cast<GLuint>(stride) != binding->getStride());
     dirtyBindingBits.set(DIRTY_BINDING_OFFSET, offset != binding->getOffset());
 
@@ -532,6 +537,7 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
 
     binding->setOffset(offset);
     binding->setStride(stride);
+    binding->setBufferSize(bufferSize);
 
     if (mBufferAccessValidationEnabled)
     {

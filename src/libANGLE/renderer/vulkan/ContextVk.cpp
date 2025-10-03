@@ -2742,6 +2742,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
 
         // bindVertexBuffers2EXT() requires the extension extended dynamic state or shader object.
         ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
+        WARN() << "bufferSize[0]: " << bufferSizes[0] << " | bufferSizes[1]: " << bufferSizes[1];
         mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
                                                      bufferOffsets.data(), bufferSizes.data(),
                                                      strides.data());

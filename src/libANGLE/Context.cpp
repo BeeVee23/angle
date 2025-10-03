@@ -4720,6 +4720,9 @@ void Context::updateCaps()
     mBufferAccessValidationEnabled = (!mSupportedExtensions.robustBufferAccessBehaviorKHR &&
                                       (mState.isWebGL() || mState.hasRobustAccess()));
 
+    WARN() << "ROBUST? " << mState.hasRobustAccess() << " | ValidationEnabled? "
+           << mBufferAccessValidationEnabled;
+
     // Cache this in the VertexArrays. They need to check it in state change notifications.
     // Note: vertex array objects are private to context and so the map doesn't need locking
     for (auto vaoIter : UnsafeResourceMapIter(getPrivateState().getVertexArrayMap()))
