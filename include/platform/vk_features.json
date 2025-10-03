@@ -2084,6 +2084,14 @@
             "description": [
                 "Dump OpenCL-Vulkan CommandBuffer stream to stdout."
             ]
+        },
+        {
+            "name": "supports_tile_memory_heap",
+            "category": "Features",
+            "description": [
+                "VkDevice supports VK_QCOM_tile_memory_heap extension."
+            ],
+            "issue": "http://b/447633563"
         }
     ]
 }
