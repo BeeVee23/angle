@@ -935,7 +935,12 @@ class Renderer : angle::NonCopyable
     VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT mPhysicalDeviceGlobalPriorityQueryFeatures;
     VkPhysicalDeviceExternalMemoryHostPropertiesEXT mExternalMemoryHostProperties;
     VkPhysicalDeviceBufferDeviceAddressFeaturesKHR mBufferDeviceAddressFeatures;
+<<<<<<< HEAD
     VkPhysicalDeviceShaderAtomicInt64Features mShaderAtomicInt64Features;
+=======
+    VkPhysicalDeviceTileMemoryHeapFeaturesQCOM mTileMemoryHeapFeatures;
+    VkPhysicalDeviceTileMemoryHeapPropertiesQCOM mTileMemoryHeapProperties;
+>>>>>>> 6b29c96763 (Vulkan: Enable VK_QCOM_tile_memory_heap)
 
     uint32_t mLegacyDitheringVersion = 0;
 
