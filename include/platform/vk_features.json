@@ -2091,6 +2091,14 @@
             "description": [
                 "VkDevice supports the VK_KHR_shader_atomic_int64 extension "
             ]
+        },
+        {
+            "name": "supports_tile_memory_heap",
+            "category": "Features",
+            "description": [
+                "VkDevice supports VK_QCOM_tile_memory_heap extension."
+            ],
+            "issue": "http://b/447633563"
         }
     ]
 }
