@@ -70,6 +70,30 @@
       },
       "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb35d671_1b1a33a5",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 8348,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T00:30:37Z",
+      "side": 1,
+      "message": "(removed)",
+      "parentUuid": "599e73e3_7a77812c",
+      "range": {
+        "startLine": 8330,
+        "startChar": 0,
+        "endLine": 8348,
+        "endChar": 5
+      },
+      "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
