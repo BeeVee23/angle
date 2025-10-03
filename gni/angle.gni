@@ -35,7 +35,7 @@ declare_args() {
 
   # Whether the ANGLE translator should be built with IR instead
   # THIS IS CURRENTLY EXPERIMENTAL.
-  angle_ir = false
+  angle_ir = true
 }
 
 declare_args() {
