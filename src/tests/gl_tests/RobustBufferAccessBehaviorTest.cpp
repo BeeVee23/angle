@@ -300,6 +300,8 @@ void main()
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+// TODO: Test similar to dEQP-GLES3.functional.buffer.write.recreate_store.different_size
+
 // Covers drawing with a very large vertex range which overflows GLsizei. http://crbug.com/842028
 TEST_P(RobustBufferAccessBehaviorTest, VeryLargeVertexCountWithDynamicVertexData)
 {

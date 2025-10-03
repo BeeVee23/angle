@@ -40,6 +40,9 @@ class VertexBinding final : angle::NonCopyable
     GLintptr getOffset() const { return mOffset; }
     void setOffset(GLintptr offsetIn) { mOffset = offsetIn; }
 
+    GLint64 getBufferSize() const { return mBufferSize; }
+    void setBufferSize(GLint64 bufferSizeIn) { mBufferSize = bufferSizeIn; }
+
     const AttributesMask &getBoundAttributesMask() const { return mBoundAttributesMask; }
 
     void setBoundAttribute(size_t index) { mBoundAttributesMask.set(index); }
@@ -50,6 +53,7 @@ class VertexBinding final : angle::NonCopyable
     GLuint mStride;
     GLuint mDivisor;
     GLintptr mOffset;
+    GLint64 mBufferSize;
 
     // Mapping from this binding to all of the attributes that are using this binding.
     AttributesMask mBoundAttributesMask;
