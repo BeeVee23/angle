@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb81dc0_67331b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-03T22:03:42Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfe2f69_abbadec1",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-03T22:03:42Z",
+      "side": 1,
+      "message": "Does `numOutIndices \u003d\u003d 0` only occur when `isPrimitiveRestartEnabled()`?",
+      "range": {
+        "startLine": 5084,
+        "startChar": 29,
+        "endLine": 5084,
+        "endChar": 42
+      },
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5c7a27_b304855a",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5114,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-03T22:03:42Z",
+      "side": 1,
+      "message": "Should `unitSize * indexCount` be updated?",
+      "range": {
+        "startLine": 5113,
+        "startChar": 0,
+        "endLine": 5114,
+        "endChar": 70
+      },
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
