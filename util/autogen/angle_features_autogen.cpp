@@ -429,6 +429,7 @@ constexpr PackedEnumMap<Feature, const char *> kFeatureNames = {{
     {Feature::SupportsSwapchainMutableFormat, "supportsSwapchainMutableFormat"},
     {Feature::SupportsSynchronization2, "supportsSynchronization2"},
     {Feature::SupportsTextureCompressionAstcHdr, "supportsTextureCompressionAstcHdr"},
+    {Feature::SupportsTileMemoryHeap, "supportsTileMemoryHeap"},
     {Feature::SupportsTimelineSemaphore, "supportsTimelineSemaphore"},
     {Feature::SupportsTimestampSurfaceAttribute, "supportsTimestampSurfaceAttribute"},
     {Feature::SupportsTransformFeedbackExtension, "supportsTransformFeedbackExtension"},
