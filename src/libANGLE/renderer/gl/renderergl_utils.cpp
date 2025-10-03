@@ -1259,6 +1259,8 @@ void GenerateCaps(const FunctionsGL *functions,
         // Set maxVertexAttribBindings anyway, a number of places assume this value is at least as
         // much as maxVertexAttributes.
         caps->maxVertexAttribBindings = caps->maxVertexAttributes;
+        // TODO: Test
+        FATAL() << "GL_ARB_vertex_attrib_binding NOT SUPPORTED";
     }
 
     if (functions->isAtLeastGL(gl::Version(4, 3)) || functions->isAtLeastGLES(gl::Version(3, 1)) ||

@@ -229,6 +229,15 @@ class CommandBuffer : public WrappedObject<CommandBuffer, VkCommandBuffer>
                                     const VkBuffer *buffers,
                                     const VkDeviceSize *offsets,
                                     const VkDeviceSize *sizes);
+    void bindVertexBuffers2NoSize(uint32_t firstBinding,
+                                  uint32_t bindingCount,
+                                  const VkBuffer *buffers,
+                                  const VkDeviceSize *offsets,
+                                  const VkDeviceSize *strides);
+    void bindVertexBuffers2NoSizeNoStride(uint32_t firstBinding,
+                                          uint32_t bindingCount,
+                                          const VkBuffer *buffers,
+                                          const VkDeviceSize *offsets);
 
     void blitImage(const Image &srcImage,
                    VkImageLayout srcImageLayout,
@@ -1443,6 +1452,23 @@ ANGLE_INLINE void CommandBuffer::bindVertexBuffers2NoStride(uint32_t firstBindin
                                                             const VkDeviceSize *sizes)
 {
     bindVertexBuffers2(firstBinding, bindingCount, buffers, offsets, sizes, nullptr);
+}
+
+ANGLE_INLINE void CommandBuffer::bindVertexBuffers2NoSize(uint32_t firstBinding,
+                                                          uint32_t bindingCount,
+                                                          const VkBuffer *buffers,
+                                                          const VkDeviceSize *offsets,
+                                                          const VkDeviceSize *strides)
+{
+    bindVertexBuffers2(firstBinding, bindingCount, buffers, offsets, nullptr, strides);
+}
+
+ANGLE_INLINE void CommandBuffer::bindVertexBuffers2NoSizeNoStride(uint32_t firstBinding,
+                                                                  uint32_t bindingCount,
+                                                                  const VkBuffer *buffers,
+                                                                  const VkDeviceSize *offsets)
+{
+    bindVertexBuffers2(firstBinding, bindingCount, buffers, offsets, nullptr, nullptr);
 }
 
 ANGLE_INLINE void CommandBuffer::beginTransformFeedback(uint32_t firstCounterBuffer,
