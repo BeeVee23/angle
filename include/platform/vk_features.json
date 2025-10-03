@@ -2077,6 +2077,14 @@
                 "Enable support for GL_ANGLE_shader_pixel_local_storage extension"
             ],
             "issue": "https://anglebug.com/40096838"
+        },
+        {
+            "name": "provide_sizes_for_bound_vertex_buffers",
+            "category": "Features",
+            "description": [
+                "Provide the pSizes pointer to BindVertexBuffers2"
+            ],
+            "issue": "https://anglebug.com/448047351"
         }
     ]
 }
