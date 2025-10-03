@@ -1403,6 +1403,7 @@ void SerializeVertexArray(JsonSerializer *json, gl::VertexArray *vertexArray)
                                   vertexArray->getBufferBindingPointers());
     json->addScalar("BufferAccessValidationEnabled",
                     vertexArray->isBufferAccessValidationEnabled());
+    json->addScalar("RobustBufferAccessEnabled", vertexArray->isRobustBufferAccessEnabled());
 }
 
 }  // namespace
