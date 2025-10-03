@@ -46,6 +46,30 @@
       },
       "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599e73e3_7a77812c",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 8348,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T00:29:07Z",
+      "side": 1,
+      "message": "Oh, are you suggesting we delete the two `if`s? You asked for them in https://chromium-review.googlesource.com/c/angle/angle/+/7003832/comment/55c35f3a_7d79adb7/, but I do have to say these conditions weren\u0027t there before this change, so maybe you\u0027re right and something else is already validating this somewhere.",
+      "parentUuid": "6b1a2e53_b0d6ce6c",
+      "range": {
+        "startLine": 8330,
+        "startChar": 0,
+        "endLine": 8348,
+        "endChar": 5
+      },
+      "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
