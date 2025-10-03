@@ -22,6 +22,30 @@
       },
       "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1a2e53_b0d6ce6c",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 8348,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T00:28:15Z",
+      "side": 1,
+      "message": "`getClipDistanceArraySize()` returns this:\n\n```\n        return mClipDistanceInfo.size \u003e 0 ? mClipDistanceInfo.size : mClipDistanceInfo.maxIndex + 1;\n```\n\n`mClipDistanceInfo.size` is only set if gl_ClipDistance is redeclared. So if redeclared, this would be the correct array size. If not redeclared, we\u0027re using max index. So the built-in\u0027s default size doesn\u0027t matter?\n\nThe test passes on Patchset 7 too.",
+      "parentUuid": "1b34d63c_91ce2665",
+      "range": {
+        "startLine": 8330,
+        "startChar": 0,
+        "endLine": 8348,
+        "endChar": 5
+      },
+      "revId": "40c7fecd5872d31758d11216db94b48440ee422f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
