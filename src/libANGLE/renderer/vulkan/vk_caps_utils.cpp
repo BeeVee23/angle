@@ -1400,6 +1400,11 @@ void Renderer::ensureCapsInitialized() const
                                                      : ShFragmentSynchronizationType::NotSupported;
         }
     }
+    // Override support for GL_ANGLE_shader_pixel_local_storage based on feature
+    mNativeExtensions.shaderPixelLocalStorageANGLE &=
+        mFeatures.supportShaderPixelLocalStorageAngle.enabled;
+    mNativeExtensions.shaderPixelLocalStorageCoherentANGLE &=
+        mFeatures.supportShaderPixelLocalStorageAngle.enabled;
 
     // If framebuffer fetch is to be enabled/used, cap maxColorAttachments/maxDrawBuffers to
     // maxPerStageDescriptorInputAttachments.  Note that 4 is the minimum required value for
