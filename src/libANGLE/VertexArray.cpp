@@ -84,7 +84,7 @@ VertexArrayPrivate::VertexArrayPrivate(rx::GLImplFactory *factory,
                                        VertexArrayID id,
                                        size_t maxAttribs,
                                        size_t maxAttribBindings)
-    : mId(id), mState(mId, maxAttribs, maxAttribBindings), mBufferAccessValidationEnabled(false)
+    : mId(id), mState(mId, maxAttribs, maxAttribBindings), mRobustBufferAccessEnabled(false)
 {}
 
 VertexArrayPrivate::~VertexArrayPrivate() {}
@@ -100,7 +100,7 @@ void VertexArrayPrivate::setVertexAttribBinding(size_t attribIndex, GLuint newBi
 
     mState.setAttribBinding(attribIndex, newBindingIndex);
 
-    if (mBufferAccessValidationEnabled)
+    if (mRobustBufferAccessEnabled)
     {
         VertexAttribute &attrib = mState.mVertexAttributes[attribIndex];
         attrib.updateCachedElementLimit(mState.mVertexBindings[newBindingIndex],
@@ -158,7 +158,7 @@ ANGLE_INLINE void VertexArrayPrivate::setDirtyBindingBit(size_t bindingIndex,
 ANGLE_INLINE void VertexArrayPrivate::updateCachedElementLimit(const VertexBinding &binding,
                                                                GLint64 bufferSize)
 {
-    ASSERT(mBufferAccessValidationEnabled);
+    ASSERT(mRobustBufferAccessEnabled);
     for (size_t boundAttribute : binding.getBoundAttributesMask())
     {
         mState.mVertexAttributes[boundAttribute].updateCachedElementLimit(binding, bufferSize);
@@ -244,7 +244,7 @@ void VertexArrayPrivate::setVertexAttribFormat(size_t attribIndex,
         setDirtyAttribBit(attribIndex, DIRTY_ATTRIB_FORMAT);
     }
 
-    if (mBufferAccessValidationEnabled)
+    if (mRobustBufferAccessEnabled)
     {
         attrib.updateCachedElementLimit(mState.mVertexBindings[attrib.bindingIndex],
                                         mCachedBufferSize[attrib.bindingIndex]);
@@ -479,8 +479,20 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
 
     Buffer *oldBuffer = mVertexArrayBuffers[bindingIndex].get();
 
+    GLint64 bufferSize = boundBuffer ? boundBuffer->getSize() : 0;
+
     DirtyBindingBits dirtyBindingBits;
-    dirtyBindingBits.set(DIRTY_BINDING_BUFFER, oldBuffer != boundBuffer);
+    dirtyBindingBits.set(DIRTY_BINDING_BUFFER,
+                         mDirtyBindingBits[bindingIndex].test(DIRTY_BINDING_BUFFER));
+
+    if (!dirtyBindingBits.test(DIRTY_BINDING_BUFFER))
+    {
+        dirtyBindingBits.set(DIRTY_BINDING_BUFFER, oldBuffer != boundBuffer);
+        if (mRobustBufferAccessEnabled && bufferSize != mCachedBufferSize[bindingIndex])
+        {
+            dirtyBindingBits.set(DIRTY_BINDING_BUFFER, true);
+        }
+    }
     dirtyBindingBits.set(DIRTY_BINDING_STRIDE, static_cast<GLuint>(stride) != binding->getStride());
     dirtyBindingBits.set(DIRTY_BINDING_OFFSET, offset != binding->getOffset());
 
@@ -533,9 +545,9 @@ ANGLE_INLINE VertexArray::DirtyBindingBits VertexArray::bindVertexBufferImpl(con
     binding->setOffset(offset);
     binding->setStride(stride);
 
-    if (mBufferAccessValidationEnabled)
+    if (mRobustBufferAccessEnabled)
     {
-        mCachedBufferSize[bindingIndex] = boundBuffer ? boundBuffer->getSize() : 0;
+        mCachedBufferSize[bindingIndex] = bufferSize;
         updateCachedElementLimit(*binding, mCachedBufferSize[bindingIndex]);
     }
 
@@ -702,6 +714,15 @@ bool VertexArray::bufferMaskBitsPointToTheSameBuffer(
     return true;
 }
 
+void VertexArray::setDirtyBufferBitIfSizeChanged(size_t bindingIndex, GLint64 bufferSize)
+{
+    ASSERT(mRobustBufferAccessEnabled);
+    if (mCachedBufferSize[bindingIndex] != bufferSize)
+    {
+        setDirtyBindingBit(bindingIndex, DIRTY_BINDING_BUFFER);
+    }
+}
+
 // This becomes current vertex array on the context
 void VertexArray::onBind(const Context *context)
 {
@@ -731,11 +752,12 @@ void VertexArray::onBind(const Context *context)
         updateCachedMappedArrayBuffersBinding(bindingIndex);
     }
 
-    if (mBufferAccessValidationEnabled)
+    if (mRobustBufferAccessEnabled)
     {
         for (size_t bindingIndex : bufferBindingMask)
         {
             Buffer *bufferGL                = mVertexArrayBuffers[bindingIndex].get();
+            setDirtyBufferBitIfSizeChanged(bindingIndex, bufferGL->getSize());
             mCachedBufferSize[bindingIndex] = bufferGL->getSize();
             updateCachedElementLimit(mState.mVertexBindings[bindingIndex],
                                      mCachedBufferSize[bindingIndex]);
@@ -834,7 +856,7 @@ void VertexArray::onSharedBufferBind(const Context *context,
         updateCachedMappedArrayBuffersBinding(bindingIndex);
     }
 
-    if (mBufferAccessValidationEnabled)
+    if (mRobustBufferAccessEnabled)
     {
         for (size_t bindingIndex : vertexBufferBindingMask)
         {
@@ -878,7 +900,7 @@ void VertexArray::onBufferChanged(const Context *context,
     switch (message)
     {
         case angle::SubjectMessage::SubjectChanged:
-            if (mBufferAccessValidationEnabled)
+            if (mRobustBufferAccessEnabled)
             {
                 VertexArrayBufferBindingMask VertexBufferBindingMask = bufferBindingMask;
                 VertexBufferBindingMask.reset(kElementArrayBufferIndex);
