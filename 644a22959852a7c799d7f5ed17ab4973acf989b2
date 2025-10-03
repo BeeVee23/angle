@@ -46,6 +46,30 @@
       },
       "revId": "644a22959852a7c799d7f5ed17ab4973acf989b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1639e379_39697b0c",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T20:58:19Z",
+      "side": 1,
+      "message": "No, on my machine it was 4. The test had no reason to assume it should be as big as vec4 (16 bytes).",
+      "parentUuid": "e812dd9a_7047a72e",
+      "range": {
+        "startLine": 822,
+        "startChar": 8,
+        "endLine": 822,
+        "endChar": 30
+      },
+      "revId": "644a22959852a7c799d7f5ed17ab4973acf989b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
