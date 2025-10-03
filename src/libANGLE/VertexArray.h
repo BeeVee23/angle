@@ -223,6 +223,7 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     const VertexArrayState &getState() const { return mState; }
 
+    bool isRobustBufferAccessEnabled() const { return mRobustBufferAccessEnabled; }
     bool isBufferAccessValidationEnabled() const { return mBufferAccessValidationEnabled; }
 
     bool hasAnyDirtyBit() const { return mDirtyBits.any(); }
@@ -232,13 +233,19 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     bool hasTransformFeedbackBindingConflict(const Context *context) const;
 
+    void setRobustBufferAccessEnabled(bool enabled)
+    {
+        mRobustBufferAccessEnabled = enabled;
+        if (mRobustBufferAccessEnabled)
+        {
+            mCachedBufferSize.resize(mState.getMaxBindings(), 0);
+            mCachedBufferSizeChanged.resize(mState.getMaxBindings(), false);
+        }
+    }
+
     void setBufferAccessValidationEnabled(bool enabled)
     {
         mBufferAccessValidationEnabled = enabled;
-        if (mBufferAccessValidationEnabled)
-        {
-            mCachedBufferSize.resize(mState.getMaxBindings(), 0);
-        }
     }
 
     size_t getBindingIndexFromAttribIndex(size_t attribIndex) const
@@ -289,11 +296,13 @@ class VertexArrayPrivate : public angle::NonCopyable
     Optional<DirtyBits> mDirtyBitsGuard;
 
     mutable IndexRangeInlineCache mIndexRangeInlineCache;
+    bool mRobustBufferAccessEnabled;
     bool mBufferAccessValidationEnabled;
 
-    // Cached buffer size indexed by bindingIndex, only used when mBufferAccessValidationEnabled is
+    // Cached buffer size indexed by bindingIndex, only used when mRobustBufferAccessEnabled is
     // true.
     std::vector<GLint64> mCachedBufferSize;
+    std::vector<bool> mCachedBufferSizeChanged;
     // Cached XFB property indexed by bindingIndex, only used for webGL
     VertexArrayBufferBindingMask mCachedBufferPropertyTransformFeedbackConflict;
 
@@ -422,6 +431,9 @@ class VertexArray final : public VertexArrayPrivate, public LabeledObject, publi
                                VertexArrayBufferBindingMask bufferBindingMask);
     void updateCachedMappedArrayBuffersBinding(size_t bindingIndex);
     bool bufferMaskBitsPointToTheSameBuffer(VertexArrayBufferBindingMask bufferBindingMask) const;
+
+    // Set the dirty bit for later if the buffer size has changed.
+    void setDirtyBufferBitIfSizeChanged(size_t bindingIndex, GLint64 bufferSize);
 
     VertexArrayBuffers mVertexArrayBuffers;
     rx::VertexArrayImpl *mVertexArray;
