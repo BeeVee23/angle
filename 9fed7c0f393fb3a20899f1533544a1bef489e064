@@ -116,6 +116,24 @@
       "parentUuid": "00169b40_37bc4d76",
       "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0119fdd_3db12bf2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6573,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T17:50:04Z",
+      "side": 1,
+      "message": "Ack, I just saw the bug you filed. Actually I just noticed that our S24 bots are also failing on the same assertion with PLS, so this change is good.\n\nUpon first review, it looked like you just want to disable the extension on your phone because you don\u0027t need it.",
+      "parentUuid": "a8b9e9f4_253d7292",
+      "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
