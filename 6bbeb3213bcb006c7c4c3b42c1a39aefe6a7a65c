@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77442850_6eb0efde",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-03T22:08:43Z",
+      "side": 1,
+      "message": "Ugh... merge error.  Thanks.",
+      "parentUuid": "a0979bfe_b5eca238",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "6bbeb3213bcb006c7c4c3b42c1a39aefe6a7a65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a8eb8a_08016cf0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-03T22:07:12Z",
       "side": 1,
       "message": "Same",
+      "range": {
+        "startLine": 34,
+        "startChar": 30,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "6bbeb3213bcb006c7c4c3b42c1a39aefe6a7a65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6edfad_5b8e6055",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-03T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8eb8a_08016cf0",
       "range": {
         "startLine": 34,
         "startChar": 30,
