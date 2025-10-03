@@ -976,6 +976,16 @@ angle::Result VertexArrayGL::syncDirtyBinding(
             case VertexArray::DIRTY_BINDING_BUFFER:
             case VertexArray::DIRTY_BINDING_STRIDE:
             case VertexArray::DIRTY_BINDING_OFFSET:
+                // TODO: Something is causing failure here?
+                if (GetFunctionsGL(context)->vertexAttribBinding == nullptr)
+                {
+                    WARN() << "vertexAttribBinding is nullptr!";
+                }
+                if (mVertexArrayID == 0)
+                {
+                    WARN() << "Vertex array ID is 0!";
+                }
+
                 ASSERT(supportVertexAttribBinding(context));
                 ANGLE_TRY(updateBindingBuffer(context, bindingIndex));
                 // Clear these bits to avoid repeated processing
