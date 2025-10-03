@@ -429,6 +429,7 @@ enum class Feature
     SupportsSwapchainMutableFormat,
     SupportsSynchronization2,
     SupportsTextureCompressionAstcHdr,
+    SupportsTileMemoryHeap,
     SupportsTimelineSemaphore,
     SupportsTimestampSurfaceAttribute,
     SupportsTransformFeedbackExtension,
