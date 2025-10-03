@@ -2099,6 +2099,14 @@
                 "Make sure the pSizes pointer to BindVertexBuffers2 is provided"
             ],
             "issue": "https://anglebug.com/448047351"
+	},
+	{
+            "name": "supports_tile_memory_heap",
+            "category": "Features",
+            "description": [
+                "VkDevice supports VK_QCOM_tile_memory_heap extension."
+            ],
+            "issue": "http://b/447633563"
         }
     ]
 }
