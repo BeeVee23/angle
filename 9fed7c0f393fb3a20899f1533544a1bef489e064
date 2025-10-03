@@ -152,6 +152,24 @@
       "parentUuid": "c0119fdd_3db12bf2",
       "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0343224c_dd931db3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6573,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T18:47:48Z",
+      "side": 1,
+      "message": "No I meant this comment anglebug.com/386749841#comment45",
+      "parentUuid": "921bd786_708b4ac0",
+      "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
