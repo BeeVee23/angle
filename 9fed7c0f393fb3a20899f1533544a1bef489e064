@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b71126d_8c2e7fee",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-03T15:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6cc1253_f1b14333",
+      "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9d00f0d_d1c9c3a6",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956e69bf_91f07a08",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-03T15:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d00f0d_d1c9c3a6",
+      "range": {
+        "startLine": 1402,
+        "startChar": 0,
+        "endLine": 1407,
+        "endChar": 62
+      },
+      "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00169b40_37bc4d76",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-10-03T14:34:51Z",
       "side": 1,
       "message": "We probably want a different condition. Whether we want ANGLE_pls is not a property of the device, but some other policy. Like when ANGLE is the GLES driver, you don\u0027t want `ANGLE_*` (any ANGLE ext) on any device. At the same time, when ANGLE is a library, you want this on all devices.\n\nHow do you feel about a build flag that opts out of PLS, have a `constexpr bool` similar to `kExposeNonConformantExtensionsAndVersions` based on that, and use that as condition for the feature?",
+      "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b9e9f4_253d7292",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6573,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-03T15:43:42Z",
+      "side": 1,
+      "message": "\u003e when ANGLE is a library, you want this on all devices\n\nnot sure i understand, the issue here is on samsung devices PLS is broken, how does it matter of ANGLE is being built as a lib for chrome or as the GLES driver?",
+      "parentUuid": "00169b40_37bc4d76",
       "revId": "9fed7c0f393fb3a20899f1533544a1bef489e064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
