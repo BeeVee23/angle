@@ -707,7 +707,7 @@ Context::Context(egl::Display *display,
       mCurrentReadSurface(static_cast<egl::Surface *>(EGL_NO_SURFACE)),
       mDisplay(display),
       mWebGLContext(GetWebGLContext(attribs)),
-      mBufferAccessValidationEnabled(false),
+      mRobustBufferAccessEnabled(false),
       mExtensionsEnabled(GetExtensionsEnabled(attribs, mWebGLContext)),
       mMemoryProgramCache(memoryProgramCache),
       mMemoryShaderCache(memoryShaderCache),
@@ -3207,7 +3207,7 @@ VertexArray *Context::checkVertexArrayAllocation(VertexArrayID vertexArrayHandle
         vertexArray = new VertexArray(mImplementation.get(), vertexArrayHandle,
                                       mState.getCaps().maxVertexAttributes,
                                       mState.getCaps().maxVertexAttribBindings);
-        vertexArray->setBufferAccessValidationEnabled(mBufferAccessValidationEnabled);
+        vertexArray->setRobustBufferAccessEnabled(mRobustBufferAccessEnabled);
 
         getMutablePrivateState()->setVertexArray(vertexArrayHandle, vertexArray);
     }
@@ -4715,17 +4715,17 @@ void Context::updateCaps()
         mTilingDirtyObjects.set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS);
     }
 
-    // We need to validate buffer bounds if we are in a WebGL or robust access context and the
-    // back-end does not support robust buffer access behaviour.
-    mBufferAccessValidationEnabled = (!mSupportedExtensions.robustBufferAccessBehaviorKHR &&
-                                      (mState.isWebGL() || mState.hasRobustAccess()));
+    // We need to validate buffer bounds if we are in a WebGL or robust access context or the
+    // back-end supports robust buffer access behaviour.
+    mRobustBufferAccessEnabled = mSupportedExtensions.robustBufferAccessBehaviorKHR ||
+                                 mState.isWebGL() || mState.hasRobustAccess();
 
     // Cache this in the VertexArrays. They need to check it in state change notifications.
     // Note: vertex array objects are private to context and so the map doesn't need locking
     for (auto vaoIter : UnsafeResourceMapIter(getPrivateState().getVertexArrayMap()))
     {
         VertexArray *vao = vaoIter.second;
-        vao->setBufferAccessValidationEnabled(mBufferAccessValidationEnabled);
+        vao->setRobustBufferAccessEnabled(mRobustBufferAccessEnabled);
     }
 
     // Reinitialize state cache after extension changes.
@@ -9939,7 +9939,7 @@ bool Context::hasAnyActiveClientAttrib() const
 
 GLint64 Context::getNonInstancedVertexElementLimit() const
 {
-    ASSERT(mBufferAccessValidationEnabled);
+    ASSERT(mRobustBufferAccessEnabled);
     if (!mPrivateStateCache.isCachedVertexElementLimitValid())
     {
         mStateCache.updateVertexElementLimits(this);
@@ -9950,7 +9950,7 @@ GLint64 Context::getNonInstancedVertexElementLimit() const
 
 GLint64 Context::getInstancedVertexElementLimit() const
 {
-    ASSERT(mBufferAccessValidationEnabled);
+    ASSERT(mRobustBufferAccessEnabled);
     if (!mPrivateStateCache.isCachedVertexElementLimitValid())
     {
         mStateCache.updateVertexElementLimits(this);
@@ -10216,7 +10216,7 @@ StateCache::~StateCache() = default;
 
 ANGLE_INLINE void StateCache::updateVertexElementLimits(const Context *context)
 {
-    if (context->isBufferAccessValidationEnabled())
+    if (context->isRobustBufferAccessEnabled())
     {
         updateVertexElementLimitsImpl(context);
     }
@@ -10263,7 +10263,7 @@ void StateCache::updateActiveAttribsMask(const Context *context)
 
 void StateCache::updateVertexElementLimitsImpl(const Context *context)
 {
-    ASSERT(context->isBufferAccessValidationEnabled());
+    ASSERT(context->isRobustBufferAccessEnabled());
 
     const VertexArray *vao = context->getState().getVertexArray();
 

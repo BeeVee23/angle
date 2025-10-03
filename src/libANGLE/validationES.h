@@ -858,7 +858,7 @@ ANGLE_INLINE bool ValidateDrawArraysAttribs(const Context *context,
                                             GLint first,
                                             GLsizei count)
 {
-    if (!context->isBufferAccessValidationEnabled())
+    if (!context->isRobustBufferAccessEnabled())
     {
         return true;
     }
@@ -884,7 +884,7 @@ ANGLE_INLINE bool ValidateDrawInstancedAttribs(const Context *context,
                                                GLint primcount,
                                                GLuint baseinstance)
 {
-    if (ANGLE_LIKELY(!context->isBufferAccessValidationEnabled()))
+    if (ANGLE_LIKELY(!context->isRobustBufferAccessEnabled()))
     {
         return true;
     }
@@ -1104,7 +1104,7 @@ ANGLE_INLINE bool ValidateDrawElementsCommon(const Context *context,
         }
     }
 
-    if (ANGLE_UNLIKELY(context->isBufferAccessValidationEnabled()) && ANGLE_UNLIKELY(primcount > 0))
+    if (ANGLE_UNLIKELY(context->isRobustBufferAccessEnabled()) && ANGLE_UNLIKELY(primcount > 0))
     {
         // Use the parameter buffer to retrieve and cache the index range.
         // TODO: this calculation should take basevertex into account for

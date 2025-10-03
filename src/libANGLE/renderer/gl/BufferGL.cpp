@@ -41,7 +41,7 @@ bool KeepBufferShadowCopy(const gl::Context *context, gl::WebGLBufferType webglT
     // Shadow WebGL index buffers when the driver is unable to provide robust access.
     // WebGL element array buffers cannot be bound to other binding points or written to on the GPU
     // so the shadowed data will never be invalidated.
-    if (context->isWebGL() && context->isBufferAccessValidationEnabled() &&
+    if (context->isWebGL() && context->isRobustBufferAccessEnabled() &&
         webglType == gl::WebGLBufferType::ElementArray)
     {
         return true;

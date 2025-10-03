@@ -866,7 +866,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     void onSamplerUniformChange(size_t textureUnitIndex);
 
-    bool isBufferAccessValidationEnabled() const { return mBufferAccessValidationEnabled; }
+    bool isRobustBufferAccessEnabled() const { return mRobustBufferAccessEnabled; }
 
     const angle::FrontendFeatures &getFrontendFeatures() const;
 
@@ -1099,7 +1099,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     egl::Surface *mCurrentReadSurface;
     egl::Display *mDisplay;
     const bool mWebGLContext;
-    bool mBufferAccessValidationEnabled;
+    bool mRobustBufferAccessEnabled;
     const bool mExtensionsEnabled;
     MemoryProgramCache *mMemoryProgramCache;
     MemoryShaderCache *mMemoryShaderCache;

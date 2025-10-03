@@ -223,7 +223,7 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     const VertexArrayState &getState() const { return mState; }
 
-    bool isBufferAccessValidationEnabled() const { return mBufferAccessValidationEnabled; }
+    bool isRobustBufferAccessEnabled() const { return mRobustBufferAccessEnabled; }
 
     bool hasAnyDirtyBit() const { return mDirtyBits.any(); }
 
@@ -232,10 +232,10 @@ class VertexArrayPrivate : public angle::NonCopyable
 
     bool hasTransformFeedbackBindingConflict(const Context *context) const;
 
-    void setBufferAccessValidationEnabled(bool enabled)
+    void setRobustBufferAccessEnabled(bool enabled)
     {
-        mBufferAccessValidationEnabled = enabled;
-        if (mBufferAccessValidationEnabled)
+        mRobustBufferAccessEnabled = enabled;
+        if (mRobustBufferAccessEnabled)
         {
             mCachedBufferSize.resize(mState.getMaxBindings(), 0);
         }
@@ -289,9 +289,9 @@ class VertexArrayPrivate : public angle::NonCopyable
     Optional<DirtyBits> mDirtyBitsGuard;
 
     mutable IndexRangeInlineCache mIndexRangeInlineCache;
-    bool mBufferAccessValidationEnabled;
+    bool mRobustBufferAccessEnabled;
 
-    // Cached buffer size indexed by bindingIndex, only used when mBufferAccessValidationEnabled is
+    // Cached buffer size indexed by bindingIndex, only used when mRobustBufferAccessEnabled is
     // true.
     std::vector<GLint64> mCachedBufferSize;
     // Cached XFB property indexed by bindingIndex, only used for webGL

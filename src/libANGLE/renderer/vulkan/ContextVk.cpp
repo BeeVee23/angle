@@ -2684,6 +2684,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
             // bindVertexBuffers2EXT() requires extended dynamic state or shader object extension.
             // Since the strides are already set in setVertexInput(), they need not be set here.
             ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
+            // TODO: If not robust, remove pSizes.
             mRenderPassCommandBuffer->bindVertexBuffers2NoStride(
                 0, maxAttrib, bufferHandles.data(), bufferOffsets.data(), bufferSizes.data());
         }
@@ -2742,6 +2743,7 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
 
         // bindVertexBuffers2EXT() requires the extension extended dynamic state or shader object.
         ASSERT(getFeatures().supportsExtendedDynamicState.enabled);
+        // TODO: If not robust, remove pSizes.
         mRenderPassCommandBuffer->bindVertexBuffers2(0, maxAttrib, bufferHandles.data(),
                                                      bufferOffsets.data(), bufferSizes.data(),
                                                      strides.data());
