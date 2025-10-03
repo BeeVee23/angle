@@ -266,6 +266,7 @@ enum class Feature
     PreferSubmitOnAnySamplesPassedQueryEnd,
     PreTransformTextureCubeGradDerivatives,
     PromotePackedFormatsTo8BitPerChannel,
+    ProvideSizesForBoundVertexBuffers,
     ProvokingVertex,
     QueryCounterBitsGeneratesErrors,
     ReadPixelsUsingImplementationColorReadFormatForNorm16,

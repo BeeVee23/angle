@@ -804,7 +804,8 @@ bool VertexArrayGL::supportVertexAttribBinding(const gl::Context *context) const
     ASSERT(functions);
     // Vertex attrib bindings are not supported on the default VAO so if we're syncing to the
     // default VAO due to the feature, disable bindings.
-    return (functions->vertexAttribBinding != nullptr) && mVertexArrayID != 0;
+    // return (functions->vertexAttribBinding != nullptr) && mVertexArrayID != 0;
+    return (functions->vertexAttribBinding != nullptr);
 }
 
 angle::Result VertexArrayGL::updateAttribFormat(const gl::Context *context, size_t attribIndex)
