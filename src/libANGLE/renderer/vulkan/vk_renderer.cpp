@@ -5958,6 +5958,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, useStencilTestEnableDynamicState,
                             mFeatures.supportsExtendedDynamicState.enabled);
 
+    // Providing vkCmdBindVertexBuffers2() with a pointer to the sizes of the bound buffers.
+    ANGLE_FEATURE_CONDITION(&mFeatures, provideSizesForBoundVertexBuffers,
+                            mEnableValidationLayers &&
+                                mFeatures.supportsExtendedDynamicState.enabled &&
+                                mFeatures.useVertexInputBindingStrideDynamicState.enabled);
+
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsExtendedDynamicState2,
                             mExtendedDynamicState2Features.extendedDynamicState2 == VK_TRUE &&
                                 !isExtendedDynamicStateBuggy);

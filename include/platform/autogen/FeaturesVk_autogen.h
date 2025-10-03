@@ -1580,6 +1580,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo provideSizesForBoundVertexBuffers = {
+        "provideSizesForBoundVertexBuffers",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;
