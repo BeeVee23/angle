@@ -41,6 +41,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "901bf6fc_4bf63891",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-03T23:52:26Z",
+      "side": 1,
+      "message": "Is it possible to flag this to the caller to skip the draw altogether in this case? Not a big deal, the workaround is fine IMO.",
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5c7a27_b304855a",
