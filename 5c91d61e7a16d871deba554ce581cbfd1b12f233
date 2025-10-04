@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86116202_4bfb00a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-10-04T00:26:09Z",
+      "side": 1,
+      "message": "This CL is a follow-on to https://crrev.com/c/7006000 per Alexey\u0027s suggestion. If it works, then https://crrev.com/c/7006000 can be reverted.\n\nCouldn\u0027t test this locally, so sending it to the trybots for testing.",
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
