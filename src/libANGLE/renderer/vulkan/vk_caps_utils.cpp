@@ -1378,17 +1378,27 @@ void Renderer::ensureCapsInitialized() const
         // attachments.
         mNativeExtensions.shaderPixelLocalStorageANGLE = true;
 
-        if (!mIsColorFramebufferFetchCoherent &&
-            getFeatures().supportsFragmentShaderPixelInterlock.enabled)
+        if (!mIsColorFramebufferFetchCoherent ||
+            !getFeatures().supportsShaderFramebufferFetch.enabled)
         {
-            // Use shader images with VK_EXT_fragment_shader_interlock, instead of input
-            // attachments, if they're our only option to be coherent.
-            mNativeExtensions.shaderPixelLocalStorageCoherentANGLE = true;
             mNativePLSOptions.type = ShPixelLocalStorageType::ImageLoadStore;
-            // GL_ARB_fragment_shader_interlock compiles to SPV_EXT_fragment_shader_interlock.
-            mNativePLSOptions.fragmentSyncType =
-                ShFragmentSynchronizationType::FragmentShaderInterlock_ARB_GL;
             mNativePLSOptions.supportsNativeRGBA8ImageFormats = true;
+
+            if (getFeatures().supportsFragmentShaderPixelInterlock.enabled)
+            {
+                // Use shader images with VK_EXT_fragment_shader_interlock, instead of input
+                // attachments, if they're our only option to be coherent.
+                mNativeExtensions.shaderPixelLocalStorageCoherentANGLE = true;
+                // GL_ARB_fragment_shader_interlock compiles to SPV_EXT_fragment_shader_interlock.
+                mNativePLSOptions.fragmentSyncType =
+                    ShFragmentSynchronizationType::FragmentShaderInterlock_ARB_GL;
+            }
+            else
+            {
+                // If fragment shader pixel interlock isn't supported, then only non-coherent PLS is
+                // supported.
+                mNativePLSOptions.fragmentSyncType = ShFragmentSynchronizationType::NotSupported;
+            }
         }
         else
         {
