@@ -34,6 +34,24 @@
       "parentUuid": "86116202_4bfb00a3",
       "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996ad9aa_45f54911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-05T21:40:27Z",
+      "side": 1,
+      "message": "Mohan, we do have S24\u0027s in CI: https://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s24-test\n\nThe PLS assertion actually did fire there, but I think each team expected the other team would be monitoring the bot and no one did, lol\n\nAs for disabling or enabling the extension, like I mentioned in the other CL, your preference here is not tied to hardware but policy (I accepted the other CL because the impl was broken, but that\u0027s getting fixed). I believe Android already allowlists GL extensions, so ANGLE exposing this extension or not does not affect your products at all anyway.\n\nIn another situation (webgl), the policy surrounding PLS is to actually enable it _everywhere_, which if you\u0027ve noticed is why ANGLE has so many fallbacks for it, and that includes Samsung hardware. Just letting you know this so when we revert that CL it doesn\u0027t look like we\u0027re trying to set policy for your products :)",
+      "parentUuid": "ab3660a5_a50f7a43",
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
