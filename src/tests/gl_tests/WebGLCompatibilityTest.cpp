@@ -6962,6 +6962,39 @@ TEST_P(WebGL2CompatibilityTest, PrimitiveRestartIndexAfterToggleIsError)
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
 }
 
+// LAO
+TEST_P(WebGL2CompatibilityTest, DynamicBufferCrash)
+{
+    constexpr char kVS[] = R"(
+attribute vec4 position;
+attribute vec2 texCoord;
+varying vec2 v_texCoord;
+void main(void) {
+  v_texCoord = texCoord;
+})";
+
+    constexpr char kFS[] = R"(precision mediump float;
+varying vec2 v_texCoord;
+uniform vec4 colorMult;
+uniform sampler2D colorMap;
+void main(void) {
+  gl_FragColor = texture2D(colorMap, v_texCoord) * colorMult;
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glLinkProgram(program);
+    ASSERT_TRUE(CheckLinkStatusAndReturnProgram(program, true));
+    glUseProgram(program);
+
+    GLBuffer buffer;
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, 0);
+    glVertexAttribDivisor(0, 65537);
+    glDrawArraysInstanced(GL_TRIANGLE_FAN, 0x4141, 65, 536870912);
+    // Either no error or invalid operation is okay.
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(WebGLCompatibilityTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(WebGL2CompatibilityTest);
