@@ -70,6 +70,24 @@
       "parentUuid": "996ad9aa_45f54911",
       "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a93598ab_dcb9e8f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-06T17:23:20Z",
+      "side": 1,
+      "message": "Sure. FWIW, we\u0027d be _removing_ special handling of vendors by the revert. Basically, the ideal is that we conform to Vulkan, and it doesn\u0027t matter who the vendor is. That\u0027s not setting a policy for vendors.\n\nLike I said before, it\u0027s perfectly fine to have a knob where you can set this policy downstream (like a build flag).",
+      "parentUuid": "ccadcab1_bbcde15a",
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
