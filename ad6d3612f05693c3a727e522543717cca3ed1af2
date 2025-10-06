@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f666a9_78e17dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-06T17:18:05Z",
+      "side": 1,
+      "message": "Cody, PTAL.",
+      "revId": "ad6d3612f05693c3a727e522543717cca3ed1af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102bdb2d_4c236ff9",
+        "filename": "infra/specs/angle.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 9179,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-06T17:18:05Z",
+      "side": 1,
+      "message": "Noticed that we don\u0027t actually test on this configuration, missing in https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle/trybots.py;l\u003d316;drc\u003d3d348ac39d940c56fd6b949fcc89d82ee5951a3c.\nWell, maybe we don\u0027t need it, we have x86 Win SwiftShader on https://ci.chromium.org/ui/p/angle/builders/luci.angle.ci/win-x86-test.\nAlthough, it doesn\u0027t run traces.",
+      "range": {
+        "startLine": 9179,
+        "startChar": 3,
+        "endLine": 9179,
+        "endChar": 24
+      },
+      "revId": "ad6d3612f05693c3a727e522543717cca3ed1af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
