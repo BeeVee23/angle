@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a2c7e4_822b0336",
+        "filename": "src/libANGLE/CLProgram.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-06T15:23:21Z",
+      "side": 1,
+      "message": "Can you please new static method to RefPointer, `Acquire` or `MakeRefPtr` for this purpose and insert that directly into the vector? Having to explicitly un-ref a smart pointer is a bit dangerous.\n\nex:\n```\ntemplate \u003cclass... Args\u003e\nstatic RefPointer RefPointer::make(Args\u0026\u0026... args)\n{\n    RefPointer\u003cT\u003e ptr;\n    ptr.mObject \u003d new T(std::forward\u003cArgs\u003e(args)...);\n    return ptr;\n}\n```",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 190,
+        "endChar": 32
+      },
+      "revId": "f1dbd84641798f67d477bcf7bdd47bb939bf7737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
