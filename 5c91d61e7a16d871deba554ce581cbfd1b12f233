@@ -52,6 +52,24 @@
       "parentUuid": "ab3660a5_a50f7a43",
       "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccadcab1_bbcde15a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-06T16:06:18Z",
+      "side": 1,
+      "message": "\u003e the policy surrounding PLS is to actually enable it everywhere ... it doesn\u0027t look like we\u0027re trying to set policy for your products\n\nbut you are trying to set policy for vendors. we have a sync on 10/9, could you please hold off on reverting anything so i can get some clarity on this override?",
+      "parentUuid": "996ad9aa_45f54911",
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
