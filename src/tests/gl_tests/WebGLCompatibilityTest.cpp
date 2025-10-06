@@ -6537,6 +6537,44 @@ TEST_P(WebGLCompatibilityTest, DynamicVertexArrayOffsetOutOfBounds)
     // Either no error or invalid operation is okay.
 }
 
+// LAO
+TEST_P(WebGLCompatibilityTest, DynamicBufferCrash)
+{
+    constexpr char kVS[] = R"(
+attribute vec4 position;
+attribute vec2 texCoord;
+varying vec2 v_texCoord;
+void main(void) {
+  v_texCoord = texCoord;
+})";
+
+    constexpr char kFS[] = R"(precision mediump float;
+varying vec2 v_texCoord;
+uniform vec4 colorMult;
+uniform sampler2D colorMap;
+void main(void) {
+  gl_FragColor = texture2D(colorMap, v_texCoord) * colorMult;
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glLinkProgram(program);
+    ASSERT_TRUE(CheckLinkStatusAndReturnProgram(program, true));
+    glUseProgram(program);
+    GLint posLocation = glGetAttribLocation(program, "position");
+    //    ASSERT(posLocation != -1);
+    GLint texCoordLocation = glGetAttribLocation(program, "texCoord");
+    //    ASSERT(texCoordLocation != -1);
+
+    GLBuffer buffer;
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, 0);
+    glVertexAttribDivisor(static_cast<GLuint>(reinterpret_cast<uint64_t>(eglGetCurrentContext())),
+                          65537);
+    glDrawArraysInstanced(GL_TRIANGLE_FAN, 0x4141, 65, 536870912);
+    // Either no error or invalid operation is okay.
+}
+
 // Covers situations where vertex conversion could read out of bounds.
 TEST_P(WebGL2CompatibilityTest, OutOfBoundsByteAttribute)
 {
