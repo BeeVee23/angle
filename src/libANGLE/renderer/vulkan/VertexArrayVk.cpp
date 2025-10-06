@@ -1362,7 +1362,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             if (divisor > renderer->getMaxVertexAttribDivisor())
             {
                 // Divisor will be set to 1 & so update buffer to have 1 attrib per instance
-                size_t bytesToAllocate = instanceCount * stride;
+                size_t bytesToAllocate = static_cast<size_t>(instanceCount) * stride;
 
                 // Allocate buffer for results
                 ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,

@@ -15,6 +15,9 @@
 #include "common/mathutil.h"
 #include "test_utils/gl_raii.h"
 
+#include "util/EGLWindow.h"
+#include "util/OSWindow.h"
+
 namespace
 {
 
@@ -6962,8 +6965,134 @@ TEST_P(WebGL2CompatibilityTest, PrimitiveRestartIndexAfterToggleIsError)
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
 }
 
+class WebGL2WithRobustBufferAccess : public WebGL2CompatibilityTest
+{
+  protected:
+    void testTearDown() override
+    {
+        if (mEGLWindow != nullptr)
+        {
+            EGLWindow::Delete(&mEGLWindow);
+        }
+        if (mOSWindow != nullptr)
+        {
+            OSWindow::Delete(&mOSWindow);
+        }
+        if (mDisplay != nullptr)
+        {
+            eglMakeCurrent(mDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+        }
+        EXPECT_TRUE(getEGLWindow()->makeCurrent());
+    }
+    bool initExtension()
+    {
+        mOSWindow = OSWindow::New();
+        if (!mOSWindow->initialize("RobustBufferAccessBehaviorTest", getWindowWidth(),
+                                   getWindowHeight()))
+        {
+            return false;
+        }
+        setWindowVisible(mOSWindow, true);
+
+        Library *driverLib = ANGLETestEnvironment::GetDriverLibrary(getDriverType());
+
+        if (!driverLib)
+        {
+            std::cout << "Error: Failed to load driver library!";
+            return false;
+        }
+
+        const PlatformParameters &params = GetParam();
+        mEGLWindow                       = EGLWindow::New(params.majorVersion, params.minorVersion);
+        if (!mEGLWindow->initializeDisplay(mOSWindow, driverLib, GLESDriverType::AngleEGL,
+                                           GetParam().eglParameters))
+        {
+            return false;
+        }
+
+        mDisplay = mEGLWindow->getDisplay();
+        if (!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_create_context_robustness"))
+        {
+            return false;
+        }
+
+        ConfigParameters configParams;
+        configParams.redBits      = 8;
+        configParams.greenBits    = 8;
+        configParams.blueBits     = 8;
+        configParams.alphaBits    = 8;
+        configParams.robustAccess = true;
+
+        if (mEGLWindow->initializeSurface(mOSWindow, driverLib, configParams) !=
+            GLWindowResult::NoError)
+        {
+            return false;
+        }
+
+        if (!mEGLWindow->initializeContext())
+        {
+            return false;
+        }
+
+        if (!mEGLWindow->makeCurrent())
+        {
+            return false;
+        }
+
+        if (!IsGLExtensionEnabled("GL_KHR_robust_buffer_access_behavior"))
+        {
+            return false;
+        }
+        return true;
+    }
+
+    EGLDisplay mDisplay   = nullptr;
+    OSWindow *mOSWindow   = nullptr;
+    EGLWindow *mEGLWindow = nullptr;
+};
+
+// Test dynamic buffer crash when webGL context created with robust buffer access enabled
+TEST_P(WebGL2WithRobustBufferAccess, DynamicBufferCrash)
+{
+    ANGLE_SKIP_TEST_IF(!initExtension());
+
+    constexpr char kVS[] = R"(
+attribute vec4 position;
+attribute vec2 texCoord;
+varying vec2 v_texCoord;
+void main(void) {
+  v_texCoord = texCoord;
+})";
+
+    constexpr char kFS[] = R"(precision mediump float;
+varying vec2 v_texCoord;
+uniform vec4 colorMult;
+uniform sampler2D colorMap;
+void main(void) {
+  gl_FragColor = texture2D(colorMap, v_texCoord) * colorMult;
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glLinkProgram(program);
+    ASSERT_TRUE(CheckLinkStatusAndReturnProgram(program, true));
+    glUseProgram(program);
+
+    GLBuffer buffer;
+    glBindBuffer(GL_ARRAY_BUFFER, buffer);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, 0);
+    glVertexAttribDivisor(0, 65537);
+    glDrawArraysInstanced(GL_TRIANGLE_FAN, 0x4141, 65, 536870912);
+    // Either no error or invalid operation is okay.
+    GLenum glError = glGetError();
+    ASSERT_EQ(true, glError == GL_NO_ERROR || glError == GL_OUT_OF_MEMORY);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(WebGLCompatibilityTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(WebGL2CompatibilityTest);
 ANGLE_INSTANTIATE_TEST_ES3(WebGL2CompatibilityTest);
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(WebGL2WithRobustBufferAccess);
+ANGLE_INSTANTIATE_TEST(WebGL2WithRobustBufferAccess, ES3_VULKAN());
 }  // namespace angle
