@@ -22,6 +22,30 @@
       },
       "revId": "f1dbd84641798f67d477bcf7bdd47bb939bf7737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22db9808_30966e9f",
+        "filename": "src/libANGLE/CLProgram.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-10-06T16:27:21Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org +1 on this, was thinking the same thing there.\n\nI\u0027ll go ahead and make this a standalone change and add to this relation chain\nas the parent commit to this one.",
+      "parentUuid": "d1a2c7e4_822b0336",
+      "range": {
+        "startLine": 190,
+        "startChar": 8,
+        "endLine": 190,
+        "endChar": 32
+      },
+      "revId": "f1dbd84641798f67d477bcf7bdd47bb939bf7737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
