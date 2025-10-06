@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38822c2c_96bfafe6",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-06T16:26:43Z",
+      "side": 1,
+      "message": "If you return flag to caller than caller has to handle it, it means extra if check. This is done intentionally so that caller does not need to take do any extra overhead.",
+      "parentUuid": "901bf6fc_4bf63891",
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c064a37e_14714eff",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-06T16:26:43Z",
+      "side": 1,
+      "message": "I think so. Otherwise the validation code should throw an error.",
+      "parentUuid": "cdfe2f69_abbadec1",
+      "range": {
+        "startLine": 5084,
+        "startChar": 29,
+        "endLine": 5084,
+        "endChar": 42
+      },
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5c7a27_b304855a",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-10-03T22:03:42Z",
       "side": 1,
       "message": "Should `unitSize * indexCount` be updated?",
+      "range": {
+        "startLine": 5113,
+        "startChar": 0,
+        "endLine": 5114,
+        "endChar": 70
+      },
+      "revId": "6225fb720be62b399de02586d2f8fc9ec4c2e785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93504a04_f551f2d1",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5114,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-06T16:26:43Z",
+      "side": 1,
+      "message": "This is isPrimitiveRestartEnabled disabled case, this CL does not impact this.",
+      "parentUuid": "0b5c7a27_b304855a",
       "range": {
         "startLine": 5113,
         "startChar": 0,
