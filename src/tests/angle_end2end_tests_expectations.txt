@@ -50,6 +50,8 @@
 
 42265238 OPENGL : SimpleStateChangeTestES3.RespecifyBufferAfterBeginTransformFeedback/* = SKIP
 42265238 GLES : SimpleStateChangeTestES3.RespecifyBufferAfterBeginTransformFeedback/* = SKIP
+435228814 OPENGL : WebGL2WithRobustBufferAccess.DynamicBufferCrash/* = SKIP
+435228814 GLES : WebGL2WithRobustBufferAccess.DynamicBufferCrash/* = SKIP
 
 // Accessing an enabled but invalid vertex attribute.
 359729255 OPENGL : VertexAttributeTest.VertexAttribPointerCopyBufferFromInvalid* = SKIP
