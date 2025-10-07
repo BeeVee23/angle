@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f29fb97_325cb5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308125
+      },
+      "writtenOn": "2025-10-07T13:42:56Z",
+      "side": 1,
+      "message": "I believe the changes landed https://chromium-review.googlesource.com/c/angle/angle/+/6663699 include something equivalent to what I was trying here. Let\u0027s close this CL then.",
+      "revId": "27834d169b92e151e282e64f24214b41861a1042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46a4875f_f885bc95",
         "filename": "src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp",
         "patchSetId": 1
