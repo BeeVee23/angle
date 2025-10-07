@@ -517,7 +517,7 @@ vars = {
 deps = {
 
   'build': {
-    'url': Var('chromium_git') + '/chromium/src/build.git@723b1a6f2a349d70d3d01d65c6ed6247553ed9e6',
+    'url': 'https://github.com/victorvianna/chromium-build.git@cae90c6a2128464ca3170a94dcaa70dc6d39cb70',
     'condition': 'not build_with_chromium',
   },
 
