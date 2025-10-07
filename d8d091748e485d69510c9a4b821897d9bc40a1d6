@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b11acd_97186bc1",
+        "filename": "src/tests/compiler_tests/WGSLOutput_test.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-07T04:04:04Z",
+      "side": 1,
+      "message": "Try this here:\n\n```suggestion\n            float f3 \u003d returnFloat(doFoo(foo, 7.0 + 9.0).x);\n            if (f3 \u003d\u003d 0.0 \u0026\u0026 returnFloat(foo.x +\u003d 1000.) \u003d\u003d 0.0)\n                foo.y +\u003d 10000.;\n```\n\nNeither `foo.x` nor `foo.y` should be modified by the `if` given `f3` is going to be non-zero.",
+      "revId": "d8d091748e485d69510c9a4b821897d9bc40a1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
