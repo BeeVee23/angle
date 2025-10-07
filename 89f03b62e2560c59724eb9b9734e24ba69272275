@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c57f737_7f4899b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-07T14:07:22Z",
+      "side": 1,
+      "message": "You\u0027d need a bug association. Use `chromium:NNNNNN` if a chromium bug, `angleproject:NNNNNNN` if an angle bug, or `b/NNNNNNN` if an internal bug:\n\n```suggestion\nBug: chromium:NNNNNNN\nChange-Id: I1cb11330176d7a63d3aedee78aa5a5c15fcca595\n```",
+      "revId": "89f03b62e2560c59724eb9b9734e24ba69272275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
