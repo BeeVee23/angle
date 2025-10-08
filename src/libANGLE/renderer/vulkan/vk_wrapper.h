@@ -456,6 +456,9 @@ class Image final : public WrappedObject<Image, VkImage>
     VkResult init(VkDevice device, const VkImageCreateInfo &createInfo);
 
     void getMemoryRequirements(VkDevice device, VkMemoryRequirements *requirementsOut) const;
+    void getMemoryRequirements2(VkDevice device,
+                                const VkImageMemoryRequirementsInfo2 &info,
+                                VkMemoryRequirements2 *requirements2Out) const;
     VkResult bindMemory(VkDevice device, const DeviceMemory &deviceMemory);
     VkResult bindMemory2(VkDevice device, const VkBindImageMemoryInfoKHR &bindInfo);
 
@@ -591,6 +594,9 @@ class Buffer final : public WrappedObject<Buffer, VkBuffer>
     VkResult init(VkDevice device, const VkBufferCreateInfo &createInfo);
     VkResult bindMemory(VkDevice device, const DeviceMemory &deviceMemory, VkDeviceSize offset);
     void getMemoryRequirements(VkDevice device, VkMemoryRequirements *memoryRequirementsOut);
+    void getMemoryRequirements2(VkDevice device,
+                                const VkBufferMemoryRequirementsInfo2 &info,
+                                VkMemoryRequirements2 *memoryRequirements2Out);
 
   private:
     friend class Allocator;
@@ -1542,6 +1548,14 @@ ANGLE_INLINE void Image::getMemoryRequirements(VkDevice device,
     vkGetImageMemoryRequirements(device, mHandle, requirementsOut);
 }
 
+ANGLE_INLINE void Image::getMemoryRequirements2(VkDevice device,
+                                                const VkImageMemoryRequirementsInfo2 &info,
+                                                VkMemoryRequirements2 *requirements2Out) const
+{
+    ASSERT(valid());
+    vkGetImageMemoryRequirements2(device, &info, requirements2Out);
+}
+
 ANGLE_INLINE VkResult Image::bindMemory(VkDevice device, const vk::DeviceMemory &deviceMemory)
 {
     ASSERT(valid() && deviceMemory.valid());
@@ -1832,6 +1846,14 @@ ANGLE_INLINE void Buffer::getMemoryRequirements(VkDevice device,
 {
     ASSERT(valid());
     vkGetBufferMemoryRequirements(device, mHandle, memoryRequirementsOut);
+}
+
+ANGLE_INLINE void Buffer::getMemoryRequirements2(VkDevice device,
+                                                 const VkBufferMemoryRequirementsInfo2 &info,
+                                                 VkMemoryRequirements2 *memoryRequirements2Out)
+{
+    ASSERT(valid());
+    vkGetBufferMemoryRequirements2(device, &info, memoryRequirements2Out);
 }
 
 // BufferView implementation.
