@@ -1941,6 +1941,7 @@ Renderer::Renderer()
       mValidationMessageCount(0),
       mIsColorFramebufferFetchCoherent(false),
       mIsColorFramebufferFetchUsed(false),
+      mSimulateTileMemoryHeapForTesting(false),
       mCleanUpThread(this, &mCommandQueue),
       mSupportedBufferWritePipelineStageMask(0),
       mSupportedVulkanShaderStageMask(0),
@@ -3938,7 +3939,8 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         vk::AddToPNextChain(&mEnabledFeatures, &mPhysicalDeviceGlobalPriorityQueryFeatures);
     }
 
-    if (getFeatures().supportsTileMemoryHeap.enabled)
+    if (getFeatures().supportsTileMemoryHeap.enabled &&
+        mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE)
     {
         mEnabledDeviceExtensions.push_back(VK_QCOM_TILE_MEMORY_HEAP_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mTileMemoryHeapFeatures);
@@ -6610,8 +6612,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     ANGLE_FEATURE_CONDITION(&mFeatures, debugClDumpCommandStream, false);
 
-    ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
-                            mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE);
+    // We use SwiftShader to simulate qcom_tile_memory_heap for testing purpose
+    mSimulateTileMemoryHeapForTesting = isSwiftShader;
+
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsTileMemoryHeap,
+        mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE || mSimulateTileMemoryHeapForTesting);
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
