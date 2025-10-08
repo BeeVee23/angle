@@ -5447,6 +5447,7 @@ void ImageHelper::resetCachedProperties()
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
+    mUseTileMemory               = false;
     mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
@@ -5767,17 +5768,46 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
         mCreateFlags |= VK_IMAGE_CREATE_PROTECTED_BIT;
     }
 
-    VkImageCreateInfo imageInfo = {};
-    imageInfo.sType             = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
-    imageInfo.pNext             = imageCreateInfoPNext;
-    imageInfo.flags             = mCreateFlags;
-    imageInfo.imageType         = mImageType;
-    imageInfo.format            = actualVkFormat;
-    imageInfo.extent            = mExtents;
-    imageInfo.mipLevels         = mLevelCount;
-    imageInfo.arrayLayers       = mLayerCount;
-    imageInfo.samples =
+    VkSampleCountFlagBits sampleCountFlagBits =
         gl_vk::GetSamples(mSamples, context->getFeatures().limitSampleCountTo2.enabled);
+
+    // Try to use file memory for depth stencil attachment if available.
+    if (renderer->getFeatures().supportsTileMemoryHeap.enabled &&
+        angle::Format::Get(actualFormatID).hasDepthOrStencilBits() &&
+        initialAccess == ImageAccess::Undefined && imageCreateInfoPNext == nullptr)
+    {
+        // It also must meet K_QCOM_tile_memory_heap requirement
+        if (MeetsQCOMTileMemoryRequirement(mImageType, mTilingMode, mUsage, mCreateFlags,
+                                           mLevelCount, mLayerCount, sampleCountFlagBits))
+        {
+            if (renderer->emulateQCOMTileMemory())
+            {
+                mUseTileMemory = true;
+            }
+            else
+            {
+                mUsage |= VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM;
+                mUseTileMemory = FormatSupportsUsage(
+                    renderer, actualVkFormat, mImageType, mTilingMode, mUsage, mCreateFlags,
+                    nullptr, nullptr, vk::ImageHelper::FormatSupportCheck::OnlyQuerySuccess);
+                if (!mUseTileMemory)
+                {
+                    mUsage &= ~VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM;
+                }
+            }
+        }
+    }
+
+    VkImageCreateInfo imageInfo     = {};
+    imageInfo.sType                 = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+    imageInfo.pNext                 = imageCreateInfoPNext;
+    imageInfo.flags                 = mCreateFlags;
+    imageInfo.imageType             = mImageType;
+    imageInfo.format                = actualVkFormat;
+    imageInfo.extent                = mExtents;
+    imageInfo.mipLevels             = mLevelCount;
+    imageInfo.arrayLayers           = mLayerCount;
+    imageInfo.samples               = sampleCountFlagBits;
     imageInfo.tiling                = mTilingMode;
     imageInfo.usage                 = mUsage;
     imageInfo.sharingMode           = VK_SHARING_MODE_EXCLUSIVE;
@@ -6192,32 +6222,55 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
                                  VkMemoryPropertyFlags *flagsOut,
                                  VkDeviceSize *sizeOut)
 {
-    mMemoryAllocationType = allocationType;
-
+    Renderer *renderer = context->getRenderer();
     // To allocate memory here, if possible, we use the image memory suballocator which uses VMA.
     ASSERT(excludedFlags < VK_MEMORY_PROPERTY_FLAG_BITS_MAX_ENUM);
-    Renderer *renderer = context->getRenderer();
-    if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
-    {
-        // While it may be preferable to allocate the image on the device, it should also be
-        // possible to allocate on other memory types if the device is out of memory.
-        VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
-        VkMemoryPropertyFlags preferredFlags = flags;
-        VK_RESULT_TRY(renderer->getImageMemorySuballocator().allocateAndBindMemory(
-            context, &mImage, &mVkImageCreateInfo, requiredFlags, preferredFlags,
-            memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType, &mVmaAllocation,
-            flagsOut, &mMemoryTypeIndex, &mAllocationSize));
-    }
-    else
-    {
-        const void *extraAllocationInfoPtr =
-            context->getFeatures().supportsBufferDeviceAddress.enabled
-                ? &kMemoryAllocateDeviceAddressFlags
-                : nullptr;
+    ASSERT(mAllocationSize == 0);
 
-        VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
-                                          extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
-                                          &mDeviceMemory, &mAllocationSize));
+    mMemoryAllocationType = allocationType;
+
+    // First try allocate tile memory if requested
+    if (mUseTileMemory)
+    {
+        if (renderer->emulateQCOMTileMemory())
+        {
+            VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                              nullptr, &mImage, &mMemoryTypeIndex, &mDeviceMemory,
+                                              &mAllocationSize));
+        }
+        else
+        {
+            VK_RESULT_TRY(AllocateImageWithTileMemory(context, mMemoryAllocationType, flags,
+                                                      flagsOut, &mImage, &mMemoryTypeIndex,
+                                                      &mDeviceMemory, &mAllocationSize));
+            ASSERT(mAllocationSize > 0);
+        }
+    }
+
+    if (mAllocationSize == 0)
+    {
+        if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
+        {
+            // While it may be preferable to allocate the image on the device, it should also be
+            // possible to allocate on other memory types if the device is out of memory.
+            VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
+            VkMemoryPropertyFlags preferredFlags = flags;
+            VK_RESULT_TRY(renderer->getImageMemorySuballocator().allocateAndBindMemory(
+                context, &mImage, &mVkImageCreateInfo, requiredFlags, preferredFlags,
+                memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType, &mVmaAllocation,
+                flagsOut, &mMemoryTypeIndex, &mAllocationSize));
+        }
+        else
+        {
+            const void *extraAllocationInfoPtr =
+                context->getFeatures().supportsBufferDeviceAddress.enabled
+                    ? &kMemoryAllocateDeviceAddressFlags
+                    : nullptr;
+
+            VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                              extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
+                                              &mDeviceMemory, &mAllocationSize));
+        }
     }
 
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
