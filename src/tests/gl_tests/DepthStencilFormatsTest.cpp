@@ -1298,13 +1298,17 @@ void main()
     EXPECT_GL_NO_ERROR();
 }
 
-ANGLE_INSTANTIATE_TEST_ES2(DepthStencilFormatsTest);
+ANGLE_INSTANTIATE_TEST_ES2_AND(DepthStencilFormatsTest,
+                               ES2_VULKAN().enable(Feature::ForceAggresiveTileMemoryUseForTesting));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(DepthStencilFormatsTestES3);
-ANGLE_INSTANTIATE_TEST_ES3(DepthStencilFormatsTestES3);
+ANGLE_INSTANTIATE_TEST_ES3_AND(DepthStencilFormatsTestES3,
+                               ES3_VULKAN().enable(Feature::ForceAggresiveTileMemoryUseForTesting));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(DepthStencilFormatsTestES31);
-ANGLE_INSTANTIATE_TEST_ES31(DepthStencilFormatsTestES31);
+ANGLE_INSTANTIATE_TEST_ES31_AND(
+    DepthStencilFormatsTestES31,
+    ES31_VULKAN().enable(Feature::ForceAggresiveTileMemoryUseForTesting));
 
 class TinyDepthStencilWorkaroundTest : public ANGLETest<>
 {
@@ -1536,4 +1540,5 @@ void main() {
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TinyDepthStencilWorkaroundTest);
 ANGLE_INSTANTIATE_TEST_ES3_AND(TinyDepthStencilWorkaroundTest,
+                               ES3_VULKAN().enable(Feature::ForceAggresiveTileMemoryUseForTesting),
                                ES3_D3D11().enable(Feature::EmulateTinyStencilTextures));
