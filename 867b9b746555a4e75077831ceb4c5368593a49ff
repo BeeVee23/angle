@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8c903d_a5e71d58",
+        "filename": "src/libANGLE/histogram_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-10-08T13:45:22Z",
+      "side": 0,
+      "message": "These macros are not used anywhere so I removed them.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "867b9b746555a4e75077831ceb4c5368593a49ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
