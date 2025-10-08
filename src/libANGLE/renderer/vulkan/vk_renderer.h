@@ -24,6 +24,7 @@
 #include "common/vulkan/vk_headers.h"
 #include "common/vulkan/vulkan_icd.h"
 #include "libANGLE/Caps.h"
+#include "libANGLE/renderer/driver_utils.h"
 #include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include "libANGLE/renderer/vulkan/DebugAnnotatorVk.h"
 #include "libANGLE/renderer/vulkan/MemoryTracking.h"
@@ -732,6 +733,9 @@ class Renderer : angle::NonCopyable
         return mMinRPWriteCommandCountToEarlySubmit;
     }
 
+    // For testing purpose, we use swift shader to emulate qcom tile memory
+    bool simulateQCOMTileMemory() const { return mSimulateTileMemoryHeapForTesting; }
+
   private:
     angle::Result setupDevice(vk::ErrorContext *context,
                               const angle::FeatureOverrides &featureOverrides,
@@ -1042,6 +1046,9 @@ class Renderer : angle::NonCopyable
     // Whether framebuffer fetch has been used, for the purposes of more accurate syncval error
     // filtering.
     bool mIsColorFramebufferFetchUsed;
+
+    // simulate qcom_tile_memory_heap
+    bool mSimulateTileMemoryHeapForTesting;
 
     // How close to VkPhysicalDeviceLimits::maxMemoryAllocationCount we allow ourselves to get
     static constexpr double kPercentMaxMemoryAllocationCount = 0.3;
