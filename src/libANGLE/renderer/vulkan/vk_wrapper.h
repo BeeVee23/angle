@@ -456,6 +456,9 @@ class Image final : public WrappedObject<Image, VkImage>
     VkResult init(VkDevice device, const VkImageCreateInfo &createInfo);
 
     void getMemoryRequirements(VkDevice device, VkMemoryRequirements *requirementsOut) const;
+    void getMemoryRequirements2(VkDevice device,
+                                const void *pNext,
+                                VkMemoryRequirements2 *requirementsOut) const;
     VkResult bindMemory(VkDevice device, const DeviceMemory &deviceMemory);
     VkResult bindMemory2(VkDevice device, const VkBindImageMemoryInfoKHR &bindInfo);
 
@@ -1540,6 +1543,16 @@ ANGLE_INLINE void Image::getMemoryRequirements(VkDevice device,
 {
     ASSERT(valid());
     vkGetImageMemoryRequirements(device, mHandle, requirementsOut);
+}
+
+ANGLE_INLINE void Image::getMemoryRequirements2(VkDevice device,
+                                                const void *pNext,
+                                                VkMemoryRequirements2 *requirementsOut) const
+{
+    ASSERT(valid());
+    const VkImageMemoryRequirementsInfo2 info = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2,
+                                                 pNext, mHandle};
+    vkGetImageMemoryRequirements2(device, &info, requirementsOut);
 }
 
 ANGLE_INLINE VkResult Image::bindMemory(VkDevice device, const vk::DeviceMemory &deviceMemory)
