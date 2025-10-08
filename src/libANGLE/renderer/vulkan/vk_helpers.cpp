@@ -5441,6 +5441,7 @@ void ImageHelper::resetCachedProperties()
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
+    mUseTileHeap                 = false;
     mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
@@ -5761,6 +5762,11 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
         mCreateFlags |= VK_IMAGE_CREATE_PROTECTED_BIT;
     }
 
+    if (mUseTileHeap)
+    {
+        mUsage |= VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM;
+    }
+
     VkImageCreateInfo imageInfo = {};
     imageInfo.sType             = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
     imageInfo.pNext             = imageCreateInfoPNext;
@@ -5892,7 +5898,7 @@ void ImageHelper::setImageFormatsFromActualFormat(VkFormat actualFormat,
     imageFormatsOut.push_back(actualFormat);
 }
 
-void ImageHelper::deriveImageViewFormatFromCreateInfoPNext(VkImageCreateInfo &imageInfo,
+void ImageHelper::deriveImageViewFormatFromCreateInfoPNext(const VkImageCreateInfo &imageInfo,
                                                            ImageFormats &formatOut)
 {
     const VkBaseInStructure *pNextChain =
@@ -6186,11 +6192,38 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
                                  VkMemoryPropertyFlags *flagsOut,
                                  VkDeviceSize *sizeOut)
 {
-    mMemoryAllocationType = allocationType;
-
+    Renderer *renderer = context->getRenderer();
     // To allocate memory here, if possible, we use the image memory suballocator which uses VMA.
     ASSERT(excludedFlags < VK_MEMORY_PROPERTY_FLAG_BITS_MAX_ENUM);
-    Renderer *renderer = context->getRenderer();
+
+    mMemoryAllocationType = allocationType;
+
+    // Get tile memory Requirements
+    if (mUseTileHeap)
+    {
+        VkTileMemoryRequirementsQCOM tileMemReqs = {VK_STRUCTURE_TYPE_TILE_MEMORY_REQUIREMENTS_QCOM,
+                                                    nullptr, 0, 0};
+        VkMemoryRequirements2 memoryRequirements2 = {
+            VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2, &tileMemReqs, {}};
+        mImage.getMemoryRequirements2(context->getDevice(), &memoryRequirements2);
+
+        if (tileMemReqs.size > 0)
+        {
+            VkMemoryAllocateInfo allocInfo;
+            allocInfo.sType           = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+            allocInfo.pNext           = nullptr;
+            allocInfo.memoryTypeIndex = FindTileMemoryType();
+            allocInfo.allocationSize  = tileMemReqs.size;
+            // Allocate Memory from the tile memory Heap
+            VkResult success = mDeviceMemory.allocate(context->getDevice(), allocInfo);
+            if (success == VK_SUCCESS)
+            {
+                // Bind tile memory to the VkImage
+                mImage.bindMemory(context->getDevice(), mDeviceMemory);
+            }
+        }
+    }
+
     if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
     {
         // While it may be preferable to allocate the image on the device, it should also be

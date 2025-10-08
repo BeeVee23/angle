@@ -2306,7 +2306,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Helper for initExternal and users to extract the view formats of the image from the pNext
     // chain in VkImageCreateInfo.
-    void deriveImageViewFormatFromCreateInfoPNext(VkImageCreateInfo &imageInfo,
+    void deriveImageViewFormatFromCreateInfoPNext(const VkImageCreateInfo &imageInfo,
                                                   ImageFormats &formatOut);
 
     // Release the underlying VkImage object for garbage collection.
@@ -3299,6 +3299,9 @@ class ImageHelper final : public Resource, public angle::Subject
     bool mIsReleasedToExternal;
     // Whether this image came from a foreign source.
     bool mIsForeignImage;
+
+    // VK_QCOM_tile_memory_heap
+    bool mUseTileHeap;
 
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;
