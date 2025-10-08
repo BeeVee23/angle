@@ -4466,6 +4466,7 @@ ANGLE_INSTANTIATE_TEST(BlitFramebufferANGLETest,
                            .disable(Feature::SupportsExtendedDynamicState)
                            .disable(Feature::SupportsExtendedDynamicState2),
                        ES3_VULKAN().disable(Feature::SupportsExtendedDynamicState2),
+                       ES3_VULKAN().enable(Feature::TileMemoryHeapTestingMode),
                        ES2_METAL(),
                        ES2_METAL().disable(Feature::HasShaderStencilOutput));
 
@@ -4479,8 +4480,10 @@ ANGLE_INSTANTIATE_TEST_ES3_AND(BlitFramebufferTest,
                                    .disable(Feature::SupportsExtendedDynamicState2),
                                ES3_VULKAN().disable(Feature::SupportsExtendedDynamicState2),
                                ES3_VULKAN().enable(Feature::DisableFlippingBlitWithCommand),
+                               ES3_VULKAN().enable(Feature::TileMemoryHeapTestingMode),
                                ES3_METAL().disable(Feature::HasShaderStencilOutput));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BlitFramebufferTestES31);
-ANGLE_INSTANTIATE_TEST_ES31(BlitFramebufferTestES31);
+ANGLE_INSTANTIATE_TEST_ES31_AND(BlitFramebufferTestES31,
+                                ES31_VULKAN().enable(Feature::TileMemoryHeapTestingMode));
 }  // namespace
