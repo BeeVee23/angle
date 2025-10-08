@@ -103,7 +103,8 @@ class RenderbufferVk : public RenderbufferImpl, public angle::ObserverInterface
 
     const gl::InternalFormat &getImplementationSizedFormat() const;
 
-    // We monitor the staging buffer for changes. This handles staged data from outside this class.
+    // We monitor the staging buffer or Image for changes. This handles staged data from outside
+    // this class.
     void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
     bool mOwnsImage;
@@ -127,6 +128,8 @@ class RenderbufferVk : public RenderbufferImpl, public angle::ObserverInterface
     RenderTargetVk mRenderTarget;
 
     angle::ObserverBinding mImageObserverBinding;
+
+    vk::Renderer *mRenderer;
 };
 
 }  // namespace rx
