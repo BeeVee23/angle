@@ -3300,6 +3300,9 @@ class ImageHelper final : public Resource, public angle::Subject
     // Whether this image came from a foreign source.
     bool mIsForeignImage;
 
+    // VK_QCOM_tile_memory_heap
+    bool mUseTileMemory;
+
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;
 
