@@ -3196,9 +3196,9 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
     }
     else
     {
-        ANGLE_TRY(startRenderPass(contextVk, dstImage, dstImageView, renderPassDesc,
-                                  params.blitArea, aspectFlags, nullptr, true,
-                                  vk::RenderPassSource::InternalUtils, &commandBuffer));
+        ANGLE_TRY(startRenderPass(contextVk, dstImageView, renderPassDesc, params.blitArea,
+                                  aspectFlags, nullptr, true, vk::RenderPassSource::InternalUtils,
+                                  &commandBuffer));
         contextVk->onDepthStencilDraw(levelIndex, layerIndex, layerCount, dstImage, nullptr, {});
     }
 
@@ -3519,6 +3519,92 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
     commandBuffer->copyBufferToImage(blitBuffer.get().getBuffer().getHandle(),
                                      depthStencilImage->getImage(),
                                      depthStencilImage->getCurrentLayout(renderer), 1, &region);
+
+    return angle::Result::Continue;
+}
+
+angle::Result UtilsVk::copySimpleDepthStencilImageNoTransfer(ContextVk *contextVk,
+                                                             vk::ImageHelper *dstImage,
+                                                             vk::ImageHelper *srcImage)
+{
+    ASSERT(!srcImage->canTransfer());
+    ASSERT(dstImage->canTransfer());
+    ASSERT(srcImage->getSamples() == 1 && dstImage->getSamples() == 1);
+    ASSERT(srcImage->getLayerCount() == 1 && dstImage->getLayerCount() == 1);
+    ASSERT(srcImage->getLevelCount() == 1 && dstImage->getLevelCount() == 1);
+    ASSERT(srcImage->getActualFormatID() == dstImage->getActualFormatID());
+    ASSERT(srcImage->getActualFormat().hasDepthOrStencilBits());
+    ASSERT(srcImage->getAspectFlags() == dstImage->getAspectFlags());
+
+    const angle::FormatID formatID = srcImage->getActualFormatID();
+    const angle::Format &format    = srcImage->getActualFormat();
+
+    const bool blitDepthBuffer   = format.depthBits > 0;
+    const bool blitStencilBuffer = format.stencilBits > 0;
+
+    const VkImageAspectFlags aspectFlags = srcImage->getAspectFlags();
+    const int width                      = static_cast<int>(dstImage->getExtents().width);
+    const int height                     = static_cast<int>(dstImage->getExtents().height);
+    const gl::Rectangle renderArea       = {0, 0, width, height};
+
+    UtilsVk::BlitResolveParameters params = {{0, 0},
+                                             {0, 0},
+                                             {0, 0},
+                                             {1.0f, 1.0f},
+                                             {width, height},
+                                             renderArea,
+                                             vk::LevelIndex(0),
+                                             0,
+                                             false,
+                                             false,
+                                             false,
+                                             SurfaceRotation::Identity};
+
+    const bool hasShaderStencilExport =
+        contextVk->getFeatures().supportsShaderStencilExport.enabled;
+    vk::DeviceScoped<vk::ImageView> stencilView(contextVk->getDevice());
+    if (blitStencilBuffer)
+    {
+        ANGLE_TRY(dstImage->initReinterpretedLayerImageView(
+            contextVk, gl::TextureType::_2D, VK_IMAGE_ASPECT_STENCIL_BIT, gl::SwizzleState(),
+            &stencilView.get(), vk::LevelIndex(0), 1, 0, 1,
+            vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
+    }
+
+    if (blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport))
+    {
+        vk::DeviceScoped<vk::ImageView> drawDepthStencilImageView(contextVk->getDevice());
+        ANGLE_TRY(dstImage->initReinterpretedLayerImageView(
+            contextVk, gl::TextureType::_2D, aspectFlags, gl::SwizzleState(),
+            &drawDepthStencilImageView.get(), vk::LevelIndex(0), 1, 0, 1,
+            vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
+
+        vk::DeviceScoped<vk::ImageView> depthView(contextVk->getDevice());
+        ANGLE_TRY(dstImage->initReinterpretedLayerImageView(
+            contextVk, gl::TextureType::_2D, VK_IMAGE_ASPECT_DEPTH_BIT, gl::SwizzleState(),
+            &depthView.get(), vk::LevelIndex(0), 1, 0, 1,
+            vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
+
+        ANGLE_TRY(depthStencilBlitResolve(
+            contextVk, nullptr, renderArea, gl::LevelIndex(0), 0, 1, dstImage,
+            &drawDepthStencilImageView.get(), srcImage, &depthView.get(),
+            hasShaderStencilExport ? &stencilView.get() : nullptr, params));
+
+        vk::ImageView depthViewObject = depthView.release();
+        contextVk->addGarbage(&depthViewObject);
+        vk::ImageView drawDepthViewObject = drawDepthStencilImageView.release();
+        contextVk->addGarbage(&drawDepthViewObject);
+    }
+
+    // If shader stencil export is not present, blit stencil through a different path.
+    if (blitStencilBuffer && !hasShaderStencilExport)
+    {
+        ANGLE_TRY(stencilBlitResolveNoShaderExport(contextVk, dstImage, gl::LevelIndex(0), 0,
+                                                   srcImage, &stencilView.get(), params));
+    }
+
+    vk::ImageView stencilViewObject = stencilView.release();
+    contextVk->addGarbage(&stencilViewObject);
 
     return angle::Result::Continue;
 }

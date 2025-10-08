@@ -1584,9 +1584,16 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
 
     if (blitDepthBuffer || blitStencilBuffer)
     {
-        bool forceBlitWithDraw                = true;
+        bool forceBlitWithDraw                = false;
         RenderTargetVk *readRenderTarget      = srcFramebufferVk->getDepthStencilRenderTarget();
         RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
+
+        if (!drawRenderTarget->getImageForWrite().canTransfer())
+        {
+            ANGLE_TRY(
+                contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForBlit));
+            ANGLE_TRY(drawRenderTarget->getImageForWrite().reinitAsTransferable(contextVk));
+        }
 
         AdjustBlitAreas(readRenderTarget, &sourceArea, &destArea, &srcFramebufferDimensions,
                         dstFramebufferDimensions, srcFramebufferRotation, &dstFramebufferRotation,

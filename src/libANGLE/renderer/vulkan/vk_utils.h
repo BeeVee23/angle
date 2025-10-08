@@ -129,6 +129,22 @@ constexpr uint32_t kAttributeOffsetMaxBits = 16;
 constexpr uint32_t kInvalidMemoryTypeIndex = UINT32_MAX;
 constexpr uint32_t kInvalidMemoryHeapIndex = UINT32_MAX;
 
+constexpr VkImageUsageFlags kTransferImageFlags =
+    VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+
+// image usage flags that allowed for qcom_tile_memory_heap
+constexpr VkImageUsageFlags kQCOMTileMemoryAllowedImageUsageBits =
+    VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
+    VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT;
+
+bool MeetsQCOMTileMemoryRequirement(VkImageType imageType,
+                                    VkImageTiling tilingMode,
+                                    VkImageUsageFlags usageFlags,
+                                    VkImageCreateFlags createFlags,
+                                    uint32_t levelCount,
+                                    uint32_t layerCount,
+                                    VkSampleCountFlagBits sampleCountFlagBits);
+
 namespace vk
 {
 class Renderer;

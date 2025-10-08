@@ -80,6 +80,8 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
         mImageViews.init(renderer);
     }
 
+    mRenderer = contextVk->getRenderer();
+
     const angle::Format &textureFormat = format.getActualRenderableImageFormat();
     const bool isDepthStencilFormat    = textureFormat.hasDepthOrStencilBits();
     ASSERT(textureFormat.redBits > 0 || isDepthStencilFormat);
@@ -89,12 +91,22 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
         renderer->getFeatures().supportsMultisampledRenderToSingleSampled.enabled;
 
     // Transfer and sampled usage are used for various utilities such as readback or blit.
-    VkImageUsageFlags usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT |
-                              VK_IMAGE_USAGE_SAMPLED_BIT;
+    VkImageUsageFlags usage = VK_IMAGE_USAGE_SAMPLED_BIT;
 
     // Renderbuffer's normal usage is as framebuffer attachment.
-    usage |= isDepthStencilFormat ? VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
-                                  : VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    if (isDepthStencilFormat)
+    {
+        usage |= VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        {
+            usage |= kTransferImageFlags;
+        }
+    }
+    else
+    {
+        usage |= VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+        usage |= kTransferImageFlags;
+    }
 
     // When used to emulate multisampled render to texture, it can be read as input attachment.
     if (isRenderToTexture && !hasRenderToTextureEXT)
@@ -127,6 +139,7 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
     bool robustInit = contextVk->isRobustResourceInitEnabled();
 
     VkExtent3D extents = {static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1u};
+
     ANGLE_TRY(mImage->initExternal(
         contextVk, gl::TextureType::_2D, extents, format.getIntendedFormatID(), textureFormatID,
         imageSamples, usage, createFlags, vk::ImageAccess::Undefined, nullptr, gl::LevelIndex(0), 1,
@@ -393,12 +406,17 @@ void RenderbufferVk::onSubjectStateChange(angle::SubjectIndex index, angle::Subj
 {
     ASSERT(index == kRenderbufferImageSubjectIndex &&
            (message == angle::SubjectMessage::SubjectChanged ||
-            message == angle::SubjectMessage::InitializationComplete));
+            message == angle::SubjectMessage::InitializationComplete ||
+            message == angle::SubjectMessage::InternalMemoryAllocationChanged));
 
     // Forward the notification to the parent class that the staging buffer changed.
     if (message == angle::SubjectMessage::SubjectChanged)
     {
         onStateChange(angle::SubjectMessage::SubjectChanged);
+    }
+    else if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
+    {
+        mImageViews.release(mRenderer, mImage->getResourceUse());
     }
 }
 }  // namespace rx
