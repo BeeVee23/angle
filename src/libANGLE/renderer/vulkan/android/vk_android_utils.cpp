@@ -88,9 +88,9 @@ angle::Result InitAndroidExternalMemory(ErrorContext *context,
     struct AHardwareBuffer *hardwareBuffer =
         angle::android::ClientBufferToAHardwareBuffer(clientBuffer);
 
-    VkMemoryRequirements externalMemoryRequirements = {};
+    VkMemoryRequirements2 externalMemoryRequirements2 = {};
     ANGLE_TRY(
-        GetClientBufferMemoryRequirements(context, hardwareBuffer, externalMemoryRequirements));
+        GetClientBufferMemoryRequirements(context, hardwareBuffer, externalMemoryRequirements2));
 
     // Import Vulkan DeviceMemory from Android Hardware Buffer.
     VkImportAndroidHardwareBufferInfoANDROID importHardwareBufferInfo = {};
@@ -105,9 +105,9 @@ angle::Result InitAndroidExternalMemory(ErrorContext *context,
 
     ANGLE_VK_TRY(context, AllocateBufferMemoryWithRequirements(
                               context, MemoryAllocationType::BufferExternal, memoryProperties,
-                              externalMemoryRequirements, &importHardwareBufferInfo, buffer,
+                              externalMemoryRequirements2, &importHardwareBufferInfo, buffer,
                               memoryPropertyFlagsOut, memoryTypeIndexOut, deviceMemoryOut));
-    *sizeOut = externalMemoryRequirements.size;
+    *sizeOut = externalMemoryRequirements2.memoryRequirement.size;
 
     functions.acquire(hardwareBuffer);
 

@@ -124,106 +124,6 @@ VkResult FindAndAllocateCompatibleMemory(vk::ErrorContext *context,
     return result;
 }
 
-template <typename T>
-VkResult AllocateAndBindBufferOrImageMemory(vk::ErrorContext *context,
-                                            vk::MemoryAllocationType memoryAllocationType,
-                                            VkMemoryPropertyFlags requestedMemoryPropertyFlags,
-                                            VkMemoryPropertyFlags *memoryPropertyFlagsOut,
-                                            const VkMemoryRequirements &memoryRequirements,
-                                            const void *extraAllocationInfo,
-                                            const VkBindImagePlaneMemoryInfoKHR *extraBindInfo,
-                                            T *bufferOrImage,
-                                            uint32_t *memoryTypeIndexOut,
-                                            vk::DeviceMemory *deviceMemoryOut);
-
-template <>
-VkResult AllocateAndBindBufferOrImageMemory(vk::ErrorContext *context,
-                                            vk::MemoryAllocationType memoryAllocationType,
-                                            VkMemoryPropertyFlags requestedMemoryPropertyFlags,
-                                            VkMemoryPropertyFlags *memoryPropertyFlagsOut,
-                                            const VkMemoryRequirements &memoryRequirements,
-                                            const void *extraAllocationInfo,
-                                            const VkBindImagePlaneMemoryInfoKHR *extraBindInfo,
-                                            vk::Image *image,
-                                            uint32_t *memoryTypeIndexOut,
-                                            vk::DeviceMemory *deviceMemoryOut)
-{
-    const vk::MemoryProperties &memoryProperties = context->getRenderer()->getMemoryProperties();
-
-    VK_RESULT_TRY(FindAndAllocateCompatibleMemory(
-        context, memoryAllocationType, memoryProperties, requestedMemoryPropertyFlags,
-        memoryPropertyFlagsOut, memoryRequirements, extraAllocationInfo, memoryTypeIndexOut,
-        deviceMemoryOut));
-
-    if (extraBindInfo)
-    {
-        VkBindImageMemoryInfoKHR bindInfo = {};
-        bindInfo.sType                    = VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_INFO;
-        bindInfo.pNext                    = extraBindInfo;
-        bindInfo.image                    = image->getHandle();
-        bindInfo.memory                   = deviceMemoryOut->getHandle();
-        bindInfo.memoryOffset             = 0;
-
-        VK_RESULT_TRY(image->bindMemory2(context->getDevice(), bindInfo));
-    }
-    else
-    {
-        VK_RESULT_TRY(image->bindMemory(context->getDevice(), *deviceMemoryOut));
-    }
-
-    return VK_SUCCESS;
-}
-
-template <>
-VkResult AllocateAndBindBufferOrImageMemory(vk::ErrorContext *context,
-                                            vk::MemoryAllocationType memoryAllocationType,
-                                            VkMemoryPropertyFlags requestedMemoryPropertyFlags,
-                                            VkMemoryPropertyFlags *memoryPropertyFlagsOut,
-                                            const VkMemoryRequirements &memoryRequirements,
-                                            const void *extraAllocationInfo,
-                                            const VkBindImagePlaneMemoryInfoKHR *extraBindInfo,
-                                            vk::Buffer *buffer,
-                                            uint32_t *memoryTypeIndexOut,
-                                            vk::DeviceMemory *deviceMemoryOut)
-{
-    ASSERT(extraBindInfo == nullptr);
-
-    const vk::MemoryProperties &memoryProperties = context->getRenderer()->getMemoryProperties();
-
-    VK_RESULT_TRY(FindAndAllocateCompatibleMemory(
-        context, memoryAllocationType, memoryProperties, requestedMemoryPropertyFlags,
-        memoryPropertyFlagsOut, memoryRequirements, extraAllocationInfo, memoryTypeIndexOut,
-        deviceMemoryOut));
-
-    VK_RESULT_TRY(buffer->bindMemory(context->getDevice(), *deviceMemoryOut, 0));
-    return VK_SUCCESS;
-}
-
-template <typename T>
-VkResult AllocateBufferOrImageMemory(vk::ErrorContext *context,
-                                     vk::MemoryAllocationType memoryAllocationType,
-                                     VkMemoryPropertyFlags requestedMemoryPropertyFlags,
-                                     VkMemoryPropertyFlags *memoryPropertyFlagsOut,
-                                     const void *extraAllocationInfo,
-                                     T *bufferOrImage,
-                                     uint32_t *memoryTypeIndexOut,
-                                     vk::DeviceMemory *deviceMemoryOut,
-                                     VkDeviceSize *sizeOut)
-{
-    // Call driver to determine memory requirements.
-    VkMemoryRequirements memoryRequirements;
-    bufferOrImage->getMemoryRequirements(context->getDevice(), &memoryRequirements);
-
-    VK_RESULT_TRY(AllocateAndBindBufferOrImageMemory(
-        context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
-        memoryRequirements, extraAllocationInfo, nullptr, bufferOrImage, memoryTypeIndexOut,
-        deviceMemoryOut));
-
-    *sizeOut = memoryRequirements.size;
-
-    return VK_SUCCESS;
-}
-
 // Unified layer that includes full validation layer stack
 constexpr char kVkKhronosValidationLayerName[]  = "VK_LAYER_KHRONOS_validation";
 constexpr char kVkStandardValidationLayerName[] = "VK_LAYER_LUNARG_standard_validation";
@@ -571,7 +471,7 @@ angle::Result InitMappableAllocation(ErrorContext *context,
 }
 
 VkResult AllocateBufferMemory(ErrorContext *context,
-                              vk::MemoryAllocationType memoryAllocationType,
+                              MemoryAllocationType memoryAllocationType,
                               VkMemoryPropertyFlags requestedMemoryPropertyFlags,
                               VkMemoryPropertyFlags *memoryPropertyFlagsOut,
                               const void *extraAllocationInfo,
@@ -580,14 +480,44 @@ VkResult AllocateBufferMemory(ErrorContext *context,
                               DeviceMemory *deviceMemoryOut,
                               VkDeviceSize *sizeOut)
 {
-    return AllocateBufferOrImageMemory(context, memoryAllocationType, requestedMemoryPropertyFlags,
-                                       memoryPropertyFlagsOut, extraAllocationInfo, buffer,
-                                       memoryTypeIndexOut, deviceMemoryOut, sizeOut);
+    VkBufferMemoryRequirementsInfo2 info = {VK_STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2,
+                                            nullptr, buffer->getHandle()};
+    VkMemoryRequirements2 memoryRequirements2;
+    buffer->getMemoryRequirements2(context->getDevice(), info, &memoryRequirements2);
+
+    VK_RESULT_TRY(AllocateAndBindBufferMemory(
+        context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
+        memoryRequirements2.memoryRequirements, extraAllocationInfo, buffer, memoryTypeIndexOut,
+        deviceMemoryOut));
+
+    *sizeOut = memoryRequirements2.memoryRequirements.size;
+    return VK_SUCCESS;
+}
+
+VkResult AllocateAndBindBufferMemory(ErrorContext *context,
+                                     MemoryAllocationType memoryAllocationType,
+                                     VkMemoryPropertyFlags requestedMemoryPropertyFlags,
+                                     VkMemoryPropertyFlags *memoryPropertyFlagsOut,
+                                     const VkMemoryRequirements &memoryRequirements,
+                                     const void *extraAllocationInfo,
+                                     Buffer *buffer,
+                                     uint32_t *memoryTypeIndexOut,
+                                     DeviceMemory *deviceMemoryOut)
+{
+    const vk::MemoryProperties &memoryProperties = context->getRenderer()->getMemoryProperties();
+
+    VK_RESULT_TRY(FindAndAllocateCompatibleMemory(
+        context, memoryAllocationType, memoryProperties, requestedMemoryPropertyFlags,
+        memoryPropertyFlagsOut, memoryRequirements, extraAllocationInfo, memoryTypeIndexOut,
+        deviceMemoryOut));
+
+    VK_RESULT_TRY(buffer->bindMemory(context->getDevice(), *deviceMemoryOut, 0));
+    return VK_SUCCESS;
 }
 
 VkResult AllocateImageMemory(ErrorContext *context,
-                             vk::MemoryAllocationType memoryAllocationType,
-                             VkMemoryPropertyFlags memoryPropertyFlags,
+                             MemoryAllocationType memoryAllocationType,
+                             VkMemoryPropertyFlags requestedMemoryPropertyFlags,
                              VkMemoryPropertyFlags *memoryPropertyFlagsOut,
                              const void *extraAllocationInfo,
                              Image *image,
@@ -595,62 +525,54 @@ VkResult AllocateImageMemory(ErrorContext *context,
                              DeviceMemory *deviceMemoryOut,
                              VkDeviceSize *sizeOut)
 {
-    return AllocateBufferOrImageMemory(context, memoryAllocationType, memoryPropertyFlags,
-                                       memoryPropertyFlagsOut, extraAllocationInfo, image,
-                                       memoryTypeIndexOut, deviceMemoryOut, sizeOut);
+    VkImageMemoryRequirementsInfo2 info = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2,
+                                           nullptr, image->getHandle()};
+    VkMemoryRequirements2 memoryRequirements2;
+    image->getMemoryRequirements2(context->getDevice(), info, &memoryRequirements2);
+
+    VK_RESULT_TRY(AllocateAndBindImageMemory(
+        context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
+        memoryRequirements2.memoryRequirements, extraAllocationInfo, nullptr, image,
+        memoryTypeIndexOut, deviceMemoryOut));
+    *sizeOut = memoryRequirements2.memoryRequirements.size;
+    return VK_SUCCESS;
 }
 
-VkResult AllocateImageMemoryWithRequirements(ErrorContext *context,
-                                             vk::MemoryAllocationType memoryAllocationType,
-                                             VkMemoryPropertyFlags memoryPropertyFlags,
-                                             const VkMemoryRequirements &memoryRequirements,
-                                             const void *extraAllocationInfo,
-                                             const VkBindImagePlaneMemoryInfoKHR *extraBindInfo,
-                                             Image *image,
-                                             uint32_t *memoryTypeIndexOut,
-                                             DeviceMemory *deviceMemoryOut)
+VkResult AllocateAndBindImageMemory(ErrorContext *context,
+                                    MemoryAllocationType memoryAllocationType,
+                                    VkMemoryPropertyFlags requestedMemoryPropertyFlags,
+                                    VkMemoryPropertyFlags *memoryPropertyFlagsOut,
+                                    const VkMemoryRequirements &memoryRequirements,
+                                    const void *extraAllocationInfo,
+                                    const VkBindImagePlaneMemoryInfoKHR *extraBindInfo,
+                                    Image *image,
+                                    uint32_t *memoryTypeIndexOut,
+                                    DeviceMemory *deviceMemoryOut)
 {
-    VkMemoryPropertyFlags memoryPropertyFlagsOut = 0;
-    return AllocateAndBindBufferOrImageMemory(context, memoryAllocationType, memoryPropertyFlags,
-                                              &memoryPropertyFlagsOut, memoryRequirements,
-                                              extraAllocationInfo, extraBindInfo, image,
-                                              memoryTypeIndexOut, deviceMemoryOut);
-}
+    const vk::MemoryProperties &memoryProperties = context->getRenderer()->getMemoryProperties();
 
-VkResult AllocateBufferMemoryWithRequirements(ErrorContext *context,
-                                              MemoryAllocationType memoryAllocationType,
-                                              VkMemoryPropertyFlags memoryPropertyFlags,
-                                              const VkMemoryRequirements &memoryRequirements,
-                                              const void *extraAllocationInfo,
-                                              Buffer *buffer,
-                                              VkMemoryPropertyFlags *memoryPropertyFlagsOut,
-                                              uint32_t *memoryTypeIndexOut,
-                                              DeviceMemory *deviceMemoryOut)
-{
-    return AllocateAndBindBufferOrImageMemory(context, memoryAllocationType, memoryPropertyFlags,
-                                              memoryPropertyFlagsOut, memoryRequirements,
-                                              extraAllocationInfo, nullptr, buffer,
-                                              memoryTypeIndexOut, deviceMemoryOut);
-}
+    VK_RESULT_TRY(FindAndAllocateCompatibleMemory(
+        context, memoryAllocationType, memoryProperties, requestedMemoryPropertyFlags,
+        memoryPropertyFlagsOut, memoryRequirements, extraAllocationInfo, memoryTypeIndexOut,
+        deviceMemoryOut));
 
-angle::Result InitShaderModule(ErrorContext *context,
-                               ShaderModulePtr *shaderModulePtr,
-                               const uint32_t *shaderCode,
-                               size_t shaderCodeSize)
-{
-    ASSERT(!(*shaderModulePtr));
-    VkShaderModuleCreateInfo createInfo = {};
-    createInfo.sType                    = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
-    createInfo.flags                    = 0;
-    createInfo.codeSize                 = shaderCodeSize;
-    createInfo.pCode                    = shaderCode;
+    if (extraBindInfo)
+    {
+        VkBindImageMemoryInfoKHR bindInfo = {};
+        bindInfo.sType                    = VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_INFO;
+        bindInfo.pNext                    = extraBindInfo;
+        bindInfo.image                    = image->getHandle();
+        bindInfo.memory                   = deviceMemoryOut->getHandle();
+        bindInfo.memoryOffset             = 0;
 
-    ShaderModulePtr newShaderModule = ShaderModulePtr::MakeShared(context->getDevice());
-    ANGLE_VK_TRY(context, newShaderModule->init(context->getDevice(), createInfo));
+        VK_RESULT_TRY(image->bindMemory2(context->getDevice(), bindInfo));
+    }
+    else
+    {
+        VK_RESULT_TRY(image->bindMemory(context->getDevice(), *deviceMemoryOut));
+    }
 
-    *shaderModulePtr = std::move(newShaderModule);
-
-    return angle::Result::Continue;
+    return VK_SUCCESS;
 }
 
 angle::Result InitExternalSharedFDMemory(
@@ -664,9 +586,9 @@ angle::Result InitExternalSharedFDMemory(
     DeviceMemory *deviceMemoryOut,
     VkDeviceSize *sizeOut)
 {
-    VkMemoryRequirements externalMemoryRequirements;
     VkDevice device = context->getRenderer()->getDevice();
-    vkGetBufferMemoryRequirements(device, buffer->getHandle(), &externalMemoryRequirements);
+    VkMemoryRequirements externalMemoryRequirements;
+    buffer->getMemoryRequirements(device, &externalMemoryRequirements);
 
     VkMemoryFdPropertiesKHR memoryFdProperties = {};
     vkGetMemoryFdPropertiesKHR(device, externalMemoryHandleType, sharedBufferFD,
@@ -678,10 +600,11 @@ angle::Result InitExternalSharedFDMemory(
     importMemoryFdInfo.handleType              = externalMemoryHandleType;
     importMemoryFdInfo.fd                      = sharedBufferFD;
 
-    ANGLE_VK_TRY(context, AllocateBufferMemoryWithRequirements(
+    ANGLE_VK_TRY(context, AllocateAndBindBufferMemory(
                               context, MemoryAllocationType::BufferExternal, memoryProperties,
-                              externalMemoryRequirements, &importMemoryFdInfo, buffer,
-                              memoryPropertyFlagsOut, memoryTypeIndexOut, deviceMemoryOut));
+                              memoryPropertyFlagsOut, externalMemoryRequirements,
+                              &importMemoryFdInfo, buffer, memoryTypeIndexOut, deviceMemoryOut));
+
     *sizeOut = externalMemoryRequirements.size;
 
     return angle::Result::Continue;
@@ -693,7 +616,7 @@ angle::Result GetHostPointerMemoryRequirements(ErrorContext *context,
                                                Buffer *buffer)
 {
     VkDevice device = context->getRenderer()->getDevice();
-    vkGetBufferMemoryRequirements(device, buffer->getHandle(), &memRequirements);
+    buffer->getMemoryRequirements(device, &memRequirements);
 
     VkMemoryHostPointerPropertiesEXT externalMemoryHostProperties = {};
     externalMemoryHostProperties.sType = VK_STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT;
@@ -736,12 +659,32 @@ angle::Result InitExternalHostMemory(ErrorContext *context,
     importInfo.handleType   = VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT;
     importInfo.pHostPointer = hostPtr;
 
-    ANGLE_VK_TRY(context, AllocateBufferMemoryWithRequirements(
-                              context, MemoryAllocationType::BufferExternal, memoryProperties,
-                              externalMemoryRequirements, &importInfo, buffer,
-                              memoryPropertyFlagsOut, memoryTypeIndexOut, deviceMemoryOut));
+    ANGLE_VK_TRY(context, AllocateAndBindBufferMemory(context, MemoryAllocationType::BufferExternal,
+                                                      memoryProperties, memoryPropertyFlagsOut,
+                                                      externalMemoryRequirements, &importInfo,
+                                                      buffer, memoryTypeIndexOut, deviceMemoryOut));
 
     *sizeOut = externalMemoryRequirements.size;
+
+    return angle::Result::Continue;
+}
+
+angle::Result InitShaderModule(ErrorContext *context,
+                               ShaderModulePtr *shaderModulePtr,
+                               const uint32_t *shaderCode,
+                               size_t shaderCodeSize)
+{
+    ASSERT(!(*shaderModulePtr));
+    VkShaderModuleCreateInfo createInfo = {};
+    createInfo.sType                    = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
+    createInfo.flags                    = 0;
+    createInfo.codeSize                 = shaderCodeSize;
+    createInfo.pCode                    = shaderCode;
+
+    ShaderModulePtr newShaderModule = ShaderModulePtr::MakeShared(context->getDevice());
+    ANGLE_VK_TRY(context, newShaderModule->init(context->getDevice(), createInfo));
+
+    *shaderModulePtr = std::move(newShaderModule);
 
     return angle::Result::Continue;
 }
