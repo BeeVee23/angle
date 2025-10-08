@@ -525,16 +525,14 @@ VkResult AllocateImageMemory(ErrorContext *context,
                              DeviceMemory *deviceMemoryOut,
                              VkDeviceSize *sizeOut)
 {
-    VkImageMemoryRequirementsInfo2 info = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2,
-                                           nullptr, image->getHandle()};
-    VkMemoryRequirements2 memoryRequirements2;
-    image->getMemoryRequirements2(context->getDevice(), info, &memoryRequirements2);
+    VkMemoryRequirements memoryRequirements;
+    image->getMemoryRequirements(context->getDevice(), &memoryRequirements);
 
-    VK_RESULT_TRY(AllocateAndBindImageMemory(
-        context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
-        memoryRequirements2.memoryRequirements, extraAllocationInfo, nullptr, image,
-        memoryTypeIndexOut, deviceMemoryOut));
-    *sizeOut = memoryRequirements2.memoryRequirements.size;
+    VK_RESULT_TRY(AllocateAndBindImageMemory(context, memoryAllocationType,
+                                             requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
+                                             memoryRequirements, extraAllocationInfo, nullptr,
+                                             image, memoryTypeIndexOut, deviceMemoryOut));
+    *sizeOut = memoryRequirements.size;
     return VK_SUCCESS;
 }
 
