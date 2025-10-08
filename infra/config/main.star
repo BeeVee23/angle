@@ -31,6 +31,7 @@ luci.project(
     notify = "luci-notify.appspot.com",
     scheduler = "luci-scheduler.appspot.com",
     swarming = "chromium-swarm.appspot.com",
+    config_dir = "luci",
     acls = [
         acl.entry(
             roles = [
@@ -337,6 +338,7 @@ def angle_builder(name, cpu):
             log_base = 2,
         ),
         execution_timeout = timeout_hours * time.hour,
+        contact_team_email = "angle-team@google.com",
     )
 
     active_experimental_builders = [
@@ -650,3 +652,5 @@ luci.cq_group(
         ),
     ],
 )
+
+exec("//notifiers.star")
