@@ -2414,7 +2414,7 @@ void TextureVk::initImageUsageFlags(ContextVk *contextVk,
 {
     ASSERT(actualFormatID != angle::FormatID::NONE);
 
-    mImageUsageFlags = kTransferImageFlags | VK_IMAGE_USAGE_SAMPLED_BIT;
+    mImageUsageFlags = VK_IMAGE_USAGE_SAMPLED_BIT;
 
     // If the image has depth/stencil support, add those as possible usage.
     vk::Renderer *renderer = contextVk->getRenderer();
@@ -2431,6 +2431,15 @@ void TextureVk::initImageUsageFlags(ContextVk *contextVk,
             {
                 mImageUsageFlags |= VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT;
             }
+            // Tile memory does not support transfer
+            if (!contextVk->getFeatures().supportsTileMemoryHeap.enabled)
+            {
+                mImageUsageFlags |= kTransferImageFlags;
+            }
+        }
+        else
+        {
+            mImageUsageFlags |= kTransferImageFlags;
         }
     }
     else if (renderer->hasImageFormatFeatureBits(actualFormatID,
@@ -2444,6 +2453,7 @@ void TextureVk::initImageUsageFlags(ContextVk *contextVk,
         {
             mImageUsageFlags |= kColorAttachmentImageFlags;
         }
+        mImageUsageFlags |= kTransferImageFlags;
     }
 }
 

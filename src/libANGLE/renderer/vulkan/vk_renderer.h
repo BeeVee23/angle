@@ -24,6 +24,7 @@
 #include "common/vulkan/vk_headers.h"
 #include "common/vulkan/vulkan_icd.h"
 #include "libANGLE/Caps.h"
+#include "libANGLE/renderer/driver_utils.h"
 #include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include "libANGLE/renderer/vulkan/DebugAnnotatorVk.h"
 #include "libANGLE/renderer/vulkan/MemoryTracking.h"
@@ -726,6 +727,13 @@ class Renderer : angle::NonCopyable
     uint32_t getMinCommandCountToSubmit() const { return mMinCommandCountToSubmit; }
 
     angle::Result onFrameBoundary(const gl::Context *contextGL);
+
+    // For testing purpose, we use swift shader to emulate qcom tile memory
+    bool emulateQCOMTileMemory() const
+    {
+        return IsSwiftshader(mPhysicalDeviceProperties.vendorID,
+                             mPhysicalDeviceProperties.deviceID);
+    }
 
   private:
     angle::Result setupDevice(vk::ErrorContext *context,
