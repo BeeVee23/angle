@@ -9,6 +9,7 @@
 
 #include "libANGLE/renderer/wgpu/TextureWgpu.h"
 
+#include <stdio.h>
 #include "common/PackedGLEnums_autogen.h"
 #include "common/debug.h"
 #include "libANGLE/Error.h"
@@ -18,6 +19,7 @@
 #include "libANGLE/renderer/wgpu/FramebufferWgpu.h"
 #include "libANGLE/renderer/wgpu/ImageWgpu.h"
 #include "libANGLE/renderer/wgpu/RenderTargetWgpu.h"
+#include "libANGLE/renderer/wgpu/UtilsWgpu.h"
 #include "libANGLE/renderer/wgpu/wgpu_utils.h"
 
 namespace rx
@@ -105,6 +107,17 @@ bool CanCopyWithTransferForTexImage(const webgpu::ImageHelper &srcImage,
     return !isViewportFlipY && isFormatCompatible &&
            (srcImage.getUsage() & WGPUTextureUsage_CopySrc) != 0 &&
            (dstUsage & WGPUTextureUsage_CopyDst) != 0;
+}
+
+bool CanCopyWithDraw(const webgpu::ImageHelper &srcImage,
+                     angle::FormatID dstActualFormatID,
+                     WGPUTextureUsage dstUsage)
+{
+    // For now, only allow copy-with-draw if the destination is RGBA.
+    // TODO(anglebug.com/438268609): support more formats.
+    return dstActualFormatID == angle::FormatID::R8G8B8A8_UNORM &&
+           (srcImage.getUsage() & WGPUTextureUsage_TextureBinding) != 0 &&
+           (dstUsage & WGPUTextureUsage_RenderAttachment) != 0;
 }
 
 }  // namespace
@@ -298,6 +311,65 @@ angle::Result TextureWgpu::copySubImageImpl(const gl::Context *context,
         return mImage->CopyImage(contextWgpu, colorReadRT->getImage(), index, modifiedDestOffset,
                                  colorReadRT->getGlLevel(), colorReadRT->getLayer(),
                                  clippedSourceBox);
+    }
+
+    // If it's possible to perform the copy with a draw call, do that.
+    if (CanCopyWithDraw(*colorReadRT->getImage(), dstActualFormatID, mImage->getUsage()))
+    {
+        webgpu::TextureViewHandle srcView;
+        ANGLE_TRY(
+            colorReadRT->getImage()->createFullTextureView(srcView, WGPUTextureViewDimension_2D));
+
+        webgpu::TextureViewHandle dstView;
+        ANGLE_TRY(mImage->createFullTextureView(dstView, WGPUTextureViewDimension_2D));
+
+        WGPUExtent3D size =
+            gl_wgpu::GetExtent3D(gl::Extents(clippedSourceBox.width, clippedSourceBox.height, 1));
+        WGPUTextureFormat format = webgpu::GetWgpuTextureFormatFromFormatID(dstActualFormatID);
+        const angle::Format &srcFormat =
+            angle::Format::Get(colorReadRT->getImage()->getIntendedFormatID());
+        const angle::Format &dstAngleFormat = dstFormat.getIntendedFormat();
+        printf("srcFormat ID: %d, dstFormat ID: %d\n", static_cast<int>(srcFormat.id),
+               static_cast<int>(dstAngleFormat.id));
+
+        uint32_t flags = 0;
+        if (srcFormat.isSint())
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::SrcIsSint);
+        }
+        else if (srcFormat.isUint())
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::SrcIsUint);
+        }
+        else
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::SrcIsFloat);
+        }
+
+        if (dstAngleFormat.isSint())
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::DstIsSint);
+        }
+        else if (dstAngleFormat.isUint())
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::DstIsUint);
+        }
+        else
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::DstIsFloat);
+        }
+
+        if (dstAngleFormat.alphaBits == 0)
+        {
+            flags |= static_cast<uint32_t>(webgpu::WgpuCopyShaderFormatFlag::DstHasNoAlpha);
+        }
+
+        printf(
+            "Calling copyImage with draw path. size: %d, %d, %d. format: %d. isViewportFlipY: %d, "
+            "flags: %u\n",
+            size.width, size.height, size.depthOrArrayLayers, format, isViewportFlipY, flags);
+        return contextWgpu->getUtils()->copyImage(contextWgpu, srcView, dstView, size, format,
+                                                  isViewportFlipY, flags);
     }
 
     return getImage()->copyImageCpuReadback(

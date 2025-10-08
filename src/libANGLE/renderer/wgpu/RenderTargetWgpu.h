@@ -45,6 +45,7 @@ class RenderTargetWgpu final : public FramebufferAttachmentRenderTarget
     webgpu::LevelIndex getLevelIndex() const { return mLevelIndex; }
     uint32_t getLayer() const { return mLayerIndex; }
     gl::LevelIndex getGlLevel() const { return mImage->toGlLevel(mLevelIndex); }
+    WGPUTextureFormat getFormat() const { return mFormat; }
 
   private:
     webgpu::ImageHelper *mImage = nullptr;
@@ -52,7 +53,7 @@ class RenderTargetWgpu final : public FramebufferAttachmentRenderTarget
     webgpu::TextureViewHandle mTextureView;
     webgpu::LevelIndex mLevelIndex{0};
     uint32_t mLayerIndex               = 0;
-    const WGPUTextureFormat *mFormat   = nullptr;
+    WGPUTextureFormat mFormat;
 };
 }  // namespace rx
 

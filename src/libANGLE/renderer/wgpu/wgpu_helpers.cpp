@@ -92,7 +92,6 @@ angle::Result GetCheckedAllocationSizeAndRowPitch(uint32_t rowBytes,
 
     return angle::Result::Continue;
 }
-
 }  // namespace
 
 ImageHelper::ImageHelper() {}
@@ -106,6 +105,8 @@ angle::Result ImageHelper::initImage(const DawnProcTable *wgpu,
                                      gl::LevelIndex firstAllocatedLevel,
                                      WGPUTextureDescriptor textureDescriptor)
 {
+    printf("ImageHelper::initImage: intendedFormatID=%d, actualFormatID=%d\n",
+           static_cast<int>(intendedFormatID), static_cast<int>(actualFormatID));
     mProcTable           = wgpu;
     mIntendedFormatID    = intendedFormatID;
     mActualFormatID      = actualFormatID;
@@ -497,7 +498,6 @@ angle::Result ImageHelper::copyImageCpuReadback(const gl::Context *context,
 
     return angle::Result::Continue;
 }
-
 // static
 angle::Result ImageHelper::getReadPixelsParams(rx::ContextWgpu *contextWgpu,
                                                const gl::PixelPackState &packState,
