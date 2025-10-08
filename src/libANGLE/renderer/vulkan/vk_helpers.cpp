@@ -5441,6 +5441,7 @@ void ImageHelper::resetCachedProperties()
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
+    mUseTileHeap                 = false;
     mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
@@ -5759,6 +5760,11 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     if (hasProtectedContent)
     {
         mCreateFlags |= VK_IMAGE_CREATE_PROTECTED_BIT;
+    }
+
+    if (mUseTileHeap)
+    {
+        mUsage |= VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM;
     }
 
     VkImageCreateInfo imageInfo = {};
@@ -6186,32 +6192,46 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
                                  VkMemoryPropertyFlags *flagsOut,
                                  VkDeviceSize *sizeOut)
 {
-    mMemoryAllocationType = allocationType;
-
+    Renderer *renderer = context->getRenderer();
     // To allocate memory here, if possible, we use the image memory suballocator which uses VMA.
     ASSERT(excludedFlags < VK_MEMORY_PROPERTY_FLAG_BITS_MAX_ENUM);
-    Renderer *renderer = context->getRenderer();
-    if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
-    {
-        // While it may be preferable to allocate the image on the device, it should also be
-        // possible to allocate on other memory types if the device is out of memory.
-        VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
-        VkMemoryPropertyFlags preferredFlags = flags;
-        VK_RESULT_TRY(renderer->getImageMemorySuballocator().allocateAndBindMemory(
-            context, &mImage, &mVkImageCreateInfo, requiredFlags, preferredFlags,
-            memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType, &mVmaAllocation,
-            flagsOut, &mMemoryTypeIndex, &mAllocationSize));
-    }
-    else
-    {
-        const void *extraAllocationInfoPtr =
-            context->getFeatures().supportsBufferDeviceAddress.enabled
-                ? &kMemoryAllocateDeviceAddressFlags
-                : nullptr;
+    ASSERT(mAllocationSize == 0);
 
-        VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
-                                          extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
-                                          &mDeviceMemory, &mAllocationSize));
+    mMemoryAllocationType = allocationType;
+
+    // First try allocate tile memory if requested
+    if (mUseTileHeap)
+    {
+        VK_RESULT_TRY(AllocateImageWithTileMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                                  &mImage, &mMemoryTypeIndex, &mDeviceMemory,
+                                                  &mAllocationSize));
+        ASSERT(mAllocationSize > 0);
+    }
+
+    if (mAllocationSize == 0)
+    {
+        if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
+        {
+            // While it may be preferable to allocate the image on the device, it should also be
+            // possible to allocate on other memory types if the device is out of memory.
+            VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
+            VkMemoryPropertyFlags preferredFlags = flags;
+            VK_RESULT_TRY(renderer->getImageMemorySuballocator().allocateAndBindMemory(
+                context, &mImage, &mVkImageCreateInfo, requiredFlags, preferredFlags,
+                memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType, &mVmaAllocation,
+                flagsOut, &mMemoryTypeIndex, &mAllocationSize));
+        }
+        else
+        {
+            const void *extraAllocationInfoPtr =
+                context->getFeatures().supportsBufferDeviceAddress.enabled
+                    ? &kMemoryAllocateDeviceAddressFlags
+                    : nullptr;
+
+            VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                              extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
+                                              &mDeviceMemory, &mAllocationSize));
+        }
     }
 
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
