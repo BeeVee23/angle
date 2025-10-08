@@ -143,10 +143,9 @@ uint32_t GetMinImageCount(vk::Renderer *renderer,
     return minImageCount;
 }
 
-constexpr VkImageUsageFlags kSurfaceVkImageUsageFlags =
-    VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_SAMPLED_BIT;
+constexpr VkImageUsageFlags kSurfaceVkImageUsageFlags = VK_IMAGE_USAGE_SAMPLED_BIT;
 constexpr VkImageUsageFlags kSurfaceVkColorImageUsageFlags =
-    kSurfaceVkImageUsageFlags | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
+    kTransferImageFlags | kSurfaceVkImageUsageFlags | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
 constexpr VkImageUsageFlags kSurfaceVkDepthStencilImageUsageFlags =
     kSurfaceVkImageUsageFlags | VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
 
@@ -184,12 +183,23 @@ angle::Result InitImageHelper(DisplayVk *displayVk,
                               bool hasProtectedContent,
                               vk::ImageHelper *imageHelper)
 {
+    vk::Renderer *renderer             = displayVk->getRenderer();
     const angle::Format &textureFormat = vkFormat.getActualRenderableImageFormat();
     bool isDepthOrStencilFormat        = textureFormat.hasDepthOrStencilBits();
-    VkImageUsageFlags usage = isDepthOrStencilFormat ? kSurfaceVkDepthStencilImageUsageFlags
-                                                     : kSurfaceVkColorImageUsageFlags;
+    VkImageUsageFlags usage;
+    if (isDepthOrStencilFormat)
+    {
+        usage = kSurfaceVkDepthStencilImageUsageFlags;
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        {
+            usage |= kTransferImageFlags;
+        }
+    }
+    else
+    {
+        usage = kSurfaceVkColorImageUsageFlags;
+    }
 
-    vk::Renderer *renderer = displayVk->getRenderer();
     // If shaders may be fetching from this, we need this image to be an input
     const bool isColorAndNeedsInputUsage =
         !isDepthOrStencilFormat && ColorNeedsInputAttachmentUsage(renderer->getFeatures());
@@ -1833,6 +1843,10 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         const vk::Format &dsFormat = renderer->getFormat(mState.config->depthStencilFormat);
 
         VkImageUsageFlags dsUsage = kSurfaceVkDepthStencilImageUsageFlags;
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        {
+            dsUsage |= kTransferImageFlags;
+        }
         if (DepthStencilNeedsInputAttachmentUsage(renderer->getFeatures()))
         {
             dsUsage |= VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT;
