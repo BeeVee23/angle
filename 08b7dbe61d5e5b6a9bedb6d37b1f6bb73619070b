@@ -16,6 +16,24 @@
       "message": "Would it make sense to add this for all backends? While you\u0027re at it, it\u0027d be good to have equivalent metrics for metal shader compilation and `glLinkProgram`. I\u0027d also add one for `vkCreateGraphicsPipelines`/`vkCreateComputePipelines`.",
       "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a8f3dd_dd907718",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-10-08T13:59:21Z",
+      "side": 1,
+      "message": "I will add them in the follow-up CLs. Will need to add equivalent metrics\u0027 descriptions in the chromium\u0027s histograms.xml as well.\n\nIf you are OK with that, please +2 this. Thanks.",
+      "parentUuid": "39e895ad_3e9b4e24",
+      "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
