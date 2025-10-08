@@ -578,7 +578,7 @@ angle::Result InitMappableAllocation(ErrorContext *context,
                                      VkMemoryPropertyFlags memoryPropertyFlags);
 
 VkResult AllocateBufferMemory(ErrorContext *context,
-                              vk::MemoryAllocationType memoryAllocationType,
+                              MemoryAllocationType memoryAllocationType,
                               VkMemoryPropertyFlags requestedMemoryPropertyFlags,
                               VkMemoryPropertyFlags *memoryPropertyFlagsOut,
                               const void *extraAllocationInfo,
@@ -588,7 +588,7 @@ VkResult AllocateBufferMemory(ErrorContext *context,
                               VkDeviceSize *sizeOut);
 
 VkResult AllocateImageMemory(ErrorContext *context,
-                             vk::MemoryAllocationType memoryAllocationType,
+                             MemoryAllocationType memoryAllocationType,
                              VkMemoryPropertyFlags memoryPropertyFlags,
                              VkMemoryPropertyFlags *memoryPropertyFlagsOut,
                              const void *extraAllocationInfo,
@@ -597,8 +597,17 @@ VkResult AllocateImageMemory(ErrorContext *context,
                              DeviceMemory *deviceMemoryOut,
                              VkDeviceSize *sizeOut);
 
+VkResult AllocateImageWithTileMemory(ErrorContext *context,
+                                     MemoryAllocationType memoryAllocationType,
+                                     VkMemoryPropertyFlags requestedMemoryPropertyFlags,
+                                     VkMemoryPropertyFlags *memoryPropertyFlagsOut,
+                                     Image *image,
+                                     uint32_t *memoryTypeIndexOut,
+                                     DeviceMemory *deviceMemoryOut,
+                                     VkDeviceSize *sizeOut);
+
 VkResult AllocateImageMemoryWithRequirements(ErrorContext *context,
-                                             vk::MemoryAllocationType memoryAllocationType,
+                                             MemoryAllocationType memoryAllocationType,
                                              VkMemoryPropertyFlags memoryPropertyFlags,
                                              const VkMemoryRequirements &memoryRequirements,
                                              const void *extraAllocationInfo,
