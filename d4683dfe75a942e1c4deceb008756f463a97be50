@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60d35e7_a49efc33",
+        "filename": "src/libANGLE/Context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-08T22:39:34Z",
+      "side": 1,
+      "message": "Thanks. Updated.",
+      "parentUuid": "b23e0dc9_9304313a",
+      "range": {
+        "startLine": 1102,
+        "startChar": 0,
+        "endLine": 1102,
+        "endChar": 36
+      },
+      "revId": "d4683dfe75a942e1c4deceb008756f463a97be50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2630856_61ea8278",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-08T19:59:57Z",
       "side": 1,
       "message": "Maybe have an helper API to do this since it repeats?",
+      "range": {
+        "startLine": 908,
+        "startChar": 20,
+        "endLine": 912,
+        "endChar": 72
+      },
+      "revId": "d4683dfe75a942e1c4deceb008756f463a97be50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146ed486_c188ee3f",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-08T22:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2630856_61ea8278",
       "range": {
         "startLine": 908,
         "startChar": 20,
