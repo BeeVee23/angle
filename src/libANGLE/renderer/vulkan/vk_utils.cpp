@@ -310,6 +310,20 @@ bool GetAvailableValidationLayers(const std::vector<VkLayerProperties> &layerPro
     return true;
 }
 
+bool MeetsQCOMTileMemoryRequirement(VkImageType imageType,
+                                    VkImageTiling tilingMode,
+                                    VkImageUsageFlags usageFlags,
+                                    VkImageCreateFlags createFlags,
+                                    uint32_t levelCount,
+                                    uint32_t layerCount,
+                                    VkSampleCountFlagBits sampleCountFlagBits)
+{
+    return imageType == VK_IMAGE_TYPE_2D && tilingMode == VK_IMAGE_TILING_OPTIMAL &&
+           createFlags == 0 && levelCount == 1 && layerCount == 1 &&
+           sampleCountFlagBits == VK_SAMPLE_COUNT_1_BIT &&
+           (usageFlags & ~kQCOMTileMemoryAllowedImageUsageBits) == 0;
+}
+
 namespace vk
 {
 namespace
