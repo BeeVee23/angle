@@ -390,6 +390,7 @@ TParseContext::TParseContext(TSymbolTable &symt,
       mMaxAtomicCounterBufferSize(resources.MaxAtomicCounterBufferSize),
       mMaxShaderStorageBufferBindings(resources.MaxShaderStorageBufferBindings),
       mMaxPixelLocalStoragePlanes(resources.MaxPixelLocalStoragePlanes),
+      mMaxFunctionParameters(resources.MaxFunctionParameters),
       mDeclaringFunction(false),
       mDeclaringMain(false),
       mIsMainDeclared(false),
@@ -4736,6 +4737,13 @@ TIntermFunctionDefinition *TParseContext::addFunctionDefinition(
     {
         error(location,
               "function does not return a value:", functionPrototype->getFunction()->name());
+    }
+    if (mCompileOptions.limitExpressionComplexity &&
+        functionPrototype->getFunction()->getParamCount() >
+            static_cast<unsigned int>(mMaxFunctionParameters))
+    {
+        error(location,
+              "function has too many parameters:", functionPrototype->getFunction()->name());
     }
 
     if (functionBody == nullptr)
