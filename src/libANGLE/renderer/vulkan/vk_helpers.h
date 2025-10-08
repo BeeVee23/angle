@@ -2123,9 +2123,7 @@ class ImageHelper final : public Resource, public angle::Subject
                        uint32_t layerCount,
                        bool isRobustResourceInitEnabled,
                        bool hasProtectedContent);
-    angle::Result initFromCreateInfo(ErrorContext *context,
-                                     const VkImageCreateInfo &requestedCreateInfo,
-                                     VkMemoryPropertyFlags memoryPropertyFlags);
+
     angle::Result copyToBufferOneOff(ErrorContext *context,
                                      BufferHelper *stagingBuffer,
                                      VkBufferImageCopy copyRegion);
@@ -2308,7 +2306,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Helper for initExternal and users to extract the view formats of the image from the pNext
     // chain in VkImageCreateInfo.
-    void deriveImageViewFormatFromCreateInfoPNext(VkImageCreateInfo &imageInfo,
+    void deriveImageViewFormatFromCreateInfoPNext(const VkImageCreateInfo &imageInfo,
                                                   ImageFormats &formatOut);
 
     // Release the underlying VkImage object for garbage collection.
