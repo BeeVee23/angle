@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2564f76f_ee9b931c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-08T17:56:54Z",
+      "side": 1,
+      "message": "Ah good point, we definitely need to onboard ANGLE builders onto the builder health too. We can submit this first and then generate health metrics for the ANGLE project.",
+      "parentUuid": "70dfab18_cc53293e",
+      "revId": "eea2073dccfbfee0aae9ff0d713a8063d89cb2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f1ac042_adde5828",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-08T17:30:11Z",
       "side": 1,
       "message": "I think I prefer True here.\nIf I don\u0027t receive email, there can be 2 reasons:\n1. all is healthy\n2. sending email is broken\n\nSo, getting the email regularly gives me confidence.",
+      "range": {
+        "startLine": 8,
+        "startChar": 25,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "eea2073dccfbfee0aae9ff0d713a8063d89cb2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5e6a2c_5c3a26bf",
+        "filename": "infra/config/notifiers.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-08T17:56:54Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "0f1ac042_adde5828",
       "range": {
         "startLine": 8,
         "startChar": 25,
