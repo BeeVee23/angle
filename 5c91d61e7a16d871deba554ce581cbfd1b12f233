@@ -105,6 +105,24 @@
       "message": "Alexey / Chris, how does this CL look independently of everything else?\n\nThe linux-tsan-test failure looks like a real issue given the failure of PixelLocalStorageTest.ForgetBarrier/ES3_Vulkan_SwiftShader_EmulatePixelLocalStorage  .",
       "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0bc0d3_0953154f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-08T02:53:22Z",
+      "side": 1,
+      "message": "I reran the bot, the failure was a 120s timeout. It might be a very unfortunately timed flake :-S",
+      "parentUuid": "1afafe31_ab5d5fae",
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
