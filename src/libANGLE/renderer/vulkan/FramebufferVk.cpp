@@ -1266,13 +1266,38 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         srcFramebufferVk->restageDeferredClearsForReadFramebuffer(contextVk);
     }
 
-    // We can sometimes end up in a blit with some clear commands saved. Ensure all clear commands
-    // are issued before we issue the blit command.
-    ANGLE_TRY(flushDeferredClears(contextVk));
-
     const bool blitColorBuffer   = (mask & GL_COLOR_BUFFER_BIT) != 0;
     const bool blitDepthBuffer   = (mask & GL_DEPTH_BUFFER_BIT) != 0;
     const bool blitStencilBuffer = (mask & GL_STENCIL_BUFFER_BIT) != 0;
+
+    if (blitDepthBuffer || blitStencilBuffer)
+    {
+        RenderTargetVk *readRenderTarget = srcFramebufferVk->getDepthStencilRenderTarget();
+        if (!readRenderTarget->getImageForCopy().canTransfer())
+        {
+            ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+                RenderPassClosureReason::ImageReformatToTransferable));
+            if (!readRenderTarget->getImageForCopy().canTransfer())
+            {
+                ANGLE_TRY(readRenderTarget->getImageForCopy().reinitAsTransferable(contextVk));
+            }
+        }
+
+        RenderTargetVk *drawRenderTarget = mRenderTargetCache.getDepthStencil();
+        if (!drawRenderTarget->getImageForWrite().canTransfer())
+        {
+            ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+                RenderPassClosureReason::ImageReformatToTransferable));
+            if (!drawRenderTarget->getImageForWrite().canTransfer())
+            {
+                ANGLE_TRY(drawRenderTarget->getImageForWrite().reinitAsTransferable(contextVk));
+            }
+        }
+    }
+
+    // We can sometimes end up in a blit with some clear commands saved. Ensure all clear commands
+    // are issued before we issue the blit command.
+    ANGLE_TRY(flushDeferredClears(contextVk));
 
     // If a framebuffer contains a mixture of multisampled and multisampled-render-to-texture
     // attachments, this function could be simultaneously doing a blit on one attachment and resolve
@@ -1584,9 +1609,11 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
 
     if (blitDepthBuffer || blitStencilBuffer)
     {
-        bool forceBlitWithDraw                = true;
+        bool forceBlitWithDraw                = false;
         RenderTargetVk *readRenderTarget      = srcFramebufferVk->getDepthStencilRenderTarget();
         RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
+
+        ASSERT(drawRenderTarget->getImageForWrite().canTransfer());
 
         AdjustBlitAreas(readRenderTarget, &sourceArea, &destArea, &srcFramebufferDimensions,
                         dstFramebufferDimensions, srcFramebufferRotation, &dstFramebufferRotation,
@@ -1606,7 +1633,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                                   (noFlip || !disableFlippingBlitWithCommand) &&
                                   HasSrcBlitFeature(renderer, readRenderTarget) &&
                                   HasDstBlitFeature(renderer, drawRenderTarget) &&
-                                  rotation == SurfaceRotation::Identity;
+                                  rotation == SurfaceRotation::Identity &&
+                                  readRenderTarget->getImageForCopy().canTransfer();
         bool areChannelsBlitCompatible =
             AreSrcAndDstDepthStencilChannelsBlitCompatible(readRenderTarget, drawRenderTarget);
 

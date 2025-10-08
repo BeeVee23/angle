@@ -2158,7 +2158,6 @@ class ImageHelper final : public Resource, public angle::Subject
                                YcbcrConversionDesc conversionDesc,
                                const void *compressionControl);
     VkResult initMemory(ErrorContext *context,
-                        const MemoryProperties &memoryProperties,
                         VkMemoryPropertyFlags flags,
                         VkMemoryPropertyFlags excludedFlags,
                         const VkMemoryRequirements *memoryRequirements,
@@ -2341,6 +2340,7 @@ class ImageHelper final : public Resource, public angle::Subject
                              GLint samples,
                              bool isRobustResourceInitEnabled);
     void resetImageWeakReference();
+    angle::Result reinitAsTransferable(ContextVk *contextVk);
 
     const Image &getImage() const { return mImage; }
     const DeviceMemory &getDeviceMemory() const { return mDeviceMemory; }
@@ -2874,6 +2874,11 @@ class ImageHelper final : public Resource, public angle::Subject
     void updatePipelineStageAccessHistory(Renderer *renderer);
 
     bool areStagedUpdatesClearOnly();
+    bool canTransfer() const { return (mUsage & kTransferImageFlags) == kTransferImageFlags; }
+    bool isTileMemoryCompatible() const { return mTileMemoryCompatible; }
+    bool useTileMemory() const { return mUseTileMemory; }
+    bool isAnySubresourceContentDefined() const;
+    void onRenderPassStore() { mEverHasAnyRenderPassStore = true; }
 
   private:
     ANGLE_ENABLE_STRUCT_PADDING_WARNINGS
@@ -3058,7 +3063,8 @@ class ImageHelper final : public Resource, public angle::Subject
     // channels.
     VkColorComponentFlags getEmulatedChannelsMask() const;
     void stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, bool isExternalImage);
-    bool verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpdates &updates);
+    bool verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpdates &updates) const;
+    bool verifyOnlyContainsClearUpdate() const;
 
     // Clear either color or depth/stencil based on image format.
     void clear(Renderer *renderer,
@@ -3110,6 +3116,11 @@ class ImageHelper final : public Resource, public angle::Subject
                                                           gl::LevelIndex levelGLStart,
                                                           gl::LevelIndex levelGLLimit,
                                                           bool *otherUpdatesToFlushOut);
+
+    angle::Result flushStagedClearUpdatesNoTransfer(ContextVk *contextVk,
+                                                    gl::LevelIndex levelGLStart,
+                                                    gl::LevelIndex levelGLLimit);
+    angle::Result clearImageNoTransfer(ContextVk *contextVk);
 
     // Flushes staged updates to a range of levels and layers from start to end. The updates do not
     // include ClearEmulatedChannelsOnly, which are processed in a separate function.
@@ -3258,6 +3269,7 @@ class ImageHelper final : public Resource, public angle::Subject
     VkImageTiling mTilingMode;
     VkImageCreateFlags mCreateFlags;
     VkImageUsageFlags mUsage;
+    VkMemoryPropertyFlags mMemoryPropertyFlags;
     // For Android swapchain images, the Vulkan VkImage must be "rotated".  However, most of ANGLE
     // uses non-rotated extents (i.e. the way the application views the extents--see "Introduction
     // to Android rotation and pre-rotation" in "SurfaceVk.cpp").  Thus, mExtents are non-rotated.
@@ -3299,6 +3311,13 @@ class ImageHelper final : public Resource, public angle::Subject
     bool mIsReleasedToExternal;
     // Whether this image came from a foreign source.
     bool mIsForeignImage;
+
+    // True if image is compatible with tile memory
+    bool mTileMemoryCompatible;
+    // True if it actually uses tile memory.
+    bool mUseTileMemory;
+    // True if it ever has any store op
+    bool mEverHasAnyRenderPassStore;
 
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;
@@ -3938,6 +3957,7 @@ class CommandResources : angle::NonCopyable
 
     void onImageTransferRead(VkImageAspectFlags aspectFlags, ImageHelper *image)
     {
+        ASSERT(image->canTransfer());
         onImageRead(aspectFlags, ImageAccess::TransferSrc, image);
     }
     void onImageTransferWrite(gl::LevelIndex levelStart,
@@ -3947,6 +3967,7 @@ class CommandResources : angle::NonCopyable
                               VkImageAspectFlags aspectFlags,
                               ImageHelper *image)
     {
+        ASSERT(image->canTransfer());
         onImageWrite(levelStart, levelCount, layerStart, layerCount, aspectFlags,
                      ImageAccess::TransferDst, image);
     }
@@ -3961,6 +3982,7 @@ class CommandResources : angle::NonCopyable
                          VkImageAspectFlags aspectFlags,
                          ImageHelper *image)
     {
+        ASSERT(image->canTransfer());
         onImageReadSubresources(readLevelStart, readLevelCount, readLayerStart, readLayerCount,
                                 aspectFlags, ImageAccess::TransferSrcDst, image);
         onImageWrite(writeLevelStart, writeLevelCount, writeLayerStart, writeLayerCount,
@@ -4007,6 +4029,7 @@ class CommandResources : angle::NonCopyable
                                            VkImageAspectFlags aspectFlags,
                                            ImageHelper *image)
     {
+        ASSERT(image->canTransfer());
         onImageWrite(levelStart, levelCount, layerStart, layerCount, aspectFlags,
                      ImageAccess::TransferDstAndComputeWrite, image);
     }

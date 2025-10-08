@@ -2090,6 +2090,12 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayoutAndLoadStore(
     finalizeColorImageLoadStore(context, packedAttachmentIndex);
 
     mColorAttachments[packedAttachmentIndex].getImage()->resetRenderPassUsageFlags();
+
+    if (static_cast<RenderPassStoreOp>(mAttachmentOps[packedAttachmentIndex].storeOp) ==
+        RenderPassStoreOp::Store)
+    {
+        mColorAttachments[packedAttachmentIndex].getImage()->onRenderPassStore();
+    }
 }
 
 void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(Context *context)
@@ -2099,6 +2105,15 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(
 
     ASSERT(mDepthAttachment.getImage() == mStencilAttachment.getImage());
     mDepthAttachment.getImage()->resetRenderPassUsageFlags();
+
+    if (static_cast<RenderPassStoreOp>(mAttachmentOps[mDepthStencilAttachmentIndex].storeOp) ==
+            RenderPassStoreOp::Store ||
+        static_cast<RenderPassStoreOp>(
+            mAttachmentOps[mDepthStencilAttachmentIndex].stencilStoreOp) ==
+            RenderPassStoreOp::Store)
+    {
+        mDepthAttachment.getImage()->onRenderPassStore();
+    }
 }
 
 void RenderPassCommandBufferHelper::collectRefCountedEventsGarbage(
@@ -2202,6 +2217,11 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         ASSERT(mDepthResolveAttachment.getImage() == mStencilResolveAttachment.getImage());
         if (mDepthAttachment.getImage() != nullptr)
         {
+            if (mDepthAttachment.getImage()->isTileMemoryCompatible())
+            {
+                contextVk->getShareGroup()->addTileMemoryCompatibleImage(
+                    mDepthAttachment.getImage());
+            }
             finalizeDepthStencilImageLayoutAndLoadStore(contextVk);
         }
         if (mDepthResolveAttachment.getImage() != nullptr)
@@ -5427,6 +5447,7 @@ void ImageHelper::resetCachedProperties()
     mTilingMode                  = VK_IMAGE_TILING_OPTIMAL;
     mCreateFlags                 = kVkImageCreateFlagsNone;
     mUsage                       = 0;
+    mMemoryPropertyFlags         = 0;
     mExtents                     = {};
     mRotatedAspectRatio          = false;
     mIntendedFormatID            = angle::FormatID::NONE;
@@ -5437,6 +5458,9 @@ void ImageHelper::resetCachedProperties()
     mCurrentDeviceQueueIndex     = kInvalidDeviceQueueIndex;
     mIsReleasedToExternal        = false;
     mIsForeignImage              = false;
+    mTileMemoryCompatible        = false;
+    mUseTileMemory               = false;
+    mEverHasAnyRenderPassStore   = false;
     mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
@@ -5757,17 +5781,59 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
         mCreateFlags |= VK_IMAGE_CREATE_PROTECTED_BIT;
     }
 
-    VkImageCreateInfo imageInfo = {};
-    imageInfo.sType             = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
-    imageInfo.pNext             = imageCreateInfoPNext;
-    imageInfo.flags             = mCreateFlags;
-    imageInfo.imageType         = mImageType;
-    imageInfo.format            = actualVkFormat;
-    imageInfo.extent            = mExtents;
-    imageInfo.mipLevels         = mLevelCount;
-    imageInfo.arrayLayers       = mLayerCount;
-    imageInfo.samples =
+    VkSampleCountFlagBits sampleCountFlagBits =
         gl_vk::GetSamples(mSamples, context->getFeatures().limitSampleCountTo2.enabled);
+
+    mTileMemoryCompatible = false;
+    mUseTileMemory        = false;
+    // TODO: Figure out how to deal with DepthStencil format that has emulated channels.
+    // For testing purpose, try to use tile memory for depth stencil attachment if available.
+    if (renderer->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled &&
+        angle::Format::Get(actualFormatID).hasDepthOrStencilBits() &&
+        initialAccess == ImageAccess::Undefined && imageCreateInfoPNext == nullptr &&
+        !HasEmulatedImageChannels(angle::Format::Get(mIntendedFormatID),
+                                  angle::Format::Get(mActualFormatID)))
+    {
+        mTileMemoryCompatible =
+            IsTileMemoryCompatible(mImageType, mTilingMode, mUsage, mCreateFlags, mLevelCount,
+                                   mLayerCount, sampleCountFlagBits);
+        // It also must meet K_QCOM_tile_memory_heap requirement
+        if (mTileMemoryCompatible)
+        {
+            if (renderer->getFeatures().supportsTileMemoryHeap.enabled)
+            {
+                mUsage |= VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM;
+                mUseTileMemory = FormatSupportsUsage(
+                    renderer, actualVkFormat, mImageType, mTilingMode, mUsage, mCreateFlags,
+                    nullptr, nullptr, vk::ImageHelper::FormatSupportCheck::OnlyQuerySuccess);
+                if (!mUseTileMemory)
+                {
+                    mUsage &= ~VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM;
+                    mUsage |= kTransferImageFlags;
+                }
+            }
+            else
+            {
+                mUseTileMemory = true;
+            }
+        }
+    }
+
+    if (!mUseTileMemory)
+    {
+        mUsage |= kTransferImageFlags;
+    }
+
+    VkImageCreateInfo imageInfo     = {};
+    imageInfo.sType                 = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+    imageInfo.pNext                 = imageCreateInfoPNext;
+    imageInfo.flags                 = mCreateFlags;
+    imageInfo.imageType             = mImageType;
+    imageInfo.format                = actualVkFormat;
+    imageInfo.extent                = mExtents;
+    imageInfo.mipLevels             = mLevelCount;
+    imageInfo.arrayLayers           = mLayerCount;
+    imageInfo.samples               = sampleCountFlagBits;
     imageInfo.tiling                = mTilingMode;
     imageInfo.usage                 = mUsage;
     imageInfo.sharingMode           = VK_SHARING_MODE_EXCLUSIVE;
@@ -5882,6 +5948,168 @@ bool ImageHelper::FormatSupportsUsage(const Renderer *renderer,
     return result == VK_SUCCESS;
 }
 
+bool ImageHelper::isAnySubresourceContentDefined() const
+{
+    return IsAnySubresourceContentDefined(mContentDefined) ||
+           IsAnySubresourceContentDefined(mStencilContentDefined);
+}
+
+angle::Result ImageHelper::reinitAsTransferable(ContextVk *contextVk)
+{
+    ASSERT(!canTransfer());
+    ASSERT(mUseTileMemory);
+    Renderer *renderer = contextVk->getRenderer();
+    UtilsVk &utilsVk   = contextVk->getUtils();
+
+    // Because we are cloning this object to another object, we must finalize the layout if it is
+    // being used by current renderpass as attachment. Otherwise we are copying the incorrect layout
+    // since it is determined at endRenderPass time.
+    finalizeImageLayoutInShareContexts(renderer, contextVk, {});
+
+    std::unique_ptr<ImageHelper> prevImage = std::make_unique<ImageHelper>();
+
+    // Move the necessary information for staged update to work, and keep the rest as part of this
+    // object.
+
+    // Usage info
+    prevImage->Resource::operator=(std::move(*this));
+
+    // Vulkan objects
+    prevImage->mImage         = std::move(mImage);
+    prevImage->mDeviceMemory  = std::move(mDeviceMemory);
+    prevImage->mVmaAllocation = std::move(mVmaAllocation);
+
+    // Barrier information.  Note: mLevelCount is set to levelCount so that only the necessary
+    // levels are transitioned when flushing the update.
+    prevImage->mIntendedFormatID            = mIntendedFormatID;
+    prevImage->mActualFormatID              = mActualFormatID;
+    prevImage->mCurrentAccess               = mCurrentAccess;
+    prevImage->mCurrentDeviceQueueIndex     = mCurrentDeviceQueueIndex;
+    prevImage->mLastNonShaderReadOnlyAccess = mLastNonShaderReadOnlyAccess;
+    prevImage->mCurrentShaderReadStageMask  = mCurrentShaderReadStageMask;
+    prevImage->mLevelCount                  = mLevelCount;
+    prevImage->mLayerCount                  = mLayerCount;
+    prevImage->mImageSerial                 = mImageSerial;
+    prevImage->mAllocationSize              = mAllocationSize;
+    prevImage->mMemoryAllocationType        = mMemoryAllocationType;
+    prevImage->mMemoryTypeIndex             = mMemoryTypeIndex;
+    prevImage->mUsage                       = mUsage;
+    prevImage->mUseTileMemory               = mUseTileMemory;
+    // other
+    prevImage->mVkImageCreateInfo    = mVkImageCreateInfo;
+    prevImage->mImageType            = mImageType;
+    prevImage->mTilingMode           = mTilingMode;
+    prevImage->mCreateFlags          = mCreateFlags;
+    prevImage->mMemoryPropertyFlags  = mMemoryPropertyFlags;
+    prevImage->mExtents              = mExtents;
+    prevImage->mRotatedAspectRatio   = mRotatedAspectRatio;
+    prevImage->mSamples              = mSamples;
+    prevImage->mRenderPassUsageFlags = mRenderPassUsageFlags;
+    prevImage->mBarrierQueueSerial   = mBarrierQueueSerial;
+    if (mCurrentEvent.valid())
+    {
+        prevImage->mCurrentEvent = std::move(mCurrentEvent);
+    }
+    if (mLastNonShaderReadOnlyEvent.valid())
+    {
+        prevImage->mLastNonShaderReadOnlyEvent = std::move(mLastNonShaderReadOnlyEvent);
+    }
+    prevImage->mPipelineStageAccessHeuristic    = mPipelineStageAccessHeuristic;
+    prevImage->mIsReleasedToExternal            = mIsReleasedToExternal;
+    prevImage->mIsForeignImage                  = mIsForeignImage;
+    prevImage->mYcbcrConversionDesc             = mYcbcrConversionDesc;
+    prevImage->mFirstAllocatedLevel             = mFirstAllocatedLevel;
+    prevImage->mViewFormats                     = mViewFormats;
+    prevImage->mCurrentSingleClearValue         = mCurrentSingleClearValue;
+    prevImage->mContentDefined                  = mContentDefined;
+    prevImage->mStencilContentDefined           = mStencilContentDefined;
+    prevImage->mSubresourcesWrittenSinceBarrier = mSubresourcesWrittenSinceBarrier;
+
+    // Reset information for current (invalid) image.
+    mCurrentAccess               = ImageAccess::Undefined;
+    mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
+    mCurrentShaderReadStageMask  = 0;
+    mImageSerial                 = renderer->getResourceSerialFactory().generateImageSerial();
+    mUsage = (mUsage & ~VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM) | kTransferImageFlags;
+    mVkImageCreateInfo.usage =
+        (mVkImageCreateInfo.usage & ~VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM) | kTransferImageFlags;
+    // It no longer compatile for tile memory
+    mTileMemoryCompatible = false;
+    mUseTileMemory        = false;
+    contextVk->getPerfCounters().tileMemoryImages--;
+    contextVk->getPerfCounters().tileMemoryImagesFallingback++;
+    ANGLE_VK_TRY(contextVk, mImage.init(contextVk->getDevice(), mVkImageCreateInfo));
+
+    VkMemoryPropertyFlags memoryPropertyFlagsOut;
+    if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
+    {
+        // Get memory requirements for the allocation.
+        VkMemoryRequirements memoryRequirements;
+        mImage.getMemoryRequirements(renderer->getDevice(), &memoryRequirements);
+
+        const bool allocateDedicatedMemory =
+            renderer->getImageMemorySuballocator().needsDedicatedMemory(memoryRequirements.size);
+
+        // While it may be preferable to allocate the image on the device, it should also be
+        // possible to allocate on other memory types if the device is out of memory.
+        VkMemoryPropertyFlags requiredFlags  = mMemoryPropertyFlags;
+        VkMemoryPropertyFlags preferredFlags = mMemoryPropertyFlags;
+        ANGLE_VK_TRY(contextVk, renderer->getImageMemorySuballocator().allocateAndBindMemory(
+                                    contextVk, &mImage, &mVkImageCreateInfo, requiredFlags,
+                                    preferredFlags, &memoryRequirements, allocateDedicatedMemory,
+                                    mMemoryAllocationType, &mVmaAllocation, &memoryPropertyFlagsOut,
+                                    &mMemoryTypeIndex, &mAllocationSize));
+    }
+    else
+    {
+        const void *extraAllocationInfoPtr =
+            renderer->getFeatures().supportsBufferDeviceAddress.enabled
+                ? &kMemoryAllocateDeviceAddressFlags
+                : nullptr;
+
+        ANGLE_VK_TRY(contextVk,
+                     AllocateImageMemory(contextVk, mMemoryAllocationType, mMemoryPropertyFlags,
+                                         &memoryPropertyFlagsOut, extraAllocationInfoPtr, &mImage,
+                                         &mMemoryTypeIndex, &mDeviceMemory, &mAllocationSize));
+    }
+
+    const angle::Format &actualFormat = getActualFormat();
+    VkImageAspectFlags aspectFlags    = 0;
+    if (actualFormat.depthBits > 0 && IsAnySubresourceContentDefined(mContentDefined))
+    {
+        aspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
+    }
+    if (actualFormat.stencilBits > 0 && IsAnySubresourceContentDefined(mStencilContentDefined))
+    {
+        aspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
+    }
+
+    // Copy data from the previous image.
+    ANGLE_TRY(utilsVk.copySimpleDepthStencilImageNoTransfer(contextVk, aspectFlags, this,
+                                                            prevImage.get()));
+
+    // For testing purpose, we clear the original memory so that if any view still using it, it will
+    // break
+    if (contextVk->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
+    {
+        ANGLE_TRY(prevImage->clearImageNoTransfer(contextVk));
+        // onStateChange will trigger RenderBufferVk/SurfaceVk to release previous ImageViews. They
+        // don't know the existence of  prevImage, which means will still use this ImageHelper's
+        // mUse to track ImageView's GPU use. clearImageNoTransfer only updates prevImage's mUse,
+        // thus we have to copy to this ImageHelper.
+        mUse = prevImage->mUse;
+    }
+
+    prevImage->releaseImage(renderer);
+    prevImage.release();
+
+    // Notify RenderBufferVk/SurfaceVk so that they can free all cached objects like ImageViews and
+    // VkFramebuffers.
+    onStateChange(angle::SubjectMessage::InternalMemoryAllocationChanged);
+
+    return angle::Result::Continue;
+}
+
 void ImageHelper::setImageFormatsFromActualFormat(VkFormat actualFormat,
                                                   ImageFormats &imageFormatsOut)
 {
@@ -5938,6 +6166,11 @@ void ImageHelper::releaseImage(Renderer *renderer)
 {
     if (mImage.valid())
     {
+        if (mUseTileMemory && mEverHasAnyRenderPassStore)
+        {
+            INFO() << "Image " << mImage.getHandle() << " use tile memory saved storeOp bandwidth";
+        }
+
         GarbageObjects garbageObjects;
         garbageObjects.reserve(2);
         garbageObjects.emplace_back(GarbageObject::Get(&mImage));
@@ -5979,6 +6212,10 @@ void ImageHelper::releaseImageFromShareContexts(Renderer *renderer,
 {
     finalizeImageLayoutInShareContexts(renderer, contextVk, imageSiblingSerial);
     contextVk->addToPendingImageGarbage(mUse, mAllocationSize);
+    if (mTileMemoryCompatible)
+    {
+        contextVk->getShareGroup()->removeTileMemoryCompatibleImage(this);
+    }
     releaseImage(renderer);
 }
 
@@ -6173,7 +6410,6 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
 }
 
 VkResult ImageHelper::initMemory(ErrorContext *context,
-                                 const MemoryProperties &memoryProperties,
                                  VkMemoryPropertyFlags flags,
                                  VkMemoryPropertyFlags excludedFlags,
                                  const VkMemoryRequirements *memoryRequirements,
@@ -6182,32 +6418,56 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
                                  VkMemoryPropertyFlags *flagsOut,
                                  VkDeviceSize *sizeOut)
 {
-    mMemoryAllocationType = allocationType;
-
+    Renderer *renderer = context->getRenderer();
     // To allocate memory here, if possible, we use the image memory suballocator which uses VMA.
     ASSERT(excludedFlags < VK_MEMORY_PROPERTY_FLAG_BITS_MAX_ENUM);
-    Renderer *renderer = context->getRenderer();
-    if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
-    {
-        // While it may be preferable to allocate the image on the device, it should also be
-        // possible to allocate on other memory types if the device is out of memory.
-        VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
-        VkMemoryPropertyFlags preferredFlags = flags;
-        VK_RESULT_TRY(renderer->getImageMemorySuballocator().allocateAndBindMemory(
-            context, &mImage, &mVkImageCreateInfo, requiredFlags, preferredFlags,
-            memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType, &mVmaAllocation,
-            flagsOut, &mMemoryTypeIndex, &mAllocationSize));
-    }
-    else
-    {
-        const void *extraAllocationInfoPtr =
-            context->getFeatures().supportsBufferDeviceAddress.enabled
-                ? &kMemoryAllocateDeviceAddressFlags
-                : nullptr;
+    ASSERT(!mDeviceMemory.valid());
 
-        VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
-                                          extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
-                                          &mDeviceMemory, &mAllocationSize));
+    mMemoryAllocationType = allocationType;
+    mMemoryPropertyFlags  = flags;
+
+    // First try allocate tile memory if requested
+    if (mUseTileMemory)
+    {
+        if (renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        {
+            VK_RESULT_TRY(AllocateImageWithTileMemory(context, mMemoryAllocationType, flags,
+                                                      flagsOut, &mImage, &mMemoryTypeIndex,
+                                                      &mDeviceMemory, &mAllocationSize));
+        }
+        else
+        {
+            VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                              nullptr, &mImage, &mMemoryTypeIndex, &mDeviceMemory,
+                                              &mAllocationSize));
+        }
+        context->getPerfCounters().tileMemoryImages++;
+    }
+
+    if (!mDeviceMemory.valid())
+    {
+        if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
+        {
+            // While it may be preferable to allocate the image on the device, it should also be
+            // possible to allocate on other memory types if the device is out of memory.
+            VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
+            VkMemoryPropertyFlags preferredFlags = flags;
+            VK_RESULT_TRY(renderer->getImageMemorySuballocator().allocateAndBindMemory(
+                context, &mImage, &mVkImageCreateInfo, requiredFlags, preferredFlags,
+                memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType, &mVmaAllocation,
+                flagsOut, &mMemoryTypeIndex, &mAllocationSize));
+        }
+        else
+        {
+            const void *extraAllocationInfoPtr =
+                context->getFeatures().supportsBufferDeviceAddress.enabled
+                    ? &kMemoryAllocateDeviceAddressFlags
+                    : nullptr;
+
+            VK_RESULT_TRY(AllocateImageMemory(context, mMemoryAllocationType, flags, flagsOut,
+                                              extraAllocationInfoPtr, &mImage, &mMemoryTypeIndex,
+                                              &mDeviceMemory, &mAllocationSize));
+        }
     }
 
     mCurrentDeviceQueueIndex = context->getDeviceQueueIndex();
@@ -6241,8 +6501,8 @@ angle::Result ImageHelper::initMemoryAndNonZeroFillIfNeeded(
         renderer->getImageMemorySuballocator().needsDedicatedMemory(memoryRequirements.size);
 
     ANGLE_VK_TRY(context,
-                 initMemory(context, memoryProperties, flags, 0, &memoryRequirements,
-                            allocateDedicatedMemory, allocationType, &outputFlags, &outputSize));
+                 initMemory(context, flags, 0, &memoryRequirements, allocateDedicatedMemory,
+                            allocationType, &outputFlags, &outputSize));
 
     // Memory can only be non-zero initialized if the TRANSFER_DST usage is set.  This is normally
     // the case, but not with |initImplicitMultisampledRenderToTexture| which creates a
@@ -6468,6 +6728,11 @@ angle::Result ImageHelper::initReinterpretedLayerImageView(ContextVk *contextVk,
 void ImageHelper::destroy(Renderer *renderer)
 {
     VkDevice device = renderer->getDevice();
+
+    if (mImage.valid() && mUseTileMemory && mEverHasAnyRenderPassStore)
+    {
+        INFO() << "Image " << mImage.getHandle() << " use tile memory saved storeOp bandwidth";
+    }
 
     // mDeviceMemory and mVmaAllocation should not be valid at the same time.
     ASSERT(!mDeviceMemory.valid() || !mVmaAllocation.valid());
@@ -7669,6 +7934,7 @@ void ImageHelper::clear(Renderer *renderer,
 {
     const angle::Format &angleFormat = getActualFormat();
     bool isDepthStencil              = angleFormat.hasDepthOrStencilBits();
+    ASSERT(canTransfer());
 
     if (isDepthStencil)
     {
@@ -9431,7 +9697,7 @@ void ImageHelper::stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, b
     }
 }
 
-bool ImageHelper::verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpdates &updates)
+bool ImageHelper::verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpdates &updates) const
 {
     bool isIteratingEmulatedClears = true;
 
@@ -9456,6 +9722,22 @@ bool ImageHelper::verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpd
         return false;
     }
 
+    return true;
+}
+
+bool ImageHelper::verifyOnlyContainsClearUpdate() const
+{
+    for (const SubresourceUpdates &updates : mSubresourceUpdates)
+    {
+        for (const SubresourceUpdate &update : updates)
+        {
+            if (update.updateSource != UpdateSource::Clear &&
+                update.updateSource != UpdateSource::ClearAfterInvalidate)
+            {
+                return false;
+            }
+        }
+    }
     return true;
 }
 
@@ -9509,6 +9791,9 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
     prevImage->get().mAllocationSize              = mAllocationSize;
     prevImage->get().mMemoryAllocationType        = mMemoryAllocationType;
     prevImage->get().mMemoryTypeIndex             = mMemoryTypeIndex;
+    prevImage->get().mUsage                       = mUsage;
+    prevImage->get().mUseTileMemory               = mUseTileMemory;
+    prevImage->get().mMemoryPropertyFlags         = mMemoryPropertyFlags;
 
     // Reset information for current (invalid) image.
     mCurrentAccess               = ImageAccess::Undefined;
@@ -9618,6 +9903,56 @@ angle::Result ImageHelper::flushSingleSubresourceStagedUpdates(ContextVk *contex
     return flushStagedUpdates(contextVk, levelGL, levelGL + 1, layer, layer + layerCount, {});
 }
 
+angle::Result ImageHelper::clearImageNoTransfer(ContextVk *contextVk)
+{
+    UtilsVk::ClearTextureParameters params = {};
+    params.aspectFlags                     = getAspectFlags();
+    params.level                           = vk::LevelIndex(0);
+    params.layer                           = 0;
+    params.clearArea                       = gl::Box(0, 0, 0, mExtents.width, mExtents.height, 1);
+    params.clearValue                      = {};
+    ANGLE_TRY(contextVk->getUtils().clearTexture(contextVk, this, params));
+
+    return angle::Result::Continue;
+}
+
+angle::Result ImageHelper::flushStagedClearUpdatesNoTransfer(ContextVk *contextVk,
+                                                             gl::LevelIndex levelGLStart,
+                                                             gl::LevelIndex levelGLLimit)
+{
+    for (gl::LevelIndex updateMipLevelGL = levelGLStart; updateMipLevelGL < levelGLLimit;
+         ++updateMipLevelGL)
+    {
+        // It is expected that the checked mip levels in this loop do not surpass the size of
+        // mSubresourceUpdates.
+        SubresourceUpdates *levelUpdates = getLevelUpdates(updateMipLevelGL);
+        ASSERT(levelUpdates != nullptr);
+
+        // The levels with no updates should be skipped.
+        if (levelUpdates->empty())
+        {
+            continue;
+        }
+
+        const SubresourceUpdate &update = levelUpdates->front();
+        ASSERT(update.updateSource == UpdateSource::Clear ||
+               update.updateSource == UpdateSource::ClearAfterInvalidate);
+        ASSERT(!mCurrentSingleClearValue.valid());
+
+        UtilsVk::ClearTextureParameters params = {};
+        params.aspectFlags                     = update.data.clear.aspectFlags;
+        params.level                           = vk::LevelIndex(0);
+        params.layer                           = 0;
+        params.clearArea  = gl::Box(0, 0, 0, mExtents.width, mExtents.height, 1);
+        params.clearValue = update.data.clear.value;
+        ANGLE_TRY(contextVk->getUtils().clearTexture(contextVk, this, params));
+
+        levelUpdates->clear();
+    }
+
+    return angle::Result::Continue;
+}
+
 angle::Result ImageHelper::flushStagedClearEmulatedChannelsUpdates(ContextVk *contextVk,
                                                                    gl::LevelIndex levelGLStart,
                                                                    gl::LevelIndex levelGLLimit,
@@ -9685,6 +10020,7 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                                                   const gl::TexLevelMask &skipLevelsAllFaces)
 {
     Renderer *renderer = contextVk->getRenderer();
+    ASSERT(canTransfer());
 
     const angle::FormatID &actualformat   = getActualFormatID();
     const angle::FormatID &intendedFormat = getIntendedFormatID();
@@ -10033,6 +10369,12 @@ angle::Result ImageHelper::flushStagedUpdates(ContextVk *contextVk,
     }
 
     ASSERT(validateSubresourceUpdateRefCountsConsistent());
+
+    if (!canTransfer())
+    {
+        ASSERT(verifyOnlyContainsClearUpdate());
+        return flushStagedClearUpdatesNoTransfer(contextVk, levelGLStart, levelGLEnd);
+    }
 
     // Process the clear emulated channels from the updates first. They are expected to be at the
     // beginning of the level updates.
@@ -10884,6 +11226,13 @@ angle::Result ImageHelper::readPixels(ContextVk *contextVk,
                                       void *pixels)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ImageHelper::readPixels");
+
+    if (!canTransfer())
+    {
+        ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+            RenderPassClosureReason::ImageReformatToTransferable));
+        ANGLE_TRY(reinitAsTransferable(contextVk));
+    }
 
     const angle::Format &readFormat = getActualFormat();
 

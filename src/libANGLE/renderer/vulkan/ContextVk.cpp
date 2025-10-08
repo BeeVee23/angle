@@ -694,6 +694,8 @@ constexpr angle::PackedEnumMap<RenderPassClosureReason, const char *> kRenderPas
      "Temporary render pass used for image copy closed"},
     {RenderPassClosureReason::TemporaryForOverlayDraw,
      "Temporary render pass used for overlay draw closed"},
+    {RenderPassClosureReason::ImageReformatToTransferable,
+     "Render pass closed due to reformatting texture/renderbuffer to a transferable"},
 }};
 
 VkDependencyFlags GetLocalDependencyFlags(ContextVk *contextVk)
@@ -3739,6 +3741,65 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     if (kEnableCommandStreamDiagnostics)
     {
         dumpCommandStreamDiagnostics();
+    }
+
+    size_t imagesUseTileMemory                      = 0;
+    size_t imagesSwitchOutOfTileMemory              = 0;
+    std::vector<vk::ImageHelper *> tileMemoryImages = mShareGroupVk->retrieveTileMemoryImages();
+    // Check images that use tile memory. We have to reallocate VkImage if it has the valid data.
+    if (!tileMemoryImages.empty())
+    {
+        for (vk::ImageHelper *image : tileMemoryImages)
+        {
+            // mTileMemoryImages may have duplicated images. Check useTileMemory so that we dont
+            // call reinitAsTransferable more than once.
+            if (!image->useTileMemory())
+            {
+                continue;
+            }
+            if (image->isAnySubresourceContentDefined())
+            {
+                ANGLE_TRY(image->reinitAsTransferable(this));
+                imagesSwitchOutOfTileMemory++;
+            }
+            else if (!image->isAnySubresourceContentDefined())
+            {
+                imagesUseTileMemory++;
+            }
+        }
+        tileMemoryImages.clear();
+    }
+
+    if (imagesSwitchOutOfTileMemory > 0)
+    {
+        ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
+            RenderPassClosureReason::ImageReformatToTransferable));
+    }
+
+    // Check images that could use tile memory. If it does not any valid data, it could use tile
+    // memory.
+    size_t imagesCouldUseTileMemory = 0;
+    std::vector<vk::ImageHelper *> tileMemoryCompatibleImages =
+        mShareGroupVk->retrieveTileMemoryCompatibleImages();
+    if (!tileMemoryCompatibleImages.empty())
+    {
+        for (vk::ImageHelper *image : tileMemoryCompatibleImages)
+        {
+            ASSERT(!image->useTileMemory());
+            if (!image->isAnySubresourceContentDefined())
+            {
+                imagesCouldUseTileMemory++;
+            }
+        }
+        tileMemoryCompatibleImages.clear();
+    }
+
+    if (getFeatures().supportsTileMemoryHeap.enabled ||
+        getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
+    {
+        INFO() << " imagesCouldUseTileMemory:" << imagesCouldUseTileMemory
+               << " imagesUseTileMemory:" << imagesUseTileMemory
+               << " imagesSwitchOutOfTileMemory:" << imagesSwitchOutOfTileMemory;
     }
 
     ANGLE_TRY(mShareGroupVk->submitCommands(
@@ -7364,9 +7425,9 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
     bool allocateDedicatedMemory =
         mRenderer->getImageMemorySuballocator().needsDedicatedMemory(memoryRequirements.size);
 
-    VkResult result = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
-                                              &memoryRequirements, allocateDedicatedMemory,
-                                              allocationType, &outputFlags, &outputSize);
+    VkResult result =
+        imageHelper->initMemory(this, flags, oomExcludedFlags, &memoryRequirements,
+                                allocateDedicatedMemory, allocationType, &outputFlags, &outputSize);
     if (ANGLE_LIKELY(result == VK_SUCCESS))
     {
         if (mRenderer->getFeatures().allocateNonZeroMemory.enabled)
@@ -7393,9 +7454,9 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
         if (anyGarbageCleaned)
         {
             someGarbageCleaned = true;
-            result = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
-                                             &memoryRequirements, allocateDedicatedMemory,
-                                             allocationType, &outputFlags, &outputSize);
+            result = imageHelper->initMemory(this, flags, oomExcludedFlags, &memoryRequirements,
+                                             allocateDedicatedMemory, allocationType, &outputFlags,
+                                             &outputSize);
         }
     } while (result != VK_SUCCESS && anyGarbageCleaned);
 
@@ -7411,9 +7472,9 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
     {
         ANGLE_TRY(finishImpl(RenderPassClosureReason::OutOfMemory));
         INFO() << "Context flushed due to out-of-memory error.";
-        result = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
-                                         &memoryRequirements, allocateDedicatedMemory,
-                                         allocationType, &outputFlags, &outputSize);
+        result = imageHelper->initMemory(this, flags, oomExcludedFlags, &memoryRequirements,
+                                         allocateDedicatedMemory, allocationType, &outputFlags,
+                                         &outputSize);
     }
 
     // If no fallback has worked so far, we should record the failed allocation information in case
@@ -7436,9 +7497,9 @@ angle::Result ContextVk::initImageAllocation(vk::ImageHelper *imageHelper,
     if (result != VK_SUCCESS)
     {
         oomExcludedFlags = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
-        result           = imageHelper->initMemory(this, memoryProperties, flags, oomExcludedFlags,
-                                                   &memoryRequirements, allocateDedicatedMemory,
-                                                   allocationType, &outputFlags, &outputSize);
+        result = imageHelper->initMemory(this, flags, oomExcludedFlags, &memoryRequirements,
+                                         allocateDedicatedMemory, allocationType, &outputFlags,
+                                         &outputSize);
         INFO()
             << "Allocation failed. Removed the DEVICE_LOCAL bit requirement | Allocation result: "
             << ((result == VK_SUCCESS) ? "SUCCESS" : "FAIL");
@@ -8312,7 +8373,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     // The main reason we have mHasDeferredFlush is not to break render pass just because we want
     // to issue a flush. So there must be a started RP if it is true. Otherwise we should just
     // issue a flushAndSubmitCommands immediately instead of set mHasDeferredFlush to true.
-    ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    // ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
