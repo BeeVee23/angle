@@ -34,6 +34,24 @@
       "parentUuid": "39e895ad_3e9b4e24",
       "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4554fd29_c655f914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-08T14:08:50Z",
+      "side": 1,
+      "message": "I did +1, but I left +2 to Geoff since this is not my area of expertise.",
+      "parentUuid": "54a8f3dd_dd907718",
+      "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
