@@ -16,6 +16,75 @@
       "message": "Thanks!",
       "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecf54aa_3c8b3b51",
+        "filename": "include/platform/autogen/FeaturesVk_autogen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-09T00:04:32Z",
+      "side": 1,
+      "message": "Do you really need this feature flag? I thought you don\u0027t need it, since hasRobustAccess() should be enough.",
+      "range": {
+        "startLine": 1583,
+        "startChar": 16,
+        "endLine": 1583,
+        "endChar": 49
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7e5c12_7b5032f6",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-09T00:04:32Z",
+      "side": 1,
+      "message": "Since mBufferAccessValidationEnabled is the subset of mRobustBufferAccessEnabled, and the overhead of mBufferAccessValidationEnabled is not big enough to have to track separately, my suggestion is just use one variable mRobustBufferAccessEnabled to control both behavior, for simplicity.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8511b8_bee2a514",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5609,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-09T00:04:32Z",
+      "side": 1,
+      "message": "I thought you want to add extra test into RobustBufferAccessBehaviorTest instead of here?",
+      "range": {
+        "startLine": 5609,
+        "startChar": 25,
+        "endLine": 5609,
+        "endChar": 67
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
