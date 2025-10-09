@@ -268,7 +268,8 @@ void CompiledShaderState::buildCompiledShaderState(const ShHandle compilerHandle
             break;
         case SH_NULL_OUTPUT:
             translatedSource = inputShaderSource;
-            break;
+            return;
+            // break;
         default:
             translatedSource = sh::GetObjectCode(compilerHandle);
             break;
