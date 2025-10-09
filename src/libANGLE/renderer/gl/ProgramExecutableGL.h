@@ -91,6 +91,8 @@ class ProgramExecutableGL : public ProgramExecutableImpl
 
     void syncUniformBlockBindings();
 
+    void applyTransformFeedbackState(const gl::ProgramState &state);
+
     GLuint getProgramID() const { return mProgramID; }
 
   private:

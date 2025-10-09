@@ -18,6 +18,68 @@
 
 namespace rx
 {
+
+namespace
+{
+
+// Returns mapped name of a transform feedback varying. The original name may contain array
+// brackets with an index inside, which will get copied to the mapped name. The varying must be
+// known to be declared in the shader.
+std::string GetTransformFeedbackVaryingMappedName(const gl::SharedCompiledShaderState &shaderState,
+                                                  const std::string &tfVaryingName)
+{
+    ASSERT(shaderState->shaderType != gl::ShaderType::Fragment &&
+           shaderState->shaderType != gl::ShaderType::Compute);
+    const auto &varyings = shaderState->outputVaryings;
+    auto bracketPos      = tfVaryingName.find("[");
+    if (bracketPos != std::string::npos)
+    {
+        auto tfVaryingBaseName = tfVaryingName.substr(0, bracketPos);
+        for (const auto &varying : varyings)
+        {
+            if (varying.name == tfVaryingBaseName)
+            {
+                std::string mappedNameWithArrayIndex =
+                    varying.mappedName + tfVaryingName.substr(bracketPos);
+                return mappedNameWithArrayIndex;
+            }
+        }
+    }
+    else
+    {
+        for (const auto &varying : varyings)
+        {
+            if (varying.name == tfVaryingName)
+            {
+                return varying.mappedName;
+            }
+            else if (varying.isStruct())
+            {
+                GLuint fieldIndex = 0;
+                const auto *field = varying.findField(tfVaryingName, &fieldIndex);
+                if (field == nullptr)
+                {
+                    continue;
+                }
+                ASSERT(field != nullptr && !field->isStruct() &&
+                       (!field->isArray() || varying.isShaderIOBlock));
+                std::string mappedName;
+                // If it's an I/O block without an instance name, don't include the block name.
+                if (!varying.isShaderIOBlock || !varying.name.empty())
+                {
+                    mappedName = varying.isShaderIOBlock ? varying.mappedStructOrBlockName
+                                                         : varying.mappedName;
+                    mappedName += '.';
+                }
+                return mappedName + field->mappedName;
+            }
+        }
+    }
+    UNREACHABLE();
+    return std::string();
+}
+
+}  // anonymous namespace
 ProgramExecutableGL::ProgramExecutableGL(const gl::ProgramExecutable *executable)
     : ProgramExecutableImpl(executable),
       mHasAppliedTransformFeedbackVaryings(false),
@@ -523,4 +585,46 @@ void ProgramExecutableGL::syncUniformBlockBindings()
 
     mDirtyUniformBlockBindings.reset();
 }
+
+void ProgramExecutableGL::applyTransformFeedbackState(const gl::ProgramState &state)
+{
+    std::vector<std::string> transformFeedbackVaryingMappedNames;
+    const gl::ShaderType tfShaderType = mExecutable->hasLinkedShaderStage(gl::ShaderType::Geometry)
+                                            ? gl::ShaderType::Geometry
+                                            : gl::ShaderType::Vertex;
+    const gl::SharedCompiledShaderState &tfShaderState = state.getAttachedShader(tfShaderType);
+    for (const auto &tfVarying : state.getTransformFeedbackVaryingNames())
+    {
+        std::string tfVaryingMappedName =
+            GetTransformFeedbackVaryingMappedName(tfShaderState, tfVarying);
+        transformFeedbackVaryingMappedNames.push_back(tfVaryingMappedName);
+    }
+
+    if (transformFeedbackVaryingMappedNames.empty())
+    {
+        // Only clear the transform feedback state if transform feedback varyings have already
+        // been set.
+        if (mHasAppliedTransformFeedbackVaryings)
+        {
+            ASSERT(mFunctions->transformFeedbackVaryings);
+            mFunctions->transformFeedbackVaryings(mProgramID, 0, nullptr,
+                                                  state.getTransformFeedbackBufferMode());
+            mHasAppliedTransformFeedbackVaryings = false;
+        }
+    }
+    else
+    {
+        ASSERT(mFunctions->transformFeedbackVaryings);
+        std::vector<const GLchar *> transformFeedbackVaryings;
+        for (const auto &varying : transformFeedbackVaryingMappedNames)
+        {
+            transformFeedbackVaryings.push_back(varying.c_str());
+        }
+        mFunctions->transformFeedbackVaryings(
+            mProgramID, static_cast<GLsizei>(transformFeedbackVaryingMappedNames.size()),
+            &transformFeedbackVaryings[0], state.getTransformFeedbackBufferMode());
+        mHasAppliedTransformFeedbackVaryings = true;
+    }
+}
+
 }  // namespace rx
