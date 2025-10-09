@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a131e7d3_c789b6a5",
+        "filename": "include/platform/autogen/FeaturesVk_autogen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T20:55:38Z",
+      "side": 1,
+      "message": "Changed to `forceSizePointerForBoundVertexBuffers`. One of the conditions for this flag is if validation is enabled.",
+      "parentUuid": "69de1090_251323bc",
+      "range": {
+        "startLine": 1583,
+        "startChar": 16,
+        "endLine": 1583,
+        "endChar": 49
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea7e5c12_7b5032f6",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "That sounds like capture replay bug?",
       "parentUuid": "1eee687e_5f2503d3",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0233e6cf_51d41a5d",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T20:55:38Z",
+      "side": 1,
+      "message": "Removed `BufferAccessValidationEnabled` completely from `VertexArray`, including the capture data serialization.\n\nIs it possible that `mHasRobustAccess` is not enabled on replay? (Since `RobustBufferAccessEnabled` shows as `true` for capture and `false` on replay)",
+      "parentUuid": "717e986b_996c758b",
       "range": {
         "startLine": 298,
         "startChar": 0,
@@ -245,6 +293,30 @@
       "side": 1,
       "message": "True. This flag is not used for `RobustBufferAccessBehaviorTest`.\nThe condition to use the size pointer in `BindVertexBuffers2()` is currently the following:\n```\ngetFeatures().provideSizesForBoundVertexBuffers.enabled || hasRobustAccess()\n```\n\nThe tests in `RobustBufferAccessBehaviorTest` will use the size pointer due to robust access. The vertex attribute tests here can be run both with the default flag and the flag disabled.",
       "parentUuid": "f45bb902_610e49e2",
+      "range": {
+        "startLine": 5609,
+        "startChar": 25,
+        "endLine": 5609,
+        "endChar": 67
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4351667a_62658620",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5609,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T20:55:38Z",
+      "side": 1,
+      "message": "Updated the flag name to be more descriptive that it is more suited for testing.",
+      "parentUuid": "fe16f2e7_70d540b4",
       "range": {
         "startLine": 5609,
         "startChar": 25,
