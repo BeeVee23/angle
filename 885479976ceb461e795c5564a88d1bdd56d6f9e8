@@ -205,6 +205,30 @@
       },
       "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe16f2e7_70d540b4",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5609,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T00:51:34Z",
+      "side": 1,
+      "message": "True. This flag is not used for `RobustBufferAccessBehaviorTest`.\nThe condition to use the size pointer in `BindVertexBuffers2()` is currently the following:\n```\ngetFeatures().provideSizesForBoundVertexBuffers.enabled || hasRobustAccess()\n```\n\nThe tests in `RobustBufferAccessBehaviorTest` will use the size pointer due to robust access. The vertex attribute tests here can be run both with the default flag and the flag disabled.",
+      "parentUuid": "f45bb902_610e49e2",
+      "range": {
+        "startLine": 5609,
+        "startChar": 25,
+        "endLine": 5609,
+        "endChar": 67
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
