@@ -70,6 +70,24 @@
       "parentUuid": "4554fd29_c655f914",
       "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dc0964_a3b8ccb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-09T13:26:46Z",
+      "side": 1,
+      "message": "I was talking about the GL backend\u0027s `glLinkProgram`, not the front-end. The driver may still create a thread though, so interpreting it is still tricky.",
+      "parentUuid": "67a97a1e_4e17e3d3",
+      "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
