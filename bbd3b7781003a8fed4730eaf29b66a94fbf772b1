@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dce939c_aa0d9038",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6382,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-10-09T18:33:06Z",
+      "side": 1,
+      "message": "immutable-tex-render-feedback.html uses MIPS \u003d 3",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f682c3_58d1adb9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-10-09T18:33:06Z",
+      "side": 1,
+      "message": "When level_prime_base is unsigned and is 0, it wraps around on subtracting 1, resulting in entire loop being skipped.",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1377173_c54a1d23",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6428,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-10-09T18:33:06Z",
+      "side": 1,
+      "message": "This avoids modifying `_level_prime_max` directly since it is used as a loop counter.",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
