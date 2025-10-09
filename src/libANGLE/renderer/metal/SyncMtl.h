@@ -30,6 +30,7 @@ class ContextMtl;
 namespace mtl
 {
 class SyncImpl;
+class CommandsScheduledSyncImpl;
 }  // namespace mtl
 
 class FenceNVMtl : public FenceNVImpl
@@ -95,7 +96,7 @@ class EGLSyncMtl final : public EGLSyncImpl
 
   private:
     angle::ObjCPtr<id<MTLSharedEvent>> mSharedEvent;
-
+    EGLenum mType = EGL_NONE;
     std::unique_ptr<mtl::SyncImpl> mSync;
 };
 
