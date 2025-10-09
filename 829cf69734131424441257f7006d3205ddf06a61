@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3144867_b3594f12",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-10-09T09:56:34Z",
+      "side": 1,
+      "message": "A comment has been added.",
+      "parentUuid": "aa3dbe60_a219235e",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 9
+      },
+      "revId": "829cf69734131424441257f7006d3205ddf06a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dd653eb_b29d3395",
         "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
         "patchSetId": 14
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-01T13:52:30Z",
       "side": 1,
       "message": "This should be in the expectations file instead of directly in the test.",
+      "range": {
+        "startLine": 8566,
+        "startChar": 4,
+        "endLine": 8566,
+        "endChar": 46
+      },
+      "revId": "829cf69734131424441257f7006d3205ddf06a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d54181_afa6c233",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 8566,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-10-09T09:56:34Z",
+      "side": 1,
+      "message": "A skip method has been added to line 42 of src/tests/angle_end2end_tests_expectations.txt. Because this test bug currently has no fix, the expected loadop and storeop values ​​do not match the actual values. Therefore, the entire test is currently skipped (as shown in line 41). Once this bug is fixed, line 42 can be used to skip the Linux platform.",
+      "parentUuid": "6dd653eb_b29d3395",
       "range": {
         "startLine": 8566,
         "startChar": 4,
