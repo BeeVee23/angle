@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69de1090_251323bc",
+        "filename": "include/platform/autogen/FeaturesVk_autogen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-09T01:04:40Z",
+      "side": 1,
+      "message": "Okay, I see that this is for testing purpose. Then maybe name it more explicitly with \"test***\" or \"force***\" so that people dont accidentally enable it in release build.",
+      "parentUuid": "ea38799c_36bee8db",
+      "range": {
+        "startLine": 1583,
+        "startChar": 16,
+        "endLine": 1583,
+        "endChar": 49
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea7e5c12_7b5032f6",
         "filename": "src/libANGLE/VertexArray.h",
         "patchSetId": 10
