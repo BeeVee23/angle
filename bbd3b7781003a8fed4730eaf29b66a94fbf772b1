@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9a7122_2bb8db68",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-09T19:39:34Z",
+      "side": 1,
+      "message": "Either way works. I\u0027d still use the `?:` even with the types changed, which is clearer IMO.",
+      "parentUuid": "584ed79e_d7ae5c19",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1377173_c54a1d23",
