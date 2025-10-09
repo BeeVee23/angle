@@ -1,7 +1,7 @@
 Name: The LLVM Project
 Short Name: llvm
 URL: https://github.com/llvm/llvm-project
-Revision: d222fa4521531cc4ac14b8e157d231c108c003be
+Revision: a558d656043734cc4d02e0a0a12e4c308c28f8c7
 Version: N/A
 Update Mechanism: Manual
 Security Critical: no

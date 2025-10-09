@@ -871,7 +871,7 @@ deps = {
   },
 
   'third_party/llvm/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@7baa7edc00c5c92e2d17bae760db2e6df97dcec6',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@a558d656043734cc4d02e0a0a12e4c308c28f8c7',
     'condition': 'not build_with_chromium',
   },
 
