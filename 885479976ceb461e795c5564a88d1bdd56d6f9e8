@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea38799c_36bee8db",
+        "filename": "include/platform/autogen/FeaturesVk_autogen.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T00:25:03Z",
+      "side": 1,
+      "message": "This flag was added to run some tests without robust access with this feature disabled",
+      "parentUuid": "3ecf54aa_3c8b3b51",
+      "range": {
+        "startLine": 1583,
+        "startChar": 16,
+        "endLine": 1583,
+        "endChar": 49
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea7e5c12_7b5032f6",
         "filename": "src/libANGLE/VertexArray.h",
         "patchSetId": 10
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eee687e_5f2503d3",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T00:25:03Z",
+      "side": 1,
+      "message": "I tried replacing `VertexArray::mBufferAccessValidationEnabled` with `mRobustBufferAccessEnabled` completely, including in `SerializeVertexArray()` (in `serialize.cpp`). However, some capture/replay tests started failing due to the difference in `mRobustBufferAccessEnabled`. (e.g., `RobustVertexAttributeTest.BoundButUnusedBuffer`)",
+      "parentUuid": "ea7e5c12_7b5032f6",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c8511b8_bee2a514",
         "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
         "patchSetId": 10
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-09T00:04:32Z",
       "side": 1,
       "message": "I thought you want to add extra test into RobustBufferAccessBehaviorTest instead of here?",
+      "range": {
+        "startLine": 5609,
+        "startChar": 25,
+        "endLine": 5609,
+        "endChar": 67
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "427c7c21_5b40650b",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5609,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-09T00:25:03Z",
+      "side": 1,
+      "message": "The added test is `ChangeBufferDataSizeWithSameAttribPointer`",
+      "parentUuid": "2c8511b8_bee2a514",
       "range": {
         "startLine": 5609,
         "startChar": 25,
