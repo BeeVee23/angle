@@ -1881,6 +1881,20 @@ angle::Result ContextMtl::finishCommandBuffer()
     return checkCommandBufferError();
 }
 
+void ContextMtl::addCommandBufferScheduledCallback(std::function<void()> callback)
+{
+    if (mCmdBuffer.ready())
+    {
+        mCmdBuffer.cmdQueue().addCommandBufferScheduledCallback(mCmdBuffer.getQueueSerial(),
+                                                                std::move(callback));
+    }
+    else
+    {
+        // Run the callback immediately if there's no enqueued work.
+        callback();
+    }
+}
+
 bool ContextMtl::hasStartedRenderPass(const mtl::RenderPassDesc &desc)
 {
     return mRenderEncoder.valid() &&
