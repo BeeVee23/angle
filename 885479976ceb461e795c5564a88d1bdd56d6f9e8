@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "717e986b_996c758b",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-09T00:43:28Z",
+      "side": 1,
+      "message": "That sounds like capture replay bug?",
+      "parentUuid": "1eee687e_5f2503d3",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c8511b8_bee2a514",
         "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
         "patchSetId": 10
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "The added test is `ChangeBufferDataSizeWithSameAttribPointer`",
       "parentUuid": "2c8511b8_bee2a514",
+      "range": {
+        "startLine": 5609,
+        "startChar": 25,
+        "endLine": 5609,
+        "endChar": 67
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45bb902_610e49e2",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 5609,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-09T00:43:28Z",
+      "side": 1,
+      "message": "But ChangeBufferDataSizeWithSameAttribPointer is added to RobustBufferAccessBehaviorTest.cpp, not this file.",
+      "parentUuid": "427c7c21_5b40650b",
       "range": {
         "startLine": 5609,
         "startChar": 25,
