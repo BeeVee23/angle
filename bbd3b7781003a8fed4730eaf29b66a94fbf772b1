@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac49db4d_ab1012fd",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6382,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-09T18:53:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7dce939c_aa0d9038",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2f682c3_58d1adb9",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f2de6f6_d698674a",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-09T18:53:34Z",
+      "side": 1,
+      "message": "Is all the unsigned-\u003esigned conversion for this one specific issue? Could we keep them unsigned and do `\u003d level_prime_base \u003e 0 ? level_prime_base - 1 : 0` instead? You can then also remove the `if (_level_prime_max \u003c 0) continue` below.",
+      "parentUuid": "d2f682c3_58d1adb9",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1377173_c54a1d23",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-09T18:33:06Z",
       "side": 1,
       "message": "This avoids modifying `_level_prime_max` directly since it is used as a loop counter.",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0715442c_c8c056c6",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6428,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-09T18:53:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f1377173_c54a1d23",
       "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
