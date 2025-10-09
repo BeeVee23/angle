@@ -52,6 +52,24 @@
       "parentUuid": "54a8f3dd_dd907718",
       "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a97a1e_4e17e3d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-10-09T12:04:38Z",
+      "side": 1,
+      "message": "Would a `glLinkProgram` function\u0027s time metric be useful? IIUC the current implementation will create an async link task, so the metric would not capture the actual time it takes to finish the backend\u0027s program creation.\n\nOr do you have any suggestion which places to add a timer?",
+      "parentUuid": "4554fd29_c655f914",
+      "revId": "08b7dbe61d5e5b6a9bedb6d37b1f6bb73619070b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
