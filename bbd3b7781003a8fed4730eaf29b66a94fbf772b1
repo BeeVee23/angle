@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "584ed79e_d7ae5c19",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-10-09T19:31:18Z",
+      "side": 1,
+      "message": "I initially just used casting to work around this particular issue, but noticed that many of the variables were being used as arguments to various gl operations which accept signed types rather than unsigned, so I felt uniformly changing the variable types works just as well and would reduce potential issues related to mixed arithmetic.\n\nI can revert the types back and go with your suggestion if that would be preferable.",
+      "parentUuid": "9f2de6f6_d698674a",
+      "revId": "bbd3b7781003a8fed4730eaf29b66a94fbf772b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1377173_c54a1d23",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
