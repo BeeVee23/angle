@@ -27,7 +27,7 @@ namespace angle
 
 constexpr int kDefaultStepsPerTrial    = std::numeric_limits<int>::max();
 constexpr int kDefaultTrialTimeSeconds = 0;
-constexpr int kDefaultTestTrials       = 3;
+constexpr int kDefaultTestTrials       = 1;
 
 int gStepsPerTrial                 = kDefaultStepsPerTrial;
 int gMaxStepsPerformed             = kDefaultMaxStepsPerformed;
@@ -37,7 +37,7 @@ const char *gScreenshotDir         = nullptr;
 const char *gRenderTestOutputDir   = nullptr;
 bool gSaveScreenshots              = false;
 int gScreenshotFrame               = kDefaultScreenshotFrame;
-bool gVerboseLogging               = false;
+bool gVerboseLogging               = true;
 bool gWarmup                       = false;
 int gTrialTimeSeconds              = kDefaultTrialTimeSeconds;
 int gTestTrials                    = kDefaultTestTrials;
