@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3009b4d7_4e8c1fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-10-10T04:54:03Z",
+      "side": 1,
+      "message": "lgtm overall with one comment.",
+      "revId": "09d5e24d656107c8ef2d898d9a42acf8d65af6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b857f41_520a81ad",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-10-10T04:54:03Z",
+      "side": 1,
+      "message": "I think we still need to register the callback to the command queue even if there is no pending command buffer at this point.\n\nThe reason is that ANGLE/Metal might implicitly flush the command buffer during certain GL commands (`glMapBuffer` is an example). There is no guarantee that the submitted command buffer has been scheduled at this point.",
+      "revId": "09d5e24d656107c8ef2d898d9a42acf8d65af6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
