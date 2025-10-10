@@ -34,6 +34,7 @@
 #endif
 
 #include "anglebase/no_destructor.h"
+#include "common/BookKeeper.h"
 #include "common/Optional.h"
 #include "common/SimpleMutex.h"
 #include "common/angleutils.h"
@@ -226,6 +227,12 @@ void Trace(LogSeverity severity, const char *message)
     }
 
     std::string str(message);
+
+    if (severity == LOG_EVENT && BookKeeper::IsGlLog(str))
+    {
+        BookKeeper::GetInstance()->Append(str);
+        return;
+    }
 
     if (DebugAnnotationsActive(/*context=*/nullptr))
     {
