@@ -18,6 +18,7 @@
 #    include <dlfcn.h>
 #endif
 #include "ANGLEPerfTestArgs.h"
+#include "common/BookKeeper.h"
 #include "common/base/anglebase/trace_event/trace_event.h"
 #include "common/debug.h"
 #include "common/gl_enum_utils.h"
@@ -377,6 +378,7 @@ void ANGLEPerfTest::run()
             double secondsPerIteration = secondsPerStep / static_cast<double>(mIterationsPerStep);
             mTestTrialResults.push_back(secondsPerIteration * 1000.0);
         }
+        gl::BookKeeper::PerformBookKeeping();
     }
 
     atraceCounter("TraceStage", 0);
