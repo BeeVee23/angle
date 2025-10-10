@@ -16,6 +16,24 @@
       "message": "Thanks again Tim, hopefully the bots will be green now. I\u0027m gonna run the S24 bot too (from CI). Also CC Mohan, if you\u0027d like to verify locally that the fix is good (after the bots are green)",
       "revId": "9e43abbe6458b83a768b20971dbad5f0685c1592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9510fbf4_32ba528f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-10T16:49:08Z",
+      "side": 1,
+      "message": "looks like there are still failures on nvidia, will validate internally once its fixed",
+      "parentUuid": "9e5eec21_d809817e",
+      "revId": "9e43abbe6458b83a768b20971dbad5f0685c1592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
