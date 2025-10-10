@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25994a23_9e3d98a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-10T15:20:21Z",
+      "side": 1,
+      "message": "Ugh, the blind fix didn\u0027t work, give me a bit to debug it locally.",
+      "revId": "98cff500a70364ee6b7a654fe1f60072d5a98794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
