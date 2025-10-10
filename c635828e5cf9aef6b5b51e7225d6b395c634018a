@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d051813c_36130c22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-10T19:07:33Z",
+      "side": 1,
+      "message": "```suggestion\nBug: angleproject:444980424\n```",
+      "revId": "c635828e5cf9aef6b5b51e7225d6b395c634018a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
