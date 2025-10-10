@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "582cfd99_bed3b4ef",
+        "filename": "src/libANGLE/VertexArray.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-10T22:26:59Z",
+      "side": 1,
+      "message": "Confirmed that although `mState.hasRobustAccess() \u003d true` in the capture part, it is `false` in the replay part. For now, it has been removed from `SerializeVertexArray()`.",
+      "parentUuid": "0233e6cf_51d41a5d",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 0
+      },
+      "revId": "885479976ceb461e795c5564a88d1bdd56d6f9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c8511b8_bee2a514",
         "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
         "patchSetId": 10
