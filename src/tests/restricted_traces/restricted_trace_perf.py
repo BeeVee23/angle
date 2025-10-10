@@ -238,7 +238,14 @@ def run_from_dir(dir):
         os.chdir(cwd)
 
 
-def run_trace(trace, args, screenshot_device_dir):
+def get_sample_count(device_dir, report_name):
+    # Pull the sample count from the report
+    sample_count = run_adb_shell_command('awk \'/^Samples:/ {print $2}\' ' +
+                                         posixpath.join(device_dir, report_name))
+    return sample_count.strip()
+
+
+def run_trace(trace, args, renderer, device_dir):
     mode = get_mode(args)
 
     # Kick off a subprocess that collects peak gpu memory periodically
@@ -263,8 +270,8 @@ def run_trace(trace, args, screenshot_device_dir):
         flags += ['--fixed-test-time-with-warmup', args.fixedtime]
     if args.minimizegpuwork:
         flags.append('--minimize-gpu-work')
-    if screenshot_device_dir != None:
-        flags += ['--screenshot-dir', screenshot_device_dir]
+    if args.screenshot_dir != '':
+        flags += ['--screenshot-dir', device_dir]
     if args.screenshot_frame != '':
         flags += ['--screenshot-frame', args.screenshot_frame]
     if args.fps_limit != '':
@@ -292,15 +299,62 @@ am instrument -w \
         flags=r' '.join(flags),
         storage=_global.storage_dir).strip()  # Note: space escaped due to subprocess shell=True
 
+    if args.simpleperf:
+        # Build a reasonable identifier
+        perf_tag = trace + '.' + renderer + '.' + args.output_tag
+        data_name = perf_tag + '.data'
+
+        # Kick off an async python process to start simpleperf on the device
+        simpleperf_process = run_async_adb_shell_command(
+            'PID=""; while [ -z "$PID" ]; do PID=$(pidof com.android.angle.test:test_process); sleep 1; done; simpleperf record -p $PID -e cpu-cycles -o '
+            + posixpath.join(device_dir, data_name))
+
+        # Also start an async python process to listen for test PID
+        pid_process = run_async_adb_shell_command(
+            'PID=""; while [ -z "$PID" ]; do PID=$(pidof com.android.angle.test:test_process); sleep 1; done; echo $PID'
+        )
+
     start_time = time.time()
     result = run_adb_shell_command(shell_command)
     time_elapsed = time.time() - start_time
+
+    sample_count = 0
+    if args.simpleperf:
+        # Tell simpleperf to stop collecting
+        run_adb_shell_command('pkill -SIGINT simpleperf')
+
+        # simpleperf doesn't exit immediately, it does some processing... wait for it
+        run_adb_shell_command('while kill -0 $(pidof simpleperf) 2>/dev/null; do sleep 1; done')
+        simpleperf_process.kill()
+
+        # Grab the test pid
+        stdout, stderr = pid_process.communicate()
+        pid = stdout.decode().strip()
+        print('ANGLETest pid = %s' % pid)
+        pid_process.kill()
+
+        # Generate the report
+        report_name = perf_tag + '.report'
+        result = run_adb_shell_command('simpleperf report -n --pids ' + pid +
+                                       ' --sort pid,tid,comm,dso -i ' +
+                                       posixpath.join(device_dir, data_name) + ' -o ' +
+                                       posixpath.join(device_dir, report_name))
+
+        if (args.simpleperf_outdir != ''):
+            simpleperf_dst = args.simpleperf_outdir if args.simpleperf_outdir != '' else '.'
+            run_adb_command([
+                'pull',
+                posixpath.join(device_dir, report_name),
+                posixpath.join(simpleperf_dst, report_name)
+            ])
+
+        sample_count = get_sample_count(device_dir, report_name)
 
     if args.memory:
         logging.debug('Killing gpumem subprocess')
         memory_process.kill()
 
-    return time_elapsed
+    return time_elapsed, sample_count
 
 
 def get_test_time():
@@ -786,6 +840,12 @@ def main():
         default='')
     parser.add_argument(
         '--fps-limit', help='Limit replay framerate to specified value', default='')
+    parser.add_argument(
+        '--simpleperf',
+        help='Use simpleperf to sum up the CPU cycles spent in the test process',
+        action='store_true',
+        default=False)
+    parser.add_argument('--simpleperf-outdir', help='Where to pull data and report to', default='')
 
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
@@ -805,6 +865,10 @@ def main():
 
     with run_from_dir(args.build_dir):
         android_helper.Initialize("angle_trace_tests")  # includes adb root
+
+    if (args.simpleperf and not android_helper.HasAdbRoot()):
+        logging.error('Collecting simpleperf data requires adb root')
+        exit()
 
     # Determine some starting parameters
     init()
@@ -860,6 +924,7 @@ def run_traces(args):
         'wall_time': 15,
         'gpu_time': 15,
         'cpu_time': 15,
+        'sample_count': 15,
         'gpu_power': 10,
         'cpu_power': 10,
         'gpu_mem_sustained': 20,
@@ -871,16 +936,18 @@ def run_traces(args):
     if args.walltimeonly:
         print('%-*s' % (trace_width, 'wall_time_per_frame'))
     else:
-        print('%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s' %
+        print('%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s' %
               (column_width['trace'], 'trace', column_width['wall_time'], 'wall_time',
                column_width['gpu_time'], 'gpu_time', column_width['cpu_time'], 'cpu_time',
-               column_width['gpu_power'], 'gpu_power', column_width['cpu_power'], 'cpu_power',
+               column_width['sample_count'], 'sample_count', column_width['gpu_power'],
+               'gpu_power', column_width['cpu_power'], 'cpu_power',
                column_width['gpu_mem_sustained'], 'gpu_mem_sustained',
                column_width['gpu_mem_peak'], 'gpu_mem_peak', column_width['proc_mem_median'],
                'proc_mem_median', column_width['proc_mem_peak'], 'proc_mem_peak'))
         output_writer.writerow([
-            'trace', 'wall_time(ms)', 'gpu_time(ms)', 'cpu_time(ms)', 'gpu_power(W)',
-            'cpu_power(W)', 'gpu_mem_sustained', 'gpu_mem_peak', 'proc_mem_median', 'proc_mem_peak'
+            'trace', 'wall_time(ms)', 'gpu_time(ms)', 'cpu_time(ms)', 'sample_count(cycles)',
+            'gpu_power(W)', 'cpu_power(W)', 'gpu_mem_sustained', 'gpu_mem_peak', 'proc_mem_median',
+            'proc_mem_peak'
         ])
 
     if args.power:
@@ -896,6 +963,7 @@ def run_traces(args):
     wall_times = defaultdict(dict)
     gpu_times = defaultdict(dict)
     cpu_times = defaultdict(dict)
+    sample_counts = defaultdict(dict)
     gpu_powers = defaultdict(dict)
     cpu_powers = defaultdict(dict)
     gpu_mem_sustaineds = defaultdict(dict)
@@ -993,6 +1061,7 @@ def run_traces(args):
         wall_times.clear()
         gpu_times.clear()
         cpu_times.clear()
+        sample_counts.clear()
         gpu_powers.clear()
         cpu_powers.clear()
         gpu_mem_sustaineds.clear()
@@ -1057,18 +1126,20 @@ def run_traces(args):
                     power_thread.daemon = True
                     power_thread.start()
 
+                sample_count = 0
+
                 # We scope the run_trace call so we can use a temp dir for screenshots that gets deleted
                 with contextlib.ExitStack() as stack:
-                    screenshot_device_dir = None
-                    if args.screenshot_dir != '' or args.screenshot_frame != '':
+                    device_dir = None
+                    if args.screenshot_dir != '' or args.screenshot_frame != '' or args.simpleperf:
                         temp_dir = stack.enter_context(android_helper._TempDeviceDir())
-                        screenshot_device_dir = temp_dir
+                        device_dir = temp_dir
 
                     logging.debug('Running %s' % test)
-                    test_time = run_trace(test, args, screenshot_device_dir)
+                    test_time, sample_count = run_trace(test, args, renderer, device_dir)
 
-                    if screenshot_device_dir:
-                        pull_screenshot(args, screenshot_device_dir, renderer)
+                    if args.screenshot_dir != '' or args.screenshot_frame != '':
+                        pull_screenshot(args, device_dir, renderer)
 
                 gpu_power, cpu_power = 0, 0
                 if args.power:
@@ -1085,6 +1156,7 @@ def run_traces(args):
                 gpu_time = get_gpu_time() if args.vsync else '0'
 
                 cpu_time = get_cpu_time()
+
 
                 gpu_mem_sustained, gpu_mem_peak = 0, 0
                 proc_mem_peak, proc_mem_median = 0, 0
@@ -1114,6 +1186,10 @@ def run_traces(args):
                     cpu_times[test] = defaultdict(list)
                 cpu_times[test][renderer].append(safe_cast_float(cpu_time))
 
+                if len(sample_counts[test]) == 0:
+                    sample_counts[test] = defaultdict(list)
+                sample_counts[test][renderer].append(safe_cast_float(sample_count))
+
                 if len(gpu_powers[test]) == 0:
                     gpu_powers[test] = defaultdict(list)
                 gpu_powers[test][renderer].append(safe_cast_float(gpu_power))
@@ -1141,18 +1217,19 @@ def run_traces(args):
                 if args.walltimeonly:
                     print('%-*s' % (trace_width, wall_time))
                 else:
-                    print(
-                        '%-*s %-*s %-*s %-*s %-*s %-*s %-*i %-*i %-*i %-*i' %
-                        (column_width['trace'], trace_name, column_width['wall_time'], wall_time,
-                         column_width['gpu_time'], gpu_time, column_width['cpu_time'], cpu_time,
-                         column_width['gpu_power'], '%.3f' % gpu_power, column_width['cpu_power'],
-                         '%.3f' % cpu_power, column_width['gpu_mem_sustained'], gpu_mem_sustained,
-                         column_width['gpu_mem_peak'], gpu_mem_peak,
-                         column_width['proc_mem_median'], proc_mem_median,
-                         column_width['proc_mem_peak'], proc_mem_peak))
+                    print('%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*i %-*i %-*i %-*i' %
+                          (column_width['trace'], trace_name, column_width['wall_time'], wall_time,
+                           column_width['gpu_time'], gpu_time, column_width['cpu_time'], cpu_time,
+                           column_width['sample_count'], sample_count, column_width['gpu_power'],
+                           '%.3f' % gpu_power, column_width['cpu_power'], '%.3f' % cpu_power,
+                           column_width['gpu_mem_sustained'], gpu_mem_sustained,
+                           column_width['gpu_mem_peak'], gpu_mem_peak,
+                           column_width['proc_mem_median'], proc_mem_median,
+                           column_width['proc_mem_peak'], proc_mem_peak))
                     output_writer.writerow([
-                        mode + renderer + '_' + test, wall_time, gpu_time, cpu_time, gpu_power,
-                        cpu_power, gpu_mem_sustained, gpu_mem_peak, proc_mem_median, proc_mem_peak
+                        mode + renderer + '_' + test, wall_time, gpu_time, cpu_time, sample_count,
+                        gpu_power, cpu_power, gpu_mem_sustained, gpu_mem_peak, proc_mem_median,
+                        proc_mem_peak
                     ])
 
 
@@ -1182,6 +1259,9 @@ def run_traces(args):
             populate_row(rows, name, results)
 
         for name, results in cpu_times.items():
+            populate_row(rows, name, results)
+
+        for name, results in sample_counts.items():
             populate_row(rows, name, results)
 
         for name, results in gpu_powers.items():

@@ -112,6 +112,11 @@ def Initialize(suite_name):
     _Global.initialized = True
 
 
+def HasAdbRoot():
+    assert _Global.initialized, 'Initialize not called'
+    return _Global.has_adb_root
+
+
 def IsAndroid():
     assert _Global.initialized, 'Initialize not called'
     return _Global.is_android
