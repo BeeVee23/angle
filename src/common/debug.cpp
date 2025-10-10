@@ -37,6 +37,7 @@
 #include "common/Optional.h"
 #include "common/SimpleMutex.h"
 #include "common/angleutils.h"
+#include "common/book_keeper.h"
 #include "common/entry_points_enum_autogen.h"
 #include "common/system_utils.h"
 
@@ -226,6 +227,11 @@ void Trace(LogSeverity severity, const char *message)
     }
 
     std::string str(message);
+
+    if (severity == LOG_EVENT && BookKeeper::IsGlLog(str))
+    {
+        BookKeeper::GetInstance()->Append(str);
+    }
 
     if (DebugAnnotationsActive(/*context=*/nullptr))
     {
