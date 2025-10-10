@@ -34,6 +34,24 @@
       "parentUuid": "5a442fa3_a9cfdf19",
       "revId": "20bb53e85f532cb636822a871a6e0fa9dfc78db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dd716b_8a1ad076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-10T12:56:07Z",
+      "side": 1,
+      "message": "So, to fix the check, you need this:\n```\ndiff --git a/third_party/clspv/gn/llvm/sources/BUILD.gn b/third_party/clspv/gn/llvm/sources/BUILD.gn\nindex 81fa8094f8..4099aac538 100644\n--- a/third_party/clspv/gn/llvm/sources/BUILD.gn\n+++ b/third_party/clspv/gn/llvm/sources/BUILD.gn\n@@ -2956,6 +2956,7 @@ if (true) {\n       \":clspv_llvm_lib_transforms_objcarc\",\n       \":clspv_llvm_lib_transforms_scalar\",\n       \":clspv_llvm_lib_transforms_utils\",\n+      \"$clspv_gn_dir/llvm/config:llvm-config\",\n       \"$clspv_gn_dir/llvm/config:write_extension_def\",\n       \"$clspv_gn_dir/llvm/tablegen:arm_cde_builtin_cg\",\n       \"$clspv_gn_dir/llvm/tablegen:arm_mve_builtin_cg\",\n```\n\nBut past that, I\u0027m also getting compile errors, let me look at these as well.\n../../third_party/llvm/src/clang/include/clang/Sema/SemaHLSL.h:188:39: error: no member named \u0027err_hlsl_semantic_indexing_not_supported\u0027 in namespace \u0027clang::diag\u0027",
+      "parentUuid": "e0c171a2_998e1c50",
+      "revId": "20bb53e85f532cb636822a871a6e0fa9dfc78db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
