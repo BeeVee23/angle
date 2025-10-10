@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf777baf_057da5bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-10-10T16:13:08Z",
+      "side": 1,
+      "message": "Oops, missed these. Done.",
+      "parentUuid": "f6fc45c1_71cceafd",
+      "revId": "7d25fffec959409be071a93d515dd943f756e8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fca5ae90_12d1f6d2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-10T15:32:57Z",
       "side": 1,
       "message": "Thanks Tim. I wrote a blind fix for this last night too (https://chromium-review.googlesource.com/c/angle/angle/+/7030860), but looks like I had missed that FSR wasn\u0027t even enabled here 😐\n\nAnyway, please remove these suppressions to make sure the bots test this: https://chromium-review.googlesource.com/c/angle/angle/+/7030860/3/src/tests/angle_end2end_tests_expectations.txt",
+      "revId": "7d25fffec959409be071a93d515dd943f756e8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b9a070_76b80b4a",
+        "filename": "src/tests/gl_tests/ShadingRateEXTTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-10-10T16:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca5ae90_12d1f6d2",
       "revId": "7d25fffec959409be071a93d515dd943f756e8ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
