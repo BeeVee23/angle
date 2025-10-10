@@ -16,6 +16,24 @@
       "message": "I made some more fixed and uploaded them in https://chromium-review.googlesource.com/c/angle/angle/+/7032168 so not to mess with your CL ownership.\nIf it\u0027s good on the bots, we can apply them here.",
       "revId": "2072800124664de9df5fb8ea5677c6dbbf375a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73685c4d_5fdaa918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-10-10T15:51:03Z",
+      "side": 1,
+      "message": "Thanks @ynovikov@chromium.org !\n\nWe can abandon this one then.",
+      "parentUuid": "6cd9b5cc_d1fcff1c",
+      "revId": "2072800124664de9df5fb8ea5677c6dbbf375a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
