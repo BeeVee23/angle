@@ -52,6 +52,24 @@
       "parentUuid": "9510fbf4_32ba528f",
       "revId": "9e43abbe6458b83a768b20971dbad5f0685c1592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6712a75_bb35b4ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-10T18:22:44Z",
+      "side": 1,
+      "message": "This could be another test bug. The shader does this:\n\n```\n    gl_PrimitiveShadingRateEXT \u003d gl_ShadingRateFlag2VerticalPixelsEXT | gl_ShadingRateFlag2HorizontalPixelsEXT;\n    for (int i \u003d 0; i \u003c 3; i++)\n    {\n        gl_Position \u003d gl_in[i].gl_Position;\n        EmitVertex();\n    }\n```\n\nBut after `EmitVertex`, every variable has undefined values. Could you try moving `gl_PrimitiveShadingRateEXT` to inside the loop? That should fix the Nvidia failure I hope.",
+      "parentUuid": "f6a44c8f_7b3a92e9",
+      "revId": "9e43abbe6458b83a768b20971dbad5f0685c1592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

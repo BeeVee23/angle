@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccf4907_609fc66a",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-10T18:22:44Z",
+      "side": 1,
+      "message": "This is not a problem with this being the windows driver. Our Linux bots have a driver that\u0027s too old, so they don\u0027t run the test. `linux-exp-test` would probably fail too.\n\n```suggestion\n444980424 NVIDIA VULKAN : ShadingRateEXTTest.FragmentShadingRatePrimitive/* \u003d SKIP\n```\n\nThat said, I can confirm that this change fixes the test for AMD/Linux",
+      "revId": "6e89f1cad68c863a3ec876141038e1ae6ea09982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
