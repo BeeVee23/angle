@@ -292,9 +292,50 @@ am instrument -w \
         flags=r' '.join(flags),
         storage=_global.storage_dir).strip()  # Note: space escaped due to subprocess shell=True
 
+    if args.simpleperf_time:
+        # Build a reasonable identifier
+        perf_tag = trace + '.' + args.renderer + '.' + args.output_tag
+
+        # Kick off an async python process to start simpleperf on the device
+        simpleperf_process = run_async_adb_shell_command(
+            'simpleperf record -a -e cpu-cycles -o /data/local/tmp/' + perf_tag + '.data')
+
+        # Also start an async python process to listen for test PID
+        pid_process = run_async_adb_shell_command(
+            'PID=""; while [ -z "$PID" ]; do PID=$(pidof com.android.angle.test:test_process); sleep 1; done; echo $PID'
+        )
+
     start_time = time.time()
     result = run_adb_shell_command(shell_command)
     time_elapsed = time.time() - start_time
+
+    if args.simpleperf_time:
+        # Tell simpleperf to stop collecting
+        run_adb_shell_command('pkill -SIGINT simpleperf')
+
+        # simpleperf doesn't exit immediately, it does some processing... wait for it
+        run_adb_shell_command('while kill -0 $(pidof simpleperf) 2>/dev/null; do sleep 1; done')
+        simpleperf_process.kill()
+
+        # Grab the test pid
+        stdout, stderr = pid_process.communicate()
+        pid = stdout.decode().strip()
+        print('ANGLETest pid = %s' % pid)
+        pid_process.kill()
+
+        # Generate the report
+        report_name = perf_tag + '.report'
+        run_adb_shell_command('simpleperf report -n --pids ' + pid +
+                              ' --sort pid,tid,comm,dso -i /data/local/tmp/' + perf_tag +
+                              '.data -o /data/local/tmp/' + report_name)
+
+        # Pull it
+        simpleperf_dst = args.simpleperf_outdir if args.simpleperf_outdir != '' else '.'
+        run_adb_command([
+            'pull', '/data/local/tmp/' + report_name,
+            posixpath.join(simpleperf_dst, report_name)
+        ])
+
 
     if args.memory:
         logging.debug('Killing gpumem subprocess')
@@ -786,6 +827,12 @@ def main():
         default='')
     parser.add_argument(
         '--fps-limit', help='Limit replay framerate to specified value', default='')
+    parser.add_argument(
+        '--simpleperf-time',
+        help='Use simpleperf to sum up the CPU cycles spent',
+        action='store_true',
+        default=False)
+    parser.add_argument('--simpleperf-outdir', help='Where to pull data and report to', default='')
 
     group = parser.add_mutually_exclusive_group()
     group.add_argument(

@@ -142,7 +142,9 @@ public class AngleNativeTest
             @Override
             public void run()
             {
-                new Thread(runTestsTask).start();
+                Thread thread = new Thread(runTestsTask);
+                thread.setName("ANGLETest");
+                thread.start();
             }
         };
         final Runnable postTestStarterTask = new Runnable() {
