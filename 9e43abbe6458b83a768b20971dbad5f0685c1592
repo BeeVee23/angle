@@ -34,6 +34,24 @@
       "parentUuid": "9e5eec21_d809817e",
       "revId": "9e43abbe6458b83a768b20971dbad5f0685c1592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a44c8f_7b3a92e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-10-10T17:50:50Z",
+      "side": 1,
+      "message": "Looks like the GS portion is failing on Nvidia+Windows, so these tests will need to remain suppressed for that case.\n\nhttps://chromium-swarm.appspot.com/task?id\u003d73e7be5ad9b0db11\u0026o\u003dtrue\u0026w\u003dtrue\n```\n[13335/18306] ShadingRateEXTTest.FragmentShadingRatePrimitive/ES3_1_Vulkan (FAIL)\n\n[ RUN      ] ShadingRateEXTTest.FragmentShadingRatePrimitive/ES3_1_Vulkan\n..\\..\\src\\tests\\gl_tests\\ShadingRateEXTTest.cpp(238): error: Expected equality of these values:\n  GLColor::red\n    Which is: Red\n  angle::ReadColor(0, 0)\n    Which is: Blue\nStack trace:\n  00007FF6610228C0: testing::TestInfo::Run\n  00007FF6610238D7: testing::TestSuite::Run\n  00007FF6610327A7: testing::internal::UnitTestImpl::RunAllTests\n... Google Test internal frames ...\n\n[  FAILED  ] ShadingRateEXTTest.FragmentShadingRatePrimitive/ES3_1_Vulkan, where GetParam() \u003d ES3_1_Vulkan (362 ms)\n```\n\n```\n    glClear(GL_COLOR_BUFFER_BIT);\n    // Compile VS + PrimitiveShadingRateGS + FS and use this program\n    ANGLE_GL_PROGRAM_WITH_GS(primitiveShadingRateGSProgram, kSimpleShadingRateVS,\n                             kSimplePrimitiveShadingRateGS, kSimpleShadingRateFS);\n    glUseProgram(primitiveShadingRateGSProgram);\n    colorLoc \u003d glGetUniformLocation(primitiveShadingRateGSProgram, \"u_color\");\n    ASSERT_NE(colorLoc, -1);\n    glUniform4f(colorLoc, 0, 0, 1, 1);  // blue\n\n    // Verify draw call with 2x2 primitive shading rate with GS.\n    drawQuad(primitiveShadingRateGSProgram, essl1_shaders::PositionAttrib(), 0.5f);\n    ASSERT_GL_NO_ERROR();\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);   \u003c--- line 238\n```",
+      "parentUuid": "9510fbf4_32ba528f",
+      "revId": "9e43abbe6458b83a768b20971dbad5f0685c1592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
