@@ -16,6 +16,24 @@
       "message": "Thank you so much Austin! It looks like there are some files missing from the build scripts (usually headers, which get `#include`d and build just fine, but technically a problem if missing from the scripts). `gn --check` on the bot is discovering this.",
       "revId": "20bb53e85f532cb636822a871a6e0fa9dfc78db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c171a2_998e1c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-10T12:13:19Z",
+      "side": 1,
+      "message": "From the log in here\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-test/31327/overview\neems like `clspv_clang_lib_codegen` target needs to have `llvm-config` in their `deps`.",
+      "parentUuid": "5a442fa3_a9cfdf19",
+      "revId": "20bb53e85f532cb636822a871a6e0fa9dfc78db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
