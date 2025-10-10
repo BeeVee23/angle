@@ -5,10 +5,10 @@
 import("//build_overrides/clspv.gni")
 
 declare_args() {
-  # The target archs LLVM should support. Defaults to the host arch.
+  # The target archs LLVM should support. Defaults to the GN target_cpu arch.
   # Set to a list, e.g. `llvm_targets_to_build = [ "X86", "ARM" ]`,
   # or to the string "all" to get all known targets.
-  llvm_targets_to_build = "host"
+  llvm_targets_to_build = "target_cpu"
 }
 
 # FIXME: Port the remaining targets.
@@ -35,20 +35,19 @@ llvm_all_experimental_targets = []
 
 llvm_all_targets = llvm_all_stable_targets + llvm_all_experimental_targets
 
-# FIXME: This should be based off target_cpu once cross compiles work.
-if (host_cpu == "arm64") {
+if (target_cpu == "arm64") {
   native_target = "AArch64"
-} else if (host_cpu == "arm") {
+} else if (target_cpu == "arm") {
   native_target = "ARM"
-} else if (host_cpu == "ppc" || host_cpu == "ppc64") {
+} else if (target_cpu == "ppc" || target_cpu == "ppc64") {
   native_target = "PowerPC"
-} else if (host_cpu == "x86" || host_cpu == "x64") {
+} else if (target_cpu == "x86" || target_cpu == "x64") {
   native_target = "X86"
 } else {
-  assert(false, "add your host_cpu above")
+  assert(false, "add your target_cpu above")
 }
 
-if (llvm_targets_to_build == "host") {
+if (llvm_targets_to_build == "target_cpu") {
   llvm_targets_to_build = [ native_target ]
 } else if (llvm_targets_to_build == "all") {
   llvm_targets_to_build = llvm_all_stable_targets
