@@ -152,6 +152,11 @@ if (is_win) {
   }
 }
 
+if (is_android && angle_enable_book_keeper_in_tracer) {
+  libangle_common_headers += [ "src/common/BookKeeper.h" ]
+  libangle_common_sources += [ "src/common/BookKeeper.cpp" ]
+}
+
 libangle_image_util_headers = [
   "src/image_util/AstcDecompressor.h",
   "src/image_util/copyimage.h",

@@ -258,6 +258,7 @@ declare_args() {
   angle_enable_trace = false
   angle_enable_trace_android_logcat = false
   angle_enable_trace_events = false
+  angle_enable_book_keeper_in_tracer = false
   angle_enable_platform_trace_events = build_with_chromium
   angle_dump_pipeline_cache_graph = false
 

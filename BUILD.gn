@@ -230,6 +230,13 @@ config("internal_config") {
     defines += [ "ANGLE_ENABLE_PLATFORM_TRACE_EVENTS=1" ]
   }
 
+  # Enables OpenGL API book keeper to detect leaks in the tracer
+  if (is_android && angle_enable_book_keeper_in_tracer) {
+    defines += [ "ANGLE_ENABLE_DEBUG_TRACE=1" ]
+    defines += [ "ANGLE_ENABLE_TRACE_EVENTS=1" ]
+    defines += [ "ANGLE_ENABLE_BOOK_KEEPER_IN_TRACER=1" ]
+  }
+
   # Output `INFO`-level logs and up.
   if (angle_always_log_info) {
     defines += [ "ANGLE_ALWAYS_LOG_INFO" ]
@@ -1296,7 +1303,7 @@ template("libANGLE_template") {
 
     # gl_enum_utils defaults included in with_capture build
     deps = [ ":angle_frame_capture_mock" ]
-    if (angle_enable_trace || is_debug) {
+    if (angle_enable_trace || is_debug || angle_enable_book_keeper_in_tracer) {
       deps += [ ":angle_gl_enum_utils" ]
     }
   }

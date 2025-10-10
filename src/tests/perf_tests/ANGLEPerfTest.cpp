@@ -17,6 +17,11 @@
 #    include <android/log.h>
 #    include <dlfcn.h>
 #endif
+
+#if defined(ANGLE_ENABLE_BOOK_KEEPER_IN_TRACER)
+#    include "common/BookKeeper.h"
+#endif
+
 #include "ANGLEPerfTestArgs.h"
 #include "common/base/anglebase/trace_event/trace_event.h"
 #include "common/debug.h"
@@ -385,6 +390,7 @@ void ANGLEPerfTest::run()
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(gSleepBetweenTrialMs));
         }
+        gl::BookKeeper::PerformBookKeeping(mStory);
     }
 
     atraceCounter("TraceStage", 0);

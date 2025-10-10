@@ -33,6 +33,10 @@
 #    include <windows.h>
 #endif
 
+#if defined(ANGLE_ENABLE_BOOK_KEEPER_IN_TRACER)
+#    include "common/BookKeeper.h"
+#endif
+
 #include "anglebase/no_destructor.h"
 #include "common/Optional.h"
 #include "common/SimpleMutex.h"
@@ -226,6 +230,15 @@ void Trace(LogSeverity severity, const char *message)
     }
 
     std::string str(message);
+
+#if defined(ANGLE_ENABLE_BOOK_KEEPER_IN_TRACER)
+    if (severity == LOG_EVENT && BookKeeper::IsGlLog(str))
+    {
+        // Log only OpenGL APIs
+        BookKeeper::GetInstance()->Append(str);
+        return;
+    }
+#endif
 
     if (DebugAnnotationsActive(/*context=*/nullptr))
     {
