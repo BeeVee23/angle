@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f010cc5d_b0785c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-10-10T16:13:26Z",
+      "side": 1,
+      "message": "@ynovikov@chromium.org\n\nI believe this might also be needed for those win builds:\n```\ndiff --git a/third_party/clspv/gn/llvm/config/BUILD.gn b/third_party/clspv/gn/llvm/config/BUILD.gn\nindex 9133b1d874..8568153a0a 100644\n--- a/third_party/clspv/gn/llvm/config/BUILD.gn\n+++ b/third_party/clspv/gn/llvm/config/BUILD.gn\n@@ -356,6 +356,8 @@ write_cmake_config(\"llvm-config\") {\n \n   if (llvm_enable_zlib) {\n     values +\u003d [ \"LLVM_ENABLE_ZLIB\u003d1\" ]\n+  } else {\n+    values +\u003d [ \"LLVM_ENABLE_ZLIB\u003d\" ]\n   }\n \n   if (llvm_enable_libcurl) {\n```",
+      "revId": "8bca2511f70ef46e13a83d0db3ad47f1f4d3a7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
