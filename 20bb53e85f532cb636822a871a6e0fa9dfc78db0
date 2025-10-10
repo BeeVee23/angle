@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a442fa3_a9cfdf19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-10T02:18:19Z",
+      "side": 1,
+      "message": "Thank you so much Austin! It looks like there are some files missing from the build scripts (usually headers, which get `#include`d and build just fine, but technically a problem if missing from the scripts). `gn --check` on the bot is discovering this.",
+      "revId": "20bb53e85f532cb636822a871a6e0fa9dfc78db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
