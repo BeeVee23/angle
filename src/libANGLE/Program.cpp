@@ -1520,7 +1520,7 @@ angle::Result Program::getBinary(Context *context,
         // release the memory.  Note that implicit caching to blob cache is disabled when the
         // GL_PROGRAM_BINARY_RETRIEVABLE_HINT is set.  If that hint is not set, serialization is
         // done twice, which is what the perf warning above is about!
-        mBinary.clear();
+        mBinary.destroy();
     }
 
     if (length)
