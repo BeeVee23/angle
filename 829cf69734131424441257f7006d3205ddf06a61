@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "021fff0a_267869ee",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-10-13T02:53:19Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d3144867_b3594f12",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 9
+      },
+      "revId": "829cf69734131424441257f7006d3205ddf06a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dd653eb_b29d3395",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "A skip method has been added to line 42 of src/tests/angle_end2end_tests_expectations.txt. Because this test bug currently has no fix, the expected loadop and storeop values ​​do not match the actual values. Therefore, the entire test is currently skipped (as shown in line 41). Once this bug is fixed, line 42 can be used to skip the Linux platform.",
       "parentUuid": "6dd653eb_b29d3395",
+      "range": {
+        "startLine": 8566,
+        "startChar": 4,
+        "endLine": 8566,
+        "endChar": 46
+      },
+      "revId": "829cf69734131424441257f7006d3205ddf06a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edd454d_6ef64f0f",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 8566,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-10-13T02:53:19Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "02d54181_afa6c233",
       "range": {
         "startLine": 8566,
         "startChar": 4,
