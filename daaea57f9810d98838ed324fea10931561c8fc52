@@ -22,6 +22,30 @@
       },
       "revId": "daaea57f9810d98838ed324fea10931561c8fc52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280c768b_381cbc5a",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-13T18:16:44Z",
+      "side": 1,
+      "message": "It was added to avoid checking the other conditions if it is already set. However, I agree that it can be removed.",
+      "parentUuid": "d9bf628c_31ea3543",
+      "range": {
+        "startLine": 485,
+        "startChar": 3,
+        "endLine": 489,
+        "endChar": 5
+      },
+      "revId": "daaea57f9810d98838ed324fea10931561c8fc52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
