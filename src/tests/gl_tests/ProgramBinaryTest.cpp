@@ -233,6 +233,86 @@ TEST_P(ProgramBinaryTest, SaveAndLoadBinaryTwice)
     EXPECT_GL_NO_ERROR();
 }
 
+// Test to verify that, when saving and loading a program binary twice consecutively, the length
+// written into the program binary matches, and the quad renderered using the binary also matches.
+TEST_P(ProgramBinaryTest, SaveAndLoadBinaryDrawQuadShouldMatch)
+{
+    if (!supported())
+    {
+        return;
+    }
+
+    // Create a red program.
+    ANGLE_GL_PROGRAM(redProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+
+    // The first iteration.
+    // Read back the binary. When it is complete, the heap memory for mBinary will be released.
+    GLint programLength = 0;
+    glGetProgramiv(redProgram, GL_PROGRAM_BINARY_LENGTH_OES, &programLength);
+    EXPECT_GL_NO_ERROR();
+
+    GLint writtenLength1 = 0;
+    GLenum binaryFormat1 = GL_NONE;
+    std::vector<uint8_t> binary1(programLength);
+    glGetProgramBinaryOES(redProgram, programLength, &writtenLength1, &binaryFormat1,
+                          binary1.data());
+    EXPECT_GL_NO_ERROR();
+
+    // Ensure that the lengths from glGetProgramiv and glGetProgramBinaryOES in the first iteration
+    // match.
+    EXPECT_EQ(programLength, writtenLength1);
+
+    // Load the program binary.
+    GLuint loadedProgram = glCreateProgram();
+    glProgramBinaryOES(loadedProgram, binaryFormat1, binary1.data(), writtenLength1);
+    EXPECT_GL_NO_ERROR();
+
+    glUseProgram(loadedProgram);
+
+    // Ensure that we draw the red program properly.
+    drawQuad(loadedProgram, std::string(essl1_shaders::PositionAttrib()), 0.0f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    EXPECT_GL_NO_ERROR();
+
+    // Clear with black before the second iteration.
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+    EXPECT_GL_NO_ERROR();
+
+    // The second iteration.
+    // Read back the binary. When it is complete, the heap memory for mBinary will be released.
+    GLint loadedProgramLength = 0;
+    glGetProgramiv(loadedProgram, GL_PROGRAM_BINARY_LENGTH_OES, &loadedProgramLength);
+    EXPECT_GL_NO_ERROR();
+
+    GLint writtenLength2 = 0;
+    GLenum binaryFormat2 = GL_NONE;
+    std::vector<uint8_t> binary2(loadedProgramLength);
+    glGetProgramBinaryOES(loadedProgram, loadedProgramLength, &writtenLength2, &binaryFormat2,
+                          binary2.data());
+    EXPECT_GL_NO_ERROR();
+
+    // Ensure that the lengths from glGetProgramiv in the first and second iterations match.
+    EXPECT_EQ(programLength, loadedProgramLength);
+
+    // Ensure that the lengths from glGetProgramiv and glGetProgramBinaryOES in the second iteration
+    // match.
+    EXPECT_EQ(loadedProgramLength, writtenLength2);
+
+    // Reload the program binary.
+    GLuint reloadedProgram = glCreateProgram();
+    glProgramBinaryOES(reloadedProgram, binaryFormat2, binary2.data(), writtenLength2);
+    EXPECT_GL_NO_ERROR();
+
+    glUseProgram(reloadedProgram);
+
+    // Ensure that we draw the redProgram properly.
+    drawQuad(reloadedProgram, std::string(essl1_shaders::PositionAttrib()), 0.0f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Ensures that we init the compiler before calling ProgramBinary.
 TEST_P(ProgramBinaryTest, CallProgramBinaryBeforeLink)
 {
