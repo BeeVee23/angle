@@ -16,6 +16,23 @@
       "message": "Brian, PTAL.",
       "revId": "3097bd8a9614c0f63fcbb2c74b73f8b1f9560da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3b7392_f9d4e27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-10-13T18:06:23Z",
+      "side": 1,
+      "message": "I don\u0027t know how important OpenCL coverage is on Mac, but if it\u0027s of value, we can keep some x64 machines around. We\u0027re probably going to need to do that for x64/ASAN for a while anyways.",
+      "revId": "3097bd8a9614c0f63fcbb2c74b73f8b1f9560da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
