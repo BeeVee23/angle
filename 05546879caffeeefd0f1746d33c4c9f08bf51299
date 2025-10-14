@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42eebaa_db945df0",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8919,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-14T20:32:42Z",
+      "side": 1,
+      "message": "Do you mean \"even if a function is unreachable\"?",
+      "revId": "05546879caffeeefd0f1746d33c4c9f08bf51299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
