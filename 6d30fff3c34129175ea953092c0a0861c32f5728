@@ -16,6 +16,24 @@
       "message": "Is this actually exercised by the added tests? When validation errors are involved, the front-end usually makes sure the backend doesn\u0027t see erroneous calls.",
       "revId": "6d30fff3c34129175ea953092c0a0861c32f5728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9eed8e6_2a975bf2",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-10-14T19:39:02Z",
+      "side": 1,
+      "message": "If it\u0027s exercized, a backend bug likely exists somewhere earlier.",
+      "parentUuid": "bb8deb15_7b8471bc",
+      "revId": "6d30fff3c34129175ea953092c0a0861c32f5728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
