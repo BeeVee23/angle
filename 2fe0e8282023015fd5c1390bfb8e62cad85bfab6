@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d90f450_f53f1b88",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-14T23:37:30Z",
+      "side": 1,
+      "message": "This can moved to line 489 (only needs to set if mRobustBufferAccessEnabled\u003d\u003dtrue).",
+      "range": {
+        "startLine": 482,
+        "startChar": 25,
+        "endLine": 482,
+        "endChar": 66
+      },
+      "revId": "2fe0e8282023015fd5c1390bfb8e62cad85bfab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde5ed59_fefa576d",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-14T23:37:30Z",
+      "side": 1,
+      "message": "This can be moved to line 715 - only when size are different",
+      "range": {
+        "startLine": 718,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 49
+      },
+      "revId": "2fe0e8282023015fd5c1390bfb8e62cad85bfab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
