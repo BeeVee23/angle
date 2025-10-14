@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54f5798a_8507c89a",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T18:37:17Z",
+      "side": 1,
+      "message": "Do you mean that `DIRTY_BINDING_STRIDE` and `DIRTY_BINDING_OFFSET` in `dirtyBindingBits` should also be initialized based on `mDirtyBindingBits`?",
+      "parentUuid": "ec780047_1a534ad9",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 85
+      },
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db9dc6c5_c923f0b6",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 28
@@ -67,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5299185a_5c204325",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T18:37:17Z",
+      "side": 1,
+      "message": "It means that frontend wants robustness, although `robustBufferAccessBehaviorKHR` could be `false`, in which case, the bit is not set.",
+      "parentUuid": "db9dc6c5_c923f0b6",
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "265f648e_9b01b5ea",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
         "patchSetId": 28
@@ -78,6 +120,24 @@
       "writtenOn": "2025-10-14T16:32:42Z",
       "side": 1,
       "message": "Suggest move this to line 1661 to group it with other booleans",
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9a9b9c_a6d64b30",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "265f648e_9b01b5ea",
       "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +172,30 @@
       "writtenOn": "2025-10-14T15:32:47Z",
       "side": 1,
       "message": "nit: No need to check `supportsExtendedDynamicState`, `useVertexInputBindingStrideDynamicState` already depends on it:\n\n```suggestion\n                            mEnableValidationLayers \u0026\u0026\n                                mFeatures.useVertexInputBindingStrideDynamicState.enabled);\n```",
+      "range": {
+        "startLine": 5964,
+        "startChar": 0,
+        "endLine": 5966,
+        "endChar": 90
+      },
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ca65df_5989ddfe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 5966,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T18:37:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f8026e_9bc3f872",
       "range": {
         "startLine": 5964,
         "startChar": 0,
