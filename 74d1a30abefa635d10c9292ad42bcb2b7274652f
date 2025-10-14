@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f9d02d_fe242211",
+        "filename": "infra/config/PACKAGE.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-10-14T18:19:05Z",
+      "side": 1,
+      "message": "This seems like a quite old version - Dawn used `1.45.6` back in July. Is there a particular reason why this version was chosen instead of the newest?",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b447b47a_086cc062",
+        "filename": "infra/config/PACKAGE.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-10-14T18:19:05Z",
+      "side": 1,
+      "message": "Is there a reason why `all` isn\u0027t used? If it\u0027s catching some issues, it seems like those should be fixed rather than ignored. If there\u0027s too many to reasonably fix in one CL, there should be a TODO to enable all checks later on.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
