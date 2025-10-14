@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ce38880_eb47c646",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-14T19:41:36Z",
+      "side": 1,
+      "message": "I mean why you need to carry over DIRTY_BINDING_BUFFER? The code before this CL does not carry over any bit from mDirtyBindingBits[bindingIndex].",
+      "parentUuid": "54f5798a_8507c89a",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 85
+      },
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db9dc6c5_c923f0b6",
         "filename": "src/libANGLE/VertexArray.cpp",
         "patchSetId": 28
