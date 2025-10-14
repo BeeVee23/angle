@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3c42f2_f0499c50",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T20:21:51Z",
+      "side": 1,
+      "message": "The intention was to make sure that the bit is not reset if it was already set previously. However, with the addition of `DIRTY_BINDING_SIZE`, this should not be an issue. It has now been removed.",
+      "parentUuid": "4ce38880_eb47c646",
+      "range": {
+        "startLine": 483,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 85
+      },
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db9dc6c5_c923f0b6",
@@ -127,6 +151,24 @@
       "side": 1,
       "message": "It means that frontend wants robustness, although `robustBufferAccessBehaviorKHR` could be `false`, in which case, the bit is not set.",
       "parentUuid": "db9dc6c5_c923f0b6",
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a67e307_e48f2732",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T20:21:51Z",
+      "side": 1,
+      "message": "With the addition of `DIRTY_BINDING_SIZE`, we can remove this condition altogether.",
+      "parentUuid": "5299185a_5c204325",
       "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +221,24 @@
       "writtenOn": "2025-10-14T15:32:47Z",
       "side": 1,
       "message": "To put this to real test, please split the syncval suppressions involving vertex buffer (like [these](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d508;drc\u003d80130da04fffa10a8c1422358d43065e6ef749a9), but they aren\u0027t the only suppressions) and only enable the suppressions if this feature is _off_ (like [this](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d4650;drc\u003d80130da04fffa10a8c1422358d43065e6ef749a9)).",
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56063b07_4b6c9073",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 5963,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T20:21:51Z",
+      "side": 1,
+      "message": "Sounds good. I will try separating the syncval suppressions related to vertex attributes (`VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT`) to be included if this feature is disabled.",
+      "parentUuid": "d451c330_ccc55169",
       "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
