@@ -963,6 +963,11 @@ angle::Result TextureMtl::ensureNativeStorageCreated(const gl::Context *context)
         return angle::Result::Continue;
     }
 
+    if (mState.getEffectiveBaseLevel() > mState.getEffectiveMaxLevel())
+    {
+        return angle::Result::Stop;
+    }
+
     // This should not be called from immutable texture.
     ASSERT(!isImmutableOrPBuffer());
     ASSERT(mState.getType() != gl::TextureType::_2DMultisample);
