@@ -1417,6 +1417,53 @@ void SetUniform(const gl::ProgramExecutable *executable,
 
     if (ANGLE_LIKELY(linkedUniform.getType() == entryPointType))
     {
+        const GLint componentCount = linkedUniform.getElementComponents();
+        // Special case where we need to transform the 32-bit float to 16-bit float before storing.
+        if constexpr (std::is_same<T, GLfloat>::value)
+        {
+            if (linkedUniform.isFloat16())
+            {
+                // transform the data in place
+                GLfloat *modifiedV    = const_cast<GLfloat *>(v);
+                GLshort *transformedV = reinterpret_cast<GLshort *>(modifiedV);
+                // transform the data from back to front so that transformed data is not overwriting
+                // the non-processed original data Assuming componentCount is 2, count is 2 |
+                // GLfloat 0   |   GLfloat 1   |   GLfloat 2   |   GLfloat 3   | Step 1. transform
+                // v[3] and write the transformed result to the second half of the v[3] memory |
+                // GLfloat 0   |   GLfloat 1   |   GLfloat 2   |       | half 3| Step 2. transform
+                // v[2] and write the transformed result to the first half of the v[3] memory |
+                // GLfloat 0   |   GLfloat 1   |   GLfloat 2   | half 2| half 3| Step 3. transform
+                // v[1] and write the transformed result to the second half of the v[2] memory |
+                // GLfloat 0   |   GLfloat 1   |       | half 1| half 2| half 3| Step 4. transform
+                // v[0] and write the transformed result to the first half of the v[2] memory |
+                // GLfloat 0   |   GLfloat 1   |half 0 | half 1| half 2| half 3|
+                transformedV = transformedV + componentCount * count * 2;
+                for (size_t i = static_cast<size_t>(componentCount * count); i > 0; --i)
+                {
+                    --transformedV;
+                    *transformedV = static_cast<GLshort>(gl::float32ToFloat16(v[i - 1]));
+                }
+                // Store the transformed data into the buffer
+                for (const gl::ShaderType shaderType : executable->getLinkedShaderStages())
+                {
+                    BufferAndLayout &uniformBlock         = *(*defaultUniformBlocks)[shaderType];
+                    const sh::BlockMemberInfo &layoutInfo = uniformBlock.uniformLayout[location];
+
+                    // Assume an offset of -1 means the block is unused.
+                    if (layoutInfo.offset == -1)
+                    {
+                        continue;
+                    }
+
+                    UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount,
+                                           transformedV, layoutInfo, &uniformBlock.uniformData);
+                    defaultUniformBlocksDirty->set(shaderType);
+                }
+                // Skip the generic case below
+                return;
+            }
+        }
+        // Generic case where data transformation is not required
         for (const gl::ShaderType shaderType : executable->getLinkedShaderStages())
         {
             BufferAndLayout &uniformBlock         = *(*defaultUniformBlocks)[shaderType];
@@ -1428,35 +1475,8 @@ void SetUniform(const gl::ProgramExecutable *executable,
                 continue;
             }
 
-            const GLint componentCount = linkedUniform.getElementComponents();
-            // If the uniform data to be stored is GLfloat, we handle it differently from the
-            // generic case because we may need to transform the 32-bit data to 16-bit data before
-            // storing.
-            if constexpr (std::is_same<T, GLfloat>::value)
-            {
-                if (linkedUniform.isFloat16())
-                {
-                    std::vector<GLshort> transformedV;
-                    transformedV.resize(componentCount * count);
-                    for (size_t i = 0; i < static_cast<size_t>(componentCount * count); ++i)
-                    {
-                        transformedV[i] = static_cast<GLshort>(gl::float32ToFloat16(v[i]));
-                    }
-                    UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount,
-                                           transformedV.data(), layoutInfo,
-                                           &uniformBlock.uniformData);
-                }
-                else
-                {
-                    UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount, v,
-                                           layoutInfo, &uniformBlock.uniformData);
-                }
-            }
-            else
-            {
-                UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount, v,
-                                       layoutInfo, &uniformBlock.uniformData);
-            }
+            UpdateBufferWithLayout(count, locationInfo.arrayIndex, componentCount, v, layoutInfo,
+                                   &uniformBlock.uniformData);
             defaultUniformBlocksDirty->set(shaderType);
         }
     }
