@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe6b63b_4201fbe6",
+        "filename": "extensions/EGL_ANGLE_metal_commands_scheduled_sync.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1128437
+      },
+      "writtenOn": "2025-10-14T20:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49628153_3486dbc3",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 24
+      },
+      "revId": "a359af62edcee0671389c4cf6b739733ccf68123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed51a5d_26a7cdb6",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "621dd664_bcabd76e",
+        "filename": "src/tests/egl_tests/EGLSyncTestMetalCommandsScheduled.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128437
+      },
+      "writtenOn": "2025-10-14T20:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed51a5d_26a7cdb6",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "a359af62edcee0671389c4cf6b739733ccf68123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e710372_b1055ec1",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-14T16:20:26Z",
       "side": 1,
       "message": "Same here, this is repeated, so you could put it in a helper like `waitCommandsScheduled()`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 87
+      },
+      "revId": "a359af62edcee0671389c4cf6b739733ccf68123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb433b6_bf433bb7",
+        "filename": "src/tests/egl_tests/EGLSyncTestMetalCommandsScheduled.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128437
+      },
+      "writtenOn": "2025-10-14T20:27:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e710372_b1055ec1",
       "range": {
         "startLine": 47,
         "startChar": 0,
