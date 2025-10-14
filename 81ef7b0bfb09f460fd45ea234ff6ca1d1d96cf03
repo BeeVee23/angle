@@ -245,6 +245,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee7779d_1a2a1e9c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 5963,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-14T23:25:11Z",
+      "side": 1,
+      "message": "Split those suppressions into `kSkippedSyncvalMessagesWithoutForcedSizePointer`.\n\nConfirmed locally (Linux/NVIDIA) that this resolves the issue with the following tests:\n* `dEQP-GLES31.functional.fbo.color.texcubearray.*`\n  * (angleproject:394598470)\n* `IndexBufferOffsetTest.DrawWithSameBufferButDifferentModes/ES2_Vulkan_SwiftShader`  (capture/replay)\n  * (angleproject:443095908)\n* `dEQP-GLES31.functional.draw_base_vertex.draw_elements_base_vertex.line_loop.default_attribute` (SwS) \n  * (angleproject:397775556)\n* `DrawBaseVertexBaseInstanceTest.DrawElementsInstancedBaseVertexBaseInstance/ES3_Vulkan*`\n  * (Same as above)\n* (Confirmed by setting all size pointers in `BindVertexBuffers2()` manually to `nullptr` to observe the syncval issue)\n\nThe bots don\u0027t seem to exhibit such errors either.",
+      "parentUuid": "56063b07_4b6c9073",
+      "revId": "81ef7b0bfb09f460fd45ea234ff6ca1d1d96cf03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3f8026e_9bc3f872",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 28
