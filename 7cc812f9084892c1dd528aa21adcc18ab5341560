@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45aea787_11232be3",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-14T17:37:47Z",
+      "side": 1,
+      "message": "@kbr@chromium.org, FYI, this was not being rejected AFAICT; it adheres to all the rules except the type is a vector instead of scalar:\n\n```\nfor (vec2 i \u003d vec2(0); i !\u003d vec2(1); i +\u003d vec2(0.5)) ...\n```\n\nJust in case you\u0027d like some webgl tests written for this.",
+      "revId": "7cc812f9084892c1dd528aa21adcc18ab5341560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c768348e_4bdf6e43",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3360,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-14T17:37:47Z",
+      "side": 1,
+      "message": "@kbr@chromium.org Another missing validation AFAICT is that `array[f()]` was not being rejected. Another thing to write webgl tests for.",
+      "revId": "7cc812f9084892c1dd528aa21adcc18ab5341560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
