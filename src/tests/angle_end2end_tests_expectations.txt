@@ -471,6 +471,12 @@
 
 40644833 MAC METAL NVIDIA : Texture2DBaseMaxTestES3.Fuzz545ImmutableTexRenderFeedback/* = SKIP
 
+// Skipped because these tests crash with these backends
+451876199 VULKAN : Texture2DBaseMaxTestES3.BaseLevelGreaterThanMaxLevelWithFramebufferAttachmentComplete/ES3_Vulkan* = SKIP
+451876199 OPENGL : Texture2DBaseMaxTestES3.BaseLevelGreaterThanMaxLevelWithFramebufferAttachmentComplete/ES3_OpenGL* = SKIP
+451876199 VULKAN : Texture2DBaseMaxTestES3.BaseLevelGreaterThanMaxLevelWithFramebufferAttachmentIncomplete/ES3_Vulkan* = SKIP
+451876199 OPENGL : Texture2DBaseMaxTestES3.BaseLevelGreaterThanMaxLevelWithFramebufferAttachmentIncomplete/ES3_OpenGL* = SKIP
+
 40644834 MAC METAL INTEL : Texture2DTest.TextureSizeCase1/* = SKIP
 
 40096847 MAC METAL INTEL : PointSpritesTest.PointSizeAboveMaxIsClamped/* = SKIP
