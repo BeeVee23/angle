@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9382eb7_d8b55648",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-14T18:59:29Z",
+      "side": 1,
+      "message": "suggests changing the comment to:\n\n```\n`break` in an if statement also break out of the outer construct.\n```",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15fb66c_8e81a8a2",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 9906,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-14T18:59:29Z",
+      "side": 1,
+      "message": "Suggest changing the comment to:\n\n```\nTest that infinite loop with constant local variable is rejected.\n```",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a203c2_1eb8b824",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 9941,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-14T18:59:29Z",
+      "side": 1,
+      "message": "Suggest changing the comment to:\n\n```\nTest that infinite loop with global local variable is rejected.\n```",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a0b5e6_ac00dc20",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 10080,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-14T18:59:29Z",
+      "side": 1,
+      "message": "Do you mean \"definition\" instead of \"declaration\"?",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
