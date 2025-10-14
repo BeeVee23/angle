@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b08749_81101e48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-14T18:32:19Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Appendex\" is a possible misspelling of \"Appendix\".\n\nTo bypass Spellchecker, add...\n\n\"Appendex\" is a possible misspelling of \"Appendix\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "711e8d3c3840cbb140a300f9cba13e84b5a5d5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
