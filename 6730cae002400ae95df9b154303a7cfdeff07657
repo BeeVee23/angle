@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0d3db0_1ad8c4c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-14T12:37:38Z",
+      "side": 1,
+      "message": "PTAL.\nThis will reduce Android repo size by these 2 2.6MB files:\nhttps://chromium.googlesource.com/angle/angle.git/+/315b9cb60c190e33296c80249fcddf921c071c0f/third_party/clspv/gn/clspv--.bc\nhttps://chromium.googlesource.com/angle/angle.git/+/315b9cb60c190e33296c80249fcddf921c071c0f/third_party/clspv/gn/clspv64--.bc\n\nWill require manual conflict resolving merges when https://chromium.googlesource.com/angle/angle.git/+/refs/heads/main/third_party/clspv/gn/ is updated, though.",
+      "revId": "6730cae002400ae95df9b154303a7cfdeff07657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
