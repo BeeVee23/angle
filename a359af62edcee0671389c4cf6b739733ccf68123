@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49628153_3486dbc3",
+        "filename": "extensions/EGL_ANGLE_metal_commands_scheduled_sync.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-14T16:20:26Z",
+      "side": 1,
+      "message": "```suggestion\n    \"When a fence sync object is created or when an EGL commands scheduled sync\n    object is created, eglCreateSync also inserts a fence command into the\n    command stream of the bound client API’s current context (i.e., the\n    context returned by eglGetCurrentContext), and associates it with the newly\n    created sync object.\"\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 24
+      },
+      "revId": "a359af62edcee0671389c4cf6b739733ccf68123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed51a5d_26a7cdb6",
+        "filename": "src/tests/egl_tests/EGLSyncTestMetalCommandsScheduled.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-14T16:20:26Z",
+      "side": 1,
+      "message": "Given this repeated (and not interesting to the test), please add a helper to `EGLSyncTestMetalCommandsScheduled` to `recordCommands()`. By the way, you might want to issue a draw call here just to make sure work is actually being done.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "a359af62edcee0671389c4cf6b739733ccf68123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e710372_b1055ec1",
+        "filename": "src/tests/egl_tests/EGLSyncTestMetalCommandsScheduled.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-14T16:20:26Z",
+      "side": 1,
+      "message": "Same here, this is repeated, so you could put it in a helper like `waitCommandsScheduled()`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 87
+      },
+      "revId": "a359af62edcee0671389c4cf6b739733ccf68123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
