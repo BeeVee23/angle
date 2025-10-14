@@ -257,7 +257,8 @@ CompiledShaderState::CompiledShaderState(gl::ShaderType type)
 
 CompiledShaderState::~CompiledShaderState() {}
 
-void CompiledShaderState::buildPassthroughCompiledShaderState(const std::string &inputShaderSource)
+void CompiledShaderState::buildPassthroughCompiledShaderState(
+    std::shared_ptr<const std::string> inputShaderSource)
 {
     translatedSource = inputShaderSource;
 }
@@ -271,7 +272,7 @@ void CompiledShaderState::buildCompiledShaderState(const ShHandle compilerHandle
             compiledBinary = sh::GetObjectBinaryBlob(compilerHandle);
             break;
         default:
-            translatedSource = sh::GetObjectCode(compilerHandle);
+            translatedSource = std::make_shared<std::string>(sh::GetObjectCode(compilerHandle));
             break;
     }
 
@@ -531,7 +532,7 @@ void CompiledShaderState::serialize(gl::BinaryOutputStream &stream) const
             UNREACHABLE();
     }
 
-    stream.writeString(translatedSource);
+    stream.writeString(translatedSource ? *translatedSource : "");
     stream.writeVector(compiledBinary);
 }
 
@@ -717,7 +718,13 @@ void CompiledShaderState::deserialize(gl::BinaryInputStream &stream)
             UNREACHABLE();
     }
 
-    stream.readString(&translatedSource);
+    std::string src;
+    stream.readString(&src);
+    if (!src.empty())
+    {
+        translatedSource = std::make_shared<std::string>(std::move(src));
+    }
+
     stream.readVector(&compiledBinary);
 }
 }  // namespace gl
