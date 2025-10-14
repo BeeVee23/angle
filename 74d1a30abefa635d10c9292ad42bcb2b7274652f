@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3513ccbb_d33f1f27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-14T18:26:23Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91f9d02d_fe242211",
@@ -14,6 +31,29 @@
       "writtenOn": "2025-10-14T18:19:05Z",
       "side": 1,
       "message": "This seems like a quite old version - Dawn used `1.45.6` back in July. Is there a particular reason why this version was chosen instead of the newest?",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d223b0f_181e4220",
+        "filename": "infra/config/PACKAGE.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-14T18:26:23Z",
+      "side": 1,
+      "message": "Does this come from here?\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/config/main.star;l\u003d9;drc\u003d722572ab69816657492c1155dad7f99e3e2629ea\n\nI don\u0027t think we should restrict ANGLE to such an old version, I think we\u0027re actually using 1.45.8 per\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/config/generated/project.cfg;l\u003d10;drc\u003d6c8df3b1c6754470df85c7f3d7d30c7ba58f8f1f",
       "range": {
         "startLine": 11,
         "startChar": 15,
