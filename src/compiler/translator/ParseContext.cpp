@@ -7493,10 +7493,11 @@ TTypeSpecifierNonArray TParseContext::addStructure(const TSourceLoc &structLine,
     return typeSpecifierNonArray;
 }
 
-void TParseContext::beginSwitch(const TSourceLoc &line)
+void TParseContext::beginSwitch(const TSourceLoc &line, TIntermTyped *init)
 {
     ControlFlow flow = {};
     flow.type        = ControlFlowType::Switch;
+    flow.switchType  = init->getBasicType();
     mControlFlow.push_back(flow);
 
     checkNestingLevel(line);
@@ -7547,7 +7548,7 @@ bool TParseContext::isNestedIn(ControlFlowType type) const
 
 bool TParseContext::isDirectlyUnderSwitch() const
 {
-    return mControlFlow.size() > 0 && mControlFlow.back().type == ControlFlowType::Switch
+    return mControlFlow.size() > 0 && mControlFlow.back().type == ControlFlowType::Switch;
 }
 
 bool TParseContext::checkCase(const TSourceLoc &line, int64_t caseValue, const char *caseOrDefault)
@@ -7601,6 +7602,11 @@ TIntermCase *TParseContext::addCase(TIntermTyped *condition, const TSourceLoc &l
     if (!checkCase(loc, caseValue, "case"))
     {
         return nullptr;
+    }
+
+    if (condition->getBasicType() != mControlFlow.back().switchType)
+    {
+        error(loc, "case label type does not match switch init-expression type", "case");
     }
 
     TIntermCase *node = new TIntermCase(condition);
