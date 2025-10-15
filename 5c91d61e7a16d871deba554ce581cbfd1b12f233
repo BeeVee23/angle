@@ -148,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a5b19d_8d545f08",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1379,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-10-15T22:28:29Z",
+      "side": 1,
+      "message": "Thanks, removed.",
+      "parentUuid": "708d9c4d_5a31c553",
+      "range": {
+        "startLine": 1377,
+        "startChar": 0,
+        "endLine": 1379,
+        "endChar": 0
+      },
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6a77cfd_5720590b",
@@ -161,6 +185,24 @@
       "writtenOn": "2025-10-09T16:11:59Z",
       "side": 1,
       "message": "Before this change, devices with non-coherent fetch and without shader interlock were getting PLS over fetch. Now, such devices would get PLS over shader images. I think it\u0027s a regression.",
+      "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c884f939_cfb6cce4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-10-15T22:28:29Z",
+      "side": 1,
+      "message": "Good point. I wrote out the truth table and simplified the logic here, which involved turning around the if-test for simplicity.",
+      "parentUuid": "e6a77cfd_5720590b",
       "revId": "5c91d61e7a16d871deba554ce581cbfd1b12f233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
