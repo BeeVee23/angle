@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c43d0b3_7d443a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "Thank you!\nLGTM with minor comments",
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6641ffce_1ae01a64",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "nit: `AttachmentCombination`?",
+      "range": {
+        "startLine": 3519,
+        "startChar": 19,
+        "endLine": 3519,
+        "endChar": 49
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090fdb0f_3c82d941",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "nit: `//`? (Also for the rest below in the test)",
+      "range": {
+        "startLine": 3521,
+        "startChar": 30,
+        "endLine": 3521,
+        "endChar": 32
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d3c156_ee3914bf",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3525,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "nit: `attach1Point`/`attach2Point`?",
+      "range": {
+        "startLine": 3524,
+        "startChar": 0,
+        "endLine": 3525,
+        "endChar": 78
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb97f15c_66adab9b",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "nit: `attachmentCombinations`?",
+      "range": {
+        "startLine": 3528,
+        "startChar": 35,
+        "endLine": 3528,
+        "endChar": 58
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a101ce44_3c0e7b0b",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "nit: `sizeof(AttachmentCombination)`?",
+      "range": {
+        "startLine": 3540,
+        "startChar": 63,
+        "endLine": 3540,
+        "endChar": 98
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59fb346_610a4637",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3682,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "`// Uses EXT_multisampled_render_to_texture2.`?",
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5c1128_288026ad",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3689,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-10-15T18:42:53Z",
+      "side": 1,
+      "message": "`// Uses renderbuffer.`?",
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
