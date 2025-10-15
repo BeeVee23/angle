@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d103d5_bcbae474",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-15T22:01:18Z",
+      "side": 1,
+      "message": "Should we enforce the exact match with \"angle\" here?",
+      "revId": "d8b2e857021bf27783a83d1df159194f431acdc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d575e364_77f89887",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-15T22:01:18Z",
+      "side": 1,
+      "message": "Suggests changing the comment to:\n\n```\n// if ANGLE is the system driver set by the ro property, then we disable the option and show all apps using ANGLE, because both \"native\" and \"angle\" options will ends up loading ANGLE, allowing users to choose \"native\" but still loads ANGLE will create more confusion.\n```",
+      "revId": "d8b2e857021bf27783a83d1df159194f431acdc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
