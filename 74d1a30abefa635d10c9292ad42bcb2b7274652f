@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da6d37e_7044df90",
+        "filename": "infra/config/PACKAGE.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-15T19:51:23Z",
+      "side": 1,
+      "message": "Just because the main.star was using an old one. I\u0027ve removed that check and updated the lucicfg version.",
+      "parentUuid": "91f9d02d_fe242211",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eece0aaa_1b0153f5",
+        "filename": "infra/config/PACKAGE.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-15T19:51:23Z",
+      "side": 1,
+      "message": "Just from the check in the main.star. I removed that and updated to more modern version.",
+      "parentUuid": "2d223b0f_181e4220",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b447b47a_086cc062",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-14T18:19:05Z",
       "side": 1,
       "message": "Is there a reason why `all` isn\u0027t used? If it\u0027s catching some issues, it seems like those should be fixed rather than ignored. If there\u0027s too many to reasonably fix in one CL, there should be a TODO to enable all checks later on.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f3e247_ee6d52bf",
+        "filename": "infra/config/PACKAGE.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-15T19:51:23Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "b447b47a_086cc062",
       "range": {
         "startLine": 15,
         "startChar": 0,
