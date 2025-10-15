@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37997c82_9a8f8107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-15T16:41:49Z",
+      "side": 1,
+      "message": "LGTM, thanks for the optimization.\n\nThe following test might already exist, but in case it doesn\u0027t, could you please add a test that calls `glGetProgramBinary` twice back to back? The first one should return `mBinary` that is cached, but the second one would have to recalculate it.\n\nI just want to be sure that we handle reinitializing `mBinary` correctly after it\u0027s freed here. I\u0027m fairly sure everything will work fine (or if it doesn\u0027t, it\u0027s not because of this change), but good to ensure there is testing coverage.",
+      "revId": "267548ab1ef31ed927513cd578765c36aec1ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
