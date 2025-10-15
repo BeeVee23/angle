@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246d58de_90045212",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Coming into this call `mCurrentDefaultUniformBufferOffset` is the offset from the previous uniform data. Here we increment it to the start of where the new data will go, the l80 check is to make sure there is enough space to write all the new data.",
+      "parentUuid": "8498740c_69c149af",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f997f0e_fe031da2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-01T23:28:18Z",
       "side": 1,
       "message": "Probably not possible to overflow, worth checking?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002b2e9b_082f71c4",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Same comment as below.",
+      "parentUuid": "7f997f0e_fe031da2",
       "range": {
         "startLine": 80,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42f8af4_697e23a3",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T18:33:51Z",
+      "side": 1,
+      "message": "I\u0027m going to err on this not being possible because the total uniform data size is limited by the spec and is fairly small. Let me know if that still worries you, I can validate it.",
+      "parentUuid": "7fdff38d_e7585305",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 92
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64dfbb6b_9646961a",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-10-01T23:28:18Z",
       "side": 1,
       "message": "If I understand correctly, dynamicOffsets is sorted by bind group index, so this kind of relies on the fact that these are 0 and 1: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/wgsl/OutputUniformBlocks.h;l\u003d28-29.\n\ndo we want to bother to make that more explicit?\n\nThis looks out of date, seems like there\u0027s been some change here: https://www.w3.org/TR/webgpu/#gpubindingcommandsmixin-setbindgroup:~:text\u003d%5B%5Bdynamic_offsets%5D%5D%2C%20of,%5B%5Bbind_groups%5D%5D%20entry.",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045924cb_4b639987",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T18:33:51Z",
+      "side": 1,
+      "message": "Yea, it depends on the default uniform buffers being the first entries and only adding them if the shader stage has uniform data. I made sure this happens with the `mAllDefaultUniformBlocks` member but it\u0027s not great. Turns out we sometimes generate the bind group layout AFTER this be cause we do it lazily. \n\nI\u0027m going to plan on cleaning it up, not lazily generating the layout and recording some useful data from that process to help here.",
+      "parentUuid": "64dfbb6b_9646961a",
       "range": {
         "startLine": 151,
         "startChar": 8,
