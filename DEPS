@@ -527,7 +527,7 @@ deps = {
   },
 
   'third_party/clang-format/script': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@c2725e0622e1a86d55f14514f2177a39efea4a0e',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@cc251197a0a12a289acf99c7ead7938d695b0905',
     'condition': 'not build_with_chromium',
   },
 
@@ -872,7 +872,7 @@ deps = {
   },
 
   'third_party/llvm/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@fd9a1dcc01766c71932898e9643ce28bf2801bad',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@4ad625b15bc17b55138f9dd3abe35d13bed17d89',
     'condition': 'not build_with_chromium',
   },
 
