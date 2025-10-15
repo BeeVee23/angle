@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12de72f0_fe8a74c4",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-10-15T07:59:26Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "8bab8215_bfdfd24a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 107
+      },
+      "revId": "5ee7aa76dfa438525f6b0f38a7c5ab24b90a95af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a248b55_5e22305a",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-10-14T16:24:31Z",
       "side": 1,
       "message": "Does this work? Android+ARM should also be able to run the test, right?\n\n```suggestion\n        if (IsARM())\n```",
+      "revId": "5ee7aa76dfa438525f6b0f38a7c5ab24b90a95af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35a850d_ea58de35",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 4246318
+      },
+      "writtenOn": "2025-10-15T07:59:26Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right.",
+      "parentUuid": "4a248b55_5e22305a",
       "revId": "5ee7aa76dfa438525f6b0f38a7c5ab24b90a95af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
