@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e2170aa_906b0d5a",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-15T19:47:50Z",
+      "side": 1,
+      "message": "I\u0027m also confused, if in the first iteration the uniforms are of size 2 and requiredSpace\u003d2. Then you do `\n mCurrentDefaultUniformBufferOffset +\u003d requiredSpace;` first. So `mCurrentDefaultUniformBufferOffset \u003d\u003d 2`. But then you do `\n        uint8_t *bufferData \u003d mCurrentDefaultUniformBuffer-\u003egetMapWritePointer(\n            mCurrentDefaultUniformBufferOffset, requiredSpace);`\nDoesn\u0027t this map the buffer starting at offset 2, instead of 0? Why not use that space? I think the +\u003d should go at the end.",
+      "parentUuid": "246d58de_90045212",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f997f0e_fe031da2",
         "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
         "patchSetId": 8
