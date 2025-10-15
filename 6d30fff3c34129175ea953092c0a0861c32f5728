@@ -34,6 +34,24 @@
       "parentUuid": "bb8deb15_7b8471bc",
       "revId": "6d30fff3c34129175ea953092c0a0861c32f5728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae193548_64825eb6",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-10-15T05:19:00Z",
+      "side": 1,
+      "message": "Yes, with no other code changes the crash is exercised by the test MaxLevelGreaterThanBaseLevelWithFramebufferAttachmentComplete (which upon inspection is misnamed and will be updated).\n\nThis originated from the changes in https://chromium.googlesource.com/angle/angle/+/ef61ff8db5433d5d303df9ba6691036fcbf8bd91 No issue was detected until some time after importing the the patch into WebKit\u0027s ANGLE and then running the conformance test `immutable-tex-render-feedback.html` which crashed upon the draw call with a specific combination of parameters. That combination of parameters was extracted into the above unit test which reproduces here as well.\n\nInterestingly enough, we see no crash when running the end2end test `Texture2DBaseMaxTestES3.Fuzz545ImmutableTexRenderFeedback` (unlike CTS `immutable-tex-render-feedback.html`). It currently looks like it\u0027s due to some persistent state that carries over between set up and draw calls that avoids the crashing state.",
+      "parentUuid": "c9eed8e6_2a975bf2",
+      "revId": "6d30fff3c34129175ea953092c0a0861c32f5728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
