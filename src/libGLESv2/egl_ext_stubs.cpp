@@ -1107,4 +1107,134 @@ EGLBoolean QuerySupportedCompressionRatesEXT(Thread *thread,
     return EGL_TRUE;
 }
 
+EGLBoolean QueryLowLatencyCapsANGLE(Thread *thread,
+                                    egl::Display *dpyPacked,
+                                    SurfaceID surfacePacked,
+                                    EGLLowLatencyCapsANGLE *caps_out)
+{
+    Surface *eglSurface = dpyPacked->getSurface(surfacePacked);
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, dpyPacked->prepareForCall(),
+                                          "eglQueryLowLatencyCapsANGLE",
+                                          GetDisplayIfValid(dpyPacked), EGL_FALSE);
+    Error error = eglSurface->queryLowLatencyCaps(dpyPacked, caps_out);
+    if (error.isError())
+    {
+        thread->setError(error, "eglQueryLowLatencyCapsANGLE",
+                         GetSurfaceIfValid(dpyPacked, surfacePacked));
+        return EGL_FALSE;
+    }
+
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySetModeANGLE(Thread *thread,
+                                  egl::Display *dpyPacked,
+                                  SurfaceID surfacePacked,
+                                  EGLint mode)
+{
+    Surface *eglSurface = dpyPacked->getSurface(surfacePacked);
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, dpyPacked->prepareForCall(),
+                                          "eglLowLatencySetModeANGLE", GetDisplayIfValid(dpyPacked),
+                                          EGL_FALSE);
+    Error error = eglSurface->lowLatencySetMode(dpyPacked, FromEGLenum<LowLatencyMode>(mode));
+    if (error.isError())
+    {
+        thread->setError(error, "eglLowLatencySetModeANGLE",
+                         GetSurfaceIfValid(dpyPacked, surfacePacked));
+        return EGL_FALSE;
+    }
+
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySetPerfHintANGLE(Thread *thread,
+                                      egl::Display *dpyPacked,
+                                      SurfaceID surfacePacked,
+                                      EGLint perfHint)
+{
+    Surface *eglSurface = dpyPacked->getSurface(surfacePacked);
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, dpyPacked->prepareForCall(),
+                                          "eglLowLatencySetPerfHintANGLE",
+                                          GetDisplayIfValid(dpyPacked), EGL_FALSE);
+    Error error =
+        eglSurface->lowLatencySetPerfHint(dpyPacked, FromEGLenum<LatencyPerfHint>(perfHint));
+    if (error.isError())
+    {
+        thread->setError(error, "eglLowLatencySetPerfHintANGLE",
+                         GetSurfaceIfValid(dpyPacked, surfacePacked));
+        return EGL_FALSE;
+    }
+
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySetMinPresentIntervalANGLE(Thread *thread,
+                                                egl::Display *dpyPacked,
+                                                SurfaceID surfacePacked,
+                                                EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+    Surface *eglSurface = dpyPacked->getSurface(surfacePacked);
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, dpyPacked->prepareForCall(),
+                                          "eglLowLatencySetMinPresentIntervalANGLE",
+                                          GetDisplayIfValid(dpyPacked), EGL_FALSE);
+    Error error = eglSurface->lowLatencySetMinPresentInterval(dpyPacked, minIntervalUS);
+    if (error.isError())
+    {
+        thread->setError(error, "eglLowLatencySetMinPresentIntervalANGLE",
+                         GetSurfaceIfValid(dpyPacked, surfacePacked));
+        return EGL_FALSE;
+    }
+
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySleepANGLE(Thread *thread, egl::Display *dpyPacked, SurfaceID surfacePacked)
+{
+    Surface *eglSurface = dpyPacked->getSurface(surfacePacked);
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, dpyPacked->prepareForCall(),
+                                          "eglLowLatencySleepANGLE", GetDisplayIfValid(dpyPacked),
+                                          EGL_FALSE);
+    Error error = eglSurface->lowLatencySleep(dpyPacked);
+    if (error.isError())
+    {
+        thread->setError(error, "eglLowLatencySleepANGLE",
+                         GetSurfaceIfValid(dpyPacked, surfacePacked));
+        return EGL_FALSE;
+    }
+
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencyMarkerANGLE(Thread *thread,
+                                 egl::Display *dpyPacked,
+                                 SurfaceID surfacePacked,
+                                 EGLint marker)
+{
+    Surface *eglSurface = dpyPacked->getSurface(surfacePacked);
+
+    ANGLE_EGL_TRY_PREPARE_FOR_CALL_RETURN(thread, dpyPacked->prepareForCall(),
+                                          "eglLowLatencyMarkerANGLE", GetDisplayIfValid(dpyPacked),
+                                          EGL_FALSE);
+    Error error = eglSurface->lowLatencyMarker(dpyPacked, FromEGLenum<LatencyMarker>(marker));
+    if (error.isError())
+    {
+        thread->setError(error, "eglLowLatencyMarkerANGLE",
+                         GetSurfaceIfValid(dpyPacked, surfacePacked));
+        return EGL_FALSE;
+    }
+
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
 }  // namespace egl

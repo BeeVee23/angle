@@ -209,4 +209,45 @@ bool SurfaceImpl::supportsSingleRenderBuffer() const
     return false;
 }
 
+egl::Error SurfaceImpl::queryLowLatencyCaps(const egl::Display *display,
+                                            EGLLowLatencyCapsANGLE *capsOut)
+{
+    // No capabilities beyond latency markers.
+    *capsOut = 0;
+    return egl::NoError();
+}
+
+egl::Error SurfaceImpl::lowLatencySetMode(egl::Display *display, egl::LowLatencyMode mode)
+{
+    // It's always permissible to call eglLowLatencySetModeANGLE with
+    // EGL_LOW_LATENCY_MODE_DISABLED_ANGLE, even if we don't support pacing.
+    if (mode == egl::LowLatencyMode::Disabled)
+    {
+        return egl::NoError();
+    }
+    return egl::Error(EGL_BAD_MATCH);
+}
+
+egl::Error SurfaceImpl::lowLatencySetPerfHint(egl::Display *display, egl::LatencyPerfHint mode)
+{
+    return egl::Error(EGL_BAD_MATCH);
+}
+
+egl::Error SurfaceImpl::lowLatencySetMinPresentInterval(
+    egl::Display *display,
+    EGLLowLatencyMicrosecondsANGLE minIntervalUs)
+{
+    return egl::Error(EGL_BAD_MATCH);
+}
+
+egl::Error SurfaceImpl::lowLatencySleep(egl::Display *display)
+{
+    return egl::Error(EGL_BAD_MATCH);
+}
+
+egl::Error SurfaceImpl::lowLatencyMarker(egl::Display *display, egl::LatencyMarker marker)
+{
+    return egl::NoError();
+}
+
 }  // namespace rx

@@ -943,6 +943,41 @@ void Surface::setDamageRegion(const EGLint *rects, EGLint n_rects)
     mIsDamageRegionSet = true;
 }
 
+Error Surface::queryLowLatencyCaps(const egl::Display *display, EGLLowLatencyCapsANGLE *capsOut)
+{
+    return mImplementation->queryLowLatencyCaps(display, capsOut);
+}
+
+Error Surface::lowLatencySetMode(egl::Display *display, egl::LowLatencyMode mode)
+{
+    return mImplementation->lowLatencySetMode(display, mode);
+}
+
+Error Surface::lowLatencySetPerfHint(egl::Display *display, egl::LatencyPerfHint hint)
+{
+    return mImplementation->lowLatencySetPerfHint(display, hint);
+}
+
+Error Surface::lowLatencySetMinPresentInterval(egl::Display *display,
+                                               EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+    if (minIntervalUS != 0)
+    {
+        minIntervalUS = std::min(std::max(minIntervalUS, 1000U), 1000000U);
+    }
+    return mImplementation->lowLatencySetMinPresentInterval(display, minIntervalUS);
+}
+
+Error Surface::lowLatencySleep(egl::Display *display)
+{
+    return mImplementation->lowLatencySleep(display);
+}
+
+Error Surface::lowLatencyMarker(egl::Display *display, egl::LatencyMarker marker)
+{
+    return mImplementation->lowLatencyMarker(display, marker);
+}
+
 WindowSurface::~WindowSurface() {}
 
 PbufferSurface::PbufferSurface(rx::EGLImplFactory *implFactory,
