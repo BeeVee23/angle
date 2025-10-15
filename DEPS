@@ -49,7 +49,7 @@ vars = {
   'dummy_checkout_chromium': False,
 
   # Current revision of VK-GL-CTS (a.k.a dEQP).
-  'vk_gl_cts_revision': 'b4a4686fb4069fed0c40b9d93814bafea16e07ab',
+  'vk_gl_cts_revision': 'bbf613be5bb1d2ad42d6a7198899db2a7e01b31e',
 
   # Current revision of googletest.
   'googletest_revision': '8dbd60f7d5f88aca74ef76f4dd5258d35c324199',
@@ -135,7 +135,7 @@ vars = {
 
    # Make Dawn skip its standalone dependencies
   'dawn_standalone': False,
-  'dawn_revision': '8ac89258097a80b0d25579378d86756c72feef7a',
+  'dawn_revision': '39986671a9167d3dbb64083a124171a9b1eee729',
 
   # All of the restricted traces (large).
   'checkout_angle_restricted_traces': 'checkout_angle_internal',
@@ -872,7 +872,7 @@ deps = {
   },
 
   'third_party/llvm/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@4ad625b15bc17b55138f9dd3abe35d13bed17d89',
+    'url': 'https://github.com/victorvianna/llvm-project@247518b4ad714b6cac6b575b0fba7f5e1a8eb0b5',
     'condition': 'not build_with_chromium',
   },
 
@@ -1084,7 +1084,7 @@ deps = {
   },
 
   'third_party/VK-GL-CTS/src': {
-    'url': Var('chromium_git') + '/external/github.com/KhronosGroup/VK-GL-CTS' + '@' + Var('vk_gl_cts_revision'),
+    'url': 'https://github.com/victorvianna/VK-GL-CTS' + '@' + Var('vk_gl_cts_revision'),
   },
 
   'third_party/vulkan-deps': {
