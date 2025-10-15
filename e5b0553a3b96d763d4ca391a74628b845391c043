@@ -16,6 +16,24 @@
       "message": "What is the reason for removing this class member?",
       "revId": "e5b0553a3b96d763d4ca391a74628b845391c043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05b177e_9356454d",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2025-10-15T22:37:00Z",
+      "side": 0,
+      "message": "I saw it only getting updated but not used anywhere, and not breaking anything as  I tested, which should be an unused variable.",
+      "parentUuid": "d86d1918_4a068668",
+      "revId": "e5b0553a3b96d763d4ca391a74628b845391c043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
