@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e0556a_c3eac1ea",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-15T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9382eb7_d8b55648",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f15fb66c_8e81a8a2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-14T18:59:29Z",
       "side": 1,
       "message": "Suggest changing the comment to:\n\n```\nTest that infinite loop with constant local variable is rejected.\n```",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7399a9_b32398ec",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 9906,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-15T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15fb66c_8e81a8a2",
       "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ff088b_3f7c8d15",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 9941,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-15T14:25:37Z",
+      "side": 1,
+      "message": "Done (also fixed the \"global local variable\", lol)",
+      "parentUuid": "e5a203c2_1eb8b824",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2a0b5e6_ac00dc20",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-14T18:59:29Z",
       "side": 1,
       "message": "Do you mean \"definition\" instead of \"declaration\"?",
+      "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d6f55c_3ffdede9",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 10080,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-15T14:25:37Z",
+      "side": 1,
+      "message": "Yeap, fixed",
+      "parentUuid": "e2a0b5e6_ac00dc20",
       "revId": "595772bc7d313856b98296217a7a820eb4d1bc29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
