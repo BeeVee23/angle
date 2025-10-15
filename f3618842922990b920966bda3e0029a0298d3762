@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81341e0a_2e9efaca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "Looks good! Mostly nits",
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3967a4e7_c03922ca",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "We should use `createTextureView` instead, `colorReadRT` contains the source mip/layer.",
+      "range": {
+        "startLine": 317,
+        "startChar": 37,
+        "endLine": 317,
+        "endChar": 58
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d48ca5_619477fb",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "Same for this, `index` contains the destination mip/cube face/array offset info.",
+      "range": {
+        "startLine": 320,
+        "startChar": 26,
+        "endLine": 320,
+        "endChar": 47
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb381f33_6cff6cd3",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "looks unused",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95c18a8_28dc1fff",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "I would have a helper function to convert the format to a wgsl base type:\n\n```\nsrcFormat.isSint() -\u003e \"i32\"\nsrcFormat.isUint() -\u003e \"u32\"\nelse -\u003e \"f32\"\n```\n\nThen you can can factor these cases into:\n```\nss \u003c\u003c \"var t_source: texture_2d\u003c\" \u003c\u003c srcWgslType \u003c\u003c \"\u003e;\\n\";\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 53
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3e0768_f724073e",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "Same for these cases. It can factor to\n```\nss \u003c\u003c \"fn fs_main(@builtin(position) frag_coord: vec4\u003cf32\u003e) -\u003e @location(0)\"\n      \"vec4\u003c\" \u003c\u003c dstWgslType \u003c\u003c \"\u003e \"\n      \"{\\n\";\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b782a1_64ce5df9",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "nit: factor these into globals and use them in your shader generation too",
+      "range": {
+        "startLine": 138,
+        "startChar": 40,
+        "endLine": 138,
+        "endChar": 47
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca630fc_4cf59658",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "same for this",
+      "range": {
+        "startLine": 142,
+        "startChar": 46,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f636bcfb_55820d22",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "nit: I\u0027d add a new reason for this, maybe `RenderPassClosureReason::CopyImage`.",
+      "range": {
+        "startLine": 237,
+        "startChar": 70,
+        "endLine": 237,
+        "endChar": 83
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01a66e8_b75ed83e",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-15T17:59:18Z",
+      "side": 1,
+      "message": "Since this is just used in an std::map, no need for the padding and size/alignment checks. It would only be needed if we\u0027re hashing the memory directly.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 95
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
