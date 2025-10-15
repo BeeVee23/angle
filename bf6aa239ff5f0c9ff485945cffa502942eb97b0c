@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de240af_ca7a2409",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7530,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-15T22:46:27Z",
+      "side": 1,
+      "message": "shall we change it to: \"no statement between the last **case label** and the end of the switch statement\"?",
+      "revId": "bf6aa239ff5f0c9ff485945cffa502942eb97b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
