@@ -22,6 +22,30 @@
       },
       "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e73966_c5166e8b",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-15T21:43:44Z",
+      "side": 1,
+      "message": "It\u0027s used to control the type of listener for Gerrit CL creation/update event. I guess this was automatically generated because we didn\u0027t specify what type we wanted, and it defaults to PUBSUB.",
+      "parentUuid": "ada3b22c_1ac85950",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
