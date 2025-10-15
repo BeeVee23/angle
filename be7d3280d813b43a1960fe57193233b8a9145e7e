@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada3b22c_1ac85950",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-15T19:59:53Z",
+      "side": 1,
+      "message": "What does this do?",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

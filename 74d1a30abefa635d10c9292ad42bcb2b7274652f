@@ -157,6 +157,75 @@
       },
       "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5aa4b0b_83860419",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-15T19:59:53Z",
+      "side": 1,
+      "message": "Is this not needed anymore?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c16b0e_ccce0f99",
+        "filename": "infra/config/generated/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 2167,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-15T19:59:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 2157,
+        "startChar": 0,
+        "endLine": 2167,
+        "endChar": 3
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dda2dfb_22b71f84",
+        "filename": "infra/config/generated/luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-15T19:59:53Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 1
+      },
+      "revId": "74d1a30abefa635d10c9292ad42bcb2b7274652f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
