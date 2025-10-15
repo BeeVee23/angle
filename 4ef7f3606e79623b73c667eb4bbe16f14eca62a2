@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63c58a9_44c9572d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-10-15T22:47:50Z",
+      "side": 1,
+      "message": "Now there is another regression. The `supportsShaderFramebufferFetch` feature would be enabled on many desktop GPUs but the `mIsColorFramebufferFetchCoherent` flag would not.\n\nThis means that, e.g., NV users would get non-coherent PLS via input attachments instead of coherent PLS via images with interlock.",
+      "revId": "4ef7f3606e79623b73c667eb4bbe16f14eca62a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
