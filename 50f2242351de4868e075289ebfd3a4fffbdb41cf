@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f4ec0e_672a59a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-15T23:00:56Z",
+      "side": 1,
+      "message": "This seems was done in an earlier CL: https://chromium-review.googlesource.com/c/angle/angle/+/7042862/2/src/compiler/translator/ParseContext.cpp#7548.\n\nMaybe we should update the commit message to:\n\n```\nRemove ValidateSwitch class because the validation was moved to Parse time.\n```",
+      "revId": "50f2242351de4868e075289ebfd3a4fffbdb41cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac39859_cc21bfc6",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7518,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-15T23:00:56Z",
+      "side": 1,
+      "message": "Shall we change the `symbolTable` to `mSymbolTable`?",
+      "revId": "50f2242351de4868e075289ebfd3a4fffbdb41cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
