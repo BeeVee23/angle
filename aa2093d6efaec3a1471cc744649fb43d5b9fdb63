@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e70904f_a3f0334d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-10-15T00:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dc96d95_e4e27922",
+      "revId": "aa2093d6efaec3a1471cc744649fb43d5b9fdb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8851230c_d482bfda",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cad5de5_ac87d0c2",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-10-15T00:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8851230c_d482bfda",
+      "revId": "aa2093d6efaec3a1471cc744649fb43d5b9fdb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33a9dc11_e49041b2",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-14T16:07:54Z",
       "side": 1,
       "message": "FYI, since https://chromium-review.googlesource.com/c/angle/angle/+/6185135, this is really just a boolean. You could consider turning `mBufferAgeQueryFrameNumber` into `bool mIsBufferAgeQueried`",
+      "revId": "aa2093d6efaec3a1471cc744649fb43d5b9fdb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb90df20_81bf9d10",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3487,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-10-15T00:32:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a9dc11_e49041b2",
       "revId": "aa2093d6efaec3a1471cc744649fb43d5b9fdb63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
