@@ -71,6 +71,8 @@ enum class ParamType
     TEGLImage,
     TEGLImageKHR,
     TEGLLabelKHR,
+    TEGLLowLatencyCapsANGLEPointer,
+    TEGLLowLatencyMicrosecondsANGLE,
     TEGLNativeDisplayType,
     TEGLNativePixmapType,
     TEGLNativeWindowType,
@@ -273,7 +275,7 @@ enum class ParamType
     TvoidPointerPointer,
 };
 
-constexpr uint32_t kParamTypeCount = 236;
+constexpr uint32_t kParamTypeCount = 238;
 
 union ParamValue
 {
@@ -309,6 +311,8 @@ union ParamValue
     EGLImage EGLImageVal;
     EGLImageKHR EGLImageKHRVal;
     EGLLabelKHR EGLLabelKHRVal;
+    EGLLowLatencyCapsANGLE *EGLLowLatencyCapsANGLEPointerVal;
+    EGLLowLatencyMicrosecondsANGLE EGLLowLatencyMicrosecondsANGLEVal;
     EGLNativeDisplayType EGLNativeDisplayTypeVal;
     EGLNativePixmapType EGLNativePixmapTypeVal;
     EGLNativeWindowType EGLNativeWindowTypeVal;
@@ -716,6 +720,21 @@ template <>
 inline EGLLabelKHR GetParamVal<ParamType::TEGLLabelKHR, EGLLabelKHR>(const ParamValue &value)
 {
     return value.EGLLabelKHRVal;
+}
+
+template <>
+inline EGLLowLatencyCapsANGLE *GetParamVal<ParamType::TEGLLowLatencyCapsANGLEPointer,
+                                           EGLLowLatencyCapsANGLE *>(const ParamValue &value)
+{
+    return value.EGLLowLatencyCapsANGLEPointerVal;
+}
+
+template <>
+inline EGLLowLatencyMicrosecondsANGLE
+GetParamVal<ParamType::TEGLLowLatencyMicrosecondsANGLE, EGLLowLatencyMicrosecondsANGLE>(
+    const ParamValue &value)
+{
+    return value.EGLLowLatencyMicrosecondsANGLEVal;
 }
 
 template <>
@@ -2170,6 +2189,10 @@ T AccessParamValue(ParamType paramType, const ParamValue &value)
             return GetParamVal<ParamType::TEGLImageKHR, T>(value);
         case ParamType::TEGLLabelKHR:
             return GetParamVal<ParamType::TEGLLabelKHR, T>(value);
+        case ParamType::TEGLLowLatencyCapsANGLEPointer:
+            return GetParamVal<ParamType::TEGLLowLatencyCapsANGLEPointer, T>(value);
+        case ParamType::TEGLLowLatencyMicrosecondsANGLE:
+            return GetParamVal<ParamType::TEGLLowLatencyMicrosecondsANGLE, T>(value);
         case ParamType::TEGLNativeDisplayType:
             return GetParamVal<ParamType::TEGLNativeDisplayType, T>(value);
         case ParamType::TEGLNativePixmapType:
@@ -2764,6 +2787,21 @@ template <>
 inline void SetParamVal<ParamType::TEGLLabelKHR>(EGLLabelKHR valueIn, ParamValue *valueOut)
 {
     valueOut->EGLLabelKHRVal = valueIn;
+}
+
+template <>
+inline void SetParamVal<ParamType::TEGLLowLatencyCapsANGLEPointer>(EGLLowLatencyCapsANGLE *valueIn,
+                                                                   ParamValue *valueOut)
+{
+    valueOut->EGLLowLatencyCapsANGLEPointerVal = valueIn;
+}
+
+template <>
+inline void SetParamVal<ParamType::TEGLLowLatencyMicrosecondsANGLE>(
+    EGLLowLatencyMicrosecondsANGLE valueIn,
+    ParamValue *valueOut)
+{
+    valueOut->EGLLowLatencyMicrosecondsANGLEVal = valueIn;
 }
 
 template <>
@@ -4221,6 +4259,12 @@ void InitParamValue(ParamType paramType, T valueIn, ParamValue *valueOut)
             break;
         case ParamType::TEGLLabelKHR:
             SetParamVal<ParamType::TEGLLabelKHR>(valueIn, valueOut);
+            break;
+        case ParamType::TEGLLowLatencyCapsANGLEPointer:
+            SetParamVal<ParamType::TEGLLowLatencyCapsANGLEPointer>(valueIn, valueOut);
+            break;
+        case ParamType::TEGLLowLatencyMicrosecondsANGLE:
+            SetParamVal<ParamType::TEGLLowLatencyMicrosecondsANGLE>(valueIn, valueOut);
             break;
         case ParamType::TEGLNativeDisplayType:
             SetParamVal<ParamType::TEGLNativeDisplayType>(valueIn, valueOut);
