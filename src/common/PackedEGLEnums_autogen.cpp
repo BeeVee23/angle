@@ -172,6 +172,197 @@ std::ostream &operator<<(std::ostream &os, ContextPriority value)
 }
 
 template <>
+LatencyMarker FromEGLenum<LatencyMarker>(EGLenum from)
+{
+    switch (from)
+    {
+        case EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE:
+            return LatencyMarker::InputStart;
+        case EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE:
+            return LatencyMarker::InputEnd;
+        case EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE:
+            return LatencyMarker::SimulationStart;
+        case EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE:
+            return LatencyMarker::SimulationEnd;
+        case EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE:
+            return LatencyMarker::RenderSubmitStart;
+        case EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE:
+            return LatencyMarker::RenderSubmitEnd;
+        case EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE:
+            return LatencyMarker::SleepStart;
+        case EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE:
+            return LatencyMarker::SleepEnd;
+        case EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE:
+            return LatencyMarker::PresentStart;
+        case EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE:
+            return LatencyMarker::PresentEnd;
+        default:
+            return LatencyMarker::InvalidEnum;
+    }
+}
+
+EGLenum ToEGLenum(LatencyMarker from)
+{
+    switch (from)
+    {
+        case LatencyMarker::InputStart:
+            return EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE;
+        case LatencyMarker::InputEnd:
+            return EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE;
+        case LatencyMarker::SimulationStart:
+            return EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE;
+        case LatencyMarker::SimulationEnd:
+            return EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE;
+        case LatencyMarker::RenderSubmitStart:
+            return EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE;
+        case LatencyMarker::RenderSubmitEnd:
+            return EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE;
+        case LatencyMarker::SleepStart:
+            return EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE;
+        case LatencyMarker::SleepEnd:
+            return EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE;
+        case LatencyMarker::PresentStart:
+            return EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE;
+        case LatencyMarker::PresentEnd:
+            return EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE;
+        default:
+            UNREACHABLE();
+            return 0;
+    }
+}
+
+std::ostream &operator<<(std::ostream &os, LatencyMarker value)
+{
+    switch (value)
+    {
+        case LatencyMarker::InputStart:
+            os << "EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE";
+            break;
+        case LatencyMarker::InputEnd:
+            os << "EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE";
+            break;
+        case LatencyMarker::SimulationStart:
+            os << "EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE";
+            break;
+        case LatencyMarker::SimulationEnd:
+            os << "EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE";
+            break;
+        case LatencyMarker::RenderSubmitStart:
+            os << "EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE";
+            break;
+        case LatencyMarker::RenderSubmitEnd:
+            os << "EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE";
+            break;
+        case LatencyMarker::SleepStart:
+            os << "EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE";
+            break;
+        case LatencyMarker::SleepEnd:
+            os << "EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE";
+            break;
+        case LatencyMarker::PresentStart:
+            os << "EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE";
+            break;
+        case LatencyMarker::PresentEnd:
+            os << "EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE";
+            break;
+        default:
+            os << "GL_INVALID_ENUM";
+            break;
+    }
+    return os;
+}
+
+template <>
+LatencyPerfHint FromEGLenum<LatencyPerfHint>(EGLenum from)
+{
+    switch (from)
+    {
+        case EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE:
+            return LatencyPerfHint::Default;
+        case EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE:
+            return LatencyPerfHint::PreferHigh;
+        default:
+            return LatencyPerfHint::InvalidEnum;
+    }
+}
+
+EGLenum ToEGLenum(LatencyPerfHint from)
+{
+    switch (from)
+    {
+        case LatencyPerfHint::Default:
+            return EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE;
+        case LatencyPerfHint::PreferHigh:
+            return EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE;
+        default:
+            UNREACHABLE();
+            return 0;
+    }
+}
+
+std::ostream &operator<<(std::ostream &os, LatencyPerfHint value)
+{
+    switch (value)
+    {
+        case LatencyPerfHint::Default:
+            os << "EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE";
+            break;
+        case LatencyPerfHint::PreferHigh:
+            os << "EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE";
+            break;
+        default:
+            os << "GL_INVALID_ENUM";
+            break;
+    }
+    return os;
+}
+
+template <>
+LowLatencyMode FromEGLenum<LowLatencyMode>(EGLenum from)
+{
+    switch (from)
+    {
+        case EGL_LOW_LATENCY_DISABLED_ANGLE:
+            return LowLatencyMode::Disabled;
+        case EGL_LOW_LATENCY_ENABLED_ANGLE:
+            return LowLatencyMode::Enabled;
+        default:
+            return LowLatencyMode::InvalidEnum;
+    }
+}
+
+EGLenum ToEGLenum(LowLatencyMode from)
+{
+    switch (from)
+    {
+        case LowLatencyMode::Disabled:
+            return EGL_LOW_LATENCY_DISABLED_ANGLE;
+        case LowLatencyMode::Enabled:
+            return EGL_LOW_LATENCY_ENABLED_ANGLE;
+        default:
+            UNREACHABLE();
+            return 0;
+    }
+}
+
+std::ostream &operator<<(std::ostream &os, LowLatencyMode value)
+{
+    switch (value)
+    {
+        case LowLatencyMode::Disabled:
+            os << "EGL_LOW_LATENCY_DISABLED_ANGLE";
+            break;
+        case LowLatencyMode::Enabled:
+            os << "EGL_LOW_LATENCY_ENABLED_ANGLE";
+            break;
+        default:
+            os << "GL_INVALID_ENUM";
+            break;
+    }
+    return os;
+}
+
+template <>
 MessageType FromEGLenum<MessageType>(EGLenum from)
 {
     switch (from)

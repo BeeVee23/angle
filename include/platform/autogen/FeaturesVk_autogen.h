@@ -1592,6 +1592,30 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo enableLowLatencyPresent = {
+        "enableLowLatencyPresent",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
+    FeatureInfo supportsPresentId = {
+        "supportsPresentId",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
+    FeatureInfo supportsNVLowLatency2 = {
+        "supportsNVLowLatency2",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
+    FeatureInfo supportsAMDAntiLag = {
+        "supportsAMDAntiLag",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;
