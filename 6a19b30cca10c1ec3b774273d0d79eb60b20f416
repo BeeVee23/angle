@@ -16,6 +16,23 @@
       "message": "I think the logic is good now, but leaving +1s to the reviewers.\n\n@chris@rive.app if you\u0027d like to follow up, the logic to emulate coherent FF is there in the backend, technically you should be able to use it to for PLS despite ANGLE not exposing the coherent FF extension itself.",
       "revId": "6a19b30cca10c1ec3b774273d0d79eb60b20f416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb572da8_c818b286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2025-10-16T19:06:58Z",
+      "side": 1,
+      "message": "LGTM -- I see that framebuffer fetch isn\u0027t always supported anymore.\n\nQuestion for @syoussefi@chromium.org though: in our testing on Xclpise GPUs, the subpassLoad seems to be plenty fast. Is there a reason the FB fetch in ANGLE is slow? Is it doing something obvious like breaking a render pass for FB fetch barriers?",
+      "revId": "6a19b30cca10c1ec3b774273d0d79eb60b20f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
