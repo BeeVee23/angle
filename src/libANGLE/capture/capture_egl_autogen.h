@@ -351,6 +351,42 @@ angle::CallCapture CaptureQueryDisplayAttribANGLE(egl::Thread *thread,
                                                   EGLint attribute,
                                                   EGLAttrib *value,
                                                   EGLBoolean returnValue);
+angle::CallCapture CaptureQueryLowLatencyCapsANGLE(egl::Thread *thread,
+                                                   bool isCallValid,
+                                                   egl::Display *dpyPacked,
+                                                   SurfaceID surfacePacked,
+                                                   EGLLowLatencyCapsANGLE *caps_out,
+                                                   EGLBoolean returnValue);
+angle::CallCapture CaptureLowLatencySetModeANGLE(egl::Thread *thread,
+                                                 bool isCallValid,
+                                                 egl::Display *dpyPacked,
+                                                 SurfaceID surfacePacked,
+                                                 EGLint mode,
+                                                 EGLBoolean returnValue);
+angle::CallCapture CaptureLowLatencySetPerfHintANGLE(egl::Thread *thread,
+                                                     bool isCallValid,
+                                                     egl::Display *dpyPacked,
+                                                     SurfaceID surfacePacked,
+                                                     EGLint perfMode,
+                                                     EGLBoolean returnValue);
+angle::CallCapture CaptureLowLatencySetMinPresentIntervalANGLE(
+    egl::Thread *thread,
+    bool isCallValid,
+    egl::Display *dpyPacked,
+    SurfaceID surfacePacked,
+    EGLLowLatencyMicrosecondsANGLE minIntervalUS,
+    EGLBoolean returnValue);
+angle::CallCapture CaptureLowLatencySleepANGLE(egl::Thread *thread,
+                                               bool isCallValid,
+                                               egl::Display *dpyPacked,
+                                               SurfaceID surfacePacked,
+                                               EGLBoolean returnValue);
+angle::CallCapture CaptureLowLatencyMarkerANGLE(egl::Thread *thread,
+                                                bool isCallValid,
+                                                egl::Display *dpyPacked,
+                                                SurfaceID surfacePacked,
+                                                EGLint marker,
+                                                EGLBoolean returnValue);
 angle::CallCapture CaptureCopyMetalSharedEventANGLE(egl::Thread *thread,
                                                     bool isCallValid,
                                                     egl::Display *dpyPacked,
