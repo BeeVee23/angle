@@ -16,6 +16,24 @@
       "message": "Do you mean:\n\n// Validate that no statement is added before the first **case** of a switch construct.",
       "revId": "0ac2f2f77067080061433182e89b1b4078b7bcfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2888d1_847e9528",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8296,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T13:14:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d70930_12933e67",
+      "revId": "0ac2f2f77067080061433182e89b1b4078b7bcfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
