@@ -1087,6 +1087,7 @@ angle_source_set("libANGLE_no_vulkan") {
     ":angle_version_info",
     ":libANGLE_headers",
     ":translator",
+    "$angle_root/src/third_party/presentmon",
   ]
   deps = [
     ":angle_compression",
