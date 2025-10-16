@@ -9,6 +9,7 @@
 #include "compiler/translator/BaseTypes.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/ImmutableStringBuilder.h"
+#include "compiler/translator/Operator_autogen.h"
 #include "compiler/translator/util.h"
 #include "compiler/translator/wgsl/Utils.h"
 
@@ -41,9 +42,22 @@ void EmitConstructorList(TInfoSinkBase &sink, const TType &type, ImmutableString
     sink << ")";
 }
 
-ImmutableString ConcatBuiltinTypeName(const char *prefix, const TType &type)
+ImmutableString ConcatId(const char *prefix, size_t funcId)
 {
-    return BuildConcatenatedImmutableString(prefix, '_', type.getBuiltInTypeNameString());
+    return BuildConcatenatedImmutableString("ANGLE_", prefix, '_', funcId);
+}
+
+template <typename T>
+size_t InsertIntoMapWithUniqueId(size_t &idCounter, TMap<T, size_t> &map, const T &key)
+{
+    auto [iterator, inserted] = map.try_emplace(key, idCounter);
+
+    if (inserted)
+    {
+        idCounter++;
+    }
+
+    return iterator->second;
 }
 }  // namespace
 
@@ -52,68 +66,83 @@ WGSLWrapperFunction WGSLProgramPrelude::preIncrement(const TType &incrementedTyp
     ASSERT(incrementedType.getBasicType() == EbtInt || incrementedType.getBasicType() == EbtUInt ||
            incrementedType.getBasicType() == EbtFloat);
 
-    mPreIncrementedTypes.insert(incrementedType);
+    size_t uniqueId =
+        InsertIntoMapWithUniqueId(mUniqueFuncId, mPreIncrementedTypes, incrementedType);
     switch (GetWgslAddressSpaceForPointer(incrementedType))
     {
         case WgslPointerAddressSpace::Function:
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("preIncFunc", incrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("preIncFunc", uniqueId), "(&"),
                     kEndParanthesis};
         case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("preIncPriv", incrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("preIncPriv", uniqueId), "(&"),
                     kEndParanthesis};
     }
 }
 
 WGSLWrapperFunction WGSLProgramPrelude::preDecrement(const TType &decrementedType)
 {
-    mPreDecrementedTypes.insert(decrementedType);
+    size_t uniqueId =
+        InsertIntoMapWithUniqueId(mUniqueFuncId, mPreDecrementedTypes, decrementedType);
+
     switch (GetWgslAddressSpaceForPointer(decrementedType))
     {
         case WgslPointerAddressSpace::Function:
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("preDecFunc", decrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("preDecFunc", uniqueId), "(&"),
                     kEndParanthesis};
         case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("preDecPriv", decrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("preDecPriv", uniqueId), "(&"),
                     kEndParanthesis};
     }
 }
 
 WGSLWrapperFunction WGSLProgramPrelude::postIncrement(const TType &incrementedType)
 {
-    mPostIncrementedTypes.insert(incrementedType);
+    size_t uniqueId =
+        InsertIntoMapWithUniqueId(mUniqueFuncId, mPostIncrementedTypes, incrementedType);
+
     switch (GetWgslAddressSpaceForPointer(incrementedType))
     {
         case WgslPointerAddressSpace::Function:
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("postIncFunc", incrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("postIncFunc", uniqueId), "(&"),
                     kEndParanthesis};
         case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("postIncPriv", incrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("postIncPriv", uniqueId), "(&"),
                     kEndParanthesis};
     }
 }
 
 WGSLWrapperFunction WGSLProgramPrelude::postDecrement(const TType &decrementedType)
 {
-    mPostDecrementedTypes.insert(decrementedType);
+    size_t uniqueId =
+        InsertIntoMapWithUniqueId(mUniqueFuncId, mPostDecrementedTypes, decrementedType);
+
     switch (GetWgslAddressSpaceForPointer(decrementedType))
     {
         case WgslPointerAddressSpace::Function:
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("postDecFunc", decrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("postDecFunc", uniqueId), "(&"),
                     kEndParanthesis};
         case WgslPointerAddressSpace::Private:
             // EvqGlobal and various other shader outputs/builtins are all globals.
-            return {BuildConcatenatedImmutableString(
-                        ConcatBuiltinTypeName("postDecPriv", decrementedType), "(&"),
+            return {BuildConcatenatedImmutableString(ConcatId("postDecPriv", uniqueId), "(&"),
+                    kEndParanthesis};
+    }
+}
+
+WGSLWrapperFunction WGSLProgramPrelude::assign(const TType &dest, const TType &src, TOperator op)
+{
+    size_t uniqueId = InsertIntoMapWithUniqueId(mUniqueFuncId, mAssigned, {dest, src, op});
+
+    switch (GetWgslAddressSpaceForPointer(dest))
+    {
+        case WgslPointerAddressSpace::Function:
+            return {BuildConcatenatedImmutableString(ConcatId("assignFunc", uniqueId), "(&"),
+                    kEndParanthesis};
+        case WgslPointerAddressSpace::Private:
+            // EvqGlobal and various other shader outputs/builtins are all globals.
+            return {BuildConcatenatedImmutableString(ConcatId("assignPriv", uniqueId), "(&"),
                     kEndParanthesis};
     }
 }
@@ -133,29 +162,29 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         sink << "  return *x;\n";
         sink << "}\n";
     };
-    for (const TType &type : mPreIncrementedTypes)
+    for (const std::pair<const TType, FuncId> &elem : mPreIncrementedTypes)
     {
 
         // NOTE: it's easiest just to generate increments and decrements functions for variables
         // that live in either the function-local scope or the module-local scope. TType holds a
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
-        genPreIncOrDec(ImmutableString("private"), type, ImmutableString("+="),
-                       ConcatBuiltinTypeName("preIncPriv", type));
-        genPreIncOrDec(ImmutableString("function"), type, ImmutableString("+="),
-                       ConcatBuiltinTypeName("preIncFunc", type));
+        genPreIncOrDec(ImmutableString("private"), elem.first, ImmutableString("+="),
+                       ConcatId("preIncPriv", elem.second));
+        genPreIncOrDec(ImmutableString("function"), elem.first, ImmutableString("+="),
+                       ConcatId("preIncFunc", elem.second));
     }
-    for (const TType &type : mPreDecrementedTypes)
+    for (const std::pair<const TType, FuncId> &elem : mPreDecrementedTypes)
     {
 
         // NOTE: it's easiest just to generate increments and decrements functions for variables
         // that live in either the function-local scope or the module-local scope. TType holds a
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
-        genPreIncOrDec(ImmutableString("private"), type, ImmutableString("-="),
-                       ConcatBuiltinTypeName("preDecPriv", type));
-        genPreIncOrDec(ImmutableString("function"), type, ImmutableString("-="),
-                       ConcatBuiltinTypeName("preDecFunc", type));
+        genPreIncOrDec(ImmutableString("private"), elem.first, ImmutableString("-="),
+                       ConcatId("preDecPriv", elem.second));
+        genPreIncOrDec(ImmutableString("function"), elem.first, ImmutableString("-="),
+                       ConcatId("preDecFunc", elem.second));
     }
 
     auto genPostIncOrDec = [&](ImmutableString addressSpace, const TType &type, ImmutableString op,
@@ -172,27 +201,45 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         sink << "  return old;\n";
         sink << "}\n";
     };
-    for (const TType &type : mPostIncrementedTypes)
+    for (const std::pair<const TType, FuncId> &elem : mPostIncrementedTypes)
     {
         // NOTE: it's easiest just to generate increments and decrements functions for variables
         // that live in either the function-local scope or the module-local scope. TType holds a
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
-        genPostIncOrDec(ImmutableString("private"), type, ImmutableString("+="),
-                        ConcatBuiltinTypeName("postIncPriv", type));
-        genPostIncOrDec(ImmutableString("function"), type, ImmutableString("+="),
-                        ConcatBuiltinTypeName("postIncFunc", type));
+        genPostIncOrDec(ImmutableString("private"), elem.first, ImmutableString("+="),
+                        ConcatId("postIncPriv", elem.second));
+        genPostIncOrDec(ImmutableString("function"), elem.first, ImmutableString("+="),
+                        ConcatId("postIncFunc", elem.second));
     }
-    for (const TType &type : mPostDecrementedTypes)
+    for (const std::pair<const TType, FuncId> &elem : mPostDecrementedTypes)
     {
         // NOTE: it's easiest just to generate increments and decrements functions for variables
         // that live in either the function-local scope or the module-local scope. TType holds a
         // qualifier, but its operator== and operator< ignore the qualifier. We could keep track of
         // the qualifiers used but that's overkill.
-        genPostIncOrDec(ImmutableString("private"), type, ImmutableString("-="),
-                        ConcatBuiltinTypeName("postDecPriv", type));
-        genPostIncOrDec(ImmutableString("function"), type, ImmutableString("-="),
-                        ConcatBuiltinTypeName("postDecFunc", type));
+        genPostIncOrDec(ImmutableString("private"), elem.first, ImmutableString("-="),
+                        ConcatId("postDecPriv", elem.second));
+        genPostIncOrDec(ImmutableString("function"), elem.first, ImmutableString("-="),
+                        ConcatId("postDecFunc", elem.second));
+    }
+
+    for (const auto &assigned : mAssigned)
+    {
+        auto genAssignment = [&](ImmutableString addressSpace, ImmutableString funcName) {
+            TStringStream destTypeStr;
+            WriteWgslType(destTypeStr, assigned.first.dest, {});
+            TStringStream srcTypeStr;
+            WriteWgslType(srcTypeStr, assigned.first.src, {});
+
+            sink << "fn " << funcName << "(dest : ptr<" << addressSpace << ", " << destTypeStr.str()
+                 << ">, src : " << srcTypeStr.str() << ") -> " << destTypeStr.str() << "  {\n";
+            sink << "  *dest " << GetOperatorString(assigned.first.op) << " src;\n";
+            sink << "  return *dest;\n";
+            sink << "}\n";
+        };
+        genAssignment(ImmutableString("private"), ConcatId("assignPriv", assigned.second));
+        genAssignment(ImmutableString("function"), ConcatId("assignFunc", assigned.second));
     }
 }
 
