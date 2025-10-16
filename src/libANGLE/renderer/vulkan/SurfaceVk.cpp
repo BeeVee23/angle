@@ -3903,6 +3903,10 @@ egl::Error WindowSurfaceVk::lowLatencyMarker(egl::Display *display,
     DisplayVk *displayVk   = vk::GetImpl(display);
     vk::Renderer *renderer = displayVk->getRenderer();
 
+    // Call into base class, we may have latency markers tracked for APIs that
+    // do not implement pacing but do implement latency monitoring.
+    (void)SurfaceImpl::lowLatencyMarker(display, latencyMarker);
+
     if (renderer->getFeatures().supportsNVLowLatency2.enabled && mSwapchain != VK_NULL_HANDLE)
     {
         std::optional<VkLatencyMarkerNV> marker =
@@ -3938,8 +3942,6 @@ egl::Error WindowSurfaceVk::lowLatencyMarker(egl::Display *display,
         return egl::NoError();
     }
 
-    // EGL_ANGLE_low_latency always accepts eglLowLatencyMarkerANGLE even if we
-    // do nothing with it.
     return egl::NoError();
 }
 
