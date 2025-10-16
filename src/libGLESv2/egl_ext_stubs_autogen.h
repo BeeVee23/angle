@@ -281,5 +281,26 @@ EGLBoolean ExportVkImageANGLE(Thread *thread,
 void *CopyMetalSharedEventANGLE(Thread *thread, egl::Display *dpyPacked, egl::SyncID syncPacked);
 void WaitUntilWorkScheduledANGLE(Thread *thread, egl::Display *dpyPacked);
 void SetValidationEnabledANGLE(Thread *thread, EGLBoolean validationState);
+EGLBoolean QueryLowLatencyCapsANGLE(Thread *thread,
+                                    egl::Display *dpyPacked,
+                                    SurfaceID surfacePacked,
+                                    EGLLowLatencyCapsANGLE *caps_out);
+EGLBoolean LowLatencySetModeANGLE(Thread *thread,
+                                  egl::Display *dpyPacked,
+                                  SurfaceID surfacePacked,
+                                  EGLint mode);
+EGLBoolean LowLatencySetPerfHintANGLE(Thread *thread,
+                                      egl::Display *dpyPacked,
+                                      SurfaceID surfacePacked,
+                                      EGLint perfMode);
+EGLBoolean LowLatencySetMinPresentIntervalANGLE(Thread *thread,
+                                                egl::Display *dpyPacked,
+                                                SurfaceID surfacePacked,
+                                                EGLLowLatencyMicrosecondsANGLE minIntervalUS);
+EGLBoolean LowLatencySleepANGLE(Thread *thread, egl::Display *dpyPacked, SurfaceID surfacePacked);
+EGLBoolean LowLatencyMarkerANGLE(Thread *thread,
+                                 egl::Display *dpyPacked,
+                                 SurfaceID surfacePacked,
+                                 EGLint marker);
 }  // namespace egl
 #endif  // LIBGLESV2_EGL_EXT_STUBS_AUTOGEN_H_
