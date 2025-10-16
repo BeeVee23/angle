@@ -44,6 +44,7 @@
 #include "compiler/translator/tree_util/FindMain.h"
 #include "compiler/translator/tree_util/IntermNode_util.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
+#include "compiler/translator/tree_util/ReplaceVariable.h"
 #include "compiler/translator/tree_util/RunAtTheEndOfShader.h"
 #include "compiler/translator/util.h"
 #include "compiler/translator/wgsl/OutputUniformBlocks.h"
@@ -57,7 +58,7 @@ namespace
 {
 
 constexpr bool kOutputTreeBeforeTranslation = false;
-constexpr bool kOutputTranslatedShader      = false;
+constexpr bool kOutputTranslatedShader      = true;
 
 struct VarDecl
 {
@@ -324,10 +325,7 @@ void OutputWGSLTraverser::visitSymbol(TIntermSymbol *symbolNode)
 
     // Default uniforms should no longer be referenced--they should all be in an interface block by
     // now.
-    // TODO(anglebug.com/376553328): gl_DepthRange should be handled by referencing driver
-    // uniforms--then the check for builtin default uniforms can be removed here.
-    if (type.getBasicType() == TBasicType::EbtVoid ||
-        (IsDefaultUniform(type) && var.symbolType() != SymbolType::BuiltIn))
+    if (type.getBasicType() == TBasicType::EbtVoid || IsDefaultUniform(type))
     {
         UNREACHABLE();
     }
@@ -368,9 +366,9 @@ void OutputWGSLTraverser::visitSymbol(TIntermSymbol *symbolNode)
         if (var.symbolType() == SymbolType::BuiltIn)
         {
             ASSERT(mRewritePipelineVarOutput->IsInputVar(var.uniqueId()) ||
-                   mRewritePipelineVarOutput->IsOutputVar(var.uniqueId()) ||
-                   type.getQualifier() == EvqDepthRange);
-            // TODO(anglebug.com/376553328): support gl_DepthRange.
+                   mRewritePipelineVarOutput->IsOutputVar(var.uniqueId()));
+            // gl_DepthRange should reference driver uniforms.
+            ASSERT(type.getQualifier() != EvqDepthRange);
             // Match the name of the struct field in `mRewritePipelineVarOutput`.
             mSink << "_";
         }
@@ -2623,6 +2621,64 @@ void OutputWGSLTraverser::emitType(const TType &type)
     return RunAtTheEndOfShader(compiler, root, assignment, symbolTable);
 }
 
+// TODO XXX dedupe with MTL? Or change comments.
+
+// This operation performs the viewport depth translation needed by Metal. GL uses a
+// clip space z range of -1 to +1 where as Metal uses 0 to 1. The translation becomes
+// this expression
+//
+//     z_metal = 0.5 * (w_gl + z_gl)
+//
+// where z_metal is the depth output of a Metal vertex shader and z_gl is the same for GL.
+bool AppendVertexShaderDepthCorrectionToMain(TCompiler *compiler,
+                                             TIntermBlock *root,
+                                             const DriverUniform *driverUniforms)
+{
+    const TVariable *position  = BuiltInVariable::gl_Position();
+    TIntermSymbol *positionRef = new TIntermSymbol(position);
+
+    TVector<uint32_t> swizzleOffsetZ = {2};
+    TIntermSwizzle *positionZ        = new TIntermSwizzle(positionRef, swizzleOffsetZ);
+
+    TIntermConstantUnion *oneHalf = CreateFloatNode(0.5f, EbpMedium);
+
+    TVector<uint32_t> swizzleOffsetW = {3};
+    TIntermSwizzle *positionW        = new TIntermSwizzle(positionRef->deepCopy(), swizzleOffsetW);
+
+    // Create the expression "(gl_Position.z + gl_Position.w) * 0.5".
+    TIntermBinary *zPlusW = new TIntermBinary(EOpAdd, positionZ->deepCopy(), positionW->deepCopy());
+    TIntermBinary *halfZPlusW = new TIntermBinary(EOpMul, zPlusW, oneHalf->deepCopy());
+
+    // Create the assignment "gl_Position.z = (gl_Position.z + gl_Position.w) * 0.5"
+    TIntermTyped *positionZLHS = positionZ->deepCopy();
+    TIntermBinary *assignment  = new TIntermBinary(TOperator::EOpAssign, positionZLHS, halfZPlusW);
+
+    // Apply depth correction if needed
+    TIntermBlock *block = new TIntermBlock;
+    block->appendStatement(assignment);
+    TIntermIfElse *ifCall = new TIntermIfElse(driverUniforms->getTransformDepth(), block, nullptr);
+
+    // Append the assignment as a statement at the end of the shader.
+    return RunAtTheEndOfShader(compiler, root, ifCall, &compiler->getSymbolTable());
+}
+
+// Declares a new variable to replace gl_DepthRange, its values are fed from a driver uniform.
+[[nodiscard]] bool ReplaceGLDepthRangeWithDriverUniform(TCompiler *compiler,
+                                                        TIntermBlock *root,
+                                                        const DriverUniform *driverUniforms,
+                                                        TSymbolTable *symbolTable)
+{
+    // Create a symbol reference to "gl_DepthRange"
+    const TVariable *depthRangeVar = static_cast<const TVariable *>(
+        symbolTable->findBuiltIn(ImmutableString("gl_DepthRange"), 0));
+
+    // ANGLEUniforms.depthRange
+    TIntermTyped *angleEmulatedDepthRangeRef = driverUniforms->getDepthRange();
+
+    // Use this variable instead of gl_DepthRange everywhere.
+    return ReplaceVariableWithTyped(compiler, root, depthRangeVar, angleEmulatedDepthRangeRef);
+}
+
 }  // namespace
 
 TranslatorWGSL::TranslatorWGSL(sh::GLenum type, ShShaderSpec spec, ShShaderOutput output)
@@ -2677,6 +2733,16 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root,
         {
             return false;
         }
+
+        if (!AppendVertexShaderDepthCorrectionToMain(this, root, &driverUniforms))
+        {
+            return false;
+        }
+    }
+
+    if (!ReplaceGLDepthRangeWithDriverUniform(this, root, &driverUniforms, &getSymbolTable()))
+    {
+        return false;
     }
 
     // Samplers are legal as function parameters, but samplers within structs or arrays are not
