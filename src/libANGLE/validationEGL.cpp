@@ -7411,6 +7411,26 @@ bool ValidateQueryLowLatencyCapsANGLE(const ValidationContext *val,
                                       SurfaceID surfacePacked,
                                       const EGLLowLatencyCapsANGLE *caps_out)
 {
+    const DisplayExtensions &displayExtensions = dpyPacked->getExtensions();
+    if (!displayExtensions.lowLatencyANGLE)
+    {
+        val->setError(EGL_BAD_ACCESS, "EGL_ANGLE_low_latency is not available.");
+        return false;
+    }
+
+    const Surface *surface = dpyPacked->getSurface(surfacePacked);
+    if (!(surface->getType() & EGL_WINDOW_BIT))
+    {
+        val->setError(EGL_BAD_MATCH, "Surface is not a window surface");
+        return false;
+    }
+
+    if (!caps_out)
+    {
+        val->setError(EGL_BAD_PARAMETER, "caps_out should not be NULL");
+        return false;
+    }
+
     return true;
 }
 
@@ -7419,6 +7439,27 @@ bool ValidateLowLatencySetModeANGLE(const ValidationContext *val,
                                     SurfaceID surfacePacked,
                                     EGLint mode)
 {
+    const DisplayExtensions &displayExtensions = dpyPacked->getExtensions();
+    if (!displayExtensions.lowLatencyANGLE)
+    {
+        val->setError(EGL_BAD_ACCESS, "EGL_ANGLE_low_latency is not available.");
+        return false;
+    }
+
+    const Surface *surface = dpyPacked->getSurface(surfacePacked);
+    if (!(surface->getType() & EGL_WINDOW_BIT))
+    {
+        val->setError(EGL_BAD_MATCH, "Surface is not a window surface");
+        return false;
+    }
+
+    egl::LowLatencyMode lowLatencyMode = FromEGLenum<egl::LowLatencyMode>(mode);
+    if (lowLatencyMode == egl::LowLatencyMode::InvalidEnum)
+    {
+        val->setError(EGL_BAD_PARAMETER, "Invalid low latency mode");
+        return false;
+    }
+
     return true;
 }
 
@@ -7427,6 +7468,27 @@ bool ValidateLowLatencySetPerfHintANGLE(const ValidationContext *val,
                                         SurfaceID surfacePacked,
                                         EGLint perfMode)
 {
+    const DisplayExtensions &displayExtensions = dpyPacked->getExtensions();
+    if (!displayExtensions.lowLatencyANGLE)
+    {
+        val->setError(EGL_BAD_ACCESS, "EGL_ANGLE_low_latency is not available.");
+        return false;
+    }
+
+    const Surface *surface = dpyPacked->getSurface(surfacePacked);
+    if (!(surface->getType() & EGL_WINDOW_BIT))
+    {
+        val->setError(EGL_BAD_MATCH, "Surface is not a window surface");
+        return false;
+    }
+
+    egl::LatencyPerfHint perfHint = FromEGLenum<egl::LatencyPerfHint>(perfMode);
+    if (perfHint == egl::LatencyPerfHint::InvalidEnum)
+    {
+        val->setError(EGL_BAD_PARAMETER, "Invalid performance mode hint");
+        return false;
+    }
+
     return true;
 }
 
@@ -7435,6 +7497,26 @@ bool ValidateLowLatencySetMinPresentIntervalANGLE(const ValidationContext *val,
                                                   SurfaceID surfacePacked,
                                                   EGLLowLatencyMicrosecondsANGLE minIntervalUS)
 {
+    const DisplayExtensions &displayExtensions = dpyPacked->getExtensions();
+    if (!displayExtensions.lowLatencyANGLE)
+    {
+        val->setError(EGL_BAD_ACCESS, "EGL_ANGLE_low_latency is not available.");
+        return false;
+    }
+
+    const Surface *surface = dpyPacked->getSurface(surfacePacked);
+    if (!(surface->getType() & EGL_WINDOW_BIT))
+    {
+        val->setError(EGL_BAD_MATCH, "Surface is not a window surface");
+        return false;
+    }
+
+    if (minIntervalUS != 0 && minIntervalUS != std::min(std::max(minIntervalUS, 1000U), 1000000U))
+    {
+        val->setError(EGL_BAD_PARAMETER, "Invalid min present interval");
+        return false;
+    }
+
     return true;
 }
 
@@ -7442,6 +7524,20 @@ bool ValidateLowLatencySleepANGLE(const ValidationContext *val,
                                   const egl::Display *dpyPacked,
                                   SurfaceID surfacePacked)
 {
+    const DisplayExtensions &displayExtensions = dpyPacked->getExtensions();
+    if (!displayExtensions.lowLatencyANGLE)
+    {
+        val->setError(EGL_BAD_ACCESS, "EGL_ANGLE_low_latency is not available.");
+        return false;
+    }
+
+    const Surface *surface = dpyPacked->getSurface(surfacePacked);
+    if (!(surface->getType() & EGL_WINDOW_BIT))
+    {
+        val->setError(EGL_BAD_MATCH, "Surface is not a window surface");
+        return false;
+    }
+
     return true;
 }
 
@@ -7450,6 +7546,28 @@ bool ValidateLowLatencyMarkerANGLE(const ValidationContext *val,
                                    SurfaceID surfacePacked,
                                    EGLint marker)
 {
+    const DisplayExtensions &displayExtensions = dpyPacked->getExtensions();
+    if (!displayExtensions.lowLatencyANGLE)
+    {
+        val->setError(EGL_BAD_ACCESS, "EGL_ANGLE_low_latency is not available.");
+        return false;
+    }
+
+    const Surface *surface = dpyPacked->getSurface(surfacePacked);
+    if (!(surface->getType() & EGL_WINDOW_BIT))
+    {
+        val->setError(EGL_BAD_MATCH, "Surface is not a window surface");
+        return false;
+    }
+
+    egl::LatencyMarker markerId = FromEGLenum<egl::LatencyMarker>(marker);
+    if (markerId == egl::LatencyMarker::InvalidEnum)
+    {
+        val->setError(EGL_BAD_PARAMETER, "Invalid latency marker ID");
+        return false;
+    }
+
+    // Always valid if the extension is supported
     return true;
 }
 
