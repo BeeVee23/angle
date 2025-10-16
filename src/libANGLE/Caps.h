@@ -740,7 +740,13 @@ struct DisplayExtensions
     bool contextPriorityRealtimeNV = false;
 
     // EGL_ANGLE_low_latency
+#if defined(ANGLE_PLATFORM_WINDOWS)
+    // Default enabled on Windows because PresentMon latency markers are usable
+    // even without any backend support for pacing.
+    bool lowLatencyANGLE = true;
+#else
     bool lowLatencyANGLE = false;
+#endif
 };
 
 struct DeviceExtensions

@@ -1,0 +1,18 @@
+# Copyright 2025 The ANGLE Project Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("../../../gni/angle.gni")
+
+config("presentmon_config") {
+  include_dirs = [ "." ]
+}
+
+source_set("presentmon") {
+  sources = [
+    "PresentMonProvider.cpp",
+    "PresentMonProvider.h",
+  ]
+  public_configs = [ ":presentmon_config" ]
+  configs += [ "$angle_root:angle_no_cfi_icall" ]
+}
