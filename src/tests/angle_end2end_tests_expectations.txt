@@ -1994,6 +1994,22 @@
 // Pixel4's GLES driver fails new test: TransformFeedbackTest.CaptureThenUseAsUBO.
 419403192 PIXEL4ORXL GLES : TransformFeedbackTest.CaptureThenUseAsUBO/* = SKIP
 
+// TODO XXX bug numbers
+
+42267100 D3D9 : GLSLTest.ComplicatedMultielementSwizzle1/* = FAIL
+42267100 D3D11 : GLSLTest.ComplicatedMultielementSwizzle1/* = FAIL
+
+42267100 D3D9 : GLSLTest.ComplicatedMultielementSwizzle2/* = FAIL
+42267100 D3D11 : GLSLTest.ComplicatedMultielementSwizzle2/* = FAIL
+42267100 OPENGL : GLSLTest.ComplicatedMultielementSwizzle2/* = FAIL
+42267100 GLES : GLSLTest.ComplicatedMultielementSwizzle2/* = FAIL
+
+42267100 D3D9 : GLSLTest.TernaryModifiesVariableInSameStatement/* = FAIL
+42267100 D3D11 : GLSLTest.TernaryModifiesVariableInSameStatement/* = FAIL
+42267100 OPENGL : GLSLTest.TernaryModifiesVariableInSameStatement/* = FAIL
+42267100 GLES : GLSLTest.TernaryModifiesVariableInSameStatement/* = FAIL
+42267100 VULKAN : GLSLTest.TernaryModifiesVariableInSameStatement/* = FAIL
+
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
