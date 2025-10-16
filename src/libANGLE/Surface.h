@@ -232,6 +232,14 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     }
     bool isReferenced() const { return mRefCount > 0; }
 
+    Error queryLowLatencyCaps(const egl::Display *display, EGLLowLatencyCapsANGLE *capsOut);
+    Error lowLatencySetMode(egl::Display *display, egl::LowLatencyMode mode);
+    Error lowLatencySetPerfHint(egl::Display *display, egl::LatencyPerfHint hint);
+    Error lowLatencySetMinPresentInterval(egl::Display *display,
+                                          EGLLowLatencyMicrosecondsANGLE minIntervalUS);
+    Error lowLatencySleep(egl::Display *display);
+    Error lowLatencyMarker(egl::Display *display, egl::LatencyMarker marker);
+
   protected:
     Surface(EGLint surfaceType,
             SurfaceID id,
