@@ -4833,7 +4833,7 @@ angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
         QueueSerial queueSerial;
         ANGLE_TRY(renderer->queueSubmitOneOff(
             context, std::move(scopedCommandBuffer), ProtectionType::Unprotected,
-            egl::ContextPriority::Medium, VK_NULL_HANDLE, 0, &queueSerial));
+            egl::ContextPriority::Medium, VK_NULL_HANDLE, 0, &queueSerial, 0ULL));
 
         stagingBuffer.collectGarbage(renderer, queueSerial);
         // Update both ResourceUse objects, since mReadOnlyUse tracks when the buffer can be
@@ -5679,7 +5679,7 @@ angle::Result ImageHelper::copyToBufferOneOff(ErrorContext *context,
     ANGLE_TRY(renderer->queueSubmitOneOff(
         context, std::move(scopedCommandBuffer), ProtectionType::Unprotected,
         egl::ContextPriority::Medium, acquireNextImageSemaphore,
-        kSwapchainAcquireImageWaitStageFlags, &submitQueueSerial));
+        kSwapchainAcquireImageWaitStageFlags, &submitQueueSerial, 0ULL));
 
     return renderer->finishQueueSerial(context, submitQueueSerial);
 }
@@ -6208,7 +6208,7 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
     QueueSerial queueSerial;
     ANGLE_TRY(renderer->queueSubmitOneOff(context, std::move(scopedCommandBuffer), protectionType,
                                           egl::ContextPriority::Medium, VK_NULL_HANDLE, 0,
-                                          &queueSerial));
+                                          &queueSerial, 0ULL));
 
     if (isCompressedFormat)
     {
@@ -10614,7 +10614,7 @@ angle::Result ImageHelper::copySurfaceImageToBuffer(DisplayVk *displayVk,
     ANGLE_TRY(renderer->queueSubmitOneOff(
         displayVk, std::move(scopedCommandBuffer), ProtectionType::Unprotected,
         egl::ContextPriority::Medium, acquireNextImageSemaphore,
-        kSwapchainAcquireImageWaitStageFlags, &submitQueueSerial));
+        kSwapchainAcquireImageWaitStageFlags, &submitQueueSerial, 0ULL));
 
     return renderer->finishQueueSerial(displayVk, submitQueueSerial);
 }
@@ -10663,7 +10663,7 @@ angle::Result ImageHelper::copyBufferToSurfaceImage(DisplayVk *displayVk,
     ANGLE_TRY(renderer->queueSubmitOneOff(
         displayVk, std::move(scopedCommandBuffer), ProtectionType::Unprotected,
         egl::ContextPriority::Medium, acquireNextImageSemaphore,
-        kSwapchainAcquireImageWaitStageFlags, &submitQueueSerial));
+        kSwapchainAcquireImageWaitStageFlags, &submitQueueSerial, 0ULL));
 
     return renderer->finishQueueSerial(displayVk, submitQueueSerial);
 }
@@ -12883,6 +12883,61 @@ VkPresentModeKHR ConvertPresentModeToVkPresentMode(PresentMode presentMode)
 PresentMode ConvertVkPresentModeToPresentMode(VkPresentModeKHR vkPresentMode)
 {
     return static_cast<PresentMode>(vkPresentMode);
+}
+
+std::optional<VkLatencyMarkerNV> ConvertLatencyMarkerToVkLatencyMarkerNV(
+    egl::LatencyMarker latencyMarker)
+{
+    switch (latencyMarker)
+    {
+        case egl::LatencyMarker::SimulationStart:
+            return VK_LATENCY_MARKER_SIMULATION_START_NV;
+        case egl::LatencyMarker::SimulationEnd:
+            return VK_LATENCY_MARKER_SIMULATION_END_NV;
+        case egl::LatencyMarker::RenderSubmitStart:
+            return VK_LATENCY_MARKER_RENDERSUBMIT_START_NV;
+        case egl::LatencyMarker::RenderSubmitEnd:
+            return VK_LATENCY_MARKER_RENDERSUBMIT_END_NV;
+        case egl::LatencyMarker::PresentStart:
+            return VK_LATENCY_MARKER_PRESENT_START_NV;
+        case egl::LatencyMarker::PresentEnd:
+            return VK_LATENCY_MARKER_PRESENT_END_NV;
+        case egl::LatencyMarker::InputStart:
+            return VK_LATENCY_MARKER_INPUT_SAMPLE_NV;
+        case egl::LatencyMarker::InputEnd:
+            // NOTE: There is no VK_LATENCY_MARKER_INPUT_SAMPLE_END_NV
+            return std::nullopt;
+        default:
+            break;
+    }
+    return std::nullopt;
+}
+
+VkAntiLagModeAMD ConvertLatencyModesToVkAntiLagModeAMD(egl::LowLatencyMode lowLatencyMode)
+{
+    switch (lowLatencyMode)
+    {
+        case egl::LowLatencyMode::Disabled:
+            return VK_ANTI_LAG_MODE_DRIVER_CONTROL_AMD;
+        case egl::LowLatencyMode::Enabled:
+            return VK_ANTI_LAG_MODE_ON_AMD;
+        default:
+            break;
+    }
+    return VK_ANTI_LAG_MODE_DRIVER_CONTROL_AMD;
+}
+
+uint32_t MicrosecondIntervalToLatencyFPSLimit(uint64_t microsecondInterval)
+{
+    constexpr uint64_t kMicrosecondsPerSecond = 1'000'000ULL;
+
+    if (microsecondInterval == 0ULL)
+    {
+        // If the minimum interval is set to 0, the FPS limit is effectively disabled.
+        return 0;
+    }
+
+    return static_cast<uint32_t>(kMicrosecondsPerSecond / microsecondInterval);
 }
 
 }  // namespace vk
