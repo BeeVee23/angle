@@ -1173,6 +1173,21 @@ PFN_vkGetMemoryHostPointerPropertiesEXT vkGetMemoryHostPointerPropertiesEXT = nu
 // VK_KHR_buffer_device_address
 PFN_vkGetBufferDeviceAddressKHR vkGetBufferDeviceAddressKHR = nullptr;
 
+// VK_KHR_timeline_semaphore
+PFN_vkGetSemaphoreCounterValueKHR vkGetSemaphoreCounterValueKHR = nullptr;
+PFN_vkSignalSemaphoreKHR vkSignalSemaphoreKHR                   = nullptr;
+PFN_vkWaitSemaphoresKHR vkWaitSemaphoresKHR                     = nullptr;
+
+// VK_NV_low_latency2
+PFN_vkGetLatencyTimingsNV vkGetLatencyTimingsNV       = nullptr;
+PFN_vkLatencySleepNV vkLatencySleepNV                 = nullptr;
+PFN_vkQueueNotifyOutOfBandNV vkQueueNotifyOutOfBandNV = nullptr;
+PFN_vkSetLatencyMarkerNV vkSetLatencyMarkerNV         = nullptr;
+PFN_vkSetLatencySleepModeNV vkSetLatencySleepModeNV   = nullptr;
+
+// VK_AMD_anti_lag
+PFN_vkAntiLagUpdateAMD vkAntiLagUpdateAMD = nullptr;
+
 void InitDebugUtilsEXTFunctions(VkInstance instance)
 {
     GET_INSTANCE_FUNC(vkCreateDebugUtilsMessengerEXT);
@@ -1348,6 +1363,27 @@ void InitExternalMemoryHostFunctions(VkDevice device)
 void InitBufferDeviceAddressFunctions(VkDevice device)
 {
     GET_DEVICE_FUNC(vkGetBufferDeviceAddressKHR);
+}
+
+void InitTimelineSemaphoreFunctions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkGetSemaphoreCounterValueKHR);
+    GET_DEVICE_FUNC(vkWaitSemaphoresKHR);
+    GET_DEVICE_FUNC(vkSignalSemaphoreKHR);
+}
+
+void InitNvLowLatency2Functions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkGetLatencyTimingsNV);
+    GET_DEVICE_FUNC(vkLatencySleepNV);
+    GET_DEVICE_FUNC(vkQueueNotifyOutOfBandNV);
+    GET_DEVICE_FUNC(vkSetLatencyMarkerNV);
+    GET_DEVICE_FUNC(vkSetLatencySleepModeNV);
+}
+
+void InitAmdAntiLagFunctions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkAntiLagUpdateAMD);
 }
 
 #    undef GET_INSTANCE_FUNC
