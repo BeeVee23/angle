@@ -206,6 +206,19 @@ ANGLE_UTIL_EXPORT const char *RedGreenGradient();
 
 }  // namespace fs
 }  // namespace essl31_shaders
+
+namespace essl32_shaders
+{
+
+ANGLE_UTIL_EXPORT const char *PositionAttrib();
+
+namespace vs
+{
+
+// A shader that sets gl_Position to attribute a_position.
+ANGLE_UTIL_EXPORT const char *Simple();
+}  // namespace vs
+}  // namespace essl32_shaders
 }  // namespace angle
 
 #endif  // SAMPLE_UTIL_SHADER_UTILS_H

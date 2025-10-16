@@ -167,6 +167,9 @@ TEST_P(FragDepthTest, SwitchToNoDepthFramebuffer)
 class FragDepthRedeclarationTest : public ANGLETest<>
 {};
 
+class FragDepthRedeclarationTest_ES32 : public FragDepthRedeclarationTest
+{};
+
 // Test gl_FragDepth redeclared as vertex output
 TEST_P(FragDepthRedeclarationTest, VSOutput)
 {
@@ -197,6 +200,38 @@ void main() {
     GLProgram prg;
     prg.makeRaster(essl3_shaders::vs::Simple(), kFS);
     EXPECT_FALSE(prg.valid());
+}
+
+// Test gl_FragDepth redeclared without the ext fails
+TEST_P(FragDepthRedeclarationTest, NoConservativeDepth)
+{
+    constexpr char kFS[] = R"(#version 300 es
+out highp vec4 color;
+out highp float gl_FragDepth;
+void main() {
+    color = vec4(gl_FragDepth, 0.0, 0.0, 1.0);
+    gl_FragDepth = 1.0;
+})";
+
+    GLProgram prg;
+    prg.makeRaster(essl3_shaders::vs::Simple(), kFS);
+    EXPECT_FALSE(prg.valid());
+}
+
+// Test gl_FragDepth redeclared without the ext succeeds in ES3.2
+TEST_P(FragDepthRedeclarationTest_ES32, NoConservativeDepth)
+{
+    constexpr char kFS[] = R"(#version 320 es
+out highp vec4 color;
+out highp float gl_FragDepth;
+void main() {
+    color = vec4(1.0, 0.0, 0.0, 1.0);
+    gl_FragDepth = 1.0;
+})";
+
+    ANGLE_GL_PROGRAM(program, essl32_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl32_shaders::PositionAttrib(), 0.0f);
+    EXPECT_GL_NO_ERROR();
 }
 
 // Test gl_FragDepth redeclaration with no layout qualifier
@@ -235,6 +270,22 @@ void main() {
     ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
     drawQuad(program, essl3_shaders::PositionAttrib(), 0.0f);
     EXPECT_GL_NO_ERROR();
+}
+
+// Test gl_FragDepth redeclared without the ext in ES3.2 cannot have a depth layout qualifier
+TEST_P(FragDepthRedeclarationTest_ES32, Any)
+{
+    constexpr char kFS[] = R"(#version 320 es
+out highp vec4 color;
+layout (depth_any) out highp float gl_FragDepth;
+void main() {
+    color = vec4(1.0, 0.0, 0.0, 1.0);
+    gl_FragDepth = 1.0;
+})";
+
+    GLProgram prg;
+    prg.makeRaster(essl32_shaders::vs::Simple(), kFS);
+    EXPECT_FALSE(prg.valid());
 }
 
 // Test gl_FragDepth redeclaration with depth_greater layout qualifier
@@ -375,3 +426,6 @@ ANGLE_INSTANTIATE_TEST_ES3(FragDepthTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FragDepthRedeclarationTest);
 ANGLE_INSTANTIATE_TEST_ES3(FragDepthRedeclarationTest);
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(FragDepthRedeclarationTest_ES32);
+ANGLE_INSTANTIATE_TEST_ES32(FragDepthRedeclarationTest_ES32);

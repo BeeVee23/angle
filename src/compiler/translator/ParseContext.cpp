@@ -1747,7 +1747,7 @@ bool TParseContext::declareVariable(const TSourceLoc &line,
             return false;
         }
     }
-    else if (isExtensionEnabled(TExtension::EXT_conservative_depth) &&
+    else if ((isExtensionEnabled(TExtension::EXT_conservative_depth) || mShaderVersion >= 320) &&
              mShaderType == GL_FRAGMENT_SHADER && identifier == "gl_FragDepth")
     {
         if (type->getBasicType() != EbtFloat || type->getNominalSize() != 1 ||
@@ -1968,7 +1968,9 @@ void TParseContext::declarationQualifierErrorCheck(const sh::TQualifier qualifie
         return;
     }
 
-    if (qualifier != EvqFragDepth)
+    // GLES3.2 allows gl_FragDepth to be redeclared, but it still cannot have a depth qualifier
+    // without EXT_conservative_depth
+    if (qualifier != EvqFragDepth || !isExtensionEnabled(TExtension::EXT_conservative_depth))
     {
         checkDepthIsNotSpecified(location, layoutQualifier.depth);
     }
