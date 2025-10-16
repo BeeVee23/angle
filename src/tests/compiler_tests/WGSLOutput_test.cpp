@@ -1140,15 +1140,536 @@ struct ANGLE_DefaultUniformBlock
 
 ;
 
+fn sbcd() -> array<f32, 5>
+{
+  if ((((ANGLE_defaultUniformBlock)._uunis)._ue) > (0.5f))
+  {
+    return ANGLE_Convert_Array5_ANGLE_wrapped_float_ElementsTo_float_Elements(((ANGLE_defaultUniformBlock)._uunis)._ud);
+  }
+  else
+  {
+    return ANGLE_Convert_Array5_ANGLE_wrapped_float_ElementsTo_float_Elements(((ANGLE_defaultUniformBlock)._uunis)._ug);
+  }
+}
+
 fn _umain()
 {
   var _udCopy : array<f32, 5> = (ANGLE_Convert_Array5_ANGLE_wrapped_float_ElementsTo_float_Elements(((ANGLE_defaultUniformBlock)._uunis)._ud));
   (ANGLE_output_global.fragColor) = (vec4<f32>((((ANGLE_defaultUniformBlock)._uunis)._ua)._ux, ((ANGLE_defaultUniformBlock)._uunis)._ub, ((ANGLE_defaultUniformBlock)._uunis)._uc, (_udCopy)[1i]));
-  (ANGLE_output_global.fragColor) += (vec4<f32>(((ANGLE_defaultUniformBlock)._uunis)._ud[2i].elem, ((ANGLE_defaultUniformBlock)._uunis)._ue, ((((ANGLE_defaultUniformBlock)._uunis)._uf)[0i])[2i], (select((ANGLE_Convert_Array5_ANGLE_wrapped_float_ElementsTo_float_Elements(((ANGLE_defaultUniformBlock)._uunis)._ug)), (ANGLE_Convert_Array5_ANGLE_wrapped_float_ElementsTo_float_Elements(((ANGLE_defaultUniformBlock)._uunis)._ud)), ((((ANGLE_defaultUniformBlock)._uunis)._ue) > (0.5f))))[1i]));
+  (ANGLE_output_global.fragColor) += (vec4<f32>(((ANGLE_defaultUniformBlock)._uunis)._ud[2i].elem, ((ANGLE_defaultUniformBlock)._uunis)._ue, ((((ANGLE_defaultUniformBlock)._uunis)._uf)[0i])[2i], (sbcd())[1i]));
 }
 @fragment
 fn wgslMain() -> ANGLE_Output_Annotated
 {
+  _umain();
+  var ANGLE_output_annotated : ANGLE_Output_Annotated;
+  ANGLE_output_annotated.fragColor = ANGLE_output_global.fragColor;
+  return ANGLE_output_annotated;
+}
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
+TEST_F(WGSLOutputTest, Ternaries)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+precision mediump float;
+
+float globVar;
+
+in float inVar;
+out vec4 fragColor;
+void main() {
+  fragColor = vec4(0.0);
+  // Basic ternary
+  fragColor.x = inVar > 0.5 ? 1.0 : 0.0;
+  // Ternary with reference to temp vars
+  float x = inVar + 1.0;
+  fragColor.y = x > 0.5 ? 1.0 + x : x - 1.0;
+  // Ternary with reference to global vars or in vars
+  globVar = inVar - 2.0;
+  fragColor.z = x > globVar ? 1.0 + x : x - 1.0;
+
+  float y = inVar - 7.0;
+  fragColor.w = (x > globVar ? (x > globVar + 0.5 ? y + 0.5 : y - 0.5) : y);
+
+  float z = (x > globVar ? y : x);
+  fragColor.w += z;
+
+  fragColor.w += (z > 0.5 ? z : z + 0.5);
+})";
+    const std::string &outputString =
+        R"(diagnostic(warning,derivative_uniformity);
+struct ANGLE_Input_Global {
+  inVar : f32,
+};
+
+var<private> ANGLE_input_global : ANGLE_Input_Global;
+
+struct ANGLE_Input_Annotated {
+  @location(@@@@@@) inVar : f32,
+};
+
+struct ANGLE_Output_Global {
+  fragColor : vec4<f32>,
+};
+
+var<private> ANGLE_output_global : ANGLE_Output_Global;
+
+struct ANGLE_Output_Annotated {
+  @location(@@@@@@) fragColor : vec4<f32>,
+};
+
+@group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
+
+struct ANGLEDepthRangeParams
+{
+  near : f32,
+  far : f32,
+  diff : f32,
+};
+
+var<private> _uglobVar : f32;
+;
+;
+
+struct ANGLEUniformBlock
+{
+  @align(16) acbBufferOffsets : vec2<u32>,
+  depthRange : vec2<f32>,
+  renderArea : u32,
+  flipXY : u32,
+  dither : u32,
+  misc : u32,
+};
+
+;
+var<private> _ux : f32;
+var<private> _uy : f32;
+var<private> _uz : f32;
+
+fn sbd0() -> f32
+{
+  if ((_ux) > ((_uglobVar) + (0.5f)))
+  {
+    return (_uy) + (0.5f);
+  }
+  else
+  {
+    return (_uy) - (0.5f);
+  }
+}
+
+fn sbca() -> f32
+{
+  if ((ANGLE_input_global.inVar) > (0.5f))
+  {
+    return 1.0f;
+  }
+  else
+  {
+    return 0.0f;
+  }
+}
+
+fn sbcb() -> f32
+{
+  if ((_ux) > (0.5f))
+  {
+    return (1.0f) + (_ux);
+  }
+  else
+  {
+    return (_ux) - (1.0f);
+  }
+}
+
+fn sbcc() -> f32
+{
+  if ((_ux) > (_uglobVar))
+  {
+    return (1.0f) + (_ux);
+  }
+  else
+  {
+    return (_ux) - (1.0f);
+  }
+}
+
+fn sbcd() -> f32
+{
+  if ((_ux) > (_uglobVar))
+  {
+    return sbd0();
+  }
+  else
+  {
+    return _uy;
+  }
+}
+
+fn sbce() -> f32
+{
+  if ((_ux) > (_uglobVar))
+  {
+    return _uy;
+  }
+  else
+  {
+    return _ux;
+  }
+}
+
+fn sbcf() -> f32
+{
+  if ((_uz) > (0.5f))
+  {
+    return _uz;
+  }
+  else
+  {
+    return (_uz) + (0.5f);
+  }
+}
+
+fn _umain()
+{
+  (ANGLE_output_global.fragColor) = (vec4<f32>(0.0f, 0.0f, 0.0f, 0.0f));
+  ((ANGLE_output_global.fragColor).x) = (sbca());
+  (_ux) = ((ANGLE_input_global.inVar) + (1.0f));
+  ((ANGLE_output_global.fragColor).y) = (sbcb());
+  (_uglobVar) = ((ANGLE_input_global.inVar) - (2.0f));
+  ((ANGLE_output_global.fragColor).z) = (sbcc());
+  (_uy) = ((ANGLE_input_global.inVar) - (7.0f));
+  ((ANGLE_output_global.fragColor).w) = (sbcd());
+  (_uz) = (sbce());
+  ((ANGLE_output_global.fragColor).w) += (_uz);
+  ((ANGLE_output_global.fragColor).w) += (sbcf());
+}
+@fragment
+fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
+{
+  ANGLE_input_global.inVar = ANGLE_input_annotated.inVar;
+  _umain();
+  var ANGLE_output_annotated : ANGLE_Output_Annotated;
+  ANGLE_output_annotated.fragColor = ANGLE_output_global.fragColor;
+  return ANGLE_output_annotated;
+}
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
+TEST_F(WGSLOutputTest, CommaOperator)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+precision mediump float;
+
+float globVar;
+
+in float inVar;
+out vec4 fragColor;
+
+void setGlobVar() {
+  globVar = 1.0;
+}
+
+void main() {
+  fragColor = vec4(0.0);
+  float tempVar;
+  fragColor.x = (globVar = inVar, tempVar = globVar, tempVar);
+
+  (tempVar = 5.0, globVar = 6.0, setGlobVar());
+
+  float a,b,c,d,e;
+  fragColor.x += ((a = 1.0, b = a), (c = b, (d = c)), (setGlobVar(), e = d, e));
+})";
+    const std::string &outputString =
+        R"(diagnostic(warning,derivative_uniformity);
+struct ANGLE_Input_Global {
+  inVar : f32,
+};
+
+var<private> ANGLE_input_global : ANGLE_Input_Global;
+
+struct ANGLE_Input_Annotated {
+  @location(@@@@@@) inVar : f32,
+};
+
+struct ANGLE_Output_Global {
+  fragColor : vec4<f32>,
+};
+
+var<private> ANGLE_output_global : ANGLE_Output_Global;
+
+struct ANGLE_Output_Annotated {
+  @location(@@@@@@) fragColor : vec4<f32>,
+};
+
+@group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
+
+struct ANGLEDepthRangeParams
+{
+  near : f32,
+  far : f32,
+  diff : f32,
+};
+
+var<private> _uglobVar : f32;
+;
+;
+
+struct ANGLEUniformBlock
+{
+  @align(16) acbBufferOffsets : vec2<u32>,
+  depthRange : vec2<f32>,
+  renderArea : u32,
+  flipXY : u32,
+  dither : u32,
+  misc : u32,
+};
+
+;
+var<private> _utempVar : f32;
+var<private> _ua : f32;
+var<private> _ub : f32;
+var<private> _uc : f32;
+var<private> _ud : f32;
+var<private> _ue : f32;
+;
+;
+;
+
+fn _usetGlobVar()
+{
+  (_uglobVar) = (1.0f);
+}
+
+fn _umain()
+{
+  (ANGLE_output_global.fragColor) = (vec4<f32>(0.0f, 0.0f, 0.0f, 0.0f));
+  var _utempVar : f32;
+  ((ANGLE_output_global.fragColor).x) = (sbd1());
+  sbd2();
+  var _ua : f32;
+  var _ub : f32;
+  var _uc : f32;
+  var _ud : f32;
+  var _ue : f32;
+  ((ANGLE_output_global.fragColor).x) += (sbd3());
+}
+
+fn sbd1() -> f32
+{
+  (_uglobVar) = (ANGLE_input_global.inVar);
+  (_utempVar) = (_uglobVar);
+  return _utempVar;
+}
+
+fn sbd2()
+{
+  (_utempVar) = (5.0f);
+  (_uglobVar) = (6.0f);
+  _usetGlobVar();
+}
+
+fn sbd3() -> f32
+{
+  (_ua) = (1.0f);
+  (_ub) = (_ua);
+  (_uc) = (_ub);
+  (_ud) = (_uc);
+  _usetGlobVar();
+  (_ue) = (_ud);
+  return _ue;
+}
+@fragment
+fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
+{
+  ANGLE_input_global.inVar = ANGLE_input_annotated.inVar;
+  _umain();
+  var ANGLE_output_annotated : ANGLE_Output_Annotated;
+  ANGLE_output_annotated.fragColor = ANGLE_output_global.fragColor;
+  return ANGLE_output_annotated;
+}
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
+TEST_F(WGSLOutputTest, DifficultMultiElementSwizzle)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+precision mediump float;
+
+float globVar;
+
+in float inVar;
+out vec4 fragColor;
+void main() {
+  fragColor.xy = vec2(1.0, 2.0);
+
+  vec4[2] vecs;
+  int i = 0;
+  float a = 0.0;
+  vecs[i++].yz = (vecs[i++].xy = vec2(a++, a++));
+})";
+    const std::string &outputString =
+        R"(diagnostic(warning,derivative_uniformity);
+struct ANGLE_Input_Global {
+  inVar : f32,
+};
+
+var<private> ANGLE_input_global : ANGLE_Input_Global;
+
+struct ANGLE_Input_Annotated {
+  @location(@@@@@@) inVar : f32,
+};
+
+struct ANGLE_Output_Global {
+  fragColor : vec4<f32>,
+};
+
+var<private> ANGLE_output_global : ANGLE_Output_Global;
+
+struct ANGLE_Output_Annotated {
+  @location(@@@@@@) fragColor : vec4<f32>,
+};
+
+@group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
+
+struct ANGLEDepthRangeParams
+{
+  near : f32,
+  far : f32,
+  diff : f32,
+};
+
+var<private> _uglobVar : f32;
+;
+;
+
+struct ANGLEUniformBlock
+{
+  @align(16) acbBufferOffsets : vec2<u32>,
+  depthRange : vec2<f32>,
+  renderArea : u32,
+  flipXY : u32,
+  dither : u32,
+  misc : u32,
+};
+
+;
+var<private> _ux : f32;
+var<private> _uy : f32;
+var<private> _uz : f32;
+
+fn sbd0() -> f32
+{
+  if ((_ux) > ((_uglobVar) + (0.5f)))
+  {
+    return (_uy) + (0.5f);
+  }
+  else
+  {
+    return (_uy) - (0.5f);
+  }
+}
+
+fn sbca() -> f32
+{
+  if ((ANGLE_input_global.inVar) > (0.5f))
+  {
+    return 1.0f;
+  }
+  else
+  {
+    return 0.0f;
+  }
+}
+
+fn sbcb() -> f32
+{
+  if ((_ux) > (0.5f))
+  {
+    return (1.0f) + (_ux);
+  }
+  else
+  {
+    return (_ux) - (1.0f);
+  }
+}
+
+fn sbcc() -> f32
+{
+  if ((_ux) > (_uglobVar))
+  {
+    return (1.0f) + (_ux);
+  }
+  else
+  {
+    return (_ux) - (1.0f);
+  }
+}
+
+fn sbcd() -> f32
+{
+  if ((_ux) > (_uglobVar))
+  {
+    return sbd0();
+  }
+  else
+  {
+    return _uy;
+  }
+}
+
+fn sbce() -> f32
+{
+  if ((_ux) > (_uglobVar))
+  {
+    return _uy;
+  }
+  else
+  {
+    return _ux;
+  }
+}
+
+fn sbcf() -> f32
+{
+  if ((_uz) > (0.5f))
+  {
+    return _uz;
+  }
+  else
+  {
+    return (_uz) + (0.5f);
+  }
+}
+
+fn _umain()
+{
+  (ANGLE_output_global.fragColor) = (vec4<f32>(0.0f, 0.0f, 0.0f, 0.0f));
+  ((ANGLE_output_global.fragColor).x) = (sbca());
+  (_ux) = ((ANGLE_input_global.inVar) + (1.0f));
+  ((ANGLE_output_global.fragColor).y) = (sbcb());
+  (_uglobVar) = ((ANGLE_input_global.inVar) - (2.0f));
+  ((ANGLE_output_global.fragColor).z) = (sbcc());
+  (_uy) = ((ANGLE_input_global.inVar) - (7.0f));
+  ((ANGLE_output_global.fragColor).w) = (sbcd());
+  (_uz) = (sbce());
+  ((ANGLE_output_global.fragColor).w) += (_uz);
+  ((ANGLE_output_global.fragColor).w) += (sbcf());
+}
+@fragment
+fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
+{
+  ANGLE_input_global.inVar = ANGLE_input_annotated.inVar;
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
   ANGLE_output_annotated.fragColor = ANGLE_output_global.fragColor;
