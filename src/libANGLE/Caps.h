@@ -738,6 +738,9 @@ struct DisplayExtensions
 
     // EGL_NV_context_priority_realtime
     bool contextPriorityRealtimeNV = false;
+
+    // EGL_ANGLE_low_latency
+    bool lowLatencyANGLE = false;
 };
 
 struct DeviceExtensions

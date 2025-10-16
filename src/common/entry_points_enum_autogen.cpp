@@ -380,6 +380,16 @@ const char *GetEntryPointName(EntryPoint ep)
             return "eglLockSurfaceKHR";
         case EntryPoint::EGLLockVulkanQueueANGLE:
             return "eglLockVulkanQueueANGLE";
+        case EntryPoint::EGLLowLatencyMarkerANGLE:
+            return "eglLowLatencyMarkerANGLE";
+        case EntryPoint::EGLLowLatencySetMinPresentIntervalANGLE:
+            return "eglLowLatencySetMinPresentIntervalANGLE";
+        case EntryPoint::EGLLowLatencySetModeANGLE:
+            return "eglLowLatencySetModeANGLE";
+        case EntryPoint::EGLLowLatencySetPerfHintANGLE:
+            return "eglLowLatencySetPerfHintANGLE";
+        case EntryPoint::EGLLowLatencySleepANGLE:
+            return "eglLowLatencySleepANGLE";
         case EntryPoint::EGLMakeCurrent:
             return "eglMakeCurrent";
         case EntryPoint::EGLPostSubBufferNV:
@@ -414,6 +424,8 @@ const char *GetEntryPointName(EntryPoint ep)
             return "eglQueryDmaBufFormatsEXT";
         case EntryPoint::EGLQueryDmaBufModifiersEXT:
             return "eglQueryDmaBufModifiersEXT";
+        case EntryPoint::EGLQueryLowLatencyCapsANGLE:
+            return "eglQueryLowLatencyCapsANGLE";
         case EntryPoint::EGLQueryStreamKHR:
             return "eglQueryStreamKHR";
         case EntryPoint::EGLQueryStreamu64KHR:
