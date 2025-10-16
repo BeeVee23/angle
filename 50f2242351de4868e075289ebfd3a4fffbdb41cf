@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3ed6d0_00ee85f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T13:18:46Z",
+      "side": 1,
+      "message": "Almost, but not completely. What makes this validation complete is the introduction of `ControlFlowType::NewScope` in this change. So for example this would fail:\n\n```\nswitch (...)\n{\n    {\n        case ...:\n    }\n}\n```\n\nBefore, the non-control-flow scope around `case` wasn\u0027t visible in `mControlFlow`, so the check you linked to couldn\u0027t tell the `case` placement is invalid.",
+      "parentUuid": "83f4ec0e_672a59a6",
+      "revId": "50f2242351de4868e075289ebfd3a4fffbdb41cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ac39859_cc21bfc6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-15T23:00:56Z",
       "side": 1,
       "message": "Shall we change the `symbolTable` to `mSymbolTable`?",
+      "revId": "50f2242351de4868e075289ebfd3a4fffbdb41cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5287f0f2_9fbf16a9",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7518,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T13:18:46Z",
+      "side": 1,
+      "message": "I\u0027ll follow up one day, but out of scope for this change.",
+      "parentUuid": "2ac39859_cc21bfc6",
       "revId": "50f2242351de4868e075289ebfd3a4fffbdb41cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
