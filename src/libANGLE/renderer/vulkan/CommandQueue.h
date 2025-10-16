@@ -359,7 +359,8 @@ class CommandQueue : angle::NonCopyable
                                  VkSemaphore signalSemaphore,
                                  SharedExternalFence &&externalFence,
                                  std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-                                 const QueueSerial &submitQueueSerial);
+                                 const QueueSerial &submitQueueSerial,
+                                 uint64_t presentID);
 
     angle::Result queueSubmitOneOff(ErrorContext *context,
                                     ProtectionType protectionType,
@@ -367,7 +368,8 @@ class CommandQueue : angle::NonCopyable
                                     VkCommandBuffer commandBufferHandle,
                                     VkSemaphore waitSemaphore,
                                     VkPipelineStageFlags waitSemaphoreStageMask,
-                                    const QueueSerial &submitQueueSerial);
+                                    const QueueSerial &submitQueueSerial,
+                                    uint64_t presentID);
 
     // Note: Some errors from present are not fatal.
     VkResult queuePresent(egl::ContextPriority contextPriority,
