@@ -7406,4 +7406,51 @@ bool ValidateSetValidationEnabledANGLE(const ValidationContext *val, EGLBoolean 
     return true;
 }
 
+bool ValidateQueryLowLatencyCapsANGLE(const ValidationContext *val,
+                                      const egl::Display *dpyPacked,
+                                      SurfaceID surfacePacked,
+                                      const EGLLowLatencyCapsANGLE *caps_out)
+{
+    return true;
+}
+
+bool ValidateLowLatencySetModeANGLE(const ValidationContext *val,
+                                    const egl::Display *dpyPacked,
+                                    SurfaceID surfacePacked,
+                                    EGLint mode)
+{
+    return true;
+}
+
+bool ValidateLowLatencySetPerfHintANGLE(const ValidationContext *val,
+                                        const egl::Display *dpyPacked,
+                                        SurfaceID surfacePacked,
+                                        EGLint perfMode)
+{
+    return true;
+}
+
+bool ValidateLowLatencySetMinPresentIntervalANGLE(const ValidationContext *val,
+                                                  const egl::Display *dpyPacked,
+                                                  SurfaceID surfacePacked,
+                                                  EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+    return true;
+}
+
+bool ValidateLowLatencySleepANGLE(const ValidationContext *val,
+                                  const egl::Display *dpyPacked,
+                                  SurfaceID surfacePacked)
+{
+    return true;
+}
+
+bool ValidateLowLatencyMarkerANGLE(const ValidationContext *val,
+                                   const egl::Display *dpyPacked,
+                                   SurfaceID surfacePacked,
+                                   EGLint marker)
+{
+    return true;
+}
+
 }  // namespace egl
