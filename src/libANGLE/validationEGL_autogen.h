@@ -253,6 +253,31 @@ bool ValidateQueryDisplayAttribANGLE(const ValidationContext *val,
                                      EGLint attribute,
                                      const EGLAttrib *value);
 
+// EGL_ANGLE_low_latency
+bool ValidateQueryLowLatencyCapsANGLE(const ValidationContext *val,
+                                      const egl::Display *dpyPacked,
+                                      SurfaceID surfacePacked,
+                                      const EGLLowLatencyCapsANGLE *caps_out);
+bool ValidateLowLatencySetModeANGLE(const ValidationContext *val,
+                                    const egl::Display *dpyPacked,
+                                    SurfaceID surfacePacked,
+                                    EGLint mode);
+bool ValidateLowLatencySetPerfHintANGLE(const ValidationContext *val,
+                                        const egl::Display *dpyPacked,
+                                        SurfaceID surfacePacked,
+                                        EGLint perfMode);
+bool ValidateLowLatencySetMinPresentIntervalANGLE(const ValidationContext *val,
+                                                  const egl::Display *dpyPacked,
+                                                  SurfaceID surfacePacked,
+                                                  EGLLowLatencyMicrosecondsANGLE minIntervalUS);
+bool ValidateLowLatencySleepANGLE(const ValidationContext *val,
+                                  const egl::Display *dpyPacked,
+                                  SurfaceID surfacePacked);
+bool ValidateLowLatencyMarkerANGLE(const ValidationContext *val,
+                                   const egl::Display *dpyPacked,
+                                   SurfaceID surfacePacked,
+                                   EGLint marker);
+
 // EGL_ANGLE_metal_shared_event_sync
 bool ValidateCopyMetalSharedEventANGLE(const ValidationContext *val,
                                        const egl::Display *dpyPacked,

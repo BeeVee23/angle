@@ -1107,4 +1107,55 @@ EGLBoolean QuerySupportedCompressionRatesEXT(Thread *thread,
     return EGL_TRUE;
 }
 
+EGLBoolean QueryLowLatencyCapsANGLE(Thread *thread,
+                                    egl::Display *dpyPacked,
+                                    SurfaceID surfacePacked,
+                                    EGLLowLatencyCapsANGLE *caps_out)
+{
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySetModeANGLE(Thread *thread,
+                                  egl::Display *dpyPacked,
+                                  SurfaceID surfacePacked,
+                                  EGLint mode)
+{
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySetPerfHintANGLE(Thread *thread,
+                                      egl::Display *dpyPacked,
+                                      SurfaceID surfacePacked,
+                                      EGLint perfHint)
+{
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySetMinPresentIntervalANGLE(Thread *thread,
+                                                egl::Display *dpyPacked,
+                                                SurfaceID surfacePacked,
+                                                EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencySleepANGLE(Thread *thread, egl::Display *dpyPacked, SurfaceID surfacePacked)
+{
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
+EGLBoolean LowLatencyMarkerANGLE(Thread *thread,
+                                 egl::Display *dpyPacked,
+                                 SurfaceID surfacePacked,
+                                 EGLint marker)
+{
+    thread->setSuccess();
+    return EGL_TRUE;
+}
+
 }  // namespace egl

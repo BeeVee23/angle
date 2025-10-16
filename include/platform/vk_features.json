@@ -2089,7 +2089,35 @@
             "name": "supports_shader_atomic_int64",
             "category": "Features",
             "description": [
-                "VkDevice supports the VK_KHR_shader_atomic_int64 extension "
+                "VkDevice supports the VK_KHR_shader_atomic_int64 extension"
+            ]
+        },
+        {
+            "name": "enable_low_latency_present",
+            "category": "Features",
+            "description": [
+                "Enable support for driver-enhanced frame pacing, if supported"
+            ]
+        },
+        {
+            "name": "supports_present_id",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_KHR_present_id extension"
+            ]
+        },
+        {
+            "name": "supports_NV_low_latency2",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_NV_low_latency2 extension"
+            ]
+        },
+        {
+            "name": "supports_AMD_anti_lag",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_AMD_anti_lag extension"
             ]
         }
     ]

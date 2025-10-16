@@ -1057,6 +1057,7 @@ FORMAT_DICT = {
     "EGLTimeKHR": UNSIGNED_LONG_LONG_FORMAT,
     "EGLImageKHR": POINTER_FORMAT,
     "EGLStreamKHR": POINTER_FORMAT,
+    "EGLLowLatencyMicrosecondsANGLE": "%u",
     # CL-specific types
     "size_t": "%zu",
     "cl_char": "%hhd",
