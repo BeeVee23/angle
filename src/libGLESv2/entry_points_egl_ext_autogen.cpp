@@ -668,6 +668,232 @@ EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
     return returnValue;
 }
 
+// EGL_ANGLE_low_latency
+EGLBoolean EGLAPIENTRY EGL_QueryLowLatencyCapsANGLE(EGLDisplay dpy,
+                                                    EGLSurface surface,
+                                                    EGLLowLatencyCapsANGLE *caps_out)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLBoolean returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(QueryLowLatencyCapsANGLE,
+                  "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR ", caps_out = 0x%016" PRIxPTR
+                  "",
+                  (uintptr_t)dpy, (uintptr_t)surface, (uintptr_t)caps_out);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(QueryLowLatencyCapsANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, QueryLowLatencyCapsANGLE, GetDisplayIfValid(dpyPacked),
+                                   EGLBoolean, dpyPacked, surfacePacked, caps_out);
+            }
+            else
+            {
+            }
+
+            returnValue = QueryLowLatencyCapsANGLE(thread, dpyPacked, surfacePacked, caps_out);
+        }
+
+        ANGLE_CAPTURE_EGL(QueryLowLatencyCapsANGLE, true, thread, dpyPacked, surfacePacked,
+                          caps_out, returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
+EGLBoolean EGLAPIENTRY EGL_LowLatencySetModeANGLE(EGLDisplay dpy, EGLSurface surface, EGLint mode)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLBoolean returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(LowLatencySetModeANGLE,
+                  "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR ", mode = %d", (uintptr_t)dpy,
+                  (uintptr_t)surface, mode);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(LowLatencySetModeANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, LowLatencySetModeANGLE, GetDisplayIfValid(dpyPacked),
+                                   EGLBoolean, dpyPacked, surfacePacked, mode);
+            }
+            else
+            {
+            }
+
+            returnValue = LowLatencySetModeANGLE(thread, dpyPacked, surfacePacked, mode);
+        }
+
+        ANGLE_CAPTURE_EGL(LowLatencySetModeANGLE, true, thread, dpyPacked, surfacePacked, mode,
+                          returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
+EGLBoolean EGLAPIENTRY EGL_LowLatencySetPerfHintANGLE(EGLDisplay dpy,
+                                                      EGLSurface surface,
+                                                      EGLint perfMode)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLBoolean returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(LowLatencySetPerfHintANGLE,
+                  "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR ", perfMode = %d",
+                  (uintptr_t)dpy, (uintptr_t)surface, perfMode);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(LowLatencySetPerfHintANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, LowLatencySetPerfHintANGLE, GetDisplayIfValid(dpyPacked),
+                                   EGLBoolean, dpyPacked, surfacePacked, perfMode);
+            }
+            else
+            {
+            }
+
+            returnValue = LowLatencySetPerfHintANGLE(thread, dpyPacked, surfacePacked, perfMode);
+        }
+
+        ANGLE_CAPTURE_EGL(LowLatencySetPerfHintANGLE, true, thread, dpyPacked, surfacePacked,
+                          perfMode, returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
+EGLBoolean EGLAPIENTRY
+EGL_LowLatencySetMinPresentIntervalANGLE(EGLDisplay dpy,
+                                         EGLSurface surface,
+                                         EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLBoolean returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(LowLatencySetMinPresentIntervalANGLE,
+                  "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR ", minIntervalUS = %u",
+                  (uintptr_t)dpy, (uintptr_t)surface, minIntervalUS);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(LowLatencySetMinPresentIntervalANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, LowLatencySetMinPresentIntervalANGLE,
+                                   GetDisplayIfValid(dpyPacked), EGLBoolean, dpyPacked,
+                                   surfacePacked, minIntervalUS);
+            }
+            else
+            {
+            }
+
+            returnValue = LowLatencySetMinPresentIntervalANGLE(thread, dpyPacked, surfacePacked,
+                                                               minIntervalUS);
+        }
+
+        ANGLE_CAPTURE_EGL(LowLatencySetMinPresentIntervalANGLE, true, thread, dpyPacked,
+                          surfacePacked, minIntervalUS, returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
+EGLBoolean EGLAPIENTRY EGL_LowLatencySleepANGLE(EGLDisplay dpy, EGLSurface surface)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLBoolean returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(LowLatencySleepANGLE, "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR "",
+                  (uintptr_t)dpy, (uintptr_t)surface);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(LowLatencySleepANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, LowLatencySleepANGLE, GetDisplayIfValid(dpyPacked),
+                                   EGLBoolean, dpyPacked, surfacePacked);
+            }
+            else
+            {
+            }
+
+            returnValue = LowLatencySleepANGLE(thread, dpyPacked, surfacePacked);
+        }
+
+        ANGLE_CAPTURE_EGL(LowLatencySleepANGLE, true, thread, dpyPacked, surfacePacked,
+                          returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
+EGLBoolean EGLAPIENTRY EGL_LowLatencyMarkerANGLE(EGLDisplay dpy, EGLSurface surface, EGLint marker)
+{
+
+    Thread *thread = egl::GetCurrentThread();
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    EGLBoolean returnValue;
+    {
+        ANGLE_SCOPED_GLOBAL_LOCK();
+        EGL_EVENT(LowLatencyMarkerANGLE,
+                  "dpy = 0x%016" PRIxPTR ", surface = 0x%016" PRIxPTR ", marker = %d",
+                  (uintptr_t)dpy, (uintptr_t)surface, marker);
+
+        egl::Display *dpyPacked = PackParam<egl::Display *>(dpy);
+        SurfaceID surfacePacked = PackParam<SurfaceID>(surface);
+
+        {
+            ANGLE_EGL_SCOPED_CONTEXT_LOCK(LowLatencyMarkerANGLE, thread, dpyPacked);
+            if (IsEGLValidationEnabled())
+            {
+                ANGLE_EGL_VALIDATE(thread, LowLatencyMarkerANGLE, GetDisplayIfValid(dpyPacked),
+                                   EGLBoolean, dpyPacked, surfacePacked, marker);
+            }
+            else
+            {
+            }
+
+            returnValue = LowLatencyMarkerANGLE(thread, dpyPacked, surfacePacked, marker);
+        }
+
+        ANGLE_CAPTURE_EGL(LowLatencyMarkerANGLE, true, thread, dpyPacked, surfacePacked, marker,
+                          returnValue);
+    }
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    return returnValue;
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {
