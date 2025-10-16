@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561fa9a8_97addb43",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T14:09:20Z",
+      "side": 1,
+      "message": "In a follow up, please look into verifying that `writePtr` is aligned to 2 bytes, then use `uint16_t` and assignment instead of memcpy. That would be faster than unaligned writes.\n\nIf the assertion that the pointer is not aligned to 2 bytes is false, it\u0027s a serious issue we should fix with the write padding because unaligned access \u003d\u003d bad.",
+      "revId": "92d478029e51a2c87058afa90955d96def59a790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd104251_e9f2a97a",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T14:09:20Z",
+      "side": 1,
+      "message": "Could you please do a quick experiment to see what happens if you remove the if and only use this else block? It\u0027ll be more memcpy\u0027s, but it\u0027s a fixed-size memcpy that the compiler might turn into a normal assignment, so it might even be faster.",
+      "revId": "92d478029e51a2c87058afa90955d96def59a790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
