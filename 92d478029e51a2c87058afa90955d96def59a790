@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c277cf_7ad521e9",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-16T18:24:24Z",
+      "side": 1,
+      "message": "Thank you Shabi. I uploaded the change at https://chromium-review.googlesource.com/c/angle/angle/+/7049344.",
+      "parentUuid": "561fa9a8_97addb43",
+      "revId": "92d478029e51a2c87058afa90955d96def59a790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd104251_e9f2a97a",
