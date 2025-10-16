@@ -417,6 +417,41 @@ CallCapture ParseCallCapture(const Token &nameToken,
                                                                                        strings);
         return CallCapture(EntryPoint::EGLLockVulkanQueueANGLE, std::move(params));
     }
+    if (strcmp(nameToken, "eglLowLatencyMarkerANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLLOWLATENCYMARKERANGLEPROC>::type>(paramTokens,
+                                                                                        strings);
+        return CallCapture(EntryPoint::EGLLowLatencyMarkerANGLE, std::move(params));
+    }
+    if (strcmp(nameToken, "eglLowLatencySetMinPresentIntervalANGLE") == 0)
+    {
+        ParamBuffer params = ParseParameters<
+            std::remove_pointer<PFNEGLLOWLATENCYSETMINPRESENTINTERVALANGLEPROC>::type>(paramTokens,
+                                                                                       strings);
+        return CallCapture(EntryPoint::EGLLowLatencySetMinPresentIntervalANGLE, std::move(params));
+    }
+    if (strcmp(nameToken, "eglLowLatencySetModeANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLLOWLATENCYSETMODEANGLEPROC>::type>(
+                paramTokens, strings);
+        return CallCapture(EntryPoint::EGLLowLatencySetModeANGLE, std::move(params));
+    }
+    if (strcmp(nameToken, "eglLowLatencySetPerfHintANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLLOWLATENCYSETPERFHINTANGLEPROC>::type>(
+                paramTokens, strings);
+        return CallCapture(EntryPoint::EGLLowLatencySetPerfHintANGLE, std::move(params));
+    }
+    if (strcmp(nameToken, "eglLowLatencySleepANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLLOWLATENCYSLEEPANGLEPROC>::type>(paramTokens,
+                                                                                       strings);
+        return CallCapture(EntryPoint::EGLLowLatencySleepANGLE, std::move(params));
+    }
     if (strcmp(nameToken, "eglMakeCurrent") == 0)
     {
         ParamBuffer params =
@@ -530,6 +565,13 @@ CallCapture ParseCallCapture(const Token &nameToken,
             ParseParameters<std::remove_pointer<PFNEGLQUERYDMABUFMODIFIERSEXTPROC>::type>(
                 paramTokens, strings);
         return CallCapture(EntryPoint::EGLQueryDmaBufModifiersEXT, std::move(params));
+    }
+    if (strcmp(nameToken, "eglQueryLowLatencyCapsANGLE") == 0)
+    {
+        ParamBuffer params =
+            ParseParameters<std::remove_pointer<PFNEGLQUERYLOWLATENCYCAPSANGLEPROC>::type>(
+                paramTokens, strings);
+        return CallCapture(EntryPoint::EGLQueryLowLatencyCapsANGLE, std::move(params));
     }
     if (strcmp(nameToken, "eglQueryStreamKHR") == 0)
     {
@@ -6587,10 +6629,10 @@ CallCapture ParseCallCapture(const Token &nameToken,
     return CallCapture(nameToken, ParamBuffer());
 }
 
-template <typename Fn, EnableIfNArgs<Fn, 0> = 0>
+template <typename Fn, EnableIfNArgs<Fn, 4> = 0>
 void DispatchCallCapture(Fn *fn, const Captures &cap)
 {
-    (*fn)();
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap));
 }
 
 template <typename Fn, EnableIfNArgs<Fn, 1> = 0>
@@ -6599,22 +6641,60 @@ void DispatchCallCapture(Fn *fn, const Captures &cap)
     (*fn)(Arg<Fn, 0>(cap));
 }
 
-template <typename Fn, EnableIfNArgs<Fn, 2> = 0>
-void DispatchCallCapture(Fn *fn, const Captures &cap)
-{
-    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap));
-}
-
 template <typename Fn, EnableIfNArgs<Fn, 3> = 0>
 void DispatchCallCapture(Fn *fn, const Captures &cap)
 {
     (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap));
 }
 
-template <typename Fn, EnableIfNArgs<Fn, 4> = 0>
+template <typename Fn, EnableIfNArgs<Fn, 23> = 0>
 void DispatchCallCapture(Fn *fn, const Captures &cap)
 {
-    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap));
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
+          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
+          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
+          Arg<Fn, 15>(cap), Arg<Fn, 16>(cap), Arg<Fn, 17>(cap), Arg<Fn, 18>(cap), Arg<Fn, 19>(cap),
+          Arg<Fn, 20>(cap), Arg<Fn, 21>(cap), Arg<Fn, 22>(cap));
+}
+
+template <typename Fn, EnableIfNArgs<Fn, 22> = 0>
+void DispatchCallCapture(Fn *fn, const Captures &cap)
+{
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
+          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
+          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
+          Arg<Fn, 15>(cap), Arg<Fn, 16>(cap), Arg<Fn, 17>(cap), Arg<Fn, 18>(cap), Arg<Fn, 19>(cap),
+          Arg<Fn, 20>(cap), Arg<Fn, 21>(cap));
+}
+
+template <typename Fn, EnableIfNArgs<Fn, 20> = 0>
+void DispatchCallCapture(Fn *fn, const Captures &cap)
+{
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
+          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
+          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
+          Arg<Fn, 15>(cap), Arg<Fn, 16>(cap), Arg<Fn, 17>(cap), Arg<Fn, 18>(cap), Arg<Fn, 19>(cap));
+}
+
+template <typename Fn, EnableIfNArgs<Fn, 16> = 0>
+void DispatchCallCapture(Fn *fn, const Captures &cap)
+{
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
+          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
+          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
+          Arg<Fn, 15>(cap));
+}
+
+template <typename Fn, EnableIfNArgs<Fn, 0> = 0>
+void DispatchCallCapture(Fn *fn, const Captures &cap)
+{
+    (*fn)();
+}
+
+template <typename Fn, EnableIfNArgs<Fn, 2> = 0>
+void DispatchCallCapture(Fn *fn, const Captures &cap)
+{
+    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap));
 }
 
 template <typename Fn, EnableIfNArgs<Fn, 5> = 0>
@@ -6628,44 +6708,6 @@ void DispatchCallCapture(Fn *fn, const Captures &cap)
 {
     (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
           Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap));
-}
-
-template <typename Fn, EnableIfNArgs<Fn, 16> = 0>
-void DispatchCallCapture(Fn *fn, const Captures &cap)
-{
-    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
-          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
-          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
-          Arg<Fn, 15>(cap));
-}
-
-template <typename Fn, EnableIfNArgs<Fn, 20> = 0>
-void DispatchCallCapture(Fn *fn, const Captures &cap)
-{
-    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
-          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
-          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
-          Arg<Fn, 15>(cap), Arg<Fn, 16>(cap), Arg<Fn, 17>(cap), Arg<Fn, 18>(cap), Arg<Fn, 19>(cap));
-}
-
-template <typename Fn, EnableIfNArgs<Fn, 22> = 0>
-void DispatchCallCapture(Fn *fn, const Captures &cap)
-{
-    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
-          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
-          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
-          Arg<Fn, 15>(cap), Arg<Fn, 16>(cap), Arg<Fn, 17>(cap), Arg<Fn, 18>(cap), Arg<Fn, 19>(cap),
-          Arg<Fn, 20>(cap), Arg<Fn, 21>(cap));
-}
-
-template <typename Fn, EnableIfNArgs<Fn, 23> = 0>
-void DispatchCallCapture(Fn *fn, const Captures &cap)
-{
-    (*fn)(Arg<Fn, 0>(cap), Arg<Fn, 1>(cap), Arg<Fn, 2>(cap), Arg<Fn, 3>(cap), Arg<Fn, 4>(cap),
-          Arg<Fn, 5>(cap), Arg<Fn, 6>(cap), Arg<Fn, 7>(cap), Arg<Fn, 8>(cap), Arg<Fn, 9>(cap),
-          Arg<Fn, 10>(cap), Arg<Fn, 11>(cap), Arg<Fn, 12>(cap), Arg<Fn, 13>(cap), Arg<Fn, 14>(cap),
-          Arg<Fn, 15>(cap), Arg<Fn, 16>(cap), Arg<Fn, 17>(cap), Arg<Fn, 18>(cap), Arg<Fn, 19>(cap),
-          Arg<Fn, 20>(cap), Arg<Fn, 21>(cap), Arg<Fn, 22>(cap));
 }
 
 void ReplayCustomFunctionCall(const CallCapture &call, const TraceFunctionMap &customFunctions)

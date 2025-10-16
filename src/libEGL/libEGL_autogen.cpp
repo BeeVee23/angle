@@ -521,6 +521,50 @@ EGLBoolean EGLAPIENTRY eglQueryDisplayAttribANGLE(EGLDisplay dpy,
     return EGL_QueryDisplayAttribANGLE(dpy, attribute, value);
 }
 
+// EGL_ANGLE_low_latency
+EGLBoolean EGLAPIENTRY eglQueryLowLatencyCapsANGLE(EGLDisplay dpy,
+                                                   EGLSurface surface,
+                                                   EGLLowLatencyCapsANGLE *caps_out)
+{
+    EnsureEGLLoaded();
+    return EGL_QueryLowLatencyCapsANGLE(dpy, surface, caps_out);
+}
+
+EGLBoolean EGLAPIENTRY eglLowLatencySetModeANGLE(EGLDisplay dpy, EGLSurface surface, EGLint mode)
+{
+    EnsureEGLLoaded();
+    return EGL_LowLatencySetModeANGLE(dpy, surface, mode);
+}
+
+EGLBoolean EGLAPIENTRY eglLowLatencySetPerfHintANGLE(EGLDisplay dpy,
+                                                     EGLSurface surface,
+                                                     EGLint perfMode)
+{
+    EnsureEGLLoaded();
+    return EGL_LowLatencySetPerfHintANGLE(dpy, surface, perfMode);
+}
+
+EGLBoolean EGLAPIENTRY
+eglLowLatencySetMinPresentIntervalANGLE(EGLDisplay dpy,
+                                        EGLSurface surface,
+                                        EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+    EnsureEGLLoaded();
+    return EGL_LowLatencySetMinPresentIntervalANGLE(dpy, surface, minIntervalUS);
+}
+
+EGLBoolean EGLAPIENTRY eglLowLatencySleepANGLE(EGLDisplay dpy, EGLSurface surface)
+{
+    EnsureEGLLoaded();
+    return EGL_LowLatencySleepANGLE(dpy, surface);
+}
+
+EGLBoolean EGLAPIENTRY eglLowLatencyMarkerANGLE(EGLDisplay dpy, EGLSurface surface, EGLint marker)
+{
+    EnsureEGLLoaded();
+    return EGL_LowLatencyMarkerANGLE(dpy, surface, marker);
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 void *EGLAPIENTRY eglCopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync)
 {
