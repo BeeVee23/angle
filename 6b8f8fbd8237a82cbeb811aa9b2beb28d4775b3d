@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee74db1c_fc56a07b",
+        "filename": "src/compiler/translator/IntermNode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T12:37:37Z",
+      "side": 1,
+      "message": "```suggestion\n    TIntermBlock(TIntermSequence \u0026\u0026stmts);\n```",
+      "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61de32a7_0dd29801",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T12:37:37Z",
+      "side": 1,
+      "message": "FYI, there\u0027s also `a.xy[i]` I think (i.e. index after swizzle)",
+      "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7111f4f3_4a3fbaaa",
+        "filename": "src/compiler/translator/tree_util/ReplaceVariable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T12:37:37Z",
+      "side": 1,
+      "message": "What\u0027s the reason for this? We wouldn\u0027t want to leave old declarations using the old variable, and if those are already transformed, then visiting the declarators would be a no-op, right?",
+      "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
