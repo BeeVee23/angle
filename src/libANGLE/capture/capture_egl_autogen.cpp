@@ -1150,6 +1150,127 @@ CallCapture CaptureQueryDisplayAttribANGLE(egl::Thread *thread,
     return CallCapture(angle::EntryPoint::EGLQueryDisplayAttribANGLE, std::move(paramBuffer));
 }
 
+CallCapture CaptureQueryLowLatencyCapsANGLE(egl::Thread *thread,
+                                            bool isCallValid,
+                                            egl::Display *dpyPacked,
+                                            SurfaceID surfacePacked,
+                                            EGLLowLatencyCapsANGLE *caps_out,
+                                            EGLBoolean returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+    paramBuffer.addValueParam("caps_out", ParamType::TEGLLowLatencyCapsANGLEPointer, caps_out);
+
+    ParamCapture returnValueCapture("returnValue", ParamType::TEGLBoolean);
+    InitParamValue(ParamType::TEGLBoolean, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::EGLQueryLowLatencyCapsANGLE, std::move(paramBuffer));
+}
+
+CallCapture CaptureLowLatencySetModeANGLE(egl::Thread *thread,
+                                          bool isCallValid,
+                                          egl::Display *dpyPacked,
+                                          SurfaceID surfacePacked,
+                                          EGLint mode,
+                                          EGLBoolean returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+    paramBuffer.addValueParam("mode", ParamType::TEGLint, mode);
+
+    ParamCapture returnValueCapture("returnValue", ParamType::TEGLBoolean);
+    InitParamValue(ParamType::TEGLBoolean, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::EGLLowLatencySetModeANGLE, std::move(paramBuffer));
+}
+
+CallCapture CaptureLowLatencySetPerfHintANGLE(egl::Thread *thread,
+                                              bool isCallValid,
+                                              egl::Display *dpyPacked,
+                                              SurfaceID surfacePacked,
+                                              EGLint perfMode,
+                                              EGLBoolean returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+    paramBuffer.addValueParam("perfMode", ParamType::TEGLint, perfMode);
+
+    ParamCapture returnValueCapture("returnValue", ParamType::TEGLBoolean);
+    InitParamValue(ParamType::TEGLBoolean, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::EGLLowLatencySetPerfHintANGLE, std::move(paramBuffer));
+}
+
+CallCapture CaptureLowLatencySetMinPresentIntervalANGLE(
+    egl::Thread *thread,
+    bool isCallValid,
+    egl::Display *dpyPacked,
+    SurfaceID surfacePacked,
+    EGLLowLatencyMicrosecondsANGLE minIntervalUS,
+    EGLBoolean returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+    paramBuffer.addValueParam("minIntervalUS", ParamType::TEGLLowLatencyMicrosecondsANGLE,
+                              minIntervalUS);
+
+    ParamCapture returnValueCapture("returnValue", ParamType::TEGLBoolean);
+    InitParamValue(ParamType::TEGLBoolean, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::EGLLowLatencySetMinPresentIntervalANGLE,
+                       std::move(paramBuffer));
+}
+
+CallCapture CaptureLowLatencySleepANGLE(egl::Thread *thread,
+                                        bool isCallValid,
+                                        egl::Display *dpyPacked,
+                                        SurfaceID surfacePacked,
+                                        EGLBoolean returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+
+    ParamCapture returnValueCapture("returnValue", ParamType::TEGLBoolean);
+    InitParamValue(ParamType::TEGLBoolean, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::EGLLowLatencySleepANGLE, std::move(paramBuffer));
+}
+
+CallCapture CaptureLowLatencyMarkerANGLE(egl::Thread *thread,
+                                         bool isCallValid,
+                                         egl::Display *dpyPacked,
+                                         SurfaceID surfacePacked,
+                                         EGLint marker,
+                                         EGLBoolean returnValue)
+{
+    ParamBuffer paramBuffer;
+
+    paramBuffer.addValueParam("dpyPacked", ParamType::Tegl_DisplayPointer, dpyPacked);
+    paramBuffer.addValueParam("surfacePacked", ParamType::TSurfaceID, surfacePacked);
+    paramBuffer.addValueParam("marker", ParamType::TEGLint, marker);
+
+    ParamCapture returnValueCapture("returnValue", ParamType::TEGLBoolean);
+    InitParamValue(ParamType::TEGLBoolean, returnValue, &returnValueCapture.value);
+    paramBuffer.addReturnValue(std::move(returnValueCapture));
+
+    return CallCapture(angle::EntryPoint::EGLLowLatencyMarkerANGLE, std::move(paramBuffer));
+}
+
 CallCapture CaptureCopyMetalSharedEventANGLE(egl::Thread *thread,
                                              bool isCallValid,
                                              egl::Display *dpyPacked,

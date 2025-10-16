@@ -44,5 +44,25 @@
     "ColorSpace": {
         "sRGB": "EGL_COLORSPACE_sRGB",
         "Linear": "EGL_COLORSPACE_LINEAR"
+    },
+    "LowLatencyMode": {
+        "Disabled": "EGL_LOW_LATENCY_DISABLED_ANGLE",
+        "Enabled": "EGL_LOW_LATENCY_ENABLED_ANGLE"
+    },
+    "LatencyMarker": {
+        "InputStart": "EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE",
+        "InputEnd": "EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE",
+        "SimulationStart": "EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE",
+        "SimulationEnd": "EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE",
+        "RenderSubmitStart": "EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE",
+        "RenderSubmitEnd": "EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE",
+        "SleepStart": "EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE",
+        "SleepEnd": "EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE",
+        "PresentStart": "EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE",
+        "PresentEnd": "EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE"
+    },
+    "LatencyPerfHint": {
+        "Default": "EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE",
+        "PreferHigh": "EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE"
     }
 }

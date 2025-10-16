@@ -83,6 +83,25 @@ ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_QueryDisplayAttribANGLE(EGLDisplay dpy,
                                                                 EGLint attribute,
                                                                 EGLAttrib *value);
 
+// EGL_ANGLE_low_latency
+ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_QueryLowLatencyCapsANGLE(EGLDisplay dpy,
+                                                                 EGLSurface surface,
+                                                                 EGLLowLatencyCapsANGLE *caps_out);
+ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_LowLatencySetModeANGLE(EGLDisplay dpy,
+                                                               EGLSurface surface,
+                                                               EGLint mode);
+ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_LowLatencySetPerfHintANGLE(EGLDisplay dpy,
+                                                                   EGLSurface surface,
+                                                                   EGLint perfMode);
+ANGLE_EXPORT EGLBoolean EGLAPIENTRY
+EGL_LowLatencySetMinPresentIntervalANGLE(EGLDisplay dpy,
+                                         EGLSurface surface,
+                                         EGLLowLatencyMicrosecondsANGLE minIntervalUS);
+ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_LowLatencySleepANGLE(EGLDisplay dpy, EGLSurface surface);
+ANGLE_EXPORT EGLBoolean EGLAPIENTRY EGL_LowLatencyMarkerANGLE(EGLDisplay dpy,
+                                                              EGLSurface surface,
+                                                              EGLint marker);
+
 // EGL_ANGLE_metal_shared_event_sync
 ANGLE_EXPORT void *EGLAPIENTRY EGL_CopyMetalSharedEventANGLE(EGLDisplay dpy, EGLSyncKHR sync);
 
