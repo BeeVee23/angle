@@ -11,7 +11,7 @@
 namespace rx
 {
 
-SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state) : mState(state) {}
+SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state) : mState(state), mPresentID(1) {}
 
 SurfaceImpl::~SurfaceImpl() {}
 
@@ -207,6 +207,51 @@ egl::Error SurfaceImpl::getCompressionRate(const egl::Display *display,
 bool SurfaceImpl::supportsSingleRenderBuffer() const
 {
     return false;
+}
+
+egl::Error SurfaceImpl::queryLowLatencyCaps(const egl::Display *display,
+                                            EGLLowLatencyCapsANGLE *capsOut)
+{
+    // No capabilities beyond latency markers.
+    *capsOut = 0;
+    return egl::NoError();
+}
+
+egl::Error SurfaceImpl::lowLatencySetMode(egl::Display *display, egl::LowLatencyMode mode)
+{
+    // It's always permissible to call eglLowLatencySetModeANGLE with
+    // EGL_LOW_LATENCY_MODE_DISABLED_ANGLE, even if we don't support pacing.
+    if (mode == egl::LowLatencyMode::Disabled)
+    {
+        return egl::NoError();
+    }
+    return egl::Error(EGL_BAD_MATCH,
+                      "EGL_ANGLE_low_latency pacing not implemented on this surface");
+}
+
+egl::Error SurfaceImpl::lowLatencySetPerfHint(egl::Display *display, egl::LatencyPerfHint mode)
+{
+    return egl::Error(EGL_BAD_MATCH,
+                      "EGL_ANGLE_low_latency performance hint not implemented on this surface");
+}
+
+egl::Error SurfaceImpl::lowLatencySetMinPresentInterval(
+    egl::Display *display,
+    EGLLowLatencyMicrosecondsANGLE minIntervalUs)
+{
+    return egl::Error(EGL_BAD_MATCH,
+                      "EGL_ANGLE_low_latency pacing not implemented on this surface");
+}
+
+egl::Error SurfaceImpl::lowLatencySleep(egl::Display *display)
+{
+    return egl::Error(EGL_BAD_MATCH,
+                      "EGL_ANGLE_low_latency pacing not implemented on this surface");
+}
+
+egl::Error SurfaceImpl::lowLatencyMarker(egl::Display *display, egl::LatencyMarker marker)
+{
+    return egl::NoError();
 }
 
 }  // namespace rx

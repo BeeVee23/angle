@@ -2997,6 +2997,14 @@ void Renderer::appendDeviceExtensionFeaturesNotPromoted(
     {
         vk::AddToPNextChain(deviceProperties, &mExternalMemoryHostProperties);
     }
+    if (ExtensionFound(VK_KHR_PRESENT_ID_EXTENSION_NAME, deviceExtensionNames))
+    {
+        vk::AddToPNextChain(deviceFeatures, &mPresentIdFeatures);
+    }
+    if (ExtensionFound(VK_AMD_ANTI_LAG_EXTENSION_NAME, deviceExtensionNames))
+    {
+        vk::AddToPNextChain(deviceFeatures, &mAntiLagFeaturesAMD);
+    }
 }
 
 // The following features and properties used by ANGLE have been promoted to Vulkan 1.1:
@@ -3446,6 +3454,12 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mShaderAtomicInt64Features.sType =
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES;
 
+    mPresentIdFeatures       = {};
+    mPresentIdFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR;
+
+    mAntiLagFeaturesAMD       = {};
+    mAntiLagFeaturesAMD.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ANTI_LAG_FEATURES_AMD;
+
 #if defined(ANGLE_PLATFORM_ANDROID)
     mExternalFormatResolveFeatures = {};
     mExternalFormatResolveFeatures.sType =
@@ -3541,6 +3555,8 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mExternalMemoryHostProperties.pNext               = nullptr;
     mBufferDeviceAddressFeatures.pNext                = nullptr;
     mShaderAtomicInt64Features.pNext                  = nullptr;
+    mPresentIdFeatures.pNext                          = nullptr;
+    mAntiLagFeaturesAMD.pNext                         = nullptr;
 #if defined(ANGLE_PLATFORM_ANDROID)
     mExternalFormatResolveFeatures.pNext   = nullptr;
     mExternalFormatResolveProperties.pNext = nullptr;
@@ -3920,6 +3936,23 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         mEnabledDeviceExtensions.push_back(VK_EXT_GLOBAL_PRIORITY_QUERY_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mPhysicalDeviceGlobalPriorityQueryFeatures);
     }
+
+    if (mFeatures.supportsPresentId.enabled)
+    {
+        mEnabledDeviceExtensions.push_back(VK_KHR_PRESENT_ID_EXTENSION_NAME);
+        vk::AddToPNextChain(&mEnabledFeatures, &mPresentIdFeatures);
+    }
+
+    if (mFeatures.supportsNVLowLatency2.enabled)
+    {
+        mEnabledDeviceExtensions.push_back(VK_NV_LOW_LATENCY_2_EXTENSION_NAME);
+    }
+
+    if (mFeatures.supportsAMDAntiLag.enabled)
+    {
+        mEnabledDeviceExtensions.push_back(VK_AMD_ANTI_LAG_EXTENSION_NAME);
+        vk::AddToPNextChain(&mEnabledFeatures, &mAntiLagFeaturesAMD);
+    }
 }
 
 // See comment above appendDeviceExtensionFeaturesPromotedTo11.
@@ -4257,6 +4290,18 @@ void Renderer::initDeviceExtensionEntryPoints()
     if (mFeatures.supportsMaintenance5.enabled)
     {
         InitMaintenance5Functions(mDevice);
+    }
+    if (mFeatures.supportsTimelineSemaphore.enabled)
+    {
+        InitTimelineSemaphoreFunctions(mDevice);
+    }
+    if (mFeatures.supportsNVLowLatency2.enabled)
+    {
+        InitNvLowLatency2Functions(mDevice);
+    }
+    if (mFeatures.supportsAMDAntiLag.enabled)
+    {
+        InitAmdAntiLagFunctions(mDevice);
     }
     // Extensions promoted to Vulkan 1.2
     {
@@ -6327,6 +6372,36 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTimelineSemaphore,
                             mTimelineSemaphoreFeatures.timelineSemaphore == VK_TRUE);
 
+    // This is disabled unconditionally, but can be enabled with a feature
+    // override. Will enable one or more of the following extensions if
+    // present:
+    //
+    // - VK_KHR_present_id
+    // - VK_NV_low_latency2
+    // - VK_AMD_anti_lag
+    //
+    // When enabled, EGL_ANGLE_low_latency gets additional functionality.
+    //
+    ANGLE_FEATURE_CONDITION(&mFeatures, enableLowLatencyPresent, false);
+
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsPresentId,
+        mFeatures.enableLowLatencyPresent.enabled &&
+            ExtensionFound(VK_KHR_PRESENT_ID_EXTENSION_NAME, deviceExtensionNames));
+
+    // VK_NV_low_latency2 requires: (VK_KHR_present_id or VK_KHR_present_id2)
+    // and (VK_KHR_timeline_semaphore or VK 1.2)
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsNVLowLatency2,
+        mFeatures.enableLowLatencyPresent.enabled && mFeatures.supportsTimelineSemaphore.enabled &&
+            mFeatures.supportsPresentId.enabled &&
+            ExtensionFound(VK_NV_LOW_LATENCY_2_EXTENSION_NAME, deviceExtensionNames));
+
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsAMDAntiLag,
+        mFeatures.enableLowLatencyPresent.enabled && !mFeatures.supportsNVLowLatency2.enabled &&
+            ExtensionFound(VK_AMD_ANTI_LAG_EXTENSION_NAME, deviceExtensionNames));
+
     // 8bit storage features
     ANGLE_FEATURE_CONDITION(&mFeatures, supports8BitStorageBuffer,
                             m8BitStorageFeatures.storageBuffer8BitAccess == VK_TRUE);
@@ -6926,7 +7001,8 @@ angle::Result Renderer::queueSubmitOneOff(vk::ErrorContext *context,
                                           egl::ContextPriority priority,
                                           VkSemaphore waitSemaphore,
                                           VkPipelineStageFlags waitSemaphoreStageMasks,
-                                          QueueSerial *queueSerialOut)
+                                          QueueSerial *queueSerialOut,
+                                          uint64_t presentID)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::queueSubmitOneOff");
     DeviceScoped<PrimaryCommandBuffer> commandBuffer = scopedCommandBuffer.unlockAndRelease();
@@ -6938,9 +7014,9 @@ angle::Result Renderer::queueSubmitOneOff(vk::ErrorContext *context,
     ANGLE_TRY(allocateScopedQueueSerialIndex(&index));
     QueueSerial submitQueueSerial(index.get(), generateQueueSerial(index.get()));
 
-    ANGLE_TRY(mCommandQueue.queueSubmitOneOff(context, protectionType, priority,
-                                              primary.getHandle(), waitSemaphore,
-                                              waitSemaphoreStageMasks, submitQueueSerial));
+    ANGLE_TRY(mCommandQueue.queueSubmitOneOff(
+        context, protectionType, priority, primary.getHandle(), waitSemaphore,
+        waitSemaphoreStageMasks, submitQueueSerial, presentID));
 
     mSubmittedResourceUse.setQueueSerial(submitQueueSerial);
     *queueSerialOut = submitQueueSerial;
@@ -6959,11 +7035,12 @@ angle::Result Renderer::queueSubmitWaitSemaphore(vk::ErrorContext *context,
                                                  egl::ContextPriority priority,
                                                  const vk::Semaphore &waitSemaphore,
                                                  VkPipelineStageFlags waitSemaphoreStageMasks,
-                                                 QueueSerial submitQueueSerial)
+                                                 QueueSerial submitQueueSerial,
+                                                 uint64_t presentID)
 {
-    ANGLE_TRY(mCommandQueue.queueSubmitOneOff(context, vk::ProtectionType::Unprotected, priority,
-                                              VK_NULL_HANDLE, waitSemaphore.getHandle(),
-                                              waitSemaphoreStageMasks, submitQueueSerial));
+    ANGLE_TRY(mCommandQueue.queueSubmitOneOff(
+        context, vk::ProtectionType::Unprotected, priority, VK_NULL_HANDLE,
+        waitSemaphore.getHandle(), waitSemaphoreStageMasks, submitQueueSerial, presentID));
     mSubmittedResourceUse.setQueueSerial(submitQueueSerial);
     return angle::Result::Continue;
 }
@@ -7237,7 +7314,8 @@ angle::Result Renderer::submitCommands(
     const vk::Semaphore *signalSemaphore,
     const vk::SharedExternalFence *externalFence,
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-    const QueueSerial &submitQueueSerial)
+    const QueueSerial &submitQueueSerial,
+    uint64_t presentID)
 {
     ASSERT(signalSemaphore == nullptr || signalSemaphore->valid());
     const VkSemaphore signalVkSemaphore =
@@ -7251,7 +7329,7 @@ angle::Result Renderer::submitCommands(
 
     ANGLE_TRY(mCommandQueue.submitCommands(
         context, protectionType, contextPriority, signalVkSemaphore, std::move(externalFenceCopy),
-        std::move(imagesToTransitionToForeign), submitQueueSerial));
+        std::move(imagesToTransitionToForeign), submitQueueSerial, presentID));
 
     ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
 
@@ -7262,7 +7340,8 @@ angle::Result Renderer::submitPriorityDependency(vk::ErrorContext *context,
                                                  vk::ProtectionTypes protectionTypes,
                                                  egl::ContextPriority srcContextPriority,
                                                  egl::ContextPriority dstContextPriority,
-                                                 SerialIndex index)
+                                                 SerialIndex index,
+                                                 uint64_t presentID)
 {
     RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(this);
     ANGLE_VK_TRY(context, semaphore.get().get().init(mDevice));
@@ -7287,7 +7366,7 @@ angle::Result Renderer::submitPriorityDependency(vk::ErrorContext *context,
             signalSemaphore = &semaphore.get().get();
         }
         ANGLE_TRY(submitCommands(context, protectionType, srcContextPriority, signalSemaphore,
-                                 nullptr, {}, queueSerial));
+                                 nullptr, {}, queueSerial, presentID));
         mSubmittedResourceUse.setQueueSerial(queueSerial);
     }
 
@@ -7295,7 +7374,7 @@ angle::Result Renderer::submitPriorityDependency(vk::ErrorContext *context,
     QueueSerial queueSerial(index, generateQueueSerial(index));
     semaphore.get().setQueueSerial(queueSerial);
     ANGLE_TRY(queueSubmitWaitSemaphore(context, dstContextPriority, semaphore.get().get(),
-                                       VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
+                                       VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial, presentID));
 
     return angle::Result::Continue;
 }
