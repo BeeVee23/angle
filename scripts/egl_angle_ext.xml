@@ -8,6 +8,11 @@
     egl_angle_ext.xml
         Includes data used to auto-generate ANGLE classes.
     </comment>
+    <!-- SECTION: EGL type definitions. -->
+    <types>
+        <type>typedef khronos_uint32_t <name>EGLLowLatencyCapsANGLE</name>;</type>
+        <type>typedef khronos_uint32_t <name>EGLLowLatencyMicrosecondsANGLE</name>;</type>
+    </types>
 
     <!-- SECTION: EGL command definitions. -->
     <commands namespace="EGL">
@@ -149,6 +154,41 @@
         <command>
             <proto>void <name>eglSetValidationEnabledANGLE</name></proto>
             <param><ptype>EGLBoolean</ptype> <name>validationState</name></param>
+        </command>
+        <command>
+            <proto>EGLBoolean <name>eglQueryLowLatencyCapsANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+            <param><ptype>EGLLowLatencyCapsANGLE *</ptype> <name>caps_out</name></param>
+        </command>
+        <command>
+            <proto>EGLBoolean <name>eglLowLatencySetModeANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+            <param><ptype>EGLint</ptype> <name>mode</name></param>
+        </command>
+        <command>
+            <proto>EGLBoolean <name>eglLowLatencySetPerfHintANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+            <param><ptype>EGLint</ptype> <name>perfMode</name></param>
+        </command>
+        <command>
+            <proto>EGLBoolean <name>eglLowLatencySetMinPresentIntervalANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+            <param><ptype>EGLLowLatencyMicrosecondsANGLE</ptype> <name>minIntervalUS</name></param>
+        </command>
+        <command>
+            <proto>EGLBoolean <name>eglLowLatencySleepANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+        </command>
+        <command>
+            <proto>EGLBoolean <name>eglLowLatencyMarkerANGLE</name></proto>
+            <param><ptype>EGLDisplay</ptype> <name>dpy</name></param>
+            <param><ptype>EGLSurface</ptype> <name>surface</name></param>
+            <param><ptype>EGLint</ptype> <name>marker</name></param>
         </command>
     </commands>
     <!-- SECTION: ANGLE extension interface definitions -->
@@ -535,6 +575,32 @@
                 <enum name="EGL_SYNC_METAL_COMMANDS_SCHEDULED_ANGLE"/>
             </require>
         </extension>
+        <extension name="EGL_ANGLE_low_latency" supported="egl">
+            <require>
+                <enum name="EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_DISABLED_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_ENABLED_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE"/>
+                <enum name="EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE"/>
+                <command name="eglQueryLowLatencyCapsANGLE"/>
+                <command name="eglLowLatencySetModeANGLE"/>
+                <command name="eglLowLatencySetPerfHintANGLE"/>
+                <command name="eglLowLatencySetMinPresentIntervalANGLE"/>
+                <command name="eglLowLatencySleepANGLE"/>
+                <command name="eglLowLatencyMarkerANGLE"/>
+            </require>
+        </extension>
     </extensions>
 
     <!-- SECTION: EGL enumerant (token) definitions. -->
@@ -676,5 +742,23 @@
         <enum value="0x0002" name="EGL_HIGH_POWER_ANGLE"/>
         <enum value="0x0001" name="EGL_SURFACE_ORIENTATION_INVERT_X_ANGLE"/>
         <enum value="0x0002" name="EGL_SURFACE_ORIENTATION_INVERT_Y_ANGLE"/>
+        <enum value="0x0000" name="EGL_LOW_LATENCY_DISABLED_ANGLE"/>
+        <enum value="0x0001" name="EGL_LOW_LATENCY_ENABLED_ANGLE"/>
+        <enum value="0x0000" name="EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE"/>
+        <enum value="0x0001" name="EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE"/>
+        <enum value="0x0000" name="EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE"/>
+        <enum value="0x0001" name="EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE"/>
+        <enum value="0x0002" name="EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE"/>
+        <enum value="0x0003" name="EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE"/>
+        <enum value="0x0004" name="EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE"/>
+        <enum value="0x0005" name="EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE"/>
+        <enum value="0x0006" name="EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE"/>
+        <enum value="0x0007" name="EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE"/>
+        <enum value="0x0008" name="EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE"/>
+        <enum value="0x0009" name="EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE"/>
+    </enums>
+    <enums namespace="EGLLowLatencyCapsMask" type="bitmask" comment="EGL_ANGLE_low_latency capabilities bits">
+        <enum value="0x00000001" name="EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE"/>
+        <enum value="0x00000002" name="EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE"/>
     </enums>
 </registry>
