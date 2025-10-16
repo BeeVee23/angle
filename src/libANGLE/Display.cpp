@@ -2279,6 +2279,12 @@ void Display::initDisplayExtensions()
     // EGL_ANGLE_memory_usage_report is implemented on front end.
     mDisplayExtensions.memoryUsageReportANGLE = true;
 
+#if defined(ANGLE_PLATFORM_WINDOWS)
+    // Default enabled on Windows because PresentMon latency markers are usable
+    // even without any backend support for pacing.
+    mDisplayExtensions.lowLatencyANGLE = true;
+#endif
+
     mDisplayExtensionString = GenerateExtensionsString(mDisplayExtensions);
 }
 
