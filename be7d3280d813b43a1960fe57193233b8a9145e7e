@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafcd767_f9711de5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-16T19:08:02Z",
+      "side": 1,
+      "message": "Thanks!\nA couple more questions about the acls that disappeared.",
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada3b22c_1ac85950",
@@ -43,6 +60,52 @@
         "startChar": 0,
         "endLine": 202,
         "endChar": 20
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8a05ee_1ab3eb42",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-16T19:08:02Z",
+      "side": 1,
+      "message": "Looks like some of these weren\u0027t converted to bindings and now some of them are missing from the generated files.\n`luci-logdog-angle-writers` seems to still work, though.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6501b406_95dc34ed",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-16T19:08:02Z",
+      "side": 1,
+      "message": "It looks like these configs don\u0027t produce any output now.\nI think they need to change from `acls` to `bindings` to work?",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 1
       },
       "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
