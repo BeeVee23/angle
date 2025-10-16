@@ -33,6 +33,24 @@
       "message": "LGTM -- I see that framebuffer fetch isn\u0027t always supported anymore.\n\nQuestion for @syoussefi@chromium.org though: in our testing on Xclpise GPUs, the subpassLoad seems to be plenty fast. Is there a reason the FB fetch in ANGLE is slow? Is it doing something obvious like breaking a render pass for FB fetch barriers?",
       "revId": "6a19b30cca10c1ec3b774273d0d79eb60b20f416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fe3833_567f728f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T19:17:35Z",
+      "side": 1,
+      "message": "subpassLoad should be fine. Samsung observed that some apps have lots of programs that look like use input attachments but don\u0027t actually read from them (like all the outputs are `inout` because why not!). ANGLE thinks they need a barrier and inserts one between every draw and kills performance. So we disabled coherent FF on Samsung to stop hurting these apps. All other mobile vendors have coherent FF, and non-mobile vendors are not that sensitive (and also don\u0027t run mobile apps that assume FF). Samsung ends up as the only special case.\n\nOne day we may be able to optimize that.",
+      "parentUuid": "cb572da8_c818b286",
+      "revId": "6a19b30cca10c1ec3b774273d0d79eb60b20f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
