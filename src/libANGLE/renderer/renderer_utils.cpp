@@ -1275,32 +1275,24 @@ void ReadFromBufferWithLayout(int componentCount,
     const int elementSize = sizeof(T) * componentCount;
     const uint8_t *source  = uniformData->data() + layoutInfo.offset;
     const uint8_t *readPtr = source + arrayIndex * layoutInfo.arrayStride;
-    // If the data read back is GLfloat, it is possible we need to transform the GLshort stored in
-    // memory to GLfloat, so handle GLfloat case separately.
+    // Special case when the expected data read back is GLfloat, it is possible  we need to
+    // transform the data in memory from GLshort to GLfloat.
     if constexpr (std::is_same<T, GLfloat>::value)
     {
         if (isFloat16)
         {
-            // If we are expected to read back 4 GLfloat, we will first get back 8 GLshort,
-            // We transform the first 4 GLshort.
-            // The rest 4 GLshort is garbage value we don't care.
-            std::vector<GLshort> transformedValues(componentCount * 2, 0);
-            memcpy(transformedValues.data(), readPtr, elementSize);
+            const GLshort *transformedValues = reinterpret_cast<const GLshort *>(readPtr);
             for (size_t index = 0; index < static_cast<size_t>(componentCount); ++index)
             {
                 *dst = gl::float16ToFloat32(transformedValues[index]);
                 ++dst;
             }
-        }
-        else
-        {
-            memcpy(dst, readPtr, elementSize);
+            // skip the generic case below
+            return;
         }
     }
-    else
-    {
-        memcpy(dst, readPtr, elementSize);
-    }
+    // Generic case where no data transform is needed
+    memcpy(dst, readPtr, elementSize);
 }
 
 template <typename T>
@@ -1357,6 +1349,7 @@ void SetUniform(const gl::ProgramExecutable *executable,
                 DefaultUniformBlockMap *defaultUniformBlocks,
                 gl::ShaderBitSet *defaultUniformBlocksDirty)
 {
+
     const gl::VariableLocation &locationInfo = executable->getUniformLocations()[location];
     const gl::LinkedUniform &linkedUniform   = executable->getUniforms()[locationInfo.index];
 
@@ -1410,6 +1403,28 @@ void SetUniform(const gl::ProgramExecutable *executable,
                                uniformBlock.uniformData.data() + uniformBlock.uniformData.size());
                         // Transform each original GLfloat data to GLshort
                         GLshort *dstGLShortPtr = reinterpret_cast<GLshort *>(writePtr);
+                        // if (componentCount == 1)
+                        // {
+                        //     dstGLShortPtr[0] = gl::float32ToFloat16(readPtr[0]);
+                        // }
+                        // if (componentCount == 2)
+                        // {
+                        //     dstGLShortPtr[0] = gl::float32ToFloat16(readPtr[0]);
+                        //     dstGLShortPtr[1] = gl::float32ToFloat16(readPtr[1]);
+                        // }
+                        // if (componentCount == 3)
+                        // {
+                        //     dstGLShortPtr[0] = gl::float32ToFloat16(readPtr[0]);
+                        //     dstGLShortPtr[1] = gl::float32ToFloat16(readPtr[1]);
+                        //     dstGLShortPtr[2] = gl::float32ToFloat16(readPtr[2]);
+                        // }
+                        // if (componentCount == 4)
+                        // {
+                        //     dstGLShortPtr[0] = gl::float32ToFloat16(readPtr[0]);
+                        //     dstGLShortPtr[1] = gl::float32ToFloat16(readPtr[1]);
+                        //     dstGLShortPtr[2] = gl::float32ToFloat16(readPtr[2]);
+                        //     dstGLShortPtr[3] = gl::float32ToFloat16(readPtr[3]);
+                        // }
                         for (int componentIndex = 0; componentIndex < componentCount;
                              ++componentIndex)
                         {
