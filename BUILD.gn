@@ -533,7 +533,10 @@ template("angle_common_lib") {
       ":debug_annotations_config",
     ]
 
-    deps = [ ":xxhash" ]
+    deps = [
+      ":xxhash",
+      "$angle_root/src/third_party/presentmon",
+    ]
 
     public_deps = [
       ":angle_abseil",
