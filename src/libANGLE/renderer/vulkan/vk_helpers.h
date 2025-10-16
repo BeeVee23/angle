@@ -4089,6 +4089,14 @@ enum class PresentMode
 
 VkPresentModeKHR ConvertPresentModeToVkPresentMode(PresentMode presentMode);
 PresentMode ConvertVkPresentModeToPresentMode(VkPresentModeKHR vkPresentMode);
+
+std::optional<VkLatencyMarkerNV> ConvertLatencyMarkerToVkLatencyMarkerNV(
+    egl::LatencyMarker latencyMarker);
+std::optional<VkAntiLagStageAMD> ConvertLatencyMarkerToVkAntiLagStageAMD(
+    egl::LatencyMarker latencyMarker);
+
+VkAntiLagModeAMD ConvertLatencyModesToVkAntiLagModeAMD(egl::LowLatencyMode lowLatencyMode);
+uint32_t MicrosecondIntervalToLatencyFPSLimit(uint64_t microsecondInterval);
 }  // namespace vk
 }  // namespace rx
 
