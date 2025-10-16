@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42541a5e_7dd53772",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-16T17:41:31Z",
+      "side": 1,
+      "message": "The two branch produces the similar results:\n\n```\nmemcpy each 2 byte GLshort: 8.7349 ms\nmemcpy a few GLshort tegether: 8.7323 ms\n```",
+      "parentUuid": "bd104251_e9f2a97a",
+      "revId": "92d478029e51a2c87058afa90955d96def59a790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "173c244d_2ee68f6f",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-16T17:10:20Z",
       "side": 1,
       "message": "You can get rid of extra data copy here by store directly into `writePtr` within the for loop, get rid of temporary stack variable `transformedVBuffer`. And you can also merge `componentCount \u003c\u003d 4` and `else` part together                         .\n```\n\nGLshort *dstShortPtr \u003d reinterpret_cast\u003cGLshort *\u003e(writePtr);\n                        for (int componentIndex \u003d 0; componentIndex \u003c componentCount; ++componentIndex)\n                        {\n                            dstShortPtr[componentIndex] \u003d gl::float32ToFloat16(readPtr[componentIndex]);\n                        }\n```",
+      "range": {
+        "startLine": 1410,
+        "startChar": 24,
+        "endLine": 1437,
+        "endChar": 25
+      },
+      "revId": "92d478029e51a2c87058afa90955d96def59a790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17782473_84b5301e",
+        "filename": "src/libANGLE/renderer/renderer_utils.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-16T17:41:31Z",
+      "side": 1,
+      "message": "Thank you. I applied the change you suggested, and the driver_overhead_2 trace wall_time becomes 8.6996 ms.",
+      "parentUuid": "173c244d_2ee68f6f",
       "range": {
         "startLine": 1410,
         "startChar": 24,
