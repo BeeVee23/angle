@@ -200,6 +200,8 @@ void Surface::postSwap(const gl::Context *context, const rx::SurfaceSwapFeedback
     mBufferAgeQueriedSinceLastSwap = false;
 
     mIsDamageRegionSet = false;
+
+    mImplementation->incrementPresentID();
 }
 
 Error Surface::initialize(const Display *display)
@@ -941,6 +943,50 @@ WindowSurface::WindowSurface(rx::EGLImplFactory *implFactory,
 void Surface::setDamageRegion(const EGLint *rects, EGLint n_rects)
 {
     mIsDamageRegionSet = true;
+}
+
+Error Surface::queryLowLatencyCaps(const egl::Display *display, EGLLowLatencyCapsANGLE *capsOut)
+{
+    if (capsOut)
+    {
+        *capsOut = mImplementation->queryLowLatencyCaps(display);
+    }
+    return NoError();
+}
+
+Error Surface::lowLatencySetMode(const egl::Display *display, egl::LowLatencyMode mode)
+{
+    mImplementation->lowLatencySetMode(display, mode);
+    return NoError();
+}
+
+Error Surface::lowLatencySetPerfHint(const egl::Display *display, egl::LatencyPerfHint hint)
+{
+    mImplementation->lowLatencySetPerfHint(display, hint);
+    return NoError();
+}
+
+Error Surface::lowLatencySetMinPresentInterval(const egl::Display *display,
+                                               EGLLowLatencyMicrosecondsANGLE minIntervalUS)
+{
+    if (minIntervalUS != 0)
+    {
+        minIntervalUS = std::min(std::max(minIntervalUS, 1000U), 1000000U);
+    }
+    mImplementation->lowLatencySetMinPresentInterval(display, minIntervalUS);
+    return NoError();
+}
+
+Error Surface::lowLatencySleep(const egl::Display *display)
+{
+    mImplementation->lowLatencySleep(display);
+    return NoError();
+}
+
+Error Surface::lowLatencyMarker(const egl::Display *display, egl::LatencyMarker marker)
+{
+    mImplementation->lowLatencyMarker(display, marker);
+    return NoError();
 }
 
 WindowSurface::~WindowSurface() {}

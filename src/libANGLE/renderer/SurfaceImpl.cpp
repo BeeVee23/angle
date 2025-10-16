@@ -11,7 +11,7 @@
 namespace rx
 {
 
-SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state) : mState(state) {}
+SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state) : mState(state), mPresentID(1) {}
 
 SurfaceImpl::~SurfaceImpl() {}
 
@@ -207,6 +207,26 @@ egl::Error SurfaceImpl::getCompressionRate(const egl::Display *display,
 bool SurfaceImpl::supportsSingleRenderBuffer() const
 {
     return false;
+}
+
+EGLLowLatencyCapsANGLE SurfaceImpl::queryLowLatencyCaps(const egl::Display *display)
+{
+    // No capabilities beyond latency markers.
+    return 0;
+}
+
+void SurfaceImpl::lowLatencySetMode(const egl::Display *display, egl::LowLatencyMode mode) {}
+
+void SurfaceImpl::lowLatencySetPerfHint(const egl::Display *display, egl::LatencyPerfHint mode) {}
+
+void SurfaceImpl::lowLatencySetMinPresentInterval(const egl::Display *display,
+                                                  EGLLowLatencyMicrosecondsANGLE minIntervalUs)
+{}
+
+void SurfaceImpl::lowLatencySleep(const egl::Display *display) {}
+
+void SurfaceImpl::lowLatencyMarker(const egl::Display *display, egl::LatencyMarker marker)
+{
 }
 
 }  // namespace rx
