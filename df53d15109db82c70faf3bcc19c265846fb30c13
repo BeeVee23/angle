@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deaa38d3_9ec42cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-10-16T15:27:16Z",
+      "side": 1,
+      "message": "The bug was approved to merge this CL to M138. PTAL.",
+      "revId": "df53d15109db82c70faf3bcc19c265846fb30c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
