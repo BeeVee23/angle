@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bf1ae9_00b86e3f",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Have modified it, many thanks!",
+      "parentUuid": "6641ffce_1ae01a64",
+      "range": {
+        "startLine": 3519,
+        "startChar": 19,
+        "endLine": 3519,
+        "endChar": 49
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "090fdb0f_3c82d941",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-15T18:42:53Z",
       "side": 1,
       "message": "nit: `//`? (Also for the rest below in the test)",
+      "range": {
+        "startLine": 3521,
+        "startChar": 30,
+        "endLine": 3521,
+        "endChar": 32
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85246b1f_0cdc0c51",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3521,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "090fdb0f_3c82d941",
       "range": {
         "startLine": 3521,
         "startChar": 30,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b72802_09a68735",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3525,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d3c156_ee3914bf",
+      "range": {
+        "startLine": 3524,
+        "startChar": 0,
+        "endLine": 3525,
+        "endChar": 78
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb97f15c_66adab9b",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-10-15T18:42:53Z",
       "side": 1,
       "message": "nit: `attachmentCombinations`?",
+      "range": {
+        "startLine": 3528,
+        "startChar": 35,
+        "endLine": 3528,
+        "endChar": 58
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0950cc1b_8e422b5e",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3528,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb97f15c_66adab9b",
       "range": {
         "startLine": 3528,
         "startChar": 35,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f933fb8_b4ecfcde",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a101ce44_3c0e7b0b",
+      "range": {
+        "startLine": 3540,
+        "startChar": 63,
+        "endLine": 3540,
+        "endChar": 98
+      },
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b59fb346_610a4637",
@@ -150,6 +270,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73be070_cdbfb932",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3682,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59fb346_610a4637",
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c5c1128_288026ad",
@@ -163,6 +301,24 @@
       "writtenOn": "2025-10-15T18:42:53Z",
       "side": 1,
       "message": "`// Uses renderbuffer.`?",
+      "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e617c97_ddf7b142",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3689,
+      "author": {
+        "id": 3698205
+      },
+      "writtenOn": "2025-10-16T06:12:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c5c1128_288026ad",
       "revId": "4f672facc5e31215ecbb7662a3e2f651a93dcbd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
