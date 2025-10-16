@@ -427,6 +427,39 @@ ANGLE_INLINE ScopedContextMutexLock GetContextLock_QueryDisplayAttribANGLE(Threa
     return {};
 }
 
+// EGL_ANGLE_low_latency
+
+ANGLE_INLINE ScopedContextMutexLock GetContextLock_QueryLowLatencyCapsANGLE(Thread *thread,
+                                                                            egl::Display *dpyPacked)
+{
+    return {};
+}
+ANGLE_INLINE ScopedContextMutexLock GetContextLock_LowLatencySetModeANGLE(Thread *thread,
+                                                                          egl::Display *dpyPacked)
+{
+    return {};
+}
+ANGLE_INLINE ScopedContextMutexLock
+GetContextLock_LowLatencySetPerfHintANGLE(Thread *thread, egl::Display *dpyPacked)
+{
+    return {};
+}
+ANGLE_INLINE ScopedContextMutexLock
+GetContextLock_LowLatencySetMinPresentIntervalANGLE(Thread *thread, egl::Display *dpyPacked)
+{
+    return {};
+}
+ANGLE_INLINE ScopedContextMutexLock GetContextLock_LowLatencySleepANGLE(Thread *thread,
+                                                                        egl::Display *dpyPacked)
+{
+    return {};
+}
+ANGLE_INLINE ScopedContextMutexLock GetContextLock_LowLatencyMarkerANGLE(Thread *thread,
+                                                                         egl::Display *dpyPacked)
+{
+    return {};
+}
+
 // EGL_ANGLE_metal_shared_event_sync
 ANGLE_INLINE ScopedContextMutexLock
 GetContextLock_CopyMetalSharedEventANGLE(Thread *thread, egl::Display *dpyPacked)

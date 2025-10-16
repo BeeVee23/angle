@@ -1,0 +1,337 @@
+Name
+
+    ANGLE_low_latency
+
+Name Strings
+
+    EGL_ANGLE_low_latency
+
+Contact
+
+    Steven Noonan (steven 'at' uplinklabs.net)
+
+Status
+
+    Draft
+
+Version
+
+    Version 2, 2025-10-25
+
+Number
+
+    EGL Extension #??
+
+Dependencies
+
+    Written against the EGL 1.5 Specification.
+    This extension is surface-scoped and requires no other EGL extensions.
+
+Overview
+
+    This extension provides a unified, surface-scoped interface to configure
+    driver-assisted low-latency frame pacing and to emit portable latency markers
+    for telemetry.  It defines:
+
+        - A mode toggle to enable or disable low-latency pacing on a window surface.
+        - A neutral performance/power preference hint.
+        - A minimum present-interval hint in microseconds.
+        - An explicit sleep function that serves as the single pacing anchor.
+        - A set of latency markers covering common frame stages, always accepted
+          when this extension is advertised, even if pacing is unsupported or
+          disabled.
+
+IP Status
+
+    No known intellectual property claims.
+
+Issues
+
+    None known.
+
+New Types
+
+    typedef khronos_uint32_t EGLLowLatencyCapsANGLE;
+
+New Tokens
+
+    Capability bitfield (returned by eglQueryLowLatencyCapsANGLE)
+        #define EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE      0x00000001
+        #define EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE   0x00000002
+        /* 0x00000004 … reserved for future use */
+
+    Low latency mode
+        #define EGL_LOW_LATENCY_DISABLED_ANGLE            0
+        #define EGL_LOW_LATENCY_ENABLED_ANGLE             1
+
+    Performance hint
+        #define EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE        0
+        #define EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE    1
+
+    Latency markers
+        #define EGL_LOW_LATENCY_MARK_INPUT_START_ANGLE          0
+        #define EGL_LOW_LATENCY_MARK_INPUT_END_ANGLE            1
+        #define EGL_LOW_LATENCY_MARK_SIMULATION_START_ANGLE     2
+        #define EGL_LOW_LATENCY_MARK_SIMULATION_END_ANGLE       3
+        #define EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_START_ANGLE  4
+        #define EGL_LOW_LATENCY_MARK_RENDER_SUBMIT_END_ANGLE    5
+        /* Instrumentation-only; never affects pacing: */
+        #define EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE          6
+        #define EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE            7
+        /* Application present boundary: */
+        #define EGL_LOW_LATENCY_MARK_PRESENT_START_ANGLE        8
+        #define EGL_LOW_LATENCY_MARK_PRESENT_END_ANGLE          9
+
+    New queryable surface attributes
+        #define EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MIN_ANGLE  0x34F3
+        #define EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MAX_ANGLE  0x34F4
+
+    Sentinel value
+        #define EGL_LOW_LATENCY_PRESENT_INTERVAL_UNSET_ANGLE       0
+
+New Procedures and Functions
+
+    EGLBoolean eglQueryLowLatencyCapsANGLE(
+                    EGLDisplay dpy,
+                    EGLSurface surface,
+                    EGLLowLatencyCapsANGLE *caps_out);
+
+    EGLBoolean eglLowLatencySetModeANGLE(
+                    EGLDisplay dpy,
+                    EGLSurface surface,
+                    EGLint mode /* EGL_LOW_LATENCY_DISABLED_ANGLE or EGL_LOW_LATENCY_ENABLED_ANGLE */);
+
+    EGLBoolean eglLowLatencySetPerfHintANGLE(
+                    EGLDisplay dpy,
+                    EGLSurface surface,
+                    EGLint perfHint /* EGL_LOW_LATENCY_PERF_*_ANGLE */);
+
+    EGLBoolean eglLowLatencySetMinPresentIntervalANGLE(
+                    EGLDisplay dpy,
+                    EGLSurface surface,
+                    EGLint minIntervalUS);
+
+    EGLBoolean eglLowLatencySleepANGLE(
+                    EGLDisplay dpy,
+                    EGLSurface surface);
+
+    EGLBoolean eglLowLatencyMarkerANGLE(
+                    EGLDisplay dpy,
+                    EGLSurface surface,
+                    EGLint marker /* EGL_LOW_LATENCY_MARK_*_ANGLE */);
+
+Additions to the EGL 1.5 Specification
+
+    1. Surface Scope and Currentness
+
+        All procedures in this extension operate on the pair (EGLDisplay dpy,
+        EGLSurface surface).  Unless otherwise stated, surface MUST be a valid
+        window surface that is current to the calling thread via its bound
+        context. If not, the function fails with EGL_BAD_MATCH.
+
+        These entry points do not operate on pbuffer or pixmap surfaces.
+
+    2. Capability Query
+
+        eglQueryLowLatencyCapsANGLE returns EGL_TRUE on success and writes to
+        *caps_out a bitfield containing zero or more of the following
+        capability bits:
+
+            EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE Backend supports
+            driver-assisted frame pacing for this surface.
+
+            EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE Performance hint may
+            influence GPU power or performance state.
+
+        If caps_out is NULL, the function generates EGL_BAD_PARAMETER.
+        If dpy is not an initialized EGLDisplay, the function generates
+        EGL_BAD_DISPLAY.
+
+        Markers are always accepted when this extension is present; there is no
+        separate "markers capability" bit.
+
+    3. Enabling or Disabling Low Latency
+
+        eglLowLatencySetModeANGLE toggles pacing for the specified surface.
+
+            - If mode == EGL_LOW_LATENCY_ENABLED_ANGLE and
+              EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE is not set, the call fails
+              with EGL_BAD_MATCH.
+
+            - If mode == EGL_LOW_LATENCY_DISABLED_ANGLE, the call always
+              succeeds.
+
+        The implementation may need to reconfigure internal presentation
+        objects. Any configuration change takes effect at the next
+        eglSwapBuffers(surface).
+
+    4. Present Mode Interaction
+
+        Implementations MUST honor eglSwapInterval semantics.  When low latency
+        is enabled:
+
+            - On backends exposing optimized present modes (e.g. through API
+              surface capabilities), the implementation SHOULD choose an
+              optimized mode that satisfies the active swap interval contract
+              (e.g. immediate for n==0, mailbox for n==1 if available,
+              otherwise FIFO).
+
+            - On other backends, present mode selection is unchanged beyond
+              enabling pacing.
+
+    5. Performance Hint
+
+        eglLowLatencySetPerfHintANGLE sets a neutral power/performance
+        preference.
+
+            - Requires EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE; otherwise
+              EGL_BAD_MATCH.
+            - If perfHint is not one of EGL_LOW_LATENCY_PERF_DEFAULT_ANGLE or
+              EGL_LOW_LATENCY_PERF_PREFER_HIGH_ANGLE, EGL_BAD_PARAMETER is
+              generated.
+
+        This hint may increase power consumption to reduce latency variance,
+        but no particular behavior is guaranteed.  The hint may be set or
+        changed while pacing is disabled; its effect becomes active the next
+        time pacing is enabled.
+
+    6. Minimum Present Interval (microseconds)
+
+        eglLowLatencySetMinPresentIntervalANGLE sets the minimum time between
+        frame presents for surface, expressed in microseconds.
+
+            - Requires EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE; otherwise
+              EGL_BAD_MATCH.
+            - If minIntervalUS == EGL_LOW_LATENCY_PRESENT_INTERVAL_UNSET_ANGLE
+              (0), the interval is unset and the implementation decides
+              appropriate timing.
+            - For minIntervalUS > 0, implementations MUST accept the value if
+              it lies within the range reported by eglQuerySurface for the
+              attributes:
+                  EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MIN_ANGLE
+                  ≤ minIntervalUS
+                  ≤ EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MAX_ANGLE.
+              If outside this range, EGL_BAD_PARAMETER is generated.
+
+        The supported range is static for the lifetime of the surface and may
+        be queried via:
+
+            EGLBoolean eglQuerySurface(dpy, surface,
+                                       EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MIN_ANGLE, EGLint *value);
+            EGLBoolean eglQuerySurface(dpy, surface,
+                                       EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MAX_ANGLE, EGLint *value);
+
+        If the attributes are queried on a surface that lacks pacing
+        capability, eglQuerySurface returns EGL_FALSE and generates
+        EGL_BAD_ATTRIBUTE.
+
+        The effective interval change takes effect at the next
+        eglSwapBuffers(surface).
+
+    7. Explicit Sleep (Pacing Anchor)
+
+        eglLowLatencySleepANGLE blocks the calling thread until the recommended
+        time to proceed with low-latency presentation for surface.
+
+            - Requires EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE; otherwise
+              EGL_BAD_MATCH.
+            - Valid even if pacing is currently disabled; in such cases,
+              behavior is implementation-defined.
+            - Must be called on the thread where surface is current.
+            - If called multiple times between consecutive eglSwapBuffers
+              calls, behavior is implementation-defined; applications SHOULD
+              call once per frame.
+
+    8. Latency Markers
+
+        eglLowLatencyMarkerANGLE records a timestamped latency marker for the
+        given stage.
+
+            - The function always succeeds for any recognized marker when
+              surface is current, regardless of pacing support or enabled
+              state.
+            - If the marker type is not recognized, EGL_BAD_PARAMETER is
+              generated.
+            - EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE and
+              EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE are instrumentation-only and
+              never affect pacing.
+            - Applications SHOULD use start/end marker pairs consistently;
+              issuing markers out of order or omitting pairs yields undefined
+              behavior.
+
+Errors
+
+    Unless otherwise specified:
+
+        EGL_BAD_DISPLAY is generated if dpy is not an initialized display.
+        EGL_BAD_SURFACE is generated if surface is not a valid window surface.
+
+
+    EGL_BAD_PARAMETER is generated if:
+        - any required non-NULL output pointer is NULL.
+        - an unspecified latency mode, performance hint, or marker enumeration
+          value is used.
+
+    EGL_BAD_MATCH is generated if:
+        - surface is not a valid window surface.
+        - surface is not current to the calling thread.
+        - eglLowLatencySetModeANGLE(dpy, surface,
+          EGL_LOW_LATENCY_ENABLED_ANGLE) is called when
+          EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE is not set.
+        - eglLowLatencySetPerfHintANGLE is called when
+          EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE is not set.
+        - eglLowLatencySetMinPresentIntervalANGLE, or eglLowLatencySleepANGLE
+          is called when EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE is not set.
+
+New Implementation-Dependent State
+
+    None.
+
+Interactions and Mappings (Non-Normative)
+
+    Vulkan / NVIDIA VK_NV_low_latency2
+
+        eglLowLatencySetModeANGLE(ENABLED)
+            enables NV low latency for the swapchain/queue.
+        Present-mode selection considers
+            VkLatencySurfaceCapabilitiesNV::presentModes while honoring
+            eglSwapInterval.
+        eglLowLatencySetPerfHintANGLE maps to
+            VkLatencySleepModeInfoNV::lowLatencyBoost.
+        eglLowLatencySetMinPresentIntervalANGLE maps to
+            VkLatencySleepModeInfoNV::minimumIntervalUs.
+        eglLowLatencySleepANGLE maps to vkLatencySleepNV.
+        eglLowLatencyMarkerANGLE maps to vkSetLatencyMarkerNV.
+
+    Vulkan / AMD VK_AMD_anti_lag
+
+        eglLowLatencySetModeANGLE(ENABLED) enables Anti-Lag for the
+            swapchain/queue (implementation-specific).
+        eglLowLatencySetPerfHintANGLE is a no-op (success).
+        eglLowLatencySetMinPresentIntervalANGLE derives
+            maxFPS = floor(1e6 / clamped(minIntervalUS)) and passes this value
+            via Anti-Lag control structures (subject to vendor limits).
+        eglLowLatencySleepANGLE issues vkAntiLagUpdateAMD(stage = INPUT, …).
+        eglLowLatencyMarkerANGLE:
+            PRESENT_START issues vkAntiLagUpdateAMD(stage = PRESENT, …);
+            all other markers are no-ops (success).
+
+Telemetry Without Pacing
+
+    If EGL_ANGLE_low_latency is present but
+    EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE is not set, implementations may still
+    forward markers to platform telemetry systems such as ETW, PresentMon, or
+    Perfetto to enable measurement in "telemetry-only" mode.  The specific
+    telemetry behavior is implementation-defined.
+
+Revision History
+
+    Version 2, 2025-10-25 (Steven Noonan)
+        - Formalized specification language.
+        - Added explicit min/max query attributes for minimum present interval.
+        - Defined deterministic timing for configuration changes (next eglSwapBuffers).
+        - Clarified valid surface types and error generation.
+
+    Version 1, 2025-10-14 (Steven Noonan)
+        - Initial draft version.
+

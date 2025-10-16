@@ -99,6 +99,14 @@ EXPORTS
     eglQueryDisplayAttribANGLE
     eglQueryStringiANGLE
 
+    ; EGL_ANGLE_low_latency
+    eglLowLatencyMarkerANGLE
+    eglLowLatencySetMinPresentIntervalANGLE
+    eglLowLatencySetModeANGLE
+    eglLowLatencySetPerfHintANGLE
+    eglLowLatencySleepANGLE
+    eglQueryLowLatencyCapsANGLE
+
     ; EGL_ANGLE_metal_shared_event_sync
     eglCopyMetalSharedEventANGLE
 

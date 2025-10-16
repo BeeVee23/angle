@@ -125,6 +125,10 @@ void WriteParamCaptureReplay(std::ostream &os, const CallCapture &call, const Pa
         case ParamType::TEGLLabelKHR:
             WriteParamValueReplay<ParamType::TEGLLabelKHR>(os, call, param.value.EGLLabelKHRVal);
             break;
+        case ParamType::TEGLLowLatencyCapsANGLEPointer:
+            WriteParamValueReplay<ParamType::TEGLLowLatencyCapsANGLEPointer>(
+                os, call, param.value.EGLLowLatencyCapsANGLEPointerVal);
+            break;
         case ParamType::TEGLNativeDisplayType:
             WriteParamValueReplay<ParamType::TEGLNativeDisplayType>(
                 os, call, param.value.EGLNativeDisplayTypeVal);
@@ -947,6 +951,8 @@ const char *ParamTypeToString(ParamType paramType)
             return "EGLImageKHR";
         case ParamType::TEGLLabelKHR:
             return "EGLLabelKHR";
+        case ParamType::TEGLLowLatencyCapsANGLEPointer:
+            return "EGLLowLatencyCapsANGLE *";
         case ParamType::TEGLNativeDisplayType:
             return "EGLNativeDisplayType";
         case ParamType::TEGLNativePixmapType:

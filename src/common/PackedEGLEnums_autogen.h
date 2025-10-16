@@ -69,6 +69,56 @@ ContextPriority FromEGLenum<ContextPriority>(EGLenum from);
 EGLenum ToEGLenum(ContextPriority from);
 std::ostream &operator<<(std::ostream &os, ContextPriority value);
 
+enum class LatencyMarker : uint8_t
+{
+    InputStart        = 0,
+    InputEnd          = 1,
+    SimulationStart   = 2,
+    SimulationEnd     = 3,
+    RenderSubmitStart = 4,
+    RenderSubmitEnd   = 5,
+    SleepStart        = 6,
+    SleepEnd          = 7,
+    PresentStart      = 8,
+    PresentEnd        = 9,
+
+    InvalidEnum = 10,
+    EnumCount   = 10,
+};
+
+template <>
+LatencyMarker FromEGLenum<LatencyMarker>(EGLenum from);
+EGLenum ToEGLenum(LatencyMarker from);
+std::ostream &operator<<(std::ostream &os, LatencyMarker value);
+
+enum class LatencyPerfHint : uint8_t
+{
+    Default    = 0,
+    PreferHigh = 1,
+
+    InvalidEnum = 2,
+    EnumCount   = 2,
+};
+
+template <>
+LatencyPerfHint FromEGLenum<LatencyPerfHint>(EGLenum from);
+EGLenum ToEGLenum(LatencyPerfHint from);
+std::ostream &operator<<(std::ostream &os, LatencyPerfHint value);
+
+enum class LowLatencyMode : uint8_t
+{
+    Disabled = 0,
+    Enabled  = 1,
+
+    InvalidEnum = 2,
+    EnumCount   = 2,
+};
+
+template <>
+LowLatencyMode FromEGLenum<LowLatencyMode>(EGLenum from);
+EGLenum ToEGLenum(LowLatencyMode from);
+std::ostream &operator<<(std::ostream &os, LowLatencyMode value);
+
 enum class MessageType : uint8_t
 {
     Critical = 0,
