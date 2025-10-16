@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e288e8_3053ba72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-10-16T19:33:25Z",
+      "side": 1,
+      "message": "That is a ESSL 3.20 spec typo. Only the extension allows the redeclaration.\n\nSee internal GLSL issue 67.",
+      "revId": "ea109ab855f232947730c1e26d2da36209b92221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
