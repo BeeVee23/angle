@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "745b1b60_742d8d91",
+        "filename": "src/libANGLE/Shader.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-16T19:58:28Z",
+      "side": 1,
+      "message": "It calls ShaderGL::compile which just modifies the options and constructs the ShaderTranslateTaskGL. The translate task goes down [this](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Shader.cpp;l\u003d198;drc\u003dc5fe0d8a9bd7720d7c8738130a24ac7597178c87) path and calls ShaderTranslateTaskGL::Load.\n\nI tried to match the Shader::loadBinaryImpl function here which skips the translator but calls the backend to do the driver-level compile. This function doesn\u0027t do any deserialization though, just creates the stub SharedCompileState.",
+      "parentUuid": "bd4dd3bc_5dda521b",
+      "revId": "529279698c8d6d064448a009c016ccc657a13369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "751c40e7_7bf16824",
         "filename": "src/libANGLE/renderer/gl/ProgramGL.cpp",
         "patchSetId": 4
