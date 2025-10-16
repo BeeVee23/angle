@@ -16,6 +16,24 @@
       "message": "LGTM, thanks for the optimization.\n\nThe following test might already exist, but in case it doesn\u0027t, could you please add a test that calls `glGetProgramBinary` twice back to back? The first one should return `mBinary` that is cached, but the second one would have to recalculate it.\n\nI just want to be sure that we handle reinitializing `mBinary` correctly after it\u0027s freed here. I\u0027m fairly sure everything will work fine (or if it doesn\u0027t, it\u0027s not because of this change), but good to ensure there is testing coverage.",
       "revId": "267548ab1ef31ed927513cd578765c36aec1ac9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be34c270_fe9012de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-10-16T13:52:22Z",
+      "side": 1,
+      "message": "\u003e The following test might already exist\n\nYes it does. I believe you mentioned -\u003e \nhttps://cs.android.com/android/platform/superproject/main/+/main:external/angle/src/tests/gl_tests/ProgramBinaryTest.cpp;drc\u003db16d105fc63a7365d6809d5033cb1b2172d8d311;l\u003d214\n\nI added a new test to see if the rendered quad would match. And then I was going to remove the new test because actually it does almost same thing to `ProgramBinaryTest, SaveAndLoadBinaryTwice`.\n\nRight now I just check your new comment for the new test. Let me update more. Thank you.",
+      "parentUuid": "37997c82_9a8f8107",
+      "revId": "267548ab1ef31ed927513cd578765c36aec1ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
