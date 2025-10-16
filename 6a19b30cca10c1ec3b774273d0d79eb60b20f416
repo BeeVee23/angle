@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83fde0f_95eb8778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T13:59:11Z",
+      "side": 1,
+      "message": "I think the logic is good now, but leaving +1s to the reviewers.\n\n@chris@rive.app if you\u0027d like to follow up, the logic to emulate coherent FF is there in the backend, technically you should be able to use it to for PLS despite ANGLE not exposing the coherent FF extension itself.",
+      "revId": "6a19b30cca10c1ec3b774273d0d79eb60b20f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
