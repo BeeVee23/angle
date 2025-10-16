@@ -1,0 +1,20 @@
+Name: PresentMon ETW provider
+Short Name: presentmon
+URL: https://github.com/GameTechDev/PresentMon
+Revision: 26beab601041ce526afa5cefe1ad10c15d50f506
+Update Mechanism: Manual
+Version: N/A
+License: MIT
+License File: LICENSE.md
+Security Critical: yes
+Shipped: yes
+
+Description:
+This directory contains the Intel-PresentMon ETW provider: a mechanism for
+applications, libraries, and drivers to communicate directly with PresentMon
+while it is running.
+
+Local Modifications:
+- Replaced "ULONG" with uint32_t
+- Added cross-platform stubs for non-Windows platforms
+- clang-format applied on source files

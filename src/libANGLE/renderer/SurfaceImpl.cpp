@@ -7,6 +7,7 @@
 // SurfaceImpl.cpp: Implementation of Surface stub method class
 
 #include "libANGLE/renderer/SurfaceImpl.h"
+#include "common/LatencyMarkers.h"
 
 namespace rx
 {
@@ -14,9 +15,17 @@ namespace rx
 constexpr int32_t kDefaultLowLatencyIntervalMinUs = 1'000;      // 1ms / 1,000fps
 constexpr int32_t kDefaultLowLatencyIntervalMaxUs = 1'000'000;  // 1000ms / 1fps
 
-SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state) : mState(state), mPresentID(1) {}
+SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state)
+    : mState(state), mLatencyMarkerProvider(nullptr), mPresentID(1)
+{
+    mLatencyMarkerProvider = new angle::LatencyMarkerProvider();
+}
 
-SurfaceImpl::~SurfaceImpl() {}
+SurfaceImpl::~SurfaceImpl()
+{
+    delete mLatencyMarkerProvider;
+    mLatencyMarkerProvider = nullptr;
+}
 
 egl::Error SurfaceImpl::makeCurrent(const gl::Context *context)
 {
@@ -238,6 +247,9 @@ void SurfaceImpl::lowLatencySetMinPresentInterval(const egl::Display *display,
 
 void SurfaceImpl::lowLatencySleep(const egl::Display *display) {}
 
-void SurfaceImpl::lowLatencyMarker(const egl::Display *display, egl::LatencyMarker marker) {}
+void SurfaceImpl::lowLatencyMarker(const egl::Display *display, egl::LatencyMarker marker)
+{
+    mLatencyMarkerProvider->latencyMark(angle::LatencyMarkerFromEGL(marker), getPresentID());
+}
 
 }  // namespace rx

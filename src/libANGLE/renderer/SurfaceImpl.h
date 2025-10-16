@@ -20,6 +20,7 @@
 namespace angle
 {
 struct Format;
+class LatencyMarkerProvider;
 }
 
 namespace gl
@@ -150,6 +151,7 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
 
   protected:
     const egl::SurfaceState &mState;
+    angle::LatencyMarkerProvider *mLatencyMarkerProvider;
     uint64_t mPresentID;
 };
 

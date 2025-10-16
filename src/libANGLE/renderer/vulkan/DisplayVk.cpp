@@ -623,8 +623,13 @@ void DisplayVk::generateExtensions(egl::DisplayExtensions *outExtensions) const
     outExtensions->contextPriorityRealtimeNV = (getFeatures().supportsGlobalPriority.enabled &&
                                                 getFeatures().supportsGlobalPriorityQuery.enabled);
 
-    outExtensions->lowLatencyANGLE =
-        getFeatures().supportsNVLowLatency2.enabled || getFeatures().supportsAMDAntiLag.enabled;
+    // Note that we may have already enabled this extension if PresentMon is
+    // available (i.e. any Windows build), even if neither of these extensions
+    // are present. We should keep it enabled in that case, since the latency
+    // markers are still usable without the extensions.
+    outExtensions->lowLatencyANGLE = outExtensions->lowLatencyANGLE ||
+                                     getFeatures().supportsNVLowLatency2.enabled ||
+                                     getFeatures().supportsAMDAntiLag.enabled;
 }
 
 void DisplayVk::generateCaps(egl::Caps *outCaps) const
