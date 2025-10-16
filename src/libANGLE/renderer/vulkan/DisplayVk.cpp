@@ -622,6 +622,8 @@ void DisplayVk::generateExtensions(egl::DisplayExtensions *outExtensions) const
 
     outExtensions->contextPriorityRealtimeNV = (getFeatures().supportsGlobalPriority.enabled &&
                                                 getFeatures().supportsGlobalPriorityQuery.enabled);
+
+    outExtensions->lowLatencyANGLE = true;
 }
 
 void DisplayVk::generateCaps(egl::Caps *outCaps) const

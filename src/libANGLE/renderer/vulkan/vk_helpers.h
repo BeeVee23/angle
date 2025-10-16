@@ -23,6 +23,7 @@
 #include "libANGLE/renderer/vulkan/vk_ref_counted_event.h"
 
 #include <functional>
+#include <optional>
 
 namespace gl
 {
@@ -4089,6 +4090,12 @@ enum class PresentMode
 
 VkPresentModeKHR ConvertPresentModeToVkPresentMode(PresentMode presentMode);
 PresentMode ConvertVkPresentModeToPresentMode(VkPresentModeKHR vkPresentMode);
+
+std::optional<VkLatencyMarkerNV> ConvertLatencyMarkerToVkLatencyMarkerNV(
+    egl::LatencyMarker latencyMarker);
+
+VkAntiLagModeAMD ConvertLatencyModesToVkAntiLagModeAMD(egl::LowLatencyMode lowLatencyMode);
+uint32_t MicrosecondIntervalToLatencyFPSLimit(uint64_t microsecondInterval);
 }  // namespace vk
 }  // namespace rx
 
