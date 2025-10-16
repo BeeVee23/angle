@@ -288,6 +288,9 @@
 374790899 NVIDIA OPENGL : GeometryShaderTest.GLLayerIneffectiveWithoutLayeredFramebuffer/* = SKIP
 374790899 NVIDIA GLES : GeometryShaderTest.GLLayerIneffectiveWithoutLayeredFramebuffer/* = SKIP
 42265887 NVIDIA VULKAN : CopyCompressedTextureTestES31.CopyFromUncompressedToCompressed/* = SKIP
+// RobustBufferAccess is not actually robust (will hang).
+435228814 NVIDIA GLES : RobustBufferAccessBehaviorTest.DynamicBufferCrash/* = SKIP
+435228814 NVIDIA OPENGL : RobustBufferAccessBehaviorTest.DynamicBufferCrash/* = SKIP
 
 // Nvidia Vulkan
 42265709 NVIDIA VULKAN : GLSLTest_ES31.TessellationControlShaderMatrixCopyBug/* = SKIP
@@ -307,6 +310,8 @@
 // the test says.  The test also fails on Intel/Vulkan/Windows.
 42264599 INTEL VULKAN : MultiviewRenderPrimitiveTest.LineLoop/* = SKIP
 42264599 INTEL VULKAN : MultiviewRenderPrimitiveTest.LineStrip/* = SKIP
+// RobustBufferAccess is not actually robust (will hang).
+435228814 INTEL VULKAN : RobustBufferAccessBehaviorTest.DynamicBufferCrash/* = SKIP
 // Fails on older mesa in some sequence of test
 42265060 LINUX INTEL VULKAN : TransformFeedbackTest.EndWithDifferentProgram/* = SKIP
 42265438 WIN INTEL VULKAN : BlitFramebufferTestES31.PartialResolve/* = SKIP
