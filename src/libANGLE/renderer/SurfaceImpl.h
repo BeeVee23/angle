@@ -134,8 +134,21 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
 
     virtual bool supportsSingleRenderBuffer() const;
 
+    // EGL_ANGLE_low_latency
+    virtual EGLLowLatencyCapsANGLE queryLowLatencyCaps(const egl::Display *display);
+    virtual void lowLatencySetMode(const egl::Display *display, egl::LowLatencyMode mode);
+    virtual void lowLatencySetPerfHint(const egl::Display *display, egl::LatencyPerfHint mode);
+    virtual void lowLatencySetMinPresentInterval(const egl::Display *display,
+                                                 EGLLowLatencyMicrosecondsANGLE minIntervalUs);
+    virtual void lowLatencySleep(const egl::Display *display);
+    virtual void lowLatencyMarker(const egl::Display *display, egl::LatencyMarker marker);
+
+    uint64_t getPresentID() const { return mPresentID; }
+    void incrementPresentID() { ++mPresentID; }
+
   protected:
     const egl::SurfaceState &mState;
+    uint64_t mPresentID;
 };
 
 }  // namespace rx

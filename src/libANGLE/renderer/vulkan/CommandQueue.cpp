@@ -854,7 +854,8 @@ angle::Result CommandQueue::submitCommands(
     VkSemaphore signalSemaphore,
     SharedExternalFence &&externalFence,
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-    const QueueSerial &submitQueueSerial)
+    const QueueSerial &submitQueueSerial,
+    uint64_t presentID)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
     std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
@@ -883,13 +884,21 @@ angle::Result CommandQueue::submitCommands(
     const bool needsQueueSubmit = batch.getPrimaryCommands().valid() ||
                                   signalSemaphore != VK_NULL_HANDLE || externalFence ||
                                   !waitSemaphores.empty();
-    VkSubmitInfo submitInfo                   = {};
-    VkProtectedSubmitInfo protectedSubmitInfo = {};
+    VkSubmitInfo submitInfo                          = {};
+    VkProtectedSubmitInfo protectedSubmitInfo        = {};
+    VkLatencySubmissionPresentIdNV latencySubmitInfo = {};
 
     if (needsQueueSubmit)
     {
         InitializeSubmitInfo(&submitInfo, batch.getPrimaryCommands(), waitSemaphores,
                              waitSemaphoreStageMasks, signalSemaphore);
+
+        if (context->getFeatures().supportsNVLowLatency2.enabled && presentID != kNoPresentID)
+        {
+            latencySubmitInfo.sType     = VK_STRUCTURE_TYPE_LATENCY_SUBMISSION_PRESENT_ID_NV;
+            latencySubmitInfo.presentID = presentID;
+            vk::AddToPNextChain(&submitInfo, &latencySubmitInfo);
+        }
 
         // No need protected submission if no commands to submit.
         if (protectionType == ProtectionType::Protected && batch.getPrimaryCommands().valid())
@@ -926,7 +935,8 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
                                               VkCommandBuffer commandBufferHandle,
                                               VkSemaphore waitSemaphore,
                                               VkPipelineStageFlags waitSemaphoreStageMask,
-                                              const QueueSerial &submitQueueSerial)
+                                              const QueueSerial &submitQueueSerial,
+                                              uint64_t presentID)
 {
     std::unique_lock<angle::SimpleMutex> lock(mQueueSubmitMutex);
     DeviceScoped<CommandBatch> scopedBatch(context->getDevice());
@@ -961,6 +971,14 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
         submitInfo.waitSemaphoreCount = 1;
         submitInfo.pWaitSemaphores    = &waitSemaphore;
         submitInfo.pWaitDstStageMask  = &waitSemaphoreStageMask;
+    }
+
+    VkLatencySubmissionPresentIdNV latencySubmitInfo = {};
+    if (context->getFeatures().supportsNVLowLatency2.enabled && presentID != kNoPresentID)
+    {
+        latencySubmitInfo.sType     = VK_STRUCTURE_TYPE_LATENCY_SUBMISSION_PRESENT_ID_NV;
+        latencySubmitInfo.presentID = presentID;
+        vk::AddToPNextChain(&submitInfo, &latencySubmitInfo);
     }
 
     ++mPerfCounters.vkQueueSubmitCallsTotal;

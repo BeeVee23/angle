@@ -373,6 +373,16 @@ class WindowSurfaceVk : public SurfaceVk
                                   const gl::Context *context,
                                   EGLint *rate) override;
 
+    EGLLowLatencyCapsANGLE queryLowLatencyCaps(const egl::Display *display) override;
+    void lowLatencySetMode(const egl::Display *display, egl::LowLatencyMode mode) override;
+    void lowLatencySetPerfHint(const egl::Display *display, egl::LatencyPerfHint mode) override;
+    void lowLatencySetMinPresentInterval(const egl::Display *display,
+                                         EGLLowLatencyMicrosecondsANGLE minIntervalUs) override;
+    void lowLatencySleep(const egl::Display *display) override;
+    void lowLatencyMarker(const egl::Display *display, egl::LatencyMarker latencyMarker) override;
+
+    uint64_t getPresentID() const { return mPresentID; }
+
   protected:
     angle::Result swapImpl(ContextVk *contextVk,
                            const EGLint *rects,
@@ -444,6 +454,7 @@ class WindowSurfaceVk : public SurfaceVk
     void deferAcquireNextImage();
     bool skipAcquireNextSwapchainImageForSharedPresentMode() const;
 
+    angle::Result updateLowLatencySleepMode(ContextVk *contextVk);
     angle::Result checkSwapchainOutOfDate(vk::ErrorContext *context, VkResult presentResult);
     angle::Result prePresentSubmit(ContextVk *contextVk, const vk::Semaphore &presentSemaphore);
     angle::Result recordPresentLayoutBarrierIfNecessary(ContextVk *contextVk);
@@ -479,7 +490,12 @@ class WindowSurfaceVk : public SurfaceVk
     angle::FormatID getIntendedFormatID(vk::Renderer *renderer);
     angle::FormatID getActualFormatID(vk::Renderer *renderer);
 
+    std::vector<vk::PresentMode> const &EnabledPresentModes() const;
+
+    bool IsLowLatencyPresentEnabled(ContextVk *context) const;
+
     bool mIsSurfaceSizedBySwapchain;
+    bool mLowLatencyConfigChanged;
 
     // Atomic is to allow update state without necessarily locking the mSizeMutex.
     std::atomic<impl::SurfaceSizeState> mSizeState;
@@ -487,6 +503,7 @@ class WindowSurfaceVk : public SurfaceVk
     mutable angle::SimpleMutex mSizeMutex;
 
     std::vector<vk::PresentMode> mPresentModes;
+    std::vector<vk::PresentMode> mNVLowLatencyPresentModes;
 
     VkSwapchainKHR mSwapchain;      // Current swapchain (same as last created or NULL)
     VkSwapchainKHR mLastSwapchain;  // Last created non retired swapchain (or NULL if retired)
@@ -500,6 +517,11 @@ class WindowSurfaceVk : public SurfaceVk
     VkColorSpaceKHR mSurfaceColorSpace;
     VkImageCompressionFlagBitsEXT mCompressionFlags;
     VkImageCompressionFixedRateFlagsEXT mFixedRateFlags;
+    VkLatencySleepModeInfoNV mLatencySleepModeInfoNV;
+    VkAntiLagDataAMD mAntiLagDataAMD;
+
+    vk::Semaphore mLowLatencySleepSemaphore;
+    uint64_t mLowLatencySleepCounter;
 
     CompatiblePresentModes mCompatiblePresentModes;
 
@@ -549,9 +571,8 @@ class WindowSurfaceVk : public SurfaceVk
 
     // EGL_EXT_buffer_age: Track frame count.
     uint64_t mFrameCount;
-    // EGL_ANDROID_presentation_time: Next frame's id and presentation time
-    // used for VK_GOOGLE_display_timing.
-    uint32_t mPresentID;
+    // EGL_ANDROID_presentation_time: Next frame's presentation time used for
+    // VK_GOOGLE_display_timing. Frame id comes from SurfaceImpl::mPresentID
     std::optional<EGLnsecsANDROID> mDesiredPresentTime;
 
     // EGL_KHR_lock_surface3
