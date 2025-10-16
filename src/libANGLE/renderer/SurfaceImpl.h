@@ -41,6 +41,7 @@ using SupportedCompositorTimings = angle::PackedEnumBitSet<CompositorTiming>;
 
 namespace rx
 {
+class LatencyMarkers;
 struct SurfaceSwapFeedback
 {
     bool swapChainImageChanged = false;
@@ -148,6 +149,7 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
 
   protected:
     const egl::SurfaceState &mState;
+    LatencyMarkers *mLatencyMarkers;
     uint64_t mPresentID;
 };
 

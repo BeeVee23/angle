@@ -3915,6 +3915,10 @@ void WindowSurfaceVk::lowLatencyMarker(const egl::Display *display,
     DisplayVk *displayVk   = vk::GetImpl(display);
     vk::Renderer *renderer = displayVk->getRenderer();
 
+    // Call into base class, we may have latency markers tracked for APIs that
+    // do not implement pacing but do implement latency monitoring.
+    (void)SurfaceImpl::lowLatencyMarker(display, latencyMarker);
+
     uint64_t presentID = mPresentID;
     if (latencyMarker == egl::LatencyMarker::PresentEnd)
     {

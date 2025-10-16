@@ -538,6 +538,7 @@ template("angle_common_lib") {
     public_deps = [
       ":angle_abseil",
       ":includes",
+      "$angle_root/src/third_party/presentmon",
     ]
     public_configs += [ ":angle_common_config" ]
     if (angle_has_build && use_fuzzing_engine) {
