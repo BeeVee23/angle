@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6c455e_31cad43c",
+        "filename": "src/tests/gl_tests/ProgramBinaryTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-16T13:46:20Z",
+      "side": 1,
+      "message": "Thanks for the test, verifying the binaries are identical is good!\n\nI had a different test in mind though, which you could add to this test. In particular that calling `glGetProgramBinaryOES` on the _same_ program twice works, like this:\n\n```\n    glGetProgramiv(redProgram, GL_PROGRAM_BINARY_LENGTH_OES, \u0026programLength1);\n    glGetProgramBinaryOES(redProgram, programLength1, \u0026writtenLength1, \u0026binaryFormat1,\n                          binary1.data());\n\n    // Immediately get the binary again.\n    glGetProgramiv(redProgram, GL_PROGRAM_BINARY_LENGTH_OES, \u0026programLength2);\n    glGetProgramBinaryOES(redProgram, programLength2, \u0026writtenLength2, \u0026binaryFormat2,\n                          binary2.data());\n\n    // Verify length/binary 1 and 2 are the same\n```",
+      "revId": "850adbb3de8acca0ee50958b7f694e6935afbc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
