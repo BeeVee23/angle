@@ -52,63 +52,42 @@ GLint GetSampleCount(const egl::Config *config)
     return samples;
 }
 
-vk::PresentMode GetDesiredPresentMode(const std::vector<vk::PresentMode> &presentModes,
+vk::PresentMode GetDesiredPresentMode(const std::vector<vk::PresentMode> &availableModes,
                                       EGLint interval)
 {
-    ASSERT(!presentModes.empty());
+    ASSERT(!availableModes.empty());
 
-    // If v-sync is enabled, use FIFO, which throttles you to the display rate and is guaranteed to
-    // always be supported.
-    if (interval > 0)
+    // If v-sync is enabled, prefer FIFO, which throttles you to the display
+    // rate. It's guaranteed to be supported at the implementation level, but
+    // might not be available if we have a low-latency extension enabled.
+    const std::array kPreferredModesVsyncOn = {
+        vk::PresentMode::FifoKHR,
+        vk::PresentMode::FifoRelaxedKHR,
+        vk::PresentMode::MailboxKHR,
+        vk::PresentMode::ImmediateKHR,
+        vk::PresentMode::SharedDemandRefreshKHR,
+    };
+
+    // If v-sync is disabled, prefer mailbox first, as it doesn't throttle the
+    // framerate but also is guaranteed by the spec not to cause any screen
+    // tearing. Otherwise fall back to immediate.
+    const std::array kPreferredModesVsyncOff = {
+        vk::PresentMode::MailboxKHR,     vk::PresentMode::ImmediateKHR,
+        vk::PresentMode::FifoRelaxedKHR, vk::PresentMode::SharedDemandRefreshKHR,
+        vk::PresentMode::FifoKHR,
+    };
+
+    auto const &preferredModes = interval > 0 ? kPreferredModesVsyncOn : kPreferredModesVsyncOff;
+
+    for (vk::PresentMode preferredMode : preferredModes)
     {
-        return vk::PresentMode::FifoKHR;
-    }
-
-    // Otherwise, choose either of the following, if available, in order specified here:
-    //
-    // - Mailbox is similar to triple-buffering.
-    // - Immediate is similar to single-buffering.
-    //
-    // If neither is supported, we fallback to FIFO.
-
-    bool mailboxAvailable   = false;
-    bool immediateAvailable = false;
-    bool sharedPresent      = false;
-
-    for (vk::PresentMode presentMode : presentModes)
-    {
-        switch (presentMode)
+        if (std::find(std::begin(availableModes), std::end(availableModes), preferredMode) !=
+            std::end(availableModes))
         {
-            case vk::PresentMode::MailboxKHR:
-                mailboxAvailable = true;
-                break;
-            case vk::PresentMode::ImmediateKHR:
-                immediateAvailable = true;
-                break;
-            case vk::PresentMode::SharedDemandRefreshKHR:
-                sharedPresent = true;
-                break;
-            default:
-                break;
+            return preferredMode;
         }
     }
 
-    if (mailboxAvailable)
-    {
-        return vk::PresentMode::MailboxKHR;
-    }
-
-    if (immediateAvailable)
-    {
-        return vk::PresentMode::ImmediateKHR;
-    }
-
-    if (sharedPresent)
-    {
-        return vk::PresentMode::SharedDemandRefreshKHR;
-    }
-
-    // Note again that VK_PRESENT_MODE_FIFO_KHR is guaranteed to be available.
     return vk::PresentMode::FifoKHR;
 }
 
@@ -1017,6 +996,7 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mSurface(VK_NULL_HANDLE),
       mSupportsProtectedSwapchain(false),
       mIsSurfaceSizedBySwapchain(false),
+      mLowLatencyConfigChanged(true),
       mSizeState(SurfaceSizeState::InvalidSwapchain),
       mSwapchain(VK_NULL_HANDLE),
       mLastSwapchain(VK_NULL_HANDLE),
@@ -1027,11 +1007,11 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mEmulatedPreTransform(VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR),
       mCompositeAlpha(VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR),
       mSurfaceColorSpace(VK_COLOR_SPACE_SRGB_NONLINEAR_KHR),
+      mLowLatencySleepCounter(0),
       mCurrentSwapchainImageIndex(0),
       mDepthStencilImageBinding(this, kAnySurfaceImageSubjectIndex),
       mColorImageMSBinding(this, kAnySurfaceImageSubjectIndex),
       mFrameCount(1),
-      mPresentID(0),
       mIsBufferAgeQueried(false)
 {
     // Initialize the color render target with the multisampled targets.  If not multisampled, the
@@ -1045,6 +1025,12 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
     // Reserve enough room upfront to avoid storage re-allocation.
     mSwapchainImages.reserve(8);
     mSwapchainImageBindings.reserve(8);
+
+    mLatencySleepModeInfoNV       = {};
+    mLatencySleepModeInfoNV.sType = VK_STRUCTURE_TYPE_LATENCY_SLEEP_MODE_INFO_NV;
+
+    mAntiLagDataAMD       = {};
+    mAntiLagDataAMD.sType = VK_STRUCTURE_TYPE_ANTI_LAG_DATA_AMD;
 }
 
 WindowSurfaceVk::~WindowSurfaceVk()
@@ -1091,6 +1077,8 @@ void WindowSurfaceVk::destroy(const egl::Display *display)
         mSwapchain     = VK_NULL_HANDLE;
         mLastSwapchain = VK_NULL_HANDLE;
     }
+
+    mLowLatencySleepSemaphore.destroy(device);
 
     for (vk::Semaphore &semaphore : mAcquireOperation.unlockedAcquireData.acquireImageSemaphores)
     {
@@ -1192,6 +1180,28 @@ angle::FormatID WindowSurfaceVk::getActualFormatID(vk::Renderer *renderer)
     return actualFormatID;
 }
 
+std::vector<vk::PresentMode> const &WindowSurfaceVk::EnabledPresentModes() const
+{
+    if (mLatencySleepModeInfoNV.lowLatencyMode == VK_TRUE && !mNVLowLatencyPresentModes.empty())
+    {
+        return mNVLowLatencyPresentModes;
+    }
+    return mPresentModes;
+}
+
+bool WindowSurfaceVk::IsLowLatencyPresentEnabled(ContextVk *contextVk) const
+{
+    if (contextVk->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        return mLatencySleepModeInfoNV.lowLatencyMode == VK_TRUE;
+    }
+    if (contextVk->getFeatures().supportsAMDAntiLag.enabled)
+    {
+        return mAntiLagDataAMD.mode == VK_ANTI_LAG_MODE_ON_AMD;
+    }
+    return false;
+}
+
 bool WindowSurfaceVk::updateColorSpace(DisplayVk *displayVk)
 {
     vk::Renderer *renderer = displayVk->getRenderer();
@@ -1267,8 +1277,35 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
             vk::AddToPNextChain(&surfaceCaps2, &surfaceProtectedCaps);
         }
 
+        std::vector<VkPresentModeKHR> lowLatencyPresentModes;
+        VkLatencySurfaceCapabilitiesNV latencySurfaceCapsNV = {};
+        if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+        {
+            // TODO: It's annoying to ask how many present modes there are, so
+            // just over-allocate for now. There's a very limited number of
+            // possible present modes even with extensions right now.
+            lowLatencyPresentModes.resize(16);
+
+            latencySurfaceCapsNV.sType         = VK_STRUCTURE_TYPE_LATENCY_SURFACE_CAPABILITIES_NV;
+            latencySurfaceCapsNV.pPresentModes = lowLatencyPresentModes.data();
+            latencySurfaceCapsNV.presentModeCount =
+                static_cast<uint32_t>(lowLatencyPresentModes.size());
+
+            vk::AddToPNextChain(&surfaceCaps2, &latencySurfaceCapsNV);
+        }
+
         ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfaceCapabilities2KHR(
                                     physicalDevice, &surfaceInfo2, &surfaceCaps2));
+
+        if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+        {
+            lowLatencyPresentModes.resize(latencySurfaceCapsNV.presentModeCount);
+            mNVLowLatencyPresentModes.resize(latencySurfaceCapsNV.presentModeCount,
+                                             vk::PresentMode::InvalidEnum);
+            std::transform(std::begin(lowLatencyPresentModes), std::end(lowLatencyPresentModes),
+                           std::begin(mNVLowLatencyPresentModes),
+                           vk::ConvertVkPresentModeToPresentMode);
+        }
 
         surfaceCaps                 = surfaceCaps2.surfaceCapabilities;
         mSupportsProtectedSwapchain = surfaceProtectedCaps.supportsProtected;
@@ -1431,6 +1468,12 @@ angle::Result WindowSurfaceVk::initializeImpl(DisplayVk *displayVk, bool *anyMat
     // Keep the image acquire deferred.  |mColorRenderTarget| will not be accessed until update in
     // the |acquireNextSwapchainImage| call.
     ASSERT(mAcquireOperation.state == ImageAcquireState::Unacquired);
+
+    // Create a timeline semaphore used for low latency sleep (EGL_ANGLE_low_latency)
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        mLowLatencySleepSemaphore.init(renderer->getDevice(), VK_SEMAPHORE_TYPE_TIMELINE_KHR);
+    }
 
     *anyMatchesOut = true;
     return angle::Result::Continue;
@@ -1729,6 +1772,14 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         vk::AddToPNextChain(&swapchainInfo, &compatibleModesInfo);
     }
 
+    VkSwapchainLatencyCreateInfoNV latencyCreateInfo = {};
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        latencyCreateInfo.sType             = VK_STRUCTURE_TYPE_SWAPCHAIN_LATENCY_CREATE_INFO_NV;
+        latencyCreateInfo.latencyModeEnable = mLatencySleepModeInfoNV.lowLatencyMode == VK_TRUE;
+        vk::AddToPNextChain(&swapchainInfo, &latencyCreateInfo);
+    }
+
     if (isSharedPresentMode())
     {
         swapchainInfo.minImageCount = 1;
@@ -1855,6 +1906,9 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
 
     // Assign swapchain after all initialization is finished.
     mSwapchain = newSwapChain;
+
+    // Ensure we re-apply the NV low-latency present mode setting on the new swapchain.
+    mLowLatencyConfigChanged = true;
 
     // Swapchain is now valid, but size is still unresolved until acquire next image.
     setSizeState(SurfaceSizeState::Unresolved);
@@ -2484,6 +2538,9 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
     // This is to track |presentSemaphore| submission.
     mUse.setQueueSerial(contextVk->getLastSubmittedQueueSerial());
 
+    // Ensure we have an up-to-date VK_NV_low_latency2 configuration
+    ANGLE_TRY(updateLowLatencySleepMode(contextVk));
+
     return angle::Result::Continue;
 }
 
@@ -2633,7 +2690,7 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
     if (mDesiredPresentTime.has_value())
     {
         ASSERT(contextVk->getFeatures().supportsTimestampSurfaceAttribute.enabled);
-        presentTime.presentID          = mPresentID++;
+        presentTime.presentID          = static_cast<uint32_t>(mPresentID);
         presentTime.desiredPresentTime = mDesiredPresentTime.value();
         mDesiredPresentTime.reset();
 
@@ -2642,6 +2699,16 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
         presentTimesInfo.pTimes         = &presentTime;
 
         vk::AddToPNextChain(&presentInfo, &presentTimesInfo);
+    }
+
+    // VK_KHR_present_id: pass present ID, required for VK_NV_low_latency2 and useful for debugging
+    VkPresentIdKHR presentIdInfo = {};
+    if (contextVk->getFeatures().supportsPresentId.enabled)
+    {
+        presentIdInfo.sType          = VK_STRUCTURE_TYPE_PRESENT_ID_KHR;
+        presentIdInfo.swapchainCount = 1;
+        presentIdInfo.pPresentIds    = &mPresentID;
+        vk::AddToPNextChain(&presentInfo, &presentIdInfo);
     }
 
     VkResult presentResult =
@@ -2687,8 +2754,11 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
     // Check for out of date swapchain.  Note, possible swapchain invalidate will also defer ANI.
     ANGLE_TRY(checkSwapchainOutOfDate(contextVk, presentResult));
 
-    // Now apply CPU throttle if needed
-    ANGLE_TRY(throttleCPU(contextVk, swapSerial));
+    if (!IsLowLatencyPresentEnabled(contextVk))
+    {
+        // Now apply CPU throttle if needed
+        ANGLE_TRY(throttleCPU(contextVk, swapSerial));
+    }
 
     contextVk->resetPerFramePerfCounters();
 
@@ -2945,6 +3015,43 @@ bool WindowSurfaceVk::skipAcquireNextSwapchainImageForSharedPresentMode() const
     return false;
 }
 
+angle::Result WindowSurfaceVk::updateLowLatencySleepMode(ContextVk *contextVk)
+{
+    if (!mLowLatencyConfigChanged)
+    {
+        return angle::Result::Continue;
+    }
+
+    if (contextVk->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        if (mSwapchain == VK_NULL_HANDLE)
+        {
+            return angle::Result::Continue;
+        }
+        VkLatencySleepModeInfoNV sleepInfo = {};
+        sleepInfo.sType                    = VK_STRUCTURE_TYPE_LATENCY_SLEEP_MODE_INFO_NV;
+        if (mLatencySleepModeInfoNV.lowLatencyMode)
+        {
+            // Only populate the struct if low latency mode is enabled. Note
+            // that features like minimumIntervalUs are still respected even
+            // when low latency mode is off, and we don't want that.
+            sleepInfo = mLatencySleepModeInfoNV;
+        }
+        vkSetLatencySleepModeNV(contextVk->getDevice(), mSwapchain, &sleepInfo);
+    }
+
+    if (contextVk->getFeatures().supportsAMDAntiLag.enabled)
+    {
+        mAntiLagDataAMD.pPresentationInfo = nullptr;
+        mAntiLagDataAMD.pNext             = nullptr;
+        vkAntiLagUpdateAMD(contextVk->getDevice(), &mAntiLagDataAMD);
+    }
+
+    mLowLatencyConfigChanged = false;
+
+    return angle::Result::Continue;
+}
+
 // This method will either return VK_SUCCESS or VK_ERROR_*.  Thus, it is appropriate to ASSERT that
 // the return value won't be VK_SUBOPTIMAL_KHR.
 VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
@@ -3016,7 +3123,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
             if (renderer->queueSubmitOneOff(context, std::move(scopedCommandBuffer), protectionType,
                                             egl::ContextPriority::Medium, semaphore,
                                             VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                                            &queueSerial) != angle::Result::Continue)
+                                            &queueSerial, mPresentID) != angle::Result::Continue)
             {
                 setDesiredSwapInterval(mState.swapInterval);
                 return VK_ERROR_OUT_OF_DATE_KHR;
@@ -3132,7 +3239,7 @@ void WindowSurfaceVk::setDesiredSwapInterval(EGLint interval)
 
     interval = gl::clamp(interval, minSwapInterval, maxSwapInterval);
 
-    setDesiredSwapchainPresentMode(GetDesiredPresentMode(mPresentModes, interval));
+    setDesiredSwapchainPresentMode(GetDesiredPresentMode(EnabledPresentModes(), interval));
 
     // On the next swap, if the desired present mode is different from the current one, the
     // swapchain will be recreated.
@@ -3673,6 +3780,186 @@ egl::Error WindowSurfaceVk::getCompressionRate(const egl::Display *display,
         (eglFixedRates.empty() ? EGL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT : eglFixedRates[0]);
 
     return egl::NoError();
+}
+
+EGLLowLatencyCapsANGLE WindowSurfaceVk::queryLowLatencyCaps(const egl::Display *display)
+{
+    DisplayVk *displayVk        = vk::GetImpl(display);
+    EGLLowLatencyCapsANGLE caps = 0;
+    if (displayVk->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        caps |= EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE;
+        caps |= EGL_LOW_LATENCY_CAP_PERF_HINT_BIT_ANGLE;
+    }
+    if (displayVk->getFeatures().supportsAMDAntiLag.enabled)
+    {
+        caps |= EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE;
+    }
+    return caps;
+}
+
+void WindowSurfaceVk::lowLatencySetMode(const egl::Display *display, egl::LowLatencyMode mode)
+{
+    DisplayVk *displayVk   = vk::GetImpl(display);
+    vk::Renderer *renderer = displayVk->getRenderer();
+
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        mLowLatencyConfigChanged = true;
+        mLatencySleepModeInfoNV.lowLatencyMode =
+            (mode == egl::LowLatencyMode::Enabled) ? VK_TRUE : VK_FALSE;
+        return;
+    }
+
+    if (renderer->getFeatures().supportsAMDAntiLag.enabled)
+    {
+        mLowLatencyConfigChanged = true;
+        mAntiLagDataAMD.mode     = egl_vk::ConvertLatencyModesToVkAntiLagModeAMD(mode);
+        return;
+    }
+}
+
+void WindowSurfaceVk::lowLatencySetPerfHint(const egl::Display *display, egl::LatencyPerfHint mode)
+{
+    DisplayVk *displayVk   = vk::GetImpl(display);
+    vk::Renderer *renderer = displayVk->getRenderer();
+
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        mLowLatencyConfigChanged = true;
+        mLatencySleepModeInfoNV.lowLatencyBoost =
+            (mode == egl::LatencyPerfHint::PreferHigh) ? VK_TRUE : VK_FALSE;
+        return;
+    }
+}
+
+void WindowSurfaceVk::lowLatencySetMinPresentInterval(const egl::Display *display,
+                                                      EGLLowLatencyMicrosecondsANGLE minIntervalUs)
+{
+    DisplayVk *displayVk   = vk::GetImpl(display);
+    vk::Renderer *renderer = displayVk->getRenderer();
+
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        mLowLatencyConfigChanged                  = true;
+        mLatencySleepModeInfoNV.minimumIntervalUs = minIntervalUs;
+        return;
+    }
+
+    if (renderer->getFeatures().supportsAMDAntiLag.enabled)
+    {
+        mLowLatencyConfigChanged = true;
+        mAntiLagDataAMD.maxFPS   = vk::MicrosecondIntervalToLatencyFPSLimit(minIntervalUs);
+        return;
+    }
+}
+
+void WindowSurfaceVk::lowLatencySleep(const egl::Display *display)
+{
+    DisplayVk *displayVk   = vk::GetImpl(display);
+    vk::Renderer *renderer = displayVk->getRenderer();
+
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled)
+    {
+        if (mSwapchain == VK_NULL_HANDLE)
+        {
+            // Skip latency sleep on this iteration if there is no valid swapchain.
+            return;
+        }
+
+        // We use the maximum `minIntervalUs` value from the
+        // EGL_ANGLE_low_latency spec as our max wait time
+        constexpr uint64_t kSemaphoreMaxWaitNs = 1'000'000'000ULL;  // 1 second
+
+        VkLatencySleepInfoNV latencySleepInfo = {};
+        latencySleepInfo.sType                = VK_STRUCTURE_TYPE_LATENCY_SLEEP_INFO_NV;
+        latencySleepInfo.signalSemaphore      = mLowLatencySleepSemaphore.getHandle();
+        latencySleepInfo.value                = ++mLowLatencySleepCounter;
+        vkLatencySleepNV(renderer->getDevice(), mSwapchain, &latencySleepInfo);
+
+        VkSemaphoreWaitInfoKHR semaphoreWaitInfo = {};
+        semaphoreWaitInfo.sType                  = VK_STRUCTURE_TYPE_SEMAPHORE_WAIT_INFO_KHR;
+        semaphoreWaitInfo.pSemaphores            = mLowLatencySleepSemaphore.ptr();
+        semaphoreWaitInfo.pValues                = &mLowLatencySleepCounter;
+        semaphoreWaitInfo.semaphoreCount         = 1;
+        vkWaitSemaphoresKHR(renderer->getDevice(), &semaphoreWaitInfo, kSemaphoreMaxWaitNs);
+        return;
+    }
+
+    if (renderer->getFeatures().supportsAMDAntiLag.enabled)
+    {
+        VkAntiLagDataAMD antiLagData = mAntiLagDataAMD;
+        antiLagData.pNext            = nullptr;
+
+        // This is non-intuitive: this vkAntiLagUpdateAMD call causes the
+        // driver to emit the sleep behavior. They only specify two "stage"
+        // values, one which is before user input and one just before window
+        // present. The "input" stage emits the sleep. We're putting this here
+        // instead of inside lowLatencyMarker because we want to ensure that
+        // `eglLowLatencySleepANGLE` behaves the same regardless of the
+        // underlying implementation.
+        VkAntiLagPresentationInfoAMD antiLagPresentationInfo = {};
+        antiLagPresentationInfo.sType      = VK_STRUCTURE_TYPE_ANTI_LAG_PRESENTATION_INFO_AMD;
+        antiLagPresentationInfo.frameIndex = mPresentID;
+        antiLagPresentationInfo.stage      = VK_ANTI_LAG_STAGE_INPUT_AMD;
+
+        antiLagData.pPresentationInfo = &antiLagPresentationInfo;
+        vkAntiLagUpdateAMD(renderer->getDevice(), &antiLagData);
+        return;
+    }
+}
+
+void WindowSurfaceVk::lowLatencyMarker(const egl::Display *display,
+                                       egl::LatencyMarker latencyMarker)
+{
+    DisplayVk *displayVk   = vk::GetImpl(display);
+    vk::Renderer *renderer = displayVk->getRenderer();
+
+    uint64_t presentID = mPresentID;
+    if (latencyMarker == egl::LatencyMarker::PresentEnd)
+    {
+        // We subtract 1 from presentID here because we increment
+        // mPresentID after each swap, and this marker is referring to
+        // the end of present for the previous frame.
+        presentID -= 1LLU;
+    }
+
+    if (renderer->getFeatures().supportsNVLowLatency2.enabled && mSwapchain != VK_NULL_HANDLE)
+    {
+        std::optional<VkLatencyMarkerNV> marker =
+            egl_vk::ConvertLatencyMarkerToVkLatencyMarkerNV(latencyMarker);
+
+        // Not all markers can translate into VkLatencyMarkerNV. Drop any unknown markers.
+        if (!marker.has_value())
+        {
+            return;
+        }
+
+        VkSetLatencyMarkerInfoNV latencyMarkerInfo = {};
+        latencyMarkerInfo.sType                    = VK_STRUCTURE_TYPE_SET_LATENCY_MARKER_INFO_NV;
+        latencyMarkerInfo.presentID                = presentID;
+        latencyMarkerInfo.marker                   = marker.value();
+        vkSetLatencyMarkerNV(renderer->getDevice(), mSwapchain, &latencyMarkerInfo);
+        return;
+    }
+
+    if (renderer->getFeatures().supportsAMDAntiLag.enabled &&
+        latencyMarker == egl::LatencyMarker::PresentStart)
+    {
+        VkAntiLagDataAMD antiLagData = mAntiLagDataAMD;
+        antiLagData.pNext            = nullptr;
+
+        // We only implement LatencyMarker::PresentStart for AMD Anti-Lag,
+        // because the other stage is used to start the low-latency sleep.
+        VkAntiLagPresentationInfoAMD antiLagPresentationInfo = {};
+        antiLagPresentationInfo.sType      = VK_STRUCTURE_TYPE_ANTI_LAG_PRESENTATION_INFO_AMD;
+        antiLagPresentationInfo.frameIndex = presentID;
+        antiLagPresentationInfo.stage      = VK_ANTI_LAG_STAGE_PRESENT_AMD;
+
+        antiLagData.pPresentationInfo = &antiLagPresentationInfo;
+        vkAntiLagUpdateAMD(renderer->getDevice(), &antiLagData);
+        return;
+    }
 }
 
 }  // namespace rx

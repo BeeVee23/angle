@@ -23,6 +23,7 @@
 #include "libANGLE/renderer/vulkan/vk_ref_counted_event.h"
 
 #include <functional>
+#include <optional>
 
 namespace gl
 {
@@ -4087,8 +4088,12 @@ enum class PresentMode
     EnumCount = InvalidEnum,
 };
 
+constexpr uint64_t kNoPresentID = 0ULL;
+
 VkPresentModeKHR ConvertPresentModeToVkPresentMode(PresentMode presentMode);
 PresentMode ConvertVkPresentModeToPresentMode(VkPresentModeKHR vkPresentMode);
+
+uint32_t MicrosecondIntervalToLatencyFPSLimit(uint64_t microsecondInterval);
 }  // namespace vk
 }  // namespace rx
 
