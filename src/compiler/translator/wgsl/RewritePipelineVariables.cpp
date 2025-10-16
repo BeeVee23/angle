@@ -35,7 +35,7 @@ namespace sh
 namespace
 {
 
-const bool kOutputVariableUses = false;
+const bool kOutputVariableUses = true;
 
 struct LocationAnnotation
 {
