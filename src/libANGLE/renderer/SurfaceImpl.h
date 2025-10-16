@@ -17,6 +17,8 @@
 #include "libANGLE/FramebufferAttachment.h"
 #include "libANGLE/renderer/FramebufferAttachmentObjectImpl.h"
 
+struct PresentMonProvider;
+
 namespace angle
 {
 struct Format;
@@ -150,6 +152,7 @@ class SurfaceImpl : public FramebufferAttachmentObjectImpl
 
   protected:
     const egl::SurfaceState &mState;
+    PresentMonProvider *mPresentMonProvider;
     uint64_t mPresentID;
 };
 
