@@ -3741,7 +3741,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
 
     ANGLE_TRY(mRenderer->submitCommands(
         this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
-        std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial));
+        std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial,
+        mCurrentWindowSurface ? mCurrentWindowSurface->getPresentID() : vk::kNoPresentID));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
@@ -3928,7 +3929,7 @@ angle::Result ContextVk::synchronizeCpuGpuTime()
         // vkGetEventStatus
         ANGLE_TRY(mRenderer->queueSubmitOneOff(this, std::move(scopedCommandBuffer),
                                                getProtectionType(), mContextPriority,
-                                               VK_NULL_HANDLE, 0, &submitSerial));
+                                               VK_NULL_HANDLE, 0, &submitSerial, vk::kNoPresentID));
 
         // Track it with the submitSerial.
         timestampQuery.setQueueSerial(submitSerial);
@@ -8019,7 +8020,7 @@ angle::Result ContextVk::getTimestamp(uint64_t *timestampOut)
     QueueSerial submitQueueSerial;
     ANGLE_TRY(mRenderer->queueSubmitOneOff(this, std::move(scopedCommandBuffer),
                                            getProtectionType(), mContextPriority, VK_NULL_HANDLE, 0,
-                                           &submitQueueSerial));
+                                           &submitQueueSerial, vk::kNoPresentID));
     // Track it with the submitSerial.
     timestampQuery.setQueueSerial(submitQueueSerial);
 

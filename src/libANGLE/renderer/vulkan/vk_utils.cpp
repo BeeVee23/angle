@@ -1173,6 +1173,21 @@ PFN_vkGetMemoryHostPointerPropertiesEXT vkGetMemoryHostPointerPropertiesEXT = nu
 // VK_KHR_buffer_device_address
 PFN_vkGetBufferDeviceAddressKHR vkGetBufferDeviceAddressKHR = nullptr;
 
+// VK_KHR_timeline_semaphore
+PFN_vkGetSemaphoreCounterValueKHR vkGetSemaphoreCounterValueKHR = nullptr;
+PFN_vkSignalSemaphoreKHR vkSignalSemaphoreKHR                   = nullptr;
+PFN_vkWaitSemaphoresKHR vkWaitSemaphoresKHR                     = nullptr;
+
+// VK_NV_low_latency2
+PFN_vkGetLatencyTimingsNV vkGetLatencyTimingsNV       = nullptr;
+PFN_vkLatencySleepNV vkLatencySleepNV                 = nullptr;
+PFN_vkQueueNotifyOutOfBandNV vkQueueNotifyOutOfBandNV = nullptr;
+PFN_vkSetLatencyMarkerNV vkSetLatencyMarkerNV         = nullptr;
+PFN_vkSetLatencySleepModeNV vkSetLatencySleepModeNV   = nullptr;
+
+// VK_AMD_anti_lag
+PFN_vkAntiLagUpdateAMD vkAntiLagUpdateAMD = nullptr;
+
 void InitDebugUtilsEXTFunctions(VkInstance instance)
 {
     GET_INSTANCE_FUNC(vkCreateDebugUtilsMessengerEXT);
@@ -1350,6 +1365,27 @@ void InitBufferDeviceAddressFunctions(VkDevice device)
     GET_DEVICE_FUNC(vkGetBufferDeviceAddressKHR);
 }
 
+void InitTimelineSemaphoreFunctions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkGetSemaphoreCounterValueKHR);
+    GET_DEVICE_FUNC(vkWaitSemaphoresKHR);
+    GET_DEVICE_FUNC(vkSignalSemaphoreKHR);
+}
+
+void InitNvLowLatency2Functions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkGetLatencyTimingsNV);
+    GET_DEVICE_FUNC(vkLatencySleepNV);
+    GET_DEVICE_FUNC(vkQueueNotifyOutOfBandNV);
+    GET_DEVICE_FUNC(vkSetLatencyMarkerNV);
+    GET_DEVICE_FUNC(vkSetLatencySleepModeNV);
+}
+
+void InitAmdAntiLagFunctions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkAntiLagUpdateAMD);
+}
+
 #    undef GET_INSTANCE_FUNC
 #    undef GET_DEVICE_FUNC
 
@@ -1426,6 +1462,51 @@ bool HasRequiredGlobalPriority(
 
     return false;
 }
+
+namespace egl_vk
+{
+std::optional<VkLatencyMarkerNV> ConvertLatencyMarkerToVkLatencyMarkerNV(
+    egl::LatencyMarker latencyMarker)
+{
+    switch (latencyMarker)
+    {
+        case egl::LatencyMarker::SimulationStart:
+            return VK_LATENCY_MARKER_SIMULATION_START_NV;
+        case egl::LatencyMarker::SimulationEnd:
+            return VK_LATENCY_MARKER_SIMULATION_END_NV;
+        case egl::LatencyMarker::RenderSubmitStart:
+            return VK_LATENCY_MARKER_RENDERSUBMIT_START_NV;
+        case egl::LatencyMarker::RenderSubmitEnd:
+            return VK_LATENCY_MARKER_RENDERSUBMIT_END_NV;
+        case egl::LatencyMarker::PresentStart:
+            return VK_LATENCY_MARKER_PRESENT_START_NV;
+        case egl::LatencyMarker::PresentEnd:
+            return VK_LATENCY_MARKER_PRESENT_END_NV;
+        case egl::LatencyMarker::InputStart:
+            return VK_LATENCY_MARKER_INPUT_SAMPLE_NV;
+        case egl::LatencyMarker::InputEnd:
+            // NOTE: There is no VK_LATENCY_MARKER_INPUT_SAMPLE_END_NV
+            return std::nullopt;
+        default:
+            break;
+    }
+    return std::nullopt;
+}
+
+VkAntiLagModeAMD ConvertLatencyModesToVkAntiLagModeAMD(egl::LowLatencyMode lowLatencyMode)
+{
+    switch (lowLatencyMode)
+    {
+        case egl::LowLatencyMode::Disabled:
+            return VK_ANTI_LAG_MODE_DRIVER_CONTROL_AMD;
+        case egl::LowLatencyMode::Enabled:
+            return VK_ANTI_LAG_MODE_ON_AMD;
+        default:
+            UNREACHABLE();
+            return VK_ANTI_LAG_MODE_DRIVER_CONTROL_AMD;
+    }
+}
+}  // namespace egl_vk
 
 namespace gl_vk
 {
