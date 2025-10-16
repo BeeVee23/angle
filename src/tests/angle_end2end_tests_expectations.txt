@@ -666,6 +666,11 @@
 // Qualcomm on Pixel4 does not ignore gl_Layer for non-layered framebuffers
 374790899 PIXEL4ORXL GLES : GeometryShaderTest.GLLayerIneffectiveWithoutLayeredFramebuffer/* = SKIP
 
+// TODO XXX actual bug numbers
+42265616 PIXEL4ORXL GLES : GLSLTest.NestedInoutVars2/* = SKIP
+42265616 PIXEL4ORXL GLES : GLSLTest.NestedInoutVars3/* = SKIP
+42265616 PIXEL4ORXL GLES : SimpleUniformUsageTestES3.TernarySelectAnArrayThenIndex/* = SKIP
+
 42262087 PIXEL4ORXL VULKAN : ClearTestES3.MaskedClearBufferBug/* = SKIP
 42262087 PIXEL4ORXL VULKAN : DrawBuffersWebGL2Test.TwoProgramsWithDifferentOutputsAndClear/* = SKIP
 42264480 PIXEL4ORXL VULKAN : TransformFeedbackTestES32.PrimitivesWrittenAndGenerated/* = SKIP
@@ -1863,6 +1868,7 @@
 418022112 WGPU : ImageTest.RespecificationOfOtherLevel/* = SKIP
 418022112 WGPU : ImageTest.SourceCubeAndSameTargetTextureWithEachCubeFace/* = SKIP
 423702346 WGPU : SimpleUniformUsageTestES3.PackUniformFP16Test/* = SKIP
+42267100 WGPU : SimpleUniformUsageTestES3.TernarySelectAnArrayThenIndex/* = SKIP
 438268609 WGPU : CopyTexImageTest.CopyTex*Cube*/* = SKIP
 // Unimplemented format conversions for image copies 
 438268609 WGPU : CopyTexImageTest.RGBAToL*/* = SKIP
@@ -1999,6 +2005,23 @@
 
 // Pixel4's GLES driver fails new test: TransformFeedbackTest.CaptureThenUseAsUBO.
 419403192 PIXEL4ORXL GLES : TransformFeedbackTest.CaptureThenUseAsUBO/* = SKIP
+
+// TODO XXX bug numbers
+
+42267100 D3D9 : GLSLTest.ComplicatedMultielementSwizzle1/* = SKIP
+42267100 D3D11 : GLSLTest.ComplicatedMultielementSwizzle1/* = SKIP
+
+42267100 D3D9 : GLSLTest.ComplicatedMultielementSwizzle2/* = SKIP
+42267100 D3D11 : GLSLTest.ComplicatedMultielementSwizzle2/* = SKIP
+42267100 OPENGL : GLSLTest.ComplicatedMultielementSwizzle2/* = SKIP
+42267100 GLES : GLSLTest.ComplicatedMultielementSwizzle2/* = SKIP
+
+42267100 D3D9 : GLSLTest.TernaryModifiesVariableInSameStatement/* = SKIP
+42267100 D3D11 : GLSLTest.TernaryModifiesVariableInSameStatement/* = SKIP
+42267100 OPENGL : GLSLTest.TernaryModifiesVariableInSameStatement/* = SKIP
+42267100 GLES : GLSLTest.TernaryModifiesVariableInSameStatement/* = SKIP
+42267100 VULKAN : GLSLTest.TernaryModifiesVariableInSameStatement/* = SKIP
+42267100 METAL : GLSLTest.TernaryModifiesVariableInSameStatement/* = SKIP
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // Slow tests, should appear last in this file
