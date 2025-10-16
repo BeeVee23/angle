@@ -16,6 +16,23 @@
       "message": "The bug was approved to merge this CL to M138. PTAL.",
       "revId": "df53d15109db82c70faf3bcc19c265846fb30c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0656a789_0c48ca36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3371902
+      },
+      "writtenOn": "2025-10-16T15:29:15Z",
+      "side": 1,
+      "message": "LGTM but I don\u0027t have voting powers",
+      "revId": "df53d15109db82c70faf3bcc19c265846fb30c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
