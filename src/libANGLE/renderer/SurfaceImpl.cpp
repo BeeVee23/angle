@@ -7,13 +7,27 @@
 // SurfaceImpl.cpp: Implementation of Surface stub method class
 
 #include "libANGLE/renderer/SurfaceImpl.h"
+#include "libANGLE/Display.h"
+
+#include <PresentMonProvider.h>
 
 namespace rx
 {
 
-SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state) : mState(state), mPresentID(1) {}
+SurfaceImpl::SurfaceImpl(const egl::SurfaceState &state)
+    : mState(state), mPresentMonProvider(nullptr), mPresentID(1)
+{
+    mPresentMonProvider = PresentMonProvider_Initialize();
+}
 
-SurfaceImpl::~SurfaceImpl() {}
+SurfaceImpl::~SurfaceImpl()
+{
+    if (mPresentMonProvider)
+    {
+        PresentMonProvider_ShutDown(mPresentMonProvider);
+    }
+    mPresentMonProvider = nullptr;
+}
 
 egl::Error SurfaceImpl::makeCurrent(const gl::Context *context)
 {
@@ -247,6 +261,43 @@ egl::Error SurfaceImpl::lowLatencySleep(egl::Display *display)
 
 egl::Error SurfaceImpl::lowLatencyMarker(egl::Display *display, egl::LatencyMarker marker)
 {
+    if (mPresentMonProvider)
+    {
+        const uint32_t frameId = static_cast<uint32_t>(getPresentID());
+        switch (marker)
+        {
+            case egl::LatencyMarker::InputStart:
+                PresentMonProvider_Application_InputSample(mPresentMonProvider, frameId,
+                                                           PresentMonProvider_Input_NotSpecified);
+                break;
+            case egl::LatencyMarker::SimulationStart:
+                PresentMonProvider_Application_SimulationStart(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::SimulationEnd:
+                PresentMonProvider_Application_SimulationEnd(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::RenderSubmitStart:
+                PresentMonProvider_Application_RenderSubmitStart(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::RenderSubmitEnd:
+                PresentMonProvider_Application_RenderSubmitEnd(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::SleepStart:
+                PresentMonProvider_Application_SleepStart(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::SleepEnd:
+                PresentMonProvider_Application_SleepEnd(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::PresentStart:
+                PresentMonProvider_Application_PresentStart(mPresentMonProvider, frameId);
+                break;
+            case egl::LatencyMarker::PresentEnd:
+                PresentMonProvider_Application_PresentEnd(mPresentMonProvider, frameId);
+                break;
+            default:
+                break;
+        }
+    }
     return egl::NoError();
 }
 
