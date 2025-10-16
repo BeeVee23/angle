@@ -141,7 +141,7 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
         vk::ScopedQueueSerialIndex index;
         ANGLE_TRY(mRenderer->allocateScopedQueueSerialIndex(&index));
         ANGLE_TRY(mRenderer->submitPriorityDependency(contextVk, protectionTypes, mContextsPriority,
-                                                      newPriority, index.get()));
+                                                      newPriority, index.get(), 0ULL));
     }
 
     for (auto context : getContexts())

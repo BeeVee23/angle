@@ -4926,6 +4926,12 @@ egl::Error QuerySurfaceAttrib(const Display *display,
         case EGL_SURFACE_COMPRESSION_EXT:
             ANGLE_TRY(surface->getCompressionRate(display, context, value));
             break;
+        case EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MIN_ANGLE:
+            ANGLE_TRY(surface->getLowLatencyPresentIntervalMin(display, value));
+            break;
+        case EGL_LOW_LATENCY_MIN_PRESENT_INTERVAL_US_MAX_ANGLE:
+            ANGLE_TRY(surface->getLowLatencyPresentIntervalMax(display, value));
+            break;
         default:
             UNREACHABLE();
             break;

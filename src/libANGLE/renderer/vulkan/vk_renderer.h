@@ -315,13 +315,15 @@ class Renderer : angle::NonCopyable
                                     egl::ContextPriority priority,
                                     VkSemaphore waitSemaphore,
                                     VkPipelineStageFlags waitSemaphoreStageMasks,
-                                    QueueSerial *queueSerialOut);
+                                    QueueSerial *queueSerialOut,
+                                    uint64_t presentID);
 
     angle::Result queueSubmitWaitSemaphore(vk::ErrorContext *context,
                                            egl::ContextPriority priority,
                                            const vk::Semaphore &waitSemaphore,
                                            VkPipelineStageFlags waitSemaphoreStageMasks,
-                                           QueueSerial submitQueueSerial);
+                                           QueueSerial submitQueueSerial,
+                                           uint64_t presentID);
 
     template <typename ArgT>
     void collectGarbage(const vk::ResourceUse &use, ArgT garbageIn)
@@ -434,13 +436,15 @@ class Renderer : angle::NonCopyable
                                  const vk::Semaphore *signalSemaphore,
                                  const vk::SharedExternalFence *externalFence,
                                  std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-                                 const QueueSerial &submitQueueSerial);
+                                 const QueueSerial &submitQueueSerial,
+                                 uint64_t presentID);
 
     angle::Result submitPriorityDependency(vk::ErrorContext *context,
                                            vk::ProtectionTypes protectionTypes,
                                            egl::ContextPriority srcContextPriority,
                                            egl::ContextPriority dstContextPriority,
-                                           SerialIndex index);
+                                           SerialIndex index,
+                                           uint64_t presentID);
 
     void handleDeviceLost();
     angle::Result finishResourceUse(vk::ErrorContext *context, const vk::ResourceUse &use);
@@ -941,6 +945,8 @@ class Renderer : angle::NonCopyable
     VkPhysicalDeviceExternalMemoryHostPropertiesEXT mExternalMemoryHostProperties;
     VkPhysicalDeviceBufferDeviceAddressFeaturesKHR mBufferDeviceAddressFeatures;
     VkPhysicalDeviceShaderAtomicInt64Features mShaderAtomicInt64Features;
+    VkPhysicalDevicePresentIdFeaturesKHR mPresentIdFeatures;
+    VkPhysicalDeviceAntiLagFeaturesAMD mAntiLagFeaturesAMD;
 
     uint32_t mLegacyDitheringVersion = 0;
 
