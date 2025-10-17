@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d10f203f_61013d58",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-17T22:33:02Z",
+      "side": 1,
+      "message": "I think what I missed is that `requiredSpace` is the same on every call (right?). It just feels strange to calculate the size of the \"new\" uniforms and then use it as the size of the \"old\" uniforms, even though the uniforms are always the same size. Maybe we should rename `calcUniformUpdateRequiredSpace()` to `getUniformUpdateRequiredSpace()` or something...",
+      "parentUuid": "bb72c5d8_7275d275",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f997f0e_fe031da2",
         "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
         "patchSetId": 8
