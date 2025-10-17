@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a08b913_03334c9f",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-17T11:44:35Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 112,
+        "startChar": 37,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3967a4e7_c03922ca",
         "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
         "patchSetId": 3
@@ -31,6 +54,30 @@
       "writtenOn": "2025-10-15T17:59:18Z",
       "side": 1,
       "message": "We should use `createTextureView` instead, `colorReadRT` contains the source mip/layer.",
+      "range": {
+        "startLine": 317,
+        "startChar": 37,
+        "endLine": 317,
+        "endChar": 58
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65326664_fe4e1c67",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-17T11:44:35Z",
+      "side": 1,
+      "message": "I think colorReadRT-\u003egetTextureView() is also the cached texture view for this mip level/layer.",
+      "parentUuid": "3967a4e7_c03922ca",
       "range": {
         "startLine": 317,
         "startChar": 37,
@@ -197,6 +244,29 @@
         "startChar": 70,
         "endLine": 237,
         "endChar": 83
+      },
+      "revId": "f3618842922990b920966bda3e0029a0298d3762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ea7642_bdfb2e57",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-17T11:44:35Z",
+      "side": 1,
+      "message": "In what case would we have an ImageCopyPipelineKey that does notuse WgpuPipelineOp::ImageCopy? Which other enum values are you envisioning in the future?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 22
       },
       "revId": "f3618842922990b920966bda3e0029a0298d3762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
