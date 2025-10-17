@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb72c5d8_7275d275",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-17T17:44:39Z",
+      "side": 1,
+      "message": "In the first iteration, there will be no buffer allocated yet and it will go into the \"allocate new buffer and reset offset\" path at [ref].\n\nThe other option is to change `mCurrentDefaultUniformBufferOffset + requiredSpace \u003e mCurrentDefaultUniformBuffer-\u003erequestedSize()` to `mCurrentDefaultUniformBufferOffset + (requiredSpace * 2) \u003e mCurrentDefaultUniformBuffer-\u003erequestedSize()` and move this increment in the `else`.",
+      "parentUuid": "8e2170aa_906b0d5a",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f997f0e_fe031da2",
         "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
         "patchSetId": 8
@@ -161,6 +185,29 @@
         "startChar": 48,
         "endLine": 96,
         "endChar": 92
+      },
+      "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af71b2a_4e58ef11",
+        "filename": "src/libANGLE/renderer/wgpu/ProgramExecutableWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-17T17:44:39Z",
+      "side": 1,
+      "message": "ref",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 51
       },
       "revId": "e0a9d4592cb7bb56c5bccdf09d520c07e28155ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
