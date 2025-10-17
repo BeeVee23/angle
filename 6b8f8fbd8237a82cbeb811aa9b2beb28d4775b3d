@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a00f01d9_787d7014",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-17T13:21:05Z",
+      "side": 1,
+      "message": "Am I correct that that would be represented be TIntermBinary(EOpIndexIndirect, TIntermSwizzle(`a`, {0,1}), `i`)? So FindRootVariable() would still work for this case?",
+      "parentUuid": "61de32a7_0dd29801",
+      "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7111f4f3_4a3fbaaa",
         "filename": "src/compiler/translator/tree_util/ReplaceVariable.h",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-16T12:37:37Z",
       "side": 1,
       "message": "What\u0027s the reason for this? We wouldn\u0027t want to leave old declarations using the old variable, and if those are already transformed, then visiting the declarators would be a no-op, right?",
+      "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6abc99_d97c5f3a",
+        "filename": "src/compiler/translator/tree_util/ReplaceVariable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-17T13:21:05Z",
+      "side": 1,
+      "message": "Ah, I was doing this because I queued AST replacements and so the AST validation at the end of ReplaceVariables() would fail. But I don\u0027t have to queue replacements I can just replace directly in the AST.",
+      "parentUuid": "7111f4f3_4a3fbaaa",
       "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
