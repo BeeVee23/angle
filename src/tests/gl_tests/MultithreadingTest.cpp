@@ -3056,6 +3056,9 @@ TEST_P(MultithreadingTestES3, MultithreadedTextureUploadAndDraw)
         glFlush();
         ASSERT_NE(sync, nullptr);
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
         threadSynchronization.nextStep(Step::Thread0UploadFinish);
         ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
     };
@@ -3086,6 +3089,9 @@ TEST_P(MultithreadingTestES3, MultithreadedTextureUploadAndDraw)
         glFlush();
         ASSERT_GL_NO_ERROR();
         EXPECT_PIXEL_RECT_EQ(0, 0, kTexSize, kTexSize, GLColor::green);
+
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
 
         threadSynchronization.nextStep(Step::Finish);
     };
@@ -3373,6 +3379,9 @@ void main()
         ASSERT_NE(sync, nullptr);
         ASSERT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
         threadSynchronization.nextStep(Step::Thread0UploadFinish);
         ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
     };
@@ -3492,6 +3501,9 @@ void main()
             EXPECT_PIXEL_NE(x * w / 8, h / 4, 0, 0, 0, 0);
         }
         ASSERT_GL_NO_ERROR();
+
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
     };
 
     std::array<LockStepThreadFunc, 2> threadFuncs = {
@@ -3595,6 +3607,10 @@ void main()
         EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);
         ASSERT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
+        std::cerr << "All good on thread 0\n";
         threadSynchronization.nextStep(Step::Finish);
     };
 
@@ -3616,7 +3632,9 @@ void main()
         glBindBufferBase(GL_UNIFORM_BUFFER, 2, transparentRed);
 
         // Create the program
+        std::cerr << "Thread 1 create program...\n";
         program.makeRaster(kVS, kFS);
+        std::cerr << "Thread 1 create program... done\n";
         glUseProgram(program);
         uniformBufferIndex = glGetUniformBlockIndex(program, "buffer");
 
@@ -3644,6 +3662,10 @@ void main()
         EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::magenta);
         ASSERT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
+        std::cerr << "All good on thread 1\n";
         // Tell the other thread to finish up.
         threadSynchronization.nextStep(Step::Thread1FinishedDrawing);
         ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
@@ -3724,6 +3746,9 @@ TEST_P(MultithreadingTestES3, SharedFoveatedTexture)
         glTextureFoveationParametersQCOM(texture, 0, 0, 0.0f, 0.0f, 8.0f, 8.0f, 0.0f);
         EXPECT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
         threadSynchronization.nextStep(Step::Thread0ConfiguredTextureFoveation);
         ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
     };
@@ -3769,6 +3794,9 @@ TEST_P(MultithreadingTestES3, SharedFoveatedTexture)
         // Verify results
         EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
         ASSERT_GL_NO_ERROR();
+
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
 
         threadSynchronization.nextStep(Step::Finish);
     };
@@ -3969,6 +3997,9 @@ TEST_P(MultithreadingTest, ProgramLinkAndBind)
         EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
         ASSERT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
         threadSynchronization.nextStep(Step::Finish);
     };
 
@@ -4003,6 +4034,9 @@ TEST_P(MultithreadingTest, ProgramLinkAndBind)
         // Verify results
         EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
         ASSERT_GL_NO_ERROR();
+
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
 
         // Tell the other thread to finish up.
         threadSynchronization.nextStep(Step::Thread1FinishedDrawing);
@@ -4123,6 +4157,9 @@ void main()
         verify(kSurfaceWidth / 2, kSurfaceHeight / 2);
         ASSERT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
         if (index == 0)
         {
             threadSynchronization.nextStep(Step::Finish);
@@ -4224,6 +4261,9 @@ void main()
         }
         ASSERT_GL_NO_ERROR();
 
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
         threadSynchronization.nextStep(Step::Finish);
     };
     auto thread1 = [&](EGLDisplay dpy, EGLSurface surface, EGLContext context) {
@@ -4253,6 +4293,9 @@ void main()
         const GLColor expect(10, 50, 130, 220);
         EXPECT_PIXEL_RECT_EQ(0, 0, kSurfaceWidth, kSurfaceHeight, expect);
         ASSERT_GL_NO_ERROR();
+
+        // Clean up
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
 
         ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
     };
