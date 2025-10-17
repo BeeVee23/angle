@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195baf43_c79da96f",
+        "filename": "src/compiler/translator/Types.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-17T21:59:40Z",
+      "side": 1,
+      "message": "Is it possible to add a comment with examples of both cases?\n\ne.g.\n// mStructure-\u003esymbolType() \u003d\u003d SymbolType::Empty:\n// example here.\n\n// mStructure-\u003eisNameless()\n// example here.",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37f5ba5_626bfda1",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-17T21:59:40Z",
+      "side": 1,
+      "message": "can we add a comment providing an example of anonymous struct declaration?",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7090cb8e_28e7951f",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-17T21:59:40Z",
+      "side": 1,
+      "message": "Can this line be simplified to:\n\n```\nmSkippedDeclaringAnonymousStruct \u003d isAnonymousStructDeclaration;\n```",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f524c02f_932cd7df",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-17T21:59:40Z",
+      "side": 1,
+      "message": "if we ever reach here, mSkippedDeclaringAnonymousStruct is already false, should we remove this line?",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
