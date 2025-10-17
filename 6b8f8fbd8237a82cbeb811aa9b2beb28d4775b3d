@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5b222d_7e229833",
+        "filename": "src/compiler/translator/tree_util/IntermNode_util.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-17T13:50:58Z",
+      "side": 1,
+      "message": "Hmm yes, in quickly passing through, I read this as two `while` loops, not recursion, sorry",
+      "parentUuid": "a00f01d9_787d7014",
+      "revId": "6b8f8fbd8237a82cbeb811aa9b2beb28d4775b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7111f4f3_4a3fbaaa",
