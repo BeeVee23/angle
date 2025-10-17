@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c669d6_b1c5eb5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-17T17:43:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a3c972_2688fa85",
+      "revId": "a3763375d37c681ba7ae8ecf7eeb47c8c0b6ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "635b7812_d92e4142",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8d9c8ae_f9edecd1",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-17T17:43:26Z",
+      "side": 1,
+      "message": "The allocateStreamedVertexBuffer actually takes size_t, the real bug is that instanceCount and stride are int32, so the `instanceCount * stride` end up overflowing. There is no specific restriction in our code that size can not be more than 32 bit, even though technically it may fail allocation anyway. So CheckedNumeric here is not theoretically correct. The way this is fixed now is simply fix the overflowing problem and let it pass the correct size value down and let allocation code handle it in a consistent way. I think this is better fix (and memory allocation failure has to be handled correctly anyway, otherwise you will have other issues)",
+      "parentUuid": "635b7812_d92e4142",
+      "revId": "a3763375d37c681ba7ae8ecf7eeb47c8c0b6ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35c8b8e0_61c2afb2",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 11
@@ -48,6 +84,24 @@
       "writtenOn": "2025-10-17T03:15:31Z",
       "side": 1,
       "message": "Is this with both Linux and windows? They are very different drivers",
+      "revId": "a3763375d37c681ba7ae8ecf7eeb47c8c0b6ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e10fca_e50aca2a",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-17T17:43:26Z",
+      "side": 1,
+      "message": "Our bots only shows linux, so limiting to linux for now.",
+      "parentUuid": "35c8b8e0_61c2afb2",
       "revId": "a3763375d37c681ba7ae8ecf7eeb47c8c0b6ccdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
