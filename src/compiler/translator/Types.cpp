@@ -397,7 +397,8 @@ int TType::getDeepestStructNesting() const
 
 bool TType::isNamelessStruct() const
 {
-    return mStructure && mStructure->symbolType() == SymbolType::Empty;
+    return mStructure &&
+           (mStructure->symbolType() == SymbolType::Empty || mStructure->isNameless());
 }
 
 bool TType::isStructureContainingArrays() const
