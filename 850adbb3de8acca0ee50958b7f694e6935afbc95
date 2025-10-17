@@ -34,6 +34,24 @@
       "parentUuid": "ad6c455e_31cad43c",
       "revId": "850adbb3de8acca0ee50958b7f694e6935afbc95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf9f620_b61b56c6",
+        "filename": "src/tests/gl_tests/ProgramBinaryTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-17T13:44:51Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "parentUuid": "e8370b65_f11edef1",
+      "revId": "850adbb3de8acca0ee50958b7f694e6935afbc95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
