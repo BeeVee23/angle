@@ -39,6 +39,18 @@ class TIntermBlock;
 class TSymbolTable;
 
 [[nodiscard]] bool RewriteMultielementSwizzleAssignment(TCompiler *compiler, TIntermBlock *root);
+
+[[nodiscard]] bool IsMultielementSwizzleAssignment(TOperator op, TIntermTyped *assignedNode);
+
+// Some multielement swizzles are too complicated without other AST transformations. Namely, swizzle
+// assignments that are nested within other expressions or swizzle assignments whose operand has
+// side effects. This AST transformation doesn't handle those swizzle assignments.
+// `multielementSwizzleAssignment` must be an assignment to a multielement swizzle as determined by
+// `IsMultielementSwizzleAssignment()`.
+[[nodiscard]] bool CanRewriteMultiElementSwizzleAssignmentEasily(
+    TIntermBinary *multielementSwizzleAssignment,
+    TIntermNode *parent);
+
 }  // namespace sh
 
 #endif  // COMPILER_TRANSLATOR_TREEOPS_WGSL_REWRITE_MULTIELEMENTSWIZZLEASSIGNMENT_H_
