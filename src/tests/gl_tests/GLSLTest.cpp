@@ -811,6 +811,44 @@ void main() {
     ASSERT_GL_NO_ERROR();
 }
 
+// Tests a more complicated equality between structs that hold arrays of nested structs that
+// themselves hold arrays.
+TEST_P(GLSLTest_ES3, CompareEqualityOfNestedArrayOfStructs)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+out vec4 fragColor;
+uniform int u;
+
+struct A {
+  int arr[2];
+};
+
+struct B {
+  A arr[2];
+};
+
+void main() {
+  B first[2];
+  first[0].arr[0].arr[0] = 1 - u; // u == 0
+  B second[2];
+  second[0].arr[0].arr[0] = 1;
+
+  bool same = first == second;
+  fragColor = vec4(0);
+  if (same) {
+    fragColor = vec4(1);
+  }
+}
+)";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    glUseProgram(program);
+
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f, 1.0f, true);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
 TEST_P(GLSLTest_ES3, CompareInequalityOfArrayOfVectors)
 {
     constexpr char kFS[] = R"(#version 300 es
@@ -935,6 +973,43 @@ void main() {
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::transparentBlack);
 
     ASSERT_GL_NO_ERROR();
+}
+
+// CompareEqualityOfNestedArrayOfStructs, but inequality.
+TEST_P(GLSLTest_ES3, CompareInequalityOfNestedArrayOfStructs)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+out vec4 fragColor;
+uniform int u;
+
+struct A {
+  int arr[2];
+};
+
+struct B {
+  A arr[2];
+};
+
+void main() {
+  B first[2];
+  first[0].arr[0].arr[0] = 1 - u; // u == 0
+  B second[2];
+  second[0].arr[0].arr[0] = 1;
+
+  bool same = first != second;
+  fragColor = vec4(0);
+  if (same) {
+    fragColor = vec4(1);
+  }
+}
+)";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    glUseProgram(program);
+
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f, 1.0f, true);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
 }
 
 // Test that array of fragment shader outputs is processed properly and draws
