@@ -30,6 +30,8 @@ class WGSLProgramPrelude
 
     WGSLWrapperFunction assign(const TType &dest, const TType &src, TOperator op);
 
+    WGSLWrapperFunction compareEqual(const TType &comparedTypes);
+
     void outputPrelude(TInfoSinkBase &sink);
 
   private:
@@ -54,6 +56,8 @@ class WGSLProgramPrelude
         }
     };
     TMap<Assignment, FuncId> mAssigned;
+
+    TMap<TType, FuncId> mComparedEqualTypes;
 };
 }  // namespace sh
 
