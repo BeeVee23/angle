@@ -5,11 +5,14 @@
 //
 
 #include "compiler/translator/wgsl/WGSLProgramPrelude.h"
+
 #include "common/log_utils.h"
 #include "compiler/translator/BaseTypes.h"
+#include "compiler/translator/Common.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/ImmutableStringBuilder.h"
 #include "compiler/translator/Operator_autogen.h"
+#include "compiler/translator/Symbol.h"
 #include "compiler/translator/util.h"
 #include "compiler/translator/wgsl/Utils.h"
 
@@ -48,9 +51,17 @@ ImmutableString ConcatId(const char *prefix, uint64_t funcId)
 }
 
 template <typename T>
-uint64_t InsertIntoMapWithUniqueId(uint64_t &idCounter, TMap<T, uint64_t> &map, const T &key)
+uint64_t InsertIntoMapWithUniqueId(uint64_t &idCounter,
+                                   TMap<T, uint64_t> &map,
+                                   const T &key,
+                                   bool *wasInserted = nullptr)
 {
     auto [iterator, inserted] = map.try_emplace(key, idCounter);
+
+    if (wasInserted)
+    {
+        *wasInserted = inserted;
+    }
 
     if (inserted)
     {
@@ -58,6 +69,31 @@ uint64_t InsertIntoMapWithUniqueId(uint64_t &idCounter, TMap<T, uint64_t> &map, 
     }
 
     return iterator->second;
+}
+
+TString ComparisonFunctionName(const TType &comparedType)
+{
+    TStringStream funcNameStr;
+    funcNameStr << "compare_";
+    RecurseType(
+        comparedType,
+        [&](const TType &arrType) {
+            funcNameStr << "array" << arrType.getOutermostArraySize() << "_";
+            return true;
+        },
+        [&](const TType &structType) {
+            funcNameStr << "struct" << structType.getStruct()->name();
+            return false;
+        },
+        [&](const TType &matType) {
+            funcNameStr << matType.getBuiltInTypeNameString();
+            return false;
+        },
+        [&](const TType &basicType) {
+            funcNameStr << basicType.getBuiltInTypeNameString();
+            return false;
+        });
+    return funcNameStr.str();
 }
 }  // namespace
 
@@ -145,6 +181,37 @@ WGSLWrapperFunction WGSLProgramPrelude::assign(const TType &dest, const TType &s
             return {BuildConcatenatedImmutableString(ConcatId("assignPriv", uniqueId), "(&"),
                     kEndParanthesis};
     }
+}
+
+WGSLWrapperFunction WGSLProgramPrelude::compareEqual(const TType &comparedType)
+{
+    std::optional<WGSLWrapperFunction> returnedFuncName;
+
+    // Adds each individual type (arrays, structure, matrices) to the list of types that need to be
+    // compared.
+    auto recurseTypeCallback = [&](const TType &type) -> bool {
+        bool wasInserted = false;
+        uint64_t uniqueId =
+            InsertIntoMapWithUniqueId(mUniqueFuncId, mComparedEqualTypes, type, &wasInserted);
+
+        // On the first call we need to build the function name for the WGSL traverser to insert
+        // into the WGSL output.
+        if (!returnedFuncName)
+        {
+            returnedFuncName.emplace(
+                BuildConcatenatedImmutableString(
+                    ConcatId(ComparisonFunctionName(type).c_str(), uniqueId), "("),
+                kEndParanthesis);
+        }
+
+        return wasInserted;
+    };
+
+    RecurseType(comparedType, recurseTypeCallback, recurseTypeCallback, recurseTypeCallback,
+                [](const TType &) { return false; });
+
+    ASSERT(returnedFuncName.has_value());
+    return returnedFuncName.value();
 }
 
 void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
@@ -240,6 +307,106 @@ void WGSLProgramPrelude::outputPrelude(TInfoSinkBase &sink)
         };
         genAssignment(ImmutableString("private"), ConcatId("assignPriv", assigned.second));
         genAssignment(ImmutableString("function"), ConcatId("assignFunc", assigned.second));
+    }
+
+    for (auto &[comparedType, id] : mComparedEqualTypes)
+    {
+        ImmutableString funcName = ConcatId(ComparisonFunctionName(comparedType).c_str(), id);
+
+        TStringStream comparedTypeStr;
+        WriteWgslType(comparedTypeStr, comparedType, {});
+
+        // The basic units of comparison are scalars and vectors, all other comparisons have
+        // generated WGSL comparison functions.
+        auto emitBasicTypeComparisonOrFuncCall = [&](const TType &type, ImmutableString first,
+                                                     ImmutableString second) {
+            if (type.isScalar())
+            {
+                sink << first << " == " << second;
+            }
+            else if (type.isVector())
+            {
+                sink << "all(" << first << " == " << second << ")";
+            }
+            else
+            {
+                ImmutableString elementTypeComparisonFuncName =
+                    ConcatId(ComparisonFunctionName(type).c_str(), mComparedEqualTypes[type]);
+                sink << elementTypeComparisonFuncName << "(" << first << ", " << second << ")";
+            }
+        };
+
+        sink << "fn " << funcName << "(first : " << comparedTypeStr.str()
+             << ", second : " << comparedTypeStr.str() << ") -> bool {\n";
+        if (comparedType.isArray())
+        {
+            // TODO(anglebug.com/42267100): this does NOT work with all arrays in the uniform
+            // address space because arrays with stride < 16 have their elements inside wrapper
+            // structs.
+
+            // Compare each element.
+            sink << "  for (var i : u32 = 0; i < " << comparedType.getOutermostArraySize()
+                 << "; i++) {;\n";
+
+            TType elementType(comparedType);
+            elementType.toArrayElementType();
+            sink << "    " << "if (!(";
+            emitBasicTypeComparisonOrFuncCall(elementType, ImmutableString("first[i]"),
+                                              ImmutableString("second[i]"));
+            sink << ")) { return false; }\n";
+            sink << "  }\n";
+            sink << "  return true;\n";
+        }
+        else if (comparedType.getStruct())
+        {
+            sink << "  return ";
+            bool firstField = true;
+            for (const TField *field : comparedType.getStruct()->fields())
+            {
+                // TODO(anglebug.com/42267100): this does NOT work with all uniform structs since
+                // some have different field names. Specifically matCx2 is destructured.
+                if (!firstField)
+                {
+                    sink << " && ";
+                }
+                else
+                {
+                    firstField = false;
+                }
+                TStringStream fieldNameStr;
+                WriteNameOf(fieldNameStr, *field);
+                emitBasicTypeComparisonOrFuncCall(
+                    *field->type(),
+                    BuildConcatenatedImmutableString("first.", fieldNameStr.str().c_str()),
+                    BuildConcatenatedImmutableString("second.", fieldNameStr.str().c_str()));
+            }
+            sink << ";\n";
+        }
+        else if (comparedType.isMatrix())
+        {
+            sink << "  return ";
+            bool firstField = true;
+            for (uint32_t col = 0; col < comparedType.getCols(); col++)
+            {
+                if (!firstField)
+                {
+                    sink << " && ";
+                }
+                else
+                {
+                    firstField = false;
+                }
+                TType colType = comparedType;
+                colType.toMatrixColumnType();
+
+                emitBasicTypeComparisonOrFuncCall(
+                    colType, BuildConcatenatedImmutableString("first[", col, "]"),
+                    BuildConcatenatedImmutableString("second[", col, "]"));
+            }
+            sink << ";\n";
+        }
+
+        sink << "}\n";
     }
 }
 

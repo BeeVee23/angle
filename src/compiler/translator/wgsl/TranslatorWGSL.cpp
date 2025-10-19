@@ -682,10 +682,10 @@ OperatorInfo OutputWGSLTraverser::useOperatorAndGetInfo(TIntermNode *current,
         case TOperator::EOpNotEqualComponentWise:
             return {"!="};
 
-        // TODO(anglebug.com/42267100): structs, matrices, and arrays are not comparable with WGSL's
-        // == or !=. Comparing vectors results in a component-wise comparison returning a boolean
-        // vector, which is different from GLSL (which use equal(vec, vec) for component-wise
-        // comparison)
+        // Structs, matrices, and arrays are not comparable with WGSL's
+        // == or !=, and need generated WGSL functions for comparison. Comparing vectors results in
+        // a component-wise comparison returning a boolean vector, which is different from GLSL
+        // (which use equal(vec, vec) for component-wise comparison)
         case TOperator::EOpEqual:
             if (argType0->isVector() && argType1->isVector())
             {
@@ -695,10 +695,16 @@ OperatorInfo OutputWGSLTraverser::useOperatorAndGetInfo(TIntermNode *current,
             if ((argType0->getStruct() && argType1->getStruct()) ||
                 (argType0->isArray() && argType1->isArray()) ||
                 (argType0->isMatrix() && argType1->isMatrix()))
-
             {
-                UNIMPLEMENTED();
-                return {"TODO_operator"};
+                if (*argType0 != *argType1)
+                {
+                    // TODO(anglebug.com/42267100): check if it's possible to reach here with
+                    // different basic types. GLSL validater makes sure structs are the same, arrays
+                    // are the same size, and matrices and vectors are the same size, but may not
+                    // validate that basic types are the same.
+                    UNIMPLEMENTED();
+                }
+                return {nullptr, mPrelude->compareEqual(*argType0)};
             }
 
             return {"=="};
@@ -706,15 +712,26 @@ OperatorInfo OutputWGSLTraverser::useOperatorAndGetInfo(TIntermNode *current,
         case TOperator::EOpNotEqual:
             if ((argType0->isVector() && argType1->isVector()))
             {
-                return {"!=", WGSLWrapperFunction{ImmutableString("all("), ImmutableString(")")}};
+                return {"!=", WGSLWrapperFunction{ImmutableString("any("), ImmutableString(")")}};
             }
 
             if ((argType0->getStruct() && argType1->getStruct()) ||
                 (argType0->isArray() && argType1->isArray()) ||
                 (argType0->isMatrix() && argType1->isMatrix()))
             {
-                UNIMPLEMENTED();
-                return {"TODO_operator"};
+                if (*argType0 != *argType1)
+                {
+                    // TODO(anglebug.com/42267100): check if it's possible to reach here with
+                    // different basic types. GLSL validater makes sure structs are the same, arrays
+                    // are the same size, and matrices and vectors are the same size, but may not
+                    // validate that basic types are the same.
+                    UNIMPLEMENTED();
+                }
+                WGSLWrapperFunction compareEqual = mPrelude->compareEqual(*argType0);
+                // Compare the operands equal and invert the result.
+                compareEqual.prefix = BuildConcatenatedImmutableString("!(", compareEqual.prefix);
+                compareEqual.suffix = BuildConcatenatedImmutableString(compareEqual.suffix, ")");
+                return {nullptr, compareEqual};
             }
 
             return {"!="};
