@@ -6,6 +6,8 @@
 
 #include "compiler/translator/wgsl/Utils.h"
 
+#include <functional>
+
 #include "common/log_utils.h"
 #include "compiler/translator/BaseTypes.h"
 #include "compiler/translator/Common.h"
@@ -360,6 +362,52 @@ GlobalVars FindGlobalVars(TIntermBlock *root)
         }
     }
     return globals;
+}
+
+void RecurseType(const TType &type,
+                 std::function<bool(const TType &type)> arrCallback,
+                 std::function<bool(const TType &type)> structCallback,
+                 std::function<bool(const TType &type)> matCallback,
+                 std::function<bool(const TType &type)> basicTypeCallback)
+{
+    TType smallerType(type);
+    if (smallerType.isArray())
+    {
+        if (!arrCallback(type))
+        {
+            return;
+        }
+        smallerType.toArrayElementType();
+        RecurseType(smallerType, arrCallback, structCallback, matCallback, basicTypeCallback);
+    }
+    else if (smallerType.getStruct())
+    {
+        if (!structCallback(type))
+        {
+            return;
+        }
+        for (const TField *field : smallerType.getStruct()->fields())
+        {
+            RecurseType(*field->type(), arrCallback, structCallback, matCallback,
+                        basicTypeCallback);
+        }
+    }
+    else if (smallerType.isMatrix())
+    {
+        if (!matCallback(type))
+        {
+            return;
+        }
+        smallerType.toMatrixColumnType();
+        RecurseType(smallerType, arrCallback, structCallback, matCallback, basicTypeCallback);
+    }
+    else
+    {
+        if (!basicTypeCallback(type))
+        {
+            return;
+        }
+    }
 }
 
 WgslPointerAddressSpace GetWgslAddressSpaceForPointer(const TType &type)

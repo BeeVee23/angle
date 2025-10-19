@@ -7,6 +7,7 @@
 #ifndef COMPILER_TRANSLATOR_WGSL_UTILS_H_
 #define COMPILER_TRANSLATOR_WGSL_UTILS_H_
 
+#include <functional>
 #include "compiler/translator/Common.h"
 #include "compiler/translator/InfoSink.h"
 #include "compiler/translator/IntermNode.h"
@@ -69,6 +70,26 @@ bool ElementTypeNeedsUniformWrapperStruct(bool inUniformAddressSpace, const TTyp
 
 using GlobalVars = TMap<ImmutableString, TIntermDeclaration *>;
 GlobalVars FindGlobalVars(TIntermBlock *root);
+
+// Calls the appropriate callback on progressively "smaller" types recursively.
+// E.g.
+// struct A { int nestedArray[3]; mat2x2 mat; };
+// A array[10];
+//
+// Calling this on the type of `A` gives:
+// arrCallback(A[10]);
+// structCallback(A);
+// arrCallback(int[3]);
+// basicTypeCallback(int);
+// matCallback(mat2x2);
+// basicTypeCallback(vec2);
+//
+// If one of the callbacks returns false, this stops recursing down that particular path.
+void RecurseType(const TType &type,
+                 std::function<bool(const TType &type)> arrCallback,
+                 std::function<bool(const TType &type)> structCallback,
+                 std::function<bool(const TType &type)> matCallback,
+                 std::function<bool(const TType &type)> basicTypeCallback);
 
 enum class WgslPointerAddressSpace
 {
