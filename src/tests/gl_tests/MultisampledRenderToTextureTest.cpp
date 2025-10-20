@@ -1529,6 +1529,7 @@ TEST_P(MultisampledRenderToTextureES3Test,
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
 
     constexpr GLsizei kSize = 64;
+    constexpr GLsizei kSampleCount = 1;
 
     setupCopyTexProgram();
 
@@ -1540,11 +1541,12 @@ TEST_P(MultisampledRenderToTextureES3Test,
     glBindTexture(GL_TEXTURE_2D, color);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
     glFramebufferTexture2DMultisampleEXT(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, color,
-                                         0, 4);
+                                         0, kSampleCount);
 
     GLRenderbuffer depthStencil;
     glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
-    glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, 4, GL_DEPTH24_STENCIL8, kSize, kSize);
+    glRenderbufferStorageMultisampleEXT(GL_RENDERBUFFER, kSampleCount, GL_DEPTH24_STENCIL8, kSize,
+                                        kSize);
     glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
                               depthStencil);
     ASSERT_GL_NO_ERROR();

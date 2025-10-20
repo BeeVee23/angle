@@ -1283,8 +1283,9 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         blitColorBuffer &&
         srcFramebufferVk->getColorReadRenderTarget()->getImageForCopy().getSamples() > 1;
     const bool isDepthStencilResolve =
-        (blitDepthBuffer || blitStencilBuffer) &&
-        srcFramebufferVk->getDepthStencilRenderTarget()->getImageForCopy().getSamples() > 1;
+        (blitDepthBuffer || blitStencilBuffer) /*&&
+        srcFramebufferVk->getDepthStencilRenderTarget()->getImageForCopy().getSamples() > 1*/
+        ;
     const bool isResolve = isColorResolve || isDepthStencilResolve;
 
     bool srcFramebufferFlippedY = contextVk->isViewportFlipEnabledForReadFBO();
