@@ -22,6 +22,30 @@
       },
       "revId": "c4fbaed8315e43de70cb72970b3dacbea813d578",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d80e234_02714827",
+        "filename": "src/tests/gl_tests/MultithreadingTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3613,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T20:51:42Z",
+      "side": 1,
+      "message": "Oops, they are debug logs. Removed.",
+      "parentUuid": "214eabba_3aa31f7a",
+      "range": {
+        "startLine": 3613,
+        "startChar": 8,
+        "endLine": 3613,
+        "endChar": 46
+      },
+      "revId": "c4fbaed8315e43de70cb72970b3dacbea813d578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
