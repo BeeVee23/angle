@@ -757,6 +757,8 @@ bool TCompiler::getShaderBinary(const ShHandle compilerHandle,
                                 const ShCompileOptions &compileOptions,
                                 ShaderBinaryBlob *const binaryOut)
 {
+    ASSERT(binaryOut);
+
     if (!compile(shaderStrings, numStrings, compileOptions))
     {
         return false;
@@ -789,8 +791,7 @@ bool TCompiler::getShaderBinary(const ShHandle compilerHandle,
 
     state.serialize(stream);
 
-    ASSERT(binaryOut);
-    *binaryOut = std::move(stream.getData());
+    *binaryOut = stream.takeData();
     return true;
 }
 

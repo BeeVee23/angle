@@ -844,12 +844,12 @@ SharedCompileJob Shader::getCompileJob(SharedCompiledShaderState *compiledStateO
 
 angle::Result Shader::serialize(const Context *context, angle::MemoryBuffer *binaryOut) const
 {
-    BinaryOutputStream stream;
+    ASSERT(binaryOut);
 
+    BinaryOutputStream stream;
     stream.writeInt(kShaderCacheIdentifier);
     mState.mCompiledState->serialize(stream);
 
-    ASSERT(binaryOut);
     if (!binaryOut->resize(stream.length()))
     {
         ANGLE_PERF_WARNING(context->getState().getDebug(), GL_DEBUG_SEVERITY_LOW,
@@ -858,7 +858,7 @@ angle::Result Shader::serialize(const Context *context, angle::MemoryBuffer *bin
         return angle::Result::Stop;
     }
 
-    memcpy(binaryOut->data(), stream.data(), stream.length());
+    memcpy(binaryOut->data(), stream.span().data(), stream.span().size());
 
     return angle::Result::Continue;
 }
@@ -902,7 +902,7 @@ bool Shader::loadBinaryImpl(const Context *context,
                             angle::JobResultExpectancy resultExpectancy,
                             bool generatedWithOfflineCompiler)
 {
-    BinaryInputStream stream(binary, length);
+    BinaryInputStream stream(angle::Span(static_cast<const uint8_t *>(binary), length));
 
     mState.mCompiledState = std::make_shared<CompiledShaderState>(mState.getShaderType());
 
@@ -912,8 +912,8 @@ bool Shader::loadBinaryImpl(const Context *context,
         // Load binary from a glShaderBinary call.
         // Validation layer should have already verified that the shader program version and shader
         // type match
-        std::vector<uint8_t> commitString(angle::GetANGLEShaderProgramVersionHashSize(), 0);
-        stream.readBytes(commitString.data(), commitString.size());
+        std::vector<uint8_t> commitString(angle::GetANGLEShaderProgramVersionHashSize());
+        stream.readBytes(commitString);
         ASSERT(memcmp(commitString.data(), angle::GetANGLEShaderProgramVersion(),
                       commitString.size()) == 0);
 
@@ -931,10 +931,10 @@ bool Shader::loadBinaryImpl(const Context *context,
         // In the absence of element-by-element serialize/deserialize functions, read
         // ShCompileOptions and ShBuiltInResources as raw binary blobs.
         ShCompileOptions compileOptions;
-        stream.readBytes(reinterpret_cast<uint8_t *>(&compileOptions), sizeof(ShCompileOptions));
+        stream.readBytes(angle::byte_span_from_ref(compileOptions));
 
         ShBuiltInResources resources;
-        stream.readBytes(reinterpret_cast<uint8_t *>(&resources), sizeof(ShBuiltInResources));
+        stream.readBytes(angle::byte_span_from_ref(resources));
 
         setShaderKey(context, compileOptions, outputType, resources);
     }

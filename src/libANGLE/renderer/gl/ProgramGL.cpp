@@ -226,7 +226,7 @@ angle::Result ProgramGL::load(const gl::Context *context,
     // Read the binary format, size and blob
     GLenum binaryFormat   = stream->readInt<GLenum>();
     GLint binaryLength    = stream->readInt<GLint>();
-    const uint8_t *binary = stream->data() + stream->offset();
+    const uint8_t *binary = stream->span().subspan(stream->offset()).data();
     stream->skip(binaryLength);
 
     // Load the binary

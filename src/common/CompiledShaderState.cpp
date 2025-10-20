@@ -628,8 +628,7 @@ void CompiledShaderState::deserialize(gl::BinaryInputStream &stream)
             stream.readInt(&advancedBlendEquationBits);
             advancedBlendEquations = gl::BlendEquationBitSet(advancedBlendEquationBits);
             pixelLocalStorageFormats.resize(stream.readInt<size_t>());
-            stream.readBytes(reinterpret_cast<uint8_t *>(pixelLocalStorageFormats.data()),
-                             pixelLocalStorageFormats.size());
+            stream.readBytes(angle::as_writable_byte_span(pixelLocalStorageFormats));
             break;
         }
         case gl::ShaderType::Geometry:
@@ -649,13 +648,13 @@ void CompiledShaderState::deserialize(gl::BinaryInputStream &stream)
 
             {
                 unsigned char value;
-                stream.readBytes(&value, 1);
+                stream.readBytes(angle::span_from_ref(value));
                 geometryShaderInputPrimitiveType = static_cast<gl::PrimitiveMode>(value);
             }
 
             {
                 unsigned char value;
-                stream.readBytes(&value, 1);
+                stream.readBytes(angle::span_from_ref(value));
                 geometryShaderOutputPrimitiveType = static_cast<gl::PrimitiveMode>(value);
             }
 

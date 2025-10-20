@@ -968,7 +968,7 @@ void ProgramExecutable::load(gl::BinaryInputStream *stream)
     size_t plsCount = stream->readInt<size_t>();
     ASSERT(mPixelLocalStorageFormats.empty());
     mPixelLocalStorageFormats.resize(plsCount);
-    stream->readBytes(reinterpret_cast<uint8_t *>(mPixelLocalStorageFormats.data()), plsCount);
+    stream->readBytes(angle::as_writable_byte_span(mPixelLocalStorageFormats));
 
     // These values are currently only used by PPOs, so only load them when the program is marked
     // separable to save memory.

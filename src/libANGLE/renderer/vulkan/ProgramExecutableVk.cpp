@@ -821,7 +821,7 @@ angle::Result ProgramExecutableVk::load(ContextVk *contextVk,
         {
             bool compressedData = false;
             stream->readBool(&compressedData);
-            stream->readBytes(compressedPipelineData.data(), compressedPipelineDataSize);
+            stream->readBytes(compressedPipelineData);
             // Initialize the pipeline cache based on cached data.
             ANGLE_TRY(initializePipelineCache(contextVk, compressedData, compressedPipelineData));
         }

@@ -29,6 +29,7 @@ TEST(BinaryInputStream, Overflow)
     std::vector<uint8_t> data(dataSize + slopSize);
     std::fill(data.begin(), data.begin() + dataSize, goodValue);
     std::fill(data.begin() + dataSize, data.end(), badValue);
+    angle::Span<const uint8_t> goodData = angle::Span(data).first(dataSize);
 
     std::vector<uint8_t> outputData(dataSize);
 
@@ -36,8 +37,8 @@ TEST(BinaryInputStream, Overflow)
 
     {
         // One large read
-        gl::BinaryInputStream stream(data.data(), dataSize);
-        stream.readBytes(outputData.data(), dataSize);
+        gl::BinaryInputStream stream(goodData);
+        stream.readBytes(outputData);
         ASSERT_FALSE(stream.error());
         ASSERT_TRUE(std::all_of(outputData.begin(), outputData.end(), checkDataIsSafe));
         ASSERT_TRUE(stream.endOfStream());
@@ -45,10 +46,10 @@ TEST(BinaryInputStream, Overflow)
 
     {
         // Two half-sized reads
-        gl::BinaryInputStream stream(data.data(), dataSize);
-        stream.readBytes(outputData.data(), dataSize / 2);
+        gl::BinaryInputStream stream(goodData);
+        stream.readBytes(angle::Span(outputData).first(dataSize / 2));
         ASSERT_FALSE(stream.error());
-        stream.readBytes(outputData.data() + dataSize / 2, dataSize / 2);
+        stream.readBytes(angle::Span(outputData).subspan(dataSize / 2, dataSize / 2));
         ASSERT_FALSE(stream.error());
         ASSERT_TRUE(std::all_of(outputData.begin(), outputData.end(), checkDataIsSafe));
         ASSERT_TRUE(stream.endOfStream());
@@ -56,17 +57,20 @@ TEST(BinaryInputStream, Overflow)
 
     {
         // One large read that is too big
-        gl::BinaryInputStream stream(data.data(), dataSize);
-        stream.readBytes(outputData.data(), dataSize + 1);
+        gl::BinaryInputStream stream(goodData);
+        // SAFETY: unsafe, required for test.
+        stream.readBytes(angle::Span(outputData.data(), dataSize + 1));
         ASSERT_TRUE(stream.error());
     }
 
     {
         // Two reads, one that overflows the offset
-        gl::BinaryInputStream stream(data.data(), dataSize);
-        stream.readBytes(outputData.data(), dataSize - 1);
+        gl::BinaryInputStream stream(goodData);
+        stream.readBytes(angle::Span(outputData).first(dataSize - 1));
         ASSERT_FALSE(stream.error());
-        stream.readBytes(outputData.data(), std::numeric_limits<size_t>::max() - dataSize - 2);
+        // SAFETY: unsafe, required for test.
+        stream.readBytes(
+            angle::Span(outputData.data(), std::numeric_limits<size_t>::max() - dataSize - 2));
     }
 }
 
@@ -79,14 +83,10 @@ TEST(BinaryStream, IntVector)
     gl::BinaryOutputStream out;
     out.writeVector(writeData);
 
-    gl::BinaryInputStream in(out.data(), out.length());
+    gl::BinaryInputStream in(out.span());
     in.readVector(&readData);
 
-    ASSERT_EQ(writeData.size(), readData.size());
-
-    for (size_t i = 0; i < writeData.size(); ++i)
-    {
-        ASSERT_EQ(writeData[i], readData[i]);
-    }
+    ASSERT_EQ(writeData, readData);
 }
+
 }  // namespace angle
