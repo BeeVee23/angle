@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133515d1_65fcf1a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T21:08:44Z",
+      "side": 1,
+      "message": "If we don\u0027t have any, it\u0027d be good to specifically test these, like draw with a framebuffer, change only the srgb write control, then draw again. Or draw with a framebuffer, dispatch writing to the texture that\u0027s attached to it (so it\u0027s recreated with the STORAGE flag), barrier, then draw again to the framebuffer.",
+      "revId": "b3c649b8aced55dc5175a9d2239af1a59bf84856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a326ed20_62033545",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2578,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T21:08:44Z",
+      "side": 1,
+      "message": "You can deduplicate this:\n\n```suggestion\n            case gl::Framebuffer::DIRTY_BIT_DEPTH_ATTACHMENT:\n            case gl::Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT:\n            case gl::Framebuffer::DIRTY_BIT_DEPTH_BUFFER_CONTENTS:\n            case gl::Framebuffer::DIRTY_BIT_STENCIL_BUFFER_CONTENTS:\n                ANGLE_TRY(updateDepthStencilAttachment(context));\n                shouldUpdateLayerCount      \u003d true;\n                dirtyDepthStencilAttachment \u003d true;\n                shouldClearAttachmentCache  \u003d dirtyBit \u003d\u003d gl::Framebuffer::DIRTY_BIT_DEPTH_ATTACHMENT || dirtyBit \u003d\u003d gl::Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT;\n                break;\n```",
+      "range": {
+        "startLine": 2566,
+        "startChar": 0,
+        "endLine": 2578,
+        "endChar": 22
+      },
+      "revId": "b3c649b8aced55dc5175a9d2239af1a59bf84856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a2d251_5ec27581",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2747,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T21:08:44Z",
+      "side": 1,
+      "message": "Actually even better is if you take the calculation of `shouldClearAttachmentCache` out of the loop. Basically something like:\n\n```suggestion\n    constexpr ... kDirtyBitsThatAffectAttachments \u003d ~(DIRTY_BIT_DEPTH_BUFFER_CONTENTS | DIRTY_BIT_STENCIL_BUFFER_CONTENTS | ...);\n    if ((dirtyBits \u0026 kDirtyBitsThatDontAffectAttachments) !\u003d 0)\n    {\n        clearCachedAttachmentData();\n    }\n```",
+      "range": {
+        "startLine": 2744,
+        "startChar": 0,
+        "endLine": 2747,
+        "endChar": 5
+      },
+      "revId": "b3c649b8aced55dc5175a9d2239af1a59bf84856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4174a15_2cdec21c",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T21:08:44Z",
+      "side": 1,
+      "message": "Is there a way to avoid this expensive check? What\u0027s missing from the dirty bits clearing `mUnpackedAttachments` when the attachments can\u0027t be reused?",
+      "revId": "b3c649b8aced55dc5175a9d2239af1a59bf84856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
