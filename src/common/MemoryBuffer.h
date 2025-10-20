@@ -14,6 +14,7 @@
 #include "common/Optional.h"
 #include "common/angleutils.h"
 #include "common/debug.h"
+#include "common/span.h"
 
 #include <stdint.h>
 #include <cstddef>
@@ -62,6 +63,7 @@ class MemoryBuffer final : NonCopyable
     size_t capacity() const { return mCapacity; }
     bool empty() const { return mSize == 0; }
 
+    angle::Span<const uint8_t> const span() { return angle::Span<const uint8_t>(data(), size()); }
     const uint8_t *data() const { return mData; }
     uint8_t *data()
     {

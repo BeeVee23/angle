@@ -16,11 +16,13 @@
 #include <stdint.h>
 #include <cstddef>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
 #include "common/mathutil.h"
+#include "common/span.h"
 
 namespace gl
 {
@@ -36,13 +38,7 @@ struct PromotedIntegerType
 class BinaryInputStream : angle::NonCopyable
 {
   public:
-    BinaryInputStream(const void *data, size_t length)
-    {
-        mError  = false;
-        mOffset = 0;
-        mData   = static_cast<const uint8_t *>(data);
-        mLength = length;
-    }
+    BinaryInputStream(angle::Span<const uint8_t> data) : mData(data) {}
 
     // readInt will generate an error for bool types
     template <class IntT>
@@ -71,7 +67,7 @@ class BinaryInputStream : angle::NonCopyable
         if (size > 0)
         {
             param->resize(size);
-            readBytes(reinterpret_cast<uint8_t *>(param->data()), param->size() * sizeof(T));
+            readBytes(angle::as_writable_byte_span(*param));
         }
     }
 
@@ -79,14 +75,14 @@ class BinaryInputStream : angle::NonCopyable
     void readPackedEnumMap(angle::PackedEnumMap<E, T> *param)
     {
         static_assert(std::is_trivially_copyable<T>(), "must be memcpy-able");
-        readBytes(reinterpret_cast<uint8_t *>(param->data()), param->size() * sizeof(T));
+        readBytes(angle::as_writable_bytes(angle::Span<T>(*param)));
     }
 
     template <class T>
     void readStruct(T *param)
     {
         static_assert(std::is_trivially_copyable<T>(), "must be memcpy-able");
-        readBytes(reinterpret_cast<uint8_t *>(param), sizeof(T));
+        readBytes(angle::byte_span_from_ref(*param));
     }
 
     template <class EnumT>
@@ -111,7 +107,10 @@ class BinaryInputStream : angle::NonCopyable
 
     void readBool(bool *outValue) { *outValue = readBool(); }
 
-    void readBytes(unsigned char outArray[], size_t count) { read<unsigned char>(outArray, count); }
+    void readBytes(angle::Span<unsigned char> outArray)
+    {
+        read<unsigned char>(outArray.data(), outArray.size());
+    }
     const unsigned char *getBytes(size_t count) { return read<unsigned char>(nullptr, count); }
 
     std::string readString()
@@ -125,7 +124,6 @@ class BinaryInputStream : angle::NonCopyable
     {
         size_t length;
         readInt(&length);
-
         if (mError)
         {
             return;
@@ -133,14 +131,14 @@ class BinaryInputStream : angle::NonCopyable
 
         angle::CheckedNumeric<size_t> checkedOffset(mOffset);
         checkedOffset += length;
-
-        if (!checkedOffset.IsValid() || mOffset + length > mLength)
+        if (!checkedOffset.IsValid() || checkedOffset.ValueOrDie() > mData.size())
         {
             mError = true;
             return;
         }
 
-        v->assign(reinterpret_cast<const char *>(mData) + mOffset, length);
+        angle::Span chars = angle::as_chars(mData).subspan(mOffset, length);
+        v->assign(chars.data(), chars.size());
         mOffset = checkedOffset.ValueOrDie();
     }
 
@@ -155,8 +153,7 @@ class BinaryInputStream : angle::NonCopyable
     {
         angle::CheckedNumeric<size_t> checkedOffset(mOffset);
         checkedOffset += length;
-
-        if (!checkedOffset.IsValid() || mOffset + length > mLength)
+        if (!checkedOffset.IsValid() || checkedOffset.ValueOrDie() > mData.size())
         {
             mError = true;
             return;
@@ -168,21 +165,20 @@ class BinaryInputStream : angle::NonCopyable
     size_t offset() const { return mOffset; }
     size_t remainingSize() const
     {
-        ASSERT(mLength >= mOffset);
-        return mLength - mOffset;
+        ASSERT(mData.size() >= mOffset);
+        return mData.size() - mOffset;
     }
 
     bool error() const { return mError; }
-
-    bool endOfStream() const { return mOffset == mLength; }
-
-    const uint8_t *data() { return mData; }
+    bool endOfStream() const { return mOffset == mData.size(); }
+    angle::Span<const uint8_t> span() const { return mData; }
 
   private:
-    bool mError;
-    size_t mOffset;
-    const uint8_t *mData;
-    size_t mLength;
+    bool mError    = false;
+    size_t mOffset = 0;
+    angle::Span<const uint8_t> mData;
+
+    const uint8_t *data() const { return mData.data(); }
 
     template <typename T>
     const uint8_t *read(T *v, size_t num)
@@ -200,13 +196,13 @@ class BinaryInputStream : angle::NonCopyable
         angle::CheckedNumeric<size_t> checkedOffset(mOffset);
         checkedOffset += checkedLength;
 
-        if (!checkedOffset.IsValid() || checkedOffset.ValueOrDie() > mLength)
+        if (!checkedOffset.IsValid() || checkedOffset.ValueOrDie() > mData.size())
         {
             mError = true;
             return nullptr;
         }
 
-        const uint8_t *srcBytes = mData + mOffset;
+        const uint8_t *srcBytes = mData.data() + mOffset;
         if (v != nullptr)
         {
             memcpy(v, srcBytes, checkedLength.ValueOrDie());
@@ -313,12 +309,12 @@ class BinaryOutputStream : angle::NonCopyable
     void writeFloat(float value) { write(&value, 1); }
 
     size_t length() const { return mData.size(); }
-
-    const void *data() const { return mData.size() ? &mData[0] : nullptr; }
-
-    const std::vector<uint8_t> &getData() const { return mData; }
+    angle::Span<const uint8_t> span() const { return mData; }
+    std::vector<uint8_t> takeData() { return std::move(mData); }
 
   private:
+    const void *data() const { return mData.size() ? &mData[0] : nullptr; }
+
     template <typename T>
     void write(const T *v, size_t num)
     {

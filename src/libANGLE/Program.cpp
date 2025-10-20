@@ -1423,7 +1423,7 @@ angle::Result Program::loadBinary(const Context *context,
     ASSERT(mLinkingState);
     unlink();
 
-    BinaryInputStream stream(binary, length);
+    BinaryInputStream stream(angle::Span(static_cast<const uint8_t *>(binary), length));
     if (!deserialize(context, stream))
     {
         return angle::Result::Continue;
@@ -2259,16 +2259,15 @@ angle::Result Program::serialize(const Context *context)
                            stream.length());
         return angle::Result::Stop;
     }
-    memcpy(mBinary.data(), stream.data(), stream.length());
+    memcpy(mBinary.data(), stream.span().data(), stream.span().size());
     return angle::Result::Continue;
 }
 
 bool Program::deserialize(const Context *context, BinaryInputStream &stream)
 {
     std::vector<uint8_t> angleShaderProgramVersionString(
-        angle::GetANGLEShaderProgramVersionHashSize(), 0);
-    stream.readBytes(angleShaderProgramVersionString.data(),
-                     angleShaderProgramVersionString.size());
+        angle::GetANGLEShaderProgramVersionHashSize());
+    stream.readBytes(angleShaderProgramVersionString);
     if (memcmp(angleShaderProgramVersionString.data(), angle::GetANGLEShaderProgramVersion(),
                angleShaderProgramVersionString.size()) != 0)
     {
