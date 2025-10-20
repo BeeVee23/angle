@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7a2287_c22327c6",
+        "filename": "src/compiler/translator/Types.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T20:51:35Z",
+      "side": 1,
+      "message": "Done.\n\nAlso this had only one user, so moved it to the file that uses it (so the context is clearer).",
+      "parentUuid": "195baf43_c79da96f",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e37f5ba5_626bfda1",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-17T21:59:40Z",
       "side": 1,
       "message": "can we add a comment providing an example of anonymous struct declaration?",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbdc16f_f1366806",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T20:51:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e37f5ba5_626bfda1",
       "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f79afd_febb7c42",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T20:51:35Z",
+      "side": 1,
+      "message": "Yes actually, good catch!",
+      "parentUuid": "7090cb8e_28e7951f",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f524c02f_932cd7df",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-17T21:59:40Z",
       "side": 1,
       "message": "if we ever reach here, mSkippedDeclaringAnonymousStruct is already false, should we remove this line?",
+      "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4bdd66_6102e2ef",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-20T20:51:35Z",
+      "side": 1,
+      "message": "True, that was a bug. Fixed (this would have only blown up with the IR, so no test can be added now).",
+      "parentUuid": "f524c02f_932cd7df",
       "revId": "27641a9c2a7c9efb0cb09cf20a986697342e9ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
