@@ -35,7 +35,7 @@ namespace sh
 namespace
 {
 
-const bool kOutputVariableUses = true;
+const bool kOutputVariableUses = false;
 
 struct LocationAnnotation
 {
@@ -394,36 +394,100 @@ class RewritePipelineVarOutputBuilder
                 BuildConcatenatedImmutableString(userVarNameStr.c_str(), " : ", type.c_str(), ",");
             ioblock->angleGlobalMembers.push_back(globalStructVar);
 
-            if (astVar->getType().isArray())
-            {
-                // TODO(anglebug.com/42267100): need to support arrays (of scalars, vectors, and
-                // matrices, maybe structs).
-                ANGLE_LOG(ERR) << "Shader in/out variables of array type currently not supported.";
-                return false;
-            }
-            else if (astVar->getType().isMatrix())
-            {
+            // Vertex shader input variable restrictions from OpenGLES 3.0 spec, 4.3.4 Input
+            // Variables:
+            //
+            // It is a compile-time error to declare a vertex shader input with, or that  contains,
+            // any of the following types  (see 4.1.10 "Definitions of Terms"):
+            // - A boolean type
+            // - An opaque type
+            // - An array
+            // - A structure
+
+            // Vertex shader output/fragment shader input variable restrictions from OpenGLES 3.0
+            // spec, 4.3.4 Input Variables:
+            //
+            // It is a compile-time error to declare a fragment shader input with, or that contains,
+            // any of the following types (see 4.1.10 "Definitions of Terms"):
+            // - A boolean type
+            // - An opaque type
+            // - An array of arrays
+            // - An array of structures
+            // - A structure containing an array
+            // - A structure containing a structure
+
+            // Fragment shader output variables restrictions from OpenGLES 3.0 spec, 4.3.6 Output
+            // Variables:
+            //
+            // It is a compile-time error to declare a fragment shader output with, or that
+            // contains, any of the following types (see 4.1.10 "Definitions of Terms"):
+            // - A boolean type
+            // - An opaque type
+            // - A matrix
+            // - A structure
+
+            // OpenGLES 2 is more restrictive and can use the same codepath.
+
+            auto generateForScalarOrVector = [ioblock, toStruct, fromStruct, ioType](
+                                                 ImmutableString annotatedVarName,
+                                                 const TType &annotatedVarType,
+                                                 ImmutableString globalVarName) {
+                TStringStream annotatedVarTypeStr;
+                WriteWgslType(annotatedVarTypeStr, annotatedVarType, {});
+
+                // E.g. `@location(@@@@@@) sv_uuserVar : i32,`.
+                // Or, `@location(@@@@@@) array0_ufrag_color : vec4<f32>,`.
+                // Or, `@location(@@@@@@) struct_uvarStruct_ufield1 : vec4<f32>,`.
+                const char *locationAnnotationStr = "@location(@@@@@@) ";
+                ImmutableString annotatedStructVar =
+                    BuildConcatenatedImmutableString(locationAnnotationStr, annotatedVarName, " : ",
+                                                     annotatedVarTypeStr.str().c_str(), ",");
+                ioblock->angleAnnotatedMembers.push_back(annotatedStructVar);
+
+                // E.g. `ANGLE_input_global._uuserVar = ANGLE_input_annotated.sv_uuserVar;`
+                ImmutableString lhs = kEmptyImmutableString, rhs = kEmptyImmutableString;
+                if (ioType == IOType::Input)
+                {
+                    lhs = BuildConcatenatedImmutableString(toStruct, ".", globalVarName);
+                    rhs = BuildConcatenatedImmutableString(fromStruct, ".", annotatedVarName);
+                }
+                else
+                {
+                    lhs = BuildConcatenatedImmutableString(toStruct, ".", annotatedVarName);
+                    rhs = BuildConcatenatedImmutableString(fromStruct, ".", globalVarName);
+                }
+                ImmutableString conversion = BuildConcatenatedImmutableString(lhs, " = ", rhs, ";");
+                ioblock->angleConversionFuncs.push_back(conversion);
+            };
+
+            auto generateForMatrix = [ioblock, toStruct, fromStruct, ioType](
+                                         ImmutableString annotatedVarName,
+                                         ImmutableString globalVarName, const TType &matType) {
                 // E.g.
-                // @location(@@@@@@) outMatArr_col0 : vec3<f32>,
-                // @location(@@@@@@) outMatArr_col1 : vec3<f32>,
-                // @location(@@@@@@) outMatArr_col2 : vec3<f32>,
+                // @location(@@@@@@) mat_uoutMatArr_col0 : vec3<f32>,
+                // @location(@@@@@@) mat_uoutMatArr_col1 : vec3<f32>,
+                // @location(@@@@@@) mat_uoutMatArr_col2 : vec3<f32>,
+
+                // Or
+                // @location(@@@@@@) array0_uoutMatArr_col0 : vec2<f32>,
+                // @location(@@@@@@) array0_uoutMatArr_col1 : vec2<f32>,
 
                 TStringStream colVarList;
 
                 // To the input/output struct, add one vector variable per matrix column.
-                uint8_t cols = astVar->getType().getCols();
+                uint8_t cols = matType.getCols();
                 for (uint8_t i = 0; i < cols; i++)
                 {
                     const char *locationAnnotationStr = "@location(@@@@@@) ";
 
                     TStringStream rowVecTypeStream;
-                    TType rowVecAstType = astVar->getType();
+                    TType rowVecAstType = matType;
                     rowVecAstType.toMatrixColumnType();
                     WriteWgslType(rowVecTypeStream, rowVecAstType, {});
                     TString rowVecType = rowVecTypeStream.str();
 
                     ImmutableString colVarName =
-                        BuildConcatenatedImmutableString(userVarNameStr.c_str(), "_col", i);
+                        BuildConcatenatedImmutableString(annotatedVarName, "_col", i);
 
                     if (ioType == IOType::Input)
                     {
@@ -444,12 +508,15 @@ class RewritePipelineVarOutputBuilder
                     if (ioType == IOType::Output)
                     {
                         // e.g.
-                        // ANGLE_output_annotated.outMatArr_col0 = ANGLE_output_global.outMatArr[0];
-                        // ANGLE_output_annotated.outMatArr_col1 = ANGLE_output_global.outMatArr[1];
-                        // ANGLE_output_annotated.outMatArr_col2 = ANGLE_output_global.outMatArr[2];
+                        // ANGLE_output_annotated.mat_uoutMatArr_col0 =
+                        // ANGLE_output_global.outMatArr[0];
+                        // ANGLE_output_annotated.mat_uoutMatArr_col1 =
+                        // ANGLE_output_global.outMatArr[1];
+                        // ANGLE_output_annotated.mat_uoutMatArr_col2 =
+                        // ANGLE_output_global.outMatArr[2];
                         ImmutableString extractColVec = BuildConcatenatedImmutableString(
-                            toStruct, '.', colVarName, " = ", fromStruct, '.',
-                            userVarNameStr.c_str(), '[', i, "];");
+                            toStruct, '.', colVarName, " = ", fromStruct, '.', globalVarName, '[',
+                            i, "];");
                         ioblock->angleConversionFuncs.push_back(extractColVec);
                     }
                 }
@@ -458,31 +525,104 @@ class RewritePipelineVarOutputBuilder
                 // input block.
                 if (ioType == IOType::Input)
                 {
-                    // e.g. ANGLE_input_global.inMat = mat3x3<f32>(ANGLE_input_annotated.inMat_col0,
-                    // ANGLE_input_annotated.inMat_col1, ANGLE_input_annotated.inMat_col2);
+                    TStringStream matTypeStream;
+                    WriteWgslType(matTypeStream, matType, {});
+
+                    // e.g. ANGLE_input_global.uinMat =
+                    // mat3x3<f32>(ANGLE_input_annotated.mat_inMat_col0,
+                    // ANGLE_input_annotated.mat_uinMat_col1,
+                    // ANGLE_input_annotated.mat_uinMat_col2);
                     ImmutableString conversion = BuildConcatenatedImmutableString(
-                        toStruct, ".", userVarNameStr.c_str(), " = ", type.c_str(), '(',
+                        toStruct, ".", globalVarName, " = ", matTypeStream.str().c_str(), '(',
                         colVarList.str().c_str(), ");");
                     ioblock->angleConversionFuncs.push_back(conversion);
                 }
+            };
+
+            if (astVar->getType().isArray())
+            {
+                TType elementType = astVar->getType();
+                elementType.toArrayElementType();
+                // Even if multidimensional arrays were supported, ESSL 3.10 does not allow output
+                // arrays of arrays in any stage.
+                ASSERT(!elementType.isArray());
+                // No shader stage allows arrays of structs.
+                ASSERT(!elementType.getStruct());
+
+                // Loop through each array element and generate an annotated var per element and
+                // their conversions to the global vars.
+                for (uint32_t i = 0; i < astVar->getType().getOutermostArraySize(); i++)
+                {
+                    auto annotatedVarName =
+                        BuildConcatenatedImmutableString("array", i, userVarNameStr.c_str());
+                    auto globalVarName =
+                        BuildConcatenatedImmutableString(userVarNameStr.c_str(), "[", i, "]");
+                    if (elementType.isMatrix())
+                    {
+                        // Matrices are only legal as vertex shader inputs/outputs (and fragment
+                        // shader inputs).
+                        ASSERT(compiler.getShaderType() != GL_FRAGMENT_SHADER ||
+                               ioType == IOType::Input);
+                        TType matType = astVar->getType();
+                        matType.toArrayBaseType();
+                        generateForMatrix(annotatedVarName, globalVarName, matType);
+                    }
+                    else if (elementType.isScalar() || elementType.isVector())
+                    {
+                        generateForScalarOrVector(annotatedVarName, elementType, globalVarName);
+                    }
+                    else
+                    {
+                        UNREACHABLE();
+                    }
+                }
+            }
+            else if (const TStructure *structure = astVar->getType().getStruct())
+            {
+                // Structs can only appear in vertex shader output/fragment shader input.
+                ASSERT((compiler.getShaderType() == GL_VERTEX_SHADER && ioType == IOType::Output) ||
+                       (compiler.getShaderType() == GL_FRAGMENT_SHADER && ioType == IOType::Input));
+
+                // Loop through each field and generate an annotated var per field and their
+                // conversions to the global vars.
+                for (const TField *field : structure->fields())
+                {
+                    // Any structs cannot contain arrays or other structs.
+                    ASSERT(!field->type()->getStruct());
+                    ASSERT(!field->type()->isArray());
+
+                    TStringStream fieldName;
+                    WriteNameOf(fieldName, *field);
+
+                    auto annotatedVarName = BuildConcatenatedImmutableString(
+                        "struct", userVarNameStr.c_str(), fieldName.str().c_str());
+
+                    auto globalVarName = BuildConcatenatedImmutableString(
+                        userVarNameStr.c_str(), ".", fieldName.str().c_str());
+                    // Emit scalars/matrices.
+                    if (field->type()->isMatrix())
+                    {
+                        generateForMatrix(annotatedVarName, globalVarName, *field->type());
+                    }
+                    else if (field->type()->isScalar() || field->type()->isVector())
+                    {
+                        generateForScalarOrVector(annotatedVarName, *field->type(), globalVarName);
+                    }
+                }
+            }
+            else if (astVar->getType().isMatrix())
+            {
+                generateForMatrix(BuildConcatenatedImmutableString("mat", userVarNameStr.c_str()),
+                                  ImmutableString(userVarNameStr.c_str()), astVar->getType());
             }
             else
             {
                 // The only two types supported natively by WGSL are scalars and vectors.
-                ASSERT((astVar->getType().isVector() || astVar->getType().isScalar()) &&
-                       !astVar->getType().isArray());
+                ASSERT(astVar->getType().isVector() || astVar->getType().isScalar());
 
-                // E.g. `@location(@@@@@@) _uuserVar : i32,`.
-                const char *locationAnnotationStr = "@location(@@@@@@) ";
-                ImmutableString annotatedStructVar =
-                    BuildConcatenatedImmutableString(locationAnnotationStr, globalStructVar);
-                ioblock->angleAnnotatedMembers.push_back(annotatedStructVar);
-
-                // E.g. `ANGLE_input_global._uuserVar = ANGLE_input_annotated._uuserVar;`
-                ImmutableString conversion =
-                    BuildConcatenatedImmutableString(toStruct, ".", userVarNameStr.c_str(), " = ",
-                                                     fromStruct, ".", userVarNameStr.c_str(), ";");
-                ioblock->angleConversionFuncs.push_back(conversion);
+                generateForScalarOrVector(
+                    BuildConcatenatedImmutableString("sv", userVarNameStr.c_str()),
+                    astVar->getType(), ImmutableString(userVarNameStr.c_str()));
             }
         }
     }

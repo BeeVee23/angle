@@ -8615,6 +8615,46 @@ TEST_P(GLSLTest_ES3, VaryingStructUsedInFragmentShader)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+// Test that a varying struct that gets used in the fragment shader works,
+// where the struct has multiple fields.
+TEST_P(GLSLTest_ES3, VaryingStructUsedInFragmentShader2)
+{
+    constexpr char kVS[] =
+        "#version 300 es\n"
+        "in vec4 inputAttribute;\n"
+        "struct S {\n"
+        "    vec4 field1;\n"
+        "    vec4 field2;\n"
+        "};\n"
+        "out S varStruct;\n"
+        "out S varStruct2;\n"
+        "void main()\n"
+        "{\n"
+        "    gl_Position = inputAttribute;\n"
+        "    varStruct.field1 = vec4(0.0, 0.5, 0.0, 1.0);\n"
+        "    varStruct2.field2 = vec4(0.0, 0.5, 0.0, 1.0);\n"
+        "}\n";
+
+    constexpr char kFS[] =
+        "#version 300 es\n"
+        "precision mediump float;\n"
+        "out vec4 col;\n"
+        "struct S {\n"
+        "    vec4 field1;\n"
+        "    vec4 field2;\n"
+        "};\n"
+        "in S varStruct;\n"
+        "in S varStruct2;\n"
+        "void main()\n"
+        "{\n"
+        "    col = varStruct.field1 + varStruct2.field2;\n"
+        "}\n";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    drawQuad(program, "inputAttribute", 0.5f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+}
+
 // This is a regression test to make sure a red quad is rendered without issues
 // when a passthrough function with a vec3 input parameter is used in the fragment shader.
 TEST_P(GLSLTest_ES31, SamplerPassthroughFailedLink)
