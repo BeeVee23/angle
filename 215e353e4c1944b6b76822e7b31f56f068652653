@@ -16,6 +16,23 @@
       "message": "Friendly ping!",
       "revId": "215e353e4c1944b6b76822e7b31f56f068652653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763b356c_cbe1f2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-21T22:52:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "215e353e4c1944b6b76822e7b31f56f068652653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
