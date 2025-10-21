@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66c4abe_bb56a21b",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "Another rule to add is that if `mode` is neither ENABLED nor DISABLED, an error occurs.",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a318c4_113125e5",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "Same missing rule here, that only some values are acceptable.",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db67358c_70455908",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "No need to mention debug messages. Also, the magic 1000 and 1000000 values look very non-spec-y.\n\nYou could do either of these:\n\n* Have queries for the min and max values, then fail if outside the range\n* Add a `EGLLowLatencyMicrosecondsANGLE *actualMinIntervalUS` parameter that returns what the effective value is; then say the value may be clamped, the real value is output in that, and by the way values in range 1000 to 1000000 must be supported.",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcbac8b_9893c8cb",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "nit: You already mentioned surface must be current in point 1\n\n```suggestion\n       - Requires EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE; otherwise\n```",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0aa8c4_f018d62e",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "Best avoid shorthand in spec language. Do take a look at the whole text again, make the text a little more formal.\n\n```suggestion\n       EGL_LOW_LATENCY_MARK_SLEEP_START_ANGLE and EGL_LOW_LATENCY_MARK_SLEEP_END_ANGLE are instrumentation-only and never affect pacing.\n```",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95cf2e6_e0485834",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "```suggestion\n        - eglLowLatencySetPerfHintANGLE maps to VkLatencySleepModeInfoNV::lowLatencyBoost.\n```",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02adc6f_b5e6ef2c",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "```suggestion\n        - eglLowLatencySetMinPresentIntervalANGLE maps to VkLatencySleepModeInfoNV::minimumIntervalUs.\n```",
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a96cc8_4e84c96b",
+        "filename": "extensions/EGL_ANGLE_low_latency.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T19:24:49Z",
+      "side": 1,
+      "message": "```suggestion\n        If EGL_ANGLE_low_latency is present but EGL_LOW_LATENCY_CAP_PACING_BIT_ANGLE is\n        not set, implementations may still forward markers to platform telemetry (e.g.,\n        ETW/PresentMon or similar) to enable measurement in “telemetry-only” mode.\n        Behavior of telemetry is implementation-defined and not required.\n```",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 66
+      },
+      "revId": "85086f61244f8779cb320a6801bed1c897c95cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
