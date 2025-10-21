@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f77fd85_f56b41ef",
+        "filename": "src/compiler/translator/IntermNode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T16:33:01Z",
+      "side": 1,
+      "message": "```suggestion\n    TIntermBlock(TIntermSequence \u0026\u0026stmts);\n```",
+      "revId": "d3e8767de0bfa132658cc6409b5140c23a03373d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
