@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7c6435_479e918a",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T16:24:26Z",
+      "side": 1,
+      "message": "```suggestion\n454016926 OPENGL : GLSLTest.FunctionArgumentEvalOrder/* \u003d SKIP\n454016926 GLES : GLSLTest.FunctionArgumentEvalOrder/* \u003d SKIP\n454016926 VULKAN : GLSLTest.FunctionArgumentEvalOrder/* \u003d SKIP\n454016926 METAL : GLSLTest.FunctionArgumentEvalOrder/* \u003d SKIP\n```",
+      "range": {
+        "startLine": 2026,
+        "startChar": 0,
+        "endLine": 2029,
+        "endChar": 60
+      },
+      "revId": "305ce712623ea29ff73642b47589ae00210f2380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
