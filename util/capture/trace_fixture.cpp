@@ -15,6 +15,7 @@
 
 #include "angle_trace_gl.h"
 
+#include <filesystem>
 #include <string>
 
 namespace
@@ -38,6 +39,7 @@ void UpdateResourceMapPerContext(GLuint **resourceArray,
 
 uint32_t gMaxContexts                  = 1;
 angle::TraceCallbacks *gTraceCallbacks = nullptr;
+std::vector<std::string> gRequestedExtensions{};
 
 EGLClientBuffer GetClientBuffer(EGLenum target, uintptr_t key)
 {
@@ -762,11 +764,48 @@ void CreateNativeClientBufferANDROID(const EGLint *attrib_list, uintptr_t client
     gClientBufferMap[clientBuffer] = eglCreateNativeClientBufferANDROID(attrib_list);
 }
 
+constexpr const char *REQUESTED_EXTENSIONS_FILENAME = "angle_trace_requested_extensions";
+
+// The test harness can set specific extensions, but only for the main context
+// so pull the extensions from the the file created by ANGLEPerfTest and set them
+// in this side-context.
+void enableSideContextExtensions(GLuint contextID)
+{
+    // If this is the first side-context, read extensions from file
+    if (gRequestedExtensions.empty())
+    {
+        std::filesystem::path tempDir     = std::filesystem::temp_directory_path();
+        std::filesystem::path extFilePath = tempDir / REQUESTED_EXTENSIONS_FILENAME;
+        std::ifstream extFile(extFilePath);
+        if (extFile.is_open())
+        {
+            std::string ext;
+            while (std::getline(extFile, ext))
+            {
+                gRequestedExtensions.push_back(ext);
+            }
+            extFile.close();
+        }
+    }
+
+    // Change to newly-created side-context
+    eglMakeCurrent(NULL, NULL, NULL, gContextMap2[contextID]);
+    for (auto &ext : gRequestedExtensions)
+    {
+        glRequestExtensionANGLE(ext.c_str());
+    }
+    // Switch back to main context
+    eglMakeCurrent(NULL, NULL, NULL, gContextMap2[gShareContextId]);
+}
+
 void CreateContext(GLuint contextID)
 {
     EGLContext shareContext = gContextMap2[gShareContextId];
     EGLContext context      = eglCreateContext(nullptr, nullptr, shareContext, nullptr);
     gContextMap2[contextID] = context;
+
+    // Extensions set using --request-extensions must be propagated to side-contexts
+    enableSideContextExtensions(contextID);
 }
 
 void SetCurrentContextID(GLuint id)
