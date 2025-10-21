@@ -37,6 +37,7 @@ DEFAULT_TEST_SUITE = angle_test_util.ANGLE_TRACE_TEST_SUITE
 DEFAULT_TEST_JSON = 'restricted_traces.json'
 DEFAULT_LOG_LEVEL = 'info'
 DEFAULT_BACKUP_FOLDER = 'retrace-backups'
+REQUESTED_EXTENSIONS = "ANGLE_REQUESTED_EXTENSIONS"
 
 EXIT_SUCCESS = 0
 EXIT_FAILURE = 1
@@ -472,6 +473,12 @@ def get_min_reqs(args, traces):
                     (trace, "Failed to read extension list, likely that test is skipped"))
                 restore_trace()
                 continue
+
+            # Write extensions to environment variable, which will be used by the trace
+            # fixture to set the same extensions in all the side-contexts
+            separator = " "
+            ext_string = separator.join(extensions)
+            os.environ[REQUESTED_EXTENSIONS] = ext_string
 
             if len(extensions) > 0 and not run_test_suite_with_exts(extensions):
                 skipped_traces.append((trace, "Requesting all extensions results in test failure"))

@@ -15,6 +15,7 @@
 
 #include "angle_trace_gl.h"
 
+#include <iterator>
 #include <string>
 
 namespace
@@ -762,11 +763,42 @@ void CreateNativeClientBufferANDROID(const EGLint *attrib_list, uintptr_t client
     gClientBufferMap[clientBuffer] = eglCreateNativeClientBufferANDROID(attrib_list);
 }
 
+#define REQUESTED_EXTENSIONS "ANGLE_REQUESTED_EXTENSIONS"
+
+// The test harness can set specific extensions, but only for the main context
+// so we need to pull this list from their containing environment variable
+// and set them in this side-context.
+void enableSideContextExtensions(GLuint contextID)
+{
+    const char *envExtensionString = std::getenv(REQUESTED_EXTENSIONS);
+
+    if (envExtensionString != nullptr)
+    {
+        std::string extensionString(envExtensionString);
+        std::stringstream extensionStream(extensionString);
+        std::vector<std::string> requestedExtensions{
+            std::istream_iterator<std::string>(extensionStream),
+            std::istream_iterator<std::string>()};
+
+        // Change to newly-created side-context
+        eglMakeCurrent(NULL, NULL, NULL, gContextMap2[contextID]);
+        for (const std::string &ext : requestedExtensions)
+        {
+            glRequestExtensionANGLE(ext.c_str());
+        }
+        // Switch back to main context
+        eglMakeCurrent(NULL, NULL, NULL, gContextMap2[gShareContextId]);
+    }
+}
+
 void CreateContext(GLuint contextID)
 {
     EGLContext shareContext = gContextMap2[gShareContextId];
     EGLContext context      = eglCreateContext(nullptr, nullptr, shareContext, nullptr);
     gContextMap2[contextID] = context;
+
+    // Extensions set using --request-extensions must be propagated to side-contexts
+    enableSideContextExtensions(contextID);
 }
 
 void SetCurrentContextID(GLuint id)
