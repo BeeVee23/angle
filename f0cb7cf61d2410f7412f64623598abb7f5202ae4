@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48361c6a_0b54f60a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T18:58:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f0cb7cf61d2410f7412f64623598abb7f5202ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47860ae0_962de46d",
+        "filename": "src/compiler/translator/ExtensionBehavior.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T18:58:44Z",
+      "side": 1,
+      "message": "```suggestion\n// http://issuetracker.google.com/452565020 for details.\n```",
+      "revId": "f0cb7cf61d2410f7412f64623598abb7f5202ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
