@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43fa6cd_3ce554e6",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMultielementSwizzleAssignment.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-21T21:33:50Z",
+      "side": 1,
+      "message": "nit: generated",
+      "range": {
+        "startLine": 48,
+        "startChar": 83,
+        "endLine": 48,
+        "endChar": 90
+      },
+      "revId": "c7851350d0b2356449b6d91eb75345b06995c33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9983c8d_8c954f6d",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMultielementSwizzleAssignment.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-21T21:33:50Z",
+      "side": 1,
+      "message": "```suggestion\n[[nodiscard]] bool IsMultiElementSwizzleAssignment(TOperator op, TIntermTyped *assignedNode);\n```\n\nNot important.",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "c7851350d0b2356449b6d91eb75345b06995c33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757d2bdb_3b488fdb",
+        "filename": "src/compiler/translator/tree_ops/wgsl/RewriteMultielementSwizzleAssignment.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-21T21:33:50Z",
+      "side": 1,
+      "message": "Is this referenced outside of the cpp? Also a preference for putting the big comment in the cpp because it helps explain the condition.",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 64
+      },
+      "revId": "c7851350d0b2356449b6d91eb75345b06995c33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
