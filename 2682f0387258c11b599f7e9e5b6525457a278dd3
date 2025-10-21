@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a257686b_533a496f",
+        "filename": "src/libANGLE/Caps.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:13:38Z",
+      "side": 1,
+      "message": "This is not the right place to enable extensions! Instead, do this in `Display::initDisplayExtensions()`.\n\n```suggestion\n    bool lowLatencyANGLE \u003d false;\n```",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 6
+      },
+      "revId": "2682f0387258c11b599f7e9e5b6525457a278dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d796f159_71af2fcd",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:13:38Z",
+      "side": 1,
+      "message": "```suggestion\nvoid SurfaceImpl::lowLatencyMarker(egl::Display *display, egl::LatencyMarker marker)\n```",
+      "revId": "2682f0387258c11b599f7e9e5b6525457a278dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67219bee_c78fbbe3",
+        "filename": "src/libANGLE/renderer/SurfaceImpl.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:13:38Z",
+      "side": 1,
+      "message": "Could you please add a layer of abstraction somewhere, like in `src/common/` with a class (like `LowLatencyMarkers`) and functions like `inputSample()`, `simulationStart()` etc)? Say that goes in `LowLatencyMarkers.h`\n\nThen you could have the windows impl (in `LowLatencyMarkers_win32.cpp`) use present mon (and you don\u0027t need to add stubs for other platforms), but add stubs for other platforms (say `LowLatencyMarkers_posix.cpp`) with `UNIMPLEMENTED()` in them.\n\nI imagine this could be useful with Perfetto on Android too.",
+      "revId": "2682f0387258c11b599f7e9e5b6525457a278dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
