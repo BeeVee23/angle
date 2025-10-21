@@ -16,6 +16,24 @@
       "message": "Please update this note to reflect the CL.",
       "revId": "749c05e777955428c7795cadd5b44bb61cb97fd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f261f9_b3d4730b",
+        "filename": "src/compiler/translator/ExtensionBehavior.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-10-21T12:12:40Z",
+      "side": 1,
+      "message": "Sorry for missing the update. \nCould you please have a look at https://chromium-review.googlesource.com/c/angle/angle/+/7066696 ?",
+      "parentUuid": "b5fab54d_862febd5",
+      "revId": "749c05e777955428c7795cadd5b44bb61cb97fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
