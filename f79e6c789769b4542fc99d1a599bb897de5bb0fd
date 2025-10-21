@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55a7920c_fb973b82",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 2745,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:01:22Z",
+      "side": 1,
+      "message": "You may want to skip this call if low latency is enabled on the surface",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd5cd1f0_5ce44aba",
         "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
         "patchSetId": 16
