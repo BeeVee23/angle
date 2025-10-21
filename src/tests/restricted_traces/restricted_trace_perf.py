@@ -271,6 +271,8 @@ def run_trace(trace, args, screenshot_device_dir):
         flags += ['--fps-limit', args.fps_limit]
     if args.track_gpu_time:
         flags.append('--track-gpu-time')
+    if args.add_swap_into_gpu_time:
+        flags.append('--add-swap-into-gpu-time')
 
     # Build a command that can be run directly over ADB, for example:
     r'''
@@ -878,6 +880,11 @@ def main():
         default=False)
     parser.add_argument(
         '--track-gpu-time', help='Enables GPU time tracking', action='store_true', default=False)
+    parser.add_argument(
+        '--add-swap-into-gpu-time',
+        help='Adds swap/offscreen blit into the gpu_time tracking',
+        action='store_true',
+        default=False)
 
     args = parser.parse_args()
 
