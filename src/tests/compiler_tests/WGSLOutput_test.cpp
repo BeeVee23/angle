@@ -116,7 +116,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _uoutColor : vec4<f32>,
+  @location(@@@@@@) sv_uoutColor : vec4<f32>,
   @builtin(frag_depth) gl_FragDepth_ : f32,
 };
 
@@ -194,7 +194,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._uoutColor = ANGLE_output_global._uoutColor;
+  ANGLE_output_annotated.sv_uoutColor = ANGLE_output_global._uoutColor;
   ANGLE_output_annotated.gl_FragDepth_ = ANGLE_output_global.gl_FragDepth_;
   return ANGLE_output_annotated;
 }
@@ -285,7 +285,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _uoutColor : vec4<f32>,
+  @location(@@@@@@) sv_uoutColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -377,7 +377,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._uoutColor = ANGLE_output_global._uoutColor;
+  ANGLE_output_annotated.sv_uoutColor = ANGLE_output_global._uoutColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -437,7 +437,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _uoutColor : vec4<f32>,
+  @location(@@@@@@) sv_uoutColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -507,7 +507,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._uoutColor = ANGLE_output_global._uoutColor;
+  ANGLE_output_annotated.sv_uoutColor = ANGLE_output_global._uoutColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -547,7 +547,7 @@ struct ANGLE_Input_Global {
 var<private> ANGLE_input_global : ANGLE_Input_Global;
 
 struct ANGLE_Input_Annotated {
-  @location(@@@@@@) _uinVec : vec3<f32>,
+  @location(@@@@@@) sv_uinVec : vec3<f32>,
 };
 
 struct ANGLE_Output_Global {
@@ -557,7 +557,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _uoutColor : vec4<f32>,
+  @location(@@@@@@) sv_uoutColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -600,10 +600,10 @@ fn _umain()
 @fragment
 fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
 {
-  ANGLE_input_global._uinVec = ANGLE_input_annotated._uinVec;
+  ANGLE_input_global._uinVec = ANGLE_input_annotated.sv_uinVec;
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._uoutColor = ANGLE_output_global._uoutColor;
+  ANGLE_output_annotated.sv_uoutColor = ANGLE_output_global._uoutColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -836,7 +836,7 @@ struct ANGLE_Input_Global {
 var<private> ANGLE_input_global : ANGLE_Input_Global;
 
 struct ANGLE_Input_Annotated {
-  @location(@@@@@@) _uinColor : vec4<f32>,
+  @location(@@@@@@) sv_uinColor : vec4<f32>,
 };
 
 struct ANGLE_Output_Global {
@@ -847,8 +847,8 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ucolor1 : vec4<f32>,
-  @location(@@@@@@) _ucolor2 : vec4<f32>,
+  @location(@@@@@@) sv_ucolor1 : vec4<f32>,
+  @location(@@@@@@) sv_ucolor2 : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -887,11 +887,11 @@ fn _umain()
 @fragment
 fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
 {
-  ANGLE_input_global._uinColor = ANGLE_input_annotated._uinColor;
+  ANGLE_input_global._uinColor = ANGLE_input_annotated.sv_uinColor;
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ucolor1 = ANGLE_output_global._ucolor1;
-  ANGLE_output_annotated._ucolor2 = ANGLE_output_global._ucolor2;
+  ANGLE_output_annotated.sv_ucolor1 = ANGLE_output_global._ucolor1;
+  ANGLE_output_annotated.sv_ucolor2 = ANGLE_output_global._ucolor2;
   return ANGLE_output_annotated;
 }
 )";
@@ -1010,7 +1010,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ucolor : vec4<f32>,
+  @location(@@@@@@) sv_ucolor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -1071,7 +1071,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ucolor = ANGLE_output_global._ucolor;
+  ANGLE_output_annotated.sv_ucolor = ANGLE_output_global._ucolor;
   return ANGLE_output_annotated;
 }
 )";
@@ -1179,7 +1179,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(0) @binding(1) var<uniform> ANGLE_defaultUniformBlock : ANGLE_DefaultUniformBlock;
@@ -1265,7 +1265,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -1311,7 +1311,7 @@ struct ANGLE_Input_Global {
 var<private> ANGLE_input_global : ANGLE_Input_Global;
 
 struct ANGLE_Input_Annotated {
-  @location(@@@@@@) _uinVar : f32,
+  @location(@@@@@@) sv_uinVar : f32,
 };
 
 struct ANGLE_Output_Global {
@@ -1321,7 +1321,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -1460,10 +1460,10 @@ fn sbc9() -> f32
 @fragment
 fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
 {
-  ANGLE_input_global._uinVar = ANGLE_input_annotated._uinVar;
+  ANGLE_input_global._uinVar = ANGLE_input_annotated.sv_uinVar;
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -1505,7 +1505,7 @@ struct ANGLE_Input_Global {
 var<private> ANGLE_input_global : ANGLE_Input_Global;
 
 struct ANGLE_Input_Annotated {
-  @location(@@@@@@) _uinVar : f32,
+  @location(@@@@@@) sv_uinVar : f32,
 };
 
 struct ANGLE_Output_Global {
@@ -1515,7 +1515,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -1592,10 +1592,10 @@ fn sbcc() -> f32
 @fragment
 fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
 {
-  ANGLE_input_global._uinVar = ANGLE_input_annotated._uinVar;
+  ANGLE_input_global._uinVar = ANGLE_input_annotated.sv_uinVar;
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -1650,7 +1650,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -1735,7 +1735,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -1785,7 +1785,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(0) @binding(1) var<uniform> ANGLE_defaultUniformBlock : ANGLE_DefaultUniformBlock;
@@ -1895,7 +1895,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -1933,7 +1933,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(0) @binding(1) var<uniform> ANGLE_defaultUniformBlock : ANGLE_DefaultUniformBlock;
@@ -1997,7 +1997,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -2113,7 +2113,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -2207,7 +2207,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -2289,7 +2289,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -2351,7 +2351,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -2417,7 +2417,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
@@ -2474,7 +2474,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -2768,6 +2768,266 @@ fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annot
     EXPECT_TRUE(foundInCode(outputString.c_str()));
 }
 
+TEST_F(WGSLVertexOutputTest, ArrayAndStructShaderIOVars)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        precision highp float;
+
+        in mat3 inMat;
+        out mat3 outMatArr[2];
+
+        out vec3 outVecArr[2];
+
+        struct AStruct {
+          mat3 mat;
+          float i;
+        };
+
+        out AStruct outStruct;
+
+        void main()
+        {
+          outMatArr[0] = inMat;
+          outMatArr[1] = inMat;
+
+          outVecArr[0] = vec3(0.0);
+
+         outStruct.mat = inMat;
+         outStruct.i = 1.0;
+        })";
+    const std::string &outputString =
+        R"(diagnostic(warning,derivative_uniformity);
+struct ANGLE_Input_Global {
+  _uinMat : mat3x3<f32>,
+};
+
+var<private> ANGLE_input_global : ANGLE_Input_Global;
+
+struct ANGLE_Input_Annotated {
+  @location(@@@@@@) mat_uinMat_col0 : vec3<f32>,
+  @location(@@@@@@) mat_uinMat_col1 : vec3<f32>,
+  @location(@@@@@@) mat_uinMat_col2 : vec3<f32>,
+};
+
+struct ANGLE_Output_Global {
+  gl_Position_ : vec4<f32>,
+  _uoutMatArr : array<mat3x3<f32>, 2>,
+  _uoutVecArr : array<vec3<f32>, 2>,
+  _uoutStruct : _uAStruct,
+};
+
+var<private> ANGLE_output_global : ANGLE_Output_Global;
+
+struct ANGLE_Output_Annotated {
+  @builtin(position) gl_Position_ : vec4<f32>,
+  @location(@@@@@@) array0_uoutMatArr_col0 : vec3<f32>,
+  @location(@@@@@@) array0_uoutMatArr_col1 : vec3<f32>,
+  @location(@@@@@@) array0_uoutMatArr_col2 : vec3<f32>,
+  @location(@@@@@@) array1_uoutMatArr_col0 : vec3<f32>,
+  @location(@@@@@@) array1_uoutMatArr_col1 : vec3<f32>,
+  @location(@@@@@@) array1_uoutMatArr_col2 : vec3<f32>,
+  @location(@@@@@@) array0_uoutVecArr : vec3<f32>,
+  @location(@@@@@@) array1_uoutVecArr : vec3<f32>,
+  @location(@@@@@@) struct_uoutStruct_umat_col0 : vec3<f32>,
+  @location(@@@@@@) struct_uoutStruct_umat_col1 : vec3<f32>,
+  @location(@@@@@@) struct_uoutStruct_umat_col2 : vec3<f32>,
+  @location(@@@@@@) struct_uoutStruct_ui : f32,
+};
+
+@group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
+
+struct ANGLEDepthRangeParams
+{
+  near : f32,
+  far : f32,
+  diff : f32,
+};
+
+struct _uAStruct
+{
+  _umat : mat3x3<f32>,
+  _ui : f32,
+};
+
+;
+;
+;
+;
+
+struct ANGLEUniformBlock
+{
+  @align(16) acbBufferOffsets : vec2<u32>,
+  depthRange : vec2<f32>,
+  renderArea : u32,
+  flipXY : u32,
+  dither : u32,
+  misc : u32,
+};
+
+;
+
+fn _umain()
+{
+  ((ANGLE_output_global._uoutMatArr)[0i])= (ANGLE_input_global._uinMat);
+  ((ANGLE_output_global._uoutMatArr)[1i])= (ANGLE_input_global._uinMat);
+  ((ANGLE_output_global._uoutVecArr)[0i])= (vec3<f32>(0.0f, 0.0f, 0.0f));
+  ((ANGLE_output_global._uoutStruct)._umat)= (ANGLE_input_global._uinMat);
+  ((ANGLE_output_global._uoutStruct)._ui)= (1.0f);
+  ((ANGLE_output_global.gl_Position_).y)= (((ANGLE_output_global.gl_Position_).y)* ((unpack4x8snorm((ANGLEUniforms).flipXY)).w));
+  if (bool((((ANGLEUniforms).misc)>> (20u))& (1u)))
+  {
+    ((ANGLE_output_global.gl_Position_).z)= ((((ANGLE_output_global.gl_Position_).z)+ ((ANGLE_output_global.gl_Position_).w))* (0.5f));
+  }
+}
+@vertex
+fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
+{
+  ANGLE_input_global._uinMat = mat3x3<f32>(ANGLE_input_annotated.mat_uinMat_col0, ANGLE_input_annotated.mat_uinMat_col1, ANGLE_input_annotated.mat_uinMat_col2);
+  _umain();
+  var ANGLE_output_annotated : ANGLE_Output_Annotated;
+  ANGLE_output_annotated.gl_Position_ = ANGLE_output_global.gl_Position_;
+  ANGLE_output_annotated.array0_uoutMatArr_col0 = ANGLE_output_global._uoutMatArr[0][0];
+  ANGLE_output_annotated.array0_uoutMatArr_col1 = ANGLE_output_global._uoutMatArr[0][1];
+  ANGLE_output_annotated.array0_uoutMatArr_col2 = ANGLE_output_global._uoutMatArr[0][2];
+  ANGLE_output_annotated.array1_uoutMatArr_col0 = ANGLE_output_global._uoutMatArr[1][0];
+  ANGLE_output_annotated.array1_uoutMatArr_col1 = ANGLE_output_global._uoutMatArr[1][1];
+  ANGLE_output_annotated.array1_uoutMatArr_col2 = ANGLE_output_global._uoutMatArr[1][2];
+  ANGLE_output_annotated.array0_uoutVecArr = ANGLE_output_global._uoutVecArr[0];
+  ANGLE_output_annotated.array1_uoutVecArr = ANGLE_output_global._uoutVecArr[1];
+  ANGLE_output_annotated.struct_uoutStruct_umat_col0 = ANGLE_output_global._uoutStruct._umat[0];
+  ANGLE_output_annotated.struct_uoutStruct_umat_col1 = ANGLE_output_global._uoutStruct._umat[1];
+  ANGLE_output_annotated.struct_uoutStruct_umat_col2 = ANGLE_output_global._uoutStruct._umat[2];
+  ANGLE_output_annotated.struct_uoutStruct_ui = ANGLE_output_global._uoutStruct._ui;
+  return ANGLE_output_annotated;
+}
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
+TEST_F(WGSLOutputTest, ArrayAndStructShaderIOVars)
+{
+    const std::string &shaderString =
+        R"(#version 300 es
+        precision highp float;
+
+        in mat3 inMatArr[2];
+
+        in vec3 inVecArr[2];
+
+        struct AStruct {
+          mat3 mat;
+          float i;
+        };
+
+        in AStruct inStruct;
+
+        // Fragment shaders allow (arrays of) scalars and vectors, but not structs
+        // or matrices, as output vars.
+        out float outFloatArr[2];
+
+        void main()
+        {
+          vec3 result = inMatArr[0] * inMatArr[1] * inStruct.mat * inVecArr[0];
+
+          outFloatArr[0] = dot(result, inVecArr[1]);
+          outFloatArr[1] = inStruct.i;
+        })";
+    const std::string &outputString =
+        R"(diagnostic(warning,derivative_uniformity);
+struct ANGLE_Input_Global {
+  _uinMatArr : array<mat3x3<f32>, 2>,
+  _uinVecArr : array<vec3<f32>, 2>,
+  _uinStruct : _uAStruct,
+};
+
+var<private> ANGLE_input_global : ANGLE_Input_Global;
+
+struct ANGLE_Input_Annotated {
+  @location(@@@@@@) array0_uinMatArr_col0 : vec3<f32>,
+  @location(@@@@@@) array0_uinMatArr_col1 : vec3<f32>,
+  @location(@@@@@@) array0_uinMatArr_col2 : vec3<f32>,
+  @location(@@@@@@) array1_uinMatArr_col0 : vec3<f32>,
+  @location(@@@@@@) array1_uinMatArr_col1 : vec3<f32>,
+  @location(@@@@@@) array1_uinMatArr_col2 : vec3<f32>,
+  @location(@@@@@@) array0_uinVecArr : vec3<f32>,
+  @location(@@@@@@) array1_uinVecArr : vec3<f32>,
+  @location(@@@@@@) struct_uinStruct_umat_col0 : vec3<f32>,
+  @location(@@@@@@) struct_uinStruct_umat_col1 : vec3<f32>,
+  @location(@@@@@@) struct_uinStruct_umat_col2 : vec3<f32>,
+  @location(@@@@@@) struct_uinStruct_ui : f32,
+};
+
+struct ANGLE_Output_Global {
+  _uoutFloatArr : array<f32, 2>,
+};
+
+var<private> ANGLE_output_global : ANGLE_Output_Global;
+
+struct ANGLE_Output_Annotated {
+  @location(@@@@@@) array0_uoutFloatArr : f32,
+  @location(@@@@@@) array1_uoutFloatArr : f32,
+};
+
+@group(2) @binding(0) var<uniform> ANGLEUniforms : ANGLEUniformBlock;
+
+struct ANGLEDepthRangeParams
+{
+  near : f32,
+  far : f32,
+  diff : f32,
+};
+
+struct _uAStruct
+{
+  _umat : mat3x3<f32>,
+  _ui : f32,
+};
+
+;
+;
+;
+;
+
+struct ANGLEUniformBlock
+{
+  @align(16) acbBufferOffsets : vec2<u32>,
+  depthRange : vec2<f32>,
+  renderArea : u32,
+  flipXY : u32,
+  dither : u32,
+  misc : u32,
+};
+
+;
+
+fn _umain()
+{
+  var _uresult : vec3<f32> = (((((ANGLE_input_global._uinMatArr)[0i])* ((ANGLE_input_global._uinMatArr)[1i]))* ((ANGLE_input_global._uinStruct)._umat))* ((ANGLE_input_global._uinVecArr)[0i]));
+  ((ANGLE_output_global._uoutFloatArr)[0i])= (dot(_uresult, (ANGLE_input_global._uinVecArr)[1i]));
+  ((ANGLE_output_global._uoutFloatArr)[1i])= ((ANGLE_input_global._uinStruct)._ui);
+}
+@fragment
+fn wgslMain(ANGLE_input_annotated : ANGLE_Input_Annotated) -> ANGLE_Output_Annotated
+{
+  ANGLE_input_global._uinMatArr[0] = mat3x3<f32>(ANGLE_input_annotated.array0_uinMatArr_col0, ANGLE_input_annotated.array0_uinMatArr_col1, ANGLE_input_annotated.array0_uinMatArr_col2);
+  ANGLE_input_global._uinMatArr[1] = mat3x3<f32>(ANGLE_input_annotated.array1_uinMatArr_col0, ANGLE_input_annotated.array1_uinMatArr_col1, ANGLE_input_annotated.array1_uinMatArr_col2);
+  ANGLE_input_global._uinVecArr[0] = ANGLE_input_annotated.array0_uinVecArr;
+  ANGLE_input_global._uinVecArr[1] = ANGLE_input_annotated.array1_uinVecArr;
+  ANGLE_input_global._uinStruct._umat = mat3x3<f32>(ANGLE_input_annotated.struct_uinStruct_umat_col0, ANGLE_input_annotated.struct_uinStruct_umat_col1, ANGLE_input_annotated.struct_uinStruct_umat_col2);
+  ANGLE_input_global._uinStruct._ui = ANGLE_input_annotated.struct_uinStruct_ui;
+  _umain();
+  var ANGLE_output_annotated : ANGLE_Output_Annotated;
+  ANGLE_output_annotated.array0_uoutFloatArr = ANGLE_output_global._uoutFloatArr[0];
+  ANGLE_output_annotated.array1_uoutFloatArr = ANGLE_output_global._uoutFloatArr[1];
+  return ANGLE_output_annotated;
+}
+)";
+    compile(shaderString);
+    EXPECT_TRUE(foundInCode(outputString.c_str()));
+}
+
 TEST_F(WGSLOutputTest, BVecsUniforms)
 {
     const std::string &shaderString =
@@ -2798,7 +3058,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(0) @binding(1) var<uniform> ANGLE_defaultUniformBlock : ANGLE_DefaultUniformBlock;
@@ -2862,7 +3122,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";
@@ -2903,7 +3163,7 @@ struct ANGLE_Output_Global {
 var<private> ANGLE_output_global : ANGLE_Output_Global;
 
 struct ANGLE_Output_Annotated {
-  @location(@@@@@@) _ufragColor : vec4<f32>,
+  @location(@@@@@@) sv_ufragColor : vec4<f32>,
 };
 
 @group(0) @binding(1) var<uniform> ANGLE_defaultUniformBlock : ANGLE_DefaultUniformBlock;
@@ -2974,7 +3234,7 @@ fn wgslMain() -> ANGLE_Output_Annotated
 {
   _umain();
   var ANGLE_output_annotated : ANGLE_Output_Annotated;
-  ANGLE_output_annotated._ufragColor = ANGLE_output_global._ufragColor;
+  ANGLE_output_annotated.sv_ufragColor = ANGLE_output_global._ufragColor;
   return ANGLE_output_annotated;
 }
 )";

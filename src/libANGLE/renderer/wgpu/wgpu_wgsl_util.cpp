@@ -55,7 +55,8 @@ void ReplaceFoundMarker(const std::string &shaderSource,
     {
         if (kOutputReplacements)
         {
-            std::cout << "Didn't find " << name << ", so skipping to next semicolon" << std::endl;
+            std::cout << "Didn't find " << name
+                      << " in the replacement map, so skipping to next semicolon" << std::endl;
         }
         // This should be an ignored sampler, so just delete it.
         size_t endOfLine = shaderSource.find(";\n", nextMarker);
@@ -63,8 +64,6 @@ void ReplaceFoundMarker(const std::string &shaderSource,
         return;
     }
 
-    // TODO(anglebug.com/42267100): if the GLSL input is a matrix there should be multiple
-    // WGSL input variables (multiple vectors representing the columns of the matrix).
     int location = locationIter->second;
     std::ostringstream locationReplacementStream;
     locationReplacementStream << markerReplacement << location << replacementEnd << " " << name;
@@ -115,37 +114,93 @@ std::string WgslReplaceMarkers(const std::string &shaderSource,
     return newSource;
 }
 
-void AddShaderVarLocation(std::map<std::string, int> &varNameToLocation,
-                          std::string varName,
+enum class AddTypePrefix
+{
+    kYes,
+    kNo,
+};
+
+void AddShaderVarLocation(std::map<std::string, int> *varNameToLocation,
+                          const std::string &varName,
                           int &startLoc,
                           GLenum varType,
-                          unsigned int arraySize)
+                          AddTypePrefix addPrefix)
 {
     ASSERT(!gl::IsSamplerType(varType));
-
-    if (!arraySize && !gl::IsMatrixType(varType))
-    {
-        ASSERT(varNameToLocation.find(varName) == varNameToLocation.end());
-        varNameToLocation[varName] = startLoc++;
-        return;
-    }
-
-    if (arraySize)
-    {
-        // TODO(anglebug.com/42267100): need to support arrays (of scalars, vectors, and matrices).
-        UNIMPLEMENTED();
-        return;
-    }
 
     if (gl::IsMatrixType(varType))
     {
         // Split into column vectors.
         for (int i = 0; i < gl::VariableColumnCount(varType); i++)
         {
-            std::string fullVarName = varName + "_col" + std::to_string(i);
-            ASSERT(varNameToLocation.find(fullVarName) == varNameToLocation.end());
-            varNameToLocation[fullVarName] = startLoc++;
+            std::string fullVarName =
+                ((addPrefix == AddTypePrefix::kYes) ? std::string("mat") : std::string("")) +
+                varName + "_col" + std::to_string(i);
+
+            int colLoc = startLoc++;
+
+            if (varNameToLocation)
+            {
+                ASSERT(varNameToLocation->find(fullVarName) == varNameToLocation->end());
+                if (kOutputReplacements)
+                {
+                    std::cout << "Adding to replacement map \"" << fullVarName
+                              << "\" with location " << startLoc << std::endl;
+                }
+
+                (*varNameToLocation)[fullVarName] = colLoc;
+            }
         }
+
+        return;
+    }
+
+    std::string fullVarName =
+        ((addPrefix == AddTypePrefix::kYes) ? std::string("sv") : std::string("")) + varName;
+
+    int varLoc = startLoc++;
+
+    if (varNameToLocation)
+    {
+        ASSERT(varNameToLocation->find(fullVarName) == varNameToLocation->end());
+        if (kOutputReplacements)
+        {
+            std::cout << "Adding to replacement map \"" << fullVarName << "\" with location "
+                      << startLoc << std::endl;
+        }
+
+        (*varNameToLocation)[fullVarName] = varLoc;
+    }
+
+    return;
+}
+
+void AddStructShaderVarLocation(std::map<std::string, int> *varNameToLocation,
+                                const sh::ShaderVariable *shaderVar,
+                                int &startLoc)
+{
+    ASSERT(shaderVar->isStruct());
+
+    for (const sh::ShaderVariable &field : shaderVar->fields)
+    {
+        std::string shaderVarName =
+            std::string("struct") + shaderVar->mappedName + field.mappedName;
+        AddShaderVarLocation(varNameToLocation, shaderVarName, startLoc, shaderVar->type,
+                             AddTypePrefix::kNo);
+    }
+}
+
+void AddArrayShaderVarLocation(std::map<std::string, int> *varNameToLocation,
+                               const std::string &shaderVarMappedName,
+                               int &startLoc,
+                               GLenum shaderVarType,
+                               unsigned int arraySize)
+{
+    for (unsigned int i = 0; i < arraySize; i++)
+    {
+        std::string shaderVarName = std::string("array") + std::to_string(i) + shaderVarMappedName;
+        AddShaderVarLocation(varNameToLocation, shaderVarName, startLoc, shaderVarType,
+                             AddTypePrefix::kNo);
     }
 }
 
@@ -166,8 +221,17 @@ std::string WgslAssignLocationsAndSamplerBindings(const gl::ProgramExecutable &e
             continue;
         }
         int loc = shaderVar.getLocation();
-        AddShaderVarLocation(varNameToLocation, shaderVar.mappedName, loc, shaderVar.getType(),
-                             shaderVar.isArray() ? shaderVar.getBasicTypeElementCount() : 0u);
+        if (shaderVar.isArray())
+        {
+            ASSERT(shaderType == gl::ShaderType::Fragment);
+            AddArrayShaderVarLocation(&varNameToLocation, shaderVar.mappedName, loc,
+                                      shaderVar.getType(), shaderVar.getBasicTypeElementCount());
+        }
+        else
+        {
+            AddShaderVarLocation(&varNameToLocation, shaderVar.mappedName, loc, shaderVar.getType(),
+                                 AddTypePrefix::kYes);
+        }
     }
 
     int currLocMarker = 0;
@@ -186,28 +250,43 @@ std::string WgslAssignLocationsAndSamplerBindings(const gl::ProgramExecutable &e
         const sh::ShaderVariable *shaderVar = shaderType == gl::ShaderType::Vertex
                                                   ? linkedVarying.frontShader
                                                   : linkedVarying.backShader;
-        if (shaderVar)
+        bool addToReplacementMap            = true;
+
+        if (!shaderVar)
         {
-            if (shaderVar->isBuiltIn())
-            {
-                continue;
-            }
-            AddShaderVarLocation(varNameToLocation, shaderVar->mappedName, currLocMarker,
-                                 shaderVar->type,
-                                 shaderVar->isArray() ? shaderVar->getBasicTypeElementCount() : 0u);
+            // Update `currLockMarker` to keep locations in sync with the WGSL source
+            // generated for the other shader stage, which will also have updated
+            // `currLocMarker` when seeing this variable.
+            addToReplacementMap = false;
+            shaderVar           = shaderType == gl::ShaderType::Vertex ? linkedVarying.backShader
+                                                                       : linkedVarying.frontShader;
+        }
+
+        ASSERT(shaderVar);
+
+        if (shaderVar->isBuiltIn())
+        {
+            continue;
+        }
+        if (shaderVar->isArray())
+        {
+            ASSERT(!shaderVar->isStruct());
+            ASSERT(!shaderVar->isArrayOfArrays());
+            AddArrayShaderVarLocation(addToReplacementMap ? &varNameToLocation : nullptr,
+                                      shaderVar->mappedName, currLocMarker, shaderVar->type,
+                                      shaderVar->getBasicTypeElementCount());
+        }
+        else if (shaderVar->isStruct())
+        {
+            ASSERT(!shaderVar->isArray());
+            AddStructShaderVarLocation(addToReplacementMap ? &varNameToLocation : nullptr,
+                                       shaderVar, currLocMarker);
         }
         else
         {
-            const sh::ShaderVariable *otherShaderVar = shaderType == gl::ShaderType::Vertex
-                                                           ? linkedVarying.backShader
-                                                           : linkedVarying.frontShader;
-            if (!otherShaderVar->isBuiltIn())
-            {
-                // Increment `currLockMarker` to keep locations in sync with the WGSL source
-                // generated for the other shader stage, which will also have incremented
-                // `currLocMarker` when seeing this variable.
-                currLocMarker++;
-            }
+            AddShaderVarLocation(addToReplacementMap ? &varNameToLocation : nullptr,
+                                 shaderVar->mappedName, currLocMarker, shaderVar->type,
+                                 AddTypePrefix::kYes);
         }
     }
 
