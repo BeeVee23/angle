@@ -1,0 +1,266 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9f90a0_d14b2eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "This change needs two sets of tests:\n\n1. Validation tests should exercise all the rules specified in the spec; try invalid things and expect a validation error.\n2. Functionality tests should use the extension correctly and make sure things don\u0027t blow up. Like in this case that e.g. swapping three times with the low-latency sleep in the middle terminates, run in a few different configs (different swap intervals, etc)",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5cd1f0_5ce44aba",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "Suggest positive logic:\n\n```suggestion\n        VkLatencySleepModeInfoNV sleepInfo \u003d {};\n        if (mLatencySleepModeInfoNV.lowLatencyMode)\n        {\n            sleepInfo \u003d mLatencySleepModeInfoNV;\n        }\n```",
+      "range": {
+        "startLine": 3015,
+        "startChar": 0,
+        "endLine": 3022,
+        "endChar": 9
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8709baec_07769f26",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "These stuff should be validated in the front-end in `validationEGL.cpp`, so the backend always assumes valid inputs.\n\nThen you can make these functions `void` 😊",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb07e5c_091e5c69",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595fdd84_4a1ddb9b",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3855,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1372ec_50f5209c",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3873,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "tiny nit: A little more readable\n\n```suggestion\n        constexpr uint64_t kSemaphoreMaxWaitNs \u003d 1000\u0027000\u0027000ULL;  // 1 second\n```",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658eb216_d2aa6a06",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a38944_f0b525fd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4835,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "Please define a `static constexpr ... kNoPresentId \u003d 0;` in a header so it reads nicer here.",
+      "range": {
+        "startLine": 4835,
+        "startChar": 74,
+        "endLine": 4835,
+        "endChar": 79
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bcd2cc_1be246bc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4836,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "Also, `queueSubmitOneOff` is never associated with a present ID, how about removing this argument from it so all the call sites don\u0027t need to pass zero?",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bee5f24_9fc2e25b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12906,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "AFAICT, `InputEnd` is just never used. It looks like `VK..INPUT_SAMPLE..` is an \"instance\" thing, not an \"interval\" thing. Why does the EGL extension have `InputStart` and `InputEnd` instead?\n\nIf we make the EGL extension have a single `Input` marker, then we can remove this case, and with the validation ensuring the `latencyMarker` is valid, you can remove `std::optional` from the return value.",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a984c73a_0f5b8ac8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12926,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "Is this reachable? With validation checking `lowLatencyMode`, it probably isn\u0027t, in which case you can add `UNREACHABLE()` to the `default` case.",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54769b82_8e7df302",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12927,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "These two belong in `vk_utils.h`, under a `namespace egl_vk`.",
+      "range": {
+        "startLine": 12887,
+        "startChar": 0,
+        "endLine": 12927,
+        "endChar": 1
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839816c1_993af269",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12931,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "```suggestion\n    constexpr uint64_t kMicrosecondsPerSecond \u003d 1000000ULL;\n```",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a4cec0_ecd1e77d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-21T20:00:24Z",
+      "side": 1,
+      "message": "We tend to avoid overloading. My suggestion is to always take the semaphore type. Could you please create a split CL with only this change? That\u0027d be quick to land.\n\n```suggestion\n    VkResult init(VkDevice device, VkSemaphoreType semaphoreType);\n```",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 66
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
