@@ -240,17 +240,14 @@ uint32_t GetCopyImageToBufferFlags(const angle::Format &srcFormat)
     return CopyImageToBuffer_comp::kSrcIsFloat;
 }
 
-uint32_t GetBlitResolveFlags(bool blitColor,
-                             bool blitDepth,
-                             bool blitStencil,
-                             const angle::Format &intendedFormat)
+uint32_t GetColorBlitResolveFlags(const angle::Format &intendedFormat)
 {
-    if (blitColor)
-    {
         return GetFormatFlags(intendedFormat, BlitResolve_frag::kBlitColorInt,
                               BlitResolve_frag::kBlitColorUint, BlitResolve_frag::kBlitColorFloat);
-    }
+}
 
+uint32_t GetDepthStencilBlitResolveFlags(bool blitDepth, bool blitStencil)
+{
     if (blitDepth)
     {
         if (blitStencil)
@@ -2250,7 +2247,7 @@ angle::Result UtilsVk::clearTexture(ContextVk *contextVk,
         isDepthOrStencil ? vk::ImageAccess::DepthWriteStencilWrite : vk::ImageAccess::ColorWrite;
 
     ANGLE_TRY(startRenderPass(contextVk, &destView.get(), renderPassDesc, renderArea,
-                              params.aspectFlags, &params.clearValue,
+                              params.aspectFlags, &params.clearValue, isDepthOrStencil,
                               vk::RenderPassSource::InternalUtils, &commandBuffer));
 
     // If the format contains both depth and stencil, the barrier aspect mask for the image should
@@ -2468,6 +2465,7 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
                                        const gl::Rectangle &renderArea,
                                        const VkImageAspectFlags aspectFlags,
                                        const VkClearValue *clearValue,
+                                       bool useDepthStencilAttachment,
                                        vk::RenderPassSource renderPassSource,
                                        vk::RenderPassCommandBuffer **commandBufferOut)
 {
@@ -2540,9 +2538,19 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
         clearValues.storeDepthStencil(vk::kAttachmentIndexZero, attachmentClearValue);
     }
 
-    ANGLE_TRY(contextVk->beginNewRenderPass(
-        std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
-        vk::PackedAttachmentCount(1), vk::kAttachmentIndexInvalid, clearValues, commandBufferOut));
+    if (useDepthStencilAttachment)
+    {
+        ANGLE_TRY(contextVk->beginNewRenderPass(
+            std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
+            vk::PackedAttachmentCount(0), vk::kAttachmentIndexZero, clearValues, commandBufferOut));
+    }
+    else
+    {
+        ANGLE_TRY(contextVk->beginNewRenderPass(
+            std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
+            vk::PackedAttachmentCount(1), vk::kAttachmentIndexInvalid, clearValues,
+            commandBufferOut));
+    }
 
     contextVk->addGarbage(&framebuffer);
 
@@ -2761,7 +2769,7 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
 
     vk::RenderPassCommandBuffer *commandBuffer;
     ANGLE_TRY(startRenderPass(contextVk, &destView.get(), renderPassDesc, renderArea,
-                              VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
+                              VK_IMAGE_ASPECT_COLOR_BIT, nullptr, false,
                               vk::RenderPassSource::InternalUtils, &commandBuffer));
 
     UpdateColorAccess(contextVk, MakeColorBufferMask(0), MakeColorBufferMask(0));
@@ -2806,7 +2814,7 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
 
 angle::Result UtilsVk::colorBlitResolve(ContextVk *contextVk,
                                         FramebufferVk *framebuffer,
-                                        vk::ImageHelper *src,
+                                        vk::ImageHelper *srcImage,
                                         const vk::ImageView *srcView,
                                         const BlitResolveParameters &params)
 {
@@ -2818,29 +2826,8 @@ angle::Result UtilsVk::colorBlitResolve(ContextVk *contextVk,
     // Note that depth/stencil views for blit are not derived from a |Resource| class and are
     // retained differently.
     ASSERT(!contextVk->hasActiveRenderPass());
+    vk::Renderer *renderer = contextVk->getRenderer();
 
-    return blitResolveImpl(contextVk, framebuffer, src, srcView, nullptr, nullptr, params);
-}
-
-angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
-                                               FramebufferVk *framebuffer,
-                                               vk::ImageHelper *src,
-                                               const vk::ImageView *srcDepthView,
-                                               const vk::ImageView *srcStencilView,
-                                               const BlitResolveParameters &params)
-{
-    return blitResolveImpl(contextVk, framebuffer, src, nullptr, srcDepthView, srcStencilView,
-                           params);
-}
-
-angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
-                                       FramebufferVk *framebuffer,
-                                       vk::ImageHelper *src,
-                                       const vk::ImageView *srcColorView,
-                                       const vk::ImageView *srcDepthView,
-                                       const vk::ImageView *srcStencilView,
-                                       const BlitResolveParameters &params)
-{
     // Possible ways to resolve color are:
     //
     // - vkCmdResolveImage: This is by far the easiest method, but lacks the ability to flip
@@ -2875,12 +2862,10 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
     // constant.
     //
     // The second method is implemented in this function, which shares code with the resolve method.
-    vk::Renderer *renderer = contextVk->getRenderer();
 
     ANGLE_TRY(ensureBlitResolveResourcesInitialized(contextVk));
 
-    bool isResolve = src->getSamples() > 1;
-    bool isDepthOrStencil = src->isDepthOrStencil();
+    bool isResolve = srcImage->getSamples() > 1;
 
     BlitResolveShaderParams shaderParams;
     // Note: adjustments made for pre-rotatation in FramebufferVk::blit() affect these
@@ -2898,9 +2883,9 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
     shaderParams.invSrcExtent[0] = 1.0f / params.srcExtents[0];
     shaderParams.invSrcExtent[1] = 1.0f / params.srcExtents[1];
     // Depth/stencil copy views are specific to the level/layer, so no need to offset them further.
-    shaderParams.srcMip          = isDepthOrStencil ? 0 : params.srcMip.get();
-    shaderParams.srcLayer        = isDepthOrStencil ? 0 : params.srcLayer;
-    shaderParams.samples         = src->getSamples();
+    shaderParams.srcMip          = params.srcMip.get();
+    shaderParams.srcLayer        = params.srcLayer;
+    shaderParams.samples         = srcImage->getSamples();
     shaderParams.invSamples      = 1.0f / shaderParams.samples;
     shaderParams.outputMask      = framebuffer->getState().getEnabledDrawBuffers().bits();
     shaderParams.flipX           = params.flipX;
@@ -2936,29 +2921,23 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
 
     shaderParams.rotateXY = IsRotatedAspectRatio(params.rotation);
 
-    bool blitColor   = srcColorView != nullptr;
-    bool blitDepth   = srcDepthView != nullptr;
-    bool blitStencil = srcStencilView != nullptr;
+    ASSERT(srcView != nullptr);
 
-    // Either color is blitted/resolved or depth/stencil, but not both.
-    ASSERT(blitColor != (blitDepth || blitStencil));
+    // Linear sampling is only valid with color blit.
+    ASSERT(!isResolve || !params.linear);
 
-    // Linear sampling is only valid with color blitting.
-    ASSERT((blitColor && !isResolve) || !params.linear);
-
-    uint32_t flags =
-        GetBlitResolveFlags(blitColor, blitDepth, blitStencil, src->getIntendedFormat());
-    flags |= src->getLayerCount() > 1 && !isDepthOrStencil ? BlitResolve_frag::kSrcIsArray : 0;
+    uint32_t flags = GetColorBlitResolveFlags(srcImage->getIntendedFormat());
+    flags |= srcImage->getLayerCount() > 1 && BlitResolve_frag::kSrcIsArray;
     flags |= isResolve ? BlitResolve_frag::kIsResolve : 0;
     Function function = Function::BlitResolve;
 
     // Note: a different shader is used for 3D color blits, but otherwise the desc sets, parameters
     // etc are identical.
-    const bool isSrc3D = src->getType() == VK_IMAGE_TYPE_3D;
-    ASSERT(!isSrc3D || (blitColor && !isResolve));
+    const bool isSrc3D = srcImage->getType() == VK_IMAGE_TYPE_3D;
+    ASSERT(!isSrc3D || !isResolve);
     if (isSrc3D)
     {
-        flags = GetFormatFlags(src->getIntendedFormat(), Blit3DSrc_frag::kBlitInt,
+        flags = GetFormatFlags(srcImage->getIntendedFormat(), Blit3DSrc_frag::kBlitInt,
                                Blit3DSrc_frag::kBlitUint, Blit3DSrc_frag::kBlitFloat);
     }
 
@@ -2967,51 +2946,26 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
                               contextVk->pipelineRobustness(),
                               contextVk->pipelineProtectedAccess());
 
-    vk::ImageAccess srcImagelayout = src->isDepthOrStencil()
-                                         ? vk::ImageAccess::DepthReadStencilReadFragmentShaderRead
-                                         : vk::ImageAccess::FragmentShaderReadOnly;
+    constexpr VkColorComponentFlags kAllColorComponents =
+        VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT |
+        VK_COLOR_COMPONENT_A_BIT;
 
-    if (blitColor)
+    pipelineDesc.setColorWriteMasks(
+        gl::BlendStateExt::ColorMaskStorage::GetReplicatedValue(
+            kAllColorComponents, gl::BlendStateExt::ColorMaskStorage::GetMask(
+                                     framebuffer->getRenderPassDesc().colorAttachmentRange())),
+        framebuffer->getEmulatedAlphaAttachmentMask(), ~gl::DrawBufferMask());
+
+    vk::ImageAccess srcImagelayout = vk::ImageAccess::FragmentShaderReadOnly;
+    for (size_t colorIndexGL : framebuffer->getState().getEnabledDrawBuffers())
     {
-        constexpr VkColorComponentFlags kAllColorComponents =
-            VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT |
-            VK_COLOR_COMPONENT_A_BIT;
-
-        pipelineDesc.setColorWriteMasks(
-            gl::BlendStateExt::ColorMaskStorage::GetReplicatedValue(
-                kAllColorComponents, gl::BlendStateExt::ColorMaskStorage::GetMask(
-                                         framebuffer->getRenderPassDesc().colorAttachmentRange())),
-            framebuffer->getEmulatedAlphaAttachmentMask(), ~gl::DrawBufferMask());
-
-        for (size_t colorIndexGL : framebuffer->getState().getEnabledDrawBuffers())
+        if (&framebuffer->getColorDrawRenderTarget(colorIndexGL)->getImageForWrite() == srcImage)
         {
-            if (&framebuffer->getColorDrawRenderTarget(colorIndexGL)->getImageForWrite() == src)
-            {
-                srcImagelayout = vk::ImageAccess::ColorWriteFragmentShaderFeedback;
-                break;
-            }
+            srcImagelayout = vk::ImageAccess::ColorWriteFragmentShaderFeedback;
+            break;
         }
     }
-    else
-    {
-        pipelineDesc.setColorWriteMasks(0, gl::DrawBufferMask(), gl::DrawBufferMask());
-    }
     pipelineDesc.setRenderPassDesc(framebuffer->getRenderPassDesc());
-    if (blitDepth)
-    {
-        SetDepthStateForWrite(renderer, &pipelineDesc);
-    }
-
-    if (blitStencil)
-    {
-        SetStencilStateForWrite(renderer, &pipelineDesc);
-    }
-
-    if ((blitDepth || blitStencil) &&
-        &framebuffer->getDepthStencilRenderTarget()->getImageForWrite() == src)
-    {
-        srcImagelayout = vk::ImageAccess::DepthStencilFragmentShaderFeedback;
-    }
 
     // All deferred clear must have been flushed, otherwise it will conflict with params.blitArea.
     ASSERT(!framebuffer->hasDeferredClears());
@@ -3023,46 +2977,20 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
                                     Function::BlitResolve, &descriptorSet));
 
     // Pick layout consistent with GetImageReadAccess() to avoid unnecessary layout change.
-    contextVk->onImageRenderPassRead(src->getAspectFlags(), srcImagelayout, src);
+    contextVk->onImageRenderPassRead(srcImage->getAspectFlags(), srcImagelayout, srcImage);
 
     UpdateColorAccess(contextVk, framebuffer->getState().getColorAttachmentsMask(),
                       framebuffer->getState().getEnabledDrawBuffers());
-    UpdateDepthStencilAccess(contextVk, blitDepth, blitStencil);
 
     if (srcImagelayout == vk::ImageAccess::ColorWriteFragmentShaderFeedback)
     {
-        src->setRenderPassUsageFlag(vk::RenderPassUsage::ColorTextureSampler);
-    }
-
-    if (srcImagelayout == vk::ImageAccess::DepthStencilFragmentShaderFeedback)
-    {
-        if (blitDepth)
-        {
-            src->setRenderPassUsageFlag(vk::RenderPassUsage::DepthTextureSampler);
-        }
-        if (blitStencil)
-        {
-            src->setRenderPassUsageFlag(vk::RenderPassUsage::StencilTextureSampler);
-        }
+        srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::ColorTextureSampler);
     }
 
     VkDescriptorImageInfo imageInfos[2] = {};
 
-    if (blitColor)
-    {
-        imageInfos[0].imageView   = srcColorView->getHandle();
-        imageInfos[0].imageLayout = src->getCurrentLayout(renderer);
-    }
-    if (blitDepth)
-    {
-        imageInfos[0].imageView   = srcDepthView->getHandle();
-        imageInfos[0].imageLayout = src->getCurrentLayout(renderer);
-    }
-    if (blitStencil)
-    {
-        imageInfos[1].imageView   = srcStencilView->getHandle();
-        imageInfos[1].imageLayout = src->getCurrentLayout(renderer);
-    }
+    imageInfos[0].imageView   = srcView->getHandle();
+    imageInfos[0].imageLayout = srcImage->getCurrentLayout(renderer);
 
     VkDescriptorImageInfo samplerInfo = {};
     samplerInfo.sampler = params.linear ? mLinearSampler.getHandle() : mPointSampler.getHandle();
@@ -3091,14 +3019,10 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
     // If resolving stencil, write info index 1 must also be written
     //
     // Note again that resolving color and depth/stencil are mutually exclusive here.
-    uint32_t writeInfoOffset = blitDepth || blitColor ? 0 : 1;
-    uint32_t writeInfoCount  = blitColor + blitDepth + blitStencil;
-
-    vkUpdateDescriptorSets(contextVk->getDevice(), writeInfoCount, writeInfos + writeInfoOffset, 0,
-                           nullptr);
+    vkUpdateDescriptorSets(contextVk->getDevice(), 1, writeInfos + 0, 0, nullptr);
     vkUpdateDescriptorSets(contextVk->getDevice(), 1, &writeInfos[2], 0, nullptr);
 
-    vk::ShaderLibrary &shaderLibrary                 = contextVk->getShaderLibrary();
+    vk::ShaderLibrary &shaderLibrary = contextVk->getShaderLibrary();
     vk::ShaderModulePtr vertexShader;
     vk::ShaderModulePtr fragmentShader;
     ANGLE_TRY(shaderLibrary.getFullScreenTri_vert(contextVk, 0, &vertexShader));
@@ -3119,6 +3043,250 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
     // Set dynamic state
     VkViewport viewport;
     gl::Rectangle completeRenderArea = framebuffer->getRotatedCompleteRenderArea(contextVk);
+    gl_vk::GetViewport(completeRenderArea, 0.0f, 1.0f, false, false, completeRenderArea.height,
+                       &viewport);
+    commandBuffer->setViewport(0, 1, &viewport);
+
+    VkRect2D scissor = gl_vk::GetRect(params.blitArea);
+    commandBuffer->setScissor(0, 1, &scissor);
+
+    SetDepthDynamicStateForUnused(renderer, commandBuffer);
+    SetStencilDynamicStateForUnused(renderer, commandBuffer);
+
+    // Note: this utility starts the render pass directly, thus bypassing
+    // ContextVk::startRenderPass. As such, occlusion queries are not enabled.
+    commandBuffer->draw(3, 0);
+
+    // Don't allow this render pass to be reactivated by the user's draw call due to test flakiness
+    // on win/intel bot.
+    contextVk->disableRenderPassReactivation();
+
+    return angle::Result::Continue;
+}
+
+angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
+                                               FramebufferVk *framebuffer,
+                                               const gl::Rectangle &completeRenderArea,
+                                               gl::LevelIndex levelIndex,
+                                               uint32_t layerIndex,
+                                               uint32_t layerCount,
+                                               vk::ImageHelper *dstImage,
+                                               const vk::ImageView *dstImageView,
+                                               vk::ImageHelper *srcImage,
+                                               const vk::ImageView *srcDepthView,
+                                               const vk::ImageView *srcStencilView,
+                                               const BlitResolveParameters &params)
+{
+    ASSERT(!contextVk->hasActiveRenderPass());
+    vk::Renderer *renderer = contextVk->getRenderer();
+
+    ANGLE_TRY(ensureBlitResolveResourcesInitialized(contextVk));
+
+    bool isResolve        = srcImage->getSamples() > 1;
+    bool isDepthOrStencil = srcImage->isDepthOrStencil();
+
+    BlitResolveShaderParams shaderParams;
+    // Note: adjustments made for pre-rotatation in FramebufferVk::blit() affect these
+    // Calculate*Offset() functions.
+    if (isResolve)
+    {
+        CalculateResolveOffset(params, shaderParams.offset.resolve);
+    }
+    else
+    {
+        CalculateBlitOffset(params, shaderParams.offset.blit);
+    }
+    shaderParams.stretch[0]      = params.stretch[0];
+    shaderParams.stretch[1]      = params.stretch[1];
+    shaderParams.invSrcExtent[0] = 1.0f / params.srcExtents[0];
+    shaderParams.invSrcExtent[1] = 1.0f / params.srcExtents[1];
+    // Depth/stencil copy views are specific to the level/layer, so no need to offset them further.
+    shaderParams.srcMip     = isDepthOrStencil ? 0 : params.srcMip.get();
+    shaderParams.srcLayer   = isDepthOrStencil ? 0 : params.srcLayer;
+    shaderParams.samples    = srcImage->getSamples();
+    shaderParams.invSamples = 1.0f / shaderParams.samples;
+    shaderParams.outputMask = 0;
+    shaderParams.flipX      = params.flipX;
+    shaderParams.flipY      = params.flipY;
+    shaderParams.rotateXY   = 0;
+
+    // Potentially make adjustments for pre-rotation.  Depending on the angle some of the
+    // shaderParams need to be adjusted.
+    switch (params.rotation)
+    {
+        case SurfaceRotation::Identity:
+        case SurfaceRotation::Rotated90Degrees:
+            break;
+        case SurfaceRotation::Rotated180Degrees:
+        case SurfaceRotation::Rotated270Degrees:
+            if (isResolve)
+            {
+                // Align the offset with minus 1, or the sample position near the edge will be
+                // wrong.
+                shaderParams.offset.resolve[0] += params.rotatedOffsetFactor[0] - 1;
+                shaderParams.offset.resolve[1] += params.rotatedOffsetFactor[1] - 1;
+            }
+            else
+            {
+                shaderParams.offset.blit[0] += params.rotatedOffsetFactor[0];
+                shaderParams.offset.blit[1] += params.rotatedOffsetFactor[1];
+            }
+            break;
+        default:
+            UNREACHABLE();
+            break;
+    }
+
+    shaderParams.rotateXY = IsRotatedAspectRatio(params.rotation);
+
+    bool blitDepth   = srcDepthView != nullptr;
+    bool blitStencil = srcStencilView != nullptr;
+
+    ASSERT(blitDepth || blitStencil);
+    // Linear sampling is only valid with color blit.
+    ASSERT(!params.linear);
+    ASSERT(srcImage->getType() != VK_IMAGE_TYPE_3D);
+
+    uint32_t flags = GetDepthStencilBlitResolveFlags(blitDepth, blitStencil);
+    flags |= srcImage->getLayerCount() > 1 && !isDepthOrStencil ? BlitResolve_frag::kSrcIsArray : 0;
+    flags |= isResolve ? BlitResolve_frag::kIsResolve : 0;
+    Function function = Function::BlitResolve;
+
+    vk::RenderPassDesc renderPassDesc;
+    if (framebuffer != nullptr)
+    {
+        renderPassDesc = framebuffer->getRenderPassDesc();
+    }
+    else
+    {
+        ASSERT(dstImage->getSamples() == 1);
+        renderPassDesc.setSamples(dstImage->getSamples());
+        renderPassDesc.packDepthStencilAttachment(dstImage->getActualFormatID());
+    }
+
+    VkImageAspectFlags aspectFlags = 0;
+    vk::GraphicsPipelineDesc pipelineDesc;
+    pipelineDesc.initDefaults(contextVk, vk::GraphicsPipelineSubset::Complete,
+                              contextVk->pipelineRobustness(),
+                              contextVk->pipelineProtectedAccess());
+
+    pipelineDesc.setColorWriteMasks(0, gl::DrawBufferMask(), gl::DrawBufferMask());
+    pipelineDesc.setRenderPassDesc(renderPassDesc);
+    if (blitDepth)
+    {
+        SetDepthStateForWrite(renderer, &pipelineDesc);
+        aspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
+    }
+
+    if (blitStencil)
+    {
+        SetStencilStateForWrite(renderer, &pipelineDesc);
+        aspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
+    }
+
+    vk::ImageAccess srcImagelayout = (dstImage == srcImage)
+                                         ? vk::ImageAccess::DepthStencilFragmentShaderFeedback
+                                         : vk::ImageAccess::DepthReadStencilReadFragmentShaderRead;
+
+    vk::RenderPassCommandBuffer *commandBuffer;
+    if (framebuffer != nullptr)
+    {
+        ANGLE_TRY(
+            framebuffer->startNewRenderPass(contextVk, params.blitArea, &commandBuffer, nullptr));
+    }
+    else
+    {
+        ANGLE_TRY(startRenderPass(contextVk, dstImage, dstImageView, renderPassDesc,
+                                  params.blitArea, aspectFlags, nullptr, true,
+                                  vk::RenderPassSource::InternalUtils, &commandBuffer));
+        contextVk->onDepthStencilDraw(levelIndex, layerIndex, layerCount, dstImage, nullptr, {});
+    }
+
+    VkDescriptorSet descriptorSet;
+    ANGLE_TRY(allocateDescriptorSet(contextVk, &contextVk->getStartedRenderPassCommands(),
+                                    Function::BlitResolve, &descriptorSet));
+
+    // Pick layout consistent with GetImageReadAccess() to avoid unnecessary layout change.
+    contextVk->onImageRenderPassRead(srcImage->getAspectFlags(), srcImagelayout, srcImage);
+
+    UpdateDepthStencilAccess(contextVk, blitDepth, blitStencil);
+
+    if (srcImagelayout == vk::ImageAccess::ColorWriteFragmentShaderFeedback)
+    {
+        srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::ColorTextureSampler);
+    }
+
+    if (srcImagelayout == vk::ImageAccess::DepthStencilFragmentShaderFeedback)
+    {
+        if (blitDepth)
+        {
+            srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::DepthTextureSampler);
+        }
+        if (blitStencil)
+        {
+            srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::StencilTextureSampler);
+        }
+    }
+
+    VkDescriptorImageInfo imageInfos[2] = {};
+
+    if (blitDepth)
+    {
+        imageInfos[0].imageView   = srcDepthView->getHandle();
+        imageInfos[0].imageLayout = srcImage->getCurrentLayout(renderer);
+    }
+    if (blitStencil)
+    {
+        imageInfos[1].imageView   = srcStencilView->getHandle();
+        imageInfos[1].imageLayout = srcImage->getCurrentLayout(renderer);
+    }
+
+    VkDescriptorImageInfo samplerInfo = {};
+    samplerInfo.sampler               = mPointSampler.getHandle();
+
+    VkWriteDescriptorSet writeInfos[3] = {};
+    writeInfos[0].sType                = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+    writeInfos[0].dstSet               = descriptorSet;
+    writeInfos[0].dstBinding           = kBlitResolveColorOrDepthBinding;
+    writeInfos[0].descriptorCount      = 1;
+    writeInfos[0].descriptorType       = VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE;
+    writeInfos[0].pImageInfo           = &imageInfos[0];
+
+    writeInfos[1]            = writeInfos[0];
+    writeInfos[1].dstBinding = kBlitResolveStencilBinding;
+    writeInfos[1].pImageInfo = &imageInfos[1];
+
+    writeInfos[2].sType           = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+    writeInfos[2].dstSet          = descriptorSet;
+    writeInfos[2].dstBinding      = kBlitResolveSamplerBinding;
+    writeInfos[2].descriptorCount = 1;
+    writeInfos[2].descriptorType  = VK_DESCRIPTOR_TYPE_SAMPLER;
+    writeInfos[2].pImageInfo      = &samplerInfo;
+
+    // If resolving color, there's one write info; index 0
+    // If resolving depth, write info index 0 must be written
+    // If resolving stencil, write info index 1 must also be written
+    //
+    // Note again that resolving color and depth/stencil are mutually exclusive here.
+    uint32_t writeInfoOffset = blitDepth ? 0 : 1;
+    uint32_t writeInfoCount  = blitDepth + blitStencil;
+
+    vkUpdateDescriptorSets(contextVk->getDevice(), writeInfoCount, writeInfos + writeInfoOffset, 0,
+                           nullptr);
+    vkUpdateDescriptorSets(contextVk->getDevice(), 1, &writeInfos[2], 0, nullptr);
+
+    vk::ShaderLibrary &shaderLibrary                 = contextVk->getShaderLibrary();
+    vk::ShaderModulePtr vertexShader;
+    vk::ShaderModulePtr fragmentShader;
+    ANGLE_TRY(shaderLibrary.getFullScreenTri_vert(contextVk, 0, &vertexShader));
+    ANGLE_TRY(shaderLibrary.getBlitResolve_frag(contextVk, flags, &fragmentShader));
+
+    ANGLE_TRY(setupGraphicsProgram(contextVk, function, vertexShader, fragmentShader,
+                                   &mBlitResolve[flags], &pipelineDesc, descriptorSet,
+                                   &shaderParams, sizeof(shaderParams), commandBuffer));
+
+    // Set dynamic state
+    VkViewport viewport;
     gl_vk::GetViewport(completeRenderArea, 0.0f, 1.0f, false, false, completeRenderArea.height,
                        &viewport);
     commandBuffer->setViewport(0, 1, &viewport);
@@ -3163,7 +3331,9 @@ angle::Result UtilsVk::blitResolveImpl(ContextVk *contextVk,
 }
 
 angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
-                                                        FramebufferVk *framebuffer,
+                                                        vk::ImageHelper *depthStencilImage,
+                                                        gl::LevelIndex levelIndex,
+                                                        uint32_t layerIndex,
                                                         vk::ImageHelper *src,
                                                         const vk::ImageView *srcStencilView,
                                                         const BlitResolveParameters &params)
@@ -3249,24 +3419,19 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
 
     uint32_t flags = isResolve ? BlitResolveStencilNoExport_comp::kIsResolve : 0;
 
-    RenderTargetVk *depthStencilRenderTarget = framebuffer->getDepthStencilRenderTarget();
-    ASSERT(depthStencilRenderTarget != nullptr);
-    vk::ImageHelper *depthStencilImage = &depthStencilRenderTarget->getImageForWrite();
+    ASSERT(depthStencilImage != nullptr);
 
     // Change layouts prior to computation.
     vk::CommandResources resources;
-    if (&depthStencilRenderTarget->getImageForWrite() != src)
+    if (depthStencilImage != src)
     {
         resources.onImageComputeShaderRead(src->getAspectFlags(), src);
-        resources.onImageTransferWrite(depthStencilRenderTarget->getLevelIndex(), 1,
-                                       depthStencilRenderTarget->getLayerIndex(), 1,
+        resources.onImageTransferWrite(levelIndex, 1, layerIndex, 1,
                                        depthStencilImage->getAspectFlags(), depthStencilImage);
     }
     else
     {
-        resources.onImageSelfCopy(depthStencilRenderTarget->getLevelIndex(), 1,
-                                  depthStencilRenderTarget->getLayerIndex(), 1,
-                                  depthStencilRenderTarget->getLevelIndex(), 1, params.srcLayer, 1,
+        resources.onImageSelfCopy(levelIndex, 1, layerIndex, 1, levelIndex, 1, params.srcLayer, 1,
                                   src->getAspectFlags(), src);
     }
     resources.onBufferComputeShaderWrite(&blitBuffer.get());
@@ -3341,9 +3506,8 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
     region.bufferRowLength             = bufferRowLengthInUints * sizeof(uint32_t);
     region.bufferImageHeight           = params.blitArea.height;
     region.imageSubresource.aspectMask = VK_IMAGE_ASPECT_STENCIL_BIT;
-    region.imageSubresource.mipLevel =
-        depthStencilImage->toVkLevel(depthStencilRenderTarget->getLevelIndex()).get();
-    region.imageSubresource.baseArrayLayer = depthStencilRenderTarget->getLayerIndex();
+    region.imageSubresource.mipLevel       = depthStencilImage->toVkLevel(levelIndex).get();
+    region.imageSubresource.baseArrayLayer = layerIndex;
     region.imageSubresource.layerCount     = 1;
     region.imageOffset.x                   = params.blitArea.x;
     region.imageOffset.y                   = params.blitArea.y;
@@ -3494,7 +3658,7 @@ angle::Result UtilsVk::copyImage(ContextVk *contextVk,
 
     vk::RenderPassCommandBuffer *commandBuffer;
     ANGLE_TRY(startRenderPass(contextVk, destView, renderPassDesc, renderArea,
-                              VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
+                              VK_IMAGE_ASPECT_COLOR_BIT, nullptr, false,
                               vk::RenderPassSource::InternalUtils, &commandBuffer));
 
     VkDescriptorSet descriptorSet;
@@ -4267,7 +4431,7 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
     VkImageUsageFlags imageUsageFlags = image->getUsage();
 
     // Setup shaders for draw
-    uint32_t flags = GetBlitResolveFlags(true, false, false, actualFormat);
+    uint32_t flags = GetColorBlitResolveFlags(actualFormat);
     flags |= layerCount > 1 ? BlitResolve_frag::kSrcIsArray : 0;
     Function function = Function::BlitResolve;
 
@@ -4385,7 +4549,7 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
 
             vk::RenderPassCommandBuffer *commandBuffer = nullptr;
             ANGLE_TRY(startRenderPass(contextVk, &dstImageView, renderPassDesc, renderArea,
-                                      VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
+                                      VK_IMAGE_ASPECT_COLOR_BIT, nullptr, false,
                                       vk::RenderPassSource::InternalUtils, &commandBuffer));
 
             UpdateColorAccess(contextVk, MakeColorBufferMask(0), MakeColorBufferMask(0));
@@ -4750,7 +4914,7 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
     // swapchain.
     vk::RenderPassCommandBuffer *commandBuffer;
     ANGLE_TRY(startRenderPass(contextVk, destView, renderPassDesc, renderArea,
-                              VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
+                              VK_IMAGE_ASPECT_COLOR_BIT, nullptr, false,
                               vk::RenderPassSource::DefaultFramebuffer, &commandBuffer));
 
     vk::RenderPassCommandBufferHelper *commandBufferHelper =
