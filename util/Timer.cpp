@@ -8,22 +8,44 @@
 
 #include "util/Timer.h"
 
+#include "common/debug.h"
 #include "common/system_utils.h"
 
-Timer::Timer() : mRunning(false), mStartTime(0), mStopTime(0) {}
+Timer::Timer()
+    : mRunning(false),
+      mStartTime(0.0),
+      mStopTime(0.0),
+      mStartCpuTime(0.0),
+      mStopCpuTime(0.0),
+      mExcludedCpuTimeDuration(0.0)
+{}
 
 void Timer::start()
 {
-    mStartTime    = angle::GetCurrentSystemTime();
-    mStartCpuTime = angle::GetCurrentProcessCpuTime();
-    mRunning      = true;
+    ASSERT(!mRunning);
+    restart();
+}
+
+void Timer::restart()
+{
+    mStartTime               = angle::GetCurrentSystemTime();
+    mStartCpuTime            = angle::GetCurrentProcessCpuTime();
+    mExcludedCpuTimeDuration = 0.0;
+    mRunning                 = true;
 }
 
 void Timer::stop()
 {
+    ASSERT(mRunning);
     mStopTime    = angle::GetCurrentSystemTime();
     mStopCpuTime = angle::GetCurrentProcessCpuTime();
     mRunning     = false;
+}
+
+void Timer::excludeCpuTime(double duration)
+{
+    ASSERT(mRunning);
+    mExcludedCpuTimeDuration += duration;
 }
 
 double Timer::getElapsedWallClockTime() const
@@ -53,5 +75,7 @@ double Timer::getElapsedCpuTime() const
         endTime = mStopCpuTime;
     }
 
-    return endTime - mStartCpuTime;
+    const double totalElapsedCpuTime = endTime - mStartCpuTime;
+    ASSERT(totalElapsedCpuTime >= mExcludedCpuTimeDuration);
+    return totalElapsedCpuTime - mExcludedCpuTimeDuration;
 }

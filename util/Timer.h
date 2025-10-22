@@ -17,7 +17,9 @@ class Timer final
     // duration.  If getElapsedWallClockTime() is called in between, it will report the elapsed time
     // since start().
     void start();
+    void restart();
     void stop();
+    void excludeCpuTime(double duration);
     double getElapsedWallClockTime() const;
     double getElapsedCpuTime() const;
 
@@ -27,6 +29,7 @@ class Timer final
     double mStopTime;
     double mStartCpuTime;
     double mStopCpuTime;
+    double mExcludedCpuTimeDuration;
 };
 
 #endif  // SAMPLE_UTIL_TIMER_H
