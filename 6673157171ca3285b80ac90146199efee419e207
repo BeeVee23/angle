@@ -16,6 +16,29 @@
       "message": "Thanks",
       "revId": "6673157171ca3285b80ac90146199efee419e207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ba44c3_3024d737",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 2741,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-22T15:20:34Z",
+      "side": 1,
+      "message": "FYI, there\u0027s `angle::BitMask()` for this",
+      "range": {
+        "startLine": 2740,
+        "startChar": 11,
+        "endLine": 2741,
+        "endChar": 60
+      },
+      "revId": "6673157171ca3285b80ac90146199efee419e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
