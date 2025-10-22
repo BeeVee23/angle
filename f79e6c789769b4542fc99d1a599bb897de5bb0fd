@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a9092c_8f4875d6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 2745,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "I thought about the throttleCPU issue as well, but I wasn\u0027t sure what side effects might happen if it didn\u0027t call that function, since it has to do garbage collection of stuff through there from my read of it. Does that GC still happen elsewhere without that call?",
+      "parentUuid": "55a7920c_fb973b82",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd5cd1f0_5ce44aba",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-10-21T20:00:24Z",
       "side": 1,
       "message": "Suggest positive logic:\n\n```suggestion\n        VkLatencySleepModeInfoNV sleepInfo \u003d {};\n        if (mLatencySleepModeInfoNV.lowLatencyMode)\n        {\n            sleepInfo \u003d mLatencySleepModeInfoNV;\n        }\n```",
+      "range": {
+        "startLine": 3015,
+        "startChar": 0,
+        "endLine": 3022,
+        "endChar": 9
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf39de9b_14b003eb",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3022,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5cd1f0_5ce44aba",
       "range": {
         "startLine": 3015,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65d9cac_81b23138",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3813,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8709baec_07769f26",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfb07e5c_091e5c69",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-10-21T20:00:24Z",
       "side": 1,
       "message": "ditto",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5185c4b_33300709",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb07e5c_091e5c69",
       "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60d56a8_81aa6ee3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3855,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "595fdd84_4a1ddb9b",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e1372ec_50f5209c",
@@ -122,6 +218,24 @@
       "writtenOn": "2025-10-21T20:00:24Z",
       "side": 1,
       "message": "tiny nit: A little more readable\n\n```suggestion\n        constexpr uint64_t kSemaphoreMaxWaitNs \u003d 1000\u0027000\u0027000ULL;  // 1 second\n```",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e41106_1f6e4cef",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3873,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1372ec_50f5209c",
       "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2239da0c_8de1bee1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658eb216_d2aa6a06",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a38944_f0b525fd",
@@ -156,6 +288,30 @@
       "writtenOn": "2025-10-21T20:00:24Z",
       "side": 1,
       "message": "Please define a `static constexpr ... kNoPresentId \u003d 0;` in a header so it reads nicer here.",
+      "range": {
+        "startLine": 4835,
+        "startChar": 74,
+        "endLine": 4835,
+        "endChar": 79
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38b4a42_901b565e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4835,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a38944_f0b525fd",
       "range": {
         "startLine": 4835,
         "startChar": 74,
@@ -185,6 +341,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d56002a_b8f31495",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 4836,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "It\u0027s associated with a present ID in WindowSurfaceVk::acquireNextSwapchainImage, but maybe it\u0027s not really necessary.",
+      "parentUuid": "06bcd2cc_1be246bc",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bee5f24_9fc2e25b",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 16
@@ -202,6 +376,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54655475_cc8a7211",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12906,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "The reason I have InputEnd in there is twofold. 1) It feels weird without it: all the other markers are representing time regions, while input sampling is a \"point in time\". 2) I\u0027m designing this extension to work for arbitrary underlying latency marker APIs and it\u0027s possible there\u0027s one that cares about the time region that input sampling occurs, not just the start of it.",
+      "parentUuid": "3bee5f24_9fc2e25b",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a984c73a_0f5b8ac8",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 16
@@ -213,6 +405,24 @@
       "writtenOn": "2025-10-21T20:00:24Z",
       "side": 1,
       "message": "Is this reachable? With validation checking `lowLatencyMode`, it probably isn\u0027t, in which case you can add `UNREACHABLE()` to the `default` case.",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0eae7f5_81c9e6b0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12926,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a984c73a_0f5b8ac8",
       "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f304d5_02c7eccc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12927,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54769b82_8e7df302",
+      "range": {
+        "startLine": 12887,
+        "startChar": 0,
+        "endLine": 12927,
+        "endChar": 1
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839816c1_993af269",
@@ -257,6 +491,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368286fd_5559c989",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 12931,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839816c1_993af269",
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a4cec0_ecd1e77d",
@@ -270,6 +522,30 @@
       "writtenOn": "2025-10-21T20:00:24Z",
       "side": 1,
       "message": "We tend to avoid overloading. My suggestion is to always take the semaphore type. Could you please create a split CL with only this change? That\u0027d be quick to land.\n\n```suggestion\n    VkResult init(VkDevice device, VkSemaphoreType semaphoreType);\n```",
+      "range": {
+        "startLine": 487,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 66
+      },
+      "revId": "f79e6c789769b4542fc99d1a599bb897de5bb0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d0aeae_175569df",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T15:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a4cec0_ecd1e77d",
       "range": {
         "startLine": 487,
         "startChar": 0,
