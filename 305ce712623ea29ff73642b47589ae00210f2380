@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59837fd5_4ec61015",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-22T07:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae43326_df741e01",
+      "range": {
+        "startLine": 2019,
+        "startChar": 0,
+        "endLine": 2024,
+        "endChar": 73
+      },
+      "revId": "305ce712623ea29ff73642b47589ae00210f2380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc7c6435_479e918a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30618ed_a8d6b2f9",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 2029,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-22T07:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7c6435_479e918a",
+      "range": {
+        "startLine": 2026,
+        "startChar": 0,
+        "endLine": 2029,
+        "endChar": 60
+      },
+      "revId": "305ce712623ea29ff73642b47589ae00210f2380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c319ff_dea4f4c2",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-10-21T16:27:51Z",
       "side": 1,
       "message": "One more test you could add is one where `f` is overloaded; one overload takes `in` and the other takes `out` for `a`. The second parameter can stay `a++`.\n\nIf you look at the bug I created for this, the complication is that at parse them upon seeing the first argument, we can\u0027t tell if it\u0027s going to be read from or not.",
+      "revId": "305ce712623ea29ff73642b47589ae00210f2380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11630f26_2a04c217",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 4187,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-22T07:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03c319ff_dea4f4c2",
       "revId": "305ce712623ea29ff73642b47589ae00210f2380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

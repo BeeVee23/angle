@@ -50,6 +50,24 @@
       "message": "Please do create bugs for these. You can create one bug per failed test, and set multiple renderers in the bug fields.",
       "revId": "48bf7380ce15740673ca306590b1863d5ed8828e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46825e2d_a82854e7",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-22T07:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf85fae_873a7ccc",
+      "revId": "48bf7380ce15740673ca306590b1863d5ed8828e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
