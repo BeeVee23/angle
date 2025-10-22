@@ -1584,6 +1584,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
 
     if (blitDepthBuffer || blitStencilBuffer)
     {
+        bool forceBlitWithDraw                = true;
         RenderTargetVk *readRenderTarget      = srcFramebufferVk->getDepthStencilRenderTarget();
         RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
 
@@ -1601,10 +1602,11 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         ASSERT(!isDepthStencilResolve || readRenderTarget->getLevelIndex() == gl::LevelIndex(0));
 
         // Similarly, only blit if there's been no clipping or rotating.
-        bool canBlitWithCommand =
-            !isDepthStencilResolve && noClip && (noFlip || !disableFlippingBlitWithCommand) &&
-            HasSrcBlitFeature(renderer, readRenderTarget) &&
-            HasDstBlitFeature(renderer, drawRenderTarget) && rotation == SurfaceRotation::Identity;
+        bool canBlitWithCommand = !forceBlitWithDraw && !isDepthStencilResolve && noClip &&
+                                  (noFlip || !disableFlippingBlitWithCommand) &&
+                                  HasSrcBlitFeature(renderer, readRenderTarget) &&
+                                  HasDstBlitFeature(renderer, drawRenderTarget) &&
+                                  rotation == SurfaceRotation::Identity;
         bool areChannelsBlitCompatible =
             AreSrcAndDstDepthStencilChannelsBlitCompatible(readRenderTarget, drawRenderTarget);
 
@@ -1633,7 +1635,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
 
             // See comment on canResolveWithSubpass for the color path.
             bool canResolveWithSubpass =
-                isDepthStencilResolve &&
+                isDepthStencilResolve && !forceBlitWithDraw &&
                 !renderer->getFeatures().disableDepthStencilResolveThroughAttachment.enabled &&
                 areChannelsBlitCompatible && mCurrentFramebufferDesc.getLayerCount() == 1 &&
                 contextVk->hasStartedRenderPassWithQueueSerial(
@@ -1711,11 +1713,15 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                 const bool hasShaderStencilExport =
                     renderer->getFeatures().supportsShaderStencilExport.enabled;
 
+                // All deferred clear must have been flushed, otherwise it will conflict with
+                // params.blitArea.
+                ASSERT(!hasDeferredClears());
                 // Blit depth. If shader stencil export is present, blit stencil as well.
                 if (blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport))
                 {
                     ANGLE_TRY(utilsVk.depthStencilBlitResolve(
-                        contextVk, this, depthStencilImage, depthView,
+                        contextVk, this, mRenderPassDesc, getRotatedCompleteRenderArea(contextVk),
+                        &drawRenderTarget->getImageForWrite(), depthStencilImage, depthView,
                         hasShaderStencilExport ? stencilView : nullptr, params));
                 }
 
