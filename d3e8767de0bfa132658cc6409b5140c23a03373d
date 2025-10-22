@@ -16,6 +16,24 @@
       "message": "```suggestion\n    TIntermBlock(TIntermSequence \u0026\u0026stmts);\n```",
       "revId": "d3e8767de0bfa132658cc6409b5140c23a03373d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00919ee_7d2a1905",
+        "filename": "src/compiler/translator/IntermNode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-10-22T07:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f77fd85_f56b41ef",
+      "revId": "d3e8767de0bfa132658cc6409b5140c23a03373d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
