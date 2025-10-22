@@ -16,6 +16,24 @@
       "message": "Our style is to be explicit and avoid default initializers. If we have to replicate `VK_SEMAPHORE_TYPE_BINARY` in a few places, that\u0027s preferred (eventually, we\u0027re going to migrate to timeline semaphores, so it\u0027d be harder to miss where a binary semaphore is used)",
       "revId": "79388bb5912eb68d37cd6251ed72e7d7cd5ee6fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75aec83c_c770896d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2025-10-22T16:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85d7ca9_827c9028",
+      "revId": "79388bb5912eb68d37cd6251ed72e7d7cd5ee6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
