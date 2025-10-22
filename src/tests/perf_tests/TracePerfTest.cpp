@@ -1630,7 +1630,14 @@ void TracePerfTest::drawBenchmark()
     startGpuTimer();
     atraceCounter("TraceFrameIndex", mCurrentFrame);
 
+    const double beginReplayFrameTimeSec = angle::GetCurrentSystemTime();
     mTraceReplay->replayFrame(mCurrentFrame);
+    const double endReplayFrameTimeSec = angle::GetCurrentSystemTime();
+
+    if (!gAddSwapIntoAPITime)
+    {
+        mAPITimeSec += endReplayFrameTimeSec - beginReplayFrameTimeSec;
+    }
 
     if (!gAddSwapIntoGPUTime)
     {
@@ -1638,6 +1645,12 @@ void TracePerfTest::drawBenchmark()
     }
 
     updatePerfCounters();
+
+    if (gAddSwapIntoAPITime)
+    {
+        // Need to exclude potentially expensive calls above from the API time.
+        mAPITimeSec -= angle::GetCurrentSystemTime() - endReplayFrameTimeSec;
+    }
 
     if (mParams->surfaceType == SurfaceType::Offscreen)
     {
@@ -1744,6 +1757,11 @@ void TracePerfTest::drawBenchmark()
         bindFramebuffer(GL_FRAMEBUFFER, 0);
         saveScreenshotIfEnabled(ScreenshotType::kFrame);
         getGLWindow()->swap();
+    }
+
+    if (gAddSwapIntoAPITime)
+    {
+        mAPITimeSec += angle::GetCurrentSystemTime() - beginReplayFrameTimeSec;
     }
 
     if (gAddSwapIntoGPUTime)
