@@ -7,6 +7,8 @@
 #ifndef SAMPLE_UTIL_TIMER_H
 #define SAMPLE_UTIL_TIMER_H
 
+#include <limits>
+
 class Timer final
 {
   public:
@@ -18,15 +20,20 @@ class Timer final
     // since start().
     void start();
     void stop();
+    void pauseCpuTime();
+    void resumeCpuTime(double maxPauseDuration = std::numeric_limits<double>::max());
     double getElapsedWallClockTime() const;
     double getElapsedCpuTime() const;
 
   private:
     bool mRunning;
+    bool mCpuTimePaused;
     double mStartTime;
     double mStopTime;
     double mStartCpuTime;
     double mStopCpuTime;
+    double mPauseCpuTime;
+    double mCpuTimePauseDuration;
 };
 
 #endif  // SAMPLE_UTIL_TIMER_H
