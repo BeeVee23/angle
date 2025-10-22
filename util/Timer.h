@@ -18,15 +18,19 @@ class Timer final
     // since start().
     void start();
     void stop();
+    void pauseCpuTime();
+    void resumeCpuTime();
     double getElapsedWallClockTime() const;
     double getElapsedCpuTime() const;
 
   private:
     bool mRunning;
+    bool mCpuTimePaused;
     double mStartTime;
     double mStopTime;
     double mStartCpuTime;
     double mStopCpuTime;
+    double mPauseCpuTime;
 };
 
 #endif  // SAMPLE_UTIL_TIMER_H

@@ -138,6 +138,7 @@ class ANGLEPerfTest : public testing::Test, angle::NonCopyable
     std::string mStory;
     Timer mTrialTimer;
     uint64_t mGPUTimeNs;
+    double mAPITimeSec;
     bool mSkipTest;
     std::string mSkipTestReason;
     std::unique_ptr<perf_test::PerfResultReporter> mReporter;
