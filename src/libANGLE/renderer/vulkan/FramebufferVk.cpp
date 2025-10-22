@@ -1711,11 +1711,22 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                 const bool hasShaderStencilExport =
                     renderer->getFeatures().supportsShaderStencilExport.enabled;
 
+                // All deferred clear must have been flushed, otherwise it will conflict with
+                // params.blitArea.
+                ASSERT(!hasDeferredClears());
                 // Blit depth. If shader stencil export is present, blit stencil as well.
                 if (blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport))
                 {
+                    const vk::ImageView *drawDepthStencilImageView = nullptr;
+                    ANGLE_TRY(
+                        drawRenderTarget->getImageView(contextVk, &drawDepthStencilImageView));
+
                     ANGLE_TRY(utilsVk.depthStencilBlitResolve(
-                        contextVk, this, depthStencilImage, depthView,
+                        contextVk, isDepthStencilResolve ? this : nullptr,
+                        getRotatedCompleteRenderArea(contextVk), drawRenderTarget->getLevelIndex(),
+                        drawRenderTarget->getLayerIndex(), mCurrentFramebufferDesc.getLayerCount(),
+                        &drawRenderTarget->getImageForWrite(), drawDepthStencilImageView,
+                        depthStencilImage, depthView,
                         hasShaderStencilExport ? stencilView : nullptr, params));
                 }
 
@@ -1727,7 +1738,9 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                         "Inefficient BlitFramebuffer operation on the stencil aspect "
                         "due to lack of shader stencil export support");
                     ANGLE_TRY(utilsVk.stencilBlitResolveNoShaderExport(
-                        contextVk, this, depthStencilImage, stencilView, params));
+                        contextVk, &drawRenderTarget->getImageForWrite(),
+                        drawRenderTarget->getLevelIndex(), drawRenderTarget->getLayerIndex(),
+                        depthStencilImage, stencilView, params));
                 }
             }
         }

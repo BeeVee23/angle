@@ -286,13 +286,21 @@ class UtilsVk : angle::NonCopyable
 
     angle::Result depthStencilBlitResolve(ContextVk *contextVk,
                                           FramebufferVk *framebuffer,
+                                          const gl::Rectangle &completeRenderArea,
+                                          gl::LevelIndex levelIndex,
+                                          uint32_t layerIndex,
+                                          uint32_t layerCount,
+                                          vk::ImageHelper *dstImage,
+                                          const vk::ImageView *dstImageView,
                                           vk::ImageHelper *srcImage,
                                           const vk::ImageView *srcDepthView,
                                           const vk::ImageView *srcStencilView,
                                           const BlitResolveParameters &params);
 
     angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
-                                                   FramebufferVk *framebuffer,
+                                                   vk::ImageHelper *depthStencilImage,
+                                                   gl::LevelIndex levelIndex,
+                                                   uint32_t layerIndex,
                                                    vk::ImageHelper *srcImage,
                                                    const vk::ImageView *srcStencilView,
                                                    const BlitResolveParameters &params);
