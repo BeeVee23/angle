@@ -97,6 +97,7 @@ void BindFramebufferAttachment(const FunctionsGL *functions,
             {
                 if (attachment->isRenderToTexture())
                 {
+                    ASSERT(!attachment->isMultiview());
                     if (functions->framebufferTexture2DMultisampleEXT)
                     {
                         functions->framebufferTexture2DMultisampleEXT(
@@ -143,6 +144,7 @@ void BindFramebufferAttachment(const FunctionsGL *functions,
             {
                 if (attachment->isMultiview())
                 {
+                    ASSERT(!attachment->isRenderToTexture());
                     ASSERT(functions->framebufferTexture);
                     functions->framebufferTexture(GL_FRAMEBUFFER, attachmentPoint,
                                                   textureGL->getTextureID(),
@@ -212,6 +214,7 @@ bool RequiresMultiviewClear(const FramebufferState &state, bool scissorTestEnabl
             {
                 return false;
             }
+            ASSERT(!colorAttachment.isRenderToTexture());
             attachment = &colorAttachment;
             allTextureArraysAreFullyAttached =
                 allTextureArraysAreFullyAttached && AreAllLayersActive(*attachment);
@@ -225,6 +228,7 @@ bool RequiresMultiviewClear(const FramebufferState &state, bool scissorTestEnabl
         {
             return false;
         }
+        ASSERT(!depthAttachment->isRenderToTexture());
         attachment = depthAttachment;
         allTextureArraysAreFullyAttached =
             allTextureArraysAreFullyAttached && AreAllLayersActive(*attachment);
@@ -236,6 +240,7 @@ bool RequiresMultiviewClear(const FramebufferState &state, bool scissorTestEnabl
         {
             return false;
         }
+        ASSERT(!stencilAttachment->isRenderToTexture());
         attachment = stencilAttachment;
         allTextureArraysAreFullyAttached =
             allTextureArraysAreFullyAttached && AreAllLayersActive(*attachment);
