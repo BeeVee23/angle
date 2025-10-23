@@ -448,6 +448,7 @@ angle::Result Framebuffer11::getSamplePosition(const gl::Context *context,
     const gl::FramebufferAttachment *attachment = mState.getFirstNonNullAttachment();
     ASSERT(attachment);
     GLsizei sampleCount = attachment->getSamples();
+    ASSERT(!(attachment->isRenderToTexture() && attachment->isMultiview()));
 
     rx::GetSamplePosition(sampleCount, index, xy);
     return angle::Result::Continue;
