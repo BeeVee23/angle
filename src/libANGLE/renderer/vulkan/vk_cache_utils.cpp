@@ -8023,6 +8023,14 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         createInfo.pDependencies   = subpassDependencies.data();
     }
 
+    if (desc.viewCount() && desc.isRenderToTexture())
+    {
+        // GL_OVR_multiview_multisampled_render_to_texture is only enabled on vulkan backend when
+        // Multisample Render To Single Sampled Texture (MRTSS) is supported on vulkan backend
+        // through VK_EXT_multisampled_render_to_single_sampled extension, not through emulation.
+        ASSERT(isRenderToTextureThroughExtension);
+    }
+
     const uint32_t viewMask = angle::BitMask<uint32_t>(desc.viewCount());
     if (desc.viewCount() > 0)
     {
