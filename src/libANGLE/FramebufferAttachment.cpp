@@ -130,6 +130,10 @@ void FramebufferAttachment::attach(const Context *context,
     mBaseViewIndex          = baseViewIndex;
     mIsMultiview            = isMultiview;
     mRenderToTextureSamples = type == GL_RENDERBUFFER ? kDefaultRenderToTextureSamples : samples;
+    if (mIsMultiview)
+    {
+        ASSERT(type != GL_RENDERBUFFER);
+    }
     resource->onAttach(context, framebufferSerial);
 
     if (mResource != nullptr)
