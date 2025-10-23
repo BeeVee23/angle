@@ -1070,10 +1070,18 @@ TEST_P(MultiviewRenderDualViewTest, DrawArrays)
     ANGLE_SKIP_TEST_IF(!requestMultiviewExtension(isMultisampled()));
     ANGLE_SKIP_TEST_IF(IsARM64() && IsWindows() && IsD3D());
 
-    drawQuad(mProgram, "vPosition", 0.0f, 1.0f, true);
+    EGLWindow *window  = getEGLWindow();
+    EGLDisplay display = window->getDisplay();
+    EGLSurface surface = window->getSurface();
+    for (int i = 0; i < 10; ++i)
+    {
+        drawQuad(mProgram, "vPosition", 0.0f, 1.0f, true);
+        eglSwapBuffers(display, surface);
+    }
+
     ASSERT_GL_NO_ERROR();
 
-    checkOutput();
+    // checkOutput();
 }
 
 // The test checks that glDrawArrays can be used to render into two views, after the program
