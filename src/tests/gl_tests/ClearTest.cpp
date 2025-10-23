@@ -13,6 +13,7 @@
 #include "test_utils/ANGLETest.h"
 
 #include "common/gl_enum_utils.h"
+#include "test_utils/angle_test_configs.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
 #include "util/shader_utils.h"
@@ -100,6 +101,11 @@ class ClearTestES3 : public ClearTestBase
   protected:
     void verifyDepth(float depthValue, uint32_t size)
     {
+        verifyDepthScissored(depthValue, size, size);
+    }
+
+    void verifyDepthScissored(float depthValue, uint32_t scissorSize, uint32_t fullSize)
+    {
         // Use a small shader to verify depth.
         ANGLE_GL_PROGRAM(depthTestProgram, essl1_shaders::vs::Passthrough(),
                          essl1_shaders::fs::Blue());
@@ -156,12 +162,28 @@ class ClearTestES3 : public ClearTestBase
         ASSERT_GL_NO_ERROR();
 
         EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::blue, 1);
-        EXPECT_PIXEL_COLOR_NEAR(size - 1, 0, GLColor::blue, 1);
-        EXPECT_PIXEL_COLOR_NEAR(0, size - 1, GLColor::blue, 1);
-        EXPECT_PIXEL_COLOR_NEAR(size - 1, size - 1, GLColor::blue, 1);
+        EXPECT_PIXEL_COLOR_NEAR(scissorSize - 1, 0, GLColor::blue, 1);
+        EXPECT_PIXEL_COLOR_NEAR(0, scissorSize - 1, GLColor::blue, 1);
+        EXPECT_PIXEL_COLOR_NEAR(scissorSize - 1, scissorSize - 1, GLColor::blue, 1);
+
+        if (scissorSize != fullSize)
+        {
+            EXPECT_PIXEL_EQ(scissorSize, 0, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(scissorSize, scissorSize, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(0, scissorSize, 0, 0, 0, 0);
+
+            EXPECT_PIXEL_EQ(fullSize - 1, 0, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(fullSize - 1, fullSize - 1, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(0, fullSize - 1, 0, 0, 0, 0);
+        }
     }
 
     void verifyStencil(uint32_t stencilValue, uint32_t size)
+    {
+        verifyStencilScissored(stencilValue, size, size);
+    }
+
+    void verifyStencilScissored(uint32_t stencilValue, uint32_t scissorSize, uint32_t fullSize)
     {
         // Use another small shader to verify stencil.
         ANGLE_GL_PROGRAM(stencilTestProgram, essl1_shaders::vs::Passthrough(),
@@ -198,9 +220,20 @@ class ClearTestES3 : public ClearTestBase
         ASSERT_GL_NO_ERROR();
 
         EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::green, 1);
-        EXPECT_PIXEL_COLOR_NEAR(size - 1, 0, GLColor::green, 1);
-        EXPECT_PIXEL_COLOR_NEAR(0, size - 1, GLColor::green, 1);
-        EXPECT_PIXEL_COLOR_NEAR(size - 1, size - 1, GLColor::green, 1);
+        EXPECT_PIXEL_COLOR_NEAR(scissorSize - 1, 0, GLColor::green, 1);
+        EXPECT_PIXEL_COLOR_NEAR(0, scissorSize - 1, GLColor::green, 1);
+        EXPECT_PIXEL_COLOR_NEAR(scissorSize - 1, scissorSize - 1, GLColor::green, 1);
+
+        if (scissorSize != fullSize)
+        {
+            EXPECT_PIXEL_EQ(scissorSize, 0, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(scissorSize, scissorSize, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(0, scissorSize, 0, 0, 0, 0);
+
+            EXPECT_PIXEL_EQ(fullSize - 1, 0, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(fullSize - 1, fullSize - 1, 0, 0, 0, 0);
+            EXPECT_PIXEL_EQ(0, fullSize - 1, 0, 0, 0, 0);
+        }
     }
 };
 
@@ -2117,6 +2150,64 @@ TEST_P(ClearTestES3, ClearMultipleAttachmentsIndividually)
     verifyStencil(kStencilClearValue, kSize);
 }
 
+// Test that clearing multiple attachments in the presence of a scissor correctly clears all the
+// attachments.
+TEST_P(ClearTestES3, ScissoredClearMultipleAttachments)
+{
+    constexpr uint32_t kSize            = 16;
+    constexpr uint32_t kAttachmentCount = 2;
+    std::vector<unsigned char> pixelData(kSize * kSize * 4, 255);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, mFBOs[0]);
+
+    GLTexture textures[kAttachmentCount];
+    GLenum drawBuffers[kAttachmentCount];
+
+    for (uint32_t i = 0; i < kAttachmentCount; ++i)
+    {
+        glBindTexture(GL_TEXTURE_2D, textures[i]);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     pixelData.data());
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0 + i, GL_TEXTURE_2D, textures[i],
+                               0);
+        drawBuffers[i] = GL_COLOR_ATTACHMENT0 + i;
+    }
+
+    glDrawBuffers(kAttachmentCount, drawBuffers);
+
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(kSize / 4, kSize / 4, kSize / 2, kSize / 2);
+
+    // Scissored clear
+    GLColor clearColorScissored(127, 191, 31, 63);
+    angle::Vector4 clearColor = GLColor(127, 191, 31, 63).toNormalizedVector();
+
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glClearColor(clearColor[0], clearColor[1], clearColor[2], clearColor[3]);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // The corners should keep the old value while all channels of the center are cleared.
+    for (uint32_t i = 0; i < kAttachmentCount; ++i)
+    {
+        glReadBuffer(GL_COLOR_ATTACHMENT0 + i);
+        ASSERT_GL_NO_ERROR();
+
+        EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+        EXPECT_PIXEL_COLOR_EQ(0, kSize - 1, GLColor::white);
+        EXPECT_PIXEL_COLOR_EQ(kSize - 1, 0, GLColor::white);
+        EXPECT_PIXEL_COLOR_EQ(kSize - 1, kSize - 1, GLColor::white);
+        EXPECT_PIXEL_COLOR_EQ(kSize / 2, 4 * kSize / 5, GLColor::white);
+        EXPECT_PIXEL_COLOR_EQ(4 * kSize / 5, kSize / 2, GLColor::white);
+        EXPECT_PIXEL_COLOR_EQ(4 * kSize / 5, 4 * kSize / 5, GLColor::white);
+
+        EXPECT_PIXEL_COLOR_EQ(kSize / 2, kSize / 2, clearColorScissored);
+    }
+}
+
 // Test that clearing multiple attachments in the presence of a color mask, scissor or both
 // correctly clears all the attachments.
 TEST_P(ClearTestES3, MaskedScissoredClearMultipleAttachments)
@@ -2395,6 +2486,99 @@ TEST_P(ClearTestES3, MaskedClearHeterogeneousAttachments)
 
     verifyDepth(kDepthClearValue, kSize);
     verifyStencil(kStencilClearValue, kSize);
+}
+
+// TODO XXX probalby delete this and the next one in favor of MaskedScissoredClearTest.
+TEST_P(ClearTestES3, ScissoredClearDepthAttachment)
+{
+    constexpr uint32_t kSize         = 16;
+    constexpr uint32_t kHalfSize     = kSize / 2;
+    constexpr float kDepthClearValue = 0.256f;
+
+    std::vector<unsigned char> pixelData(kSize * kSize * 4, 0);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, mFBOs[0]);
+
+    GLTexture texture;
+    GLRenderbuffer depthStencil;
+    GLenum drawBuffer;
+
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 pixelData.data());
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    drawBuffer = GL_COLOR_ATTACHMENT0;
+
+    glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kSize, kSize);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                              depthStencil);
+
+    glDrawBuffers(1, &drawBuffer);
+
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_EQ(0, 0, 0, 0, 0, 0);
+
+    // Enable scissor test
+    glScissor(0, 0, kHalfSize, kHalfSize);
+    glEnable(GL_SCISSOR_TEST);
+
+    glClearDepthf(kDepthClearValue);
+
+    // clear float color attachment & depth together
+    glClear(GL_DEPTH_BUFFER_BIT);
+
+    ASSERT_GL_NO_ERROR();
+
+    glReadBuffer(GL_COLOR_ATTACHMENT0);
+
+    verifyDepthScissored(kDepthClearValue, kHalfSize, kSize);
+}
+
+// TODO XXX delete.
+TEST_P(ClearTestES3, ScissoredClearStencilAttachment)
+{
+    constexpr uint32_t kSize             = 16;
+    constexpr uint32_t kHalfSize         = kSize / 2;
+    constexpr int32_t kStencilClearValue = 0x1D;
+
+    std::vector<unsigned char> pixelData(kSize * kSize * 4, 0);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, mFBOs[0]);
+
+    GLTexture texture;
+    GLRenderbuffer depthStencil;
+    GLenum drawBuffer;
+
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 pixelData.data());
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    drawBuffer = GL_COLOR_ATTACHMENT0;
+
+    glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kSize, kSize);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                              depthStencil);
+
+    glDrawBuffers(1, &drawBuffer);
+
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_EQ(0, 0, 0, 0, 0, 0);
+
+    // Enable scissor test
+    glScissor(0, 0, kHalfSize, kHalfSize);
+    glEnable(GL_SCISSOR_TEST);
+
+    glClearStencil(kStencilClearValue);
+
+    glClear(GL_STENCIL_BUFFER_BIT);
+
+    ASSERT_GL_NO_ERROR();
+
+    glReadBuffer(GL_COLOR_ATTACHMENT0);
+
+    verifyStencilScissored(kStencilClearValue, kHalfSize, kSize);
 }
 
 // Test that clearing multiple attachments of different nature (float, int and uint) in the
@@ -3320,6 +3504,33 @@ TEST_P(ClearTestES3, ClearDisabledNonZeroAttachmentNoAssert)
     EXPECT_GL_NO_ERROR();
 }
 
+// TODO(mpdenton): this fails due to
+// DisplayWgpu.cpp:457 (operator()): Error: 2 - message: Total color attachment bytes per sample
+// (64) exceeds maximum (32) with formats ([ TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm
+// TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm
+// TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm ]).
+//
+// This is because the "render target pixel byte cost" of RGBA8Unorm is 8 bytes
+// (https://www.w3.org/TR/webgpu/#plain-color-formats). So the number of render targets is limited
+// by the maximum render target pixel bytes cost of the supported formats. We could request higher
+// limits by
+//
+// const gpuAdapter = await navigator.gpu.requestAdapter();
+// if (gpuAdapter.limits.maxColorAttachmentBytesPerSample < 64) {
+//     // When the desired limit isn't supported, take action to either fall back to a code
+//     // path that does not require the higher limit or notify the user that their device
+//     // does not meet minimum requirements.
+// }
+// // Request higher limit of max color attachments bytes per sample.
+// const gpuDevice = await gpuAdapter.requestDevice({
+//     requiredLimits: { maxColorAttachmentBytesPerSample: 64 },
+// });
+//
+// And then we can correctly answer the query of GL_MAX_DRAW_BUFFERS, which must be at least 4 in
+// OpenGLES3.0. So we need requiredLimits.maxColorAttachmentBytesPerSample at least 4 * (maximum
+// renderTargetPixelByteCost of all the WebGPU formats used by ANGLE backend). That might just
+// be 32.
+
 // Test that having a framebuffer with maximum number of attachments and clearing color, depth and
 // stencil works.
 TEST_P(ClearTestES3, ClearMaxAttachments)
@@ -4020,6 +4231,58 @@ TEST_P(ClearTest, ClearThenScissoredMaskedClear)
     // Verify that the left half is yellow, and the right half is red.
     EXPECT_PIXEL_RECT_EQ(0, 0, kSize / 2, kSize, GLColor::yellow);
     EXPECT_PIXEL_RECT_EQ(kSize / 2, 0, kSize / 2, kSize, GLColor::red);
+}
+
+TEST_P(ClearTest, StencilScissoredClearThenFullClear)
+{
+    constexpr GLsizei kSize = 128;
+
+    GLint stencilBits = 0;
+    glGetIntegerv(GL_STENCIL_BITS, &stencilBits);
+    EXPECT_EQ(stencilBits, 8);
+
+    // Clear stencil value must be masked to 0x42
+    glClearStencil(0x142);
+    glClear(GL_STENCIL_BUFFER_BIT);
+    // glClearBufferfi(GL_DEPTH_STENCIL, 0, 0.5f, 0x142);
+
+    glClearColor(1, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Shrink the render area.
+    glScissor(kSize / 2, 0, kSize / 2, kSize);
+    glEnable(GL_SCISSOR_TEST);
+
+    // Clear stencil.
+    // glClearBufferfi(GL_DEPTH_STENCIL, 0, 0.5f, 0x64);
+    glClearStencil(0x64);
+    glClear(GL_STENCIL_BUFFER_BIT);
+
+    // Grow the render area.
+    glScissor(0, 0, kSize, kSize);
+    glEnable(GL_SCISSOR_TEST);
+
+    // Check that the stencil test works as expected
+    glEnable(GL_STENCIL_TEST);
+
+    // Scissored region is green, outside is red (clear color)
+    glStencilFunc(GL_EQUAL, 0x64, 0xFF);
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    glUseProgram(drawGreen);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kSize / 2, kSize, GLColor::red);
+    EXPECT_PIXEL_RECT_EQ(kSize / 2, 0, kSize / 2, kSize, GLColor::green);
+
+    // Outside scissored region is blue.
+    glStencilFunc(GL_EQUAL, 0x42, 0xFF);
+    ANGLE_GL_PROGRAM(drawBlue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    glUseProgram(drawBlue);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kSize / 2, kSize, GLColor::blue);
+    EXPECT_PIXEL_RECT_EQ(kSize / 2, 0, kSize / 2, kSize, GLColor::green);
+
+    ASSERT_GL_NO_ERROR();
 }
 
 // Test that a scissored stencil clear followed by a full clear works.
@@ -6495,7 +6758,8 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ClearTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(
     ClearTestES3,
     ES3_VULKAN().enable(Feature::ForceFallbackFormat),
-    ES3_VULKAN().enable(Feature::PreferDrawClearOverVkCmdClearAttachments));
+    ES3_VULKAN().enable(Feature::PreferDrawClearOverVkCmdClearAttachments),
+    ES3_WEBGPU());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ClearTestES31);
 ANGLE_INSTANTIATE_TEST_ES31_AND(

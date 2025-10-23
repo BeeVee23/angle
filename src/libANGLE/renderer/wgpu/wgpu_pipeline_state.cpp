@@ -4,6 +4,7 @@
 // found in the LICENSE file.
 //
 
+#include <limits>
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -60,6 +61,11 @@ RenderPipelineDesc::RenderPipelineDesc()
 {
     (void)mPad0;
     memset(this, 0, sizeof(RenderPipelineDesc));
+
+    mDepthStencilState.stencilReadMask =
+        std::numeric_limits<decltype(mDepthStencilState.stencilReadMask)>::max();
+    mDepthStencilState.stencilWriteMask =
+        std::numeric_limits<decltype(mDepthStencilState.stencilWriteMask)>::max();
 }
 
 RenderPipelineDesc::~RenderPipelineDesc() = default;
@@ -284,7 +290,6 @@ bool RenderPipelineDesc::setStencilBackOps(WGPUStencilOperation failOp,
 
 bool RenderPipelineDesc::setStencilReadMask(uint8_t readMask)
 {
-
     if (mDepthStencilState.stencilReadMask == readMask)
     {
         return false;

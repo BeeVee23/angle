@@ -356,6 +356,7 @@ class ContextWgpu : public ContextImpl
         DIRTY_BIT_RENDER_PIPELINE_BINDING,
         DIRTY_BIT_VIEWPORT,
         DIRTY_BIT_SCISSOR,
+        DIRTY_BIT_STENCIL_REF,
         DIRTY_BIT_BLEND_CONSTANT,
 
         DIRTY_BIT_VERTEX_BUFFERS,

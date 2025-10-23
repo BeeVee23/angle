@@ -297,6 +297,348 @@ TEST_P(DepthStencilTest, StencilOnlyDrawThenCopyThenDraw)
     ASSERT_GL_NO_ERROR();
 }
 
+// Tests that stencil ref values work correctly.
+TEST_P(DepthStencilTest, StencilRef)
+{
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    ANGLE_GL_PROGRAM(drawBlue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+
+    bindColorStencilFBO();
+
+    // Clear color to black and stencil to 1
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearStencil(1);
+    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+
+    // Draw red quad with stencil test that should pass
+    glEnable(GL_STENCIL_TEST);
+    glStencilFunc(GL_EQUAL, 1, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be red
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Draw blue quad with stencil test that should fail
+    glStencilFunc(GL_EQUAL, 2, 0xFF);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should still be red
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Draw green quad with stencil test that should still pass
+    glStencilFunc(GL_EQUAL, 1, 0xFF);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should be green now
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+
+    glDisable(GL_STENCIL_TEST);
+}
+
+// Tests that stencil ref values work correctly.
+TEST_P(DepthStencilTest, StencilRef2)
+{
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    ANGLE_GL_PROGRAM(drawBlue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+
+    bindColorStencilFBO();
+
+    glDisable(GL_DEPTH_TEST);
+
+    // TODO XXX when I didn't have this enabled earlier, the test failed in a different way on
+    // WebGPU. I think the stencil tests should only run on WebGPU if this is enabled......
+    glEnable(GL_STENCIL_TEST);
+
+    // 1. The clear option.
+    // // Clear color to black and stencil to 1
+    // glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    // glClearStencil(1);
+    // glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    // ASSERT_GL_NO_ERROR();
+    // EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+
+    // 2. The end goal (works)
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glStencilFunc(GL_ALWAYS, 1, 0xFF);
+    glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.0f);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+
+    // 3. Clear + stencil always
+    // Clear color to black and stencil to 0
+    // glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    // glClearStencil(0);
+    // glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    // ASSERT_GL_NO_ERROR();
+    // EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+    // glStencilFunc(GL_ALWAYS, 1, 0xFF);
+    // glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    // drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.0f);
+    // EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+
+    // Draw red quad with stencil test that should pass
+    glStencilFunc(GL_EQUAL, 1, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be red
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    std::cout << "Marker 1 !!!!!!!!!!!!!!!!!!" << std::endl;
+
+    // Replace the stencil values with 2. Should be like clearing the stencil.
+
+    // TODO XXX this WORKS. But using glClear does NOT. Based on the Vulkan backend, the problem is
+    // not in the test but in the WebGPU backend.
+    // ANGLE_LOG(INFO) << "TEST: Setting stencil func to GL_ALWAYS, refVal = 2";
+    // glStencilFunc(GL_ALWAYS, 2, 0xFF);
+    // ANGLE_LOG(INFO) << "TEST: Setting stencil op to GL_REPLACE";
+    // glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    // ANGLE_LOG(INFO) << "TEST: drawing red quad";
+    // drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    // ANGLE_LOG(INFO) << "TEST: Testing pixels for red";
+    // EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    ANGLE_LOG(INFO) << "TEST: Setting clear stencil value to 2";
+    glClearStencil(2);
+    ANGLE_LOG(INFO) << "TEST: running glClear with STENCIL_BUFFER_BIT...";
+    glClear(GL_STENCIL_BUFFER_BIT);
+    ANGLE_LOG(INFO) << "TEST: asserting no gl error";
+    ASSERT_GL_NO_ERROR();
+
+    // Set the stencil ops back to keep.
+    ANGLE_LOG(INFO) << "TEST: Setting stencil op back to GL_KEEP";
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+
+    // Draw green quad with stencil test that should not pass
+    ANGLE_LOG(INFO)
+        << "TEST: Setting stencil func to GL_EQUAL with refVal == 1, SHOULD NOT DRAW THE QUAD";
+    glStencilFunc(GL_EQUAL, 1, 0xFF);
+    ANGLE_LOG(INFO) << "TEST: Drawing green quad";
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    ANGLE_LOG(INFO) << "TEST: Asserting no GL error";
+    ASSERT_GL_NO_ERROR();
+
+    ANGLE_LOG(INFO) << "TEST: Testing pixels to still be red.";
+    // The color should still be red
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    std::cout << "Marker 2 !!!!!!!!!!!!!!!!!!" << std::endl;
+
+    // Draw blue quad with stencil test that should pass
+    glStencilFunc(GL_EQUAL, 2, 0xFF);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be blue
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::blue);
+
+    glDisable(GL_STENCIL_TEST);
+
+    glEnable(GL_DEPTH_TEST);
+}
+
+// Tests that stencil ref values work correctly.
+TEST_P(DepthStencilTest, StencilRef3)
+{
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    ANGLE_GL_PROGRAM(drawBlue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+
+    bindColorStencilFBO();
+
+    glDisable(GL_DEPTH_TEST);
+
+    glEnable(GL_STENCIL_TEST);
+
+    // glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    // glClear(GL_COLOR_BUFFER_BIT);
+    glStencilFunc(GL_ALWAYS, 1, 0xFF);
+    glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // The color should now be red
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // std::cout << "Marker 1 !!!!!!!!!!!!!!!!!!" << std::endl;
+
+    // Replace the stencil values with 2. Should be like clearing the stencil.
+
+    // TODO XXX this WORKS. But using glClear does NOT. Based on the Vulkan backend, the problem is
+    // not in the test but in the WebGPU backend.
+    // ANGLE_LOG(INFO) << "TEST: Setting stencil func to GL_ALWAYS, refVal = 2";
+    // glStencilFunc(GL_ALWAYS, 2, 0xFF);
+    // ANGLE_LOG(INFO) << "TEST: Setting stencil op to GL_REPLACE";
+    // glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    // ANGLE_LOG(INFO) << "TEST: drawing red quad";
+    // drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    // ANGLE_LOG(INFO) << "TEST: Testing pixels for red";
+    // EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    ANGLE_LOG(INFO) << "TEST: Setting clear stencil value to 2";
+    glClearStencil(2);
+    ANGLE_LOG(INFO) << "TEST: running glClear with STENCIL_BUFFER_BIT...";
+    glClear(GL_STENCIL_BUFFER_BIT);
+    ANGLE_LOG(INFO) << "TEST: asserting no gl error";
+    ASSERT_GL_NO_ERROR();
+
+    // Set the stencil ops back to keep.
+    ANGLE_LOG(INFO) << "TEST: Setting stencil op back to GL_KEEP";
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+
+    // Draw green quad with stencil test that should not pass
+    ANGLE_LOG(INFO)
+        << "TEST: Setting stencil func to GL_EQUAL with refVal == 1, SHOULD NOT DRAW THE QUAD";
+    glStencilFunc(GL_EQUAL, 1, 0xFF);
+    ANGLE_LOG(INFO) << "TEST: Drawing green quad";
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    ANGLE_LOG(INFO) << "TEST: Asserting no GL error";
+    ASSERT_GL_NO_ERROR();
+
+    ANGLE_LOG(INFO) << "TEST: Testing pixels to still be red.";
+    // The color should still be red
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // std::cout << "Marker 2 !!!!!!!!!!!!!!!!!!" << std::endl;
+
+    glDisable(GL_STENCIL_TEST);
+
+    glEnable(GL_DEPTH_TEST);
+}
+
+// Tests replacing the stencil value.
+TEST_P(DepthStencilTest, StencilReplace)
+{
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+
+    bindColorStencilFBO();
+
+    // Clear color to black and stencil to 1.
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearStencil(1);
+    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+
+    // Draw a red quad, replacing the stencil value from 1 to 5.
+    glEnable(GL_STENCIL_TEST);
+    glStencilFunc(GL_ALWAYS, 5, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be red.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Draw a green quad, but only where the stencil value is 5.
+    glStencilFunc(GL_EQUAL, 5, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be green, proving the stencil was replaced.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+
+    glDisable(GL_STENCIL_TEST);
+}
+
+// Tests replacing the stencil value.
+TEST_P(DepthStencilTest, StencilReplace2)
+{
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+
+    bindColorStencilFBO();
+
+    // Clear color to black and stencil to 1.
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearStencil(1);
+    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+
+    // Draw a red quad, replacing the stencil value from 1 to 5.
+    glEnable(GL_STENCIL_TEST);
+    glStencilFunc(GL_ALWAYS, 5, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be red.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Draw a green quad, but only where the stencil value is 5.
+    glStencilFunc(GL_EQUAL, 5, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The color should now be green, proving the stencil was replaced.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+
+    glDisable(GL_STENCIL_TEST);
+}
+
+// Tests that stencil ref values work correctly with a scissor.
+TEST_P(DepthStencilTest, StencilRefWithScissor)
+{
+    ANGLE_GL_PROGRAM(drawRed, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+
+    bindColorStencilFBO();
+
+    // Clear color to black and stencil to 0
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearStencil(0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR();
+
+    // Set scissor to the left half of the window.
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(0, 0, getWindowWidth() / 2, getWindowHeight());
+
+    // In the scissored area, set stencil to 1 and draw red.
+    glEnable(GL_STENCIL_TEST);
+    glStencilFunc(GL_ALWAYS, 1, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The left half should be red, the right half should be black.
+    EXPECT_PIXEL_COLOR_EQ(getWindowWidth() / 4, getWindowHeight() / 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(getWindowWidth() * 3 / 4, getWindowHeight() / 2, GLColor::black);
+
+    // Disable the scissor to show that the stencil test alone is responsible for the masking.
+    glDisable(GL_SCISSOR_TEST);
+
+    // Now, with scissor still enabled, draw a green quad where stencil is 1. This should
+    // succeed in the left half, turning it green.
+    glStencilFunc(GL_EQUAL, 1, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    // The left half should be green, the right half should still be black.
+    EXPECT_PIXEL_COLOR_EQ(getWindowWidth() / 4, getWindowHeight() / 2, GLColor::green);
+    EXPECT_PIXEL_COLOR_EQ(getWindowWidth() * 3 / 4, getWindowHeight() / 2, GLColor::black);
+
+    glDisable(GL_STENCIL_TEST);
+}
+
 // Tests that clearing depth/stencil followed by draw works when the depth/stencil attachment is a
 // texture.
 TEST_P(DepthStencilTestES3, ClearThenDraw)

@@ -180,7 +180,8 @@ struct SetScissorRectCommand
 
 struct SetStencilReferenceCommand
 {
-    uint64_t pad;
+    uint32_t referenceValue;
+    uint32_t pad;
 };
 
 struct SetVertexBufferCommand
@@ -250,6 +251,7 @@ class CommandBuffer
     void setBlendConstant(float r, float g, float b, float a);
     void setPipeline(RenderPipelineHandle pipeline);
     void setScissorRect(uint32_t x, uint32_t y, uint32_t width, uint32_t height);
+    void setStencilReference(uint32_t refVal);
     void setViewport(float x, float y, float width, float height, float minDepth, float maxDepth);
     void setIndexBuffer(BufferHandle buffer,
                         WGPUIndexFormat format,
