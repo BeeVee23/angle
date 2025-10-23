@@ -4165,4 +4165,17 @@ bool ValidateTexStorageAttribs3DEXT(const Context *context,
                                              levels, internalformat, width, height, depth);
 }
 
+bool ValidateFramebufferTextureMultisampleMultiviewOVR(const Context *context,
+                                                       angle::EntryPoint entryPoint,
+                                                       GLenum target,
+                                                       GLenum attachment,
+                                                       TextureID texturePacked,
+                                                       GLint level,
+                                                       GLsizei samples,
+                                                       GLint baseViewIndex,
+                                                       GLsizei numViews)
+{
+    return true;
+}
+
 }  // namespace gl
