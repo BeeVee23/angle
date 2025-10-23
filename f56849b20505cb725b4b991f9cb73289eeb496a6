@@ -22,6 +22,30 @@
       },
       "revId": "f56849b20505cb725b4b991f9cb73289eeb496a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27a24a7f_834ba493",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-23T19:11:46Z",
+      "side": 1,
+      "message": "I\u0027ll double check in a follow-up.",
+      "parentUuid": "35f72b8f_5c0b269f",
+      "range": {
+        "startLine": 1813,
+        "startChar": 3,
+        "endLine": 1813,
+        "endChar": 18
+      },
+      "revId": "f56849b20505cb725b4b991f9cb73289eeb496a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
