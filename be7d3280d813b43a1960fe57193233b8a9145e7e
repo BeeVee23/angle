@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "604aee42_1a1198e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-23T21:06:37Z",
+      "side": 1,
+      "message": "Thanks!\nSorry for the questions, I didn\u0027t want us to suddenly lose access to triggering CQ and tryjobs.\n\nBrian, could you please give another +2?\nWe need 2 committers to land this.",
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada3b22c_1ac85950",
@@ -114,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e416335e_267fd4ef",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-23T21:06:37Z",
+      "side": 1,
+      "message": "I\u0027ve meant it\u0027s configured here via `acls` instead of `bindings`, but still appears in https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/config/generated/luci-logdog.cfg;l\u003d8;drc\u003da46cc37ff4d163a02ec17ac8340fd3c1da31760b.",
+      "parentUuid": "7c8428dd_d9285eca",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6501b406_95dc34ed",
         "filename": "infra/config/main.star",
         "patchSetId": 4
@@ -149,6 +190,30 @@
       "side": 1,
       "message": "They\u0027re not being used anymore and the acls will be read from the realms.cfg, these entries are generating to realms.cfg btw. But yeah we do need to migrate it over to bindings in another CL which won\u0027t use luci.bucket anymore and use luci.realm. More information can be found in crbug.com/40232881",
       "parentUuid": "6501b406_95dc34ed",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 1
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "567ad014_c42e023b",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-23T21:06:37Z",
+      "side": 1,
+      "message": "Thanks for pointing this out.\nI was worried about entries disappearing from `cr-buildbucket.cfg` and `luci-scheduler.cfg` in this CL, but I didn\u0027t realize they already appear in `realms.cfg` (since it\u0027s not touched by this CL).\nNow I\u0027ve inspected https://chromium.googlesource.com/angle/angle/+/19977b136fe6d1d9da8a8ab711e4d5461259596a/infra/config/generated/realms.cfg and all looks fine.",
+      "parentUuid": "e3ac398b_e7b0400e",
       "range": {
         "startLine": 417,
         "startChar": 0,
