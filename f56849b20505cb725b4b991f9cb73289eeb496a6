@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f72b8f_5c0b269f",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-10-23T19:08:46Z",
+      "side": 1,
+      "message": "I\u0027m staring at a lot of the existing wgpu expectations and they look like they should still be around, but out of curiosity did you check if we can remove any existing ones?",
+      "range": {
+        "startLine": 1813,
+        "startChar": 3,
+        "endLine": 1813,
+        "endChar": 18
+      },
+      "revId": "f56849b20505cb725b4b991f9cb73289eeb496a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
