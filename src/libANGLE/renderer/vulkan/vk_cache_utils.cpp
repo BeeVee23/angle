@@ -8023,6 +8023,14 @@ angle::Result RenderPassCache::MakeRenderPass(vk::ErrorContext *context,
         createInfo.pDependencies   = subpassDependencies.data();
     }
 
+    // OVR_multiview_multisampled_render_to_texture is only enabled when
+    // VK_EXT_multisampled_render_to_single_sampled is supported, and it is not enabled if the MRTSS
+    // is done through emulation
+    if (desc.viewCount() && desc.isRenderToTexture())
+    {
+        ASSERT(isRenderToTextureThroughExtension);
+    }
+
     const uint32_t viewMask = angle::BitMask<uint32_t>(desc.viewCount());
     if (desc.viewCount() > 0)
     {
