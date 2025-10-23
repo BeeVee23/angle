@@ -11,6 +11,7 @@
 #endif
 
 #include "libANGLE/validationES3_autogen.h"
+#include "libANGLE/validationESEXT_autogen.h"
 
 #include "anglebase/numerics/safe_conversions.h"
 #include "common/mathutil.h"
@@ -3810,6 +3811,32 @@ bool ValidateFramebufferTextureMultiviewOVR(const Context *context,
         }
     }
 
+    return true;
+}
+
+bool ValidateFramebufferTextureMultisampleMultiviewOVR(const Context *context,
+                                                       angle::EntryPoint entryPoint,
+                                                       GLenum target,
+                                                       GLenum attachment,
+                                                       TextureID texturePacked,
+                                                       GLint level,
+                                                       GLsizei samples,
+                                                       GLint baseViewIndex,
+                                                       GLsizei numViews)
+{
+    if (!ValidateFramebufferTextureMultiviewOVR(context, entryPoint, target, attachment,
+                                                texturePacked, level, baseViewIndex, numViews))
+    {
+        return false;
+    }
+
+    TextureTarget textargetPacked = PackParam<TextureTarget>(target);
+
+    if (!ValidateFramebufferTexture2DMultisampleEXT(context, entryPoint, target, attachment,
+                                                    textargetPacked, texturePacked, level, samples))
+    {
+        return false;
+    }
     return true;
 }
 
