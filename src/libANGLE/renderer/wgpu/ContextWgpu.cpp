@@ -16,6 +16,7 @@
 #include "common/PackedEnums.h"
 #include "common/debug.h"
 
+#include "common/log_utils.h"
 #include "compiler/translator/wgsl/OutputUniformBlocks.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/Error.h"
@@ -70,6 +71,8 @@ constexpr angle::PackedEnumMap<webgpu::RenderPassClosureReason, const char *>
         {webgpu::RenderPassClosureReason::CopyTextureToTexture,
          "Render pass closed to copy texture"},
         {webgpu::RenderPassClosureReason::CopyImage, "Render pass closed to copy image"},
+        {webgpu::RenderPassClosureReason::ClearWithDraw,
+         "Render pass closed to clear with a draw call (e.g. for scissored or masked clears)"},
     }};
 
 }  // namespace
@@ -81,6 +84,7 @@ ContextWgpu::ContextWgpu(const gl::State &state, gl::ErrorSet *errorSet, Display
         DIRTY_BIT_RENDER_PIPELINE_BINDING,  // The pipeline needs to be bound for each renderpass
         DIRTY_BIT_VIEWPORT,
         DIRTY_BIT_SCISSOR,
+        DIRTY_BIT_STENCIL_REF,
         DIRTY_BIT_BLEND_CONSTANT,
         DIRTY_BIT_VERTEX_BUFFERS,
         DIRTY_BIT_INDEX_BUFFER,
@@ -655,6 +659,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 // May modify framebuffer size, so invalidate driver uniforms which contain the
                 // framebuffer size.
                 invalidateDriverUniforms();
+                updatePipelineColorMasks();
                 ANGLE_TRY(endRenderPass(webgpu::RenderPassClosureReason::FramebufferBindingChange));
             }
             break;
@@ -722,14 +727,7 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 break;
             case gl::state::DIRTY_BIT_COLOR_MASK:
             {
-                const gl::BlendStateExt &blendStateExt = mState.getBlendStateExt();
-                for (size_t i = 0; i < blendStateExt.getDrawBufferCount(); i++)
-                {
-                    bool r, g, b, a;
-                    blendStateExt.getColorMaskIndexed(i, &r, &g, &b, &a);
-                    mRenderPipelineDesc.setColorWriteMask(i, r, g, b, a);
-                }
-                invalidateCurrentRenderPipeline();
+                updatePipelineColorMasks();
             }
             break;
             case gl::state::DIRTY_BIT_SAMPLE_ALPHA_TO_COVERAGE_ENABLED:
@@ -770,6 +768,29 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 {
                     invalidateCurrentRenderPipeline();
                 }
+
+                if (glState.getDepthStencilState().stencilMask !=
+                    glState.getDepthStencilState().stencilBackMask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
+
+                if (mRenderPipelineDesc.setStencilReadMask(
+                        glState.getDepthStencilState().stencilMask))
+                {
+                    invalidateCurrentRenderPipeline();
+                }
+
+                if (glState.getStencilRef() != glState.getStencilBackRef())
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil refs..
+                    UNIMPLEMENTED();
+                }
+
+                mDirtyBits.set(DIRTY_BIT_STENCIL_REF);
                 break;
             case gl::state::DIRTY_BIT_STENCIL_FUNCS_BACK:
                 if (mRenderPipelineDesc.setStencilBackFunc(
@@ -778,6 +799,23 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 {
                     invalidateCurrentRenderPipeline();
                 }
+
+                if (glState.getDepthStencilState().stencilMask !=
+                    glState.getDepthStencilState().stencilBackMask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
+
+                if (glState.getStencilRef() != glState.getStencilBackRef())
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil refs.
+                    UNIMPLEMENTED();
+                }
+
+                mDirtyBits.set(DIRTY_BIT_STENCIL_REF);
                 break;
             case gl::state::DIRTY_BIT_STENCIL_OPS_FRONT:
             {
@@ -808,6 +846,14 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             }
             break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_FRONT:
+                if (glState.getDepthStencilState().stencilWritemask !=
+                    glState.getDepthStencilState().stencilBackWritemask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
+
                 if (mRenderPipelineDesc.setStencilWriteMask(
                         glState.getDepthStencilState().stencilWritemask))
                 {
@@ -815,6 +861,13 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 }
                 break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_BACK:
+                if (glState.getDepthStencilState().stencilWritemask !=
+                    glState.getDepthStencilState().stencilBackWritemask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
                 break;
             case gl::state::DIRTY_BIT_CULL_FACE_ENABLED:
             case gl::state::DIRTY_BIT_CULL_FACE:
@@ -954,6 +1007,33 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
     }
 
     return angle::Result::Continue;
+}
+
+void ContextWgpu::updatePipelineColorMasks()
+{
+
+    FramebufferWgpu *framebufferWgpu      = webgpu::GetImpl(mState.getDrawFramebuffer());
+    gl::DrawBufferMask enabledDrawBuffers = framebufferWgpu->getState().getEnabledDrawBuffers();
+
+    const gl::BlendStateExt &blendStateExt = mState.getBlendStateExt();
+    for (size_t i = 0; i < blendStateExt.getDrawBufferCount(); i++)
+    {
+        bool r, g, b, a;
+        if (enabledDrawBuffers.test(i))
+        {
+            blendStateExt.getColorMaskIndexed(i, &r, &g, &b, &a);
+        }
+        else
+        {
+            // Enabled draw buffers just have their color mask set to 0.
+            r = 0;
+            g = 0;
+            b = 0;
+            a = 0;
+        }
+        mRenderPipelineDesc.setColorWriteMask(i, r, g, b, a);
+    }
+    invalidateCurrentRenderPipeline();
 }
 
 GLint ContextWgpu::getGPUDisjoint()
@@ -1247,6 +1327,16 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
                     ANGLE_TRY(handleDirtyScissor(&dirtyBitIter));
                     break;
 
+                case DIRTY_BIT_STENCIL_REF:
+                    mCommandBuffer.setStencilReference(mState.getStencilRef());
+                    if (mState.getStencilRef() != mState.getStencilBackRef())
+                    {
+                        // This backend implements WebGL which doesn't support separate back and
+                        // front stencil masks.
+                        UNIMPLEMENTED();
+                    }
+                    break;
+
                 case DIRTY_BIT_BLEND_CONSTANT:
                     ANGLE_TRY(handleDirtyBlendConstant(&dirtyBitIter));
                     break;
@@ -1371,16 +1461,7 @@ angle::Result ContextWgpu::handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIter
     const gl::Extents &framebufferSize = framebuffer->getExtents();
     const gl::Rectangle framebufferRect(0, 0, framebufferSize.width, framebufferSize.height);
 
-    gl::Rectangle clampedScissor = framebufferRect;
-
-    // When the GL scissor test is disabled, set the scissor to the entire size of the framebuffer
-    if (mState.isScissorTestEnabled())
-    {
-        if (!ClipRectangle(mState.getScissor(), framebufferRect, &clampedScissor))
-        {
-            clampedScissor = gl::Rectangle(0, 0, 0, 0);
-        }
-    }
+    gl::Rectangle clampedScissor = ClipRectToScissor(mState, framebufferRect, false);
 
     bool isDefaultScissor = clampedScissor == framebufferRect;
     if (isDefaultScissor && !mCommandBuffer.hasSetScissorCommand())
