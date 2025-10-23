@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d339946_aa902e89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "Hoyean, this looks great.  Just a few nits/comments/questions.  Thanks for uploading this!",
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09aea943_09db9652",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this command is doing?  What\u0027s an example line you are looking for?",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 71
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ce0943_7675a952",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "typo: stuck",
+      "range": {
+        "startLine": 594,
+        "startChar": 57,
+        "endLine": 594,
+        "endChar": 64
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917f6870_005c9739",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "Where is the 20ms delay coming from?",
+      "range": {
+        "startLine": 598,
+        "startChar": 21,
+        "endLine": 598,
+        "endChar": 25
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599f8195_0f7bec9b",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "Okay to uncomment these?  If you wanted to get fancy, you could use the automatic temp directory cleanup used below (`stack.enter_context(android_helper._TempDeviceDir())` but I think what you have here is fine.",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 57
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8934ed4f_b6d39f08",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "This may need a more descriptive name, since I\u0027ve already had to explain to people what it means.  I don\u0027t have any good ideas at the moment, but I might tweak this in the future.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 23,
+        "endLine": 1127,
+        "endChar": 29
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c9bdc9_35a1cfc6",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T23:23:20Z",
+      "side": 1,
+      "message": "I didn\u0027t notice at first that these were normalized per frame, which is great.  Can you add a comment here stating as much, just so it is really clear?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1277,
+        "endChar": 72
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
