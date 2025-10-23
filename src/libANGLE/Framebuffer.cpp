@@ -1934,6 +1934,11 @@ void Framebuffer::setAttachment(const Context *context,
         samples                       = formatCaps.getNearestSamples(samples);
     }
 
+    if (context->isWebGL1())
+    {
+        ASSERT(samplesIn == FramebufferAttachment::kDefaultRenderToTextureSamples);
+    }
+
     // Context may be null in unit tests.
     if (!context || !context->isWebGL1())
     {
@@ -1981,6 +1986,19 @@ void Framebuffer::setAttachmentMultiview(const Context *context,
 {
     setAttachment(context, type, binding, textureIndex, resource, numViews, baseViewIndex, true,
                   FramebufferAttachment::kDefaultRenderToTextureSamples);
+}
+
+void Framebuffer::setAttachmentMultisampleMultiview(const Context *context,
+                                                    GLenum type,
+                                                    GLenum binding,
+                                                    const ImageIndex &textureIndex,
+                                                    FramebufferAttachmentObject *resource,
+                                                    GLsizei samples,
+                                                    GLsizei numViews,
+                                                    GLint baseViewIndex)
+{
+    setAttachment(context, type, binding, textureIndex, resource, numViews, baseViewIndex, true,
+                  samples);
 }
 
 void Framebuffer::commitWebGL1DepthStencilIfConsistent(const Context *context,
