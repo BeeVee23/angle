@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac7248a_033dedbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T04:30:27Z",
+      "side": 1,
+      "message": "Good stuff Mark, thanks!",
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c004e822_4d70603e",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T04:30:27Z",
+      "side": 1,
+      "message": "Since this will only be used for playing traces, let\u0027s go with `ANGLE_TRACE_REQUESTED_EXTENSIONS` avoiding any potential future conflict.",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadcad40_757e866e",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T04:30:27Z",
+      "side": 1,
+      "message": "So this would definitely make `get_min_reqs` desktop only, at least for any trace that requires extensions on side contexts.  I don\u0027t know if it is worth the effort to make this work on Android.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 57
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ecaef1f_a43d5fb2",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-23T04:30:27Z",
+      "side": 1,
+      "message": "How do you know this is the right context to switch back to?  Maybe should grab the current one before switching above (`eglGetCurrentContext()`)",
+      "range": {
+        "startLine": 790,
+        "startChar": 54,
+        "endLine": 790,
+        "endChar": 69
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
