@@ -261,6 +261,10 @@ angle::Result FramebufferWgpu::syncState(const gl::Context *context,
     bool dirtyDepthStencilAttachment = false;
     ASSERT(dirtyBits.any());
 
+    // If we are notified that any attachment is dirty, but we have deferred clears for them, a
+    // flushDeferredClears() call is missing somewhere.  ASSERT this to catch these bugs.
+    webgpu::ClearValuesArray previousDeferredClears = mDeferredClears;
+
     gl::DrawBufferMask dirtyColorAttachments;
     for (size_t dirtyBit : dirtyBits)
     {
@@ -271,6 +275,9 @@ angle::Result FramebufferWgpu::syncState(const gl::Context *context,
             case gl::Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT:
             case gl::Framebuffer::DIRTY_BIT_STENCIL_BUFFER_CONTENTS:
             {
+                ASSERT(!previousDeferredClears.hasDepth());
+                ASSERT(!previousDeferredClears.hasStencil());
+
                 ANGLE_TRY(mRenderTargetCache.updateDepthStencilRenderTarget(context, mState));
                 dirtyDepthStencilAttachment = true;
                 // Update the current depth stencil texture format let the context know if this
@@ -315,6 +322,8 @@ angle::Result FramebufferWgpu::syncState(const gl::Context *context,
                     colorIndexGL = static_cast<uint32_t>(
                         dirtyBit - gl::Framebuffer::DIRTY_BIT_COLOR_BUFFER_CONTENTS_0);
                 }
+
+                ASSERT(!previousDeferredClears.test(colorIndexGL));
 
                 ANGLE_TRY(
                     mRenderTargetCache.updateColorRenderTarget(context, mState, colorIndexGL));
