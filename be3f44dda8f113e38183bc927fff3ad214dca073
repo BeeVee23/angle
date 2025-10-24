@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb8887c_700003e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-24T21:01:56Z",
+      "side": 1,
+      "message": "I think this would be clearer as `frame_time` (and adjusting all the variable names).",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45285035_fa6cde99",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-24T21:01:56Z",
+      "side": 1,
+      "message": "I almost wonder if this should be the default, because an application isn\u0027t going to sleep between frames.  We can keep it as you have it for now, as we typically use fps-limit to measure power, and a busy wait would skew those numbers.",
+      "range": {
+        "startLine": 493,
+        "startChar": 16,
+        "endLine": 493,
+        "endChar": 37
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc8688a_7c168316",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-24T21:01:56Z",
+      "side": 1,
+      "message": "Can we refactor the logic here such that we don\u0027t have to check this multiple times with mixed conditions?  Maybe always do this first block, remove the second block, and then make adjustments in the last block.  Or possibly measure swap time in isolation and add it in the last block.",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1637,
+        "endChar": 29
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
