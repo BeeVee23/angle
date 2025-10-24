@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5adb5f9_ce48c524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "Thank you four your detailed review!",
+      "parentUuid": "1d339946_aa902e89",
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09aea943_09db9652",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-23T23:23:20Z",
       "side": 1,
       "message": "Can you add a comment explaining what this command is doing?  What\u0027s an example line you are looking for?",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 71
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e65ad1_f9d62843",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "I added comment for that!",
+      "parentUuid": "09aea943_09db9652",
       "range": {
         "startLine": 587,
         "startChar": 0,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02cfb02d_5e28f9c3",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "fixed!",
+      "parentUuid": "d8ce0943_7675a952",
+      "range": {
+        "startLine": 594,
+        "startChar": 57,
+        "endLine": 594,
+        "endChar": 64
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "917f6870_005c9739",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2025-10-23T23:23:20Z",
       "side": 1,
       "message": "Where is the 20ms delay coming from?",
+      "range": {
+        "startLine": 598,
+        "startChar": 21,
+        "endLine": 598,
+        "endChar": 25
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53de17d_1e43f3f0",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "There is time gap between test starting log and actual test start.\nTo compensate it, I gave some delay for that, but it seems too long.\nI tested it with our device, locking cpu clock to lowest cpu clock, and check that the delay is under 0.5ms, so i fixed the delay.",
+      "parentUuid": "917f6870_005c9739",
       "range": {
         "startLine": 598,
         "startChar": 21,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cec8be74_0556a3d5",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "Yeah, actually I commented it to debug purpose but forgot to un-comment it.\nThank you for checking it.",
+      "parentUuid": "599f8195_0f7bec9b",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 57
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8934ed4f_b6d39f08",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 3
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93ac0867_4c3abd3a",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "I also have a similar concern about the name of that..\nI would think about it, too.",
+      "parentUuid": "8934ed4f_b6d39f08",
+      "range": {
+        "startLine": 1127,
+        "startChar": 23,
+        "endLine": 1127,
+        "endChar": 29
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02c9bdc9_35a1cfc6",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 3
@@ -146,6 +284,30 @@
       "writtenOn": "2025-10-23T23:23:20Z",
       "side": 1,
       "message": "I didn\u0027t notice at first that these were normalized per frame, which is great.  Can you add a comment here stating as much, just so it is really clear?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1277,
+        "endChar": 72
+      },
+      "revId": "e1a6e5d1226c70f51cd451c53f67a6b1fbb53909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fd9a2f_215e5934",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-10-24T06:05:13Z",
+      "side": 1,
+      "message": "Added comment!",
+      "parentUuid": "02c9bdc9_35a1cfc6",
       "range": {
         "startLine": 1277,
         "startChar": 0,
