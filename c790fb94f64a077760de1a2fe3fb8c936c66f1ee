@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f007918c_363ae0bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-24T20:12:49Z",
+      "side": 1,
+      "message": "Indeed, this has decayed, thanks for the fixes.",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "c790fb94f64a077760de1a2fe3fb8c936c66f1ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927308e7_6d4e7f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-24T20:12:49Z",
+      "side": 1,
+      "message": "Note that our replayer queries `TIMESTAMP_EXT` at the beginning and end of frames, which is useful on desktop, but can give inaccurate data on tilers.  We\u0027d like to support `TIME_ELAPSED_EXT` but it can\u0027t be implemented in ANGLE yet (no Vulkan support).\n\nWIP implemetation over here:  https://chromium-review.googlesource.com/c/angle/angle/+/6993489",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "c790fb94f64a077760de1a2fe3fb8c936c66f1ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
