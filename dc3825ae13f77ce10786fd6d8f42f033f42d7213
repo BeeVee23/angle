@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca42c937_d8ba4cb7",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-24T17:31:21Z",
+      "side": 1,
+      "message": "We may want to lower this to 1000, we\u0027ll see how much overhead is incurred with this many samples.",
+      "range": {
+        "startLine": 585,
+        "startChar": 15,
+        "endLine": 585,
+        "endChar": 19
+      },
+      "revId": "dc3825ae13f77ce10786fd6d8f42f033f42d7213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
