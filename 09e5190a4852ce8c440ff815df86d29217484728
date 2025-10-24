@@ -16,6 +16,24 @@
       "message": "Please add an entry to `Context::generateSupportedExtensions()` so that this extension remains disabled when `getClientVersion() \u003c ES_3_0`.",
       "revId": "09e5190a4852ce8c440ff815df86d29217484728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20f3bed_e0ffb866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-24T23:38:51Z",
+      "side": 1,
+      "message": "Thank you Alexey for catching this. I updated the code to reflect the change you suggest.",
+      "parentUuid": "734e115c_944d3a85",
+      "revId": "09e5190a4852ce8c440ff815df86d29217484728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
