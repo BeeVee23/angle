@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bde3626_e938e417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-24T21:19:57Z",
+      "side": 1,
+      "message": "I\u0027ll be spending some time porting our compiler tests to end2end tests so that:\n\n* They can run on every backend\n* Results can actually be verified with a draw call (where applicable)\n* They don\u0027t assume an AST exists\n\nThis is the first CL in the series, I\u0027d like to know what you think of the design. Everything else will be built on this (stuff in CompilerTest.h) and will be trivial-ish port of existing tests.",
+      "revId": "6c5a50cd84614ab45aa8dc52b2c14d2e05cc46a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
