@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2b646c_5f462f97",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-10-24T13:20:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e416335e_267fd4ef",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "be7d3280d813b43a1960fe57193233b8a9145e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6501b406_95dc34ed",
