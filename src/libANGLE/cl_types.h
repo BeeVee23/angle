@@ -305,22 +305,21 @@ struct NDRange
     std::vector<NDRange> createUniformRegions(
         const std::array<uint32_t, 3> maxComputeWorkGroupCount) const
     {
+        // Work-group sizes could be non-uniform in multiple dimensions, potentially producing
+        // work-groups of up to 4 different sizes in a 2D range and 8 different sizes in a 3D range.
+        constexpr size_t kMaxNonUniformWorkGroupShapes = 8u;
+
         std::vector<NDRange> regions;
+        regions.reserve(kMaxNonUniformWorkGroupShapes);
         regions.push_back(*this);
         regions.front().globalWorkOffset = {0};
         uint32_t regionCount             = 1;
         for (uint32_t regionPos = 0; regionPos < regionCount; ++regionPos)
         {
-            // "Work-group sizes could be non-uniform in multiple dimensions, potentially producing
-            // work-groups of up to 4 different sizes in a 2D range and 8 different sizes in a 3D
-            // range."
-            // https://registry.khronos.org/OpenCL/specs/3.0-unified/html/OpenCL_API.html#_mapping_work_items_onto_an_nd_range
-            ASSERT(regionPos < 8);
-
             for (uint32_t dim = 0; dim < workDimensions; dim++)
             {
-                NDRange &region    = regions.at(regionPos);
-                uint32_t remainder = region.globalWorkSize[dim] % region.localWorkSize[dim];
+                uint32_t remainder =
+                    regions[regionPos].globalWorkSize[dim] % regions[regionPos].localWorkSize[dim];
                 if (remainder != 0)
                 {
                     // Split the range along this dimension. The original range's global work size
@@ -328,26 +327,31 @@ struct NDRange
                     // range is added for the remainder (in this example 3) where the global and
                     // local work sizes are identical to the remainder (i.e. it's also a uniform
                     // range).
-                    NDRange newRegion(region);
+                    NDRange newRegion             = regions[regionPos];
                     newRegion.globalWorkSize[dim] = newRegion.localWorkSize[dim] = remainder;
-                    region.globalWorkSize[dim] = newRegion.globalWorkOffset[dim] =
-                        (region.globalWorkSize[dim] - remainder);
+                    uint32_t clipped = regions[regionPos].globalWorkSize[dim] - remainder;
+                    newRegion.globalWorkOffset[dim]        = clipped;
+                    regions[regionPos].globalWorkSize[dim] = clipped;
                     regions.push_back(newRegion);
                     regionCount++;
                 }
             }
         }
+        ASSERT(regions.size() <= kMaxNonUniformWorkGroupShapes);
+
         // Break into uniform regions that fit into given maxComputeWorkGroupCount (if needed)
         uint32_t limitRegionCount = 1;
         std::vector<NDRange> regionsWithinDeviceLimits;
+        regionsWithinDeviceLimits.reserve(regions.size());
         for (const auto &region : regions)
         {
             regionsWithinDeviceLimits.push_back(region);
             for (uint32_t regionPos = 0; regionPos < limitRegionCount; ++regionPos)
             {
-                NDRange &currentRegion = regionsWithinDeviceLimits.at(regionPos);
                 for (uint32_t dim = 0; dim < workDimensions; dim++)
                 {
+                    NDRange &currentRegion = regionsWithinDeviceLimits.at(regionPos);
+
                     uint32_t maxGwsForRegion = gl::clampCast<uint32_t, uint64_t>(
                         static_cast<uint64_t>(maxComputeWorkGroupCount[dim]) *
                         static_cast<uint64_t>(currentRegion.localWorkSize[dim]));
@@ -365,6 +369,7 @@ struct NDRange
                             currentRegion.globalWorkSize[dim] = maxGwsForRegion;
                             regionsWithinDeviceLimits.push_back(remainderRegion);
                             limitRegionCount++;
+                            continue;
                         }
                     }
                 }
