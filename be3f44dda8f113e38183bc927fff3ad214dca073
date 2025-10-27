@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ec5a015_0abe4ad3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-27T13:57:40Z",
+      "side": 1,
+      "message": "Whichever we choose, I\u0027d also add `wall` to it; `foo_wall_time`.",
+      "parentUuid": "8cb8887c_700003e3",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45285035_fa6cde99",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
         "patchSetId": 2
@@ -42,6 +66,29 @@
         "startChar": 16,
         "endLine": 493,
         "endChar": 37
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e62afb_101ead27",
+        "filename": "src/tests/perf_tests/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-27T13:57:40Z",
+      "side": 1,
+      "message": "How about we directly do what this flag intends to do? Like `--set-cpu-affinity 0,1,2`, and use `sched_setaffinity()` accordingly. You\u0027d only need to add `CAP_SYS_NICE` to the executable.\n\nThat removes any doubt that the big cores are used, and doesn\u0027t lead to the device overheating and cause thermal throttling.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 207
       },
       "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
