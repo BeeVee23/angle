@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ceaaa6b8_8c7894a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T15:04:01Z",
+      "side": 1,
+      "message": "Of course. Current name is just a suggestion.",
+      "parentUuid": "8cb8887c_700003e3",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45285035_fa6cde99",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
         "patchSetId": 2
@@ -61,6 +85,30 @@
       "writtenOn": "2025-10-24T21:01:56Z",
       "side": 1,
       "message": "I almost wonder if this should be the default, because an application isn\u0027t going to sleep between frames.  We can keep it as you have it for now, as we typically use fps-limit to measure power, and a busy wait would skew those numbers.",
+      "range": {
+        "startLine": 493,
+        "startChar": 16,
+        "endLine": 493,
+        "endChar": 37
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad025cd_f371040e",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T15:04:01Z",
+      "side": 1,
+      "message": "I also want to try to exclude the busy wait from the `cpu_time`. Since we already waiting, extra overhead from pair of `angle::GetCurrentProcessCpuTime()` call per frame should be no issue.",
+      "parentUuid": "45285035_fa6cde99",
       "range": {
         "startLine": 493,
         "startChar": 16,
@@ -96,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "510504d6_b4241c07",
+        "filename": "src/tests/perf_tests/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T15:04:01Z",
+      "side": 1,
+      "message": "This may not only affect the cores but some clocks (like Memory clock). We had situation in the past, when busy waiting on CPU boosted GPU performance, despite GPU clock were locked. Performance difference was coming from the memory interface clock.\n\n\nI only tested with using busy wait. I suspect that cpu affinity may give different results. Testing with affinity will take time. Using busy waiting is more natural way of emulating a CPU-bound test, where frame/api wall time is more accurate.\n\n\nI think we can have both options. I can move this option into a separate CL. Then add `--set-cpu-affinity`. Perform tests to compare how each affects the results, and decide if we need two options or not.",
+      "parentUuid": "a0e62afb_101ead27",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 207
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbc8688a_7c168316",
         "filename": "src/tests/perf_tests/TracePerfTest.cpp",
         "patchSetId": 2
@@ -107,6 +179,30 @@
       "writtenOn": "2025-10-24T21:01:56Z",
       "side": 1,
       "message": "Can we refactor the logic here such that we don\u0027t have to check this multiple times with mixed conditions?  Maybe always do this first block, remove the second block, and then make adjustments in the last block.  Or possibly measure swap time in isolation and add it in the last block.",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1637,
+        "endChar": 29
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388b43d6_79e107d4",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T15:04:01Z",
+      "side": 1,
+      "message": "Looking at this now it is definitely over-complicated) Thanks for pointing this out.\n\n\nI started from the same pattern as for `gAddSwapIntoGPUTime`, and then tried to fix the \"problem\" of excluding the extra time using minimal number of `angle::GetCurrentSystemTime()` calls.\n\n\nI will upload the updated version soon, it should be a lot simple and use the same number of calls.",
+      "parentUuid": "cbc8688a_7c168316",
       "range": {
         "startLine": 1637,
         "startChar": 0,
