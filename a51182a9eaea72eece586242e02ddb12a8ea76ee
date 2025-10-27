@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dbfe23f_c3c3ca52",
+        "filename": "src/tests/compiler_tests/APPLE_clip_distance_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:38:36Z",
+      "side": 0,
+      "message": "This test is being removed in the new file, is that intentional?",
+      "revId": "a51182a9eaea72eece586242e02ddb12a8ea76ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcce9108_1cbbcce1",
+        "filename": "src/tests/compiler_tests/APPLE_clip_distance_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:38:36Z",
+      "side": 0,
+      "message": "This test is being removed in the new file, is that intentional?",
+      "revId": "a51182a9eaea72eece586242e02ddb12a8ea76ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de42e937_477f0fe7",
+        "filename": "src/tests/compiler_tests/APPLE_clip_distance_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:38:36Z",
+      "side": 0,
+      "message": "This test is being removed in the new file, is that intentional?",
+      "revId": "a51182a9eaea72eece586242e02ddb12a8ea76ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713d6ca2_0f53a52d",
+        "filename": "src/tests/compiler_tests/APPLE_clip_distance_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:38:36Z",
+      "side": 0,
+      "message": "This test is being removed in the new file, is that intentional?",
+      "revId": "a51182a9eaea72eece586242e02ddb12a8ea76ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
