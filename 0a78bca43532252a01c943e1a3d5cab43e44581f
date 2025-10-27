@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ee531b_106bfced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T13:35:15Z",
+      "side": 1,
+      "message": "Regarding `hasActiveRenderPass()` vs `hasStartedRenderPass()`. I think we need to revisit all `hasActiveRenderPass()` places to see if we need to use other function.\n\n\nOne example may be the `ContextVk::hasSomethingToFlush()` method, which currently skips the flush even if there a renderpass started. I\u0027m not sure if this behavior may be captured by a test.",
+      "revId": "0a78bca43532252a01c943e1a3d5cab43e44581f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
