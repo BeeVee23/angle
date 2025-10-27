@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02f9395_032bb1e1",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "This is removed in the new file, is that intentional?",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c717f433_113a502f",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "This is being removed in the new file, is that intentional?",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0966656_239c2e5a",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "Same question with this test being removed from the new file.",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d916a9_872a7f3a",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "Same question with this test being removed in the new file.",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d11f07f_207314e7",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "Same question with this test being removed in the new file",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e0ebd0_409cbe86",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "Same question with this test being removed in the new file",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad112c1_243ee95f",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "Same question with this test being removed in the new file.",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a5c249_b6166bc2",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:31:24Z",
+      "side": 0,
+      "message": "Same question with this test being removed in the new file.",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
