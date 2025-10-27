@@ -2606,6 +2606,7 @@ angle::Result Renderer::initializeMemoryAllocator(vk::ErrorContext *context)
     // Android apps. The allocator will start making blocks at 1/8 the max size
     // and builds up block size as needed before capping at the max set here.
     mPreferredLargeHeapBlockSize = 4 * 1024 * 1024;
+    mPreferredInitialBufferBlockSize = 1 * 1024 * 1024;
 
     // Create VMA allocator
     ANGLE_VK_TRY(context,
@@ -7516,6 +7517,13 @@ void Renderer::onDeallocateHandle(vk::HandleType handleType, uint32_t count)
 {
     std::unique_lock<angle::SimpleMutex> localLock(mActiveHandleCountsMutex);
     mActiveHandleCounts.onDeallocate(handleType, count);
+}
+
+VkDeviceSize Renderer::getPreferedInitialBufferBlockSize(uint32_t memoryTypeIndex) const
+{
+    // Try not to exceed 1/64 of heap size to begin with.
+    const VkDeviceSize heapSize = getMemoryProperties().getHeapSizeForMemoryType(memoryTypeIndex);
+    return std::min(heapSize / 64, mPreferredInitialBufferBlockSize);
 }
 
 VkDeviceSize Renderer::getPreferedBufferBlockSize(uint32_t memoryTypeIndex) const
