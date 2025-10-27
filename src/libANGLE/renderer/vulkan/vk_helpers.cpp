@@ -3136,7 +3136,10 @@ VkResult BufferPool::allocateNewBuffer(ErrorContext *context, VkDeviceSize sizeI
 
     // Double the size until meet the requirement. This also helps reducing the fragmentation. Since
     // this is global pool, we have less worry about memory waste.
-    VkDeviceSize newSize = mSize;
+    // TODO: Cleanup
+    VkDeviceSize initSize = mBufferBlocks.empty() ? 1 * 1024 * 1024 : 4 * 1024 * 1024;
+
+    VkDeviceSize newSize = initSize;
     while (newSize < sizeInBytes)
     {
         newSize <<= 1;

@@ -1124,6 +1124,7 @@ class BufferPool : angle::NonCopyable
     vma::VirtualBlockCreateFlags mVirtualBlockCreateFlags;
     VkBufferUsageFlags mUsage;
     bool mHostVisible;
+    // TODO: Variable to indicate if it should use the smaller size?
     VkDeviceSize mSize;
     uint32_t mMemoryTypeIndex;
     VkDeviceSize mTotalMemorySize;

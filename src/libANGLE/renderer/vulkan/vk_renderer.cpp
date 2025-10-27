@@ -7522,7 +7522,9 @@ VkDeviceSize Renderer::getPreferedBufferBlockSize(uint32_t memoryTypeIndex) cons
 {
     // Try not to exceed 1/64 of heap size to begin with.
     const VkDeviceSize heapSize = getMemoryProperties().getHeapSizeForMemoryType(memoryTypeIndex);
-    return std::min(heapSize / 64, mPreferredLargeHeapBlockSize);
+    // TODO: New value in renderer?
+    constexpr VkDeviceSize kMinBufferBlockSize = 1 * 1024 * 1024;
+    return std::min(heapSize / 64, kMinBufferBlockSize);
 }
 
 angle::Result Renderer::allocateScopedQueueSerialIndex(vk::ScopedQueueSerialIndex *indexOut)
