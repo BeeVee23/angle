@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bffd14fe_f8c5ac6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T15:17:32Z",
+      "side": 1,
+      "message": "We already using \"Frame Time\" for ATrace:\n```\natraceCounter(\"TraceLoopFrameTimeAvgUs\", frameTimeAvgUs);\n```\n\nIt is the same as `wall_time`. Means that `wall_time` is already a `(frame_)wall_time`.\n\n\nIMO, \"frame\" should be the maximum time for the entire frame. I like the `api_wall_time` more.\n\n\nI will wait until you decide on a more clear name.",
+      "parentUuid": "ceaaa6b8_8c7894a5",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45285035_fa6cde99",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
         "patchSetId": 2
