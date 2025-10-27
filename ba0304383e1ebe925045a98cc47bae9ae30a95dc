@@ -16,6 +16,23 @@
       "message": "+Charlie who worked on this with Roman",
       "revId": "ba0304383e1ebe925045a98cc47bae9ae30a95dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f2e196_00140657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-27T14:11:42Z",
+      "side": 1,
+      "message": "@cclao@google.com\n\n\nIn this patch `glClientWaitSync()` is now happens when `mEglContext` is current ( same context where `glFenceSync()` was called). I\u0027m not sure if `currentEglContext !\u003d mEglContext` situation is relevant foe these to calls.",
+      "revId": "ba0304383e1ebe925045a98cc47bae9ae30a95dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
