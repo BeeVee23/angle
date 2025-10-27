@@ -1097,7 +1097,6 @@ class BufferPool : angle::NonCopyable
     void initWithFlags(Renderer *renderer,
                        vma::VirtualBlockCreateFlags flags,
                        VkBufferUsageFlags usage,
-                       VkDeviceSize initialSize,
                        uint32_t memoryTypeIndex,
                        VkMemoryPropertyFlags memoryProperty);
 
@@ -1126,6 +1125,8 @@ class BufferPool : angle::NonCopyable
     VkBufferUsageFlags mUsage;
     bool mHostVisible;
     VkDeviceSize mSize;
+    VkDeviceSize mInitialSize;
+    VkDeviceSize mPreferredSize;
     uint32_t mMemoryTypeIndex;
     VkDeviceSize mTotalMemorySize;
     BufferBlockPointerVector mBufferBlocks;

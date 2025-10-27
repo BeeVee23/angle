@@ -534,7 +534,8 @@ class Renderer : angle::NonCopyable
         return mEnabledDeviceExtensions;
     }
 
-    VkDeviceSize getPreferedBufferBlockSize(uint32_t memoryTypeIndex) const;
+    VkDeviceSize getPreferredInitialBufferBlockSize(uint32_t memoryTypeIndex) const;
+    VkDeviceSize getPreferredLargeBufferBlockSize(uint32_t memoryTypeIndex) const;
 
     size_t getDefaultBufferAlignment() const { return mDefaultBufferAlignment; }
 
@@ -970,6 +971,7 @@ class Renderer : angle::NonCopyable
 
     vk::MemoryProperties mMemoryProperties;
     VkDeviceSize mPreferredLargeHeapBlockSize;
+    VkDeviceSize mPreferredInitialBufferBlockSize;
 
     // The default alignment for BufferVk object
     size_t mDefaultBufferAlignment;
