@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34960e3c_9066108a",
+        "filename": "src/tests/compiler_tests/ARB_texture_rectangle_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:42:01Z",
+      "side": 0,
+      "message": "This test is removed in the new file, is that intentional?",
+      "revId": "73757d3f447cedb6e046ee57da5ac1a04bdf7f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5327453_c3c711ce",
+        "filename": "src/tests/compiler_tests/ARB_texture_rectangle_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-27T21:42:01Z",
+      "side": 0,
+      "message": "This test is removed in the new file, is that intentional?",
+      "revId": "73757d3f447cedb6e046ee57da5ac1a04bdf7f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
