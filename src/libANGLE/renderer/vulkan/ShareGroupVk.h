@@ -11,6 +11,7 @@
 #define LIBANGLE_RENDERER_VULKAN_SHAREGROUPVK_H_
 
 #include "libANGLE/renderer/ShareGroupImpl.h"
+#include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include "libANGLE/renderer/vulkan/vk_cache_utils.h"
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
 #include "libANGLE/renderer/vulkan/vk_resource.h"
@@ -41,6 +42,7 @@ class ShareGroupVk : public ShareGroupImpl
     void onDestroy(const egl::Display *display) override;
 
     void onContextAdd() override;
+    angle::Result ensureCommandPoolInitialized(ContextVk *contextVk);
 
     FramebufferCache &getFramebufferCache() { return mFramebufferCache; }
     SamplerCache &getSamplerCache() { return mSamplerCache; }
@@ -106,12 +108,65 @@ class ShareGroupVk : public ShareGroupImpl
     void onFrameBoundary();
     uint32_t getCurrentFrameCount() const { return mCurrentFrameCount; }
 
+    angle::Result flushWaitSemaphores(vk::ProtectionType protectionType,
+                                      egl::ContextPriority priority,
+                                      std::vector<VkSemaphore> &&waitSemaphores,
+                                      std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
+    {
+        ANGLE_TRACE_EVENT0("gpu.angle", "ShareGroupVk::flushWaitSemaphores");
+        mCommandPoolAccess[protectionType]->flushWaitSemaphores(priority, std::move(waitSemaphores),
+                                                                std::move(waitSemaphoreStageMasks));
+
+        return angle::Result::Continue;
+    }
+
+    angle::Result flushOutsideRPCommands(
+        vk::Context *context,
+        vk::ProtectionType protectionType,
+        egl::ContextPriority priority,
+        vk::OutsideRenderPassCommandBufferHelper **outsideRPCommands)
+    {
+        ANGLE_TRACE_EVENT0("gpu.angle", "ShareGroupVk::flushOutsideRPCommands");
+        return mCommandPoolAccess[protectionType]->flushOutsideRPCommands(context, priority,
+                                                                          outsideRPCommands);
+    }
+
+    angle::Result flushRenderPassCommands(vk::Context *context,
+                                          vk::ProtectionType protectionType,
+                                          const egl::ContextPriority &priority,
+                                          const vk::RenderPass &renderPass,
+                                          VkFramebuffer framebufferOverride,
+                                          vk::RenderPassCommandBufferHelper **renderPassCommands)
+    {
+        ANGLE_TRACE_EVENT0("gpu.angle", "ShareGroupVk::flushRenderPassCommands");
+        return mCommandPoolAccess[protectionType]->flushRenderPassCommands(
+            context, priority, renderPass, framebufferOverride, renderPassCommands);
+    }
+
+    angle::Result submitCommands(vk::ErrorContext *context,
+                                 vk::ProtectionType protectionType,
+                                 egl::ContextPriority contextPriority,
+                                 const vk::Semaphore *signalSemaphore,
+                                 const vk::SharedExternalFence *externalFence,
+                                 std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+                                 const QueueSerial &submitQueueSerial);
+
   private:
     angle::Result updateContextsPriority(ContextVk *contextVk, egl::ContextPriority newPriority);
+
+    angle::Result submitPriorityDependency(vk::ErrorContext *context,
+                                           vk::ProtectionTypes protectionTypes,
+                                           egl::ContextPriority srcContextPriority,
+                                           egl::ContextPriority dstContextPriority,
+                                           SerialIndex index);
 
     bool isDueForBufferPoolPrune();
 
     vk::Renderer *mRenderer;
+
+    using CommandPoolAccessMap =
+        angle::PackedEnumMap<vk::ProtectionType, vk::CommandPoolAccessSharedPtr>;
+    CommandPoolAccessMap mCommandPoolAccess;
 
     // Tracks the total number of frames rendered.
     uint32_t mCurrentFrameCount;

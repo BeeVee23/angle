@@ -147,34 +147,11 @@ void FenceRecycler::recycle(Fence &&fence)
 }
 
 // CommandBatch implementation.
-CommandBatch::CommandBatch()
-    : mProtectionType(ProtectionType::InvalidEnum), mCommandPoolAccess(nullptr)
-{}
-
-CommandBatch::~CommandBatch() = default;
-
-CommandBatch::CommandBatch(CommandBatch &&other) : CommandBatch()
-{
-    *this = std::move(other);
-}
-
-CommandBatch &CommandBatch::operator=(CommandBatch &&other)
-{
-    std::swap(mQueueSerial, other.mQueueSerial);
-    std::swap(mProtectionType, other.mProtectionType);
-    std::swap(mPrimaryCommands, other.mPrimaryCommands);
-    std::swap(mCommandPoolAccess, other.mCommandPoolAccess);
-    std::swap(mSecondaryCommands, other.mSecondaryCommands);
-    std::swap(mFence, other.mFence);
-    std::swap(mExternalFence, other.mExternalFence);
-    return *this;
-}
-
 void CommandBatch::destroy(VkDevice device)
 {
     if (mPrimaryCommands.valid())
     {
-        ASSERT(mCommandPoolAccess != nullptr);
+        ASSERT(mCommandPoolAccess);
         mCommandPoolAccess->destroyPrimaryCommandBuffer(device, &mPrimaryCommands);
     }
     mSecondaryCommands.releaseCommandBuffers();
@@ -191,47 +168,15 @@ angle::Result CommandBatch::release(ErrorContext *context, WhenToResetCommandBuf
 {
     if (mPrimaryCommands.valid())
     {
-        ASSERT(mCommandPoolAccess != nullptr);
-        ANGLE_TRY(mCommandPoolAccess->collectPrimaryCommandBuffer(context, mProtectionType,
-                                                                  &mPrimaryCommands, whenToReset));
+        ASSERT(mCommandPoolAccess);
+        ANGLE_TRY(mCommandPoolAccess->collectPrimaryCommandBuffer(context, &mPrimaryCommands,
+                                                                  whenToReset));
     }
     mSecondaryCommands.releaseCommandBuffers();
     mFence.reset();
     mExternalFence.reset();
     // Do not clean other members to catch invalid reuse attempt with ASSERTs.
     return angle::Result::Continue;
-}
-
-void CommandBatch::setQueueSerial(const QueueSerial &serial)
-{
-    ASSERT(serial.valid());
-    ASSERT(!mQueueSerial.valid());
-    mQueueSerial = serial;
-}
-
-void CommandBatch::setProtectionType(ProtectionType protectionType)
-{
-    ASSERT(protectionType != ProtectionType::InvalidEnum);
-    ASSERT(mProtectionType == ProtectionType::InvalidEnum);
-    mProtectionType = protectionType;
-}
-
-void CommandBatch::setPrimaryCommands(PrimaryCommandBuffer &&primaryCommands,
-                                      CommandPoolAccess *commandPoolAccess)
-{
-    // primaryCommands is optional.
-    ASSERT(!(primaryCommands.valid() && commandPoolAccess == nullptr));
-    ASSERT(!mPrimaryCommands.valid());
-    ASSERT(mCommandPoolAccess == nullptr);
-    mPrimaryCommands   = std::move(primaryCommands);
-    mCommandPoolAccess = commandPoolAccess;
-}
-
-void CommandBatch::setSecondaryCommands(SecondaryCommandBufferCollector &&secondaryCommands)
-{
-    // secondaryCommands is optional.
-    ASSERT(mSecondaryCommands.empty());
-    mSecondaryCommands = std::move(secondaryCommands);
 }
 
 VkResult CommandBatch::initFence(VkDevice device, FenceRecycler *recycler)
@@ -245,34 +190,6 @@ VkResult CommandBatch::initFence(VkDevice device, FenceRecycler *recycler)
         mFence = std::move(fence);
     }
     return result;
-}
-
-void CommandBatch::setExternalFence(SharedExternalFence &&externalFence)
-{
-    ASSERT(!mExternalFence);
-    mExternalFence = std::move(externalFence);
-}
-
-const QueueSerial &CommandBatch::getQueueSerial() const
-{
-    ASSERT(mQueueSerial.valid());
-    return mQueueSerial;
-}
-
-const PrimaryCommandBuffer &CommandBatch::getPrimaryCommands() const
-{
-    return mPrimaryCommands;
-}
-
-const SharedExternalFence &CommandBatch::getExternalFence()
-{
-    return mExternalFence;
-}
-
-bool CommandBatch::hasFence() const
-{
-    ASSERT(!mFence || mFence->valid());
-    return mFence || mExternalFence;
 }
 
 VkFence CommandBatch::getFenceHandle() const
@@ -458,38 +375,28 @@ void CleanUpThread::destroy(ErrorContext *context)
     }
 }
 
-CommandPoolAccess::CommandPoolAccess()  = default;
-CommandPoolAccess::~CommandPoolAccess() = default;
-
 // CommandPoolAccess public API implementation. These must be thread safe and never called from
 // CommandPoolAccess class itself.
 angle::Result CommandPoolAccess::initCommandPool(ErrorContext *context,
-                                                 ProtectionType protectionType,
                                                  const uint32_t queueFamilyIndex)
 {
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-    PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
-    return commandPool.init(context, protectionType, queueFamilyIndex);
+    ASSERT(!valid());
+    return mPrimaryCommandPool.init(context, mProtectionType, queueFamilyIndex);
 }
 
 void CommandPoolAccess::destroy(VkDevice device)
 {
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-    for (auto &protectionMap : mCommandsStateMap)
+    for (CommandsState &state : mCommandsStateMap)
     {
-        for (CommandsState &state : protectionMap)
-        {
-            state.waitSemaphores.clear();
-            state.waitSemaphoreStageMasks.clear();
-            state.primaryCommands.destroy(device);
-            state.secondaryCommands.releaseCommandBuffers();
-        }
+        state.waitSemaphores.clear();
+        state.waitSemaphoreStageMasks.clear();
+        state.primaryCommands.destroy(device);
+        state.secondaryCommands.releaseCommandBuffers();
     }
 
-    for (PersistentCommandPool &commandPool : mPrimaryCommandPoolMap)
-    {
-        commandPool.destroy(device);
-    }
+    mPrimaryCommandPool.destroy(device);
 }
 
 void CommandPoolAccess::destroyPrimaryCommandBuffer(VkDevice device,
@@ -502,47 +409,42 @@ void CommandPoolAccess::destroyPrimaryCommandBuffer(VkDevice device,
 }
 
 angle::Result CommandPoolAccess::collectPrimaryCommandBuffer(ErrorContext *context,
-                                                             const ProtectionType protectionType,
                                                              PrimaryCommandBuffer *primaryCommands,
                                                              WhenToResetCommandBuffer whenToReset)
 {
     ASSERT(primaryCommands->valid());
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
 
-    PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
-    ANGLE_TRY(commandPool.collect(context, std::move(*primaryCommands), whenToReset));
+    ANGLE_TRY(mPrimaryCommandPool.collect(context, std::move(*primaryCommands), whenToReset));
 
     return angle::Result::Continue;
 }
 
 angle::Result CommandPoolAccess::flushOutsideRPCommands(
     Context *context,
-    ProtectionType protectionType,
     egl::ContextPriority priority,
     OutsideRenderPassCommandBufferHelper **outsideRPCommands)
 {
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, priority));
+    CommandsState &state = mCommandsStateMap[priority];
     return (*outsideRPCommands)->flushToPrimary(context, &state);
 }
 
 angle::Result CommandPoolAccess::flushRenderPassCommands(
     Context *context,
-    const ProtectionType &protectionType,
     const egl::ContextPriority &priority,
     const RenderPass &renderPass,
     VkFramebuffer framebufferOverride,
     RenderPassCommandBufferHelper **renderPassCommands)
 {
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, priority));
+    CommandsState &state = mCommandsStateMap[priority];
     return (*renderPassCommands)->flushToPrimary(context, &state, renderPass, framebufferOverride);
 }
 
 void CommandPoolAccess::flushWaitSemaphores(
-    ProtectionType protectionType,
     egl::ContextPriority priority,
     std::vector<VkSemaphore> &&waitSemaphores,
     std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
@@ -551,7 +453,7 @@ void CommandPoolAccess::flushWaitSemaphores(
     ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
 
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    CommandsState &state = mCommandsStateMap[priority];
 
     state.waitSemaphores.insert(state.waitSemaphores.end(), waitSemaphores.begin(),
                                 waitSemaphores.end());
@@ -565,7 +467,6 @@ void CommandPoolAccess::flushWaitSemaphores(
 
 angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
     ErrorContext *context,
-    ProtectionType protectionType,
     egl::ContextPriority priority,
     CommandBatch *batchOut,
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
@@ -574,7 +475,7 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
 {
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
 
-    CommandsState &state = mCommandsStateMap[priority][protectionType];
+    CommandsState &state = mCommandsStateMap[priority];
     ASSERT(state.primaryCommands.valid() || state.secondaryCommands.empty());
 
     // If there are foreign images to transition, issue the barrier now.
@@ -583,7 +484,7 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
         // It is possible for another thread to have made a submission just now, such that there is
         // no primary command buffer anymore.  In that case, one has to be allocated to hold the
         // barriers.
-        ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType, priority));
+        ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, priority));
 
         state.primaryCommands.pipelineBarrier(
             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0, 0, nullptr, 0,
@@ -596,8 +497,8 @@ angle::Result CommandPoolAccess::getCommandsAndWaitSemaphores(
     if (state.primaryCommands.valid())
     {
         ANGLE_VK_TRY(context, state.primaryCommands.end());
+        batchOut->setPrimaryCommands(std::move(state.primaryCommands));
     }
-    batchOut->setPrimaryCommands(std::move(state.primaryCommands), this);
 
     // Store secondary Command Buffers.
     batchOut->setSecondaryCommands(std::move(state.secondaryCommands));
@@ -631,8 +532,6 @@ void CommandQueue::destroy(ErrorContext *context)
     // Assigns an infinite "last completed" serial to force garbage to delete.
     mLastCompletedSerials.fill(Serial::Infinite());
 
-    mCommandPoolAccess.destroy(context->getDevice());
-
     mFenceRecycler.destroy(context);
 
     ASSERT(mInFlightCommands.empty());
@@ -655,14 +554,7 @@ angle::Result CommandQueue::init(ErrorContext *context,
 
     // Assign before initializing the command pools in order to get the queue family index.
     mQueueMap.initialize(context->getDevice(), queueFamily, enableProtectedContent, 0, queueCount);
-    ANGLE_TRY(mCommandPoolAccess.initCommandPool(context, ProtectionType::Unprotected,
-                                                 mQueueMap.getQueueFamilyIndex()));
 
-    if (mQueueMap.isProtected())
-    {
-        ANGLE_TRY(mCommandPoolAccess.initCommandPool(context, ProtectionType::Protected,
-                                                     mQueueMap.getQueueFamilyIndex()));
-    }
     return angle::Result::Continue;
 }
 
@@ -849,34 +741,21 @@ bool CommandQueue::isBusy(Renderer *renderer) const
 
 angle::Result CommandQueue::submitCommands(
     ErrorContext *context,
+    DeviceScoped<CommandBatch> &scopedBatch,
+    const std::vector<VkSemaphore> &waitSemaphores,
+    const std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
     ProtectionType protectionType,
     egl::ContextPriority priority,
     VkSemaphore signalSemaphore,
-    SharedExternalFence &&externalFence,
-    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-    const QueueSerial &submitQueueSerial)
+    SharedExternalFence &&externalFence)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
     std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     Renderer *renderer = context->getRenderer();
-    VkDevice device    = renderer->getDevice();
+    vk::CommandBatch &batch = scopedBatch.get();
 
-    ++mPerfCounters.commandQueueSubmitCallsTotal;
-    ++mPerfCounters.commandQueueSubmitCallsPerFrame;
-
-    DeviceScoped<CommandBatch> scopedBatch(device);
-    CommandBatch &batch = scopedBatch.get();
-
-    batch.setQueueSerial(submitQueueSerial);
-    batch.setProtectionType(protectionType);
-
-    std::vector<VkSemaphore> waitSemaphores;
-    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
-
-    ANGLE_TRY(mCommandPoolAccess.getCommandsAndWaitSemaphores(
-        context, protectionType, priority, &batch, std::move(imagesToTransitionToForeign),
-        &waitSemaphores, &waitSemaphoreStageMasks));
-
+    mPerfCounters.commandQueueSubmitCallsTotal++;
+    mPerfCounters.commandQueueSubmitCallsPerFrame++;
     mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
 
     // Don't make a submission if there is nothing to submit.
@@ -906,18 +785,18 @@ angle::Result CommandQueue::submitCommands(
             renderer->getFeatures().enableExtraSubmitFence.enabled || !externalFence;
         if (needsOwnedFence)
         {
-            ANGLE_VK_TRY(context, batch.initFence(device, &mFenceRecycler));
+            ANGLE_VK_TRY(context, batch.initFence(renderer->getDevice(), &mFenceRecycler));
         }
         if (externalFence)
         {
             batch.setExternalFence(std::move(externalFence));
         }
 
-        ++mPerfCounters.vkQueueSubmitCallsTotal;
-        ++mPerfCounters.vkQueueSubmitCallsPerFrame;
+        mPerfCounters.vkQueueSubmitCallsTotal++;
+        mPerfCounters.vkQueueSubmitCallsPerFrame++;
     }
 
-    return queueSubmitLocked(context, priority, submitInfo, scopedBatch, submitQueueSerial);
+    return queueSubmitLocked(context, priority, submitInfo, scopedBatch);
 }
 
 angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
@@ -932,7 +811,6 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
     DeviceScoped<CommandBatch> scopedBatch(context->getDevice());
     CommandBatch &batch = scopedBatch.get();
     batch.setQueueSerial(submitQueueSerial);
-    batch.setProtectionType(protectionType);
 
     ANGLE_VK_TRY(context, batch.initFence(context->getDevice(), &mFenceRecycler));
 
@@ -966,14 +844,13 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
     ++mPerfCounters.vkQueueSubmitCallsTotal;
     ++mPerfCounters.vkQueueSubmitCallsPerFrame;
 
-    return queueSubmitLocked(context, contextPriority, submitInfo, scopedBatch, submitQueueSerial);
+    return queueSubmitLocked(context, contextPriority, submitInfo, scopedBatch);
 }
 
 angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
                                               egl::ContextPriority contextPriority,
                                               const VkSubmitInfo &submitInfo,
-                                              DeviceScoped<CommandBatch> &commandBatch,
-                                              const QueueSerial &submitQueueSerial)
+                                              DeviceScoped<CommandBatch> &commandBatch)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::queueSubmitLocked");
     Renderer *renderer = context->getRenderer();
@@ -1041,6 +918,8 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
             ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
         }
     }
+
+    const QueueSerial submitQueueSerial = commandBatch.get().getQueueSerial();
 
     pushInFlightBatchLocked(commandBatch.release());
 
