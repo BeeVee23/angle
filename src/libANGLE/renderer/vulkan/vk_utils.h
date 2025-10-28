@@ -797,6 +797,9 @@ class AtomicRefCounted : angle::NonCopyable
 {
   public:
     AtomicRefCounted() : mRefCount(0) {}
+    template <class... Args>
+    explicit AtomicRefCounted(Args &&...args) : mRefCount(0), mObject(std::forward<Args>(args)...)
+    {}
     explicit AtomicRefCounted(T &&newObject) : mRefCount(0), mObject(std::move(newObject)) {}
     ~AtomicRefCounted() { ASSERT(mRefCount == 0 && !mObject.valid()); }
 
