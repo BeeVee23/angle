@@ -1324,6 +1324,8 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
 
     mImageLoadContext = imageLoadContext;
 
+    ANGLE_TRY(mShareGroupVk->ensureCommandPoolInitialized(this));
+
     ANGLE_TRY(mShareGroupVk->unifyContextsPriority(this));
 
     ANGLE_TRY(mQueryPools[gl::QueryType::AnySamples].init(this, VK_QUERY_TYPE_OCCLUSION,
@@ -3739,7 +3741,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         dumpCommandStreamDiagnostics();
     }
 
-    ANGLE_TRY(mRenderer->submitCommands(
+    ANGLE_TRY(mShareGroupVk->submitCommands(
         this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
         std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial));
 
@@ -8281,9 +8283,9 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     mCommandsPendingSubmissionCount +=
         mRenderPassCommands->getCommandBuffer().getRenderPassWriteCommandCount();
 
-    ANGLE_TRY(mRenderer->flushRenderPassCommands(this, getProtectionType(), mContextPriority,
-                                                 *renderPass, framebufferOverride,
-                                                 &mRenderPassCommands));
+    ANGLE_TRY(mShareGroupVk->flushRenderPassCommands(this, getProtectionType(), mContextPriority,
+                                                     *renderPass, framebufferOverride,
+                                                     &mRenderPassCommands));
 
     // We just flushed outSideRenderPassCommands above, and any future use of
     // outsideRenderPassCommands must have a queueSerial bigger than renderPassCommands. To ensure
@@ -8540,9 +8542,9 @@ angle::Result ContextVk::flushOutsideRenderPassCommands()
     if (!mWaitSemaphores.empty())
     {
         ASSERT(mHasWaitSemaphoresPendingSubmission);
-        ANGLE_TRY(mRenderer->flushWaitSemaphores(getProtectionType(), mContextPriority,
-                                                 std::move(mWaitSemaphores),
-                                                 std::move(mWaitSemaphoreStageMasks)));
+        ANGLE_TRY(mShareGroupVk->flushWaitSemaphores(getProtectionType(), mContextPriority,
+                                                     std::move(mWaitSemaphores),
+                                                     std::move(mWaitSemaphoreStageMasks)));
     }
     ASSERT(mWaitSemaphores.empty());
     ASSERT(mWaitSemaphoreStageMasks.empty());
@@ -8577,8 +8579,8 @@ angle::Result ContextVk::flushOutsideRenderPassCommands()
     {
         mIsAnyHostVisibleBufferWritten = true;
     }
-    ANGLE_TRY(mRenderer->flushOutsideRPCommands(this, getProtectionType(), mContextPriority,
-                                                &mOutsideRenderPassCommands));
+    ANGLE_TRY(mShareGroupVk->flushOutsideRPCommands(this, getProtectionType(), mContextPriority,
+                                                    &mOutsideRenderPassCommands));
 
     // Make sure appropriate dirty bits are set, in case another thread makes a submission before
     // the next dispatch call.
