@@ -45,6 +45,7 @@ class ShareGroupState final : angle::NonCopyable
     {
         return mAnyContextWithDisplayTextureShareGroup;
     }
+    bool hasAnyContextWithProtectedContent() const { return mAnyContextWithProtectedContent; }
 
   private:
     // The list of contexts within the share group
@@ -59,6 +60,8 @@ class ShareGroupState final : angle::NonCopyable
     // provided by ANGLE_display_texture_share_group and allows textures to be shared between
     // contexts that are not in the same share group.
     bool mAnyContextWithDisplayTextureShareGroup;
+
+    bool mAnyContextWithProtectedContent;
 };
 
 class ShareGroup final : angle::NonCopyable

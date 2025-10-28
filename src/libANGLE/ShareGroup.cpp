@@ -26,7 +26,9 @@ namespace egl
 {
 // ShareGroupState
 ShareGroupState::ShareGroupState()
-    : mAnyContextWithRobustness(false), mAnyContextWithDisplayTextureShareGroup(false)
+    : mAnyContextWithRobustness(false),
+      mAnyContextWithDisplayTextureShareGroup(false),
+      mAnyContextWithProtectedContent(false)
 {}
 ShareGroupState::~ShareGroupState() = default;
 
@@ -41,6 +43,10 @@ void ShareGroupState::addSharedContext(gl::Context *context)
     if (context->getState().hasDisplayTextureShareGroup())
     {
         mAnyContextWithDisplayTextureShareGroup = true;
+    }
+    if (context->getState().hasProtectedContent())
+    {
+        mAnyContextWithProtectedContent = true;
     }
 }
 
