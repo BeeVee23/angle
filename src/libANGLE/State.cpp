@@ -216,9 +216,15 @@ bool UpdateIndexedBufferBinding(const Context *context,
         ASSERT(!isBindingDirty);
         isBindingDirty = binding->get() != buffer || binding->getOffset() != offset ||
                          binding->getSize() != size;
-        if (isBindingDirty)
+        // If buffer changed, update everything otherwise update just the offset and size
+        if (binding->get() != buffer)
         {
             binding->set(context, buffer, offset, size);
+        }
+        else
+        {
+            ASSERT(buffer != nullptr);
+            binding->assignOffsetAndSize(offset, size);
         }
     }
 
