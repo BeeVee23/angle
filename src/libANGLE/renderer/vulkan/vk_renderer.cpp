@@ -7273,12 +7273,13 @@ void Renderer::initializeDeviceExtensionEntryPointsFromCore() const
 
 angle::Result Renderer::submitCommands(
     vk::ErrorContext *context,
+    DeviceScoped<CommandBatch> &scopedBatch,
+    const std::vector<VkSemaphore> &waitSemaphores,
+    const std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
     vk::ProtectionType protectionType,
     egl::ContextPriority contextPriority,
     const vk::Semaphore *signalSemaphore,
-    const vk::SharedExternalFence *externalFence,
-    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-    const QueueSerial &submitQueueSerial)
+    const vk::SharedExternalFence *externalFence)
 {
     ASSERT(signalSemaphore == nullptr || signalSemaphore->valid());
     const VkSemaphore signalVkSemaphore =
@@ -7290,53 +7291,11 @@ angle::Result Renderer::submitCommands(
         externalFenceCopy = *externalFence;
     }
 
-    ANGLE_TRY(mCommandQueue.submitCommands(
-        context, protectionType, contextPriority, signalVkSemaphore, std::move(externalFenceCopy),
-        std::move(imagesToTransitionToForeign), submitQueueSerial));
+    ANGLE_TRY(mCommandQueue.submitCommands(context, scopedBatch, waitSemaphores,
+                                           waitSemaphoreStageMasks, protectionType, contextPriority,
+                                           signalVkSemaphore, std::move(externalFenceCopy)));
 
     ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
-
-    return angle::Result::Continue;
-}
-
-angle::Result Renderer::submitPriorityDependency(vk::ErrorContext *context,
-                                                 vk::ProtectionTypes protectionTypes,
-                                                 egl::ContextPriority srcContextPriority,
-                                                 egl::ContextPriority dstContextPriority,
-                                                 SerialIndex index)
-{
-    RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(this);
-    ANGLE_VK_TRY(context, semaphore.get().get().init(mDevice, VK_SEMAPHORE_TYPE_BINARY));
-
-    // First, submit already flushed commands / wait semaphores into the source Priority VkQueue.
-    // Commands that are in the Secondary Command Buffers will be flushed into the new VkQueue.
-
-    // Submit commands and attach Signal Semaphore.
-    ASSERT(protectionTypes.any());
-    while (protectionTypes.any())
-    {
-        vk::ProtectionType protectionType = protectionTypes.first();
-        protectionTypes.reset(protectionType);
-
-        QueueSerial queueSerial(index, generateQueueSerial(index));
-        // Submit semaphore only if this is the last submission (all into the same VkQueue).
-        const vk::Semaphore *signalSemaphore = nullptr;
-        if (protectionTypes.none())
-        {
-            // Update QueueSerial to collect semaphore using the latest possible queueSerial.
-            semaphore.get().setQueueSerial(queueSerial);
-            signalSemaphore = &semaphore.get().get();
-        }
-        ANGLE_TRY(submitCommands(context, protectionType, srcContextPriority, signalSemaphore,
-                                 nullptr, {}, queueSerial));
-        mSubmittedResourceUse.setQueueSerial(queueSerial);
-    }
-
-    // Submit only Wait Semaphore into the destination Priority (VkQueue).
-    QueueSerial queueSerial(index, generateQueueSerial(index));
-    semaphore.get().setQueueSerial(queueSerial);
-    ANGLE_TRY(queueSubmitWaitSemaphore(context, dstContextPriority, semaphore.get().get(),
-                                       VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
 
     return angle::Result::Continue;
 }
@@ -7364,43 +7323,6 @@ angle::Result Renderer::waitForResourceUseToFinishWithUserTimeout(vk::ErrorConte
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::waitForResourceUseToFinishWithUserTimeout");
     return mCommandQueue.waitForResourceUseToFinishWithUserTimeout(context, use, timeout, result);
-}
-
-angle::Result Renderer::flushWaitSemaphores(
-    vk::ProtectionType protectionType,
-    egl::ContextPriority priority,
-    std::vector<VkSemaphore> &&waitSemaphores,
-    std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
-{
-    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushWaitSemaphores");
-    mCommandQueue.flushWaitSemaphores(protectionType, priority, std::move(waitSemaphores),
-                                      std::move(waitSemaphoreStageMasks));
-
-    return angle::Result::Continue;
-}
-
-angle::Result Renderer::flushRenderPassCommands(
-    vk::Context *context,
-    vk::ProtectionType protectionType,
-    egl::ContextPriority priority,
-    const vk::RenderPass &renderPass,
-    VkFramebuffer framebufferOverride,
-    vk::RenderPassCommandBufferHelper **renderPassCommands)
-{
-    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushRenderPassCommands");
-    return mCommandQueue.flushRenderPassCommands(context, protectionType, priority, renderPass,
-                                                 framebufferOverride, renderPassCommands);
-}
-
-angle::Result Renderer::flushOutsideRPCommands(
-    vk::Context *context,
-    vk::ProtectionType protectionType,
-    egl::ContextPriority priority,
-    vk::OutsideRenderPassCommandBufferHelper **outsideRPCommands)
-{
-    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushOutsideRPCommands");
-    return mCommandQueue.flushOutsideRPCommands(context, protectionType, priority,
-                                                outsideRPCommands);
 }
 
 VkResult Renderer::queuePresent(vk::ErrorContext *context,

@@ -3196,9 +3196,9 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
     }
     else
     {
-        ANGLE_TRY(startRenderPass(contextVk, dstImage, dstImageView, renderPassDesc,
-                                  params.blitArea, aspectFlags, nullptr, true,
-                                  vk::RenderPassSource::InternalUtils, &commandBuffer));
+        ANGLE_TRY(startRenderPass(contextVk, dstImageView, renderPassDesc, params.blitArea,
+                                  aspectFlags, nullptr, true, vk::RenderPassSource::InternalUtils,
+                                  &commandBuffer));
         contextVk->onDepthStencilDraw(levelIndex, layerIndex, layerCount, dstImage, nullptr, {});
     }
 
