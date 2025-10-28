@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8f07c1_47bd5527",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Intentional. The test expects success, and we already have lots of tests with SSBOs; these tests are subsumed by deqp or end2end tests that not only compile shaders like this, but also use them and verify correction.",
+      "parentUuid": "b02f9395_032bb1e1",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c717f433_113a502f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-27T21:31:24Z",
       "side": 0,
       "message": "This is being removed in the new file, is that intentional?",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0deba975_f0ee9c2e",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "c717f433_113a502f",
       "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d0e0bc_96a34406",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "e0966656_239c2e5a",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d916a9_872a7f3a",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-10-27T21:31:24Z",
       "side": 0,
       "message": "Same question with this test being removed in the new file.",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec54800_5db95cc7",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "21d916a9_872a7f3a",
       "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "092eab96_05f61261",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "1d11f07f_207314e7",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e0ebd0_409cbe86",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-10-27T21:31:24Z",
       "side": 0,
       "message": "Same question with this test being removed in the new file",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54d2a12_50194548",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "e4e0ebd0_409cbe86",
       "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d945529_3d912913",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "9ad112c1_243ee95f",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a5c249_b6166bc2",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-10-27T21:31:24Z",
       "side": 0,
       "message": "Same question with this test being removed in the new file.",
+      "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29eb970_1e430073",
+        "filename": "src/tests/compiler_tests/BufferVariables_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:47:39Z",
+      "side": 0,
+      "message": "Ditto",
+      "parentUuid": "75a5c249_b6166bc2",
       "revId": "83fd30097c932f8a3e98ccebf8f657d119361b26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
