@@ -16,6 +16,24 @@
       "message": "This is being removed in the new file, is that intentional?",
       "revId": "f296f1dfb8d67969c5e5feafb1df4f2a8b45ac47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a15d14_91cfdf6a",
+        "filename": "src/tests/compiler_tests/AtomicCounter_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T13:45:33Z",
+      "side": 0,
+      "message": "Yes, the equivalent end2end tests would have to use `glGetProgramInterface` and `glGetProgramResource` to make sure these resources exist and are as expected. There are already deqp tests for this, so there\u0027s little value in an end2end test doing the same thing.\n\nIn the upcoming CLs, you may notice similarly some other positive tests get removed, because they are covered by end2end tests (like a test that ensures X compiles is not needed, if there\u0027s a test that draws with X already).",
+      "parentUuid": "cb88931d_2ba3f7e5",
+      "revId": "f296f1dfb8d67969c5e5feafb1df4f2a8b45ac47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
