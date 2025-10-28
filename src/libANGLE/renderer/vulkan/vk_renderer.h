@@ -429,18 +429,13 @@ class Renderer : angle::NonCopyable
     void cleanupPendingSubmissionGarbage();
 
     angle::Result submitCommands(vk::ErrorContext *context,
+                                 DeviceScoped<CommandBatch> &scopedBatch,
+                                 const std::vector<VkSemaphore> &waitSemaphores,
+                                 const std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
                                  vk::ProtectionType protectionType,
                                  egl::ContextPriority contextPriority,
                                  const vk::Semaphore *signalSemaphore,
-                                 const vk::SharedExternalFence *externalFence,
-                                 std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-                                 const QueueSerial &submitQueueSerial);
-
-    angle::Result submitPriorityDependency(vk::ErrorContext *context,
-                                           vk::ProtectionTypes protectionTypes,
-                                           egl::ContextPriority srcContextPriority,
-                                           egl::ContextPriority dstContextPriority,
-                                           SerialIndex index);
+                                 const vk::SharedExternalFence *externalFence);
 
     void handleDeviceLost();
     angle::Result finishResourceUse(vk::ErrorContext *context, const vk::ResourceUse &use);
@@ -453,22 +448,6 @@ class Renderer : angle::NonCopyable
 
     angle::Result checkCompletedCommandsAndCleanup(vk::ErrorContext *context);
     angle::Result releaseFinishedCommands(vk::ErrorContext *context);
-
-    angle::Result flushWaitSemaphores(vk::ProtectionType protectionType,
-                                      egl::ContextPriority priority,
-                                      std::vector<VkSemaphore> &&waitSemaphores,
-                                      std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
-    angle::Result flushRenderPassCommands(vk::Context *context,
-                                          vk::ProtectionType protectionType,
-                                          egl::ContextPriority priority,
-                                          const vk::RenderPass &renderPass,
-                                          VkFramebuffer framebufferOverride,
-                                          vk::RenderPassCommandBufferHelper **renderPassCommands);
-    angle::Result flushOutsideRPCommands(
-        vk::Context *context,
-        vk::ProtectionType protectionType,
-        egl::ContextPriority priority,
-        vk::OutsideRenderPassCommandBufferHelper **outsideRPCommands);
 
     VkResult queuePresent(vk::ErrorContext *context,
                           egl::ContextPriority priority,

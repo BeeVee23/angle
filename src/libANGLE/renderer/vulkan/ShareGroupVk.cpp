@@ -76,6 +76,26 @@ void ShareGroupVk::onContextAdd()
     ASSERT(ValidateIdenticalPriority(getContexts(), mContextsPriority));
 }
 
+angle::Result ShareGroupVk::ensureCommandPoolInitialized(ContextVk *newContextVk)
+{
+    if (!mCommandPoolAccess[vk::ProtectionType::Unprotected])
+    {
+        mCommandPoolAccess[vk::ProtectionType::Unprotected] =
+            vk::CommandPoolAccessSharedPtr::MakeShared(mRenderer->getDevice());
+        ANGLE_TRY(mCommandPoolAccess[vk::ProtectionType::Unprotected]->initCommandPool(
+            newContextVk, vk::ProtectionType::Unprotected, mRenderer->getQueueFamilyIndex()));
+    }
+    if (newContextVk->getProtectionType() == vk::ProtectionType::Protected &&
+        !mCommandPoolAccess[vk::ProtectionType::Protected])
+    {
+        mCommandPoolAccess[vk::ProtectionType::Protected] =
+            vk::CommandPoolAccessSharedPtr::MakeShared(mRenderer->getDevice());
+        ANGLE_TRY(mCommandPoolAccess[vk::ProtectionType::Protected]->initCommandPool(
+            newContextVk, vk::ProtectionType::Protected, mRenderer->getQueueFamilyIndex()));
+    }
+    return angle::Result::Continue;
+}
+
 angle::Result ShareGroupVk::unifyContextsPriority(ContextVk *newContextVk)
 {
     const egl::ContextPriority newContextPriority = newContextVk->getPriority();
@@ -140,8 +160,8 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
     {
         vk::ScopedQueueSerialIndex index;
         ANGLE_TRY(mRenderer->allocateScopedQueueSerialIndex(&index));
-        ANGLE_TRY(mRenderer->submitPriorityDependency(contextVk, protectionTypes, mContextsPriority,
-                                                      newPriority, index.get()));
+        ANGLE_TRY(submitPriorityDependency(contextVk, protectionTypes, mContextsPriority,
+                                           newPriority, index.get()));
     }
 
     for (auto context : getContexts())
@@ -158,6 +178,11 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
 
 void ShareGroupVk::onDestroy(const egl::Display *display)
 {
+    for (auto &commandPoolAccess : mCommandPoolAccess)
+    {
+        commandPoolAccess.reset();
+    }
+
     mRefCountedEventsGarbageRecycler.destroy(mRenderer);
 
     // If any context uses display texture share group, it is expected that a
@@ -393,5 +418,76 @@ void ShareGroupVk::logBufferPools() const
             INFO() << "Pool[" << i << "]:" << log.str();
         }
     }
+}
+
+angle::Result ShareGroupVk::submitPriorityDependency(ContextVk *contextVk,
+                                                     vk::ProtectionTypes protectionTypes,
+                                                     egl::ContextPriority srcContextPriority,
+                                                     egl::ContextPriority dstContextPriority,
+                                                     SerialIndex index)
+{
+    vk::RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(mRenderer);
+    ANGLE_VK_TRY(contextVk,
+                 semaphore.get().get().init(mRenderer->getDevice(), VK_SEMAPHORE_TYPE_BINARY));
+
+    // First, submit already flushed commands / wait semaphores into the source Priority VkQueue.
+    // Commands that are in the Secondary Command Buffers will be flushed into the new VkQueue.
+
+    // Submit commands and attach Signal Semaphore.
+    ASSERT(protectionTypes.any());
+    while (protectionTypes.any())
+    {
+        vk::ProtectionType protectionType = protectionTypes.first();
+        protectionTypes.reset(protectionType);
+
+        QueueSerial queueSerial(index, mRenderer->generateQueueSerial(index));
+        // Submit semaphore only if this is the last submission (all into the same VkQueue).
+        const vk::Semaphore *signalSemaphore = nullptr;
+        if (protectionTypes.none())
+        {
+            // Update QueueSerial to collect semaphore using the latest possible queueSerial.
+            semaphore.get().setQueueSerial(queueSerial);
+            signalSemaphore = &semaphore.get().get();
+        }
+        ANGLE_TRY(submitCommands(contextVk, protectionType, srcContextPriority, signalSemaphore,
+                                 nullptr, {}, queueSerial));
+    }
+
+    // Submit only Wait Semaphore into the destination Priority (VkQueue).
+    QueueSerial queueSerial(index, mRenderer->generateQueueSerial(index));
+    semaphore.get().setQueueSerial(queueSerial);
+    ANGLE_TRY(mRenderer->queueSubmitWaitSemaphore(contextVk, dstContextPriority,
+                                                  semaphore.get().get(),
+                                                  VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
+
+    return angle::Result::Continue;
+}
+
+angle::Result ShareGroupVk::submitCommands(
+    ContextVk *contextVk,
+    vk::ProtectionType protectionType,
+    egl::ContextPriority contextPriority,
+    const vk::Semaphore *signalSemaphore,
+    const vk::SharedExternalFence *externalFence,
+    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
+    const QueueSerial &submitQueueSerial)
+{
+    vk::DeviceScoped<vk::CommandBatch> scopedBatch(mRenderer->getDevice());
+    vk::CommandBatch &batch = scopedBatch.get();
+
+    batch.setQueueSerial(submitQueueSerial);
+    batch.setCommandPool(mCommandPoolAccess[protectionType]);
+
+    std::vector<VkSemaphore> waitSemaphores;
+    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
+
+    ANGLE_TRY(mCommandPoolAccess[protectionType]->getCommandsAndWaitSemaphores(
+        contextVk, contextPriority, &batch, std::move(imagesToTransitionToForeign), &waitSemaphores,
+        &waitSemaphoreStageMasks));
+
+    ANGLE_TRY(mRenderer->submitCommands(contextVk, scopedBatch, waitSemaphores,
+                                        waitSemaphoreStageMasks, protectionType, contextPriority,
+                                        signalSemaphore, externalFence));
+    return angle::Result::Continue;
 }
 }  // namespace rx
