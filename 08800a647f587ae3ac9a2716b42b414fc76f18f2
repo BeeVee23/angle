@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49fe0de_f92690f0",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-28T00:23:58Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "c004e822_4d70603e",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fadcad40_757e866e",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "ANGLEPerfTest.cpp asks replay to write the extensions to a temporary file, reads it back in and deletes it. We could just keep the file around and read it in for each side context instead of using an env var -- this might actually be a bit cleaner and would also be platform independent.",
       "parentUuid": "fadcad40_757e866e",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 57
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6862dbe_c18065a0",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-28T00:23:58Z",
+      "side": 1,
+      "message": "Switched to a file-based list, python script still needs to set the right filename for Android and will also take a quick look at any other issues.",
+      "parentUuid": "a6def909_349cc0eb",
       "range": {
         "startLine": 481,
         "startChar": 0,
