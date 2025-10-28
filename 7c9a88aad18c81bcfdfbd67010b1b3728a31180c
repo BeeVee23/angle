@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864d59a4_3e644ab1",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T14:02:02Z",
+      "side": 1,
+      "message": "Would it make sense to include some invariants, enforced by ASSERTs, to simplify things?\n\nMy suggestion is to assert that you can\u0027t pause if not running or already paused. And that you can\u0027t resume if not running or not paused. Consequently, stop() can assume the timer is not paused.",
+      "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79eb5b43_734b6224",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-28T14:02:02Z",
+      "side": 1,
+      "message": "An alternative could be to track `mPausedCpuTime`, such that `mStartCpuTime` is unmodified, and `resumeCpuTime()` accumulates into `mPausedCpuTime`. Then elapsed time is `mStopCpuTime - mStartCpuTime - mPausedCpuTime`.\n\nThat might be a little simpler to reason about, also  I\u0027m thinking it might be useful to know how long the trace runner spent paused maybe. What do you think?",
+      "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
