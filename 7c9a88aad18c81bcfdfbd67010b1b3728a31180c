@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7595f7cf_7eb82116",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-28T17:11:45Z",
+      "side": 1,
+      "message": "Added assertions.",
+      "parentUuid": "0f5a036b_954e2ee5",
+      "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79eb5b43_734b6224",
         "filename": "util/Timer.cpp",
         "patchSetId": 4
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I had it as you suggesting, but decided to remove extra variable. Can\u0027t stop optimizing)))\n\n\nThe variable name was `mCpuTimePauseDuration`.\n\n\n\u003e What do you think?\n\n\nI think it will be better for debugging and more clear to understand.\n\n\nI will update the code.",
       "parentUuid": "79eb5b43_734b6224",
+      "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2d4f21_24450da5",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-28T17:11:45Z",
+      "side": 1,
+      "message": "Returned `mCpuTimePauseDuration` (IMO, `mPausedCpuTime` is too similar to `mPauseCpuTime`).",
+      "parentUuid": "0cc9f0dd_91698a1a",
       "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
