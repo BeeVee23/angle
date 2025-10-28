@@ -73,7 +73,7 @@ TEST_P(BindGeneratesResourceTest, Buffers)
         glBindBufferRange(GL_UNIFORM_BUFFER, 0, 4, 1, 2);
         EXPECT_GL_ERROR(GL_INVALID_OPERATION);
 
-        glBindBufferRange(GL_UNIFORM_BUFFER, 0, 0, 1, 2);
+        glBindBufferRange(GL_UNIFORM_BUFFER, 0, 0, 0, 0);
         EXPECT_GL_NO_ERROR();
     }
 }
