@@ -549,6 +549,8 @@ class CLCommandQueueVk : public CLCommandQueueImpl
     vk::SecondaryCommandPools mCommandPool;
     vk::OutsideRenderPassCommandBufferHelper *mComputePassCommands;
 
+    vk::CommandPoolAccess mCommandPoolAccess;
+
     // Queue Serials for this command queue
     SerialIndex mQueueSerialIndex;
     QueueSerial mLastSubmittedQueueSerial;

@@ -2142,7 +2142,7 @@ angle::Result CLCommandQueueVk::flushComputePassCommands()
     // get hold of the queue serial that is flushed, post the flush the command buffer will be reset
     mLastFlushedQueueSerial = mComputePassCommands->getQueueSerial();
     // Here, we flush our compute cmds to RendererVk's primary command buffer
-    ANGLE_TRY(mContext->getRenderer()->flushOutsideRPCommands(
+    ANGLE_TRY(mCommandPoolAccess.flushOutsideRPCommands(
         mContext, getProtectionType(), convertClToEglPriority(mCommandQueue.getPriority()),
         &mComputePassCommands));
 
@@ -2187,6 +2187,7 @@ angle::Result CLCommandQueueVk::processWaitlist(const cl::EventPtrs &waitEvents)
 
 angle::Result CLCommandQueueVk::submitCommands()
 {
+    vk::Renderer *renderer = mContext->getRenderer();
     ANGLE_TRACE_EVENT0("gpu.angle", "CLCommandQueueVk::submitCommands()");
 
     ASSERT(hasCommandsPendingSubmission());
@@ -2196,10 +2197,25 @@ angle::Result CLCommandQueueVk::submitCommands()
         mContext->dumpCommandStreamDiagnostics();
     }
 
+    vk::DeviceScoped<vk::CommandBatch> scopedBatch(renderer->getDevice());
+    vk::CommandBatch &batch = scopedBatch.get();
+
+    batch.setQueueSerial(mLastFlushedQueueSerial);
+    batch.setProtectionType(getProtectionType());
+
+    std::vector<VkSemaphore> waitSemaphores;
+    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
+
+    egl::ContextPriority contextPriority = convertClToEglPriority(mCommandQueue.getPriority());
+
+    ANGLE_TRY(mCommandPoolAccess.getCommandsAndWaitSemaphores(
+        mContext, getProtectionType(), contextPriority, &batch, {}, &waitSemaphores,
+        &waitSemaphoreStageMasks));
+
     // Kick off renderer submit
-    ANGLE_TRY(mContext->getRenderer()->submitCommands(
-        mContext, getProtectionType(), convertClToEglPriority(mCommandQueue.getPriority()), nullptr,
-        nullptr, {}, mLastFlushedQueueSerial));
+    ANGLE_TRY(renderer->submitCommands(mContext, scopedBatch, waitSemaphores,
+                                       waitSemaphoreStageMasks, getProtectionType(),
+                                       contextPriority, nullptr, nullptr));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
 

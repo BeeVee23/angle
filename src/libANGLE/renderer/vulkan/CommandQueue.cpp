@@ -631,8 +631,6 @@ void CommandQueue::destroy(ErrorContext *context)
     // Assigns an infinite "last completed" serial to force garbage to delete.
     mLastCompletedSerials.fill(Serial::Infinite());
 
-    mCommandPoolAccess.destroy(context->getDevice());
-
     mFenceRecycler.destroy(context);
 
     ASSERT(mInFlightCommands.empty());
@@ -655,14 +653,7 @@ angle::Result CommandQueue::init(ErrorContext *context,
 
     // Assign before initializing the command pools in order to get the queue family index.
     mQueueMap.initialize(context->getDevice(), queueFamily, enableProtectedContent, 0, queueCount);
-    ANGLE_TRY(mCommandPoolAccess.initCommandPool(context, ProtectionType::Unprotected,
-                                                 mQueueMap.getQueueFamilyIndex()));
 
-    if (mQueueMap.isProtected())
-    {
-        ANGLE_TRY(mCommandPoolAccess.initCommandPool(context, ProtectionType::Protected,
-                                                     mQueueMap.getQueueFamilyIndex()));
-    }
     return angle::Result::Continue;
 }
 
@@ -849,34 +840,21 @@ bool CommandQueue::isBusy(Renderer *renderer) const
 
 angle::Result CommandQueue::submitCommands(
     ErrorContext *context,
+    DeviceScoped<CommandBatch> &scopedBatch,
+    const std::vector<VkSemaphore> &waitSemaphores,
+    const std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
     ProtectionType protectionType,
     egl::ContextPriority priority,
     VkSemaphore signalSemaphore,
-    SharedExternalFence &&externalFence,
-    std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-    const QueueSerial &submitQueueSerial)
+    SharedExternalFence &&externalFence)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
     std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     Renderer *renderer = context->getRenderer();
-    VkDevice device    = renderer->getDevice();
+    vk::CommandBatch &batch = scopedBatch.get();
 
-    ++mPerfCounters.commandQueueSubmitCallsTotal;
-    ++mPerfCounters.commandQueueSubmitCallsPerFrame;
-
-    DeviceScoped<CommandBatch> scopedBatch(device);
-    CommandBatch &batch = scopedBatch.get();
-
-    batch.setQueueSerial(submitQueueSerial);
-    batch.setProtectionType(protectionType);
-
-    std::vector<VkSemaphore> waitSemaphores;
-    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
-
-    ANGLE_TRY(mCommandPoolAccess.getCommandsAndWaitSemaphores(
-        context, protectionType, priority, &batch, std::move(imagesToTransitionToForeign),
-        &waitSemaphores, &waitSemaphoreStageMasks));
-
+    mPerfCounters.commandQueueSubmitCallsTotal++;
+    mPerfCounters.commandQueueSubmitCallsPerFrame++;
     mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
 
     // Don't make a submission if there is nothing to submit.
@@ -906,18 +884,18 @@ angle::Result CommandQueue::submitCommands(
             renderer->getFeatures().enableExtraSubmitFence.enabled || !externalFence;
         if (needsOwnedFence)
         {
-            ANGLE_VK_TRY(context, batch.initFence(device, &mFenceRecycler));
+            ANGLE_VK_TRY(context, batch.initFence(renderer->getDevice(), &mFenceRecycler));
         }
         if (externalFence)
         {
             batch.setExternalFence(std::move(externalFence));
         }
 
-        ++mPerfCounters.vkQueueSubmitCallsTotal;
-        ++mPerfCounters.vkQueueSubmitCallsPerFrame;
+        mPerfCounters.vkQueueSubmitCallsTotal++;
+        mPerfCounters.vkQueueSubmitCallsPerFrame++;
     }
 
-    return queueSubmitLocked(context, priority, submitInfo, scopedBatch, submitQueueSerial);
+    return queueSubmitLocked(context, priority, submitInfo, scopedBatch);
 }
 
 angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
@@ -966,14 +944,13 @@ angle::Result CommandQueue::queueSubmitOneOff(ErrorContext *context,
     ++mPerfCounters.vkQueueSubmitCallsTotal;
     ++mPerfCounters.vkQueueSubmitCallsPerFrame;
 
-    return queueSubmitLocked(context, contextPriority, submitInfo, scopedBatch, submitQueueSerial);
+    return queueSubmitLocked(context, contextPriority, submitInfo, scopedBatch);
 }
 
 angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
                                               egl::ContextPriority contextPriority,
                                               const VkSubmitInfo &submitInfo,
-                                              DeviceScoped<CommandBatch> &commandBatch,
-                                              const QueueSerial &submitQueueSerial)
+                                              DeviceScoped<CommandBatch> &commandBatch)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::queueSubmitLocked");
     Renderer *renderer = context->getRenderer();
@@ -1046,7 +1023,7 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
 
     // This must set last so that when this submission appears submitted, it actually already
     // submitted and enqueued to mInFlightCommands.
-    mLastSubmittedSerials.setQueueSerial(submitQueueSerial);
+    mLastSubmittedSerials.setQueueSerial(commandBatch.get().getQueueSerial());
     return angle::Result::Continue;
 }
 

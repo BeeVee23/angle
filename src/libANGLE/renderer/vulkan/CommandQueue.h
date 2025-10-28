@@ -216,6 +216,14 @@ class CommandPoolAccess : angle::NonCopyable
                                   const uint32_t queueFamilyIndex);
     void destroy(VkDevice device);
     void destroyPrimaryCommandBuffer(VkDevice device, PrimaryCommandBuffer *primaryCommands) const;
+
+    bool valid(ProtectionType protectionType) const
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+        const PersistentCommandPool &commandPool = mPrimaryCommandPoolMap[protectionType];
+        return commandPool.valid();
+    }
+
     angle::Result collectPrimaryCommandBuffer(ErrorContext *context,
                                               const ProtectionType protectionType,
                                               PrimaryCommandBuffer *primaryCommands,
@@ -354,12 +362,13 @@ class CommandQueue : angle::NonCopyable
     bool isBusy(Renderer *renderer) const;
 
     angle::Result submitCommands(ErrorContext *context,
+                                 DeviceScoped<CommandBatch> &scopedBatch,
+                                 const std::vector<VkSemaphore> &waitSemaphores,
+                                 const std::vector<VkPipelineStageFlags> &waitSemaphoreStageMasks,
                                  ProtectionType protectionType,
                                  egl::ContextPriority priority,
                                  VkSemaphore signalSemaphore,
-                                 SharedExternalFence &&externalFence,
-                                 std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
-                                 const QueueSerial &submitQueueSerial);
+                                 SharedExternalFence &&externalFence);
 
     angle::Result queueSubmitOneOff(ErrorContext *context,
                                     ProtectionType protectionType,
@@ -391,37 +400,6 @@ class CommandQueue : angle::NonCopyable
         }
 
         return angle::Result::Continue;
-    }
-
-    ANGLE_INLINE void flushWaitSemaphores(
-        ProtectionType protectionType,
-        egl::ContextPriority priority,
-        std::vector<VkSemaphore> &&waitSemaphores,
-        std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
-    {
-        return mCommandPoolAccess.flushWaitSemaphores(protectionType, priority,
-                                                      std::move(waitSemaphores),
-                                                      std::move(waitSemaphoreStageMasks));
-    }
-    ANGLE_INLINE angle::Result flushOutsideRPCommands(
-        Context *context,
-        ProtectionType protectionType,
-        egl::ContextPriority priority,
-        OutsideRenderPassCommandBufferHelper **outsideRPCommands)
-    {
-        return mCommandPoolAccess.flushOutsideRPCommands(context, protectionType, priority,
-                                                         outsideRPCommands);
-    }
-    ANGLE_INLINE angle::Result flushRenderPassCommands(
-        Context *context,
-        ProtectionType protectionType,
-        const egl::ContextPriority &priority,
-        const RenderPass &renderPass,
-        VkFramebuffer framebufferOverride,
-        RenderPassCommandBufferHelper **renderPassCommands)
-    {
-        return mCommandPoolAccess.flushRenderPassCommands(
-            context, protectionType, priority, renderPass, framebufferOverride, renderPassCommands);
     }
 
     const angle::VulkanPerfCounters getPerfCounters() const;
@@ -466,15 +444,12 @@ class CommandQueue : angle::NonCopyable
     angle::Result queueSubmitLocked(ErrorContext *context,
                                     egl::ContextPriority contextPriority,
                                     const VkSubmitInfo &submitInfo,
-                                    DeviceScoped<CommandBatch> &commandBatch,
-                                    const QueueSerial &submitQueueSerial);
+                                    DeviceScoped<CommandBatch> &commandBatch);
 
     void pushInFlightBatchLocked(CommandBatch &&batch);
     void moveInFlightBatchToFinishedQueueLocked(CommandBatch &&batch);
     void popFinishedBatchLocked();
     void popInFlightBatchLocked();
-
-    CommandPoolAccess mCommandPoolAccess;
 
     // Warning: Mutexes must be locked in the order as declared below.
     // Protect multi-thread access to mInFlightCommands.push/back and ensure ordering of submission.
