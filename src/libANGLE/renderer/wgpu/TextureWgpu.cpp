@@ -439,8 +439,15 @@ angle::Result TextureWgpu::copySubTextureImpl(const gl::Context *context,
                                  gl::LevelIndex(sourceLevel), static_cast<uint32_t>(sourceBox.z),
                                  sourceBox);
     }
-    UNIMPLEMENTED();
-    return angle::Result::Continue;
+
+    // TODO(crbug.com/438268609): Add blit with draw path.
+    // Fallback to CPU readback
+    const gl::ImageDesc &srcImageDesc = sourceTextureWgpu->mState.getImageDesc(
+        NonCubeTextureTypeToTarget(source->getType()), gl::LevelIndex(sourceLevel).get());
+    return mImage->copyImageCpuReadback(
+        context, index, gl::Rectangle(sourceBox.x, sourceBox.y, sourceBox.width, sourceBox.height),
+        destOffset, gl::Extents(sourceBox.width, sourceBox.height, sourceBox.depth), internalFormat,
+        sourceTextureWgpu->getImage(), srcImageDesc.size);
 }
 
 angle::Result TextureWgpu::copyRenderbufferSubData(const gl::Context *context,
