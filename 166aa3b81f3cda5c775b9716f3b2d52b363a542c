@@ -94,6 +94,30 @@
       },
       "revId": "166aa3b81f3cda5c775b9716f3b2d52b363a542c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7337461_9aed28fa",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-29T18:55:17Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure what the ramifications are if you call binding-\u003eassignOffsetsAndSize when the binding is null\n\nwith the new condition i added to the assert we also know that `isBindingDirty \u003d\u003d false` in which case we\u0027d just be setting the same values. The tradeoff is that we take the additional work for such corner cases while not paying a penalty due to additional `cmp` instruction in the rest of the usecases\n\n\u003e PS#1 had two conditions\n\nyup, PS#1 was itself not optimal. i looked at the disassembly and it had 2 `cmp` instructions but the latest patchset has only 1",
+      "parentUuid": "e8463118_50ec0cf6",
+      "range": {
+        "startLine": 220,
+        "startChar": 36,
+        "endLine": 220,
+        "endChar": 57
+      },
+      "revId": "166aa3b81f3cda5c775b9716f3b2d52b363a542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
