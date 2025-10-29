@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f692b3_af0e0f21",
+        "filename": "src/tests/gl_tests/GLSLConstantFoldingTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T17:09:16Z",
+      "side": 1,
+      "message": "Yes indeed. The ones that are missing a check, it\u0027s because I can\u0027t really check for anything that would distinguish between const-fold done vs not. Like with 2+3, I can check for 5. But in this case, the output numbers are a subset of the input numbers.\n\nI could check for some constants _missing_ from the output. I haven\u0027t done that because the IR-\u003eAST translation currently doesn\u0027t throw away unused constants. I plan on following up once that feature is added.",
+      "parentUuid": "a883b0db_405ed999",
+      "range": {
+        "startLine": 330,
+        "startChar": 32,
+        "endLine": 330,
+        "endChar": 38
+      },
+      "revId": "766a294e5224fcc31742f289b2b9dcf5557f6e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9caf70_98334a71",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd89091_da006e90",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 23595,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T17:09:16Z",
+      "side": 1,
+      "message": "No, the test was specifically for unary `+`",
+      "parentUuid": "4e9caf70_98334a71",
+      "range": {
+        "startLine": 23595,
+        "startChar": 2,
+        "endLine": 23595,
+        "endChar": 3
+      },
+      "revId": "766a294e5224fcc31742f289b2b9dcf5557f6e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af1c250_17f68841",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-29T14:43:22Z",
       "side": 1,
       "message": "Why are you checking specifically for SPIR-V here?  Only the Vulkan backend will have this.  Is it because it is the only \"binary\" format?",
+      "range": {
+        "startLine": 59,
+        "startChar": 40,
+        "endLine": 59,
+        "endChar": 53
+      },
+      "revId": "766a294e5224fcc31742f289b2b9dcf5557f6e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d653e7b2_9134d37a",
+        "filename": "src/tests/test_utils/CompilerTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T17:09:16Z",
+      "side": 1,
+      "message": "It\u0027s because it\u0027s the only binary format yes. And the translated shader looks like this:\n\n```\nInputs: gl_FragCoord\nOutputs: shadertoy_out_color\nUniforms: iChannel0 iChannel1 iChannel2 iChannel3 iCh0 iCh1 iCh2 iCh3 iResolution iTime iChannelTime iMouse iDate iSampleRate iChannelResolution iFrame iTimeDelta iFrameRate\n\nPaste the following SPIR-V binary in https://www.khronos.org/spir/visualizer/ or pass to a recent build of `spirv-dis` (optionally with `--comment --nested-indent`)\n\nSetting the environment variable ANGLE_FEATURE_OVERRIDES_ENABLED\u003dretainSPIRVDebugInfo will retain debug info\n\n0x07230203,0x00010400,0x00180001,0x00000346,0x00000000,0x00020011,0x00000001,0x0008000A,0x5F565053,0x5F52484B,\n...\n```\n\nIt\u0027s a bit of a hack. I removed it. The callers already only check the translated source based on the backend, so there\u0027s no need to filter this out.",
+      "parentUuid": "2af1c250_17f68841",
       "range": {
         "startLine": 59,
         "startChar": 40,
