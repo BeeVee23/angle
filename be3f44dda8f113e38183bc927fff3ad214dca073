@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30f71e71_5a2f8f1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T04:20:30Z",
+      "side": 1,
+      "message": "`wall_time` can be described as the time between swaps.  It doesn\u0027t care where you blocked in between.  I hesitate to change it since it has been around for ages, and I don\u0027t know how many downstream filters would break if we change it.  If we did, I would go with `total_wall_time`.\n\nI\u0027m okay adding `frame_wall_time`.  There could eventually be `frame_cpu_time` and `frame_gpu_time`.  If we need to change the ATRACE marker so everything makes sense, that\u0027s fine.\n\nI don\u0027t like adding API to anything since that\u0027s really just a small horizontal layer in the stack.  You can do things in the API that are immediate no-ops.",
+      "parentUuid": "bffd14fe_f8c5ac6d",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45285035_fa6cde99",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
         "patchSetId": 2
@@ -276,6 +300,30 @@
       "side": 1,
       "message": "Acknowledged, thanks for giving it a try",
       "parentUuid": "337d20d6_ed3cf6bf",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 207
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6113b6ac_a9254e0b",
+        "filename": "src/tests/perf_tests/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T04:20:30Z",
+      "side": 1,
+      "message": "Our power teams have generally discouraged us from setting affinity during playback as we\u0027ll likely get it wrong and have unintended side effects. They have their own heuristics in use.\n\nWe also try to test these traces in a way that matches an application, and they won\u0027t be setting affinity. They\u0027ll be doing lots of non-graphics work. Typically game logic will dwarf graphics work on the CPU, and it keeps the cores busy.\n\nWe\u0027ve discussed adding a busy loop before, but lost staffing before it could be implemented.",
+      "parentUuid": "822c8dbd_098bb5ac",
       "range": {
         "startLine": 116,
         "startChar": 0,
