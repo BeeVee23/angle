@@ -1404,10 +1404,7 @@ bool BufferVk::shouldRedefineStorage(vk::Renderer *renderer,
     }
     else
     {
-        size_t paddedBufferSize =
-            (renderer->getFeatures().padBuffersToMaxVertexAttribStride.enabled)
-                ? (size + static_cast<size_t>(renderer->getMaxVertexAttribStride()))
-                : size;
+        size_t paddedBufferSize = renderer->padVertexAttribBufferSizeIfNeeded(size);
         size_t sizeInBytes = roundUpPow2(paddedBufferSize, kBufferSizeGranularity);
         size_t alignedSize = roundUp(sizeInBytes, renderer->getDefaultBufferAlignment());
         if (alignedSize > mBuffer.getSize())
