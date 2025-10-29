@@ -1008,7 +1008,11 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
         mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
         mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
-        VkDeviceSize bufferSize                = bufferHelper.getSize();
+        VkDeviceSize bufferSize                = bufferVk->getSize();
+        if (renderer->getFeatures().padBuffersToMaxVertexAttribStride.enabled)
+        {
+            bufferSize += renderer->getMaxVertexAttribStride();
+        }
 
         VkDeviceSize bufferOffset;
         if (contextVk->getFeatures().useVertexInputBindingStrideDynamicState.enabled)
