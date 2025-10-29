@@ -118,6 +118,30 @@
       },
       "revId": "166aa3b81f3cda5c775b9716f3b2d52b363a542c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0267f628_a8bf0a69",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-29T19:47:48Z",
+      "side": 1,
+      "message": "the last remaining failure is the test `BindGeneratesResourceTest.Buffers` where there is this call -\n```\nglBindBufferRange(GL_UNIFORM_BUFFER, 0, 0, 1, 2);\n```\ni couldn\u0027t find it in the spec but what is the expected behavior when bufferID \u003d\u003d 0 but non-zero offset / size is specified?",
+      "parentUuid": "f7337461_9aed28fa",
+      "range": {
+        "startLine": 220,
+        "startChar": 36,
+        "endLine": 220,
+        "endChar": 57
+      },
+      "revId": "166aa3b81f3cda5c775b9716f3b2d52b363a542c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
