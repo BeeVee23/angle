@@ -27,14 +27,14 @@ enum class WgpuPipelineOp : uint8_t
 struct PipelineKey
 {
     angle::FormatID srcFormatID;
-    angle::FormatID dstIntendedFormatID;
     angle::FormatID dstActualFormatID;
+    bool formatHasAlphaBits;
     WgpuPipelineOp op;
 
     bool operator<(const PipelineKey &other) const
     {
-        return std::tie(srcFormatID, dstIntendedFormatID, dstActualFormatID, op) <
-               std::tie(other.srcFormatID, other.dstIntendedFormatID, other.dstActualFormatID,
+        return std::tie(srcFormatID, dstActualFormatID, formatHasAlphaBits, op) <
+               std::tie(other.srcFormatID, other.dstActualFormatID, other.formatHasAlphaBits,
                         other.op);
     }
 };

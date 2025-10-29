@@ -58,7 +58,7 @@ webgpu::ShaderModuleHandle UtilsWgpu::getShaderModule(ContextWgpu *context, cons
     if (key.op == WgpuPipelineOp::ImageCopy)
     {
         const angle::Format &srcFormat = angle::Format::Get(key.srcFormatID);
-        const angle::Format &dstFormat = angle::Format::Get(key.dstIntendedFormatID);
+        const angle::Format &dstFormat = angle::Format::Get(key.dstActualFormatID);
 
         ss << kVertexMain;
         ss << "@group(0) @binding(0)\n var t_source: texture_2d<"
@@ -71,7 +71,7 @@ webgpu::ShaderModuleHandle UtilsWgpu::getShaderModule(ContextWgpu *context, cons
 
         ss << "    var texel_coords: vec2<i32> = vec2<i32>(floor(frag_coord.xy));\n";
         ss << "    var srcValue = textureLoad(t_source, texel_coords, 0);\n";
-        if (dstFormat.alphaBits == 0)
+        if (!key.formatHasAlphaBits)
         {
             ss << "    srcValue.a = 1;\n";
         }
@@ -185,11 +185,12 @@ angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
                                    angle::FormatID dstActualFormatID)
 {
     const DawnProcTable *wgpu = webgpu::GetProcs(context);
+    const angle::Format &dstIntendedFormat = angle::Format::Get(dstIntendedFormatID);
     PipelineKey key           = {};
     key.op                    = WgpuPipelineOp::ImageCopy;
-    key.srcFormatID           = srcFormatID;
-    key.dstIntendedFormatID   = dstIntendedFormatID;
+    key.srcFormatID                        = srcFormatID;
     key.dstActualFormatID     = dstActualFormatID;
+    key.formatHasAlphaBits                 = dstIntendedFormat.alphaBits != 0;
 
     const CachedPipeline *cachedPipeline = nullptr;
     ANGLE_TRY(getPipeline(context, key, &cachedPipeline));
