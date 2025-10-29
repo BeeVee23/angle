@@ -22,6 +22,30 @@
       },
       "revId": "156717a6c2ef6e866d81f4c53893d897c53662f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88f936d8_22b8c181",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-10-29T20:23:15Z",
+      "side": 1,
+      "message": "Yes, pretty sure this only supports 2D textures (and also I cribbed this from TextureVk::copyTexture, and both they and TextureMtl::CopyTexture also only support 2D textures).",
+      "parentUuid": "61568ec8_e2355a82",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 34
+      },
+      "revId": "156717a6c2ef6e866d81f4c53893d897c53662f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
