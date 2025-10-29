@@ -1008,7 +1008,8 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
         mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
         mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
-        VkDeviceSize bufferSize                = bufferHelper.getSize();
+        // TODO: Test
+        VkDeviceSize bufferSize               = bufferHelper.getSize() - binding.getOffset();
 
         VkDeviceSize bufferOffset;
         if (contextVk->getFeatures().useVertexInputBindingStrideDynamicState.enabled)
@@ -1027,7 +1028,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         // behaviour to reset the offset if it starts outside the buffer.
         ASSERT(binding.getOffset() < static_cast<GLint64>(bufferSize));
         mCurrentArrayBufferOffsets[attribIndex]      = bufferOffset + binding.getOffset();
-        mCurrentArrayBufferSizes[attribIndex]        = bufferSize - binding.getOffset();
+        mCurrentArrayBufferSizes[attribIndex]        = bufferSize;
         mVertexInputBindingDescs[attribIndex].stride = binding.getStride();
     }
     else
