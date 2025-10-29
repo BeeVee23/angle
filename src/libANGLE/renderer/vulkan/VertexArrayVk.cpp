@@ -1008,6 +1008,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
         mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
         mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
+        // TODO: Test
         VkDeviceSize bufferSize                = bufferHelper.getSize();
 
         VkDeviceSize bufferOffset;
@@ -1019,7 +1020,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         else
         {
             mCurrentArrayBufferHandles[attribIndex] =
-                bufferHelper.getBufferForVertexArray(contextVk, bufferSize, &bufferOffset)
+                bufferHelper.getBufferForVertexArray(contextVk, bufferVk->getSize(), &bufferOffset)
                     .getHandle();
         }
 
@@ -1029,6 +1030,12 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         mCurrentArrayBufferOffsets[attribIndex]      = bufferOffset + binding.getOffset();
         mCurrentArrayBufferSizes[attribIndex]        = bufferSize - binding.getOffset();
         mVertexInputBindingDescs[attribIndex].stride = binding.getStride();
+        WARN() << "FEATURETEST: "
+               << renderer->getFeatures().forceSizePointerForBoundVertexBuffers.enabled
+               << renderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled
+               << " | SIZETEST: " << bufferHelper.getSize() << " VS " << bufferVk->getSize()
+               << " | STRIDE: " << binding.getStride() << " | OFFSET: " << bufferHelper.getOffset()
+               << " | BINDOFFSET: " << binding.getOffset() << " || ATRRIB " << attribIndex;
     }
     else
     {
