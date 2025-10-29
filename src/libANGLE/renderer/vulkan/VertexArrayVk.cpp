@@ -1008,6 +1008,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
         mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
         mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
+        // TODO: Test
         VkDeviceSize bufferSize                = bufferHelper.getSize();
 
         VkDeviceSize bufferOffset;

@@ -1329,7 +1329,11 @@ angle::Result BufferVk::acquireBufferHelper(ContextVk *contextVk,
                                             BufferFeedback *feedback)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
-    size_t size            = roundUpPow2(sizeInBytes, kBufferSizeGranularity);
+    size_t paddedBufferSize =
+        (renderer->getFeatures().padBuffersToMaxVertexAttribStride.enabled)
+            ? (sizeInBytes + static_cast<size_t>(renderer->getMaxVertexAttribStride()))
+            : sizeInBytes;
+    size_t size            = roundUpPow2(paddedBufferSize, kBufferSizeGranularity);
     size_t alignment       = renderer->getDefaultBufferAlignment();
 
     if (mBuffer.valid())
