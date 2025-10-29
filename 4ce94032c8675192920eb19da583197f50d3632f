@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e61a98_9b76f7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T16:29:38Z",
+      "side": 1,
+      "message": "Thanks Igor - couple minor issues, but LGTM otherwise.",
+      "revId": "4ce94032c8675192920eb19da583197f50d3632f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6799beb_8b9acd9c",
+        "filename": "src/tests/perf_tests/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T16:29:38Z",
+      "side": 1,
+      "message": "typo: `--add-swap-into-frame-wall-time`",
+      "range": {
+        "startLine": 134,
+        "startChar": 142,
+        "endLine": 134,
+        "endChar": 173
+      },
+      "revId": "4ce94032c8675192920eb19da583197f50d3632f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cdee20_2046f517",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T16:29:38Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this check since you won\u0027t be using the result unless it is set.  Or, keep the check here and do the subtraction unconditionally below (it will be 0.0).",
+      "range": {
+        "startLine": 1646,
+        "startChar": 8,
+        "endLine": 1646,
+        "endChar": 33
+      },
+      "revId": "4ce94032c8675192920eb19da583197f50d3632f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

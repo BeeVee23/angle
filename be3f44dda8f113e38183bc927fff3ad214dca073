@@ -215,6 +215,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b01253c_6c6cfac9",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T16:29:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "66ea697e_cf0fbf89",
+      "range": {
+        "startLine": 493,
+        "startChar": 16,
+        "endLine": 493,
+        "endChar": 37
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e62afb_101ead27",
@@ -443,6 +467,30 @@
       "side": 1,
       "message": "Did the refactoring.",
       "parentUuid": "388b43d6_79e107d4",
+      "range": {
+        "startLine": 1637,
+        "startChar": 0,
+        "endLine": 1637,
+        "endChar": 29
+      },
+      "revId": "be3f44dda8f113e38183bc927fff3ad214dca073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5404ba17_36f95a75",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1637,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T16:29:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "40fe2ddc_4e350e95",
       "range": {
         "startLine": 1637,
         "startChar": 0,
