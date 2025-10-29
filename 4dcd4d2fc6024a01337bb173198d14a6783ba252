@@ -16,6 +16,24 @@
       "message": "This was tagged with the wrong Bug:.",
       "revId": "4dcd4d2fc6024a01337bb173198d14a6783ba252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a46da1e_45f9ff97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-29T17:09:32Z",
+      "side": 1,
+      "message": "I\u0027ve copied it from here https://chromium-review.googlesource.com/c/chromium/src/+/6494657.\nThis CL essentially applies the above Chromium CL to ANGLE.",
+      "parentUuid": "4a370046_0d8555b6",
+      "revId": "4dcd4d2fc6024a01337bb173198d14a6783ba252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
