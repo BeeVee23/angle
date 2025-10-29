@@ -110,6 +110,30 @@
       },
       "revId": "4ce94032c8675192920eb19da583197f50d3632f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a407e7e_27c81973",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T18:46:34Z",
+      "side": 1,
+      "message": "Okay, if the goal is to avoid the cost of the call, this would be easier to maintain (just introduces a clarifying variable).  It should end up as the exact same compiled result:\n```\nconst double beginSwapTimeSec \u003d\n        gAddSwapIntoFrameWallTime ? mTrialTimer.getElapsedWallClockTime() : 0.0;\n\n// swap code\n\nif (gAddSwapIntoFrameWallTime)\n{\n    const double endSwapTimeSec \u003d mTrialTimer.getElapsedWallClockTime();\n    mFrameWallTimeSec +\u003d endSwapTimeSec - beginSwapTimeSec;\n}\n```",
+      "parentUuid": "ce7dcc01_e10cff37",
+      "range": {
+        "startLine": 1646,
+        "startChar": 8,
+        "endLine": 1646,
+        "endChar": 33
+      },
+      "revId": "4ce94032c8675192920eb19da583197f50d3632f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
