@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fb646e_22271c8f",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T20:35:59Z",
+      "side": 1,
+      "message": "Ok so one more thing, does this whole thing need to be wrapped in `if (isBindingDirty)`? Because if all of these are the same, then we\u0027re calling `assignOffsetAndSize` for no reason.",
+      "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855c8dd8_2b93d992",
+        "filename": "src/tests/gl_tests/BindGeneratesResourceTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T20:35:59Z",
+      "side": 1,
+      "message": "Why this change?",
+      "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
