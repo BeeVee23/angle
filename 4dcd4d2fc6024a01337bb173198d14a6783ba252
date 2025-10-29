@@ -34,6 +34,24 @@
       "parentUuid": "4a370046_0d8555b6",
       "revId": "4dcd4d2fc6024a01337bb173198d14a6783ba252",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a80c9b1_82ac201a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2025-10-29T17:14:58Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve copied it from here https://chromium-review.googlesource.com/c/chromium/src/+/6494657.\n\u003e This CL essentially applies the above Chromium CL to ANGLE.\n\nANGLE never saw the errors reported in https://crbug.com/414330687. ANGLE saw other errors. While this ANGLE change may have been based on the change that was used in Chromium to fix that bug, this ANGLE change had a very tenuous and insignificant relationship to that bug. You had a novel problem that was coincidentally fixed by the same dsymutil roll. You needed a new bug (or no bug at all). Cribbing someone else’s unrelated bug just pollutes it with irrelevant noise.",
+      "parentUuid": "3a46da1e_45f9ff97",
+      "revId": "4dcd4d2fc6024a01337bb173198d14a6783ba252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
