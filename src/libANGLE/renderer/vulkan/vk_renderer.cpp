@@ -5946,8 +5946,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
          (isMaliJobManagerBasedGPU && driverVersion >= angle::VersionTriple(46, 0, 0)));
 
     // Vertex input binding stride is buggy for Windows/Intel drivers before 100.9684.
+    // TODO: Test
     const bool isVertexInputBindingStrideBuggy =
-        IsWindows() && isIntel && driverVersion < angle::VersionTriple(100, 9684, 0);
+        (IsWindows() && isIntel && driverVersion < angle::VersionTriple(100, 9684, 0)) || IsFuchsia();
 
     // Intel driver has issues with VK_EXT_vertex_input_dynamic_state
     // http://anglebug.com/42265637#comment9
@@ -5972,6 +5973,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_EXT_vertex_input_dynamic_state enables dynamic state for the full vertex input state. As
     // such, when available use supportsVertexInputDynamicState instead of
     // useVertexInputBindingStrideDynamicState.
+    // TODO: Test
     ANGLE_FEATURE_CONDITION(
         &mFeatures, useVertexInputBindingStrideDynamicState,
         mFeatures.supportsExtendedDynamicState.enabled && !isVertexInputBindingStrideBuggy);
@@ -5998,6 +6000,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // Providing vkCmdBindVertexBuffers2() with a pointer to the sizes of the bound buffers can help
     // with syncval issues and robustness.
+    // TODO: Test
     ANGLE_FEATURE_CONDITION(
         &mFeatures, forceSizePointerForBoundVertexBuffers,
         mEnableValidationLayers && mFeatures.useVertexInputBindingStrideDynamicState.enabled);
