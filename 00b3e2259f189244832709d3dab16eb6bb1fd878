@@ -16,6 +16,24 @@
       "message": "I found one script that does use vpython, generate_stats.py. It however was last updated in 2019, and is broken in other ways so it generally needs to be updated to use vpython3 anyways.",
       "revId": "00b3e2259f189244832709d3dab16eb6bb1fd878",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71d56e0_e4c3df24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T20:38:34Z",
+      "side": 1,
+      "message": "Ah yes, go/angle-deqp, good times.\n\nPlease delete that script, it\u0027s unused.",
+      "parentUuid": "fa569fb3_3fa37d44",
+      "revId": "00b3e2259f189244832709d3dab16eb6bb1fd878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
