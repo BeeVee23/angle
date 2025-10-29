@@ -22,6 +22,30 @@
       },
       "revId": "4595d69f7c85edf7c9dbfdb49f1cd7cf813a1c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7699ce1_21a7a1db",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-29T18:39:49Z",
+      "side": 1,
+      "message": "Whoops, `dstIntendedFormatHasAlphaBits`",
+      "parentUuid": "6d697fb0_5f77dfcc",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "4595d69f7c85edf7c9dbfdb49f1cd7cf813a1c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
