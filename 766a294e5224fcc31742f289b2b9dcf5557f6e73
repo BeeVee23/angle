@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a883b0db_405ed999",
+        "filename": "src/tests/gl_tests/GLSLConstantFoldingTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T14:43:22Z",
+      "side": 1,
+      "message": "Note: These Struct equality tests don\u0027t have a verify call.  At that point it becomes the red/green check.\nEdit: Actually, looking below, there are a bunch of tests like that. They won\u0027t all require constant folding, but are still valuable.",
+      "range": {
+        "startLine": 330,
+        "startChar": 32,
+        "endLine": 330,
+        "endChar": 38
+      },
+      "revId": "766a294e5224fcc31742f289b2b9dcf5557f6e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9caf70_98334a71",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 23595,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T14:43:22Z",
+      "side": 1,
+      "message": "`++`?",
+      "range": {
+        "startLine": 23595,
+        "startChar": 2,
+        "endLine": 23595,
+        "endChar": 3
+      },
+      "revId": "766a294e5224fcc31742f289b2b9dcf5557f6e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af1c250_17f68841",
+        "filename": "src/tests/test_utils/CompilerTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-29T14:43:22Z",
+      "side": 1,
+      "message": "Why are you checking specifically for SPIR-V here?  Only the Vulkan backend will have this.  Is it because it is the only \"binary\" format?",
+      "range": {
+        "startLine": 59,
+        "startChar": 40,
+        "endLine": 59,
+        "endChar": 53
+      },
+      "revId": "766a294e5224fcc31742f289b2b9dcf5557f6e73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
