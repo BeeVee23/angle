@@ -16,6 +16,24 @@
       "message": "Did this add more tests than it should?\nangle_end2end_tests on Intel GPU on Windows on Windows-10\nBefore:\nhttps://ci.chromium.org/ui/p/angle/builders/ci/win-test/9259/overview\nTotal shard runtime (120m 7s) + overhead(2m 11s): 122m 18s\n\nAfter:\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-test/30835/overview\nTotal shard runtime (156m 35s) + overhead(3m 13s): 159m 48s\n\nPlus shards timeout.",
       "revId": "964dba821dee21879bc7ebf64685edbb10957911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed041f9_2e44634d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-29T17:19:49Z",
+      "side": 1,
+      "message": "No, it looks like we end with lots of single-test batches, and the overhead of that adds up.",
+      "parentUuid": "542cad8d_544ac6d5",
+      "revId": "964dba821dee21879bc7ebf64685edbb10957911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
