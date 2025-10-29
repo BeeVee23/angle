@@ -1008,6 +1008,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         vk::BufferHelper &bufferHelper         = bufferVk->getBuffer();
         mCurrentArrayBuffers[attribIndex]      = &bufferHelper;
         mCurrentArrayBufferSerial[attribIndex] = bufferHelper.getBufferSerial();
+        // TODO: Test
         VkDeviceSize bufferSize                = bufferHelper.getSize();
 
         VkDeviceSize bufferOffset;
@@ -1019,8 +1020,14 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
         else
         {
             mCurrentArrayBufferHandles[attribIndex] =
-                bufferHelper.getBufferForVertexArray(contextVk, bufferSize, &bufferOffset)
+                bufferHelper.getBufferForVertexArray(contextVk, bufferVk->getSize(), &bufferOffset)
                     .getHandle();
+        FATAL() << "BVB2 USUSED | FEATURETEST: "
+               << renderer->getFeatures().forceSizePointerForBoundVertexBuffers.enabled
+               << renderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled
+               << " | SIZETEST: " << bufferHelper.getSize() << " VS " << bufferVk->getSize()
+               << " | STRIDE: " << binding.getStride() << " | OFFSET: " << bufferHelper.getOffset()
+               << " | BINDOFFSET: " << binding.getOffset() << " || ATRRIB " << attribIndex;
         }
 
         // Vulkan requires the offset is within the buffer. We use robust access
