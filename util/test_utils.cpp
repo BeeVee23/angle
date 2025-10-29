@@ -70,6 +70,49 @@ const char *GetSingleArg(const char *flag,
     return nullptr;
 }
 
+int GetMultiArg(const char *flag,
+                int *argc,
+                char **argv,
+                int argIndex,
+                std::vector<const char *> *valuesOut,
+                ArgHandling handling)
+{
+    // Look for '--argname value value value'
+    if (strcmp(argv[argIndex], flag) == 0)
+    {
+        int firstValueIndex = argIndex + 1;
+        int nextFlagIndex   = firstValueIndex;
+
+        while (nextFlagIndex < *argc)
+        {
+            // If next arg begins with '--', it's the end of our multi-arg
+            if (strncmp(argv[nextFlagIndex], "--", 2) == 0)
+            {
+                break;
+            }
+
+            // Add current val to the list
+            valuesOut->push_back(argv[nextFlagIndex]);
+            nextFlagIndex++;
+        }
+
+        if (handling == ArgHandling::Delete)
+        {
+            int numArgsToDelete = nextFlagIndex - argIndex;
+
+            for (int index = argIndex; index < *argc - numArgsToDelete; ++index)
+            {
+                argv[index] = argv[index + numArgsToDelete];
+            }
+            (*argc) -= numArgsToDelete;
+        }
+
+        return firstValueIndex;
+    }
+
+    return -1;
+}
+
 using DisplayTypeInfo = std::pair<const char *, EGLint>;
 
 const DisplayTypeInfo kDisplayTypes[] = {
@@ -235,6 +278,58 @@ bool ParseCStringArgWithHandling(const char *flag,
 bool ParseCStringArg(const char *flag, int *argc, char **argv, int argIndex, const char **valueOut)
 {
     return ParseCStringArgWithHandling(flag, argc, argv, argIndex, valueOut, ArgHandling::Delete);
+}
+
+// Handle list of space-delimited C strings
+bool ParseCStringListArg(const char *flag,
+                         int *argc,
+                         char **argv,
+                         int argIndex,
+                         const char **valueOut)
+{
+    std::vector<const char *> values;
+    int firstValueIndex = GetMultiArg(flag, argc, argv, argIndex, &values, ArgHandling::Delete);
+
+    if (firstValueIndex == -1)
+    {
+        return false;
+    }
+
+    if (values.empty())
+    {
+        *valueOut = "";
+        return true;
+    }
+
+    size_t totalLength = 0;
+    // Figure out how much space is needed for string containing the entire list
+    for (const char *value : values)
+    {
+        totalLength += strlen(value);
+    }
+    // Add space for delimiters and terminator
+    totalLength += (values.size() > 0 ? values.size() - 1 : 0) + 1;
+
+    char *result  = new char[totalLength];
+    char *current = result;
+
+    for (size_t i = 0; i < values.size(); ++i)
+    {
+        size_t len = strlen(values[i]);
+        memcpy(current, values[i], len);
+        current += len;
+
+        // Add space if we aren't at the end
+        if (i < values.size() - 1)
+        {
+            *current = ' ';
+            current++;
+        }
+    }
+    // End the string
+    *current  = '\0';
+    *valueOut = result;
+    return true;  // Arguments were found and deleted
 }
 
 void AddArg(int *argc, char **argv, const char *arg)

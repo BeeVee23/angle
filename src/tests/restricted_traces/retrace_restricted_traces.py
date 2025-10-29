@@ -15,6 +15,7 @@ import json
 import logging
 import os
 import pathlib
+import posixpath
 import shutil
 import stat
 import subprocess
@@ -381,8 +382,14 @@ def add_upgrade_args(parser):
         help='Limits the number of captured frames to produce a shorter trace than the original.')
 
 
+def run_adb_command(args):
+    return android_helper._AdbRun(args).decode()
+
 def get_min_reqs(args, traces):
     run_autoninja(args)
+
+    # TODO: Read in args.gn and see if os target is 'android'
+    is_android = "Android" in args.gn_path
 
     env = {}
     # List of extensions that impliclity enable *other* extensions
@@ -411,7 +418,8 @@ def get_min_reqs(args, traces):
             additional_args = default_args.copy()
             if len(exts) > 0:
                 additional_args += ['--request-extensions', ' '.join(exts)]
-
+                # ext_string = '"' + ' '.join(exts) + '"'
+                # additional_args += ['--request-extensions', ext_string]
             try:
                 run_test_suite(args, trace_binary, trace, max_steps, additional_args, env)
             except subprocess.CalledProcessError as error:
@@ -461,8 +469,20 @@ def get_min_reqs(args, traces):
                     # by multiple processes. So close the temp file we just made before
                     # running the test suite.
                     tmp.close()
-                    additional_args = ["--print-extensions-to-file", tmp.name]
+
+                    # TODO: can still use tempfile directory, append a constexpr filename
+                    androidfile = "/data/user/0/com.android.angle.test/cache/angle_extension_list"
+
+                    if is_android:
+                        additional_args = ["--print-extensions-to-file", androidfile]
+                    else:
+                        additional_args = ["--print-extensions-to-file", tmp.name]
+
                     run_test_suite(args, trace_binary, trace, max_steps, additional_args, env)
+
+                    if is_android:
+                        run_adb_command(['pull', androidfile, tmp.name])
+
                     with open(tmp.name) as f:
                         for line in f:
                             if line.strip() not in extension_deny_list:

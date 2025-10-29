@@ -137,6 +137,11 @@ bool ParseIntArg(const char *flag, int *argc, char **argv, int argIndex, int *va
 bool ParseFlag(const char *flag, int *argc, char **argv, int argIndex, bool *flagOut);
 bool ParseStringArg(const char *flag, int *argc, char **argv, int argIndex, std::string *valueOut);
 bool ParseCStringArg(const char *flag, int *argc, char **argv, int argIndex, const char **valueOut);
+bool ParseCStringListArg(const char *flag,
+                         int *argc,
+                         char **argv,
+                         int argIndex,
+                         const char **valueOut);
 
 // Note: return value is always false with ArgHandling::Preserve handling
 bool ParseIntArgWithHandling(const char *flag,

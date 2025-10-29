@@ -107,7 +107,8 @@ bool TraceTestArg(int *argc, char **argv, int argIndex)
            ParseCStringArg("--use-gl", argc, argv, argIndex, &gUseGL) ||
            ParseCStringArg("--print-extensions-to-file", argc, argv, argIndex,
                            &gPrintExtensionsToFile) ||
-           ParseCStringArg("--request-extensions", argc, argv, argIndex, &gRequestedExtensions) ||
+           ParseCStringListArg("--request-extensions", argc, argv, argIndex,
+                               &gRequestedExtensions) ||
            ParseFlag("--include-inactive-resources", argc, argv, argIndex,
                      &gIncludeInactiveResources) ||
            ParseFlag("--track-gpu-time", argc, argv, argIndex, &gTrackGPUTime) ||
