@@ -5508,7 +5508,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // The limits related to buffer size should also take the max memory allocation size and padding
     // (if applicable) into account.
-    mMaxBufferMemorySizeLimit = getFeatures().padBuffersToMaxVertexAttribStride.enabled
+    mMaxBufferMemorySizeLimit = mFeatures.padBuffersToMaxVertexAttribStride.enabled
                                     ? getMaxMemoryAllocationSize() - mMaxVertexAttribStride
                                     : getMaxMemoryAllocationSize();
 
@@ -7147,6 +7147,17 @@ uint64_t Renderer::getMaxFenceWaitTimeNs() const
     constexpr uint64_t kMaxFenceWaitTimeNs = std::numeric_limits<uint64_t>::max();
 
     return kMaxFenceWaitTimeNs;
+}
+
+VkDeviceSize Renderer::padVertexAttribBufferSizeIfNeeded(VkDeviceSize bufferSize)
+{
+    if (!mFeatures.padBuffersToMaxVertexAttribStride.enabled)
+    {
+        return bufferSize;
+    }
+
+    ASSERT(mMaxVertexAttribStride > 0);
+    return bufferSize + mMaxVertexAttribStride;
 }
 
 void Renderer::setGlobalDebugAnnotator(bool *installedAnnotatorOut)

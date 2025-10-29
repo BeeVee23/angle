@@ -1330,6 +1330,7 @@ angle::Result BufferVk::acquireBufferHelper(ContextVk *contextVk,
 {
     vk::Renderer *renderer = contextVk->getRenderer();
     size_t size            = roundUpPow2(sizeInBytes, kBufferSizeGranularity);
+    // size_t size = renderer->padVertexAttribBufferSizeIfNeeded(sizeInBytes);
     size_t alignment       = renderer->getDefaultBufferAlignment();
 
     if (mBuffer.valid())
@@ -1404,12 +1405,9 @@ bool BufferVk::shouldRedefineStorage(vk::Renderer *renderer,
     }
     else
     {
-        size_t paddedBufferSize =
-            (renderer->getFeatures().padBuffersToMaxVertexAttribStride.enabled)
-                ? (size + static_cast<size_t>(renderer->getMaxVertexAttribStride()))
-                : size;
-        size_t sizeInBytes = roundUpPow2(paddedBufferSize, kBufferSizeGranularity);
-        size_t alignedSize = roundUp(sizeInBytes, renderer->getDefaultBufferAlignment());
+        size_t sizeInBytes = roundUpPow2(size, kBufferSizeGranularity);
+        size_t paddedSize  = renderer->padVertexAttribBufferSizeIfNeeded(sizeInBytes);
+        size_t alignedSize = roundUp(paddedSize, renderer->getDefaultBufferAlignment());
         if (alignedSize > mBuffer.getSize())
         {
             return true;
