@@ -97,7 +97,8 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
     if (isDepthStencilFormat)
     {
         usage |= VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
-        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled &&
+            !renderer->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
         {
             usage |= kTransferImageFlags;
         }
