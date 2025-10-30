@@ -1613,6 +1613,10 @@ ANGLE_INLINE void ImageView::destroy(VkDevice device)
 {
     if (valid())
     {
+      if((uint64_t)mHandle == 0x5c000000005cull)
+      {
+        WARN()<<"0x5c000000005c destroyed";
+      }
         vkDestroyImageView(device, mHandle, nullptr);
         mHandle = VK_NULL_HANDLE;
     }
@@ -1620,7 +1624,12 @@ ANGLE_INLINE void ImageView::destroy(VkDevice device)
 
 ANGLE_INLINE VkResult ImageView::init(VkDevice device, const VkImageViewCreateInfo &createInfo)
 {
-    return vkCreateImageView(device, &createInfo, nullptr, &mHandle);
+    VkResult result = vkCreateImageView(device, &createInfo, nullptr, &mHandle);
+    if((uint64_t)mHandle == 0x5c000000005cull)
+    {
+      WARN()<<"0x5c000000005c created";
+    }
+    return result;
 }
 
 // Semaphore implementation.
