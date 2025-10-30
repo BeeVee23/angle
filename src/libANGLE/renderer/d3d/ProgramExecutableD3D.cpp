@@ -716,7 +716,8 @@ bool ProgramExecutableD3D::load(const gl::Context *context,
 
 angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *contextD3D,
                                                                 RendererD3D *renderer,
-                                                                gl::BinaryInputStream *stream)
+                                                                gl::BinaryInputStream *stream,
+                                                                const std::string &label)
 {
     gl::InfoLog &infoLog        = mExecutable->getInfoLog();
     const unsigned char *binary = reinterpret_cast<const unsigned char *>(stream->data());
@@ -741,7 +742,7 @@ angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *co
 
         ANGLE_TRY(renderer->loadExecutable(contextD3D, vertexShaderFunction, vertexShaderSize,
                                            gl::ShaderType::Vertex, mStreamOutVaryings,
-                                           separateAttribs, &shaderExecutable));
+                                           separateAttribs, label, &shaderExecutable));
 
         if (!shaderExecutable)
         {
@@ -787,7 +788,7 @@ angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *co
 
         ANGLE_TRY(renderer->loadExecutable(contextD3D, pixelShaderFunction, pixelShaderSize,
                                            gl::ShaderType::Fragment, mStreamOutVaryings,
-                                           separateAttribs, &shaderExecutable));
+                                           separateAttribs, label, &shaderExecutable));
 
         if (!shaderExecutable)
         {
@@ -815,7 +816,7 @@ angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *co
         ShaderExecutableD3D *geometryExecutable = nullptr;
         ANGLE_TRY(renderer->loadExecutable(contextD3D, geometryShaderFunction, geometryShaderSize,
                                            gl::ShaderType::Geometry, mStreamOutVaryings,
-                                           separateAttribs, &geometryExecutable));
+                                           separateAttribs, label, &geometryExecutable));
 
         if (!geometryExecutable)
         {
@@ -849,7 +850,7 @@ angle::Result ProgramExecutableD3D::loadBinaryShaderExecutables(d3d::Context *co
         ShaderExecutableD3D *computeExecutable = nullptr;
         ANGLE_TRY(renderer->loadExecutable(contextD3D, computeShaderFunction, computeShaderSize,
                                            gl::ShaderType::Compute, std::vector<D3DVarying>(),
-                                           false, &computeExecutable));
+                                           false, label, &computeExecutable));
 
         if (!computeExecutable)
         {
@@ -1364,7 +1365,8 @@ angle::Result ProgramExecutableD3D::getVertexExecutableForCachedInputLayout(
     ANGLE_TRY(renderer->compileToExecutable(
         context, *currentInfoLog, finalVertexHLSL, gl::ShaderType::Vertex, mStreamOutVaryings,
         mExecutable->getTransformFeedbackBufferMode() == GL_SEPARATE_ATTRIBS,
-        mShaderWorkarounds[gl::ShaderType::Vertex], &vertexExecutable));
+        mShaderWorkarounds[gl::ShaderType::Vertex], mExecutable->getProgramLabel(),
+        &vertexExecutable));
 
     if (vertexExecutable)
     {
@@ -1425,7 +1427,7 @@ angle::Result ProgramExecutableD3D::getGeometryExecutableForPrimitiveType(
     angle::Result result                    = renderer->compileToExecutable(
         context, *currentInfoLog, geometryHLSL, gl::ShaderType::Geometry, mStreamOutVaryings,
         mExecutable->getTransformFeedbackBufferMode() == GL_SEPARATE_ATTRIBS,
-        CompilerWorkaroundsD3D(), &geometryExecutable);
+        CompilerWorkaroundsD3D(), mExecutable->getProgramLabel(), &geometryExecutable);
 
     if (!infoLog && result == angle::Result::Stop)
     {
@@ -1477,7 +1479,8 @@ angle::Result ProgramExecutableD3D::getPixelExecutableForCachedOutputLayout(
     ANGLE_TRY(renderer->compileToExecutable(
         context, *currentInfoLog, finalPixelHLSL, gl::ShaderType::Fragment, mStreamOutVaryings,
         mExecutable->getTransformFeedbackBufferMode() == GL_SEPARATE_ATTRIBS,
-        mShaderWorkarounds[gl::ShaderType::Fragment], &pixelExecutable));
+        mShaderWorkarounds[gl::ShaderType::Fragment], mExecutable->getProgramLabel(),
+        &pixelExecutable));
 
     if (pixelExecutable)
     {
@@ -1524,7 +1527,8 @@ angle::Result ProgramExecutableD3D::getComputeExecutableForImage2DBindLayout(
 
     ANGLE_TRY(renderer->compileToExecutable(context, *currentInfoLog, finalComputeHLSL,
                                             gl::ShaderType::Compute, std::vector<D3DVarying>(),
-                                            false, CompilerWorkaroundsD3D(), &computeExecutable));
+                                            false, CompilerWorkaroundsD3D(),
+                                            mExecutable->getProgramLabel(), &computeExecutable));
 
     if (computeExecutable)
     {

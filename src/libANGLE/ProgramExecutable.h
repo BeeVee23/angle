@@ -241,8 +241,12 @@ using SharedProgramExecutable = std::shared_ptr<ProgramExecutable>;
 class ProgramExecutable final : public angle::Subject
 {
   public:
-    ProgramExecutable(rx::GLImplFactory *factory, InfoLog *infoLog);
+    ProgramExecutable(rx::GLImplFactory *factory,
+                      InfoLog *infoLog,
+                      const std::string &programLabel);
     ~ProgramExecutable() override;
+
+    const std::string &getProgramLabel() const { return mProgramLabel; }
 
     void destroy(const Context *context);
 
@@ -1053,6 +1057,8 @@ class ProgramExecutable final : public angle::Subject
     // only Vulkan) to run post-link optimization tasks which don't affect the link results.
     mutable std::vector<std::shared_ptr<rx::LinkSubTask>> mPostLinkSubTasks;
     mutable std::vector<std::shared_ptr<angle::WaitableEvent>> mPostLinkSubTaskWaitableEvents;
+
+    const std::string &mProgramLabel;
 };
 
 void InstallExecutable(const Context *context,

@@ -401,8 +401,8 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
 
     angle::Result loadBinaryShaderExecutables(d3d::Context *contextD3D,
                                               RendererD3D *renderer,
-                                              gl::BinaryInputStream *stream);
-
+                                              gl::BinaryInputStream *stream,
+                                              const std::string &label);
     unsigned int getSerial() const { return mSerial; }
 
   private:

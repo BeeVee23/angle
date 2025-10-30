@@ -485,7 +485,7 @@ ProgramState::ProgramState(rx::GLImplFactory *factory)
       mTransformFeedbackBufferMode(GL_INTERLEAVED_ATTRIBS),
       mBinaryRetrieveableHint(false),
       mSeparable(false),
-      mExecutable(new ProgramExecutable(factory, &mInfoLog))
+      mExecutable(new ProgramExecutable(factory, &mInfoLog, mLabel))
 {}
 
 ProgramState::~ProgramState()
@@ -884,10 +884,10 @@ void Program::makeNewExecutable(const Context *context)
     // appropriate event.
     mLinkingState->linkEvent = std::make_unique<LinkEventDone>(angle::Result::Stop);
 
-    InstallExecutable(
-        context,
-        std::make_shared<ProgramExecutable>(context->getImplementation(), &mState.mInfoLog),
-        &mState.mExecutable);
+    InstallExecutable(context,
+                      std::make_shared<ProgramExecutable>(context->getImplementation(),
+                                                          &mState.mInfoLog, mState.mLabel),
+                      &mState.mExecutable);
     onStateChange(angle::SubjectMessage::ProgramUnlinked);
 
     // If caching is disabled, consider it cached!

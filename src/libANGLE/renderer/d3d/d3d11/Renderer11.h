@@ -205,6 +205,7 @@ class Renderer11 : public RendererD3D
                                  gl::ShaderType type,
                                  const std::vector<D3DVarying> &streamOutVaryings,
                                  bool separatedOutputBuffers,
+                                 const std::string &label,
                                  ShaderExecutableD3D **outExecutable) override;
     angle::Result compileToExecutable(d3d::Context *context,
                                       gl::InfoLog &infoLog,
@@ -213,6 +214,7 @@ class Renderer11 : public RendererD3D
                                       const std::vector<D3DVarying> &streamOutVaryings,
                                       bool separatedOutputBuffers,
                                       const CompilerWorkaroundsD3D &workarounds,
+                                      const std::string &label,
                                       ShaderExecutableD3D **outExectuable) override;
     angle::Result ensureHLSLCompilerInitialized(d3d::Context *context) override;
 
