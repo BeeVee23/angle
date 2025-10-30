@@ -1592,7 +1592,10 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         {
             ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
                 RenderPassClosureReason::ImageReformatToTransferable));
-            ANGLE_TRY(drawRenderTarget->getImageForWrite().reinitAsTransferable(contextVk));
+            if (!drawRenderTarget->getImageForWrite().canTransfer())
+            {
+                ANGLE_TRY(drawRenderTarget->getImageForWrite().reinitAsTransferable(contextVk));
+            }
         }
 
         AdjustBlitAreas(readRenderTarget, &sourceArea, &destArea, &srcFramebufferDimensions,
