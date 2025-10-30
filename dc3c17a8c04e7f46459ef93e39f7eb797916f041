@@ -104,6 +104,24 @@
       "parentUuid": "5b26b7fd_bd9ef0d2",
       "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bfd2de_7cbcafe2",
+        "filename": "src/tests/gl_tests/BindGeneratesResourceTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-10-30T18:55:07Z",
+      "side": 1,
+      "message": "\u003e What was the failure?\n\nthe test was trying to set the offset and size of reserved buffer with `ID \u003d\u003d 0` which doesn\u0027t make sense logically or from point of view of intent, buffer ID 0 is a reserved buffer that has no size / allocation, so it makes no sense to set non-zero offset and size for it\n\n\u003e Unless that\u0027s expected to generate an error\n\nthe `glBindBuffer` spec explicitly disallows this behavior -\n```\nThere is no buffer object corresponding to the name zero, so client attempts\nto modify or query buffer object state for a target bound to zero generate an\nINVALID_OPERATION error.\n```\n\nbut the `glBindBufferRange` spec doesn\u0027t have such wording. I\u0027m inclined to say the test is relying on undefined behavior. I\u0027m fine extending behavior of `glBindBufferRange` to match the error condition of `glBindBuffer`",
+      "parentUuid": "0f53df4b_a1554385",
+      "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
