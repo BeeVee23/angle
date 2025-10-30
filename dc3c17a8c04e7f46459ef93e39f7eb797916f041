@@ -122,6 +122,24 @@
       "parentUuid": "0f53df4b_a1554385",
       "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee365dd0_87986f42",
+        "filename": "src/tests/gl_tests/BindGeneratesResourceTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-30T19:35:38Z",
+      "side": 1,
+      "message": "That validation error says that _after_ you successfully bind buffer 0, you can\u0027t modify it with another function. It\u0027s missing from glBindBufferBase/Range, you\u0027re right, but anyway it doesn\u0027t affect this call (or glBindBuffer) itself.\n\nI talked this over with Geoff. Binding buffer 0 is fine, including with random offset / size. The spec explicitly only asks to validate offset/size if buffer is not zero.\n\nSo what the test did is not invalid. There\u0027s no undefined behavior really, since no one is going to read these offset/sizes. We can\u0027t fail validation, but we have two options:\n\n* Set offset/size to our binding anyway, like the code used to do\n* Detect if we\u0027re binding buffer 0, and replace the input offset/size with 0\n\nEither is fine with me. BTW, you didn\u0027t actually say what the failure was. Crash? Assertion failure?",
+      "parentUuid": "77bfd2de_7cbcafe2",
+      "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
