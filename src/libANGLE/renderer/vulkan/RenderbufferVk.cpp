@@ -97,7 +97,8 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
     if (isDepthStencilFormat)
     {
         usage |= VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
-        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled &&
+            !renderer->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
         {
             usage |= kTransferImageFlags;
         }
@@ -409,14 +410,12 @@ void RenderbufferVk::onSubjectStateChange(angle::SubjectIndex index, angle::Subj
             message == angle::SubjectMessage::InitializationComplete ||
             message == angle::SubjectMessage::InternalMemoryAllocationChanged));
 
-    // Forward the notification to the parent class that the staging buffer changed.
-    if (message == angle::SubjectMessage::SubjectChanged)
-    {
-        onStateChange(angle::SubjectMessage::SubjectChanged);
-    }
-    else if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
+    if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
     {
         mImageViews.release(mRenderer, mImage->getResourceUse());
     }
+
+    // Forward the notification to the parent class that the staging buffer changed.
+    onStateChange(angle::SubjectMessage::SubjectChanged);
 }
 }  // namespace rx
