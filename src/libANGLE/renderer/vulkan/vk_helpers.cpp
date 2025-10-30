@@ -2090,6 +2090,12 @@ void RenderPassCommandBufferHelper::finalizeColorImageLayoutAndLoadStore(
     finalizeColorImageLoadStore(context, packedAttachmentIndex);
 
     mColorAttachments[packedAttachmentIndex].getImage()->resetRenderPassUsageFlags();
+
+    if (static_cast<RenderPassStoreOp>(mAttachmentOps[packedAttachmentIndex].storeOp) ==
+        RenderPassStoreOp::Store)
+    {
+        mColorAttachments[packedAttachmentIndex].getImage()->onRenderPassStore();
+    }
 }
 
 void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(Context *context)
@@ -2099,6 +2105,15 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilImageLayoutAndLoadStore(
 
     ASSERT(mDepthAttachment.getImage() == mStencilAttachment.getImage());
     mDepthAttachment.getImage()->resetRenderPassUsageFlags();
+
+    if (static_cast<RenderPassStoreOp>(mAttachmentOps[mDepthStencilAttachmentIndex].storeOp) ==
+            RenderPassStoreOp::Store ||
+        static_cast<RenderPassStoreOp>(
+            mAttachmentOps[mDepthStencilAttachmentIndex].stencilStoreOp) ==
+            RenderPassStoreOp::Store)
+    {
+        mDepthAttachment.getImage()->onRenderPassStore();
+    }
 }
 
 void RenderPassCommandBufferHelper::collectRefCountedEventsGarbage(
@@ -2202,6 +2217,11 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         ASSERT(mDepthResolveAttachment.getImage() == mStencilResolveAttachment.getImage());
         if (mDepthAttachment.getImage() != nullptr)
         {
+            if (mDepthAttachment.getImage()->isTileMemoryCompatible())
+            {
+                contextVk->getShareGroup()->addTileMemoryCompatibleImage(
+                    mDepthAttachment.getImage());
+            }
             finalizeDepthStencilImageLayoutAndLoadStore(contextVk);
         }
         if (mDepthResolveAttachment.getImage() != nullptr)
@@ -5451,6 +5471,7 @@ void ImageHelper::resetCachedProperties()
     mIsForeignImage              = false;
     mTileMemoryCompatible        = false;
     mUseTileMemory               = false;
+    mEverHasAnyRenderPassStore   = false;
     mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
     mCurrentShaderReadStageMask  = 0;
     mFirstAllocatedLevel         = gl::LevelIndex(0);
@@ -5774,10 +5795,15 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     VkSampleCountFlagBits sampleCountFlagBits =
         gl_vk::GetSamples(mSamples, context->getFeatures().limitSampleCountTo2.enabled);
 
+    mTileMemoryCompatible = false;
+    mUseTileMemory        = false;
+    // TODO: Figure out how to deal with DepthStencil format that has emulated channels.
     // For testing purpose, try to use tile memory for depth stencil attachment if available.
     if (renderer->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled &&
         angle::Format::Get(actualFormatID).hasDepthOrStencilBits() &&
-        initialAccess == ImageAccess::Undefined && imageCreateInfoPNext == nullptr)
+        initialAccess == ImageAccess::Undefined && imageCreateInfoPNext == nullptr &&
+        !HasEmulatedImageChannels(angle::Format::Get(mIntendedFormatID),
+                                  angle::Format::Get(mActualFormatID)))
     {
         mTileMemoryCompatible =
             IsTileMemoryCompatible(mImageType, mTilingMode, mUsage, mCreateFlags, mLevelCount,
@@ -5802,6 +5828,11 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
                 mUseTileMemory = true;
             }
         }
+    }
+
+    if (!mUseTileMemory)
+    {
+        mUsage |= kTransferImageFlags;
     }
 
     VkImageCreateInfo imageInfo     = {};
@@ -6016,6 +6047,8 @@ angle::Result ImageHelper::reinitAsTransferable(ContextVk *contextVk)
     // It no longer compatile for tile memory
     mTileMemoryCompatible = false;
     mUseTileMemory        = false;
+    contextVk->getPerfCounters().tileMemoryImages--;
+    contextVk->getPerfCounters().tileMemoryImagesFallingback++;
     ANGLE_VK_TRY(contextVk, mImage.init(contextVk->getDevice(), mVkImageCreateInfo));
 
     VkMemoryPropertyFlags memoryPropertyFlagsOut;
@@ -6051,8 +6084,28 @@ angle::Result ImageHelper::reinitAsTransferable(ContextVk *contextVk)
                                          &mMemoryTypeIndex, &mDeviceMemory, &mAllocationSize));
     }
 
+    const angle::Format &actualFormat = getActualFormat();
+    VkImageAspectFlags aspectFlags    = 0;
+    if (actualFormat.depthBits > 0 && IsAnySubresourceContentDefined(mContentDefined))
+    {
+        aspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
+    }
+    if (actualFormat.stencilBits > 0 && IsAnySubresourceContentDefined(mStencilContentDefined))
+    {
+        aspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
+    }
+
     // Copy data from the previous image.
-    ANGLE_TRY(utilsVk.copySimpleDepthStencilImageNoTransfer(contextVk, this, prevImage.get()));
+    ANGLE_TRY(utilsVk.copySimpleDepthStencilImageNoTransfer(contextVk, aspectFlags, this,
+                                                            prevImage.get()));
+
+    // For testing purpose, we clear the original memory so that if any view still using it, it will
+    // break
+    if (contextVk->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
+    {
+        ANGLE_TRY(prevImage->clearImageNoTransfer(contextVk));
+    }
+
     prevImage->releaseImage(renderer);
     prevImage.release();
 
@@ -6117,6 +6170,11 @@ void ImageHelper::releaseImage(Renderer *renderer)
 {
     if (mImage.valid())
     {
+        if (mUseTileMemory && mEverHasAnyRenderPassStore)
+        {
+            INFO() << "Image " << mImage.getHandle() << " use tile memory saved storeOp bandwidth";
+        }
+
         GarbageObjects garbageObjects;
         garbageObjects.reserve(2);
         garbageObjects.emplace_back(GarbageObject::Get(&mImage));
@@ -6158,6 +6216,10 @@ void ImageHelper::releaseImageFromShareContexts(Renderer *renderer,
 {
     finalizeImageLayoutInShareContexts(renderer, contextVk, imageSiblingSerial);
     contextVk->addToPendingImageGarbage(mUse, mAllocationSize);
+    if (mTileMemoryCompatible)
+    {
+        contextVk->getShareGroup()->removeTileMemoryCompatibleImage(this);
+    }
     releaseImage(renderer);
 }
 
@@ -6383,6 +6445,7 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
                                               nullptr, &mImage, &mMemoryTypeIndex, &mDeviceMemory,
                                               &mAllocationSize));
         }
+        context->getPerfCounters().tileMemoryImages++;
     }
 
     if (!mDeviceMemory.valid())
@@ -6669,6 +6732,11 @@ angle::Result ImageHelper::initReinterpretedLayerImageView(ContextVk *contextVk,
 void ImageHelper::destroy(Renderer *renderer)
 {
     VkDevice device = renderer->getDevice();
+
+    if (mImage.valid() && mUseTileMemory && mEverHasAnyRenderPassStore)
+    {
+        INFO() << "Image " << mImage.getHandle() << " use tile memory saved storeOp bandwidth";
+    }
 
     // mDeviceMemory and mVmaAllocation should not be valid at the same time.
     ASSERT(!mDeviceMemory.valid() || !mVmaAllocation.valid());
@@ -9825,6 +9893,19 @@ angle::Result ImageHelper::flushSingleSubresourceStagedUpdates(ContextVk *contex
     }
 
     return flushStagedUpdates(contextVk, levelGL, levelGL + 1, layer, layer + layerCount, {});
+}
+
+angle::Result ImageHelper::clearImageNoTransfer(ContextVk *contextVk)
+{
+    UtilsVk::ClearTextureParameters params = {};
+    params.aspectFlags                     = getAspectFlags();
+    params.level                           = vk::LevelIndex(0);
+    params.layer                           = 0;
+    params.clearArea                       = gl::Box(0, 0, 0, mExtents.width, mExtents.height, 1);
+    params.clearValue                      = {};
+    ANGLE_TRY(contextVk->getUtils().clearTexture(contextVk, this, params));
+
+    return angle::Result::Continue;
 }
 
 angle::Result ImageHelper::flushStagedClearUpdatesNoTransfer(ContextVk *contextVk,
