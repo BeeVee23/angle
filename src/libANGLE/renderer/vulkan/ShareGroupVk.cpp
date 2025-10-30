@@ -490,4 +490,55 @@ angle::Result ShareGroupVk::submitCommands(
                                         signalSemaphore, externalFence));
     return angle::Result::Continue;
 }
+
+void ShareGroupVk::addTileMemoryCompatibleImage(vk::ImageHelper *imagetoAdd)
+{
+    ASSERT(imagetoAdd->isTileMemoryCompatible());
+    ASSERT(imagetoAdd->isDepthOrStencil());
+    if (imagetoAdd->useTileMemory())
+    {
+        mTileMemoryImages.push_back(imagetoAdd);
+    }
+    else
+    {
+        mTileMemoryCompatibleImages.push_back(imagetoAdd);
+    }
+}
+
+void ShareGroupVk::removeTileMemoryCompatibleImage(const vk::ImageHelper *imageToRemove)
+{
+    ASSERT(imageToRemove->isTileMemoryCompatible());
+    ASSERT(imageToRemove->isDepthOrStencil());
+    if (imageToRemove->useTileMemory())
+    {
+        for (auto iter = mTileMemoryImages.begin(); iter != mTileMemoryImages.end();)
+        {
+            if (*iter == imageToRemove)
+            {
+                iter =
+                    mTileMemoryImages.erase(iter);  // erase returns an iterator to the next element
+            }
+            else
+            {
+                ++iter;
+            }
+        }
+    }
+    else
+    {
+        for (auto iter = mTileMemoryCompatibleImages.begin();
+             iter != mTileMemoryCompatibleImages.end();)
+        {
+            if (*iter == imageToRemove)
+            {
+                iter = mTileMemoryCompatibleImages.erase(
+                    iter);  // erase returns an iterator to the next element
+            }
+            else
+            {
+                ++iter;
+            }
+        }
+    }
+}
 }  // namespace rx
