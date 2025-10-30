@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01ffe12_7749c03a",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 101
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-30T16:08:32Z",
+      "side": 1,
+      "message": "Since some of these are fairly far from the `#if`, can you comment them with something like `// !defined(ANGLE_IR)`",
+      "revId": "35ad6ad873f602500378eb0e44eaf21b093f7180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653c5802_af843efd",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 101
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-30T16:08:32Z",
+      "side": 1,
+      "message": "Standalone fix?",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 725,
+        "endChar": 17
+      },
+      "revId": "35ad6ad873f602500378eb0e44eaf21b093f7180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd869d6_d0a1c719",
+        "filename": "src/compiler/translator/ir/doc/README.md",
+        "patchSetId": 101
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-10-30T16:08:32Z",
+      "side": 1,
+      "message": "nit `_`",
+      "range": {
+        "startLine": 98,
+        "startChar": 71,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "35ad6ad873f602500378eb0e44eaf21b093f7180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
