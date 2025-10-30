@@ -472,6 +472,50 @@ angle::Result ShareGroupVk::submitCommands(
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
     const QueueSerial &submitQueueSerial)
 {
+    // Check images that use tile memory. We have to reallocate VkImage if it has the valid data.
+    if (!mTileMemoryImages.empty())
+    {
+        size_t imagesKeepUsingTileMemory   = 0;
+        size_t imagesSwitchOutOfTileMemory = 0;
+        for (vk::ImageHelper *image : mTileMemoryImages)
+        {
+            if (image->isAnySubresourceContentDefined())
+            {
+                ANGLE_TRY(image->reinitAsTransferable(contextVk));
+                imagesSwitchOutOfTileMemory++;
+            }
+            else
+            {
+                imagesKeepUsingTileMemory++;
+            }
+        }
+        mTileMemoryImages.clear();
+        INFO() << " imagesKeepUsingTileMemory:" << imagesKeepUsingTileMemory
+               << " imagesSwitchOutOfTileMemory:" << imagesSwitchOutOfTileMemory;
+    }
+
+    // Check images that could use tile memory. If it does not any valid data, it could use tile
+    // memory.
+    if (!mTileMemoryCompatibleImages.empty())
+    {
+        std::ostringstream out;
+        out << "{";
+        size_t imagesCouldHaveUsingTileMemory = 0;
+        for (vk::ImageHelper *image : mTileMemoryCompatibleImages)
+        {
+            ASSERT(!image->useTileMemory());
+            if (!image->isAnySubresourceContentDefined())
+            {
+                out << image << " ,";
+                imagesCouldHaveUsingTileMemory++;
+            }
+        }
+        out << "}";
+        INFO() << imagesCouldHaveUsingTileMemory
+               << " images does not have valid data, could have used tile memory:" << out.str();
+        mTileMemoryCompatibleImages.clear();
+    }
+
     vk::DeviceScoped<vk::CommandBatch> scopedBatch(mRenderer->getDevice());
     vk::CommandBatch &batch = scopedBatch.get();
 
