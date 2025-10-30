@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3c8f83_806a6a20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-30T11:37:01Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com @syoussefi@chromium.org\n\nIn the **patchset 10** I have updated `Timer:resumeCpuTime()` method. It is now trying to preserve time consumed by other threads, by capping the paused time by time spend busy waiting in the test thread (assuming that busy waiting consumed 100% CPU time).\n\n**Sample results:**\n```\n--use-gl\u003d             patchset 9                    patchset 10\n            cpu time  frame wall time    cpu time  frame wall time\nangle          2.207            1.960       2.529            1.963\nnative         1.683            1.498       1.889            1.516\n\n```\n\nThis change increased `cpu_time` by the difference from time spend busy waiting on a test thread and actual paused CPU time.\n\nI think this should give more accurate data. What do you think?",
+      "revId": "79c12d8c5ef5efbb455c241bbf05204fa61d4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
