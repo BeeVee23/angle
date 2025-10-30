@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac1cbb2_16c68aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-10-30T16:52:56Z",
+      "side": 1,
+      "message": "The new test is failing, or crashing with assertion failures, on the OpenGL ES and Vulkan backends. Are you able to see the logs from the failed runs to be able to fix the issues exposed by this patch and the test, even if you don\u0027t have these machine configurations to test on locally?",
+      "revId": "5d6e0574834db215711d93b7699d02fd60143187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
