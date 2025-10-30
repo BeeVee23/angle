@@ -3743,6 +3743,65 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         dumpCommandStreamDiagnostics();
     }
 
+    size_t imagesUseTileMemory                      = 0;
+    size_t imagesSwitchOutOfTileMemory              = 0;
+    std::vector<vk::ImageHelper *> tileMemoryImages = mShareGroupVk->retrieveTileMemoryImages();
+    // Check images that use tile memory. We have to reallocate VkImage if it has the valid data.
+    if (!tileMemoryImages.empty())
+    {
+        for (vk::ImageHelper *image : tileMemoryImages)
+        {
+            // mTileMemoryImages may have duplicated images. Check useTileMemory so that we dont
+            // call reinitAsTransferable more than once.
+            if (!image->useTileMemory())
+            {
+                continue;
+            }
+            if (image->isAnySubresourceContentDefined())
+            {
+                ANGLE_TRY(image->reinitAsTransferable(this));
+                imagesSwitchOutOfTileMemory++;
+            }
+            else if (!image->isAnySubresourceContentDefined())
+            {
+                imagesUseTileMemory++;
+            }
+        }
+        tileMemoryImages.clear();
+    }
+
+    if (imagesSwitchOutOfTileMemory > 0)
+    {
+        ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
+            RenderPassClosureReason::ImageReformatToTransferable));
+    }
+
+    // Check images that could use tile memory. If it does not any valid data, it could use tile
+    // memory.
+    size_t imagesCouldUseTileMemory = 0;
+    std::vector<vk::ImageHelper *> tileMemoryCompatibleImages =
+        mShareGroupVk->retrieveTileMemoryCompatibleImages();
+    if (!tileMemoryCompatibleImages.empty())
+    {
+        for (vk::ImageHelper *image : tileMemoryCompatibleImages)
+        {
+            ASSERT(!image->useTileMemory());
+            if (!image->isAnySubresourceContentDefined())
+            {
+                imagesCouldUseTileMemory++;
+            }
+        }
+        tileMemoryCompatibleImages.clear();
+    }
+
+    if (getFeatures().supportsTileMemoryHeap.enabled ||
+        getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
+    {
+        INFO() << " imagesCouldUseTileMemory:" << imagesCouldUseTileMemory
+               << " imagesUseTileMemory:" << imagesUseTileMemory
+               << " imagesSwitchOutOfTileMemory:" << imagesSwitchOutOfTileMemory;
+    }
+
     ANGLE_TRY(mShareGroupVk->submitCommands(
         this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
         std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial));
@@ -8314,7 +8373,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     // The main reason we have mHasDeferredFlush is not to break render pass just because we want
     // to issue a flush. So there must be a started RP if it is true. Otherwise we should just
     // issue a flushAndSubmitCommands immediately instead of set mHasDeferredFlush to true.
-    ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
+    // ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 

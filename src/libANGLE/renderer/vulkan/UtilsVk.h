@@ -304,6 +304,7 @@ class UtilsVk : angle::NonCopyable
                                                    const BlitResolveParameters &params);
 
     angle::Result copySimpleDepthStencilImageNoTransfer(ContextVk *contextVk,
+                                                        const VkImageAspectFlags aspectFlags,
                                                         vk::ImageHelper *dstImage,
                                                         vk::ImageHelper *srcImage);
 

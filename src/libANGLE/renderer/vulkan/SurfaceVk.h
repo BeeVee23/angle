@@ -119,12 +119,15 @@ class OffscreenSurfaceVk : public SurfaceVk
     };
 
     virtual angle::Result initializeImpl(DisplayVk *displayVk);
+    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
     AttachmentImage mColorAttachment;
     AttachmentImage mDepthStencilAttachment;
 
     // EGL_KHR_lock_surface3
     vk::BufferHelper mLockBufferHelper;
+
+    vk::Renderer *mRenderer;
 };
 
 // Data structures used in WindowSurfaceVk
@@ -279,6 +282,7 @@ class WindowSurfaceVk : public SurfaceVk
 
     egl::Error initialize(const egl::Display *display) override;
 
+    egl::Error makeCurrent(const gl::Context *context) override;
     egl::Error unMakeCurrent(const gl::Context *context) override;
 
     angle::Result getAttachmentRenderTarget(const gl::Context *context,
