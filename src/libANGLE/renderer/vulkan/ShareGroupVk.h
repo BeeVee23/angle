@@ -151,6 +151,9 @@ class ShareGroupVk : public ShareGroupImpl
                                  std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
                                  const QueueSerial &submitQueueSerial);
 
+    void addTileMemoryCompatibleImage(vk::ImageHelper *image);
+    void removeTileMemoryCompatibleImage(const vk::ImageHelper *image);
+
   private:
     angle::Result updateContextsPriority(ContextVk *contextVk, egl::ContextPriority newPriority);
 
@@ -213,6 +216,11 @@ class ShareGroupVk : public ShareGroupImpl
 
     // Holds RefCountedEvent that are free and ready to reuse
     vk::RefCountedEventsGarbageRecycler mRefCountedEventsGarbageRecycler;
+
+    // Tracks tile memory compatible images.
+    std::vector<vk::ImageHelper *> mTileMemoryCompatibleImages;
+    // Tracks images use tile memory.
+    std::vector<vk::ImageHelper *> mTileMemoryImages;
 };
 }  // namespace rx
 
