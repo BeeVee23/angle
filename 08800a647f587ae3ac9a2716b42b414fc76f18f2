@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54eddf1f_6e0e1101",
+        "filename": "src/tests/restricted_traces/retrace_restricted_traces.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-30T19:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6862dbe_c18065a0",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 57
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ecaef1f_a43d5fb2",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "The \u0027Switch back to main context\u0027 MakeCurrent call is only there out of an abundance of caution.  It\u0027s actually not necessary as the first command in the  `SetupReplayContextN()` functions is always an `eglMakeCurrent()` call to context N.",
       "parentUuid": "1ecaef1f_a43d5fb2",
+      "range": {
+        "startLine": 790,
+        "startChar": 54,
+        "endLine": 790,
+        "endChar": 69
+      },
+      "revId": "08800a647f587ae3ac9a2716b42b414fc76f18f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf1d580_de3fccb2",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-30T19:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0b7c57_bb236bf1",
       "range": {
         "startLine": 790,
         "startChar": 54,
