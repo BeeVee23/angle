@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71cd058_72a89fcf",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 101
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-30T18:27:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01ffe12_7749c03a",
+      "revId": "35ad6ad873f602500378eb0e44eaf21b093f7180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653c5802_af843efd",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fecbbb9_ee6cffcf",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 101
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-30T18:27:10Z",
+      "side": 1,
+      "message": "This is only possible with the IR. Previously, a field of a nameless interface block instance is a `TVariable` on itself, so this op is never used to get to that field. After the IR, the instance variable is an actual variable (with an empty name) and the field is selected by this op.\n\nBecause I have to remove the variable name in the decl to keep everything working (it\u0027s an interface block), I also have to remove the variable name when the field is selected (and avoid the `.`).",
+      "parentUuid": "653c5802_af843efd",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 725,
+        "endChar": 17
+      },
+      "revId": "35ad6ad873f602500378eb0e44eaf21b093f7180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd869d6_d0a1c719",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-10-30T16:08:32Z",
       "side": 1,
       "message": "nit `_`",
+      "range": {
+        "startLine": 98,
+        "startChar": 71,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "35ad6ad873f602500378eb0e44eaf21b093f7180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446cb360_6a983096",
+        "filename": "src/compiler/translator/ir/doc/README.md",
+        "patchSetId": 101
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-30T18:27:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd869d6_d0a1c719",
       "range": {
         "startLine": 98,
         "startChar": 71,
