@@ -2202,6 +2202,11 @@ angle::Result RenderPassCommandBufferHelper::endRenderPass(ContextVk *contextVk)
         ASSERT(mDepthResolveAttachment.getImage() == mStencilResolveAttachment.getImage());
         if (mDepthAttachment.getImage() != nullptr)
         {
+            if (mDepthAttachment.getImage()->isTileMemoryCompatible())
+            {
+                contextVk->getShareGroup()->addTileMemoryCompatibleImage(
+                    mDepthAttachment.getImage());
+            }
             finalizeDepthStencilImageLayoutAndLoadStore(contextVk);
         }
         if (mDepthResolveAttachment.getImage() != nullptr)
@@ -6053,6 +6058,14 @@ angle::Result ImageHelper::reinitAsTransferable(ContextVk *contextVk)
 
     // Copy data from the previous image.
     ANGLE_TRY(utilsVk.copySimpleDepthStencilImageNoTransfer(contextVk, this, prevImage.get()));
+
+    // For testing purpose, we clea the original memory so that if any view still using it, it will
+    // break
+    if (contextVk->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
+    {
+        ANGLE_TRY(clearImageNoTransfer(contextVk));
+    }
+
     prevImage->releaseImage(renderer);
     prevImage.release();
 
@@ -9825,6 +9838,19 @@ angle::Result ImageHelper::flushSingleSubresourceStagedUpdates(ContextVk *contex
     }
 
     return flushStagedUpdates(contextVk, levelGL, levelGL + 1, layer, layer + layerCount, {});
+}
+
+angle::Result ImageHelper::clearImageNoTransfer(ContextVk *contextVk)
+{
+    UtilsVk::ClearTextureParameters params = {};
+    params.aspectFlags                     = getAspectFlags();
+    params.level                           = vk::LevelIndex(0);
+    params.layer                           = 0;
+    params.clearArea                       = gl::Box(0, 0, 0, mExtents.width, mExtents.height, 1);
+    params.clearValue                      = {};
+    ANGLE_TRY(contextVk->getUtils().clearTexture(contextVk, this, params));
+
+    return angle::Result::Continue;
 }
 
 angle::Result ImageHelper::flushStagedClearUpdatesNoTransfer(ContextVk *contextVk,

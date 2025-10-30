@@ -3119,6 +3119,7 @@ class ImageHelper final : public Resource, public angle::Subject
     angle::Result flushStagedClearUpdatesNoTransfer(ContextVk *contextVk,
                                                     gl::LevelIndex levelGLStart,
                                                     gl::LevelIndex levelGLLimit);
+    angle::Result clearImageNoTransfer(ContextVk *contextVk);
 
     // Flushes staged updates to a range of levels and layers from start to end. The updates do not
     // include ClearEmulatedChannelsOnly, which are processed in a separate function.
