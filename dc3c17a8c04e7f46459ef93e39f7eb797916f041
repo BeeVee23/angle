@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad959dd_eaa11f56",
+        "filename": "src/libANGLE/State.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-30T19:47:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09958bc2_2dd8207a",
+      "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "855c8dd8_2b93d992",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "\u003e you didn\u0027t actually say what the failure was. Crash? Assertion failure?\n\nthe assert i added was being triggered -\n```\n[ RUN      ] BindGeneratesResourceTest.Buffers/ES3_Vulkan\n..\\..\\src\\tests\\test_utils\\ANGLETest.cpp(73): error: State.cpp:226 (gl::UpdateIndexedBufferBinding): \t! Assert failed in gl::UpdateIndexedBufferBinding (..\\..\\src\\libANGLE\\State.cpp:226): buffer !\u003d nullptr || !isBindingDirty\nStack trace:\n  00007FFB13FFC44F: gl::LogMessage::~LogMessage\n  00007FFB13BA7C09: gl::UpdateIndexedBufferBinding\n  00007FFB13BB7024: gl::State::setIndexedBufferBinding\n  00007FFB13AA698C: gl::Context::bindBufferRange\n  00007FFB1343C6A3: GL_BindBufferRange\n  00007FF7D207E7B1: angle::BindGeneratesResourceTest_Buffers_Test::TestBody\n  00007FF7D3D96165: testing::Test::Run\n  00007FF7D3D97200: testing::TestInfo::Run\n  00007FF7D3D98217: testing::TestSuite::Run\n  00007FF7D3DA70E7: testing::internal::UnitTestImpl::RunAllTests\n... Google Test internal frames ...\n\nFATAL: State.cpp:226 (gl::UpdateIndexedBufferBinding): \t! Assert failed in gl::UpdateIndexedBufferBinding (..\\..\\src\\libANGLE\\State.cpp:226): buffer !\u003d nullptr || !isBindingDirty\n\n```\n\n`UpdateIndexedBufferBinding` was trying to update the offset and size of the reserved buffer object with id \u003d\u003d 0, so the assert condition was being violated with `buffer \u003d\u003d nullptr` but `isBindingDirty \u003d\u003d true`\n\n\u003e Set offset/size to our binding anyway, like the code used to do\n\ni can do that by just removing the new assert i added since we will now allow offset / size to be updated when `buffer \u003d\u003d nullptr`",
       "parentUuid": "ee365dd0_87986f42",
+      "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e0ca75_0f6b2a03",
+        "filename": "src/tests/gl_tests/BindGeneratesResourceTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-30T19:47:08Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "dfabf5d0_3fa95246",
       "revId": "dc3c17a8c04e7f46459ef93e39f7eb797916f041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
