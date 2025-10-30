@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb04800_6e889197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-10-30T15:44:19Z",
+      "side": 1,
+      "message": "New times in https://ci.chromium.org/ui/p/angle/builders/try/win-test/30849/overview\nTotal shard runtime (137m 57s) + overhead(2m 10s): 140m 7s\n\nLooks comparable to its base revision:\nhttps://ci.chromium.org/ui/p/angle/builders/ci/win-test/9262/overview\nTotal shard runtime (131m 47s) + overhead(8m 51s): 140m 37s\n\nIt looks like ~2000 (WebGPU?) tests were added compared to my previous review where it took just 122m 18s.\n\nOnce the failures are skipped, I think this is good to go.\n\nA bit concerned with test names like:\nClearTextureEXTTestES31Unrenderable.Clear3D/ES3_1_OpenGL__0x1906_GL_ALPHA_GL_UNSIGNED_BYTE\nLooks like we\u0027re missing internal format mapping for 0x1906.\n\nAlso\nClearTextureEXTTestES31Unrenderable.Clear2D/ES3_1_OpenGL__0x1909_GL_LUMINANCE_GL_UNSIGNED_BYTE\nClearTextureEXTTestES31Unrenderable.Clear2DArray/ES3_1_D3D11__0x190A_GL_LUMINANCE_ALPHA_GL_UNSIGNED_BYTE",
+      "revId": "9d6ffe08208b2e3592ed1bc007e67b4037e6bd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
