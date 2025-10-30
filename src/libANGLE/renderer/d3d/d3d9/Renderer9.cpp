@@ -2693,6 +2693,7 @@ angle::Result Renderer9::loadExecutable(d3d::Context *context,
                                         gl::ShaderType type,
                                         const std::vector<D3DVarying> &streamOutVaryings,
                                         bool separatedOutputBuffers,
+                                        const std::string &label,
                                         ShaderExecutableD3D **outExecutable)
 {
     // Transform feedback is not supported in ES2 or D3D9
@@ -2728,6 +2729,7 @@ angle::Result Renderer9::compileToExecutable(d3d::Context *context,
                                              const std::vector<D3DVarying> &streamOutVaryings,
                                              bool separatedOutputBuffers,
                                              const CompilerWorkaroundsD3D &workarounds,
+                                             const std::string &label,
                                              ShaderExecutableD3D **outExectuable)
 {
     // Transform feedback is not supported in ES2 or D3D9
@@ -2797,7 +2799,7 @@ angle::Result Renderer9::compileToExecutable(d3d::Context *context,
 
     error = loadExecutable(context, reinterpret_cast<const uint8_t *>(binary->GetBufferPointer()),
                            binary->GetBufferSize(), type, streamOutVaryings, separatedOutputBuffers,
-                           outExectuable);
+                           "", outExectuable);
 
     SafeRelease(binary);
     ANGLE_TRY(error);

@@ -3061,14 +3061,18 @@ angle::Result Renderer11::loadExecutable(d3d::Context *context,
                                          gl::ShaderType type,
                                          const std::vector<D3DVarying> &streamOutVaryings,
                                          bool separatedOutputBuffers,
+                                         const std::string &label,
                                          ShaderExecutableD3D **outExecutable)
 {
+
     ShaderData shaderData(function, length);
 
     switch (type)
     {
         case gl::ShaderType::Vertex:
         {
+            ANGLE_TRACE_EVENT1("gpu.angle", "Renderer11::loadVertexExecutable", "label",
+                                      label);
             d3d11::VertexShader vertexShader;
             d3d11::GeometryShader streamOutShader;
             ANGLE_TRY(allocateResource(context, shaderData, &vertexShader));
@@ -3100,6 +3104,8 @@ angle::Result Renderer11::loadExecutable(d3d::Context *context,
         break;
         case gl::ShaderType::Fragment:
         {
+            ANGLE_TRACE_EVENT1("gpu.angle", "Renderer11::loadFragmentExecutable", "label",
+                                      label);
             d3d11::PixelShader pixelShader;
             ANGLE_TRY(allocateResource(context, shaderData, &pixelShader));
             *outExecutable = new ShaderExecutable11(function, length, std::move(pixelShader));
@@ -3107,6 +3113,8 @@ angle::Result Renderer11::loadExecutable(d3d::Context *context,
         break;
         case gl::ShaderType::Geometry:
         {
+            ANGLE_TRACE_EVENT1("gpu.angle", "Renderer11::loadGeometryExecutable", "label",
+                                      label);
             d3d11::GeometryShader geometryShader;
             ANGLE_TRY(allocateResource(context, shaderData, &geometryShader));
             *outExecutable = new ShaderExecutable11(function, length, std::move(geometryShader));
@@ -3114,6 +3122,8 @@ angle::Result Renderer11::loadExecutable(d3d::Context *context,
         break;
         case gl::ShaderType::Compute:
         {
+            ANGLE_TRACE_EVENT1("gpu.angle", "Renderer11::loadComputeExecutable", "label",
+                                      label);
             d3d11::ComputeShader computeShader;
             ANGLE_TRY(allocateResource(context, shaderData, &computeShader));
             *outExecutable = new ShaderExecutable11(function, length, std::move(computeShader));
@@ -3133,6 +3143,7 @@ angle::Result Renderer11::compileToExecutable(d3d::Context *context,
                                               const std::vector<D3DVarying> &streamOutVaryings,
                                               bool separatedOutputBuffers,
                                               const CompilerWorkaroundsD3D &workarounds,
+                                              const std::string &label,
                                               ShaderExecutableD3D **outExectuable)
 {
     std::stringstream profileStream;
@@ -3206,7 +3217,7 @@ angle::Result Renderer11::compileToExecutable(d3d::Context *context,
 
     angle::Result error = loadExecutable(
         context, static_cast<const uint8_t *>(binary->GetBufferPointer()), binary->GetBufferSize(),
-        type, streamOutVaryings, separatedOutputBuffers, outExectuable);
+        type, streamOutVaryings, separatedOutputBuffers, label, outExectuable);
 
     if (error == angle::Result::Stop)
     {
