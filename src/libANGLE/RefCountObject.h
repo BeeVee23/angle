@@ -261,7 +261,7 @@ class OffsetBindingPointer : public BindingPointer<ObjectType>
     void set(const ContextType *context, ObjectType *newObject, GLintptr offset, GLsizeiptr size)
     {
         set(context, newObject);
-        updateOffsetAndSize(newObject, offset, size);
+        assignOffsetAndSize(offset, size);
     }
 
     GLintptr getOffset() const { return mOffset; }
@@ -280,24 +280,16 @@ class OffsetBindingPointer : public BindingPointer<ObjectType>
     void assign(ObjectType *newObject, GLintptr offset, GLsizeiptr size)
     {
         assign(newObject);
-        updateOffsetAndSize(newObject, offset, size);
+        assignOffsetAndSize(offset, size);
+    }
+
+    void assignOffsetAndSize(GLintptr offset, GLsizeiptr size)
+    {
+        mOffset = offset;
+        mSize   = size;
     }
 
   private:
-    ANGLE_INLINE void updateOffsetAndSize(ObjectType *newObject, GLintptr offset, GLsizeiptr size)
-    {
-        if (newObject)
-        {
-            mOffset = offset;
-            mSize   = size;
-        }
-        else
-        {
-            mOffset = 0;
-            mSize   = 0;
-        }
-    }
-
     // Delete the unparameterized functions. This forces an explicit offset and size.
     using BindingPointer<ObjectType>::set;
     using BindingPointer<ObjectType>::assign;
