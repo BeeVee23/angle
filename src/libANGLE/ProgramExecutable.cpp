@@ -749,13 +749,16 @@ ProgramOutput::ProgramOutput(const sh::ShaderVariable &var)
 }
 
 // ProgramExecutable implementation.
-ProgramExecutable::ProgramExecutable(rx::GLImplFactory *factory, InfoLog *infoLog)
+ProgramExecutable::ProgramExecutable(rx::GLImplFactory *factory,
+                                     InfoLog *infoLog,
+                                     const std::string &programLabel)
     : mImplementation(factory->createProgramExecutable(this)),
       mInfoLog(infoLog),
       mCachedBaseVertex(0),
       mCachedBaseInstance(0),
       mIsPPO(false),
-      mBinaryRetrieveableHint(false)
+      mBinaryRetrieveableHint(false),
+      mProgramLabel(programLabel)
 {
     memset(&mPod, 0, sizeof(mPod));
     reset();

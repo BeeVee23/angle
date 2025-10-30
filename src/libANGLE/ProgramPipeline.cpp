@@ -50,7 +50,8 @@ SharedProgramExecutable ProgramPipelineState::makeNewExecutable(
     rx::GLImplFactory *factory,
     ShaderMap<SharedProgramExecutable> &&ppoProgramExecutables)
 {
-    SharedProgramExecutable newExecutable = std::make_shared<ProgramExecutable>(factory, &mInfoLog);
+    SharedProgramExecutable newExecutable =
+        std::make_shared<ProgramExecutable>(factory, &mInfoLog, getLabel());
     newExecutable->mIsPPO                 = true;
     newExecutable->mPPOProgramExecutables = std::move(ppoProgramExecutables);
     return newExecutable;

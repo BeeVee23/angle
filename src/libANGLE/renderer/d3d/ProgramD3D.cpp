@@ -547,7 +547,8 @@ class ProgramD3D::LoadTaskD3D final : public LinkLoadTaskD3D
         ASSERT(postLinkSubTasksOut && postLinkSubTasksOut->empty());
 
         gl::BinaryInputStream stream(mStreamData.data(), mStreamData.size());
-        mResult = mExecutable->loadBinaryShaderExecutables(this, mProgram->mRenderer, &stream);
+        mResult = mExecutable->loadBinaryShaderExecutables(this, mProgram->mRenderer, &stream,
+                                                           mProgram->getState().getLabel());
 
         return;
     }
