@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baddccca_2999bb21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-30T21:00:54Z",
+      "side": 1,
+      "message": "This test throws a validation error, but passes on PowerVR and Qualcomm.\n\nI wanted to get it up and potentially land quickly because it avoids a crash (see bug).  Probably can\u0027t land until I add the new test to expectations.\n```\nERR: vk_renderer.cpp:894 (DebugUtilsMessenger): [ VUID-VkImageViewCreateInfo-pNext-02662 ] vkCreateImageView(): pCreateInfo-\u003epNext\u003cVkImageViewUsageCreateInfo\u003e.usage (VK_IMAGE_USAGE_SAMPLED_BIT|VK_IMAGE_USAGE_STORAGE_BIT) must not include any bits that were not set in VkImageCreateInfo::usage (VK_IMAGE_USAGE_TRANSFER_SRC_BIT|VK_IMAGE_USAGE_TRANSFER_DST_BIT|VK_IMAGE_USAGE_SAMPLED_BIT|VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT|VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT) of the image.\nThe Vulkan spec states: If the pNext chain includes a VkImageViewUsageCreateInfo structure, and image was not created with a VkImageStencilUsageCreateInfo structure included in the pNext chain of VkImageCreateInfo, its usage member must not include any bits that were not set in the usage member of the VkImageCreateInfo structure used to create image (https://docs.vulkan.org/spec/latest/chapters/resources.html#VUID-VkImageViewCreateInfo-pNext-02662)\n                            Object: 0x3c000000003c (type \u003d Image(10))\n```",
+      "revId": "666b4dd449693c9c7f2ddcccb03d443549917b8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
