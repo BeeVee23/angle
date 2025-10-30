@@ -39,6 +39,12 @@ class ValidateOutputsTraverser : public TIntermTraverser
     void visitSymbol(TIntermSymbol *) override;
 
   private:
+    typedef std::vector<TIntermSymbol *> OutputVector;
+    void validateLocations(TIntermSymbol *symbol,
+                           OutputVector *validOutputs,
+                           OutputVector *validSecondaryOutputs,
+                           TDiagnostics *diagnostics) const;
+
     int mMaxDrawBuffers;
     int mMaxDualSourceDrawBuffers;
     bool mEnablesBlendFuncExtended;
@@ -47,7 +53,6 @@ class ValidateOutputsTraverser : public TIntermTraverser
     bool mIsWebGL;
     bool mUsesFragDepth;
 
-    typedef std::vector<TIntermSymbol *> OutputVector;
     OutputVector mOutputs;
     OutputVector mUnspecifiedLocationOutputs;
     OutputVector mYuvOutputs;
@@ -110,74 +115,90 @@ void ValidateOutputsTraverser::visitSymbol(TIntermSymbol *symbol)
     }
 }
 
+void ValidateOutputsTraverser::validateLocations(TIntermSymbol *symbol,
+                                                 OutputVector *validOutputs,
+                                                 OutputVector *validSecondaryOutputs,
+                                                 TDiagnostics *diagnostics) const
+{
+    const TType &type = symbol->getType();
+    ASSERT(!type.isArrayOfArrays());  // Disallowed in GLSL ES 3.10 section 4.3.6.
+    const size_t elementCount =
+        static_cast<size_t>(type.isArray() ? type.getOutermostArraySize() : 1u);
+    const int locationQualifier = type.getLayoutQualifier().location;
+    // If only a single output is specified, its location is implicitly 0
+    const size_t location = static_cast<size_t>(locationQualifier < 0 ? 0 : locationQualifier);
+
+    OutputVector *validOutputsToUse = validOutputs;
+    OutputVector *otherOutputsToUse = validSecondaryOutputs;
+    // The default index is 0, so we only assign the output to secondary outputs in case the
+    // index is explicitly set to 1.
+    if (type.getLayoutQualifier().index == 1)
+    {
+        validOutputsToUse = validSecondaryOutputs;
+        otherOutputsToUse = validOutputs;
+    }
+
+    if (location + elementCount <= validOutputsToUse->size())
+    {
+        for (size_t elementIndex = 0; elementIndex < elementCount; elementIndex++)
+        {
+            const size_t offsetLocation = location + elementIndex;
+            if ((*validOutputsToUse)[offsetLocation])
+            {
+                std::stringstream strstr = sh::InitializeStream<std::stringstream>();
+                strstr << "conflicting output locations with previously defined output '"
+                       << (*validOutputsToUse)[offsetLocation]->getName() << "'";
+                error(*symbol, strstr.str().c_str(), diagnostics);
+            }
+            else
+            {
+                (*validOutputsToUse)[offsetLocation] = symbol;
+                if (offsetLocation < otherOutputsToUse->size())
+                {
+                    TIntermSymbol *otherSymbol = (*otherOutputsToUse)[offsetLocation];
+                    if (otherSymbol &&
+                        otherSymbol->getType().getBasicType() != symbol->getType().getBasicType())
+                    {
+                        std::stringstream strstr = sh::InitializeStream<std::stringstream>();
+                        strstr << "conflicting output types with previously defined output "
+                               << "'" << (*otherOutputsToUse)[offsetLocation]->getName() << "'"
+                               << " for location " << offsetLocation;
+                        error(*symbol, strstr.str().c_str(), diagnostics);
+                    }
+                }
+            }
+        }
+    }
+    else
+    {
+        if (elementCount > 0)
+        {
+            std::stringstream strstr = sh::InitializeStream<std::stringstream>();
+            strstr << (elementCount > 1 ? "output array locations would exceed "
+                                        : "output location must be < ")
+                   << "MAX_" << (mUsesIndex1 ? "DUAL_SOURCE_" : "") << "DRAW_BUFFERS";
+            error(*symbol, strstr.str().c_str(), diagnostics);
+        }
+    }
+}
+
 void ValidateOutputsTraverser::validate(TDiagnostics *diagnostics) const
 {
     ASSERT(diagnostics);
     OutputVector validOutputs(mUsesIndex1 ? mMaxDualSourceDrawBuffers : mMaxDrawBuffers, nullptr);
     OutputVector validSecondaryOutputs(mMaxDualSourceDrawBuffers, nullptr);
 
-    for (const auto &symbol : mOutputs)
+    for (TIntermSymbol *symbol : mOutputs)
     {
-        const TType &type = symbol->getType();
-        ASSERT(!type.isArrayOfArrays());  // Disallowed in GLSL ES 3.10 section 4.3.6.
-        const size_t elementCount =
-            static_cast<size_t>(type.isArray() ? type.getOutermostArraySize() : 1u);
-        const size_t location = static_cast<size_t>(type.getLayoutQualifier().location);
-
-        ASSERT(type.getLayoutQualifier().location != -1);
-
-        OutputVector *validOutputsToUse = &validOutputs;
-        OutputVector *otherOutputsToUse = &validSecondaryOutputs;
-        // The default index is 0, so we only assign the output to secondary outputs in case the
-        // index is explicitly set to 1.
-        if (type.getLayoutQualifier().index == 1)
-        {
-            validOutputsToUse = &validSecondaryOutputs;
-            otherOutputsToUse = &validOutputs;
-        }
-
-        if (location + elementCount <= validOutputsToUse->size())
-        {
-            for (size_t elementIndex = 0; elementIndex < elementCount; elementIndex++)
-            {
-                const size_t offsetLocation = location + elementIndex;
-                if ((*validOutputsToUse)[offsetLocation])
-                {
-                    std::stringstream strstr = sh::InitializeStream<std::stringstream>();
-                    strstr << "conflicting output locations with previously defined output '"
-                           << (*validOutputsToUse)[offsetLocation]->getName() << "'";
-                    error(*symbol, strstr.str().c_str(), diagnostics);
-                }
-                else
-                {
-                    (*validOutputsToUse)[offsetLocation] = symbol;
-                    if (offsetLocation < otherOutputsToUse->size())
-                    {
-                        TIntermSymbol *otherSymbol = (*otherOutputsToUse)[offsetLocation];
-                        if (otherSymbol && otherSymbol->getType().getBasicType() !=
-                                               symbol->getType().getBasicType())
-                        {
-                            std::stringstream strstr = sh::InitializeStream<std::stringstream>();
-                            strstr << "conflicting output types with previously defined output "
-                                   << "'" << (*otherOutputsToUse)[offsetLocation]->getName() << "'"
-                                   << " for location " << offsetLocation;
-                            error(*symbol, strstr.str().c_str(), diagnostics);
-                        }
-                    }
-                }
-            }
-        }
-        else
-        {
-            if (elementCount > 0)
-            {
-                std::stringstream strstr = sh::InitializeStream<std::stringstream>();
-                strstr << (elementCount > 1 ? "output array locations would exceed "
-                                            : "output location must be < ")
-                       << "MAX_" << (mUsesIndex1 ? "DUAL_SOURCE_" : "") << "DRAW_BUFFERS";
-                error(*symbol, strstr.str().c_str(), diagnostics);
-            }
-        }
+        validateLocations(symbol, &validOutputs, &validSecondaryOutputs, diagnostics);
+    }
+    for (TIntermSymbol *symbol : mYuvOutputs)
+    {
+        validateLocations(symbol, &validOutputs, &validSecondaryOutputs, diagnostics);
+    }
+    for (TIntermSymbol *symbol : mUnspecifiedLocationOutputs)
+    {
+        validateLocations(symbol, &validOutputs, &validSecondaryOutputs, diagnostics);
     }
 
     if ((!mOutputs.empty() && !mUnspecifiedLocationOutputs.empty()) ||
