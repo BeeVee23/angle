@@ -157,6 +157,8 @@ struct PerfMonitorTriplet
     FN(shaderResourcesDescriptorSetCacheMisses)    \
     FN(shaderResourcesDescriptorSetCacheTotalSize) \
     FN(deviceMemoryImageAllocationFallbacks)       \
+    FN(tileMemoryImages)                           \
+    FN(tileMemoryImagesFallingback)                \
     FN(mutableTexturesUploaded)                    \
     FN(fullImageClears)                            \
     FN(buffersGhosted)                             \

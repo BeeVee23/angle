@@ -2878,6 +2878,7 @@ class ImageHelper final : public Resource, public angle::Subject
     bool isTileMemoryCompatible() const { return mTileMemoryCompatible; }
     bool useTileMemory() const { return mUseTileMemory; }
     bool isAnySubresourceContentDefined() const;
+    void onRenderPassStore() { mEverHasAnyRenderPassStore = true; }
 
   private:
     ANGLE_ENABLE_STRUCT_PADDING_WARNINGS
@@ -3119,6 +3120,7 @@ class ImageHelper final : public Resource, public angle::Subject
     angle::Result flushStagedClearUpdatesNoTransfer(ContextVk *contextVk,
                                                     gl::LevelIndex levelGLStart,
                                                     gl::LevelIndex levelGLLimit);
+    angle::Result clearImageNoTransfer(ContextVk *contextVk);
 
     // Flushes staged updates to a range of levels and layers from start to end. The updates do not
     // include ClearEmulatedChannelsOnly, which are processed in a separate function.
@@ -3314,6 +3316,8 @@ class ImageHelper final : public Resource, public angle::Subject
     bool mTileMemoryCompatible;
     // True if it actually uses tile memory.
     bool mUseTileMemory;
+    // True if it ever has any store op
+    bool mEverHasAnyRenderPassStore;
 
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;
