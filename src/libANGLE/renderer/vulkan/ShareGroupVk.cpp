@@ -472,6 +472,56 @@ angle::Result ShareGroupVk::submitCommands(
     std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
     const QueueSerial &submitQueueSerial)
 {
+    size_t imagesUseTileMemory         = 0;
+    size_t imagesSwitchOutOfTileMemory = 0;
+    // Check images that use tile memory. We have to reallocate VkImage if it has the valid data.
+    if (!mTileMemoryImages.empty())
+    {
+        for (vk::ImageHelper *image : mTileMemoryImages)
+        {
+            // mTileMemoryImages may have duplicated images. Check useTileMemory so that we dont
+            // call reinitAsTransferable more than once.
+            if (!image->useTileMemory())
+            {
+                continue;
+            }
+            if (image->isAnySubresourceContentDefined())
+            {
+                ANGLE_TRY(image->reinitAsTransferable(contextVk));
+                imagesSwitchOutOfTileMemory++;
+            }
+            else if (!image->isAnySubresourceContentDefined())
+            {
+                imagesUseTileMemory++;
+            }
+        }
+        mTileMemoryImages.clear();
+    }
+
+    // Check images that could use tile memory. If it does not any valid data, it could use tile
+    // memory.
+    size_t imagesCouldUseTileMemory = 0;
+    if (!mTileMemoryCompatibleImages.empty())
+    {
+        for (vk::ImageHelper *image : mTileMemoryCompatibleImages)
+        {
+            ASSERT(!image->useTileMemory());
+            if (!image->isAnySubresourceContentDefined())
+            {
+                imagesCouldUseTileMemory++;
+            }
+        }
+        mTileMemoryCompatibleImages.clear();
+    }
+
+    if (contextVk->getFeatures().supportsTileMemoryHeap.enabled ||
+        contextVk->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
+    {
+        INFO() << " imagesCouldUseTileMemory:" << imagesCouldUseTileMemory
+               << " imagesUseTileMemory:" << imagesUseTileMemory
+               << " imagesSwitchOutOfTileMemory:" << imagesSwitchOutOfTileMemory;
+    }
+
     vk::DeviceScoped<vk::CommandBatch> scopedBatch(mRenderer->getDevice());
     vk::CommandBatch &batch = scopedBatch.get();
 

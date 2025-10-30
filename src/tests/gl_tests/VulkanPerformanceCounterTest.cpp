@@ -8597,6 +8597,210 @@ TEST_P(VulkanPerformanceCounterTest_RGBSurface, UnrenderedSurfaceShouldNotClear)
     eglMakeCurrent(dpy, window->getSurface(), window->getSurface(), window->getContext());
 }
 
+class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterTest
+{
+  protected:
+    VulkanPerformanceCounterTest_TileMemory() : VulkanPerformanceCounterTest()
+    {
+        setWindowWidth(64);
+        setWindowHeight(64);
+        setConfigDepthBits(24);
+    }
+};
+
+// Test that depth buffer of window surface should use tile memory since EGL spec says data is
+// invalid after swapBuffer.
+TEST_P(VulkanPerformanceCounterTest_TileMemory, SurfaceDepthStencilBufferShouldUseTileMemory)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    ANGLE_GL_PROGRAM(drawColor, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
+    glUseProgram(drawColor);
+    GLint colorUniformLocation =
+        glGetUniformLocation(drawColor, angle::essl1_shaders::ColorUniform());
+    ASSERT_NE(colorUniformLocation, -1);
+
+    // Clear color to red and the depth/stencil buffer to 1.0 and 0x55
+    glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+    glClearDepthf(0.5f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    EXPECT_GL_NO_ERROR();
+
+    glDepthMask(GL_TRUE);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    glUniform4f(colorUniformLocation, 0.0f, 1.0f, 0.0f, 1.0f);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), -1.0f);
+
+    swapBuffers();
+
+    // depthStencil should be using tile memory
+    EXPECT_EQ(1u, getPerfCounters().tileMemoryImages);
+}
+
+// Test that depth buffer of FBO should use tile memory if invalidateFramebuffer is called.
+TEST_P(VulkanPerformanceCounterTest_TileMemory,
+       OneDepthStencilRenderBufferUsedInOneRenderPassThenInvalidate)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    constexpr GLsizei kFramebufferWidth  = 4;
+    constexpr GLsizei kFramebufferHeight = 4;
+
+    GLTexture colorTexture;
+    glBindTexture(GL_TEXTURE_2D, colorTexture);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kFramebufferWidth, kFramebufferHeight);
+
+    GLRenderbuffer depthStencil;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kFramebufferWidth,
+                          kFramebufferHeight);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    ANGLE_GL_PROGRAM(drawColor, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
+    glUseProgram(drawColor);
+    GLint colorUniformLocation =
+        glGetUniformLocation(drawColor, angle::essl1_shaders::ColorUniform());
+    ASSERT_NE(colorUniformLocation, -1);
+
+    uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
+
+    // Clear color to red and the depth/stencil buffer to 1.0 and 0x55
+    glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+    glClearDepthf(0.5f);
+    glClearStencil(0x55);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    EXPECT_GL_NO_ERROR();
+
+    glDepthMask(GL_TRUE);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    glUniform4f(colorUniformLocation, 0.0f, 1.0f, 0.0f, 1.0f);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), -1.0f);
+
+    glUniform4f(colorUniformLocation, 0.0f, 0.0f, 1.0f, 1.0f);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), 1.0f);
+
+    std::array<GLenum, 3> attachments = {GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT,
+                                         GL_STENCIL_ATTACHMENT};
+    glInvalidateFramebuffer(GL_DRAW_FRAMEBUFFER, 3, attachments.data());
+    EXPECT_GL_NO_ERROR();
+
+    // There should be only one render pass.
+    uint64_t actualRenderPassCount = getPerfCounters().renderPasses;
+    EXPECT_EQ(expectedRenderPassCount, actualRenderPassCount);
+    // For completeness, verify rendering results.
+    EXPECT_PIXEL_RECT_EQ(0, 0, kFramebufferWidth, kFramebufferHeight, GLColor::green);
+
+    // depthStencil should be using tile memory
+    EXPECT_EQ(1u, getPerfCounters().tileMemoryImages);
+}
+
+// depth buffer of FBO should use tile memory if was valid in first render pass but invalidate in
+// second render pass.
+TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDepthStencilRenderBufferUsedInTwoRenderPasses)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    // Surface's depth buffer will also uses tileMemoryImages;
+    EXPECT_EQ(1u, getPerfCounters().tileMemoryImages);
+
+    constexpr GLsizei kFramebufferWidth  = 4;
+    constexpr GLsizei kFramebufferHeight = 4;
+
+    GLTexture colorTexture1;
+    glBindTexture(GL_TEXTURE_2D, colorTexture1);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kFramebufferWidth, kFramebufferHeight);
+
+    GLTexture colorTexture2;
+    glBindTexture(GL_TEXTURE_2D, colorTexture2);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, kFramebufferWidth, kFramebufferHeight);
+
+    GLRenderbuffer depthStencil;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kFramebufferWidth,
+                          kFramebufferHeight);
+
+    GLFramebuffer fbo1;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture1, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    GLFramebuffer fbo2;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo2);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture2, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, depthStencil);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    ANGLE_GL_PROGRAM(drawColor, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
+    glUseProgram(drawColor);
+    GLint colorUniformLocation =
+        glGetUniformLocation(drawColor, angle::essl1_shaders::ColorUniform());
+    ASSERT_NE(colorUniformLocation, -1);
+
+    uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 2;
+
+    // Clear color to red and the depth/stencil buffer to 1.0 and 0x55
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+    glClearColor(1.0f, 0.0f, 0.0f, 1.0f);
+    glClearDepthf(0.5f);
+    glClearStencil(0x55);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    EXPECT_GL_NO_ERROR();
+    // draw quad that pass the depth test
+    glDepthMask(GL_TRUE);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    glUniform4f(colorUniformLocation, 0.0f, 1.0f, 0.0f, 1.0f);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), -1.0f);
+
+    // draw quad that fail the depth test
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo2);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glUniform4f(colorUniformLocation, 0.0f, 0.0f, 1.0f, 1.0f);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), -0.9f);
+
+    std::array<GLenum, 3> attachments = {GL_COLOR_ATTACHMENT0, GL_DEPTH_ATTACHMENT,
+                                         GL_STENCIL_ATTACHMENT};
+    glInvalidateFramebuffer(GL_DRAW_FRAMEBUFFER, 3, attachments.data());
+    EXPECT_GL_NO_ERROR();
+
+    // There should be two render pass.
+    EXPECT_EQ(expectedRenderPassCount, getPerfCounters().renderPasses);
+    // For completeness, verify rendering results.
+    EXPECT_PIXEL_RECT_EQ(0, 0, kFramebufferWidth, kFramebufferHeight, GLColor::red);
+
+    // depthStencil should also be using tile memory
+    EXPECT_EQ(2u, getPerfCounters().tileMemoryImages);
+
+    // Another draw without invalidate should switch it to not use tile mmeory
+    glUniform4f(colorUniformLocation, 0.0f, 1.0f, 1.0f, 1.0f);
+    glDepthFunc(GL_ALWAYS);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), 0.0f);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kFramebufferWidth, kFramebufferHeight, GLColor::cyan);
+    EXPECT_EQ(1u, getPerfCounters().tileMemoryImages);
+
+    // Now test that the depth buffer is indeed kept (depth buffer is  0.0f, new drawQuad should all
+    // fail)
+    glUniform4f(colorUniformLocation, 1.0f, 1.0f, 0.0f, 1.0f);
+    glDepthFunc(GL_LESS);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), 0.001f);
+    glUniform4f(colorUniformLocation, 0.0f, 0.0f, 0.0f, 1.0f);
+    glDepthFunc(GL_GREATER);
+    drawQuad(drawColor, essl1_shaders::PositionAttrib(), -0.001f);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kFramebufferWidth, kFramebufferHeight, GLColor::cyan);
+    EXPECT_EQ(1u, getPerfCounters().tileMemoryImages);
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest);
 ANGLE_INSTANTIATE_TEST(
     VulkanPerformanceCounterTest,
@@ -8643,4 +8847,9 @@ ANGLE_INSTANTIATE_TEST(
         .enable(Feature::PreferMonolithicPipelinesOverLibraries)
         .disable(Feature::MergeProgramPipelineCachesToGlobalCache));
 
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_TileMemory);
+ANGLE_INSTANTIATE_TEST(
+    VulkanPerformanceCounterTest_TileMemory,
+    ES3_VULKAN_SWIFTSHADER().enable(Feature::ForceAggresiveTileMemoryUseForTesting),
+    ES3_VULKAN().enable(Feature::ForceAggresiveTileMemoryUseForTesting));
 }  // anonymous namespace
