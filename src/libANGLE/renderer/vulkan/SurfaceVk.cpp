@@ -190,7 +190,8 @@ angle::Result InitImageHelper(DisplayVk *displayVk,
     if (isDepthOrStencilFormat)
     {
         usage = kSurfaceVkDepthStencilImageUsageFlags;
-        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled &&
+            !renderer->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
         {
             usage |= kTransferImageFlags;
         }
@@ -694,6 +695,7 @@ egl::Error OffscreenSurfaceVk::initialize(const egl::Display *display)
 angle::Result OffscreenSurfaceVk::initializeImpl(DisplayVk *displayVk)
 {
     vk::Renderer *renderer    = displayVk->getRenderer();
+    mRenderer                 = renderer;
     const egl::Config *config = mState.config;
 
     renderer->reloadVolkIfNeeded();
@@ -897,6 +899,18 @@ egl::Error OffscreenSurfaceVk::detachFromFramebuffer(const gl::Context *context,
                                                      gl::Framebuffer *framebuffer)
 {
     return egl::NoError();
+}
+
+void OffscreenSurfaceVk::onSubjectStateChange(angle::SubjectIndex index,
+                                              angle::SubjectMessage message)
+{
+    if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
+    {
+        mDepthStencilAttachment.imageViews.release(mRenderer,
+                                                   mDepthStencilAttachment.image.getResourceUse());
+    }
+    // Forward the notification to parent class that the staging buffer changed.
+    onStateChange(angle::SubjectMessage::SubjectChanged);
 }
 
 namespace impl
@@ -1161,12 +1175,25 @@ egl::Error WindowSurfaceVk::initialize(const egl::Display *display)
     return angle::ToEGL(result, EGL_BAD_SURFACE);
 }
 
+egl::Error WindowSurfaceVk::makeCurrent(const gl::Context *context)
+{
+    ContextVk *contextVk = vk::GetImpl(context);
+    if (mDepthStencilImage.useTileMemory())
+    {
+        contextVk->getPerfCounters().tileMemoryImages++;
+    }
+    return egl::NoError();
+}
+
 egl::Error WindowSurfaceVk::unMakeCurrent(const gl::Context *context)
 {
     ContextVk *contextVk = vk::GetImpl(context);
 
     angle::Result result = contextVk->onSurfaceUnMakeCurrent(this);
-
+    if (mDepthStencilImage.useTileMemory())
+    {
+        contextVk->getPerfCounters().tileMemoryImages--;
+    }
     return angle::ToEGL(result, EGL_BAD_CURRENT_SURFACE);
 }
 
@@ -1844,7 +1871,8 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         const vk::Format &dsFormat = renderer->getFormat(mState.config->depthStencilFormat);
 
         VkImageUsageFlags dsUsage = kSurfaceVkDepthStencilImageUsageFlags;
-        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled)
+        if (!renderer->getFeatures().supportsTileMemoryHeap.enabled &&
+            !renderer->getFeatures().forceAggresiveTileMemoryUseForTesting.enabled)
         {
             dsUsage |= kTransferImageFlags;
         }
@@ -2479,6 +2507,14 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         ANGLE_TRY(recordPresentLayoutBarrierIfNecessary(contextVk));
     }
 
+    // According to EGL, on swap Depth/Stencil can always be invalidated. We do it right before the
+    // last submit before swap so that tile memory optimization could be applied.
+    if (!isSharedPresentMode() && mDepthStencilImage.valid())
+    {
+        mDepthStencilImage.invalidateEntireLevelContent(contextVk, gl::LevelIndex(0));
+        mDepthStencilImage.invalidateEntireLevelStencilContent(contextVk, gl::LevelIndex(0));
+    }
+
     ANGLE_TRY(contextVk->flushAndSubmitCommands(shouldDrawOverlay ? nullptr : &presentSemaphore,
                                                 nullptr, RenderPassClosureReason::EGLSwapBuffers));
 
@@ -3059,24 +3095,16 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     // - When EGL_BUFFER_DESTROYED is specified, the contents of the color image can be
     //   invalidated.
     //    * This is disabled when buffer age has been queried to work around a dEQP test bug.
-    // - Depth/Stencil can always be invalidated
     //
     // In all cases, when in shared present mode, swap is implicit and the swap behavior
     // doesn't apply so no invalidation is done.
-    if (!isSharedPresentMode())
+    if (!isSharedPresentMode() && mState.swapBehavior == EGL_BUFFER_DESTROYED &&
+        !mIsBufferAgeQueried)
     {
-        if (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
+        image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
+        if (mColorImageMS.valid())
         {
-            image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            if (mColorImageMS.valid())
-            {
-                mColorImageMS.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            }
-        }
-        if (mDepthStencilImage.valid())
-        {
-            mDepthStencilImage.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            mDepthStencilImage.invalidateEntireLevelStencilContent(context, gl::LevelIndex(0));
+            mColorImageMS.invalidateEntireLevelContent(context, gl::LevelIndex(0));
         }
     }
 
@@ -3694,12 +3722,29 @@ void WindowSurfaceVk::onSubjectStateChange(angle::SubjectIndex index, angle::Sub
 {
     if (message == angle::SubjectMessage::InternalMemoryAllocationChanged)
     {
-        mDepthStencilImageViews.release(mRenderer, mDepthStencilImage.getResourceUse());
+        const vk::ResourceUse &use = mDepthStencilImage.getResourceUse();
+        // Free all cached VkFramebuffers
+        if (isMultiSampled())
+        {
+            mRenderer->collectGarbage(use, &mFramebufferMS);
+        }
+        for (auto &image : mSwapchainImages)
+        {
+            if (mFramebufferFetchMode == vk::FramebufferFetchMode::Color)
+            {
+                mRenderer->collectGarbage(use, &image.fetchFramebuffer);
+            }
+            else
+            {
+                mRenderer->collectGarbage(use, &image.framebuffer);
+            }
+        }
+
+        // Release ImageViews
+        mDepthStencilImageViews.release(mRenderer, use);
     }
-    else
-    {
-        // Forward the notification to parent class that the staging buffer changed.
-        onStateChange(angle::SubjectMessage::SubjectChanged);
-    }
+
+    // Forward the notification to parent class that the staging buffer changed.
+    onStateChange(angle::SubjectMessage::SubjectChanged);
 }
 }  // namespace rx

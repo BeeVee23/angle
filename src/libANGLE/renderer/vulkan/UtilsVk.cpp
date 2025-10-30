@@ -3524,6 +3524,7 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
 }
 
 angle::Result UtilsVk::copySimpleDepthStencilImageNoTransfer(ContextVk *contextVk,
+                                                             const VkImageAspectFlags aspectFlags,
                                                              vk::ImageHelper *dstImage,
                                                              vk::ImageHelper *srcImage)
 {
@@ -3534,18 +3535,14 @@ angle::Result UtilsVk::copySimpleDepthStencilImageNoTransfer(ContextVk *contextV
     ASSERT(srcImage->getLevelCount() == 1 && dstImage->getLevelCount() == 1);
     ASSERT(srcImage->getActualFormatID() == dstImage->getActualFormatID());
     ASSERT(srcImage->getActualFormat().hasDepthOrStencilBits());
-    ASSERT(srcImage->getAspectFlags() == dstImage->getAspectFlags());
 
     const angle::FormatID formatID = srcImage->getActualFormatID();
-    const angle::Format &format    = srcImage->getActualFormat();
+    const bool blitDepthBuffer     = (aspectFlags & VK_IMAGE_ASPECT_DEPTH_BIT) != 0;
+    const bool blitStencilBuffer   = (aspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT) != 0;
 
-    const bool blitDepthBuffer   = format.depthBits > 0;
-    const bool blitStencilBuffer = format.stencilBits > 0;
-
-    const VkImageAspectFlags aspectFlags = srcImage->getAspectFlags();
-    const int width                      = static_cast<int>(dstImage->getExtents().width);
-    const int height                     = static_cast<int>(dstImage->getExtents().height);
-    const gl::Rectangle renderArea       = {0, 0, width, height};
+    const int width                = static_cast<int>(dstImage->getExtents().width);
+    const int height               = static_cast<int>(dstImage->getExtents().height);
+    const gl::Rectangle renderArea = {0, 0, width, height};
 
     UtilsVk::BlitResolveParameters params = {{0, 0},
                                              {0, 0},
@@ -3562,7 +3559,17 @@ angle::Result UtilsVk::copySimpleDepthStencilImageNoTransfer(ContextVk *contextV
 
     const bool hasShaderStencilExport =
         contextVk->getFeatures().supportsShaderStencilExport.enabled;
+    vk::DeviceScoped<vk::ImageView> srcDepthView(contextVk->getDevice());
     vk::DeviceScoped<vk::ImageView> srcStencilView(contextVk->getDevice());
+
+    if (blitDepthBuffer)
+    {
+        ANGLE_TRY(srcImage->initReinterpretedLayerImageView(
+            contextVk, gl::TextureType::_2D, VK_IMAGE_ASPECT_DEPTH_BIT, gl::SwizzleState(),
+            &srcDepthView.get(), vk::LevelIndex(0), 1, 0, 1,
+            vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
+    }
+
     if (blitStencilBuffer)
     {
         ANGLE_TRY(srcImage->initReinterpretedLayerImageView(
@@ -3579,19 +3586,13 @@ angle::Result UtilsVk::copySimpleDepthStencilImageNoTransfer(ContextVk *contextV
             &dstDepthStencilImageView.get(), vk::LevelIndex(0), 1, 0, 1,
             vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
 
-        vk::DeviceScoped<vk::ImageView> srcDepthView(contextVk->getDevice());
-        ANGLE_TRY(srcImage->initReinterpretedLayerImageView(
-            contextVk, gl::TextureType::_2D, VK_IMAGE_ASPECT_DEPTH_BIT, gl::SwizzleState(),
-            &srcDepthView.get(), vk::LevelIndex(0), 1, 0, 1,
-            vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
-
         ANGLE_TRY(depthStencilBlitResolve(
             contextVk, nullptr, renderArea, gl::LevelIndex(0), 0, 1, dstImage,
-            &dstDepthStencilImageView.get(), srcImage, &srcDepthView.get(),
-            hasShaderStencilExport ? &srcStencilView.get() : nullptr, params));
+            &dstDepthStencilImageView.get(), srcImage,
+            blitDepthBuffer ? &srcDepthView.get() : nullptr,
+            (blitStencilBuffer && hasShaderStencilExport) ? &srcStencilView.get() : nullptr,
+            params));
 
-        vk::ImageView srcDepthViewObject = srcDepthView.release();
-        contextVk->addGarbage(&srcDepthViewObject);
         vk::ImageView dstDepthViewObject = dstDepthStencilImageView.release();
         contextVk->addGarbage(&dstDepthViewObject);
     }
@@ -3602,6 +3603,9 @@ angle::Result UtilsVk::copySimpleDepthStencilImageNoTransfer(ContextVk *contextV
         ANGLE_TRY(stencilBlitResolveNoShaderExport(contextVk, dstImage, gl::LevelIndex(0), 0,
                                                    srcImage, &srcStencilView.get(), params));
     }
+
+    vk::ImageView srcDepthViewObject = srcDepthView.release();
+    contextVk->addGarbage(&srcDepthViewObject);
 
     vk::ImageView stencilViewObject = srcStencilView.release();
     contextVk->addGarbage(&stencilViewObject);
