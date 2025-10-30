@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6079aac6_f11e61b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-30T22:11:06Z",
+      "side": 1,
+      "message": "+Charlie for the textureVk checks I added.  There\u0027s probably a better location to check whether an image was successfully bound before using it.",
+      "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
