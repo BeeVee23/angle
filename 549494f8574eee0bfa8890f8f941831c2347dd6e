@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbcb327_485cf04f",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T23:33:07Z",
+      "side": 1,
+      "message": "Should the comment be updated to:\n\n// GL_EXT_YUV_target needs to be enabled in GLSL to be able to use layout(yuv).",
+      "revId": "549494f8574eee0bfa8890f8f941831c2347dd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
