@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e512faa1_b7c24607",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T17:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe722af_f72432ae",
+      "range": {
+        "startLine": 774,
+        "startChar": 5,
+        "endLine": 774,
+        "endChar": 32
+      },
+      "revId": "ec69a604d49da7e5bf914fafbef55fdc97dc53d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f1f2282_ecea287c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-31T14:50:34Z",
       "side": 1,
       "message": "Let\u0027s talk about whether there is another spot to do this file IO.",
+      "range": {
+        "startLine": 777,
+        "startChar": 0,
+        "endLine": 777,
+        "endChar": 40
+      },
+      "revId": "ec69a604d49da7e5bf914fafbef55fdc97dc53d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3daa338d_0f99c5a0",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T17:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1f2282_ecea287c",
       "range": {
         "startLine": 777,
         "startChar": 0,
