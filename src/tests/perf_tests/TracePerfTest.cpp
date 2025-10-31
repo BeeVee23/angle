@@ -1618,6 +1618,11 @@ void TracePerfTest::drawBenchmark()
     atraceCounter("TraceFrameIndex", mCurrentFrame);
 
     const double beginReplayFrameTimeSec = mTrialTimer.getElapsedWallClockTime();
+    if (mCurrentFrame == mStartFrame && mCurrentIteration > mStartFrame)
+    {
+        // Track frame reset as part of the start frame to avoid potential gpu_time tracking issues.
+        mTraceReplay->resetReplay();
+    }
     mTraceReplay->replayFrame(mCurrentFrame);
     mFrameWallTimeSec += mTrialTimer.getElapsedWallClockTime() - beginReplayFrameTimeSec;
 
@@ -1773,15 +1778,7 @@ void TracePerfTest::drawBenchmark()
 
     mTotalFrameCount++;
 
-    if (mCurrentFrame == mEndFrame)
-    {
-        mTraceReplay->resetReplay();
-        mCurrentFrame = mStartFrame;
-    }
-    else
-    {
-        mCurrentFrame++;
-    }
+    mCurrentFrame = (mCurrentFrame == mEndFrame) ? mStartFrame : (mCurrentFrame + 1);
 
     // Always iterated for saving screenshots after reset
     mCurrentIteration++;
