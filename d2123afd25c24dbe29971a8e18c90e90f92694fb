@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9078f8c6_e98529a0",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-31T17:31:49Z",
+      "side": 1,
+      "message": "If there\u0027s a path to leaving Timer alone and doing the modification ourselves (since there is only one user), that would be preferable.\n\nThat being said, I do find `excludeCPUTime` easier to grok than pause and resume.  If I needed to time multiple segments without these changes, I would just call the simple timer and track the deltas myself.",
+      "parentUuid": "05b3c25b_8bc196dd",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2263cf_46eb4c74",
         "filename": "util/Timer.cpp",
         "patchSetId": 15
