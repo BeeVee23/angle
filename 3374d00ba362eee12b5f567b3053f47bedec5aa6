@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8373925_65f10ba9",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-31T18:07:01Z",
+      "side": 1,
+      "message": "Let\u0027s do it in a helper function in anonymous namespace, `LoadRequestedExtensions()` just to keep InitializeReplay() tidy.\n\nThen this becomes:\n```\ngRequestedExtensions \u003d LoadRequestedExtensions();\n```",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 54
+      },
+      "revId": "3374d00ba362eee12b5f567b3053f47bedec5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
