@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36befca6_4cd94645",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T16:34:55Z",
+      "side": 1,
+      "message": "What do you think Cody?\n\nTo me personally, `excludeCPUTime(amount)` is very easy to understand. And the caller can decide what is being excluded.",
+      "parentUuid": "c7509094_a12706e2",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2263cf_46eb4c74",
         "filename": "util/Timer.cpp",
         "patchSetId": 15
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The `GetCurrentThreadCpuTime()` need to be implemented on other platforms. And it should be tested on other platforms to see if it works better than just using the wall time.\n\n\n\nI suggest moving this into a follow-up CL. We can pass wall time into `resumeCpuTime()` now and replace with `GetCurrentThreadCpuTime()` delta in the future.\n\n\nNow we need to decide if we will keep `pause/resumeCpuTime()` with argument (name of the argument?), or replace both with `excludeCPUTime(amount)`.\n\n\n\u003e Wouldn\u0027t that both be more accurate and simpler?\n\n\nIt should be more accurate, but I think wall time in this case is also accurate enough, since test will not use all CPU cores, so there should not be too much (if at all) preemption.",
       "parentUuid": "8f2263cf_46eb4c74",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af731f8_81b7e0cf",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T16:34:55Z",
+      "side": 1,
+      "message": "Defer to another CL SGTM. If we go with `excludeCPUTime`, then that\u0027s also a very independent experiment that won\u0027t affect the timer API.",
+      "parentUuid": "2f2f1d4b_78e2e83a",
       "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
