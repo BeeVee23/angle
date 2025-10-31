@@ -33,6 +33,24 @@
       "message": "could one of you hit the submit button?",
       "revId": "b3b957bfb3eab9fec5ab66a35e85c47ef746cedb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a909eef9_00f55301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T16:48:21Z",
+      "side": 1,
+      "message": "Done. Sorry for the annoyance.\n\nYou can start using the AutoSubmit+1 feature; if by the time someone does +2 there are no outstanding comments, it will automatically submit.\n\nYou\u0027d still need to complain if there\u0027s a flake, if +2 is given before comments are resolved, or if you do AS+1 after +2.",
+      "parentUuid": "a22e17b3_45d73d03",
+      "revId": "b3b957bfb3eab9fec5ab66a35e85c47ef746cedb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
