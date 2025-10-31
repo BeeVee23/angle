@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d4b0432_ffb9454b",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T23:35:41Z",
+      "side": 1,
+      "message": "Should we add below lines at the end of the tests to clear the state?\n\n```\nglDisableVertexAttribArray(positionLoc);\nglBindBuffer(GL_ARRAY_BUFFER, 0);\n```",
+      "revId": "db6efdaf7714af57640fe7a7fae4d0d2ed2fbb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1f4f4e_5105944b",
         "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
         "patchSetId": 5
