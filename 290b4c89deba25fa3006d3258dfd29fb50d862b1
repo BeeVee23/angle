@@ -33,6 +33,24 @@
       "message": "Is this correct? The barrier enum generally is about how the image is used _after_ the barrier. If `verifyResult2D` samples from it, then `GL_TEXTURE_FETCH_BARRIER_BIT` used by the test above is the correct one.",
       "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d9b4c7_c20fefa7",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10188,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-10-31T15:30:13Z",
+      "side": 1,
+      "message": "You\u0027re probably right, and that\u0027s what is used in `UseSourceTextureAsStorageImage` (although that test is failing for other reasons).\n\nThis sounds to me like _\"Use this if you want everything **after** to reflect the write\"_:\n```\nGL_SHADER_STORAGE_BARRIER_BIT\nAccesses to shader storage blocks after the barrier will reflect writes prior to the barrier.\n```\nbut this reads as also sufficient - _\"Everything will be completed **prior** to you sampling from it\"_:\n```\nGL_TEXTURE_FETCH_BARRIER_BIT\nTexture fetches from shaders, including fetches from buffer object memory via buffer textures, after the barrier will reflect data written by shaders prior to the barrier.\n```",
+      "parentUuid": "789d318d_e679dcd6",
+      "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
