@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ad697f_f5904da3",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T14:09:28Z",
+      "side": 1,
+      "message": "Could you please split this and the enums change (+ all the autogen) into a separate CL that we can land more quickly? You can stub out (with UNIMPLEMENTED()) everything that\u0027s needed to be manually done.",
+      "revId": "0b6f336b4e37207da6f071b384fdbdf152d74383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6328af52_fc4efde1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 8030,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T14:09:28Z",
+      "side": 1,
+      "message": "nit: This is perhaps a little too verbose 😊\n\n```suggestion\n        // GL_OVR_multiview_multisampled_render_to_texture is only implemented\n        // through the VK_EXT_multisampled_render_to_single_sampled extension, and not emulated.\n```",
+      "range": {
+        "startLine": 8028,
+        "startChar": 0,
+        "endLine": 8030,
+        "endChar": 97
+      },
+      "revId": "0b6f336b4e37207da6f071b384fdbdf152d74383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
