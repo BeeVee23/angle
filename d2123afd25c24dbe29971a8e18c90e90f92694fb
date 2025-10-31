@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05b3c25b_8bc196dd",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T16:35:55Z",
+      "side": 1,
+      "message": "FWIW, `excludeCPUTime` itself may not really be necessary. The caller can track the excluded time itself and subtract at the end, without having to make the timer API track it, though I don\u0027t personally have a problem with that.",
+      "parentUuid": "36befca6_4cd94645",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2263cf_46eb4c74",
         "filename": "util/Timer.cpp",
         "patchSetId": 15
