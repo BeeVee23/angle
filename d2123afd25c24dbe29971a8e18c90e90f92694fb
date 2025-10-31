@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b83003_c144f988",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T14:43:16Z",
+      "side": 1,
+      "message": "After some thought, I convinced myself that this is as correct as you can get, but I think we can make this less confusing. Instead of `maxPauseDuration` and calling it a cap (because why cap?), can we instead call this `excludeDuration` and call it \"remove CPU time of busy wait only\"?\n\nBasically, if the busy wait *CPU* time is `C`, all you want to do here is `mCpuTimePauseDuration +\u003d C`. However, since we\u0027re measuring the busy wait by wall time as `W`, it makes sense to say `mCpuTimePauseDuration +\u003d min(paused_cpu_time,W)` because `paused_cpu_time` could be smaller than W if no other thread was busy and the OS preempted the busy loop.\n\nMy argument is that _logically_, all you\u0027re doing is `+\u003d C`, not (logically) capping the time (which makes little sense). The std::min happens purely due to inaccuracy of measuring the busy wait time.",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2263cf_46eb4c74",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T14:43:16Z",
+      "side": 1,
+      "message": "The above said, the main complication here is that we\u0027re trying to exclude the runtime of the busy wait _only_ but we\u0027re estimating it with wall time.\n\nHow about this alternative: We add a function `GetCurrentThreadCpuTime`, and use `getrusage(RUSAGE_THREAD, ...)` in it. Then around the busy wait we use this function instead, so that `mCpuTimePauseDuration` only includes the cpu time used by the calling thread, not the entire process.\n\nWouldn\u0027t that both be more accurate and simpler?",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
