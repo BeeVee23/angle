@@ -22,6 +22,30 @@
       },
       "revId": "3374d00ba362eee12b5f567b3053f47bedec5aa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40d45ab_7ca0bb77",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T20:26:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8373925_65f10ba9",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 54
+      },
+      "revId": "3374d00ba362eee12b5f567b3053f47bedec5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
