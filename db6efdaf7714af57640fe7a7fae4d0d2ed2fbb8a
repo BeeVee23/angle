@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1f4f4e_5105944b",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3035,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T23:01:27Z",
+      "side": 1,
+      "message": "can we add the missing extension name?",
+      "revId": "db6efdaf7714af57640fe7a7fae4d0d2ed2fbb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
