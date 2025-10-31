@@ -34,6 +34,24 @@
       "parentUuid": "f302c443_f7b620ca",
       "revId": "464116818e33a938a09d41b9c5a5e771396f46b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5baf91d0_6fec74a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T20:07:09Z",
+      "side": 1,
+      "message": "That error unfortunately makes sense, and it\u0027s scary to think how it can be fixed :-S\n\nIt might be best to fix the EGL image observer-message-passing issue first, then we can have a more reasonable way of having the target recreate the VkImage with the storage flag and have the siblings pick up the new VkImage.",
+      "parentUuid": "f302c443_f7b620ca",
+      "revId": "464116818e33a938a09d41b9c5a5e771396f46b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
