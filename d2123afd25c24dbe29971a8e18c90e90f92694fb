@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1e9230f_602640f4",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T18:00:25Z",
+      "side": 1,
+      "message": "I have removed `excludeCpuTime()` from the `Timer` and moved the code into the `ANGLEPerfTest` class.",
+      "parentUuid": "9078f8c6_e98529a0",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2263cf_46eb4c74",
         "filename": "util/Timer.cpp",
         "patchSetId": 15
@@ -157,6 +175,24 @@
       "side": 1,
       "message": "Defer to another CL SGTM. If we go with `excludeCPUTime`, then that\u0027s also a very independent experiment that won\u0027t affect the timer API.",
       "parentUuid": "2f2f1d4b_78e2e83a",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48510f85_88c40c15",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T18:00:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6af731f8_81b7e0cf",
       "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
