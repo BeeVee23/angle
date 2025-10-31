@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58bedf3f_d8035419",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T12:26:33Z",
+      "side": 1,
+      "message": "Newly added ASSERT in `Timer:start()` fired from `TestSuite::run()` with `messageTimer`. It seems that `start()` was used as re-start.\n\n\nTo fix the problem I added explicit `restart()` function. It is the same as `start()` functionally, except the ASSERTs.",
+      "parentUuid": "a1860d0b_90f6e86b",
+      "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79eb5b43_734b6224",
         "filename": "util/Timer.cpp",
         "patchSetId": 4
