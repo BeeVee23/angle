@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e547d06e_76face05",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T13:16:12Z",
+      "side": 1,
+      "message": "New case: `Win32Window::setVisible()` was using `stop()/start()` pair as restart - calling `stop()` while not running for the first time.",
+      "parentUuid": "58bedf3f_d8035419",
+      "revId": "7c9a88aad18c81bcfdfbd67010b1b3728a31180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79eb5b43_734b6224",
         "filename": "util/Timer.cpp",
         "patchSetId": 4
