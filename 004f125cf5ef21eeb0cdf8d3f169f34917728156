@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc057da6_1407a0c5",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T14:24:20Z",
+      "side": 1,
+      "message": "Yeah, I moved deletion of the file to a better spot in the fixture.",
+      "parentUuid": "de104b0a_700c3557",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1011,
+        "endChar": 93
+      },
+      "revId": "004f125cf5ef21eeb0cdf8d3f169f34917728156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42c8e4d9_ae90beba",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-30T19:48:33Z",
       "side": 1,
       "message": "Can this be a pointer instead of a global instantiation?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "004f125cf5ef21eeb0cdf8d3f169f34917728156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7aa22e_d5ed55c8",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T14:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c8e4d9_ae90beba",
       "range": {
         "startLine": 42,
         "startChar": 0,
