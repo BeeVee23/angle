@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7509094_a12706e2",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T15:53:09Z",
+      "side": 1,
+      "message": "\u003e because why cap?\n\nBecause it is used in `std::min()` function. We allow removing no more than `maxPauseDuration` duration from the elapsed time (adding to the `mCpuTimePauseDuration`). We limiting the `mCpuTimePauseDuration`.\n\nIt is just the way my brain think about this problem.\n\n\u003e \"remove CPU time of busy wait only\"?\n\n\nYes.\n\n\u003e Basically, if the busy wait CPU time is C, all you want to do here is `mCpuTimePauseDuration +\u003d C`\n\nI agree. I just did not think about this from this perspective. I guess this is more intuitive. It is just I was thinking from the opposite side)\n\nSo basically: `C \u003d  min(paused_cpu_time, W)`.\n\n\u003e The std::min happens purely due to inaccuracy of measuring the busy wait time.\n\n\nI wanted to make `resumeCpuTime()` universal by adding abstract \"cap\". It does not need to know that we are excluding busy wait of a single thread. In other cases we may want to exclude all threads (uncapped), or just some threads (cap to the time of these threads). The caller of the `resumeCpuTime()` adds sense to the `maxPauseDuration` argument - for the function it is just a simple \"cap\".\n\n\n\nFor me it is still easier to think about this as \"cap\". By providing `maxPauseDuration` we are allowing the `resumeCpuTime()` to only pause this much of CPU time and track time that is left as un-paused. So it pauses CPU time, but not completely.\n\n\n\nWe are not subtracting `C` from the elapsed time. We are limiting the pause function capabilities.\n\n\nAlternatively we may just add single `excludeCPUTime(amount)` (or similar) and calculate `C` by hand, using `getElapsedCpuTime()` and `getElapsedWallClockTime()`. Then replace with `GetCurrentThreadCpuTime()` for some/all platforms in the future.",
+      "parentUuid": "16b83003_c144f988",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2263cf_46eb4c74",
         "filename": "util/Timer.cpp",
         "patchSetId": 15
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-31T14:43:16Z",
       "side": 1,
       "message": "The above said, the main complication here is that we\u0027re trying to exclude the runtime of the busy wait _only_ but we\u0027re estimating it with wall time.\n\nHow about this alternative: We add a function `GetCurrentThreadCpuTime`, and use `getrusage(RUSAGE_THREAD, ...)` in it. Then around the busy wait we use this function instead, so that `mCpuTimePauseDuration` only includes the cpu time used by the calling thread, not the entire process.\n\nWouldn\u0027t that both be more accurate and simpler?",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2f1d4b_78e2e83a",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T15:53:09Z",
+      "side": 1,
+      "message": "The `GetCurrentThreadCpuTime()` need to be implemented on other platforms. And it should be tested on other platforms to see if it works better than just using the wall time.\n\n\n\nI suggest moving this into a follow-up CL. We can pass wall time into `resumeCpuTime()` now and replace with `GetCurrentThreadCpuTime()` delta in the future.\n\n\nNow we need to decide if we will keep `pause/resumeCpuTime()` with argument (name of the argument?), or replace both with `excludeCPUTime(amount)`.\n\n\n\u003e Wouldn\u0027t that both be more accurate and simpler?\n\n\nIt should be more accurate, but I think wall time in this case is also accurate enough, since test will not use all CPU cores, so there should not be too much (if at all) preemption.",
+      "parentUuid": "8f2263cf_46eb4c74",
       "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
