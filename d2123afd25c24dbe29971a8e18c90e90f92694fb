@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1543967_f677822a",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T17:26:12Z",
+      "side": 1,
+      "message": "\u003e FWIW, excludeCPUTime itself may not really be necessary. \n\n\nThis was also my next thought after suggesting the `excludeCPUTime()` function.\n\n\n\nI personally leaning toward the function. It simple and additionally have assertions. Also having single `mTrialTimer` member for tracking time is more convenient than having separate `mTrialTimer` and `mExcludedCpuTimeDuration` in the `ANGLEPerfTest` class, which will be \"asking\" to wrap them into a some struct/class.\n\n\nI have added the `excludeCpuTime()` in the **patchset 16** and also kept the ASSERTs (with added new fixes in `WindowsProcess`).",
+      "parentUuid": "05b3c25b_8bc196dd",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2263cf_46eb4c74",
         "filename": "util/Timer.cpp",
         "patchSetId": 15
