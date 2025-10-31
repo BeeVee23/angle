@@ -16,6 +16,40 @@
       "message": "The new test is failing, or crashing with assertion failures, on the OpenGL ES and Vulkan backends. Are you able to see the logs from the failed runs to be able to fix the issues exposed by this patch and the test, even if you don\u0027t have these machine configurations to test on locally?",
       "revId": "5d6e0574834db215711d93b7699d02fd60143187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c21673_c955c4f2",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6387,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-10-31T08:42:16Z",
+      "side": 1,
+      "message": "In relation to below suggestion to check the draw effectiveness, we would need to put some content into the texture in order to make the below check.",
+      "revId": "5d6e0574834db215711d93b7699d02fd60143187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16065cc3_63c8c7bf",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6406,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2025-10-31T08:42:16Z",
+      "side": 1,
+      "message": "Roberto, we should add a check that the draw was effective, with             EXPECT_PIXEL_COLOR_EQ(0, 0, ...);",
+      "revId": "5d6e0574834db215711d93b7699d02fd60143187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
