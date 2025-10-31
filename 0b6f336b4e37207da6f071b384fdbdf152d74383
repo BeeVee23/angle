@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843886d4_91a3e2a9",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T22:16:22Z",
+      "side": 1,
+      "message": "Thanks Shabi. I have split the autogen changes into https://chromium-review.googlesource.com/c/angle/angle/+/7107284",
+      "parentUuid": "95ad697f_f5904da3",
+      "revId": "0b6f336b4e37207da6f071b384fdbdf152d74383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6328af52_fc4efde1",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-31T14:09:28Z",
       "side": 1,
       "message": "nit: This is perhaps a little too verbose 😊\n\n```suggestion\n        // GL_OVR_multiview_multisampled_render_to_texture is only implemented\n        // through the VK_EXT_multisampled_render_to_single_sampled extension, and not emulated.\n```",
+      "range": {
+        "startLine": 8028,
+        "startChar": 0,
+        "endLine": 8030,
+        "endChar": 97
+      },
+      "revId": "0b6f336b4e37207da6f071b384fdbdf152d74383",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e60f661_83992f80",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 8030,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T22:16:22Z",
+      "side": 1,
+      "message": "Thanks for the suggestions :)",
+      "parentUuid": "6328af52_fc4efde1",
       "range": {
         "startLine": 8028,
         "startChar": 0,
