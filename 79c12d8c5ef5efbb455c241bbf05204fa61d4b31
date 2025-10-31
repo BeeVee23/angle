@@ -57,6 +57,30 @@
       },
       "revId": "79c12d8c5ef5efbb455c241bbf05204fa61d4b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e35ed4e_c490755e",
+        "filename": "util/Timer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T09:08:25Z",
+      "side": 1,
+      "message": "Removed the default value.\n\n\nThe function is only used in a single place now. We can split it into two functions in the future if necessary (or just pass max value at call time for uncapped pause duration).",
+      "parentUuid": "43cefebc_ef179816",
+      "range": {
+        "startLine": 24,
+        "startChar": 23,
+        "endLine": 24,
+        "endChar": 83
+      },
+      "revId": "79c12d8c5ef5efbb455c241bbf05204fa61d4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
