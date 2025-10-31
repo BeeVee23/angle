@@ -16,6 +16,23 @@
       "message": "+Charlie for the textureVk checks I added.  There\u0027s probably a better location to check whether an image was successfully bound before using it.",
       "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789d318d_e679dcd6",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10188,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T14:14:41Z",
+      "side": 1,
+      "message": "Is this correct? The barrier enum generally is about how the image is used _after_ the barrier. If `verifyResult2D` samples from it, then `GL_TEXTURE_FETCH_BARRIER_BIT` used by the test above is the correct one.",
+      "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
