@@ -69,6 +69,24 @@
       "parentUuid": "e2d9b4c7_c20fefa7",
       "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a31bac_6082c7ff",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10188,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-10-31T16:41:08Z",
+      "side": 1,
+      "message": "\u003e This sounds to me like \"Use this if you want everything after to reflect the write\":\n\nThe tricky part is this:\n\n\u003e Accesses to shader storage blocks after the barrier\n\nThat\u0027s not saying access to the buffer (that used to be an SSBO) _in any way_ is ok. It\u0027s saying accessing the buffer only as SSBO is ok.",
+      "parentUuid": "86010e1a_ce12e7e5",
+      "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
