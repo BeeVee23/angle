@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd16c71c_0765a188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-10-31T17:29:26Z",
+      "side": 1,
+      "message": "I will resolve this comment to continue the discussion in other comments (about `excludeCpuTime()` function).",
+      "parentUuid": "68844dd9_1c3c7e45",
+      "revId": "79c12d8c5ef5efbb455c241bbf05204fa61d4b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43cefebc_ef179816",
