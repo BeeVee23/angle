@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66d23cf_5775781f",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3120,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T23:21:08Z",
+      "side": 1,
+      "message": "can we add the extension name in the comment?",
+      "revId": "a7a2b5a04a1b1b6f88b4940f9fe5171ee12911a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4602b1_fd196b21",
+        "filename": "src/tests/gl_tests/MultiDrawTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-10-31T23:21:08Z",
+      "side": 1,
+      "message": "Should we add these lines at the end of the test to make sure the next test runs with a clean state?\n\n```\nglDisableVertexAttribArray(positionLoc);\nglBindBuffer(GL_ARRAY_BUFFER, 0);\n```",
+      "revId": "a7a2b5a04a1b1b6f88b4940f9fe5171ee12911a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
