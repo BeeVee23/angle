@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f775c4_fcf93f6a",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T22:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf37797_f7f1d997",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 27
+      },
+      "revId": "a0db26b02d38100e4fa003f14e32cb6a05b01c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a04ca427_cb915a34",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-31T20:48:15Z",
       "side": 1,
       "message": "This might be inlined, but just in case, and to make the code easier to understand:\n```\nif (gRequestedExtensions)\n{\n    EnableSideContextExtensions();\n}\n```",
+      "range": {
+        "startLine": 819,
+        "startChar": 4,
+        "endLine": 819,
+        "endChar": 31
+      },
+      "revId": "a0db26b02d38100e4fa003f14e32cb6a05b01c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ea31ae_15bd96fd",
+        "filename": "util/capture/trace_fixture.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-10-31T22:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04ca427_cb915a34",
       "range": {
         "startLine": 819,
         "startChar": 4,
