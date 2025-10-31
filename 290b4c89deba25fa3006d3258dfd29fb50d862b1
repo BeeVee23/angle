@@ -51,6 +51,24 @@
       "parentUuid": "789d318d_e679dcd6",
       "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86010e1a_ce12e7e5",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10188,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-10-31T16:22:58Z",
+      "side": 1,
+      "message": "+1, It should be `GL_TEXTURE_FETCH_BARRIER_BIT` as well.",
+      "parentUuid": "e2d9b4c7_c20fefa7",
+      "revId": "290b4c89deba25fa3006d3258dfd29fb50d862b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
