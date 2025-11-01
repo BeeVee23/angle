@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84659246_6384d28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-01T01:48:18Z",
+      "side": 1,
+      "message": "Looking mostly good, thanks for the extensive tests",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68420f8f_e8302967",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 5451,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-01T01:48:18Z",
+      "side": 1,
+      "message": "`Context::framebufferTextureMultiview` above doesn\u0027t",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b630777_778e5c99",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 8030,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-01T01:48:18Z",
+      "side": 1,
+      "message": "It\u0027s a good day when the backend implementation of an extension is just an assert 😄",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e468fb_2e5ec8bb",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-01T01:48:18Z",
+      "side": 1,
+      "message": "Are these required by the spec? GL has this concept of framebuffer completeness, and when the samples mismatch, the framebuffer is incomplete. You don\u0027t get an error when trying to bind textures to framebuffers, but rather later at draw time framebuffer completeness is checked.\n\nYou can add a test like this, which is supposed to work:\n\n* Create a framebuffer with two msrtt-multiview attachments, use sample count 4 for both.\n* Draw\n* Call glFramebufferTextureMultisampleMultiviewOVR, replacing one attachment with another texture with sample count 2\n* Call glFramebufferTextureMultisampleMultiviewOVR, replacing the other attachment with another texture with sample count 2\n* Draw\n\nThe above test should succeed, but if I\u0027m not mistaken it will instead give an error when swapping the first attachment.",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
