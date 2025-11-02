@@ -34,6 +34,23 @@
       "parentUuid": "da4e1788_5ed2a74d",
       "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec665104_efe43d52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-02T23:17:35Z",
+      "side": 1,
+      "message": "The OpenGL WG agreed that all of the following six combinations should be supported when `GL_EXT_sRGB` is exposed on OpenGL ES 3.0+ contexts.\n\nEntries follows `internalformat` / `format` / `type` order:\n1. SRGB_EXT (0x8C40) / SRGB_EXT (0x8C40) / UNSIGNED_BYTE\n2. SRGB_ALPHA_EXT (0x8C42) / SRGB_ALPHA_EXT (0x8C42) / UNSIGNED_BYTE\n3. SRGB_EXT (0x8C40) / RGB / UNSIGNED_BYTE\n4. SRGB_ALPHA_EXT (0x8C42) / RGBA / UNSIGNED_BYTE\n5. SRGB8 (0x8C41) / SRGB_EXT (0x8C40) / UNSIGNED_BYTE\n6. SRGB8_ALPHA8 (0x8C43) / SRGB_ALPHA_EXT (0x8C42) / UNSIGNED_BYTE",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
