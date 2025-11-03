@@ -69,6 +69,24 @@
       "parentUuid": "ec665104_efe43d52",
       "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df3d582_c541b70a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-03T17:07:00Z",
+      "side": 1,
+      "message": "I think we also need 12 additional tests covering `texSubImage` uploads like this:\n- Both SRGB_EXT (0x8C40) and RGB for textures created in cases 1, 3, 5.\n- Both SRGB_ALPHA_EXT (0x8C42) and RGBA for textures created in cases 2, 4, 6.\n\nAll of that (and above) should be done both for `texImage2D` and `texImage3D`.",
+      "parentUuid": "2221216c_4e509cb2",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
