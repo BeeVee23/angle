@@ -16,6 +16,24 @@
       "message": "checking `#version 100\\n` seems missing in the new file.",
       "revId": "db6efdaf7714af57640fe7a7fae4d0d2ed2fbb8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb84683_89592d10",
+        "filename": "src/tests/compiler_tests/EmulateGLDrawID_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-03T20:02:52Z",
+      "side": 0,
+      "message": "This test is unnecessary and removed. More complicated shaders are tested with both 100 and 300 in `MultiDrawTest.cpp`.\n\nIn following CLs, you may notice similarly that many of the positive tests in the compiler suite are removed, because functional tests already test compilation _and_ correctness. Where there is no functional test, I have (and will) port the test to a functional one.",
+      "parentUuid": "1d1ae85f_ccad3aa5",
+      "revId": "db6efdaf7714af57640fe7a7fae4d0d2ed2fbb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
