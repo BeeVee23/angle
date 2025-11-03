@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ef29c2_5c5df812",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8535,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-03T18:38:08Z",
+      "side": 1,
+      "message": "This whole negative logic is a bit hard to parse though. if it can turn into positive condition will be better, something like:\n\nbool useHostImageCopy \u003d false;\n\n// use host copy if already in the HostCopy layout\nif(mCurrentAccess \u003d\u003d ImageAccess::HostCopy) \n   useHostImageCopy \u003d true;\n...\n\n\nif(!useHostImageCopy)\n{\n   // fall back to the buffer-copy path\n     return angle::Result::Continue;\n}",
+      "range": {
+        "startLine": 8525,
+        "startChar": 4,
+        "endLine": 8535,
+        "endChar": 5
+      },
+      "revId": "8ea1c47113cbea3b317256a4e6066e962cb0053b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
