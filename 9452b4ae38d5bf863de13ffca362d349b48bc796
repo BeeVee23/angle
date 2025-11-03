@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b42c0e_a40f20d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-03T19:48:55Z",
+      "side": 1,
+      "message": "I presume this is because our bots just got upgraded right? Could be good to add a little note about that in the commit description.",
+      "revId": "9452b4ae38d5bf863de13ffca362d349b48bc796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
