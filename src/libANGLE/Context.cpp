@@ -4104,14 +4104,12 @@ Extensions Context::generateSupportedExtensions() const
     // Blob cache extension is provided by the ANGLE frontend
     supportedExtensions.blobCacheANGLE = true;
 
-    // Disable extensions that are implemented through shader compiler transformations or require
-    // shader translator reflection data
+    // Disable extensions that are implemented through shader compiler transformations
     if (mState.usesPassthroughShaders())
     {
         supportedExtensions.multiDrawANGLE                       = false;
         supportedExtensions.shaderPixelLocalStorageANGLE         = false;
         supportedExtensions.shaderPixelLocalStorageCoherentANGLE = false;
-        supportedExtensions.blendFuncExtendedEXT                 = false;
         if (frontendFeatures.clipCullDistanceBrokenWithPassthroughShaders.enabled)
         {
             supportedExtensions.clipCullDistanceEXT = false;
