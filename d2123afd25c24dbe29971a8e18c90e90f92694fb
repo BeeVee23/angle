@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d479b588_efa2c4e3",
+        "filename": "util/Timer.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-11-03T15:00:11Z",
+      "side": 1,
+      "message": "Resolved since we decided to move busy wait CPU time tracking into the `ANGLEPerfTest` class.",
+      "parentUuid": "a1e9230f_602640f4",
+      "revId": "d2123afd25c24dbe29971a8e18c90e90f92694fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f2263cf_46eb4c74",
