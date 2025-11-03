@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f951c27_053e486d",
+        "filename": "src/tests/gl_tests/DrawBaseVertexBaseInstanceTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-03T20:03:22Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/angle/angle/+/7091980/comment/8c4602b1_fd196b21/",
+      "parentUuid": "0d4b0432_ffb9454b",
+      "revId": "db6efdaf7714af57640fe7a7fae4d0d2ed2fbb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa1f4f4e_5105944b",
