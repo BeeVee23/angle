@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03e47e47_2f4cbf1b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6387,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-11-03T19:45:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "62c21673_c955c4f2",
+      "revId": "5d6e0574834db215711d93b7699d02fd60143187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16065cc3_63c8c7bf",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-31T08:42:16Z",
       "side": 1,
       "message": "Roberto, we should add a check that the draw was effective, with             EXPECT_PIXEL_COLOR_EQ(0, 0, ...);",
+      "revId": "5d6e0574834db215711d93b7699d02fd60143187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c930f496_95d20034",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6406,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-11-03T19:45:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "16065cc3_63c8c7bf",
       "revId": "5d6e0574834db215711d93b7699d02fd60143187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
