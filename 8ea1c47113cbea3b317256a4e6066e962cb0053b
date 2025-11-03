@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fa1fa0_7e7aeae5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8535,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-03T19:47:52Z",
+      "side": 1,
+      "message": "Tried it, it didn\u0027t become any less complicated. I rejigged the code a little though, hopefully it\u0027s clearer now.",
+      "parentUuid": "73ef29c2_5c5df812",
+      "range": {
+        "startLine": 8525,
+        "startChar": 4,
+        "endLine": 8535,
+        "endChar": 5
+      },
+      "revId": "8ea1c47113cbea3b317256a4e6066e962cb0053b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fbb0d94_28e3e5fd",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-03T19:40:42Z",
       "side": 1,
       "message": "`isSoftwareRenderer`?",
+      "range": {
+        "startLine": 6284,
+        "startChar": 28,
+        "endLine": 6284,
+        "endChar": 55
+      },
+      "revId": "8ea1c47113cbea3b317256a4e6066e962cb0053b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3406817_314d85cb",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6284,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-03T19:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fbb0d94_28e3e5fd",
       "range": {
         "startLine": 6284,
         "startChar": 28,
