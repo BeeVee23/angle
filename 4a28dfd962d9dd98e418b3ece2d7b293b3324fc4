@@ -51,6 +51,24 @@
       "message": "The OpenGL WG agreed that all of the following six combinations should be supported when `GL_EXT_sRGB` is exposed on OpenGL ES 3.0+ contexts.\n\nEntries follows `internalformat` / `format` / `type` order:\n1. SRGB_EXT (0x8C40) / SRGB_EXT (0x8C40) / UNSIGNED_BYTE\n2. SRGB_ALPHA_EXT (0x8C42) / SRGB_ALPHA_EXT (0x8C42) / UNSIGNED_BYTE\n3. SRGB_EXT (0x8C40) / RGB / UNSIGNED_BYTE\n4. SRGB_ALPHA_EXT (0x8C42) / RGBA / UNSIGNED_BYTE\n5. SRGB8 (0x8C41) / SRGB_EXT (0x8C40) / UNSIGNED_BYTE\n6. SRGB8_ALPHA8 (0x8C43) / SRGB_ALPHA_EXT (0x8C42) / UNSIGNED_BYTE",
       "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2221216c_4e509cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-03T16:54:02Z",
+      "side": 1,
+      "message": "Thanks Alexey, let me un-abandon this.\n\n@xin.yuan@arm.com Looks like the change is good! Do you think you could also add a few functional tests to make sure data uploads in these combinations are correct?",
+      "parentUuid": "ec665104_efe43d52",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
