@@ -105,6 +105,42 @@
       "parentUuid": "1df3d582_c541b70a",
       "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1895de51_586bdcda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-04T20:06:34Z",
+      "side": 1,
+      "message": "Internal OpenGL issue 264.",
+      "parentUuid": "c8082990_e3301152",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c8f72c_3065eff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-04T20:06:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a75c31e3_4ff9c9ba",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
