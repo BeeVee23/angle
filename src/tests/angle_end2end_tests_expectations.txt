@@ -773,7 +773,7 @@
 
 42267094 PIXEL4ORXL VULKAN : MultisampledRenderToTextureES3Test.RenderbufferDrawThenBlitDepthStencilOnly/* = SKIP
 
-42266019 PIXEL4ORXL VULKAN : VulkanPerformanceCounterTest.MultisampleDepthStencilResolveSeparately/* = SKIP
+42266019 PIXEL4ORXL VULKAN : VulkanPerfCounterTest_LoadStoreOp.MultisampleDepthStencilResolveSeparately/* = SKIP
 
 374790905 PIXEL4ORXL VULKAN : GLSLTest_ES3.ReadFromDynamicIndexingOfSwizzledVector/* = SKIP
 
@@ -826,21 +826,21 @@
 448658624 PIXEL6 VULKAN : GLSLTest_ES31.ConstantPrecisionPropagation/* = SKIP
 448658624 PIXEL6 VULKAN : GLSLTestLoops.ForContinueInSwitchComplex/* = SKIP
 // New failures after TP1A.220624.021 upgrade
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidate/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateAndClear/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDetachModifyTexAttachDrawWithBlend/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDisableDraw/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDisableDrawEnable/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDisableEnableDraw/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDraw/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDrawAndDeleteRenderbuffer/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDrawDisableEnable/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDrawDisableEnableInvalidate/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateDrawDisableEnableInvalidateDraw/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DepthStencilInvalidateSub/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DisableDrawInvalidateEnable/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.DisableInvalidateDraw/* = SKIP
-42266050 PIXEL6 VULKAN : VulkanPerformanceCounterTest.ReadOnlyDepthBufferLayout/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidate/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateAndClear/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDetachModifyTexAttachDrawWithBlend/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDisableDraw/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDisableDrawEnable/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDisableEnableDraw/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDraw/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDrawAndDeleteRenderbuffer/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDrawDisableEnable/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDrawDisableEnableInvalidate/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDrawDisableEnableInvalidateDraw/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateSub/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DisableDrawInvalidateEnable/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DisableInvalidateDraw/* = SKIP
+42266050 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.ReadOnlyDepthBufferLayout/* = SKIP
 42266173 PIXEL6 GLES : FramebufferTest_ES31.ChangeFBOSizeWithNoAttachments/* = SKIP
 // New failures after UQ1A.240105.002 upgrade
 42267029 PIXEL6 VULKAN : ImageTest.SourceNativeClientBufferTargetRenderbuffer/* = SKIP
@@ -853,9 +853,9 @@
 42267029 PIXEL6 VULKAN : MultisampledRenderToTextureWithAdvancedBlendTest.RenderbufferLoadThenDraw/* = SKIP
 42267029 PIXEL6 VULKAN : MultiviewDrawValidationTest.ActiveTransformFeedback/* = SKIP
 42267029 PIXEL6 VULKAN : OcclusionQueriesTestES3.UnresolveNotCounted/* = SKIP
-42267029 PIXEL6 VULKAN : VulkanPerformanceCounterTest.RenderToTextureDepthStencilRenderbufferShouldNotLoad/* = SKIP
-42267029 PIXEL6 VULKAN : VulkanPerformanceCounterTest.RenderToTextureDepthStencilTextureShouldNotLoad/* = SKIP
-42267029 PIXEL6 VULKAN : VulkanPerformanceCounterTest.RenderToTextureUninitializedAndUnusedDepthStencil/* = SKIP
+42267029 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.RenderToTextureDepthStencilRenderbufferShouldNotLoad/* = SKIP
+42267029 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.RenderToTextureDepthStencilTextureShouldNotLoad/* = SKIP
+42267029 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.RenderToTextureUninitializedAndUnusedDepthStencil/* = SKIP
 // New failures after AP1A.240405.002 upgrade
 336847261 PIXEL6 VULKAN : StateChangeTestES3.LineWidth/* = SKIP
 
@@ -871,7 +871,7 @@
 42266242 PIXEL6 VULKAN : PixelLocalStorageTestES31.DrawStateReset/* = SKIP
 378404998 PIXEL6 VULKAN : VulkanPerformanceCounterTest_ES31.ColorMaskedFramebufferFetchDrawThenClear/* = SKIP
 330697097 PIXEL6 VULKAN : FramebufferTest_ES31.MultisampleResolveBothAttachments/* = SKIP
-42266019 PIXEL6 VULKAN : VulkanPerformanceCounterTest.MultisampleDepthStencilResolveSeparately/* = SKIP
+42266019 PIXEL6 VULKAN : VulkanPerfCounterTest_LoadStoreOp.MultisampleDepthStencilResolveSeparately/* = SKIP
 
 // Some Metal tests fail on iOS Intel simulator
 40096874 IOS METAL : CubeMapTextureTest.SampleCoordinateTransformGrad/* = SKIP
@@ -1089,7 +1089,7 @@
 42265501 NVIDIA OPENGL : GLSLTest.SwizzledChainedAssignIncrement/* = SKIP
 42265501 NVIDIA GLES : GLSLTest.SwizzledChainedAssignIncrement/* = SKIP
 
-42265557 : VulkanPerformanceCounterTest.DepthStencilInvalidateDrawDisable/* = SKIP
+42265557 : VulkanPerfCounterTest_LoadStoreOp.DepthStencilInvalidateDrawDisable/* = SKIP
 
 // Causes incompatible error in GL back-end.
 42265690 OPENGL : TransformFeedbackTest.DrawAfterDeletingPausedBuffer/* = SKIP
@@ -1384,7 +1384,7 @@
 42266598 GALAXYS23 VULKAN : StateChangeTestES3.CullFaceAndFrontFace/* = SKIP
 42266598 GALAXYS23 VULKAN : TransformFeedbackTestIOBlocks.Interleaved/* = SKIP
 42266598 GALAXYS23 VULKAN : TransformFeedbackTestES32.PrimitivesGeneratedVsIndirectDraw/* = SKIP
-42266598 GALAXYS23 VULKAN : VulkanPerformanceCounterTest.DepthFuncALWAYSWithDepthMaskDisabledShouldNotLoadStore/* = SKIP
+42266598 GALAXYS23 VULKAN : VulkanPerfCounterTest_LoadStoreOp.DepthFuncALWAYSWithDepthMaskDisabledShouldNotLoadStore/* = SKIP
 42266598 GALAXYS23 VULKAN : VulkanPerformanceCounterTest.FenceSyncAndColorInvalidate/* = SKIP
 
 // Samsung Galaxy A23 crashes and failures (split from combined A23+S23 list):
@@ -1730,6 +1730,7 @@
 328156792 PINEAPPLE VULKAN : Texture2DMemoryTestES3.TextureDataInLoopManyTimes/* = SKIP
 328156792 PINEAPPLE VULKAN : TransformFeedbackTestIOBlocks.Interleaved/* = SKIP
 328156792 PINEAPPLE VULKAN : VulkanPerformanceCounterTest.RenderToTexture* = SKIP
+328156792 PINEAPPLE VULKAN : VulkanPerfCounterTest_LoadStoreOp.RenderToTexture* = SKIP
 328156792 PINEAPPLE VULKAN : WebGL2GLSLTest.InitUninitializedLocals/* = SKIP
 
 // MaliG710 crashes
@@ -1782,9 +1783,9 @@
 42266649 MALIG710 VULKAN : TransformFeedbackWithDepthBufferTest.RecordAndDrawWithDepthWriteEnabled/* = SKIP
 42266649 MALIG710 VULKAN : VulkanPerformanceCounterTest.MappingGpuReadOnlyBufferGhostsBuffer_Copy/* = SKIP
 42266649 MALIG710 VULKAN : VulkanPerformanceCounterTest.MappingGpuReadOnlyBufferGhostsBuffer_SubData/* = SKIP
-42266649 MALIG710 VULKAN : VulkanPerformanceCounterTest.RenderToTextureDepthStencilRenderbufferShouldNotLoad/* = SKIP
+42266649 MALIG710 VULKAN : VulkanPerfCounterTest_LoadStoreOp.RenderToTextureDepthStencilRenderbufferShouldNotLoad/* = SKIP
 42266649 MALIG710 VULKAN : VulkanPerformanceCounterTest.RenderToTextureDepthStencilTextureShouldNotLoad/* = SKIP
-42266649 MALIG710 VULKAN : VulkanPerformanceCounterTest.RenderToTextureUninitializedAndUnusedDepthStencil/* = SKIP
+42266649 MALIG710 VULKAN : VulkanPerfCounterTest_LoadStoreOp.RenderToTextureUninitializedAndUnusedDepthStencil/* = SKIP
 42266649 MALIG710 VULKAN : WebGLCompatibilityTest.FramebufferFloatColorAttachmentMRT/* = SKIP
 
 42266807 VULKAN : Texture2DBaseMaxTestES3.NotColorRenderableWithColorRenderableBeyondMaxLevel/* = SKIP

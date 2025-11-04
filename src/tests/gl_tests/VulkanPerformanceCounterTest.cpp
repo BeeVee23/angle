@@ -165,6 +165,16 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
         glDeletePerfMonitorsAMD(1, &monitor);
     }
 
+    bool hasLoadOpNoneSupport() const
+    {
+        return isFeatureEnabled(Feature::SupportsRenderPassLoadStoreOpNone);
+    }
+    bool hasStoreOpNoneSupport() const
+    {
+        return isFeatureEnabled(Feature::SupportsRenderPassLoadStoreOpNone) ||
+               isFeatureEnabled(Feature::SupportsRenderPassStoreOpNone);
+    }
+
     void setupForColorOpsTest(GLFramebuffer *framebuffer, GLTexture *texture)
     {
         // Setup the framebuffer
@@ -176,6 +186,124 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
         ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
     }
 
+    void setExpectedCountersForColorOps(const angle::VulkanPerfCounters &counters,
+                                        uint64_t incrementalRenderPasses,
+                                        uint64_t incrementalColorLoadOpClears,
+                                        uint64_t incrementalColorLoadOpLoads,
+                                        uint64_t incrementalColorLoadOpNones,
+                                        uint64_t incrementalColorStoreOpStores,
+                                        uint64_t incrementalColorStoreOpNones,
+                                        angle::VulkanPerfCounters *expected)
+    {
+        expected->renderPasses       = counters.renderPasses + incrementalRenderPasses;
+        expected->colorLoadOpClears  = counters.colorLoadOpClears + incrementalColorLoadOpClears;
+        expected->colorLoadOpLoads   = counters.colorLoadOpLoads + incrementalColorLoadOpLoads;
+        expected->colorLoadOpNones   = counters.colorLoadOpNones + incrementalColorLoadOpNones;
+        expected->colorStoreOpStores = counters.colorStoreOpStores + incrementalColorStoreOpStores;
+        expected->colorStoreOpNones  = counters.colorStoreOpNones + incrementalColorStoreOpNones;
+    }
+
+    void maskedFramebufferFetchDraw(const GLColor &clearColor, GLBuffer &buffer);
+    void maskedFramebufferFetchDrawVerify(const GLColor &expectedColor, GLBuffer &buffer);
+
+    void updateBuffer(BufferUpdate update,
+                      GLenum target,
+                      GLintptr offset,
+                      GLsizeiptr size,
+                      const void *data)
+    {
+        if (update == BufferUpdate::SubData)
+        {
+            // If using glBufferSubData, directly upload data on the specified target (where the
+            // buffer is already bound)
+            glBufferSubData(target, offset, size, data);
+        }
+        else
+        {
+            // Otherwise copy through a temp buffer.  Use a non-zero offset for more coverage.
+            constexpr GLintptr kStagingOffset = 123;
+            GLBuffer staging;
+            glBindBuffer(GL_COPY_READ_BUFFER, staging);
+            glBufferData(GL_COPY_READ_BUFFER, offset + size + kStagingOffset * 2, nullptr,
+                         GL_STATIC_DRAW);
+            glBufferSubData(GL_COPY_READ_BUFFER, kStagingOffset, size, data);
+            glCopyBufferSubData(GL_COPY_READ_BUFFER, target, kStagingOffset, offset, size);
+        }
+    }
+
+    void mappingGpuReadOnlyBufferGhostsBuffer(BufferUpdate update);
+    void partialBufferUpdateShouldNotBreakRenderPass(BufferUpdate update);
+    void bufferSubDataShouldNotTriggerSyncState(BufferUpdate update);
+
+    angle::VulkanPerfCounters getPerfCounters()
+    {
+        if (mIndexMap.empty())
+        {
+            mIndexMap = BuildCounterNameToIndexMap();
+        }
+
+        return GetPerfCounters(mIndexMap);
+    }
+
+    // Support status for ANGLE features.
+    bool isFeatureEnabled(Feature feature) const
+    {
+        return getEGLWindow()->isFeatureEnabled(feature);
+    }
+    bool hasMutableMipmapTextureUpload() const
+    {
+        return isFeatureEnabled(Feature::MutableMipmapTextureUpload);
+    }
+    bool hasPreferDrawOverClearAttachments() const
+    {
+        return isFeatureEnabled(Feature::PreferDrawClearOverVkCmdClearAttachments);
+    }
+    bool hasSupportsPipelineCreationFeedback() const
+    {
+        return isFeatureEnabled(Feature::SupportsPipelineCreationFeedback);
+    }
+    bool hasWarmUpPipelineCacheAtLink() const
+    {
+        return isFeatureEnabled(Feature::WarmUpPipelineCacheAtLink);
+    }
+    bool skipPipelineCacheSerialization() const
+    {
+        return isFeatureEnabled(Feature::SkipPipelineCacheSerialization);
+    }
+    bool hasPreferCPUForBufferSubData() const
+    {
+        return isFeatureEnabled(Feature::PreferCPUForBufferSubData);
+    }
+    bool hasPreferSubmitAtFBOBoundary() const
+    {
+        return isFeatureEnabled(Feature::PreferSubmitAtFBOBoundary);
+    }
+    bool hasDisallowMixedDepthStencilLoadOpNoneAndLoad() const
+    {
+        return isFeatureEnabled(Feature::DisallowMixedDepthStencilLoadOpNoneAndLoad);
+    }
+    bool hasSupportsImagelessFramebuffer() const
+    {
+        return isFeatureEnabled(Feature::SupportsImagelessFramebuffer);
+    }
+    bool hasSupportsHostImageCopy() const
+    {
+        return isFeatureEnabled(Feature::SupportsHostImageCopy);
+    }
+    bool hasDepthStencilResolveThroughAttachment() const
+    {
+        return isFeatureEnabled(Feature::SupportsDepthStencilResolve) &&
+               !isFeatureEnabled(Feature::DisableDepthStencilResolveThroughAttachment);
+    }
+
+    GLuint monitor;
+    CounterNameToIndexMap mIndexMap;
+};
+
+// VulkanPerfCounterTest_LoadStoreOp
+class VulkanPerfCounterTest_LoadStoreOp : public VulkanPerformanceCounterTest
+{
+  protected:
     void setupForColorDepthOpsTest(GLFramebuffer *framebuffer,
                                    GLTexture *texture,
                                    GLRenderbuffer *renderbuffer)
@@ -280,23 +408,6 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
             counters.stencilStoreOpNones + incrementalStencilStoreOpNones;
     }
 
-    void setExpectedCountersForColorOps(const angle::VulkanPerfCounters &counters,
-                                        uint64_t incrementalRenderPasses,
-                                        uint64_t incrementalColorLoadOpClears,
-                                        uint64_t incrementalColorLoadOpLoads,
-                                        uint64_t incrementalColorLoadOpNones,
-                                        uint64_t incrementalColorStoreOpStores,
-                                        uint64_t incrementalColorStoreOpNones,
-                                        angle::VulkanPerfCounters *expected)
-    {
-        expected->renderPasses       = counters.renderPasses + incrementalRenderPasses;
-        expected->colorLoadOpClears  = counters.colorLoadOpClears + incrementalColorLoadOpClears;
-        expected->colorLoadOpLoads   = counters.colorLoadOpLoads + incrementalColorLoadOpLoads;
-        expected->colorLoadOpNones   = counters.colorLoadOpNones + incrementalColorLoadOpNones;
-        expected->colorStoreOpStores = counters.colorStoreOpStores + incrementalColorStoreOpStores;
-        expected->colorStoreOpNones  = counters.colorStoreOpNones + incrementalColorStoreOpNones;
-    }
-
     void setAndIncrementDepthStencilLoadCountersForOpsTest(
         const angle::VulkanPerfCounters &counters,
         uint64_t incrementalDepthLoadOpLoads,
@@ -329,113 +440,9 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
         expected->stencilAttachmentResolves =
             counters.stencilAttachmentResolves + incrementalStencilAttachmentResolves;
     }
-
-    void maskedFramebufferFetchDraw(const GLColor &clearColor, GLBuffer &buffer);
-    void maskedFramebufferFetchDrawVerify(const GLColor &expectedColor, GLBuffer &buffer);
-
-    void updateBuffer(BufferUpdate update,
-                      GLenum target,
-                      GLintptr offset,
-                      GLsizeiptr size,
-                      const void *data)
-    {
-        if (update == BufferUpdate::SubData)
-        {
-            // If using glBufferSubData, directly upload data on the specified target (where the
-            // buffer is already bound)
-            glBufferSubData(target, offset, size, data);
-        }
-        else
-        {
-            // Otherwise copy through a temp buffer.  Use a non-zero offset for more coverage.
-            constexpr GLintptr kStagingOffset = 123;
-            GLBuffer staging;
-            glBindBuffer(GL_COPY_READ_BUFFER, staging);
-            glBufferData(GL_COPY_READ_BUFFER, offset + size + kStagingOffset * 2, nullptr,
-                         GL_STATIC_DRAW);
-            glBufferSubData(GL_COPY_READ_BUFFER, kStagingOffset, size, data);
-            glCopyBufferSubData(GL_COPY_READ_BUFFER, target, kStagingOffset, offset, size);
-        }
-    }
-
-    void mappingGpuReadOnlyBufferGhostsBuffer(BufferUpdate update);
-    void partialBufferUpdateShouldNotBreakRenderPass(BufferUpdate update);
-    void bufferSubDataShouldNotTriggerSyncState(BufferUpdate update);
-
-    angle::VulkanPerfCounters getPerfCounters()
-    {
-        if (mIndexMap.empty())
-        {
-            mIndexMap = BuildCounterNameToIndexMap();
-        }
-
-        return GetPerfCounters(mIndexMap);
-    }
-
-    // Support status for ANGLE features.
-    bool isFeatureEnabled(Feature feature) const
-    {
-        return getEGLWindow()->isFeatureEnabled(feature);
-    }
-    bool hasLoadOpNoneSupport() const
-    {
-        return isFeatureEnabled(Feature::SupportsRenderPassLoadStoreOpNone);
-    }
-    bool hasStoreOpNoneSupport() const
-    {
-        return isFeatureEnabled(Feature::SupportsRenderPassLoadStoreOpNone) ||
-               isFeatureEnabled(Feature::SupportsRenderPassStoreOpNone);
-    }
-    bool hasMutableMipmapTextureUpload() const
-    {
-        return isFeatureEnabled(Feature::MutableMipmapTextureUpload);
-    }
-    bool hasPreferDrawOverClearAttachments() const
-    {
-        return isFeatureEnabled(Feature::PreferDrawClearOverVkCmdClearAttachments);
-    }
-    bool hasSupportsPipelineCreationFeedback() const
-    {
-        return isFeatureEnabled(Feature::SupportsPipelineCreationFeedback);
-    }
-    bool hasWarmUpPipelineCacheAtLink() const
-    {
-        return isFeatureEnabled(Feature::WarmUpPipelineCacheAtLink);
-    }
-    bool skipPipelineCacheSerialization() const
-    {
-        return isFeatureEnabled(Feature::SkipPipelineCacheSerialization);
-    }
-    bool hasPreferCPUForBufferSubData() const
-    {
-        return isFeatureEnabled(Feature::PreferCPUForBufferSubData);
-    }
-    bool hasPreferSubmitAtFBOBoundary() const
-    {
-        return isFeatureEnabled(Feature::PreferSubmitAtFBOBoundary);
-    }
-    bool hasDisallowMixedDepthStencilLoadOpNoneAndLoad() const
-    {
-        return isFeatureEnabled(Feature::DisallowMixedDepthStencilLoadOpNoneAndLoad);
-    }
-    bool hasSupportsImagelessFramebuffer() const
-    {
-        return isFeatureEnabled(Feature::SupportsImagelessFramebuffer);
-    }
-    bool hasSupportsHostImageCopy() const
-    {
-        return isFeatureEnabled(Feature::SupportsHostImageCopy);
-    }
-    bool hasDepthStencilResolveThroughAttachment() const
-    {
-        return isFeatureEnabled(Feature::SupportsDepthStencilResolve) &&
-               !isFeatureEnabled(Feature::DisableDepthStencilResolveThroughAttachment);
-    }
-
-    GLuint monitor;
-    CounterNameToIndexMap mIndexMap;
 };
 
+// VulkanPerformanceCounterTest_RGBSurface
 class VulkanPerformanceCounterTest_RGBSurface : public VulkanPerformanceCounterTest
 {
   protected:
@@ -450,13 +457,19 @@ class VulkanPerformanceCounterTest_RGBSurface : public VulkanPerformanceCounterT
     }
 };
 
+// VulkanPerformanceCounterTest_ES31
 class VulkanPerformanceCounterTest_ES31 : public VulkanPerformanceCounterTest
 {};
 
-class VulkanPerformanceCounterTest_MSAA : public VulkanPerformanceCounterTest
+// VulkanPerfCounterTest_LoadStoreOp_ES31
+class VulkanPerfCounterTest_LoadStoreOp_ES31 : public VulkanPerfCounterTest_LoadStoreOp
+{};
+
+// VulkanPerformanceCounterTest_MSAA
+class VulkanPerformanceCounterTest_MSAA : public VulkanPerfCounterTest_LoadStoreOp
 {
   protected:
-    VulkanPerformanceCounterTest_MSAA() : VulkanPerformanceCounterTest()
+    VulkanPerformanceCounterTest_MSAA() : VulkanPerfCounterTest_LoadStoreOp()
     {
         // Make sure the window is non-square to correctly test prerotation
         setWindowWidth(32);
@@ -1888,8 +1901,8 @@ void main()
     test(GLColor::cyan, GLColor::magenta, Invalidate::AllAtEnd);
 }
 
-// Test resolving the depth/stencil attachment
-TEST_P(VulkanPerformanceCounterTest_ES31, MultisampleDepthStencilResolve)
+// MultisampleDepthStencilResolve: Test resolving the depth/stencil attachment
+TEST_P(VulkanPerfCounterTest_LoadStoreOp_ES31, MultisampleDepthStencilResolve)
 {
     ANGLE_SKIP_TEST_IF(!hasDepthStencilResolveThroughAttachment());
 
@@ -2135,10 +2148,11 @@ TEST_P(VulkanPerformanceCounterTest, ClearColorBufferAndReadOnlyDepthStencilUses
     ASSERT_GL_NO_ERROR();
 }
 
-// Similar scenario as in ClearColorBufferAndReadOnlyDepthStencilUsesSingleRenderPass based on
-// Manhattan, but involving queries that end up marking a render pass for closure.  This results in
-// the switch to read-only depth/stencil mode to flush the render pass twice.
-TEST_P(VulkanPerformanceCounterTest,
+// QueryThenClearColorBufferAndReadOnlyDepthStencilUsesSingleRenderPass: Similar scenario as in
+// ClearColorBufferAndReadOnlyDepthStencilUsesSingleRenderPass based on Manhattan, but involving
+// queries that end up marking a render pass for closure.  This results in the switch to read-only
+// depth/stencil mode to flush the render pass twice.
+TEST_P(VulkanPerfCounterTest_LoadStoreOp,
        QueryThenClearColorBufferAndReadOnlyDepthStencilUsesSingleRenderPass)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
@@ -2209,9 +2223,9 @@ TEST_P(VulkanPerformanceCounterTest,
     EXPECT_DEPTH_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Make sure depth/stencil clears followed by a switch to read-only mode still lets the color clears
-// use loadOp=CLEAR optimally.
-TEST_P(VulkanPerformanceCounterTest, SwitchToReadOnlyDepthStencilLeavesOtherAspectsOptimal)
+// SwitchToReadOnlyDepthStencilLeavesOtherAspectsOptimal: Make sure depth/stencil clears followed by
+// a switch to read-only mode still lets the color clears use loadOp=CLEAR optimally.
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, SwitchToReadOnlyDepthStencilLeavesOtherAspectsOptimal)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2344,10 +2358,9 @@ TEST_P(VulkanPerformanceCounterTest, DepthFeedbackLoopUsesSingleRenderPass)
     ASSERT_GL_NO_ERROR();
 }
 
-// Tests that invalidate followed by masked draws results in no load and store.
-//
-// - Scenario: invalidate, mask color, draw
-TEST_P(VulkanPerformanceCounterTest, ColorInvalidateMaskDraw)
+// ColorInvalidateMaskDraw: Tests that invalidate followed by masked draws results in no load and
+// store. Scenario: invalidate, mask color, draw
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, ColorInvalidateMaskDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2728,10 +2741,9 @@ TEST_P(VulkanPerformanceCounterTest_ES31, FramebufferFetchRenderPassThenColorMas
     EXPECT_COLOR_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Tests that clear after unused depth/stencil is optimized to use loadOp
-//
-// - Scenario: disable depth/stencil, draw, clear
-TEST_P(VulkanPerformanceCounterTest, DepthStencilMaskedDrawThenClear)
+// DepthStencilMaskedDrawThenClear: Tests that clear after unused depth/stencil is optimized to use
+// loadOp - Scenario: disable depth/stencil, draw, clear
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilMaskedDrawThenClear)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2776,12 +2788,10 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilMaskedDrawThenClear)
                                      getPerfCounters().depthClearAttachments);
 }
 
-// Tests that depth compare function change, get correct loadop for depth buffer
-//
-// - Scenario: depth test enabled, depth write mask = 0,
-//   clear depth, draw red quad with compare function always,
-//   and then  draw green quad with compare function less equal
-TEST_P(VulkanPerformanceCounterTest, DepthFunctionDynamicChangeLoadOp)
+// DepthFunctionDynamicChangeLoadOp: Tests that depth compare function change, get correct loadop
+// for depth buffer. Scenario: depth test enabled, depth write mask = 0, clear depth, draw red quad
+// with compare function always, and then  draw green quad with compare function less equal
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthFunctionDynamicChangeLoadOp)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2828,10 +2838,9 @@ TEST_P(VulkanPerformanceCounterTest, DepthFunctionDynamicChangeLoadOp)
                                      getPerfCounters().depthLoadOpClears);
 }
 
-// Tests that common PUBG MOBILE case does not break render pass, and that counts are correct:
-//
-// - Scenario: invalidate, disable, draw
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableDraw)
+// DepthStencilInvalidateDisableDraw: Tests that common PUBG MOBILE case does not break render pass,
+// and that counts are correct: Scenario: invalidate, disable, draw
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDisableDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2880,8 +2889,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableDraw)
 
 // Tests that alternative PUBG MOBILE case does not break render pass, and that counts are correct:
 //
-// - Scenario: disable, invalidate, draw
-TEST_P(VulkanPerformanceCounterTest, DisableInvalidateDraw)
+// - Scenario: disable, invalidate, draw LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DisableInvalidateDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2930,8 +2939,8 @@ TEST_P(VulkanPerformanceCounterTest, DisableInvalidateDraw)
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: disable, draw, invalidate, enable
-TEST_P(VulkanPerformanceCounterTest, DisableDrawInvalidateEnable)
+// - Scenario: disable, draw, invalidate, enable LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DisableDrawInvalidateEnable)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -2991,8 +3000,8 @@ TEST_P(VulkanPerformanceCounterTest, DisableDrawInvalidateEnable)
 
 // Tests that common TRex case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidate)
+// - Scenario: invalidate LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidate)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3032,8 +3041,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidate)
 }
 
 // Similar to Invalidate, but uses glInvalidateSubFramebuffer such that the given area covers the
-// whole framebuffer.
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateSub)
+// whole framebuffer. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateSub)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3074,8 +3083,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateSub)
 }
 
 // Similar to InvalidateSub, but uses glInvalidateSubFramebuffer such that the given area does NOT
-// covers the whole framebuffer.
-TEST_P(VulkanPerformanceCounterTest, DepthStencilPartialInvalidateSub)
+// covers the whole framebuffer. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilPartialInvalidateSub)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3148,8 +3157,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilPartialInvalidateSub)
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, draw
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDraw)
+// - Scenario: invalidate, draw LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3194,8 +3203,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDraw)
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, draw, disable
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisable)
+// - Scenario: invalidate, draw, disable LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDrawDisable)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3250,8 +3259,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisable)
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, disable, draw, enable
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableDrawEnable)
+// - Scenario: invalidate, disable, draw, enable LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDisableDrawEnable)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3306,8 +3315,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableDrawEnable)
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, disable, draw, enable, draw
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableDrawEnableDraw)
+// - Scenario: invalidate, disable, draw, enable, draw LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDisableDrawEnableDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3365,8 +3374,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableDrawEnableDraw
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, draw, disable, enable
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisableEnable)
+// - Scenario: invalidate, draw, disable, enable LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDrawDisableEnable)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3424,8 +3433,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisableEnable)
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, draw, disable, enable, invalidate
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisableEnableInvalidate)
+// - Scenario: invalidate, draw, disable, enable, invalidate LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDrawDisableEnableInvalidate)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3485,8 +3494,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisableEnableInva
 
 // Tests that another case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, draw, disable, enable, invalidate, draw
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisableEnableInvalidateDraw)
+// - Scenario: invalidate, draw, disable, enable, invalidate, draw LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDrawDisableEnableInvalidateDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3550,8 +3559,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawDisableEnableInva
 
 // Tests that another common (dEQP) case does not break render pass, and that counts are correct:
 //
-// - Scenario: invalidate, disable, enable, draw
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableEnableDraw)
+// - Scenario: invalidate, disable, enable, draw LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDisableEnableDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3605,8 +3614,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDisableEnableDraw)
     EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Tests that an in renderpass clear after invalidate keeps content stored.
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateAndClear)
+// Tests that an in renderpass clear after invalidate keeps content stored. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateAndClear)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3665,8 +3674,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateAndClear)
 }
 
 // Tests that the draw path for clear after invalidate and disabling depth/stencil test keeps
-// content stored.
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateAndMaskedClear)
+// content stored. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateAndMaskedClear)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3730,8 +3739,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateAndMaskedClear)
 }
 
 // Tests that the renderpass is using depthFunc(GL_ALWAYS) and depthMask(GL_FALSE), it should not
-// load or store depth value.
-TEST_P(VulkanPerformanceCounterTest, DepthFuncALWAYSWithDepthMaskDisabledShouldNotLoadStore)
+// load or store depth value. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthFuncALWAYSWithDepthMaskDisabledShouldNotLoadStore)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3777,8 +3786,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthFuncALWAYSWithDepthMaskDisabledShouldN
 }
 
 // Tests that the renderpass is using depthFunc(GL_ALWAYS) and depthMask(GL_FALSE) and draw. Then it
-// followed by glClear, it should not load or store depth value.
-TEST_P(VulkanPerformanceCounterTest,
+// followed by glClear, it should not load or store depth value. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp,
        DepthFuncALWAYSWithDepthMaskDisabledThenClearShouldNotLoadStore)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
@@ -3835,8 +3844,8 @@ TEST_P(VulkanPerformanceCounterTest,
 }
 
 // Tests that the renderpass is using depthFunc(GL_NEVER) and depthMask(GL_FALSE), it should not
-// load or store depth value.
-TEST_P(VulkanPerformanceCounterTest, DepthFuncNEVERWithDepthMaskDisabledShouldNotLoadStore)
+// load or store depth value. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthFuncNEVERWithDepthMaskDisabledShouldNotLoadStore)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3870,8 +3879,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthFuncNEVERWithDepthMaskDisabledShouldNo
 
 // Tests whether depth-stencil ContentDefined will be correct when:
 //
-// - Scenario: invalidate, detach D/S texture and modify it, attach D/S texture, draw with blend
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDetachModifyTexAttachDrawWithBlend)
+// - Scenario: invalidate, detach D/S texture and modify it, attach D/S texture, draw with blend LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDetachModifyTexAttachDrawWithBlend)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -3968,8 +3977,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDetachModifyTexAttach
 // Tests that a GLRenderbuffer can be deleted before the render pass ends, and that everything
 // still works.
 //
-// - Scenario: invalidate
-TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawAndDeleteRenderbuffer)
+// - Scenario: invalidate LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthStencilInvalidateDrawAndDeleteRenderbuffer)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -4019,8 +4028,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthStencilInvalidateDrawAndDeleteRenderbu
 
 // Test that disabling color buffer after clear continues to use loadOp for it.
 //
-// - Scenario: clear color and depth, disable color, draw, enable color, draw
-TEST_P(VulkanPerformanceCounterTest_ES31, ColorDisableThenDrawThenEnableThenDraw)
+// - Scenario: clear color and depth, disable color, draw, enable color, draw LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp_ES31, ColorDisableThenDrawThenEnableThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -4740,8 +4749,8 @@ TEST_P(VulkanPerformanceCounterTest, RenderToTextureDepthStencilTextureShouldNot
 }
 
 // Tests that multisampled-render-to-texture depth/stencil renderbuffers don't ever load
-// depth/stencil data.
-TEST_P(VulkanPerformanceCounterTest, RenderToTextureDepthStencilRenderbufferShouldNotLoad)
+// depth/stencil data. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, RenderToTextureDepthStencilRenderbufferShouldNotLoad)
 {
     // http://anglebug.com/42263651
     ANGLE_SKIP_TEST_IF(IsWindows() && IsAMD() && IsVulkan());
@@ -4869,8 +4878,8 @@ TEST_P(VulkanPerformanceCounterTest, RenderToTextureDepthStencilRenderbufferShou
 }
 
 // Tests counters when multisampled-render-to-texture color/depth/stencil renderbuffers are
-// invalidated.
-TEST_P(VulkanPerformanceCounterTest, RenderToTextureInvalidate)
+// invalidated. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, RenderToTextureInvalidate)
 {
     // http://anglebug.com/42263651
     ANGLE_SKIP_TEST_IF(IsWindows() && IsAMD() && IsVulkan());
@@ -5000,8 +5009,8 @@ TEST_P(VulkanPerformanceCounterTest, RenderToTextureInvalidate)
 }
 
 // Tests counters when uninitialized multisampled-render-to-texture depth/stencil renderbuffers are
-// unused but not invalidated.
-TEST_P(VulkanPerformanceCounterTest, RenderToTextureUninitializedAndUnusedDepthStencil)
+// unused but not invalidated. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, RenderToTextureUninitializedAndUnusedDepthStencil)
 {
     // http://anglebug.com/42263651
     ANGLE_SKIP_TEST_IF(IsWindows() && IsAMD() && IsVulkan());
@@ -5074,8 +5083,8 @@ TEST_P(VulkanPerformanceCounterTest, RenderToTextureUninitializedAndUnusedDepthS
 }
 
 // Tests that multisampled-render-to-texture depth/stencil renderbuffers resolve to be updated
-// respectively.
-TEST_P(VulkanPerformanceCounterTest, MultisampleDepthStencilResolveSeparately)
+// respectively. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, MultisampleDepthStencilResolveSeparately)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_EXT_multisampled_render_to_texture"));
 
@@ -5203,8 +5212,8 @@ TEST_P(VulkanPerformanceCounterTest, MultisampleDepthStencilResolveSeparately)
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Ensures we use read-only depth layout when there is no write
-TEST_P(VulkanPerformanceCounterTest, ReadOnlyDepthBufferLayout)
+// Ensures we use read-only depth layout when there is no write LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, ReadOnlyDepthBufferLayout)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -5287,8 +5296,8 @@ TEST_P(VulkanPerformanceCounterTest, ReadOnlyDepthBufferLayout)
 }
 
 // Ensures depth/stencil is not loaded after storeOp=DONT_CARE due to optimization (as opposed to
-// invalidate)
-TEST_P(VulkanPerformanceCounterTest, RenderPassAfterRenderPassWithoutDepthStencilWrite)
+// invalidate) LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, RenderPassAfterRenderPassWithoutDepthStencilWrite)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -6155,8 +6164,8 @@ TEST_P(VulkanPerformanceCounterTest, BufferSubDataShouldNotTriggerSyncState_Copy
     bufferSubDataShouldNotTriggerSyncState(BufferUpdate::Copy);
 }
 
-// Verifies that rendering to backbuffer discards depth/stencil.
-TEST_P(VulkanPerformanceCounterTest, SwapShouldInvalidateDepthStencil)
+// Verifies that rendering to backbuffer discards depth/stencil. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, SwapShouldInvalidateDepthStencil)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -7039,8 +7048,8 @@ TEST_P(VulkanPerformanceCounterTest, DrawThenInceptionScissorClears)
     EXPECT_COLOR_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Test that color clears are respected after invalidate
-TEST_P(VulkanPerformanceCounterTest, ColorClearAfterInvalidate)
+// Test that color clears are respected after invalidate LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, ColorClearAfterInvalidate)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -7102,8 +7111,8 @@ TEST_P(VulkanPerformanceCounterTest, ColorClearAfterInvalidate)
     ASSERT_GL_NO_ERROR();
 }
 
-// Test that depth clears are picked up as loadOp even if a color blit is done in between.
-TEST_P(VulkanPerformanceCounterTest, DepthClearThenColorBlitThenDraw)
+// Test that depth clears are picked up as loadOp even if a color blit is done in between. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, DepthClearThenColorBlitThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -7166,8 +7175,8 @@ TEST_P(VulkanPerformanceCounterTest, DepthClearThenColorBlitThenDraw)
 }
 
 // Ensure that image gets marked as defined after clear + invalidate + clear, and that we use
-// LoadOp=Load for a renderpass which draws to it after the clear has been flushed with a blit.
-TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenBlitThenDraw)
+// LoadOp=Load for a renderpass which draws to it after the clear has been flushed with a blit. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, InvalidateThenRepeatedClearThenBlitThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -7235,7 +7244,8 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenBlitThenDraw
 
 // Ensure that image gets marked as defined after clear + invalidate + clear, and that we use
 // LoadOp=Load for a renderpass which draws to it after the clear has been flushed with read pixels.
-TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenReadbackThenDraw)
+// LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, InvalidateThenRepeatedClearThenReadbackThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -7281,8 +7291,8 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenRepeatedClearThenReadbackThen
     EXPECT_COLOR_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Test that draw after invalidate restores the contents of the color image.
-TEST_P(VulkanPerformanceCounterTest, InvalidateThenDraw)
+// Test that draw after invalidate restores the contents of the color image. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, InvalidateThenDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -7316,8 +7326,8 @@ TEST_P(VulkanPerformanceCounterTest, InvalidateThenDraw)
     EXPECT_COLOR_OP_COUNTERS(getPerfCounters(), expected);
 }
 
-// Test that masked draw after invalidate does NOT restore the contents of the color image.
-TEST_P(VulkanPerformanceCounterTest, InvalidateThenMaskedDraw)
+// Test that masked draw after invalidate does NOT restore the contents of the color image. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, InvalidateThenMaskedDraw)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -8152,8 +8162,8 @@ outData = vec4(1.0, 1.0, 1.0, 1.0);
 }
 
 // Test that post-render-pass-to-swapchain glFenceSync followed by eglSwapBuffers incurs only a
-// single submission.
-TEST_P(VulkanPerformanceCounterTest, FenceThenSwapBuffers)
+// single submission. LAO
+TEST_P(VulkanPerfCounterTest_LoadStoreOp, FenceThenSwapBuffers)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
 
@@ -8610,8 +8620,26 @@ ANGLE_INSTANTIATE_TEST(
         .enable(Feature::PreferMonolithicPipelinesOverLibraries)
         .disable(Feature::MergeProgramPipelineCachesToGlobalCache));
 
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerfCounterTest_LoadStoreOp);
+ANGLE_INSTANTIATE_TEST(
+    VulkanPerfCounterTest_LoadStoreOp,
+    ES3_VULKAN(),
+    ES3_VULKAN().enable(Feature::PadBuffersToMaxVertexAttribStride),
+    ES3_VULKAN_SWIFTSHADER().enable(Feature::PreferMonolithicPipelinesOverLibraries),
+    ES3_VULKAN_SWIFTSHADER()
+        .enable(Feature::PreferMonolithicPipelinesOverLibraries)
+        .enable(Feature::SlowDownMonolithicPipelineCreationForTesting),
+    ES3_VULKAN_SWIFTSHADER()
+        .enable(Feature::PreferMonolithicPipelinesOverLibraries)
+        .disable(Feature::MergeProgramPipelineCachesToGlobalCache));
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_ES31);
 ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_ES31, ES31_VULKAN(), ES31_VULKAN_SWIFTSHADER());
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerfCounterTest_LoadStoreOp_ES31);
+ANGLE_INSTANTIATE_TEST(VulkanPerfCounterTest_LoadStoreOp_ES31,
+                       ES31_VULKAN(),
+                       ES31_VULKAN_SWIFTSHADER());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest_MSAA);
 ANGLE_INSTANTIATE_TEST(VulkanPerformanceCounterTest_MSAA,
