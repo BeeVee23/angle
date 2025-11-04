@@ -34,6 +34,24 @@
       "parentUuid": "761b824f_e2185dcf",
       "revId": "e1d76e71047dbc6bc8414e0fa1dae3bf7778317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfe96bc_3f582d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-04T21:46:28Z",
+      "side": 1,
+      "message": "This change could break things like we noticed on Fuchsia, but things are broken without it too. Not great, but perhaps we can land this _and_ later land the fix you are applying over this a few days after it lands in Canary",
+      "parentUuid": "38dae811_92bd017a",
+      "revId": "e1d76e71047dbc6bc8414e0fa1dae3bf7778317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
