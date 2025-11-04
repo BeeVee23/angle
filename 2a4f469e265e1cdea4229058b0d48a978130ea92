@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77eba8ba_d6bd6512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-04T19:02:16Z",
+      "side": 1,
+      "message": "LGTM, do you have a link to the upstream bug/patch? We may know more people to help get it landed",
+      "revId": "2a4f469e265e1cdea4229058b0d48a978130ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
