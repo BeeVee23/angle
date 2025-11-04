@@ -702,6 +702,63 @@ TEST_P(SRGBTextureTestES3, SRGBDecodeOverridePriority)
     EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);
 }
 
+// GL_RGBA, GL_RGB and GL_SRGB_ALPHA_EXT, GL_SRGB_EXT should be compatible formats and valid
+// combination.
+TEST_P(SRGBTextureTestES3, SRGBFormatCombinationValidation)
+{
+    ANGLE_SKIP_TEST_IF(IsOzone() && IsIntel() && IsOpenGLES());
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_sRGB"));
+
+    typedef struct formatCombination
+    {
+        GLint internalformat;
+        GLenum format;
+        GLenum subFormat;
+    } formatCombination;
+
+    std::vector<formatCombination> combinations = {
+        {GL_SRGB_EXT, GL_RGB, GL_RGB},
+        {GL_SRGB_EXT, GL_SRGB_EXT, GL_RGB},
+        {GL_SRGB_ALPHA_EXT, GL_RGBA, GL_SRGB_ALPHA_EXT},
+        {GL_SRGB_ALPHA_EXT, GL_SRGB_ALPHA_EXT, GL_SRGB_ALPHA_EXT},
+        {GL_SRGB8, GL_SRGB_EXT, GL_RGB},
+        {GL_SRGB8_ALPHA8, GL_SRGB_ALPHA_EXT, GL_SRGB_ALPHA_EXT},
+        {GL_SRGB_EXT, GL_RGB, GL_SRGB_EXT},
+        {GL_SRGB_EXT, GL_SRGB_EXT, GL_SRGB_EXT},
+        {GL_SRGB_ALPHA_EXT, GL_RGBA, GL_RGBA},
+        {GL_SRGB_ALPHA_EXT, GL_SRGB_ALPHA_EXT, GL_RGBA},
+        {GL_SRGB8, GL_SRGB_EXT, GL_SRGB_EXT},
+        {GL_SRGB8_ALPHA8, GL_SRGB_ALPHA_EXT, GL_RGBA},
+    };
+
+    constexpr GLColor linearColor(132, 55, 219, 255);
+    constexpr GLColor srgbColor(190, 128, 238, 255);
+
+    for (auto comb : combinations)
+    {
+        GLTexture texSRGB;
+        glBindTexture(GL_TEXTURE_2D, texSRGB);
+
+        glTexImage2D(GL_TEXTURE_2D, 0, comb.internalformat, 1, 1, 0, comb.format, GL_UNSIGNED_BYTE,
+                     nullptr);
+        EXPECT_GL_NO_ERROR();
+
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 1, 1, comb.subFormat, GL_UNSIGNED_BYTE,
+                        srgbColor.data());
+        EXPECT_GL_NO_ERROR();
+
+        glUseProgram(mProgram);
+        glUniform1i(mTextureLocation, 0);
+
+        glDisable(GL_DEPTH_TEST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        drawQuad(mProgram, "position", 0.5f);
+
+        EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);
+    }
+}
+
 // Test that mipmaps are generated correctly for sRGB textures
 TEST_P(SRGBTextureTestES3, GenerateMipmaps)
 {
