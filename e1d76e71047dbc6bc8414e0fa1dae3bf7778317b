@@ -16,6 +16,24 @@
       "message": "Do we want to backport this, knowing that it needs additional fixes?\n\nCould we land a revert in M142 for the change that introduced the bug instead?",
       "revId": "e1d76e71047dbc6bc8414e0fa1dae3bf7778317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38dae811_92bd017a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-04T21:43:34Z",
+      "side": 1,
+      "message": "Not sure how reverting this change would work for a specific branch via cherry-picking.\nSince this change is already in M143 and fixes the issue in the Chromium bug, I think it can still be backported. Additional changes will also roll into the next branches, and cherry-picked if needed.\nWhat do you think?",
+      "parentUuid": "761b824f_e2185dcf",
+      "revId": "e1d76e71047dbc6bc8414e0fa1dae3bf7778317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
