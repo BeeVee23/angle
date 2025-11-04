@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c037d8_a350f408",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-04T15:45:17Z",
+      "side": 1,
+      "message": "We don\u0027t `auto` except for iterators!\n\n```suggestion\n        const size_t paddedBufferSize \u003d\n```",
+      "revId": "e5224a19765256b8dc897fc6d10e7e47a5a657ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9818ed_16700702",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-04T15:45:17Z",
+      "side": 1,
+      "message": "super nit:\n\n```suggestion\n        const VkDeviceSize bufferSize          \u003d renderer-\u003epadVertexAttribBufferSizeIfNeeded(bufferVk-\u003egetSize());\n```",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 77
+      },
+      "revId": "e5224a19765256b8dc897fc6d10e7e47a5a657ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
