@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "152d6d64_9e87d1dc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 8030,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-04T01:06:54Z",
+      "side": 1,
+      "message": "Thanks for all your previous hard work :) \n\nhttps://chromium-review.googlesource.com/c/angle/angle/+/2967625\nhttps://chromium-review.googlesource.com/c/angle/angle/+/2743666",
+      "parentUuid": "0b630777_778e5c99",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75e468fb_2e5ec8bb",
