@@ -87,6 +87,24 @@
       "parentUuid": "2221216c_4e509cb2",
       "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75c31e3_4ff9c9ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3747350
+      },
+      "writtenOn": "2025-11-04T02:10:53Z",
+      "side": 1,
+      "message": "Got it, I will try to add some necessary functional tests and rebase this patch",
+      "parentUuid": "1df3d582_c541b70a",
+      "revId": "4a28dfd962d9dd98e418b3ece2d7b293b3324fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
