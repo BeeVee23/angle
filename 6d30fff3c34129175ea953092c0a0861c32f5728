@@ -52,6 +52,24 @@
       "parentUuid": "c9eed8e6_2a975bf2",
       "revId": "6d30fff3c34129175ea953092c0a0861c32f5728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00cd64f_8672ffe0",
+        "filename": "src/libANGLE/renderer/metal/TextureMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-04T19:15:33Z",
+      "side": 1,
+      "message": "The pre-existing bug is in the frontend as the latter does not have a way to get an effective max level. In the interest of moving this forward, let\u0027s add a Metal-specific workaround first and continue in follow-up CLs.",
+      "parentUuid": "ae193548_64825eb6",
+      "revId": "6d30fff3c34129175ea953092c0a0861c32f5728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
