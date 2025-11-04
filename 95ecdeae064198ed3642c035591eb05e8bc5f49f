@@ -51,6 +51,24 @@
       "parentUuid": "81090da8_e7c68e31",
       "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6567fd_94213ed2",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-11-04T19:21:40Z",
+      "side": 1,
+      "message": "Thanks. I linked the two new bugs to this one.",
+      "parentUuid": "853929b2_31cdc224",
+      "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
