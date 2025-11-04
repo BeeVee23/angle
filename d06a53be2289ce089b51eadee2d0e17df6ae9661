@@ -16,6 +16,24 @@
       "message": "Fixed a bug in CL 1 where I had dropped actually taking `maxTexelBufferElements` into account ^_^",
       "revId": "d06a53be2289ce089b51eadee2d0e17df6ae9661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8595382_fdb1637e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-04T19:03:58Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "parentUuid": "9726cbf5_b3a9a711",
+      "revId": "d06a53be2289ce089b51eadee2d0e17df6ae9661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
