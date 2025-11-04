@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3366688b_39861fa0",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 5451,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-04T00:56:01Z",
+      "side": 1,
+      "message": "Thank you. I removed the `TODO` and added a test to verify attaching non-zero miplevel with `glFramebufferTextureMultisampleMultiviewOVR()` works: https://chromium-review.googlesource.com/c/angle/angle/+/7076000/25/src/tests/gl_tests/MultiviewMultisampledRenderToTextureTest.cpp#1150",
+      "parentUuid": "68420f8f_e8302967",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b630777_778e5c99",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 23
@@ -65,6 +83,24 @@
       "writtenOn": "2025-11-01T01:48:18Z",
       "side": 1,
       "message": "Are these required by the spec? GL has this concept of framebuffer completeness, and when the samples mismatch, the framebuffer is incomplete. You don\u0027t get an error when trying to bind textures to framebuffers, but rather later at draw time framebuffer completeness is checked.\n\nYou can add a test like this, which is supposed to work:\n\n* Create a framebuffer with two msrtt-multiview attachments, use sample count 4 for both.\n* Draw\n* Call glFramebufferTextureMultisampleMultiviewOVR, replacing one attachment with another texture with sample count 2\n* Call glFramebufferTextureMultisampleMultiviewOVR, replacing the other attachment with another texture with sample count 2\n* Draw\n\nThe above test should succeed, but if I\u0027m not mistaken it will instead give an error when swapping the first attachment.",
+      "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d141028e_5d606d51",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-04T00:56:01Z",
+      "side": 1,
+      "message": "Thank you. I checked the spec again and it indeed mention that consistent sample count is required for Framebuffer completeness:\n\nIn https://registry.khronos.org/OpenGL/extensions/OVR/OVR_multiview_multisampled_render_to_texture.txt:\n\n    The framebuffer completeness rules are fully specified\n    by the combination of the added rules in EXT_multisampled_render_to_texture\n    and OVR_multiview, i.e., the number of views and the number of samples\n    must both match across attachments.\n\nIn https://registry.khronos.org/OpenGL/extensions/EXT/EXT_multisampled_render_to_texture.txt:\n\n    Additions to section 4.4.5 of the OpenGL ES 2.0 Specification\n    (Framebuffer Completeness)\n          * The value of RENDERBUFFER_SAMPLES_EXT is the same for all \n          attached renderbuffers; the value of TEXTURE_SAMPLES_EXT \n          is the same for all texture attachments; and, if the attached \n          images are a mix of renderbuffers and textures, the value of \n          RENDERBUFFER_SAMPLES_EXT matches the value of TEXTURE_-\n          SAMPLES_EXT.\n          FRAMEBUFFER_INCOMPLETE_MULTISAMPLE\n\nI removed this test and added another 2 tests:\n\n1. Test you described: https://chromium-review.googlesource.com/c/angle/angle/+/7076000/25/src/tests/gl_tests/MultiviewMultisampledRenderToTextureTest.cpp#651\n\n2. Test that different render-texture-sample count will result framebuffer incompleteness error: https://chromium-review.googlesource.com/c/angle/angle/+/7076000/25/src/tests/gl_tests/MultiviewMultisampledRenderToTextureTest.cpp#804",
+      "parentUuid": "75e468fb_2e5ec8bb",
       "revId": "5a24cf0148da7c0280c88c69e89c5a61d519ac9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
