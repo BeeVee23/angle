@@ -39,6 +39,52 @@
       },
       "revId": "e5224a19765256b8dc897fc6d10e7e47a5a657ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3582c104_4494c3e1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 7160,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-04T18:52:24Z",
+      "side": 1,
+      "message": "Suggest\n```\nASSERT(mFeatures.padBuffersToMaxVertexAttribStride.enabled || mMaxVertexAttribStride\u003d\u003d0);\nreturn bufferSize + mMaxVertexAttribStride;\n```",
+      "range": {
+        "startLine": 7154,
+        "startChar": 4,
+        "endLine": 7160,
+        "endChar": 47
+      },
+      "revId": "e5224a19765256b8dc897fc6d10e7e47a5a657ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6f3a4d_85092cda",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-04T18:52:24Z",
+      "side": 1,
+      "message": "This can be removed now, I think.",
+      "range": {
+        "startLine": 260,
+        "startChar": 17,
+        "endLine": 260,
+        "endChar": 41
+      },
+      "revId": "e5224a19765256b8dc897fc6d10e7e47a5a657ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
