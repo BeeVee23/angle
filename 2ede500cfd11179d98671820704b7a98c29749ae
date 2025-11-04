@@ -190,6 +190,30 @@
       },
       "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "349e1be6_33df16e8",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-04T21:09:00Z",
+      "side": 1,
+      "message": "The OpenGL WG decided that `bufSize` validation in `glReadnPixels` **must not** depend on the pixel pack buffer state.\n\nTo make progress here, we need to fix Chromium first.",
+      "parentUuid": "3bb8dc28_672c0261",
+      "range": {
+        "startLine": 7446,
+        "startChar": 24,
+        "endLine": 7446,
+        "endChar": 83
+      },
+      "revId": "2ede500cfd11179d98671820704b7a98c29749ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
