@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e831f4b_cf054257",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-04T20:37:52Z",
+      "side": 1,
+      "message": "Not in ANGLE, no.",
+      "parentUuid": "13b435cd_9570e1f6",
+      "revId": "e5224a19765256b8dc897fc6d10e7e47a5a657ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd9818ed_16700702",
