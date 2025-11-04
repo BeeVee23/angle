@@ -1,6 +1,6 @@
 [submodule "build"]
 	path = build
-	url = https://chromium.googlesource.com/chromium/src/build
+	url = https://github.com/victorvianna/chromium-build
 	gclient-condition = not build_with_chromium
 [submodule "buildtools"]
 	path = buildtools
