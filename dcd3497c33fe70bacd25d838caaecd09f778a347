@@ -22,6 +22,30 @@
       },
       "revId": "dcd3497c33fe70bacd25d838caaecd09f778a347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db4426d_568222c1",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-04T20:25:13Z",
+      "side": 0,
+      "message": "Not sure about the WebGL test on Fuchsia, but during a local trace test (`age_of_origins_z`) on a device with padding enabled, among the value of difference observed between the two values here were 2048, 2060, 2061, 2064, 2076, 2080 and 2096.\n\nFor the Fuchsia bot, I tried adding the padding before `kBufferSizeGranularity` (in `BufferVk::acquireBufferHelper()`). I also tried moving the padding after `BufferVk::shouldRedefineStorage()`. However, the tests on the bot in question (which does not use `BindVertexBuffers2()` and goes through `getBufferForVertexArray()`) still fail in both cases.",
+      "parentUuid": "4d315d14_ffc47fe1",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1011,
+        "endChar": 72
+      },
+      "revId": "dcd3497c33fe70bacd25d838caaecd09f778a347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
