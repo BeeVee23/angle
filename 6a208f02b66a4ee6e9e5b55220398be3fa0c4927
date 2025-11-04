@@ -16,6 +16,24 @@
       "message": "This code is now repeated in a handful of places (BufferVk.cpp, vk_helpers.cpp).\n\nHow about adding a helper in renderer like `padVertexAttribBufferSize()` and use it everywhere?",
       "revId": "6a208f02b66a4ee6e9e5b55220398be3fa0c4927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa91fd7_264c0b85",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-04T01:02:01Z",
+      "side": 1,
+      "message": "Done (`padVertexAttribBufferSizeIfNeeded()`)",
+      "parentUuid": "bbea258f_73e00589",
+      "revId": "6a208f02b66a4ee6e9e5b55220398be3fa0c4927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

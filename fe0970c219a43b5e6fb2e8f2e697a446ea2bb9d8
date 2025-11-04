@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f911f4_f9b9d925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-04T01:02:01Z",
+      "side": 1,
+      "message": "Note: Currently the difference between the sizes of `bufferHelper` and `bufferVk` is not always `mMaxVertexAttribStride`. Sometimes, there is a bit more difference that shows up, which could be the result of setting other alignments.\n\nFor testing, I tried adding the padding before `kBufferSizeGranularity` (in `BufferVk::acquireBufferHelper()`) and moving it after (`BufferVk::shouldRedefineStorage()`), both cases using size of `bufferHelper` in the vertex array function. However, the tests on the bot in question (which does not use `BindVertexBuffers2()` and goes through `getBufferForVertexArray()`) still fail in both cases.",
+      "revId": "fe0970c219a43b5e6fb2e8f2e697a446ea2bb9d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
