@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78c08de_3ddb3d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-04T06:24:16Z",
+      "side": 1,
+      "message": "As discussed in the email about first contribution to ANGLE",
+      "revId": "adbbe8594b0f3d9228c0e18c11c8301697dbb05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
