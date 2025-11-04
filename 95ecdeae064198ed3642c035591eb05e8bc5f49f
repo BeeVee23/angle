@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2d7ec7_b64a48a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-11-04T00:52:09Z",
+      "side": 1,
+      "message": "Thanks Ricardo for pushing this forward - it seems OK to me to skip the new test on the other platforms. One request about the bookkeeping.\n\n+ynovikov - the test flakes are concerning - is there anything that can be done about these?",
+      "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81090da8_e7c68e31",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-11-04T00:52:09Z",
+      "side": 1,
+      "message": "Could you please file a new bug for these crashes and reference it? 451876199 was specifically about the Metal backend, so I think we should track fixing this code in other backends under another bug.",
+      "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
