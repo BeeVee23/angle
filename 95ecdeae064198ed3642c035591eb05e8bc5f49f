@@ -33,6 +33,24 @@
       "message": "Could you please file a new bug for these crashes and reference it? 451876199 was specifically about the Metal backend, so I think we should track fixing this code in other backends under another bug.",
       "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853929b2_31cdc224",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2025-11-04T07:23:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "81090da8_e7c68e31",
+      "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
