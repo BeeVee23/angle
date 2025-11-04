@@ -16,6 +16,24 @@
       "message": "Another reason to consider having Skia give us this info instead of querying them from the driver",
       "revId": "83706fbef48d812916b1a879932cee879c9b0dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89bb3e4_29d3555f",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-04T16:43:05Z",
+      "side": 1,
+      "message": "Agreed. At this point I\u0027m hoping the caching improvements give us everything we need to just remove this whole code path.",
+      "parentUuid": "2761b508_6131fa03",
+      "revId": "83706fbef48d812916b1a879932cee879c9b0dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
