@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761b824f_e2185dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-04T19:59:08Z",
+      "side": 1,
+      "message": "Do we want to backport this, knowing that it needs additional fixes?\n\nCould we land a revert in M142 for the change that introduced the bug instead?",
+      "revId": "e1d76e71047dbc6bc8414e0fa1dae3bf7778317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
