@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f31514_98431ee2",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T02:17:59Z",
+      "side": 1,
+      "message": "FYI, right after the following `if` is when we think the framebuffer has changed in _some_ way.\n\nIf you unconditionally call `mCachedAttachmentsInfo.clear();` after the next `if`, that should also work, right? On rare occasions, this check invalidates the cache less often because the desc remains the same while some other thing changes (like sample count below), but that should be very rare.\n\nAnyway, my point is if you do that, then you don\u0027t need to track `cachedFramebufferDesc`.",
+      "range": {
+        "startLine": 2745,
+        "startChar": 0,
+        "endLine": 2748,
+        "endChar": 5
+      },
+      "revId": "7cc1c8f153d2588557ad5fd6ae44fc9124781416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
