@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4feb4e8_9ddbde41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-05T22:18:21Z",
+      "side": 1,
+      "message": "Moved clearing the cached info after the point where we return early in case the framebuffer desc and other info match.",
+      "parentUuid": "133515d1_65fcf1a7",
+      "revId": "b3c649b8aced55dc5175a9d2239af1a59bf84856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a326ed20_62033545",
