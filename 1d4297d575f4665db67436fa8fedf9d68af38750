@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d92db2_1f29e524",
+        "filename": "BUILD.gn",
+        "patchSetId": 102
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Yes. I plan to make that change separately because I\u0027m pretty sure a number of other preparations need to be made, for example to our gn-\u003eblueprint script to roll ANGLE to Android. Once building this is harmless, I\u0027ll make it a dynamic choice.",
+      "parentUuid": "f2776af6_3951fc7e",
+      "range": {
+        "startLine": 426,
+        "startChar": 15,
+        "endLine": 426,
+        "endChar": 23
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb2ac21c_4623e0a6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "Given that some of these work around driver bugs, do we still need them? They seem like very old driver bugs, but still",
+      "range": {
+        "startLine": 1059,
+        "startChar": 23,
+        "endLine": 1059,
+        "endChar": 48
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282aaa8a_654945da",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 102
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "We might not, it would need someone to disable them and see what blows up in Chrome. A good number of them are pre-metal mac bugs as I understand :-S",
+      "parentUuid": "cb2ac21c_4623e0a6",
       "range": {
         "startLine": 1059,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d235e5eb_30a84b89",
+        "filename": "src/compiler/translator/glsl/OutputGLSLBase.cpp",
+        "patchSetId": 102
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "If it\u0027s not a symbol. Like if this is `interfaceblock[i].member`, then `left` is a binary node, not a symbol node.",
+      "parentUuid": "db20812c_d08d2c41",
+      "range": {
+        "startLine": 720,
+        "startChar": 58,
+        "endLine": 720,
+        "endChar": 65
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b29437d_b5cd8d3f",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "So, r6 was calculated first, obviously there\u0027s no problem with this example shader but does this cause bugs with argument evaluation order?",
+      "range": {
+        "startLine": 592,
+        "startChar": 53,
+        "endLine": 593,
+        "endChar": 12
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c43bd4_09629a66",
+        "filename": "src/compiler/translator/ir/doc/README.md",
+        "patchSetId": 102
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Hah, yes the IR does have a bug with that, and it\u0027s something I realized just the other week when you discovered evaluation order is broken everywhere.\n\nThis is the plan to fix it: anglebug.com/454016926",
+      "parentUuid": "7b29437d_b5cd8d3f",
       "range": {
         "startLine": 592,
         "startChar": 53,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e0d187_ab55ebf6",
+        "filename": "src/compiler/translator/ir/doc/README.md",
+        "patchSetId": 102
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1e39b5_7539d3a3",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 723,
+        "endChar": 34
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878b9cad_46eab444",
@@ -146,6 +266,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "nit: wording",
+      "range": {
+        "startLine": 838,
+        "startChar": 0,
+        "endLine": 839,
+        "endChar": 19
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf64172_045a3add",
+        "filename": "src/compiler/translator/ir/doc/README.md",
+        "patchSetId": 102
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878b9cad_46eab444",
       "range": {
         "startLine": 838,
         "startChar": 0,
@@ -181,6 +325,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d4486406_1083b679",
+        "filename": "src/compiler/translator/ir/src/ast.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Renamed to `create_*`",
+      "parentUuid": "904a106e_4de44c6a",
+      "range": {
+        "startLine": 289,
+        "startChar": 7,
+        "endLine": 289,
+        "endChar": 24
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "41ae40aa_51f19225",
         "filename": "src/compiler/translator/ir/src/ast.rs",
         "patchSetId": 102
@@ -192,6 +360,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "Note to self: figure out what happens when a swizzled variable (a pointer) is used as an l-value/outparam. How does it ensure that it is actually referencing the original variable?\n\nAnswer for self: the ast::Target impls build up expressions piece by piece when they encounter new instructions, and they just use the same textual representation (or AST deepCopies). These expressions won\u0027t have side effects so it\u0027s okay to use them.",
+      "range": {
+        "startLine": 370,
+        "startChar": 27,
+        "endLine": 370,
+        "endChar": 48
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41738576_24de0e6b",
+        "filename": "src/compiler/translator/ir/src/ast.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "One of the reasons `Access` being its own instruction is convenient.",
+      "parentUuid": "41ae40aa_51f19225",
       "range": {
         "startLine": 370,
         "startChar": 27,
@@ -219,6 +411,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "999f198f_4bcebb27",
+        "filename": "src/compiler/translator/ir/src/builder.h",
+        "patchSetId": 102
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb8a5cd_1b191617",
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa48c378_2df1211d",
@@ -232,6 +442,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "If we ever add more functions here, and they ever need to allocate AST nodes in the global pool allocator, they will need to take a `*mut PoolAllocator` and set it right? Just checking I understand this.",
+      "range": {
+        "startLine": 131,
+        "startChar": 18,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed61e84_8fea6d40",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "I don\u0027t expect we\u0027d have anything else here to create AST nodes. Ultimately, when we get to `compile.rs`, we\u0027ll just return the result to C++. In the interim, `generate_ast` should be all that\u0027s needed.",
+      "parentUuid": "fa48c378_2df1211d",
       "range": {
         "startLine": 131,
         "startChar": 18,
@@ -265,6 +499,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8795b7_4b4f9190",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Amazing, did you just guess that? That\u0027s exactly what I\u0027m working around. Took my a a good few hours to figure out there are two copies of the static lib, and we\u0027re jumping out of libGLESv2.so into the copy static linked into the test executable 😐. Turned out it\u0027s a known issue (https://crbug.com/418073233) and Łukasz is working on a proper fix (https://github.com/rust-lang/rfcs/pull/3834)\n\nSome more context: https://chat.google.com/room/AAAAk1UCFGg/LXcd1dIrKpA",
+      "parentUuid": "dec455e6_71df4d79",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 42
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7cefb38_9912977d",
@@ -278,6 +536,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "why have these `new` functions instead of just the constructor? Is it for macro or something? Or just consistency?",
+      "range": {
+        "startLine": 783,
+        "startChar": 11,
+        "endLine": 783,
+        "endChar": 14
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684ec621_cef0ce9b",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "I don\u0027t know, seemed like The Rust Way? Maybe a little less wordy so the field names don\u0027t have to be spelled out. I\u0027d be happy to refactor if there\u0027s a style guide or de facto standard about it",
+      "parentUuid": "f7cefb38_9912977d",
       "range": {
         "startLine": 783,
         "startChar": 11,
@@ -311,6 +593,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d605cd9_0ad94c3e",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Yeah, this wording is not accurate. Reworded",
+      "parentUuid": "92bb5e44_8262f2fe",
+      "range": {
+        "startLine": 887,
+        "startChar": 84,
+        "endLine": 887,
+        "endChar": 87
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1d29f0_c2530a84",
@@ -324,6 +630,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "these pointers are really more like references, since they can\u0027t be null and they can\u0027t change what they are pointing to, right? Though... That ship has sailed",
+      "range": {
+        "startLine": 1842,
+        "startChar": 11,
+        "endLine": 1842,
+        "endChar": 21
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e54475b_0730e40c",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Agreed, but it matches SPIR-V terminology. I\u0027d rather keep it for that reason.",
+      "parentUuid": "8d1d29f0_c2530a84",
       "range": {
         "startLine": 1842,
         "startChar": 11,
@@ -357,6 +687,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f005c63_8ec6c04f",
+        "filename": "src/compiler/translator/ir/src/transform/astify.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Removed the TODO, I actually did all the tests I wanted.",
+      "parentUuid": "866790ca_ddf2393e",
+      "range": {
+        "startLine": 908,
+        "startChar": 3,
+        "endLine": 908,
+        "endChar": 7
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa977a4_6d055719",
@@ -380,6 +734,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555bb9ce_0d99a148",
+        "filename": "src/compiler/translator/ir/src/traverser.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa977a4_6d055719",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ae18766_99bfd6fb",
@@ -393,6 +771,30 @@
       "writtenOn": "2025-11-05T12:42:12Z",
       "side": 1,
       "message": "```suggestion\n//   transforming an instruction that produces a given id, use instruction::make_with_result_id! on the\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 76,
+        "endLine": 11,
+        "endChar": 92
+      },
+      "revId": "1d4297d575f4665db67436fa8fedf9d68af38750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9a69c7_604f2af6",
+        "filename": "src/compiler/translator/ir/src/traverser.rs",
+        "patchSetId": 102
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ae18766_99bfd6fb",
       "range": {
         "startLine": 11,
         "startChar": 76,
