@@ -44,4 +44,9 @@ int GetANGLESHVersion()
 {
     return ANGLE_SH_VERSION;
 }
+
+const char *GetCLSPVCommitHash()
+{
+    return CLSPV_COMMIT_HASH;
+}
 }  // namespace angle

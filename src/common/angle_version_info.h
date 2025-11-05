@@ -17,6 +17,7 @@ int GetANGLECommitHashSize();
 const char *GetANGLEShaderProgramVersion();
 int GetANGLEShaderProgramVersionHashSize();
 int GetANGLESHVersion();
+const char *GetCLSPVCommitHash();
 }  // namespace angle
 
 #endif  // COMMON_VERSION_INFO_H_

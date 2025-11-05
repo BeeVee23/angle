@@ -151,6 +151,29 @@ with open(output_file, 'w') as hfile:
     hfile.write('#define ANGLE_COMMIT_DATE "%s"\n' % commit_date)
     hfile.write('#define ANGLE_COMMIT_POSITION %s\n' % commit_position)
 
+clspv_commit_id = None
+clspv_commit_id_size = 12
+clspv_commit_date = 'unknown date'
+clspv_commit_position = '0'
+
+try:
+    clspv_commit_id = grab_output(
+        'cd third_party/clspv/src/ && git rev-parse --short=%d HEAD' % commit_id_size, cwd)
+    clspv_commit_id += grab_output(
+        'cd third_party/clspv/src/ && git diff --quiet HEAD --ignore-submodules -- || echo "-dirty"',
+        cwd)
+    clspv_commit_date = grab_output('cd third_party/clspv/src/ && git show -s --format=%ci HEAD',
+                                    cwd) or commit_date
+    clspv_commit_position = get_commit_position(cwd) or commit_position
+except:
+    pass
+
+with open(output_file, 'a') as hfile:
+    hfile.write('#define CLSPV_COMMIT_HASH "%s"\n' % (clspv_commit_id or "unknown hash"))
+    hfile.write('#define CLSPV_COMMIT_HASH_SIZE %d\n' % clspv_commit_id_size)
+    hfile.write('#define CLSPV_COMMIT_DATE "%s"\n' % clspv_commit_date)
+    hfile.write('#define CLSPV_COMMIT_POSITION %s\n' % clspv_commit_position)
+
 if depfile:
     inputs = []
     if git_dir_exists:
