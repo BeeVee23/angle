@@ -406,6 +406,30 @@
       },
       "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adfd4e71_e42ade43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-05T15:43:08Z",
+      "side": 1,
+      "message": "Since this is a deqp bug, it\u0027s ok to suppress it so this change can land.\n\nAt the same time, we can also make sure paletted textures aren\u0027t placed first when querying GL_COMPRESSED_TEXTURE_FORMATS.",
+      "parentUuid": "4656ffe2_b3181187",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "d4f0d026b705aeb83e3b0258a67292b7184ece19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
