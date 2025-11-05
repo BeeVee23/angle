@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9d8e5c_f286c88a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-11-05T16:06:11Z",
+      "side": 1,
+      "message": "You mean these 2?\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-test/31927/overview\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-test/31934/overview\nSeems to be because of a recent OS/driver upgrade we did on NVIDIA.\nThese didn\u0027t seem to be too flaky on the experimental bot though.\nWe\u0027ll need to monitor a bit more.",
+      "parentUuid": "8e2d7ec7_b64a48a1",
+      "revId": "95ecdeae064198ed3642c035591eb05e8bc5f49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81090da8_e7c68e31",
