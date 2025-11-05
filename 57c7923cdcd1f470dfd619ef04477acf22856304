@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c9bbb5_7f88fbbe",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-05T16:59:31Z",
+      "side": 1,
+      "message": "See the other comment in shabi\u0027s thread as well.",
+      "parentUuid": "099cd830_aebb5e40",
+      "range": {
+        "startLine": 2874,
+        "startChar": 5,
+        "endLine": 2878,
+        "endChar": 32
+      },
+      "revId": "57c7923cdcd1f470dfd619ef04477acf22856304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a0fc859_c69e12be",
