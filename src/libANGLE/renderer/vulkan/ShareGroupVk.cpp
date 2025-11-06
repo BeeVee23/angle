@@ -130,19 +130,39 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
         return angle::Result::Continue;
     }
 
-    vk::ProtectionTypes protectionTypes;
-    protectionTypes.set(contextVk->getProtectionType());
+    vk::ScopedQueueSerialIndex index;
+    ANGLE_TRY(mRenderer->allocateScopedQueueSerialIndex(&index));
+
+    vk::RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(mRenderer);
+    ANGLE_VK_TRY(contextVk,
+                 semaphore.get().get().init(mRenderer->getDevice(), VK_SEMAPHORE_TYPE_BINARY));
+
+    // First, submit already flushed commands / wait semaphores into the source Priority VkQueue.
+    // Commands that are in the Secondary Command Buffers will be flushed into the new VkQueue.
+    // Submit commands and attach Signal Semaphore.
+    size_t contextIndex = 0;
     for (auto context : getContexts())
     {
-        protectionTypes.set(vk::GetImpl(context.second)->getProtectionType());
+        ContextVk *sharedContextVk           = vk::GetImpl(context.second);
+        const vk::Semaphore *signalSemaphore = nullptr;
+
+        QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
+        // Submit semaphore only if this is the last submission (all into the same VkQueue).
+        if (++contextIndex == getContexts().size())
+        {
+            // Update QueueSerial to collect semaphore using the latest possible queueSerial.
+            semaphore.get().setQueueSerial(queueSerial);
+            signalSemaphore = &semaphore.get().get();
+        }
+        ANGLE_TRY(mRenderer->submitCommands(sharedContextVk, sharedContextVk->getProtectionType(),
+                                            mContextsPriority, signalSemaphore, nullptr, {},
+                                            queueSerial, sharedContextVk->getCommandsState()));
     }
 
-    {
-        vk::ScopedQueueSerialIndex index;
-        ANGLE_TRY(mRenderer->allocateScopedQueueSerialIndex(&index));
-        ANGLE_TRY(mRenderer->submitPriorityDependency(contextVk, protectionTypes, mContextsPriority,
-                                                      newPriority, index.get()));
-    }
+    QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
+    semaphore.get().setQueueSerial(queueSerial);
+    ANGLE_TRY(mRenderer->queueSubmitWaitSemaphore(contextVk, newPriority, semaphore.get().get(),
+                                                  VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
 
     for (auto context : getContexts())
     {
