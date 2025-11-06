@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abae85c2_9be5940b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "nit: suggests changing the comment to `diff.splitlines() looks like:`",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59ddb2f_dc4da8a4",
+        "filename": "src/tests/gl_tests/AdvancedBlendTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "This test does not test multiply in glBlendEquation(), is that intentional?",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac487ba_44a69306",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3261,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "Can the shader be compiled successfully and at the same time also hasError?",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f87487f_b16289ac",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3390,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "So it is possible that if only `GL_ANGLE_clip_cull_distance` is supported, maxCullDistances is 0?",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d4ecbf_ada7f4b6",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "This is a bit confusing, why does the \"coherent\" shader need \"noncoherent\" extension support?",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95270dfc_2a1606af",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3683,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "Original test code seems to use \"#version 310 es\", does that matter?",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b6867f_e6eebbf8",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3737,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "This test doesn\u0027t seem to use `layout(blend_support_*)`",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bfb7e7_ea2cfb6d",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3775,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-06T18:39:50Z",
+      "side": 1,
+      "message": "I am confused why is this shader code expected to fail? Isn\u0027t the test on line 3757 validating that if the shader code has `#extension GL_OES_texture_cube_map_array: enable`, the shader should compile successfully?",
+      "revId": "fc014142b863fb60139545c249d8301c0261ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
