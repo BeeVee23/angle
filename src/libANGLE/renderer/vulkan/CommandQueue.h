@@ -229,9 +229,6 @@ class CommandsState : angle::NonCopyable
 
     angle::Result getCommandsAndWaitSemaphores(
         ErrorContext *context,
-        ProtectionType protectionType,
-        CommandBatch *batchOut,
-        std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
         std::vector<VkSemaphore> *waitSemaphoresOut,
         std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut);
 
@@ -243,6 +240,13 @@ class CommandsState : angle::NonCopyable
 
     PrimaryCommandBuffer *getPrimaryCommands() { return &mPrimaryCommands; }
     SecondaryCommandBufferCollector *getSecondaryCommands() { return &mSecondaryCommands; }
+
+    angle::Result ensurePrimaryCommandBufferValid(ErrorContext *context,
+                                                  const ProtectionType &protectionType)
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+        return ensurePrimaryCommandBufferValidLocked(context, protectionType);
+    }
 
   private:
     angle::Result ensurePrimaryCommandBufferValidLocked(ErrorContext *context,
@@ -371,7 +375,6 @@ class CommandQueue : angle::NonCopyable
                                  egl::ContextPriority priority,
                                  VkSemaphore signalSemaphore,
                                  SharedExternalFence &&externalFence,
-                                 std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign,
                                  const QueueSerial &submitQueueSerial,
                                  CommandsState &commandsState);
 

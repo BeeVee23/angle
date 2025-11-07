@@ -3742,9 +3742,24 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         dumpCommandStreamDiagnostics();
     }
 
-    ANGLE_TRY(mRenderer->submitCommands(
-        this, getProtectionType(), mContextPriority, signalSemaphore, externalFence,
-        std::move(mImagesToTransitionToForeign), mLastFlushedQueueSerial, mCommandState));
+    // If there are foreign images to transition, issue the barrier now.
+    if (!mImagesToTransitionToForeign.empty())
+    {
+        // It is possible for another thread to have made a submission just now, such that there is
+        // no primary command buffer anymore.  In that case, one has to be allocated to hold the
+        // barriers.
+        ANGLE_TRY(mCommandState.ensurePrimaryCommandBufferValid(this, getProtectionType()));
+
+        mCommandState.getPrimaryCommands()->pipelineBarrier(
+            VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, 0, 0, nullptr, 0,
+            nullptr, static_cast<uint32_t>(mImagesToTransitionToForeign.size()),
+            mImagesToTransitionToForeign.data());
+        mImagesToTransitionToForeign.clear();
+    }
+
+    ANGLE_TRY(mRenderer->submitCommands(this, getProtectionType(), mContextPriority,
+                                        signalSemaphore, externalFence, mLastFlushedQueueSerial,
+                                        mCommandState));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
