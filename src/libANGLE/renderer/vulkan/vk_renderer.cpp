@@ -7280,8 +7280,6 @@ void Renderer::initializeDeviceExtensionEntryPointsFromCore() const
 }
 
 angle::Result Renderer::submitCommands(vk::ErrorContext *context,
-                                       vk::ProtectionType protectionType,
-                                       egl::ContextPriority contextPriority,
                                        const vk::Semaphore *signalSemaphore,
                                        const vk::SharedExternalFence *externalFence,
                                        const QueueSerial &submitQueueSerial,
@@ -7297,8 +7295,7 @@ angle::Result Renderer::submitCommands(vk::ErrorContext *context,
         externalFenceCopy = *externalFence;
     }
 
-    ANGLE_TRY(mCommandQueue.submitCommands(context, protectionType, contextPriority,
-                                           signalVkSemaphore, std::move(externalFenceCopy),
+    ANGLE_TRY(mCommandQueue.submitCommands(context, signalVkSemaphore, std::move(externalFenceCopy),
                                            submitQueueSerial, commandsState));
 
     ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
