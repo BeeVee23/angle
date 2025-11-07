@@ -216,24 +216,18 @@ class CommandsState : angle::NonCopyable
 
     angle::Result flushOutsideRPCommands(Context *context,
                                          ProtectionType protectionType,
-                                         egl::ContextPriority priority,
                                          OutsideRenderPassCommandBufferHelper **outsideRPCommands);
     angle::Result flushRenderPassCommands(Context *context,
                                           const ProtectionType &protectionType,
-                                          const egl::ContextPriority &priority,
                                           const RenderPass &renderPass,
                                           VkFramebuffer framebufferOverride,
                                           RenderPassCommandBufferHelper **renderPassCommands);
 
-    void flushWaitSemaphores(ProtectionType protectionType,
-                             egl::ContextPriority priority,
-                             std::vector<VkSemaphore> &&waitSemaphores,
-                             std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
-
-    angle::Result getCommandsAndWaitSemaphores(
-        ErrorContext *context,
-        std::vector<VkSemaphore> *waitSemaphoresOut,
-        std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut);
+    const std::vector<VkSemaphore> &getWaitSemaphores() const { return mWaitSemaphores; }
+    const std::vector<VkPipelineStageFlags> &getWaitSemaphoreStageMasks() const
+    {
+        return mWaitSemaphoreStageMasks;
+    }
 
     void addWaitSemaphore(VkSemaphore waitSemaphores, VkPipelineStageFlags waitSemaphoreStageMasks)
     {
@@ -244,18 +238,17 @@ class CommandsState : angle::NonCopyable
     PrimaryCommandBuffer *getPrimaryCommands() { return &mPrimaryCommands; }
     SecondaryCommandBufferCollector *getSecondaryCommands() { return &mSecondaryCommands; }
 
-    angle::Result ensurePrimaryCommandBufferValid(ErrorContext *context,
-                                                  const ProtectionType &protectionType,
-                                                  const egl::ContextPriority &priority)
+    void reset()
     {
-        std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-        return ensurePrimaryCommandBufferValidLocked(context, protectionType, priority);
+        // mPrimaryCommands must already submitted
+        ASSERT(!mPrimaryCommands.valid());
+        mWaitSemaphores.clear();
+        mWaitSemaphoreStageMasks.clear();
     }
 
   private:
     angle::Result ensurePrimaryCommandBufferValidLocked(ErrorContext *context,
-                                                        const ProtectionType &protectionType,
-                                                        const egl::ContextPriority &priority);
+                                                        const ProtectionType &protectionType);
 
   public:
     // Command pool mutex lock shared with CommandPoolAccess
