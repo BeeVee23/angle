@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1127287_d8f43d53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2025-11-07T10:47:09Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org, @yuxinhu@google.com\nI was going to ask you to revert https://chromium-review.googlesource.com/c/angle/angle/+/7049637 once the app is fixed, instead of having this patch. \nHowever, as I mentioned in the bug, recently I found another app showing the exact same behavior. This makes me think that it would be better to just keep the workaround. \nI apologize for bothering you again. Could you please help me submit this patch? I am asking this because I don\u0027t have a permission for Commit-Queue+2. Thanks.",
+      "revId": "2e365efbf2ca6a0213d7fa3e358fe8f20a4937d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
