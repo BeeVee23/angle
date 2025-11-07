@@ -16,6 +16,24 @@
       "message": "@syoussefi@chromium.org, @yuxinhu@google.com\nI was going to ask you to revert https://chromium-review.googlesource.com/c/angle/angle/+/7049637 once the app is fixed, instead of having this patch. \nHowever, as I mentioned in the bug, recently I found another app showing the exact same behavior. This makes me think that it would be better to just keep the workaround. \nI apologize for bothering you again. Could you please help me submit this patch? I am asking this because I don\u0027t have a permission for Commit-Queue+2. Thanks.",
       "revId": "2e365efbf2ca6a0213d7fa3e358fe8f20a4937d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e1e9fc_8331a6b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-07T13:38:39Z",
+      "side": 1,
+      "message": "No worries. If we\u0027re allowing it past ESSL 100, there\u0027s little point in limiting to ESSL 310.\n\nBy the way, if you set AutoSubmit to +1, then your change will get submitted as soon as someone does CodeReview +2 (assuming no open comments)",
+      "parentUuid": "a1127287_d8f43d53",
+      "revId": "2e365efbf2ca6a0213d7fa3e358fe8f20a4937d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
