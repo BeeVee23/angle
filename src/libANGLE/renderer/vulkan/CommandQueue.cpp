@@ -574,45 +574,6 @@ void CommandsState::destroy(VkDevice device)
     mSecondaryCommands.releaseCommandBuffers();
 }
 
-void CommandsState::flushWaitSemaphores(ProtectionType protectionType,
-                                        std::vector<VkSemaphore> &&waitSemaphores,
-                                        std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
-{
-    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushWaitSemaphores");
-    ASSERT(!waitSemaphores.empty());
-    ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-
-    mWaitSemaphores.insert(mWaitSemaphores.end(), waitSemaphores.begin(), waitSemaphores.end());
-    mWaitSemaphoreStageMasks.insert(mWaitSemaphoreStageMasks.end(), waitSemaphoreStageMasks.begin(),
-                                    waitSemaphoreStageMasks.end());
-
-    waitSemaphores.clear();
-    waitSemaphoreStageMasks.clear();
-}
-
-angle::Result CommandsState::getCommandsAndWaitSemaphores(
-    ErrorContext *context,
-    std::vector<VkSemaphore> *waitSemaphoresOut,
-    std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut)
-{
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-
-    ASSERT(mPrimaryCommands.valid() || mSecondaryCommands.empty());
-
-    // Store the primary CommandBuffer and the reference to CommandPoolAccess in the in-flight list.
-    if (mPrimaryCommands.valid())
-    {
-        ANGLE_VK_TRY(context, mPrimaryCommands.end());
-    }
-
-    // Store wait semaphores.
-    *waitSemaphoresOut          = std::move(mWaitSemaphores);
-    *waitSemaphoreStageMasksOut = std::move(mWaitSemaphoreStageMasks);
-
-    return angle::Result::Continue;
-}
-
 // CommandQueue public API implementation. These must be thread safe and never called from
 // CommandQueue class itself.
 CommandQueue::CommandQueue()
@@ -873,29 +834,24 @@ angle::Result CommandQueue::submitCommands(ErrorContext *context,
     batch.setQueueSerial(submitQueueSerial);
     batch.setProtectionType(protectionType);
 
-    std::vector<VkSemaphore> waitSemaphores;
-    std::vector<VkPipelineStageFlags> waitSemaphoreStageMasks;
-
-    ANGLE_TRY(commandsState.getCommandsAndWaitSemaphores(context, &waitSemaphores,
-                                                         &waitSemaphoreStageMasks));
-
     batch.setPrimaryCommands(std::move(*commandsState.getPrimaryCommands()), &mCommandPoolAccess);
     // Store secondary Command Buffers.
     batch.setSecondaryCommands(std::move(*commandsState.getSecondaryCommands()));
 
-    mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
+    mPerfCounters.commandQueueWaitSemaphoresTotal += commandsState.getWaitSemaphores().size();
 
     // Don't make a submission if there is nothing to submit.
     const bool needsQueueSubmit = batch.getPrimaryCommands().valid() ||
                                   signalSemaphore != VK_NULL_HANDLE || externalFence ||
-                                  !waitSemaphores.empty();
+                                  !commandsState.getWaitSemaphores().empty();
     VkSubmitInfo submitInfo                   = {};
     VkProtectedSubmitInfo protectedSubmitInfo = {};
 
     if (needsQueueSubmit)
     {
-        InitializeSubmitInfo(&submitInfo, batch.getPrimaryCommands(), waitSemaphores,
-                             waitSemaphoreStageMasks, signalSemaphore);
+        InitializeSubmitInfo(&submitInfo, batch.getPrimaryCommands(),
+                             commandsState.getWaitSemaphores(),
+                             commandsState.getWaitSemaphoreStageMasks(), signalSemaphore);
 
         // No need protected submission if no commands to submit.
         if (protectionType == ProtectionType::Protected && batch.getPrimaryCommands().valid())
