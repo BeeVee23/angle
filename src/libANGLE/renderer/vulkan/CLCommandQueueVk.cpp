@@ -2202,7 +2202,7 @@ angle::Result CLCommandQueueVk::submitCommands()
     // Kick off renderer submit
     ANGLE_TRY(mContext->getRenderer()->submitCommands(
         mContext, getProtectionType(), convertClToEglPriority(mCommandQueue.getPriority()), nullptr,
-        nullptr, {}, mLastFlushedQueueSerial, mCommandState));
+        mLastFlushedQueueSerial, mCommandState));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
 
