@@ -574,23 +574,6 @@ void CommandsState::destroy(VkDevice device)
     mSecondaryCommands.releaseCommandBuffers();
 }
 
-void CommandsState::flushWaitSemaphores(ProtectionType protectionType,
-                                        std::vector<VkSemaphore> &&waitSemaphores,
-                                        std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks)
-{
-    ANGLE_TRACE_EVENT0("gpu.angle", "Renderer::flushWaitSemaphores");
-    ASSERT(!waitSemaphores.empty());
-    ASSERT(waitSemaphores.size() == waitSemaphoreStageMasks.size());
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-
-    mWaitSemaphores.insert(mWaitSemaphores.end(), waitSemaphores.begin(), waitSemaphores.end());
-    mWaitSemaphoreStageMasks.insert(mWaitSemaphoreStageMasks.end(), waitSemaphoreStageMasks.begin(),
-                                    waitSemaphoreStageMasks.end());
-
-    waitSemaphores.clear();
-    waitSemaphoreStageMasks.clear();
-}
-
 angle::Result CommandsState::getCommandsAndWaitSemaphores(
     ErrorContext *context,
     std::vector<VkSemaphore> *waitSemaphoresOut,
@@ -883,19 +866,20 @@ angle::Result CommandQueue::submitCommands(ErrorContext *context,
     // Store secondary Command Buffers.
     batch.setSecondaryCommands(std::move(*commandsState.getSecondaryCommands()));
 
-    mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
+    mPerfCounters.commandQueueWaitSemaphoresTotal += commandsState.getWaitSemaphores().size();
 
     // Don't make a submission if there is nothing to submit.
     const bool needsQueueSubmit = batch.getPrimaryCommands().valid() ||
                                   signalSemaphore != VK_NULL_HANDLE || externalFence ||
-                                  !waitSemaphores.empty();
+                                  !commandsState.getWaitSemaphores().empty();
     VkSubmitInfo submitInfo                   = {};
     VkProtectedSubmitInfo protectedSubmitInfo = {};
 
     if (needsQueueSubmit)
     {
-        InitializeSubmitInfo(&submitInfo, batch.getPrimaryCommands(), waitSemaphores,
-                             waitSemaphoreStageMasks, signalSemaphore);
+        InitializeSubmitInfo(&submitInfo, batch.getPrimaryCommands(),
+                             commandsState.getWaitSemaphores(),
+                             commandsState.getWaitSemaphoreStageMasks(), signalSemaphore);
 
         // No need protected submission if no commands to submit.
         if (protectionType == ProtectionType::Protected && batch.getPrimaryCommands().valid())

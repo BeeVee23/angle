@@ -223,10 +223,6 @@ class CommandsState : angle::NonCopyable
                                           VkFramebuffer framebufferOverride,
                                           RenderPassCommandBufferHelper **renderPassCommands);
 
-    void flushWaitSemaphores(ProtectionType protectionType,
-                             std::vector<VkSemaphore> &&waitSemaphores,
-                             std::vector<VkPipelineStageFlags> &&waitSemaphoreStageMasks);
-
     void flushImagesTransitionToForeign(
         std::vector<VkImageMemoryBarrier> &&imagesToTransitionToForeign)
     {
@@ -247,6 +243,12 @@ class CommandsState : angle::NonCopyable
         std::vector<VkSemaphore> *waitSemaphoresOut,
         std::vector<VkPipelineStageFlags> *waitSemaphoreStageMasksOut);
 
+    const std::vector<VkSemaphore> &getWaitSemaphores() const { return mWaitSemaphores; }
+    const std::vector<VkPipelineStageFlags> &getWaitSemaphoreStageMasks() const
+    {
+        return mWaitSemaphoreStageMasks;
+    }
+
     void addWaitSemaphore(VkSemaphore waitSemaphores, VkPipelineStageFlags waitSemaphoreStageMasks)
     {
         mWaitSemaphores.emplace_back(waitSemaphores);
@@ -255,6 +257,14 @@ class CommandsState : angle::NonCopyable
 
     PrimaryCommandBuffer *getPrimaryCommands() { return &mPrimaryCommands; }
     SecondaryCommandBufferCollector *getSecondaryCommands() { return &mSecondaryCommands; }
+
+    void reset()
+    {
+        // mPrimaryCommands must already submitted
+        ASSERT(!mPrimaryCommands.valid());
+        mWaitSemaphores.clear();
+        mWaitSemaphoreStageMasks.clear();
+    }
 
   private:
     angle::Result ensurePrimaryCommandBufferValidLocked(ErrorContext *context,
