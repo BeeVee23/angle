@@ -154,9 +154,8 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
             semaphore.get().setQueueSerial(queueSerial);
             signalSemaphore = &semaphore.get().get();
         }
-        ANGLE_TRY(mRenderer->submitCommands(sharedContextVk, sharedContextVk->getProtectionType(),
-                                            mContextsPriority, signalSemaphore, nullptr,
-                                            queueSerial, sharedContextVk->getCommandsState()));
+        ANGLE_TRY(mRenderer->submitCommands(sharedContextVk, signalSemaphore, nullptr, queueSerial,
+                                            sharedContextVk->getCommandsState()));
     }
 
     QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
