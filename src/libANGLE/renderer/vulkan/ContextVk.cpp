@@ -3748,7 +3748,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     }
 
     ANGLE_TRY(mRenderer->submitCommands(this, signalSemaphore, externalFence,
-                                        mLastFlushedQueueSerial, mCommandState));
+                                        mLastFlushedQueueSerial, std::move(mCommandState)));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);

@@ -2201,8 +2201,8 @@ angle::Result CLCommandQueueVk::submitCommands()
     }
 
     // Kick off renderer submit
-    ANGLE_TRY(mContext->getRenderer()->submitCommands(mContext, nullptr, nullptr,
-                                                      mLastFlushedQueueSerial, mCommandState));
+    ANGLE_TRY(mContext->getRenderer()->submitCommands(
+        mContext, nullptr, nullptr, mLastFlushedQueueSerial, std::move(mCommandState)));
 
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
 

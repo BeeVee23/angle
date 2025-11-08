@@ -130,38 +130,23 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
         return angle::Result::Continue;
     }
 
-    vk::ScopedQueueSerialIndex index;
-    ANGLE_TRY(mRenderer->allocateScopedQueueSerialIndex(&index));
-
-    vk::RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(mRenderer);
-    ANGLE_VK_TRY(contextVk,
-                 semaphore.get().get().init(mRenderer->getDevice(), VK_SEMAPHORE_TYPE_BINARY));
+    VkDevice device = mRenderer->getDevice();
+    vk::DeviceScoped<vk::Semaphore> semaphore(device);
+    ANGLE_VK_TRY(contextVk, semaphore.get().init(device, VK_SEMAPHORE_TYPE_BINARY));
 
     // First, submit already flushed commands / wait semaphores into the source Priority VkQueue.
     // Commands that are in the Secondary Command Buffers will be flushed into the new VkQueue.
     // Submit commands and attach Signal Semaphore.
-    size_t contextIndex = 0;
+    size_t count = 0, totalCount = getContexts().size();
     for (auto context : getContexts())
     {
-        ContextVk *sharedContextVk           = vk::GetImpl(context.second);
-        const vk::Semaphore *signalSemaphore = nullptr;
-
-        QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
+        count++;
+        ContextVk *sharedContextVk = vk::GetImpl(context.second);
         // Submit semaphore only if this is the last submission (all into the same VkQueue).
-        if (++contextIndex == getContexts().size())
-        {
-            // Update QueueSerial to collect semaphore using the latest possible queueSerial.
-            semaphore.get().setQueueSerial(queueSerial);
-            signalSemaphore = &semaphore.get().get();
-        }
-        ANGLE_TRY(mRenderer->submitCommands(sharedContextVk, signalSemaphore, nullptr, queueSerial,
-                                            sharedContextVk->getCommandsState()));
+        ANGLE_TRY(sharedContextVk->flushAndSubmitCommands(
+            count == totalCount ? &semaphore.get() : nullptr, nullptr,
+            RenderPassClosureReason::ContextChange));
     }
-
-    QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
-    semaphore.get().setQueueSerial(queueSerial);
-    ANGLE_TRY(mRenderer->queueSubmitWaitSemaphore(contextVk, newPriority, semaphore.get().get(),
-                                                  VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
 
     for (auto context : getContexts())
     {
@@ -171,6 +156,12 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
         sharedContextVk->setPriority(newPriority);
     }
     mContextsPriority = newPriority;
+
+    // Now submit wait for semaphore in the new VkQueue
+    contextVk->addWaitSemaphore(semaphore.get().getHandle(), VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
+    ANGLE_TRY(contextVk->flushAndSubmitCommands(nullptr, nullptr,
+                                                RenderPassClosureReason::ContextChange));
+    contextVk->addGarbage(&semaphore.get());  // This releases the handle.
 
     return angle::Result::Continue;
 }
