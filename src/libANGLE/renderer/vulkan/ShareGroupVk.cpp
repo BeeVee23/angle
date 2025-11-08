@@ -130,12 +130,9 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
         return angle::Result::Continue;
     }
 
-    vk::ScopedQueueSerialIndex index;
-    ANGLE_TRY(mRenderer->allocateScopedQueueSerialIndex(&index));
-
-    vk::RendererScoped<vk::ReleasableResource<vk::Semaphore>> semaphore(mRenderer);
-    ANGLE_VK_TRY(contextVk,
-                 semaphore.get().get().init(mRenderer->getDevice(), VK_SEMAPHORE_TYPE_BINARY));
+    VkDevice device = mRenderer->getDevice();
+    vk::DeviceScoped<vk::Semaphore> semaphore(device);
+    ANGLE_VK_TRY(contextVk, semaphore.get().init(device, VK_SEMAPHORE_TYPE_BINARY));
 
     // First, submit already flushed commands / wait semaphores into the source Priority VkQueue.
     // Commands that are in the Secondary Command Buffers will be flushed into the new VkQueue.
@@ -146,22 +143,16 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
         ContextVk *sharedContextVk           = vk::GetImpl(context.second);
         const vk::Semaphore *signalSemaphore = nullptr;
 
-        QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
         // Submit semaphore only if this is the last submission (all into the same VkQueue).
         if (++contextIndex == getContexts().size())
         {
-            // Update QueueSerial to collect semaphore using the latest possible queueSerial.
-            semaphore.get().setQueueSerial(queueSerial);
-            signalSemaphore = &semaphore.get().get();
+            signalSemaphore = &semaphore.get();
         }
-        ANGLE_TRY(mRenderer->submitCommands(sharedContextVk, signalSemaphore, nullptr, queueSerial,
-                                            sharedContextVk->getCommandsState()));
+        ANGLE_TRY(sharedContextVk->submitCommands(signalSemaphore, nullptr));
     }
 
-    QueueSerial queueSerial(index.get(), mRenderer->generateQueueSerial(index.get()));
-    semaphore.get().setQueueSerial(queueSerial);
-    ANGLE_TRY(mRenderer->queueSubmitWaitSemaphore(contextVk, newPriority, semaphore.get().get(),
-                                                  VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, queueSerial));
+    contextVk->addWaitSemaphore(semaphore.get().getHandle(), VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
+    contextVk->addGarbage(&semaphore.get());  // This releases the handle.
 
     for (auto context : getContexts())
     {
