@@ -848,7 +848,7 @@ angle::Result CommandQueue::submitCommands(ErrorContext *context,
                                            VkSemaphore signalSemaphore,
                                            SharedExternalFence &&externalFence,
                                            const QueueSerial &submitQueueSerial,
-                                           CommandsState &commandsState)
+                                           CommandsState &&commandsState)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
     std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);

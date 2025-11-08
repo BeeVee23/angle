@@ -893,7 +893,6 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result onFrameBoundary(const gl::Context *contextGL);
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
-    vk::CommandsState &getCommandsState() { return mCommandState; }
 
   private:
     // Dirty bits.

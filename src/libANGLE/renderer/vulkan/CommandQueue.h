@@ -391,7 +391,7 @@ class CommandQueue : angle::NonCopyable
                                  VkSemaphore signalSemaphore,
                                  SharedExternalFence &&externalFence,
                                  const QueueSerial &submitQueueSerial,
-                                 CommandsState &commandsState);
+                                 CommandsState &&commandsState);
 
     angle::Result queueSubmitOneOff(ErrorContext *context,
                                     ProtectionType protectionType,
