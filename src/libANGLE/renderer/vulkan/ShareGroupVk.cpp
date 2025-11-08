@@ -153,6 +153,12 @@ angle::Result ShareGroupVk::updateContextsPriority(ContextVk *contextVk,
     }
     mContextsPriority = newPriority;
 
+    // Now submit wait for semaphore in the new VkQueue
+    contextVk->addWaitSemaphore(semaphore.get().getHandle(), VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
+    ANGLE_TRY(contextVk->flushAndSubmitCommands(nullptr, nullptr,
+                                                RenderPassClosureReason::ContextChange));
+    contextVk->addGarbage(&semaphore.get());  // This releases the handle.
+
     return angle::Result::Continue;
 }
 
