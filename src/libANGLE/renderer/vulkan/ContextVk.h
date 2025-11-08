@@ -895,6 +895,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
     vk::CommandsState &getCommandsState() { return mCommandState; }
 
+    angle::Result submitCommands(const vk::Semaphore *signalSemaphore,
+                                 const vk::SharedExternalFence *externalFence);
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
@@ -1336,8 +1339,6 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void updateUniformBufferBlocksOffset();
 
     void prepareToSubmitAllCommands();
-    angle::Result submitCommands(const vk::Semaphore *signalSemaphore,
-                                 const vk::SharedExternalFence *externalFence);
     angle::Result flushImpl(const gl::Context *context);
 
     angle::Result synchronizeCpuGpuTime();
