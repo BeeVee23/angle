@@ -432,7 +432,7 @@ class Renderer : angle::NonCopyable
                                  const vk::Semaphore *signalSemaphore,
                                  const vk::SharedExternalFence *externalFence,
                                  const QueueSerial &submitQueueSerial,
-                                 CommandsState &commandsState);
+                                 CommandsState &&commandsState);
 
     angle::Result submitPriorityDependency(vk::ErrorContext *context,
                                            vk::ProtectionTypes protectionTypes,
