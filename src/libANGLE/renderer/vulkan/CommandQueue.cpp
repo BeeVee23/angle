@@ -510,7 +510,10 @@ angle::Result CommandsState::flushOutsideRPCommands(
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandsState::flushOutsideRPCommands");
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
     ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType));
-    return (*outsideRPCommands)->flushToPrimary(context, this);
+    ANGLE_TRY((*outsideRPCommands)->flushToPrimary(context, this, &mPrimaryCommands));
+
+    // Restart the command buffer.
+    return (*outsideRPCommands)->reset(context, &mSecondaryCommands);
 }
 
 angle::Result CommandsState::flushRenderPassCommands(
@@ -523,7 +526,12 @@ angle::Result CommandsState::flushRenderPassCommands(
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandsState::flushRenderPassCommands");
     std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
     ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context, protectionType));
-    return (*renderPassCommands)->flushToPrimary(context, this, renderPass, framebufferOverride);
+    ANGLE_TRY(
+        (*renderPassCommands)
+            ->flushToPrimary(context, this, &mPrimaryCommands, renderPass, framebufferOverride));
+
+    // Restart the command buffer.
+    return (*renderPassCommands)->reset(context, &mSecondaryCommands);
 }
 
 // CommandPoolAccess public API implementation. These must be thread safe and never called from
@@ -851,7 +859,7 @@ angle::Result CommandQueue::submitCommands(ErrorContext *context,
                                            VkSemaphore signalSemaphore,
                                            SharedExternalFence &&externalFence,
                                            const QueueSerial &submitQueueSerial,
-                                           CommandsState &commandsState)
+                                           CommandsState &&commandsState)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "CommandQueue::submitCommands");
     std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);

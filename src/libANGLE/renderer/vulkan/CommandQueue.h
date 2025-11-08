@@ -253,9 +253,6 @@ class CommandsState : angle::NonCopyable
         mWaitSemaphoreStageMasks.emplace_back(waitSemaphoreStageMasks);
     }
 
-    PrimaryCommandBuffer *getPrimaryCommands() { return &mPrimaryCommands; }
-    SecondaryCommandBufferCollector *getSecondaryCommands() { return &mSecondaryCommands; }
-
     bool hasWaitSemaphoresPendingSubmission() const { return !mWaitSemaphores.empty(); }
 
     void setPriority(egl::ContextPriority newPriority) { mPriority = newPriority; }
@@ -270,7 +267,7 @@ class CommandsState : angle::NonCopyable
     // Command pool mutex lock shared with CommandPoolAccess
     angle::SimpleMutex &mCmdPoolMutex;
 
-    vk::ProtectionType mProtectionType;
+    const vk::ProtectionType mProtectionType;
     egl::ContextPriority mPriority;
 
     std::vector<VkSemaphore> mWaitSemaphores;
@@ -391,7 +388,7 @@ class CommandQueue : angle::NonCopyable
                                  VkSemaphore signalSemaphore,
                                  SharedExternalFence &&externalFence,
                                  const QueueSerial &submitQueueSerial,
-                                 CommandsState &commandsState);
+                                 CommandsState &&commandsState);
 
     angle::Result queueSubmitOneOff(ErrorContext *context,
                                     ProtectionType protectionType,

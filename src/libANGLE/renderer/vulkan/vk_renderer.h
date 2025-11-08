@@ -432,7 +432,7 @@ class Renderer : angle::NonCopyable
                                  const vk::Semaphore *signalSemaphore,
                                  const vk::SharedExternalFence *externalFence,
                                  const QueueSerial &submitQueueSerial,
-                                 CommandsState &commandsState);
+                                 CommandsState &&commandsState);
 
     void handleDeviceLost();
     angle::Result finishResourceUse(vk::ErrorContext *context, const vk::ResourceUse &use);
