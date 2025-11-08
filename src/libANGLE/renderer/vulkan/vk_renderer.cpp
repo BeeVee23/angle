@@ -7283,7 +7283,7 @@ angle::Result Renderer::submitCommands(vk::ErrorContext *context,
                                        const vk::Semaphore *signalSemaphore,
                                        const vk::SharedExternalFence *externalFence,
                                        const QueueSerial &submitQueueSerial,
-                                       CommandsState &commandsState)
+                                       CommandsState &&commandsState)
 {
     ASSERT(signalSemaphore == nullptr || signalSemaphore->valid());
     const VkSemaphore signalVkSemaphore =
@@ -7296,7 +7296,7 @@ angle::Result Renderer::submitCommands(vk::ErrorContext *context,
     }
 
     ANGLE_TRY(mCommandQueue.submitCommands(context, signalVkSemaphore, std::move(externalFenceCopy),
-                                           submitQueueSerial, commandsState));
+                                           submitQueueSerial, std::move(commandsState)));
 
     ANGLE_TRY(mCommandQueue.postSubmitCheck(context));
 
