@@ -5740,13 +5740,19 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // tests to fail.
     ANGLE_FEATURE_CONDITION(&mFeatures, forceFragmentShaderPrecisionHighpToMediump, false);
 
-    // Testing shows that on ARM and Qualcomm GPU, doing implicit flush at framebuffer boundary
-    // improves performance. Most app traces shows frame time reduced and manhattan 3.1 offscreen
-    // score improves 7%.
-    ANGLE_FEATURE_CONDITION(&mFeatures, preferSubmitAtFBOBoundary,
-                            ((isTileBasedRenderer || isSwiftShader) && !isARMProprietary));
+    // TODO: Delete these two feature flags. More frequent submission may help benchmark
+    // improvement, and in certain cases helps real performance as well (for things like
+    // bufferSubData able to go down faster path). Most good behaving apps already doing their own
+    // frame pacing and since real app run in vsync mode, early submission will hurt power usage.
+    // For now the feature is just disabled so that people can still do comparison if needed. They
+    // should be deleted in future. Testing shows that on ARM and Qualcomm GPU, doing implicit flush
+    // at framebuffer boundary improves performance. Most app traces shows frame time reduced and
+    // manhattan 3.1 offscreen score improves 7%.
+    ANGLE_FEATURE_CONDITION(&mFeatures, preferSubmitAtFBOBoundary, false);
+    // This is relevant only if preferSubmitAtFBOBoundary is enabled
+    ANGLE_FEATURE_CONDITION(&mFeatures, forceSubmitExceptionsAtFBOBoundary,
+                            mFeatures.preferSubmitAtFBOBoundary.enabled && !isQualcommProprietary);
 
-    ANGLE_FEATURE_CONDITION(&mFeatures, forceSubmitExceptionsAtFBOBoundary, !isQualcommProprietary);
     mMinCommandCountToSubmit = isQualcommProprietary ? 1024 : 32;
 
     // The number of minimum write commands in the command buffer to trigger one submission of
