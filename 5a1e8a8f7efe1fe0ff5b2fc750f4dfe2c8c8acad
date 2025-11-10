@@ -33,6 +33,24 @@
       "message": "nit: Unnecessary, `glReadPixels` is a blocking call.",
       "revId": "5a1e8a8f7efe1fe0ff5b2fc750f4dfe2c8c8acad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e39396_3fded62e",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-11-10T16:08:56Z",
+      "side": 1,
+      "message": "Isn\u0027t `ReadPixels` with a PBO asynchronous?",
+      "parentUuid": "797553ad_253a3c63",
+      "revId": "5a1e8a8f7efe1fe0ff5b2fc750f4dfe2c8c8acad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
