@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3482bed_9e6bdd34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-10T16:48:05Z",
+      "side": 1,
+      "message": "Adding a second reviewer per our policy.\n\nThanks for the help!",
+      "revId": "5ffdb5ba5c09ca06c27a1316bcd25c5adf06f6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9451b3f_a3c0792c",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-10T16:48:05Z",
+      "side": 1,
+      "message": "Super nit: `mismatch` is one word\n\n```suggestion\nTEST_P(GLSLValidationTest, FunctionParameterMismatch)\n```",
+      "revId": "5ffdb5ba5c09ca06c27a1316bcd25c5adf06f6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166c2753_eea14d6e",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-10T16:48:05Z",
+      "side": 1,
+      "message": "Copy-paste error\n\n```suggestion\n// Initializing with incrementing another global should be an error.\n```",
+      "revId": "5ffdb5ba5c09ca06c27a1316bcd25c5adf06f6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
