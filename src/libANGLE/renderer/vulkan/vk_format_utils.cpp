@@ -226,9 +226,32 @@ size_t Format::getVertexInputAlignment() const
 bool HasEmulatedImageChannels(const angle::Format &intendedFormat,
                               const angle::Format &actualFormat)
 {
+    // Block formats may be decoded and emulated with a non-block format.
+    if (intendedFormat.isBlock)
+    {
+        return !actualFormat.isBlock;
+    }
+
+    if (intendedFormat.isLUMA())
+    {
+        ASSERT(actualFormat.redBits > 0);
+        ASSERT((intendedFormat.luminanceBits > 0 && intendedFormat.alphaBits > 0) ==
+               (actualFormat.greenBits > 0));
+        ASSERT(actualFormat.blueBits == 0);
+        ASSERT(actualFormat.alphaBits == 0);
+        return false;
+    }
+
+    // The RGB channels are never emulated.
+    ASSERT((intendedFormat.redBits > 0) == (actualFormat.redBits > 0));
+    ASSERT((intendedFormat.greenBits > 0) == (actualFormat.greenBits > 0));
+    ASSERT((intendedFormat.blueBits > 0) == (actualFormat.blueBits > 0));
+
+    ASSERT(intendedFormat.alphaBits == 0 || actualFormat.alphaBits > 0);
+    ASSERT(intendedFormat.depthBits == 0 || actualFormat.depthBits > 0);
+    ASSERT(intendedFormat.stencilBits == 0 || actualFormat.stencilBits > 0);
+
     return (intendedFormat.alphaBits == 0 && actualFormat.alphaBits > 0) ||
-           (intendedFormat.blueBits == 0 && actualFormat.blueBits > 0) ||
-           (intendedFormat.greenBits == 0 && actualFormat.greenBits > 0) ||
            (intendedFormat.depthBits == 0 && actualFormat.depthBits > 0) ||
            (intendedFormat.stencilBits == 0 && actualFormat.stencilBits > 0);
 }

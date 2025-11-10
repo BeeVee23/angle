@@ -376,8 +376,15 @@ uint32_t GetFormatDefaultChannelMask(const angle::Format &intendedImageFormat,
     // especially)
     ASSERT(((intendedImageFormat.redBits > 0) == (actualImageFormat.redBits > 0)) ||
            intendedImageFormat.isLUMA());
-    mask |= intendedImageFormat.greenBits == 0 && actualImageFormat.greenBits > 0 ? 2 : 0;
-    mask |= intendedImageFormat.blueBits == 0 && actualImageFormat.blueBits > 0 ? 4 : 0;
+
+    // The green channel can only emulate alpha channel in LA formats.
+    ASSERT((intendedImageFormat.greenBits > 0) == (actualImageFormat.greenBits > 0) ||
+           (intendedImageFormat.isLUMA() && intendedImageFormat.luminanceBits > 0 &&
+            intendedImageFormat.alphaBits > 0));
+
+    // The blue channel is never emulated.
+    ASSERT((intendedImageFormat.blueBits > 0) == (actualImageFormat.blueBits > 0));
+
     mask |= intendedImageFormat.alphaBits == 0 && actualImageFormat.alphaBits > 0 ? 8 : 0;
 
     return mask;
