@@ -391,4 +391,14 @@ bool IsWayland()
     return isWayland;
 }
 
+// Returns true if ANGLE is being built for OpenCL
+bool IsOpenCL()
+{
+#if defined(ANGLE_ENABLE_CL)
+    return true;
+#else
+    return false;
+#endif  // ANGLE_ENABLE_CL
+}
+
 }  // namespace rx
