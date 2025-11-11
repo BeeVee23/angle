@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ed48c5_55a355a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T19:47:26Z",
+      "side": 1,
+      "message": "The pool comes with a mutex, it might be better to move the pool to the context too eventually. Most apps are single-context anyway, right?",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 72
+      },
+      "revId": "db8493eb7c643d3f065e5224e5ab7154688c50af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f88c4669_41634601",
