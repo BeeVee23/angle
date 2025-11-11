@@ -34,6 +34,24 @@
       "parentUuid": "0511fb26_3f9e072c",
       "revId": "27b90606a8c92f81e176c589825f5530c5f12e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de192336_55697f38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T22:12:57Z",
+      "side": 1,
+      "message": "And how much of an overhead is that? I don\u0027t object to optimizing init time, but not if it\u0027s just due to speculation.\n\nAnyway, this is not the right way to filter CL-specific features, because a build with CL enabled still supports GL, and one day you\u0027ll find your GLES driver enables CL too ;)\n\nBoth GLES and CL create a renderer and call `Renderer::initialize`. The right way to implement this change would be to add an `api` parameter to that and make excluding CL-specific features a runtime decision.",
+      "parentUuid": "18444802_5f5e357b",
+      "revId": "27b90606a8c92f81e176c589825f5530c5f12e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
