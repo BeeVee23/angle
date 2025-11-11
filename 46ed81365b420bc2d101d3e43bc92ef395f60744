@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e2df28_4ecb2df1",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-11T14:03:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1fbce913_d0c3e41e",
+      "revId": "46ed81365b420bc2d101d3e43bc92ef395f60744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "780aacdd_80a6bcb0",
