@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec3dbf9_bf6b6454",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T23:24:03Z",
+      "side": 1,
+      "message": "Changed to VulkanPerformanceCounterTest_DepthStencilLoadStoreOps.\n\nThe reason I did not added \"DepthStencil\" initially was that the first chnage I moved all load store ops into this class, including color. But later on I decided to only change the depth stencil related ops, which makes sense to reflect in the test name as well.",
+      "parentUuid": "d44a2b8d_53f9791f",
+      "revId": "cb233e7b65056557473a6b4cd2a840449a44ec50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6588948d_a8df8fd2",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-11-11T20:08:13Z",
       "side": 1,
       "message": "Similar to the ES31 case, you don\u0027t really need these variants as they are unrelated to load/store ops.\n\n```suggestion\n    ES3_VULKAN_SWIFTSHADER());\n```",
+      "range": {
+        "startLine": 8631,
+        "startChar": 0,
+        "endLine": 8638,
+        "endChar": 68
+      },
+      "revId": "cb233e7b65056557473a6b4cd2a840449a44ec50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064f1bc3_beb4a45f",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8638,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T23:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6588948d_a8df8fd2",
       "range": {
         "startLine": 8631,
         "startChar": 0,
