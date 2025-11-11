@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4f3c1b_21065cb8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 5612,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T20:32:35Z",
+      "side": 0,
+      "message": "CC @r.khurram@samsung.com, this was added in https://chromium-review.googlesource.com/c/angle/angle/+/5796527, but also without users.",
+      "revId": "be53d45d39f645449cd4e85a5e532663a3c7b9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
