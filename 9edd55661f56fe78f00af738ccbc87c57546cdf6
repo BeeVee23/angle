@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0925c365_2becad2d",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T19:57:30Z",
+      "side": 1,
+      "message": "Since you\u0027re at it!\n\n```suggestion\nconstexpr size_t kTimeoutInMS            \u003d 10000;\nconstexpr size_t kSleepInMS              \u003d 500;\nconstexpr size_t kTimeoutCheckIterations \u003d kTimeoutInMS / kSleepInMS;\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 76
+      },
+      "revId": "9edd55661f56fe78f00af738ccbc87c57546cdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
