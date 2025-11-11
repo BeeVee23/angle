@@ -33,6 +33,24 @@
       "message": "yeeesh -\n```\n[ RUN      ] EGLFeatureControlTest.OverrideFeaturesDependent/ES2_Vulkan_NoFixture\nERR: vk_renderer.cpp:913 (DebugUtilsMessenger): [ VUID-vkCreateDevice-ppEnabledExtensionNames-01387 ] vkCreateDevice(): pCreateInfo-\u003eppEnabledExtensionNames[26] Missing extension required by the device extension VK_KHR_dynamic_rendering: VK_KHR_depth_stencil_resolve.\nThe Vulkan spec states: All required device extensions for each extension in the VkDeviceCreateInfo::ppEnabledExtensionNames list must also be present in that list. (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkCreateDevice-ppEnabledExtensionNames-01387)\n                            Object: 0x58c636ac4340 (type \u003d Instance(1))\n\nERR: vk_renderer.cpp:913 (DebugUtilsMessenger): [ VUID-vkCreateDevice-ppEnabledExtensionNames-01387 ] vkCreateDevice(): pCreateInfo-\u003eppEnabledExtensionNames[26] Missing extension required by the device extension VK_KHR_dynamic_rendering: VK_KHR_depth_stencil_resolve.\nThe Vulkan spec states: All required device extensions for each extension in the VkDeviceCreateInfo::ppEnabledExtensionNames list must also be present in that list. (https://docs.vulkan.org/spec/latest/chapters/devsandqueues.html#VUID-vkCreateDevice-ppEnabledExtensionNames-01387)\n                            Object: 0x58c636ac4340 (type \u003d Instance(1))\n\n[symbolize_elf.inc : 379] RAW: Unable to get high fd: rc\u003d0, limit\u003d1024\n../../src/tests/egl_tests/EGLFeatureControlTest.cpp:371: Failure\nExpected equality of these values:\n  FeatureStatusToString(shouldBe[i])\n    Which is: \"enabled\"\n  eglQueryStringiANGLE(mDisplay, 0x3464, i)\n    Which is: \"disabled\"\nsupportFragmentShadingRateExtExtensions\nStack trace:\n  0x58c60a8c8878: EGLFeatureControlTest_OverrideFeaturesDependent_Test::TestBody()\n  0x58c60a91d3ca: testing::Test::Run()\n  0x58c60a91e11f: testing::TestInfo::Run()\n... Google Test internal frames ...\n\n[  FAILED  ] EGLFeatureControlTest.OverrideFeaturesDependent/ES2_Vulkan_NoFixture, where GetParam() \u003d ES2_Vulkan_NoFixture (332 ms)\n```",
       "revId": "44e71f6a870bb57c457d5f02df41651cc23e05d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f037466_0473312a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-11T17:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec31c9a1_7d48a851",
+      "revId": "44e71f6a870bb57c457d5f02df41651cc23e05d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
