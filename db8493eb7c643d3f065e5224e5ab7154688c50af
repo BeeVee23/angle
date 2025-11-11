@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede53c45_b327d9cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T22:48:22Z",
+      "side": 1,
+      "message": "We could. There will be implications of using more memory for apps that uses more than one contexts (they even don\u0027t have to be shared). Since this lock contention is not something we have seen a lot, and I also don\u0027t want to bring in too much behavior changes in one CL, thus I still kept pool per CommandQueue. We could always revisit this if needed in future.",
+      "parentUuid": "73ed48c5_55a355a6",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 72
+      },
+      "revId": "db8493eb7c643d3f065e5224e5ab7154688c50af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f88c4669_41634601",
