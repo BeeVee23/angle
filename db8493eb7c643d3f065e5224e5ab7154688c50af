@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88c4669_41634601",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-11T00:30:09Z",
+      "side": 1,
+      "message": "Can these members be moved to private section?",
+      "revId": "db8493eb7c643d3f065e5224e5ab7154688c50af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
