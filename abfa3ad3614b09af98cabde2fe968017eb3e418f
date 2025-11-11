@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b23a73f_ad314240",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T01:13:15Z",
+      "side": 1,
+      "message": "Right, if context is created with protected content (use `EGL_EXT_protected_content`),then it will. Right now it is context creation time. But if in future we implement `EGL_EXT_protected_surface` then it may change at runtime.",
+      "parentUuid": "a9ae2b44_7edc072e",
+      "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "583d0a77_7e2fac4d",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-11T01:04:39Z",
       "side": 1,
       "message": "Should we change `mCommandState.getPriority()` to `getPriority()` for consistency?",
+      "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3190da09_3a9eef3c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T01:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583d0a77_7e2fac4d",
       "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-11-11T01:04:39Z",
       "side": 1,
       "message": "ditto",
+      "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e24e62_5de74985",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8017,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T01:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b1a147_e0c462b9",
       "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
