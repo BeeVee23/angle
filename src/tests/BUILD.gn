@@ -753,10 +753,14 @@ if (build_angle_trace_tests) {
     # We're doing this for size reasons - the APK is too large if you include all the traces.
     if (restricted_traces_outside_of_apk) {
       defines = [ "ANGLE_TRACE_EXTERNAL_BINARIES" ]
-      deps += [ "$angle_root/util:angle_trace_loader" ]
+      deps += [
+        "$angle_root/util:angle_trace_loader",
+        "$angle_root/util:gles_layer",
+      ]
     } else {
       deps += [
         "$angle_root/util:angle_trace_interpreter",
+        "$angle_root/util:gles_layer",
         "restricted_traces:angle_restricted_traces",
       ]
     }
