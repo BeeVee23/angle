@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918593a7_eb28b331",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-11T01:27:03Z",
+      "side": 1,
+      "message": "Maybe we should also rename the parent class from `VulkanPerformanceCounterTestWithoutDepthStencilOps`, and rename this class to `VulkanPerformanceCounterTestWithDepthStencilOps`?",
+      "revId": "cb233e7b65056557473a6b4cd2a840449a44ec50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
