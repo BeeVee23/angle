@@ -34,6 +34,24 @@
       "parentUuid": "f88c4669_41634601",
       "revId": "db8493eb7c643d3f065e5224e5ab7154688c50af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "713e11d3_4da761c6",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-11T00:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd5e403b_5ba42399",
+      "revId": "db8493eb7c643d3f065e5224e5ab7154688c50af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
