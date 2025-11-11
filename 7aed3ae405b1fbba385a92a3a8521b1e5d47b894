@@ -16,6 +16,24 @@
       "message": "The tests are updated, could you help review this change? thank you.",
       "revId": "7aed3ae405b1fbba385a92a3a8521b1e5d47b894",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856c3802_044d2b40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T15:54:36Z",
+      "side": 1,
+      "message": "Thanks!\n\n@lexa.knyazev@gmail.com please +2",
+      "parentUuid": "63cdceed_1f0d40d1",
+      "revId": "7aed3ae405b1fbba385a92a3a8521b1e5d47b894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
