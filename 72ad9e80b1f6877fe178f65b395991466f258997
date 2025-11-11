@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35086ead_a2b13f2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T21:34:35Z",
+      "side": 1,
+      "message": "Drive-by: How about crashing instead on exhaustion and keeping the code simpler?\n\nThat\u0027d literally be what happens if we allocate too much stuff and actually run out of memory. The behavior is never practically an issue either, right?",
+      "revId": "72ad9e80b1f6877fe178f65b395991466f258997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
