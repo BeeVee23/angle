@@ -465,3 +465,12 @@ angle_source_set("angle_test_utils") {
     ]
   }
 }
+
+shared_library("gles_layer") {
+  sources = [ "book_keeper/gles_layer.cpp" ]
+  cflags = [
+    "-fvisibility=hidden",
+    "-DLAYERNAME=A",
+  ]
+  ldflags = [ "-llog" ]
+}
