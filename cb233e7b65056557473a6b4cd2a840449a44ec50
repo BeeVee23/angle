@@ -16,6 +16,47 @@
       "message": "Maybe we should also rename the parent class from `VulkanPerformanceCounterTestWithoutDepthStencilOps`, and rename this class to `VulkanPerformanceCounterTestWithDepthStencilOps`?",
       "revId": "cb233e7b65056557473a6b4cd2a840449a44ec50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44a2b8d_53f9791f",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T20:08:13Z",
+      "side": 1,
+      "message": "Given color load/store ops have stayed, +1 to this suggestion. I wouldn\u0027t rename the base class though, but just add D/S to the child class.",
+      "parentUuid": "918593a7_eb28b331",
+      "revId": "cb233e7b65056557473a6b4cd2a840449a44ec50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6588948d_a8df8fd2",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8638,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T20:08:13Z",
+      "side": 1,
+      "message": "Similar to the ES31 case, you don\u0027t really need these variants as they are unrelated to load/store ops.\n\n```suggestion\n    ES3_VULKAN_SWIFTSHADER());\n```",
+      "range": {
+        "startLine": 8631,
+        "startChar": 0,
+        "endLine": 8638,
+        "endChar": 68
+      },
+      "revId": "cb233e7b65056557473a6b4cd2a840449a44ec50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
