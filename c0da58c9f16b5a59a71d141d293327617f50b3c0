@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee79f944_0122d7a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T20:18:30Z",
+      "side": 1,
+      "message": "One other reason for making multiple submissions per frame is to make sure we meet the vsync deadline. I was just watching this Vulkanised video last week talking about why multiple submissions per frame is good (TL;DR, also reduces latency: https://www.youtube.com/watch?v\u003dfWeR4ECVcW8\u0026t\u003d1018s)\n\nArguably, the GL app is the one who should be calling `glFlush` to get the benefit, though. I don\u0027t object to this change, but we may want to bring back a simplified version of this so we don\u0027t record the entire frame on the CPU before giving any work to the GPU. Who knows, a simple tracking of the history and dividing the frame in 2 or 3 submissions might be all that it takes.",
+      "revId": "c0da58c9f16b5a59a71d141d293327617f50b3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f105c1_772899ba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 5743,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T20:18:30Z",
+      "side": 1,
+      "message": "Please assign a bug id.\n\nAlso, the new paragraph says this is not good, but then ends with saying enabling them improves perf. It could use a little rewording.",
+      "revId": "c0da58c9f16b5a59a71d141d293327617f50b3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
