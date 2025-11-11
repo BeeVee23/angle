@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96940ae_33da71e3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6632,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-11T15:56:41Z",
+      "side": 1,
+      "message": "How about this?\n\n```suggestion\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, supportFragmentShadingRateExtExtensions, mFeatures.supportsFragmentShadingRate.enabled);\n```",
+      "revId": "1224e1281d6c77d548de98b00cd5171ed612c8e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
