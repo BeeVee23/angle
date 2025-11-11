@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afa0202_364c35dc",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-11T15:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9451b3f_a3c0792c",
+      "revId": "5ffdb5ba5c09ca06c27a1316bcd25c5adf06f6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166c2753_eea14d6e",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-11-10T16:48:05Z",
       "side": 1,
       "message": "Copy-paste error\n\n```suggestion\n// Initializing with incrementing another global should be an error.\n```",
+      "revId": "5ffdb5ba5c09ca06c27a1316bcd25c5adf06f6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14f04fe_c6c8ee07",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-11T15:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166c2753_eea14d6e",
       "revId": "5ffdb5ba5c09ca06c27a1316bcd25c5adf06f6f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
