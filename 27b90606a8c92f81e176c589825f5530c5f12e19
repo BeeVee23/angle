@@ -16,6 +16,24 @@
       "message": "What\u0027s the point of this?",
       "revId": "27b90606a8c92f81e176c589825f5530c5f12e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18444802_5f5e357b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-11T21:43:07Z",
+      "side": 1,
+      "message": "internal checklist failed when we fast-forwarded due to additional extensions and features being enabled that are not needed for GLES (i.e, only needed for opencl builds).\n\nwe dont need to take the cpu overhead of enabling features and vulkan extensions and loading func pointers when they are exclusively needed only by the opencl backend",
+      "parentUuid": "0511fb26_3f9e072c",
+      "revId": "27b90606a8c92f81e176c589825f5530c5f12e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
