@@ -389,6 +389,13 @@ void ANGLEPerfTest::run()
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(gSleepBetweenTrialMs));
         }
+        std::string *storyNamePtr =
+            reinterpret_cast<std::string *>(eglGetProcAddress("ANGLEPerfTestGetStoryNamePointer"));
+        if (storyNamePtr != nullptr)
+        {
+            (*storyNamePtr) = mStory;
+        }
+        eglGetProcAddress("ANGLEPerfTestPerformBookKeeping");
     }
 
     atraceCounter("TraceStage", 0);
