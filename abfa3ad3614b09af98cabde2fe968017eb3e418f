@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ae2b44_7edc072e",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-11T01:04:39Z",
+      "side": 1,
+      "message": "Do we ever have any CommandsState initialized with `ProtectionType::Protected`?",
+      "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583d0a77_7e2fac4d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-11T01:04:39Z",
+      "side": 1,
+      "message": "Should we change `mCommandState.getPriority()` to `getPriority()` for consistency?",
+      "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b1a147_e0c462b9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8017,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-11T01:04:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "abfa3ad3614b09af98cabde2fe968017eb3e418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
