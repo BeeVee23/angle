@@ -465,3 +465,12 @@ angle_source_set("angle_test_utils") {
     ]
   }
 }
+
+angle_shared_library("book_keeper") {
+  sources = [
+    "book_keeper/BookKeeper.cpp",
+    "book_keeper/BookKeeper.h",
+    "book_keeper/gles_layer_entry.cpp",
+  ]
+  libs = [ "log" ]
+}
