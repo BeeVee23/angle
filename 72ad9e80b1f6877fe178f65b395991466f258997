@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d8eb6bb_b2de1ae3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-11-11T21:54:55Z",
+      "side": 1,
+      "message": "I think that would involve more refactoring in HandleAllocator and not be simpler, no?\n\nThe current code has an ASSERT at the top, but to my understanding that\u0027s not hit in release builds, and adding an ANGLE_CHECK would require refactoring the HandleAllocator to return an Angle::Result which would still require refactoring a bunch of call sites.\n\nI guess you could put a CHECK in here since anglebase has that, and the new span code uses it too.",
+      "parentUuid": "35086ead_a2b13f2e",
+      "revId": "72ad9e80b1f6877fe178f65b395991466f258997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d51afca_a8c6dbcb",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 2
