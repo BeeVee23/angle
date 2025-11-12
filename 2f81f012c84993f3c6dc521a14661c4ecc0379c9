@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59e984e_060b968d",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-12T20:10:22Z",
+      "side": 1,
+      "message": "Maybe enforce this with a static assert that `IMPLEMENTATION_MAX_UNIFORM_BLOCK_SIZE \u003c\u003d std::numeric_limits\u003cuint16_t\u003e::max()`?",
+      "range": {
+        "startLine": 87,
+        "startChar": 89,
+        "endLine": 88,
+        "endChar": 72
+      },
+      "revId": "2f81f012c84993f3c6dc521a14661c4ecc0379c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
