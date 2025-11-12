@@ -116,10 +116,10 @@ VkMemoryPropertyFlags GetStorageMemoryType(vk::Renderer *renderer,
     const bool hasMapAccess =
         (storageFlags & (GL_MAP_READ_BIT | GL_MAP_WRITE_BIT | GL_MAP_PERSISTENT_BIT_EXT)) != 0;
 
-    if (renderer->getFeatures().preferDeviceLocalMemoryHostVisible.enabled)
+    if (!externalBuffer && renderer->getFeatures().preferDeviceLocalMemoryHostVisible.enabled)
     {
         const bool canUpdate = (storageFlags & GL_DYNAMIC_STORAGE_BIT_EXT) != 0;
-        if (canUpdate || hasMapAccess || externalBuffer)
+        if (canUpdate || hasMapAccess)
         {
             // We currently allocate coherent memory for persistently mapped buffers.
             // GL_EXT_buffer_storage allows non-coherent memory, but currently the implementation of
