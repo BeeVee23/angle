@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9fad500_59a5a790",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-12T15:20:10Z",
+      "side": 1,
+      "message": "I want to allow recovery. Android attempts to re-create the display on context loss/oom.\n\nIMO it\u0027s not much complexity to add a if around the allocations, not like we\u0027re adding new glGen calls now.",
+      "parentUuid": "c46243c7_63a69bf2",
+      "revId": "72ad9e80b1f6877fe178f65b395991466f258997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d51afca_a8c6dbcb",
         "filename": "src/libANGLE/Context.cpp",
         "patchSetId": 2
@@ -67,6 +85,30 @@
       "writtenOn": "2025-11-11T21:50:24Z",
       "side": 1,
       "message": "Why `\u0026ids[i].value` here instead of just passing in `\u0026ids[i]`?",
+      "range": {
+        "startLine": 7725,
+        "startChar": 44,
+        "endLine": 7725,
+        "endChar": 57
+      },
+      "revId": "72ad9e80b1f6877fe178f65b395991466f258997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2652eac_6849c007",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7725,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-12T15:20:10Z",
+      "side": 1,
+      "message": "QueryID is a typed wrapper around the GLuint id without an implicit conversion. The HandleAllocator just works on GLuints.",
+      "parentUuid": "7d51afca_a8c6dbcb",
       "range": {
         "startLine": 7725,
         "startChar": 44,
