@@ -1078,7 +1078,7 @@ deps = {
   },
 
   'third_party/vulkan-deps': {
-    'url': Var('chromium_git') + '/vulkan-deps@3114945eb0e3ec087a805053f0e0030dc7d54261',
+    'url': Var('chromium_git') + '/vulkan-deps@005577d63681bcd1d0888c15aabc7cb2a84d14ab',
     'condition': 'not build_with_chromium',
   },
 
@@ -1088,7 +1088,7 @@ deps = {
   },
 
   'third_party/lunarg-vulkantools/src': {
-    'url': '{chromium_git}/external/github.com/LunarG/VulkanTools@e3a3cccda048b88ee42bf51f1639453223380341',
+    'url': '{chromium_git}/external/github.com/LunarG/VulkanTools@2ff9b59f5b9ac22644e391fb64ec372018440502',
     'condition': 'not build_with_chromium',
   },
 
@@ -1103,7 +1103,7 @@ deps = {
   },
 
   'third_party/spirv-tools/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Tools@25658c25da9548e5916cd0c73012603dd964ea04',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/SPIRV-Tools@cf9d8e2d0061269947c49214471f7848c02c8ed9',
     'condition': 'not build_with_chromium',
   },
 
@@ -1128,7 +1128,7 @@ deps = {
   },
 
   'third_party/vulkan-validation-layers/src': {
-    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-ValidationLayers@bd4f8c9097e96beb0fb61946ac3275cdd5540b73',
+    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-ValidationLayers@d6ea0b50b42d45668350506a06e9a7db937d998f',
     'condition': 'not build_with_chromium',
   },
 
