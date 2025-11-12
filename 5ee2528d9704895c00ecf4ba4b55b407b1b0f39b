@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab36ca8_b1361b95",
+        "filename": "src/tests/compiler_tests/EXT_shader_framebuffer_fetch_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-12T21:47:35Z",
+      "side": 0,
+      "message": "The correct tests are redundant, we have more extensive end2end tests already.",
+      "revId": "5ee2528d9704895c00ecf4ba4b55b407b1b0f39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
