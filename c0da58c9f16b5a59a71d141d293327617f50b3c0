@@ -33,6 +33,24 @@
       "message": "Please assign a bug id.\n\nAlso, the new paragraph says this is not good, but then ends with saying enabling them improves perf. It could use a little rewording.",
       "revId": "c0da58c9f16b5a59a71d141d293327617f50b3c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3376d0e1_4aa9b12d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 5743,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-12T20:25:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f105c1_772899ba",
+      "revId": "c0da58c9f16b5a59a71d141d293327617f50b3c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
