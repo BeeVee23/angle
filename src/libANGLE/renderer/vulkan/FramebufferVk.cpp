@@ -1690,45 +1690,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                 AdjustBlitResolveParametersForPreRotation(rotation, srcFramebufferRotation,
                                                           &params);
 
-                // Get depth- and stencil-only views for reading.
-                const vk::ImageView *depthView   = nullptr;
-                const vk::ImageView *stencilView = nullptr;
-
-                if (blitDepthBuffer)
-                {
-                    ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
-                        contextVk, VK_IMAGE_ASPECT_DEPTH_BIT, &depthView));
-                }
-
-                if (blitStencilBuffer)
-                {
-                    ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
-                        contextVk, VK_IMAGE_ASPECT_STENCIL_BIT, &stencilView));
-                }
-
-                // If shader stencil export is not possible, defer stencil blit/resolve to another
-                // pass.
-                const bool hasShaderStencilExport =
-                    renderer->getFeatures().supportsShaderStencilExport.enabled;
-
-                // Blit depth. If shader stencil export is present, blit stencil as well.
-                if (blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport))
-                {
-                    ANGLE_TRY(utilsVk.depthStencilBlitResolve(
-                        contextVk, this, depthStencilImage, depthView,
-                        hasShaderStencilExport ? stencilView : nullptr, params));
-                }
-
-                // If shader stencil export is not present, blit stencil through a different path.
-                if (blitStencilBuffer && !hasShaderStencilExport)
-                {
-                    ANGLE_VK_PERF_WARNING(
-                        contextVk, GL_DEBUG_SEVERITY_LOW,
-                        "Inefficient BlitFramebuffer operation on the stencil aspect "
-                        "due to lack of shader stencil export support");
-                    ANGLE_TRY(utilsVk.stencilBlitResolveNoShaderExport(
-                        contextVk, this, depthStencilImage, stencilView, params));
-                }
+                ANGLE_TRY(utilsVk.depthStencilBlitResolve(
+                    contextVk, this, readRenderTarget, blitDepthBuffer, blitStencilBuffer, params));
             }
         }
     }
