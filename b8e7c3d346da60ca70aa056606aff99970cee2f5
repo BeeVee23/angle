@@ -16,6 +16,24 @@
       "message": "Is it intentional that we don\u0027t want to port `CompileFailsWithoutExtension` and `CompileFailsWithExtensionWithoutPragma` tests?",
       "revId": "b8e7c3d346da60ca70aa056606aff99970cee2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3debc51a_ae6a1128",
+        "filename": "src/tests/compiler_tests/EXT_YUV_target_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:20:11Z",
+      "side": 0,
+      "message": "Good catch, I assumed I did these in https://chromium-review.googlesource.com/c/angle/angle/+/7125400. Luckily though the tests are not needed, equivalent ones are already ported from other tests.",
+      "parentUuid": "d1d52da7_ec3e9685",
+      "revId": "b8e7c3d346da60ca70aa056606aff99970cee2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
