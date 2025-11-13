@@ -770,6 +770,322 @@ TEST_P(GLSLValidationTest_ES3, LayoutQualifierInFunctionReturnType)
     validateError(GL_FRAGMENT_SHADER, kFS, "'layout' : no qualifiers allowed for function return");
 }
 
+// If there is more than one output, the location must be specified for all outputs.
+// (ESSL 3.00.04 section 4.3.8.2)
+TEST_P(GLSLValidationTest_ES3, TwoOutputsNoLayoutQualifiers)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        uniform vec4 u;
+        out vec4 my_FragColor;
+        out vec4 my_SecondaryFragColor;
+        void main() {
+            my_FragColor = vec4(1.0);
+            my_SecondaryFragColor = vec4(0.5);
+        }
+      )";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'my_FragColor' : must explicitly specify all locations when using multiple "
+                  "fragment outputs");
+}
+
+// (ESSL 3.00.04 section 4.3.8.2)
+TEST_P(GLSLValidationTest_ES3, TwoOutputsFirstLayoutQualifier)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        uniform vec4 u;
+        layout(location = 0) out vec4 my_FragColor;
+        out vec4 my_SecondaryFragColor;
+        void main() {
+            my_FragColor = vec4(1.0);
+            my_SecondaryFragColor = vec4(0.5);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'my_SecondaryFragColor' : must explicitly specify all locations when using "
+                  "multiple fragment outputs");
+}
+
+// (ESSL 3.00.04 section 4.3.8.2)
+TEST_P(GLSLValidationTest_ES3, TwoOutputsSecondLayoutQualifier)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        uniform vec4 u;
+        out vec4 my_FragColor;
+        layout(location = 0) out vec4 my_SecondaryFragColor;
+        void main() {
+            my_FragColor = vec4(1.0);
+            my_SecondaryFragColor = vec4(0.5);
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'my_FragColor' : must explicitly specify all locations when using multiple "
+                  "fragment outputs");
+}
+
+// Uniforms can be arrays (ESSL 3.00 section 4.3.5)
+TEST_P(GLSLValidationTest_ES3, UniformArray)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        uniform vec4[2] u;
+        out vec4 my_FragColor;
+        void main() {
+            my_FragColor = u[0];
+      })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Fragment shader input variables cannot be arrays of structs (ESSL 3.00 section 4.3.4)
+TEST_P(GLSLValidationTest_ES3, FragmentInputArrayOfStructs)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        struct S {
+            vec4 foo;
+        };
+        in S i[2];
+        out vec4 my_FragColor;
+        void main() {
+            my_FragColor = i[0].foo;
+      })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  " 'in structure 'S' (symbol id 3001)' : cannot declare arrays of structs of this "
+                  "qualifier");
+}
+
+// Vertex shader inputs can't be arrays (ESSL 3.00 section 4.3.4)
+// This test is testing the case where the array brackets are after the variable name, so
+// the arrayness isn't known when the type and qualifiers are initially parsed.
+TEST_P(GLSLValidationTest_ES3, VertexShaderInputArray)
+{
+    constexpr char kVS[] = R"(#version 300 es
+        precision mediump float;
+        in vec4 i[2];
+        void main() {
+            gl_Position = i[0];
+        })";
+
+    validateError(GL_VERTEX_SHADER, kVS, "'in' : cannot declare arrays of this qualifier");
+}
+
+// Vertex shader inputs can't be arrays (ESSL 3.00 section 4.3.4)
+// This test is testing the case where the array brackets are after the type.
+TEST_P(GLSLValidationTest_ES3, VertexShaderInputArrayType)
+{
+    constexpr char kVS[] = R"(#version 300 es
+        precision mediump float;
+        in vec4[2] i;
+        void main() {
+            gl_Position = i[0];
+        })";
+
+    validateError(GL_VERTEX_SHADER, kVS, "'in' : cannot be array");
+}
+
+// Fragment shader inputs can't contain booleans (ESSL 3.00 section 4.3.4)
+TEST_P(GLSLValidationTest_ES3, FragmentShaderInputStructWithBool)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        struct S { bool foo; };
+        in S s;
+        out vec4 my_FragColor;
+        void main() {
+            my_FragColor = vec4(0.0);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, " 'in' : cannot be a structure containing a bool");
+}
+
+// Fragment shader inputs without a flat qualifier can't contain integers (ESSL 3.00 section 4.3.4)
+TEST_P(GLSLValidationTest_ES3, FragmentShaderInputStructWithInt)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        struct S { int foo; };
+        in S s;
+        out vec4 my_FragColor;
+        void main() {
+            my_FragColor = vec4(0.0);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'in' : must use 'flat' interpolation here");
+}
+
+// Selecting a field of a vector that's the result of dynamic indexing a constant array should work.
+TEST_P(GLSLValidationTest_ES3, ShaderSelectingFieldOfVectorIndexedFromArray)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        uniform int i;
+        void main() {
+            float f = vec2[1](vec2(0.0, 0.1))[i].x;
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Passing an array into a function and then passing a value from that array into another function
+// should work. This is a regression test for a bug where the mangled name of a TType was not
+// properly updated when determining the type resulting from array indexing.
+TEST_P(GLSLValidationTest_ES3, ArrayValueFromFunctionParameterAsParameter)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+        uniform float u;
+        float foo(float f) { return f * 2.0; }
+        float bar(float[2] f) { return foo(f[0]); }
+        void main() {
+            float arr[2];
+            arr[0] = u;
+            gl_FragColor = vec4(bar(arr));
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that out-of-range integer literal generates an error in ESSL 3.00.
+TEST_P(GLSLValidationTest_ES3, OutOfRangeIntegerLiteral)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        precision highp int;
+        out vec4 my_FragColor;
+        void main() {
+            my_FragColor = vec4(0x100000000);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'0x100000000' : Integer overflow");
+}
+
+// Test that vector field selection from a value taken from an array constructor is accepted as a
+// constant expression.
+TEST_P(GLSLValidationTest_ES3, FieldSelectionFromVectorArrayConstructorIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        void main() {
+            const float f = vec2[1](vec2(0.0, 1.0))[0].x;
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that structure field selection from a value taken from an array constructor is accepted as a
+// constant expression.
+TEST_P(GLSLValidationTest_ES3, FieldSelectionFromStructArrayConstructorIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        struct S { float member; };
+        void main() {
+            const float f = S[1](S(0.0))[0].member;
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that a reference to a const array is accepted as a constant expression.
+TEST_P(GLSLValidationTest_ES3, ArraySymbolIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        void main() {
+            const float[2] arr = float[2](0.0, 1.0);
+            const float f = arr[0];
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that using an array constructor in a parameter to a built-in function is accepted as a
+// constant expression.
+TEST_P(GLSLValidationTest_ES3, BuiltInFunctionAppliedToArrayConstructorIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        void main() {
+            const float f = sin(float[2](0.0, 1.0)[0]);
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that using an array constructor in a parameter to a built-in function is accepted as a
+// constant expression.
+TEST_P(GLSLValidationTest_ES3,
+       BuiltInFunctionWithMultipleParametersAppliedToArrayConstructorIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        void main() {
+            const float f = pow(1.0, float[2](0.0, 1.0)[0]);
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that using an array constructor in a parameter to a constructor is accepted as a constant
+// expression.
+TEST_P(GLSLValidationTest_ES3, ConstructorWithMultipleParametersAppliedToArrayConstructorIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        void main() {
+            const vec2 f = vec2(1.0, float[2](0.0, 1.0)[0]);
+            my_FragColor = vec4(f.x);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that using an array constructor in an operand of the ternary selection operator is accepted
+// as a constant expression.
+TEST_P(GLSLValidationTest_ES3, TernaryOperatorAppliedToArrayConstructorIsConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        out vec4 my_FragColor;
+        void main() {
+            const float f = true ? float[2](0.0, 1.0)[0] : 1.0;
+            my_FragColor = vec4(f);
+        })";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that a ternary operator with one unevaluated non-constant operand is not a constant
+// expression.
+TEST_P(GLSLValidationTest, TernaryOperatorNonConstantOperand)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+        uniform float u;
+        void main() {
+            const float f = true ? 1.0 : u;
+            gl_FragColor = vec4(f);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'=' : assigning non-constant to 'const mediump float'");
+}
+
 // Verify that using maximum size as atomic counter offset results in compilation failure.
 TEST_P(GLSLValidationTest_ES31, CompileWithMaxAtomicCounterOffsetFails)
 {
