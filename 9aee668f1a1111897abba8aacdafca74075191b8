@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8316b9f_9d439f9e",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-13T01:11:48Z",
+      "side": 1,
+      "message": "The test is not using a index that is greater than gl_MaxCullDistances, but it is is using a index that equals to gl_MaxCullDistances. Shall we update the comment?",
+      "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d8bd26_e8513de6",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-13T01:11:48Z",
+      "side": 1,
+      "message": "Shall we also check if `GL_EXT_clip_cull_distance` extension is supported: only skip the test if neither `GL_ANGLE_clip_cull_distance` nor `GL_EXT_clip_cull_distance` is supported.",
+      "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c04325f_d0340ff3",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-13T01:11:48Z",
+      "side": 1,
+      "message": "The original test declares `in highp float gl_ClipDistance[5]`, too. Do we want to add it here?",
+      "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
