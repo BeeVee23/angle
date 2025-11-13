@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "453b25eb_fc91d0d5",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3792,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:30:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8316b9f_9d439f9e",
+      "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d8bd26_e8513de6",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa6181c_5abf37a4",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:30:15Z",
+      "side": 1,
+      "message": "In practice we always expose the ANGLE ext, but you\u0027re right, that would be helpful to test the native driver or when ANGLE is the system driver. Done",
+      "parentUuid": "10d8bd26_e8513de6",
+      "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c04325f_d0340ff3",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-11-13T01:11:48Z",
       "side": 1,
       "message": "The original test declares `in highp float gl_ClipDistance[5]`, too. Do we want to add it here?",
+      "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04db021_d434b7f5",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:30:15Z",
+      "side": 1,
+      "message": "It\u0027s there in the same line as `R\"(` ;)",
+      "parentUuid": "3c04325f_d0340ff3",
       "revId": "9aee668f1a1111897abba8aacdafca74075191b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
