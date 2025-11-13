@@ -124,6 +124,48 @@ angle::Result BufferGL::setData(const gl::Context *context,
     return angle::Result::Continue;
 }
 
+angle::Result BufferGL::setDataWithUsageFlags(const gl::Context *context,
+                                              gl::BufferBinding target,
+                                              GLeglClientBufferEXT clientBuffer,
+                                              const void *data,
+                                              size_t size,
+                                              gl::BufferUsage usage,
+                                              GLbitfield flags,
+                                              gl::BufferStorage bufferStorage,
+                                              BufferFeedback *feedback)
+{
+    ASSERT(clientBuffer == nullptr);
+
+    ContextGL *contextGL         = GetImplAs<ContextGL>(context);
+    const FunctionsGL *functions = GetFunctionsGL(context);
+    StateManagerGL *stateManager = GetStateManagerGL(context);
+
+    stateManager->bindBuffer(DestBufferOperationTarget, mBufferID);
+    ANGLE_GL_TRY(context, functions->bufferStorage(gl::ToGLenum(DestBufferOperationTarget), size,
+                                                   data, flags));
+
+    if (KeepBufferShadowCopy(context, mState.getWebGLType()) && !mShadowCopy.has_value())
+    {
+        mShadowCopy = angle::MemoryBuffer();
+    }
+
+    if (mShadowCopy.has_value())
+    {
+        ANGLE_CHECK_GL_ALLOC(contextGL, mShadowCopy->resize(size));
+
+        if (size > 0 && data != nullptr)
+        {
+            memcpy(mShadowCopy->data(), data, size);
+        }
+    }
+
+    mBufferSize = size;
+
+    contextGL->markWorkSubmitted();
+
+    return angle::Result::Continue;
+}
+
 angle::Result BufferGL::setSubData(const gl::Context *context,
                                    gl::BufferBinding target,
                                    const void *data,

@@ -34,6 +34,15 @@ class BufferGL : public BufferImpl
                           size_t size,
                           gl::BufferUsage usage,
                           BufferFeedback *feedback) override;
+    angle::Result setDataWithUsageFlags(const gl::Context *context,
+                                        gl::BufferBinding target,
+                                        GLeglClientBufferEXT clientBuffer,
+                                        const void *data,
+                                        size_t size,
+                                        gl::BufferUsage usage,
+                                        GLbitfield flags,
+                                        gl::BufferStorage bufferStorage,
+                                        BufferFeedback *feedback) override;
     angle::Result setSubData(const gl::Context *context,
                              gl::BufferBinding target,
                              const void *data,
