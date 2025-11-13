@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d52da7_ec3e9685",
+        "filename": "src/tests/compiler_tests/EXT_YUV_target_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-13T00:41:47Z",
+      "side": 0,
+      "message": "Is it intentional that we don\u0027t want to port `CompileFailsWithoutExtension` and `CompileFailsWithExtensionWithoutPragma` tests?",
+      "revId": "b8e7c3d346da60ca70aa056606aff99970cee2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
