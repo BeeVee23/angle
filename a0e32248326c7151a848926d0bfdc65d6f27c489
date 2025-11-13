@@ -16,6 +16,24 @@
       "message": "A test that uses a paletted texture in a GLES2 context would be good!",
       "revId": "a0e32248326c7151a848926d0bfdc65d6f27c489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8629ac22_33f21b11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-11-13T18:40:29Z",
+      "side": 1,
+      "message": "+1, this would really ensure it works.",
+      "parentUuid": "acbb49a2_3b6a0247",
+      "revId": "a0e32248326c7151a848926d0bfdc65d6f27c489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
