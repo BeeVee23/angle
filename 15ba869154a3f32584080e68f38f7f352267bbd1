@@ -33,6 +33,24 @@
       "message": "There\u0027s no value in `aborted` here, it\u0027s always equal to `!fired`.\n\nWhat would be valuable to check is `AsyncWaitableEvent::mAborted` which we don\u0027t have access to. I\u0027m not sure what this change does really. If you removed `AsyncWaitableEvent::mAborted`, there\u0027d be no observable difference.\n\nIf you revert the whole change and only run the test, it would still pass too, no? Maybe if `WaitableEvent` had a virtual \"isAborted()\" you could check here, but with no users I don\u0027t see what the point would be.",
       "revId": "15ba869154a3f32584080e68f38f7f352267bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b07e347_adf331b5",
+        "filename": "src/common/WorkerThread_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-13T16:20:10Z",
+      "side": 1,
+      "message": "\u003e If you revert the whole change and only run the test, it would still pass too, no?\n\nnope, the main thread will be stuck in an infinite wait. the main thrust behind this change is to not end up in a situation where the consumer of the event mistakenly assumes it will be unblocked when the pool no longer exists. Draining the task queue and making the event be unblockable is the goal\n\n\u003e Maybe if WaitableEvent had a virtual \"isAborted()\" you could check here\n\ni will update the test to check the event\u0027s ready status instead",
+      "parentUuid": "9a2125f4_790516ef",
+      "revId": "15ba869154a3f32584080e68f38f7f352267bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
