@@ -1466,6 +1466,11 @@ void GenerateCaps(const FunctionsGL *functions,
                                     functions->hasGLExtension("GL_ARB_map_buffer_range") ||
                                     functions->isAtLeastGLES(gl::Version(3, 0)) ||
                                     functions->hasGLESExtension("GL_EXT_map_buffer_range");
+    extensions->bufferStorageEXT =
+        functions->isAtLeastGL(gl::Version(4, 4)) ||
+        functions->hasGLExtension("GL_ARB_buffer_storage") ||
+        (functions->isAtLeastGLES(gl::Version(3, 1)) &&
+         functions->hasGLESExtension("GL_EXT_buffer_storage"));
     extensions->textureNpotOES = functions->standard == STANDARD_GL_DESKTOP ||
                                  functions->isAtLeastGLES(gl::Version(3, 0)) ||
                                  functions->hasGLESExtension("GL_OES_texture_npot");
