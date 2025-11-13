@@ -2000,6 +2000,102 @@ TEST_P(BufferStorageTestES3, ReadPixelsPersistentBuffer)
     EXPECT_EQ(GLColor::green, actual);
 }
 
+// Verify that a persistently mapped buffer can be updated with both CPU-side writes and
+// GPU-side copies.
+TEST_P(BufferStorageTestES3, BufferStoragePersistentMapDraw)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_buffer_storage"));
+
+    // Create a 2048x2048 texture to draw to.
+    constexpr int kWidth   = 2048;
+    constexpr int kHeight  = 2048;
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 nullptr);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    glViewport(0, 0, kWidth, kHeight);
+
+    constexpr char kVS[] = R"(#version 300 es
+layout (location = 0) in vec2 a_position;
+void main() {
+    gl_Position = vec4(a_position, 0.0, 1.0);
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision highp float;
+layout (std140) uniform ColorUniform {
+    vec4 u_color;
+};
+out vec4 frag_color;
+void main() {
+    frag_color = u_color;
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    const float kVertices[] = {
+        // Left Half Quad
+        -1.0f, -1.0f, -1.0f, 1.0f,  0.0f, -1.0f,
+        -1.0f, 1.0f,  0.0f,  1.0f,  0.0f, -1.0f,
+
+        // Right Half Quad
+        0.0f,  -1.0f, 0.0f,  1.0f,  1.0f, -1.0f,
+        0.0f,  1.0f,  1.0f,  1.0f,  1.0f, -1.0f,
+    };
+
+    GLBuffer vbo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(kVertices), kVertices, GL_STATIC_DRAW);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, 0);
+    glEnableVertexAttribArray(0);
+
+    GLBuffer uboA;
+    glBindBuffer(GL_UNIFORM_BUFFER, uboA);
+    constexpr GLbitfield kBufferStorageFlags =
+        GL_MAP_WRITE_BIT | GL_MAP_PERSISTENT_BIT_EXT | GL_MAP_COHERENT_BIT_EXT;
+    glBufferStorageEXT(GL_UNIFORM_BUFFER, sizeof(GLfloat) * 4, nullptr, kBufferStorageFlags);
+    float *mappedBufferA = (float *)glMapBufferRange(GL_UNIFORM_BUFFER, 0, sizeof(GLfloat) * 4,
+                                                     kBufferStorageFlags);
+    ASSERT_NE(nullptr, mappedBufferA);
+
+    GLBuffer uboB;
+    glBindBuffer(GL_COPY_READ_BUFFER, uboB);
+    const float kBlueColor[] = {0.0f, 0.0f, 1.0f, 1.0f};
+    glBufferData(GL_COPY_READ_BUFFER, sizeof(kBlueColor), kBlueColor, GL_STATIC_DRAW);
+
+    GLuint uboIndex = glGetUniformBlockIndex(program, "ColorUniform");
+    glUniformBlockBinding(program, uboIndex, 0);
+    glBindBufferBase(GL_UNIFORM_BUFFER, 0, uboA);
+
+    glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Draw Left Half (Red)
+    mappedBufferA[0] = 1.0f;
+    mappedBufferA[1] = 0.0f;
+    mappedBufferA[2] = 0.0f;
+    mappedBufferA[3] = 1.0f;
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    // Draw Right Half (Blue)
+    glBindBuffer(GL_COPY_READ_BUFFER, uboB);
+    glBindBuffer(GL_COPY_WRITE_BUFFER, uboA);
+    glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_COPY_WRITE_BUFFER, 0, 0, sizeof(kBlueColor));
+
+    glDrawArrays(GL_TRIANGLES, 6, 6);
+
+    EXPECT_PIXEL_COLOR_EQ(kWidth / 4, kHeight / 2, GLColor::red);
+    EXPECT_PIXEL_COLOR_EQ(kWidth * 3 / 4, kHeight / 2, GLColor::blue);
+
+    glUnmapBuffer(GL_UNIFORM_BUFFER);
+}
+
 void TestPageSharingBuffers(std::function<void(void)> swapCallback,
                             size_t bufferSize,
                             const std::array<Vector3, 6> &quadVertices,
