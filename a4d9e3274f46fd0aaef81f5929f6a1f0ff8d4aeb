@@ -33,6 +33,24 @@
       "message": "friendly ping!",
       "revId": "a4d9e3274f46fd0aaef81f5929f6a1f0ff8d4aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fa298f_45d23511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T16:33:50Z",
+      "side": 1,
+      "message": "Amirali is out, let me swap reviewers",
+      "parentUuid": "6fc74230_d42985a2",
+      "revId": "a4d9e3274f46fd0aaef81f5929f6a1f0ff8d4aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
