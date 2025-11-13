@@ -280,18 +280,20 @@ class UtilsVk : angle::NonCopyable
     // Resolve images if multisampled.  Blit otherwise.
     angle::Result colorBlitResolve(ContextVk *contextVk,
                                    FramebufferVk *framebuffer,
-                                   vk::ImageHelper *src,
+                                   vk::ImageHelper *srcImage,
                                    const vk::ImageView *srcView,
                                    const BlitResolveParameters &params);
+
     angle::Result depthStencilBlitResolve(ContextVk *contextVk,
                                           FramebufferVk *framebuffer,
-                                          vk::ImageHelper *src,
+                                          vk::ImageHelper *srcImage,
                                           const vk::ImageView *srcDepthView,
                                           const vk::ImageView *srcStencilView,
                                           const BlitResolveParameters &params);
+
     angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
                                                    FramebufferVk *framebuffer,
-                                                   vk::ImageHelper *src,
+                                                   vk::ImageHelper *srcImage,
                                                    const vk::ImageView *srcStencilView,
                                                    const BlitResolveParameters &params);
 
@@ -677,15 +679,6 @@ class UtilsVk : angle::NonCopyable
         vk::OutsideRenderPassCommandBufferHelper *commandBufferHelper,
         const ConvertVertexShaderParams &shaderParams,
         const OffsetAndVertexCounts &additionalOffsetVertexCounts);
-
-    // Blits or resolves either color or depth/stencil, based on which view is given.
-    angle::Result blitResolveImpl(ContextVk *contextVk,
-                                  FramebufferVk *framebuffer,
-                                  vk::ImageHelper *src,
-                                  const vk::ImageView *srcColorView,
-                                  const vk::ImageView *srcDepthView,
-                                  const vk::ImageView *srcStencilView,
-                                  const BlitResolveParameters &params);
 
     // Allocates a single descriptor set.
     angle::Result allocateDescriptorSetWithLayout(
