@@ -16,6 +16,199 @@
       "message": "In progress, will add more validation tests to this one",
       "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85222429_4662a304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c48e9c5_716c8b52",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "I\u0027d remove internal details of the compiler (the symbol\u0027s id). Every time something changes in the compiler, we have to update these\n\n```suggestion\n                  \"cannot declare arrays of structs of this \"\n```",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40ed226_fcfcc587",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "This would be a very good candidate for a functional test. Could you please move this to `GLSLTest.cpp` under `GLSLTest_ES3`, and turn it into a test like `TernariesWithParams1`? All it needs is this instead of `validateSuccess` in that test suite:\n\n```\n    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);\n    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);\n    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor(127, 127, 127, 127), 1);\n    ASSERT_GL_NO_ERROR();\n```\n\nNote that the uniform doesn\u0027t need to be initialized, it\u0027s 0 by default.\n\nIt\u0027d also be better to make the test not output all zeros, so with the above expectation, I\u0027m also assuming the expression is turned into this (so the output is vec4(0.5)):\n\n```\n            float f \u003d vec2[1](vec2(0.5, 0.1))[i].x;\n```",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 934,
+        "endChar": 1
+      },
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e3db7f_47009756",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "This would also benefit from becoming a functional test similarly.",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049a6298_b2b8b9cb",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "Similarly, turn into functional test.",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81584f16_2059d819",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dea1784_7d152a6a",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4014f14a_4de58109",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb641b60_22581446",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b535e8e8_f74d1714",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e7b25e_4c860649",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T15:52:44Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "647cb5b7a68763a439b1e0e03de88af1464e3db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
