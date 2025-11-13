@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c448d9d_74812e04",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T22:51:40Z",
+      "side": 1,
+      "message": "nit: Just to avoid all-zero outputs:\n\n```suggestion\n        float foo(float f) { return f * 2.0 + 0.1; }\n```",
+      "revId": "ca63642df9e83768c84598b2f5f303e252245d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6efb68a_f116baca",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-13T22:51:40Z",
+      "side": 1,
+      "message": "```suggestion\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor(26, 26, 26, 26));\n```",
+      "revId": "ca63642df9e83768c84598b2f5f303e252245d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
