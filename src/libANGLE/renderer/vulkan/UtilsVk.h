@@ -678,15 +678,6 @@ class UtilsVk : angle::NonCopyable
         const ConvertVertexShaderParams &shaderParams,
         const OffsetAndVertexCounts &additionalOffsetVertexCounts);
 
-    // Blits or resolves either color or depth/stencil, based on which view is given.
-    angle::Result blitResolveImpl(ContextVk *contextVk,
-                                  FramebufferVk *framebuffer,
-                                  vk::ImageHelper *src,
-                                  const vk::ImageView *srcColorView,
-                                  const vk::ImageView *srcDepthView,
-                                  const vk::ImageView *srcStencilView,
-                                  const BlitResolveParameters &params);
-
     // Allocates a single descriptor set.
     angle::Result allocateDescriptorSetWithLayout(
         ContextVk *contextVk,
