@@ -285,17 +285,11 @@ class UtilsVk : angle::NonCopyable
                                    const BlitResolveParameters &params);
 
     angle::Result depthStencilBlitResolve(ContextVk *contextVk,
-                                          FramebufferVk *framebuffer,
-                                          vk::ImageHelper *srcImage,
-                                          const vk::ImageView *srcDepthView,
-                                          const vk::ImageView *srcStencilView,
+                                          FramebufferVk *drawFramebuffer,
+                                          RenderTargetVk *readRenderTarget,
+                                          bool blitDepthBuffer,
+                                          bool blitStencilBuffer,
                                           const BlitResolveParameters &params);
-
-    angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
-                                                   FramebufferVk *framebuffer,
-                                                   vk::ImageHelper *srcImage,
-                                                   const vk::ImageView *srcStencilView,
-                                                   const BlitResolveParameters &params);
 
     angle::Result clearImage(ContextVk *contextVk,
                              vk::ImageHelper *dst,
@@ -588,6 +582,28 @@ class UtilsVk : angle::NonCopyable
         vk::ShaderProgramHelper program;
         ComputePipelineCache pipelines;
     };
+
+    angle::Result depthStencilBlitResolveWithShaderExport(
+        ContextVk *contextVk,
+        vk::RenderPassCommandBuffer *commandBuffer,
+        const VkViewport &viewport,
+        const vk::RenderPassDesc &renderPassDesc,
+        vk::ImageHelper *dstImage,
+        const vk::ImageView *dstView,
+        gl::LevelIndex dstLevelIndex,
+        uint32_t dstLayerIndex,
+        vk::ImageHelper *srcImage,
+        const vk::ImageView *srcDepthView,
+        const vk::ImageView *srcStencilView,
+        const BlitResolveParameters &params);
+
+    angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
+                                                   vk::ImageHelper *dstImage,
+                                                   gl::LevelIndex dstLevelIndex,
+                                                   uint32_t dstLayerIndex,
+                                                   vk::ImageHelper *srcImage,
+                                                   const vk::ImageView *srcStencilView,
+                                                   const BlitResolveParameters &params);
 
     // Common functions that create the pipeline for the specified function, binds it and prepares
     // the draw/dispatch call.
