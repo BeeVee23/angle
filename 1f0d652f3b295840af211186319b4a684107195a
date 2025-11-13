@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c62ea8_b344fa34",
+        "filename": "src/common/WorkerThread.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-13T16:38:09Z",
+      "side": 1,
+      "message": "dont have a good way to test but there is another issue here, this method must honor `mTerminated`",
+      "revId": "1f0d652f3b295840af211186319b4a684107195a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
