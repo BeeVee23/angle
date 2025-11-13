@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fababf_d7156ca6",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-13T11:06:20Z",
+      "side": 1,
+      "message": "Please base the test on `ReadPixelsErrorTest` with a `GL_KHR_robustness` extension check instead of requiring ES 3.2.\n\nPlease also mention PBO in the test name and description.",
+      "range": {
+        "startLine": 1566,
+        "startChar": 0,
+        "endLine": 1569,
+        "endChar": 44
+      },
+      "revId": "7cb690c952fd5be69dfc0cbeaf3e6482cfddaf2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
