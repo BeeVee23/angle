@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee9c834_0451a3cc",
+        "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T14:31:17Z",
+      "side": 1,
+      "message": "Thanks. This test is good, but is there a functional test somewhere? Do you know if deqp tests this format on GLES2+?\n\nIf not, we\u0027d need a similar test to `PalettedTextureSampling` above but in the GLES2 context to make sure the texture is properly initialized and is usable.",
+      "revId": "b710300b329e61e6ddfbda0da366423c8f0f8ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
