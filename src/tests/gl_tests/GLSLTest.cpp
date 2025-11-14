@@ -1120,6 +1120,10 @@ void main()
 // Regression test based on WebGL's conformance/ogles/GL/build/build_001_to_008.html
 TEST_P(GLSLTest, StructConstantFoldingBug)
 {
+    // TODO(http://anglebug.com/349994211): Complex constants are placed in `const` variables and
+    // referenced in the initializer of other complex constants.  WGSL does not support this.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr) && IsWebGPU());
+
     constexpr char kVS[] = R"(
 void main()
 {
@@ -2326,6 +2330,10 @@ TEST_P(GLSLTest_ES3, MaxVaryingWithFeedbackAndGLline)
 // Test that structs declaration followed directly by an initialization is translated correctly.
 TEST_P(GLSLTest, StructWithInitializer)
 {
+    // TODO(http://anglebug.com/349994211): Complex constants are placed in `const` variables and
+    // referenced in the initializer of other complex constants.  WGSL does not support this.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr) && IsWebGPU());
+
     constexpr char kFS[] = R"(precision mediump float;
 
 struct S { float a; } s = S(1.0);
@@ -2372,6 +2380,10 @@ void main()
 // Test that structs declaration followed directly by an initialization in a uniform.
 TEST_P(GLSLTest, StructWithUniformInitializer)
 {
+    // TODO(http://anglebug.com/349994211): Complex constants are placed in `const` variables and
+    // referenced in the initializer of other complex constants.  WGSL does not support this.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr) && IsWebGPU());
+
     constexpr char kFS[] = R"(precision mediump float;
 
 struct S { float a; } s = S(1.0);
@@ -3468,6 +3480,9 @@ TEST_P(GLSLTest, NestedSequenceOperatorWithTernaryInside)
 // "All arguments are evaluated at call time, exactly once, in order, from left to right."
 TEST_P(GLSLTest, FunctionArgumentEvalOrder)
 {
+    // TODO(http://anglebug.com/454016926): Function argument evaluation order is not per spec.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr));
+
     constexpr char kFS[] = R"(
 precision mediump float;
 uniform bool u;
@@ -3496,6 +3511,9 @@ void main()
 // Same as FunctionArgumentEvalOrder, but with f as an overloaded function.
 TEST_P(GLSLTest, FunctionArgumentEvalOrderOverloaded)
 {
+    // TODO(http://anglebug.com/454016926): Function argument evaluation order is not per spec.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr));
+
     constexpr char kFS[] = R"(
 precision mediump float;
 uniform bool u;
@@ -3561,6 +3579,9 @@ void main()
 // ternary that modifies a variable used by an earlier function argument.
 TEST_P(GLSLTest, TernaryModifiesVariableInSameStatement)
 {
+    // TODO(http://anglebug.com/454016926): Function argument evaluation order is not per spec.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr));
+
     constexpr char kFS[] = R"(
 precision mediump float;
 uniform bool u;

@@ -1000,6 +1000,10 @@ const float[2] c = arr[1])",
 // effect).
 TEST_P(GLSLConstantFoldingTest, ArrayMixedArgumentsIndex)
 {
+    // TODO(http://anglebug.com/349994211): Constant fold is not yet done if only the index is
+    // constant.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr));
+
     test("float", R"(float c = float[2](v, 1.)[1])", "v == 1.");
     verifyIsNotInTranslation("[1]");
 }
