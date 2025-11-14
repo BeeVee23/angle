@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbd3dd4c_73f4e0c0",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-11-14T18:13:10Z",
+      "side": 1,
+      "message": "Could you add (not is_ir) here?\nDon\u0027t want to clutter the CI console.",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 62
+      },
+      "revId": "2dd715549e9731d996b0a2c800898bbe5e396728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "362ac8f7_2694f81b",
         "filename": "infra/specs/test_suite_exceptions.pyl",
         "patchSetId": 4
