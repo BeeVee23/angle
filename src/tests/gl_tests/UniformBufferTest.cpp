@@ -150,6 +150,105 @@ void main()
     }
 }
 
+// Test a scenario that dynamically updates a UBO in between a series of draws
+TEST_P(UniformBufferTest, UniformBufferRangeDynamicUpdates)
+{
+
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_buffer_storage"));
+
+    constexpr char kVS[] = R"(#version 300 es
+precision highp float;
+
+void main()
+{
+    vec2 position = vec2(float(gl_VertexID >> 1), float(gl_VertexID & 1));
+    position = 2.0 * position - 1.0;
+    gl_Position = vec4(position.x, position.y, 0.0, 1.0);
+})";
+
+    // Query the uniform buffer alignment requirement
+    GLint alignment;
+    glGetIntegerv(GL_UNIFORM_BUFFER_OFFSET_ALIGNMENT, &alignment);
+    GLint64 maxUniformBlockSize;
+    glGetInteger64v(GL_MAX_UNIFORM_BLOCK_SIZE, &maxUniformBlockSize);
+    if (alignment >= maxUniformBlockSize)
+    {
+        // ANGLE doesn't implement UBO offsets for this platform, ignore the test case
+        return;
+    }
+
+    ANGLE_GL_PROGRAM(program, kVS, mkFS);
+    GLint uniformBufferIndex = glGetUniformBlockIndex(program, "uni");
+    ASSERT_NE(uniformBufferIndex, -1);
+
+    float floatDataRed[4]    = {1.0f, 0.0f, 0.0f, 1.0f};
+    float floatDataGreen[4]  = {0.0f, 1.0f, 0.0f, 1.0f};
+    float floatDataBlue[4]   = {0.0f, 0.0f, 1.0f, 1.0f};
+    float floatDataYellow[4] = {1.0f, 1.0f, 0.0f, 1.0f};
+
+    ulong colorSize = sizeof(float) * 4;
+    ulong uboSize   = alignment * 4;
+    std::vector<uint8_t> tempBuffer(uboSize);
+    GLuint offset = 0;
+    while (offset < uboSize)
+    {
+        memcpy(tempBuffer.data() + offset, floatDataYellow, colorSize);
+        offset += colorSize;
+    }
+
+    GLBuffer uniformBuffer;
+    glBindBuffer(GL_UNIFORM_BUFFER, uniformBuffer);
+    glBufferStorageEXT(GL_UNIFORM_BUFFER, uboSize, tempBuffer.data(),
+                       GL_MAP_WRITE_BIT | GL_MAP_PERSISTENT_BIT_EXT | GL_DYNAMIC_STORAGE_BIT_EXT);
+    void *mappedBuffer =
+        glMapBufferRange(GL_UNIFORM_BUFFER, 0, uboSize,
+                         GL_MAP_WRITE_BIT | GL_MAP_UNSYNCHRONIZED_BIT | GL_MAP_PERSISTENT_BIT_EXT);
+    ASSERT_GL_NO_ERROR();
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glBindBufferBase(GL_UNIFORM_BUFFER, 0, uniformBuffer);
+    glUniformBlockBinding(program, uniformBufferIndex, 0);
+    glUseProgram(program);
+
+    // Bind UBO index 0 to our uniform buffer at offset 0, do not update and use the default value
+    offset = 0;
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, uniformBuffer, offset, colorSize);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    EXPECT_PIXEL_NEAR(0, 0, 255, 255, 0, 255, 1);
+    swapBuffers();
+
+    // Bind UBO index 0 to uniform buffer at last offset and then write color data to that location
+    offset = 3 * alignment;
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, uniformBuffer, offset, colorSize);
+    memcpy(reinterpret_cast<void *>(reinterpret_cast<uint8_t *>(mappedBuffer) + offset),
+           floatDataRed, colorSize);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    EXPECT_PIXEL_NEAR(0, 0, 255, 0, 0, 255, 1);
+    swapBuffers();
+
+    // Bind UBO index 0 to uniform buffer at third offset and THEN write color data to that location
+    offset = 2 * alignment;
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, uniformBuffer, offset, colorSize);
+    ASSERT_GL_NO_ERROR();
+    memcpy(reinterpret_cast<void *>(reinterpret_cast<uint8_t *>(mappedBuffer) + offset),
+           floatDataGreen, colorSize);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    EXPECT_PIXEL_NEAR(0, 0, 0, 255, 0, 255, 1);
+    swapBuffers();
+
+    // Bind UBO index 0 to uniform buffer at first offset and then write color data to that location
+    offset = alignment;
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, uniformBuffer, offset, colorSize);
+    memcpy(reinterpret_cast<void *>(reinterpret_cast<uint8_t *>(mappedBuffer) + offset),
+           floatDataBlue, colorSize);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    EXPECT_PIXEL_NEAR(0, 0, 0, 0, 255, 255, 1);
+    swapBuffers();
+
+    ASSERT_GL_NO_ERROR();
+    glUnmapBuffer(GL_UNIFORM_BUFFER);
+}
+
 // Test that using a UBO with a non-zero offset and size actually works.
 // The first step of this test renders a color from a UBO with a zero offset.
 // The second step renders a color from a UBO with a non-zero offset.
