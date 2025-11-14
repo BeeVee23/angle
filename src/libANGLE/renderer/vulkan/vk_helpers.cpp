@@ -5429,6 +5429,7 @@ void ImageHelper::resetCachedProperties()
     mTilingMode                  = VK_IMAGE_TILING_OPTIMAL;
     mCreateFlags                 = kVkImageCreateFlagsNone;
     mUsage                       = 0;
+    mIsAHB                       = false;
     mExtents                     = {};
     mRotatedAspectRatio          = false;
     mIntendedFormatID            = angle::FormatID::NONE;
@@ -5664,6 +5665,17 @@ angle::Result ImageHelper::initMSAASwapchain(ErrorContext *context,
     return angle::Result::Continue;
 }
 
+void ImageHelper::log() const
+{
+    WARN() << " mImageHelper:" << this << " VkImage:" << mImage.getHandle();
+    WARN() << " mCreateFlags:0x" << std::hex << mCreateFlags;
+    WARN() << " mSamples:" << mSamples;
+    WARN() << " mMemoryAllocationType:" << ToUnderlying(mMemoryAllocationType);
+    WARN() << " mIntendedFormatID:" << ToUnderlying(mIntendedFormatID);
+    WARN() << " mActualFormatID:" << ToUnderlying(mActualFormatID);
+    WARN() << " mIsAHB:" << mIsAHB;
+}
+
 angle::Result ImageHelper::initExternal(ErrorContext *context,
                                         gl::TextureType textureType,
                                         const VkExtent3D &extents,
@@ -5680,7 +5692,8 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
                                         bool isRobustResourceInitEnabled,
                                         bool hasProtectedContent,
                                         YcbcrConversionDesc conversionDesc,
-                                        const void *compressionControl)
+                                        const void *compressionControl,
+                                        bool isAHB)
 {
     ASSERT(!valid());
     ASSERT(!IsAnySubresourceContentDefined(mContentDefined));
@@ -5701,6 +5714,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     mCreateFlags =
         vk::GetMinimalImageCreateFlags(renderer, textureType, usage) | additionalCreateFlags;
     mUsage = usage;
+    mIsAHB = isAHB;
 
     // Validate that mLayerCount is compatible with the texture type
     ASSERT(textureType != gl::TextureType::_3D || mLayerCount == 1);
