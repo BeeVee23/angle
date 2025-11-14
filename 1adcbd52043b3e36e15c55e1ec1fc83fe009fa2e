@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c80d68_6fe8e020",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-11-14T17:01:57Z",
+      "side": 1,
+      "message": "This is the behavior seen in the game titles we are trying to trace.  They do not call FlushXxx and do not use COHERENT buffers.",
+      "parentUuid": "1836962b_1a6f4242",
+      "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e512a9_f83c25dd",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-14T16:58:34Z",
       "side": 1,
       "message": "Are the swaps for the sake of the tracer? Given glReadPixels (hidden in EXPECT_PIXEL_NEAR) already makes the GPU idle, there\u0027s no need for a swap buffers for the test to work.",
+      "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf17318_e530cb73",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-11-14T17:01:57Z",
+      "side": 1,
+      "message": "Yes, this is a tracer issue with handling dynamic UBO updates.",
+      "parentUuid": "29e512a9_f83c25dd",
       "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
