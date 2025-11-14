@@ -219,6 +219,10 @@ void main() {
 // Test that we can get and set a 2x2 float Matrix uniform successfully.
 TEST_P(SimpleUniformTest, FloatMatrix2UniformStateQuery)
 {
+    // TODO(http://anglebug.com/461543449): IR turns this into vec4(umat2[0], umat2[1]) which is
+    // mistranlated to WGSL.
+    ANGLE_SKIP_TEST_IF(getEGLWindow()->isFeatureEnabled(Feature::UseIr) && IsWebGPU());
+
     constexpr char kFragShader[] = R"(precision mediump float;
 uniform mat2 umat2;
 void main() {
