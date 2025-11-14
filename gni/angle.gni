@@ -159,6 +159,9 @@ declare_args() {
 
   angle_is_msvc = is_win && !is_clang
 
+  # Controls whether generated replay header code includes optional blob-cache helpers.
+  angle_emit_replay_blob_cache = false
+
   # Default to using "_angle" suffix on Android
   if (is_android) {
     angle_libs_suffix = "_angle"
