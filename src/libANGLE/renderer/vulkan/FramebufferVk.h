@@ -316,6 +316,7 @@ class FramebufferVk : public FramebufferImpl
                                        const gl::FoveationState &newFoveationState,
                                        const gl::Extents &foveatedAttachmentSize);
     GLint getSamplesImpl() const;
+    bool assertAllAttachmentsAreMSRTSS() const;
 
     void insertCache(ContextVk *contextVk,
                      const vk::FramebufferDesc &desc,

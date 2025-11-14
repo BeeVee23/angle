@@ -2852,6 +2852,10 @@ void FramebufferVk::updateRenderPassDesc(ContextVk *contextVk)
             isRenderToTexture = true;
         }
 
+        if (isRenderToTexture)
+        {
+            ASSERT(assertAllAttachmentsAreMSRTSS());
+        }
         mCurrentFramebufferDesc.updateRenderToTexture(isRenderToTexture);
         mRenderPassDesc.updateRenderToTexture(isRenderToTexture);
     }
@@ -4005,6 +4009,33 @@ GLint FramebufferVk::getSamplesImpl() const
     // If none of the attachments are multisampled-render-to-texture, take the sample count from the
     // last attachment (any would have worked, as they would all have the same sample count).
     return lastAttachment ? lastAttachment->getSamples() : 1;
+}
+
+// All attachment images must created with
+// VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT
+bool FramebufferVk::assertAllAttachmentsAreMSRTSS() const
+{
+    bool all_msrtss                = true;
+    const auto &colorRenderTargets = mRenderTargetCache.getColors();
+    for (size_t colorIndexGL : mState.getEnabledDrawBuffers())
+    {
+        RenderTargetVk *colorRenderTarget = colorRenderTargets[colorIndexGL];
+        const vk::ImageHelper &image      = colorRenderTarget->getImageForWrite();
+        bool msrtss                       = (image.getCreateFlags() &
+                       VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT) != 0;
+        ASSERT(msrtss);
+        all_msrtss = all_msrtss && msrtss;
+    }
+    RenderTargetVk *depthStencilRenderTarget = getDepthStencilRenderTarget();
+    if (depthStencilRenderTarget)
+    {
+        const vk::ImageHelper &image = depthStencilRenderTarget->getImageForWrite();
+        bool msrtss                  = (image.getCreateFlags() &
+                       VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT) != 0;
+        ASSERT(msrtss);
+        all_msrtss = all_msrtss && msrtss;
+    }
+    return all_msrtss;
 }
 
 angle::Result FramebufferVk::flushDepthStencilDeferredClear(ContextVk *contextVk,
