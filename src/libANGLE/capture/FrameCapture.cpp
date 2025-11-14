@@ -9009,6 +9009,181 @@ void FrameCaptureShared::writeCppReplayIndexFiles(const gl::Context *context,
     writeJSON(context);
 }
 
+static void EmitReplayBlobCacheHeader(std::stringstream &header)
+{
+#if ANGLE_EMIT_REPLAY_BLOB_CACHE
+    header << "\n";
+    header << "#include <map>\n";
+    header << "#include <string>\n";
+    header << "#include <vector>\n";
+    header << "#include <cstring>\n";
+    header << "#include <cstdint>\n";
+    header << "#include <fstream>\n";
+    header << "#include <cstdlib>\n";
+    header << "#include <algorithm>\n";
+    header << "#include <iostream>\n";
+    header << "#include <filesystem>\n";
+    header << "#include <atomic>\n";
+    header << "\n";
+    header << "\n";
+    header << "static std::map<std::string, std::vector<uint8_t>> gBlobCache;\n";
+    header << "static std::atomic<uint64_t> gBlobCacheHits{0}, gBlobCacheMisses{0}, "
+              "gBlobCacheSets{0};\n";
+    header << "\n";
+    header << "[[maybe_unused]] static std::string GetBlobCacheFilePath()\n";
+    header << "{\n";
+    header << "    const char *env = std::getenv(\"ANGLE_REPLAY_BLOB_CACHE_FILE\");\n";
+    header << "    if (env && env[0]) { return std::string(env); }\n";
+    header << "    return std::string();\n";
+    header << "}\n";
+    header << "\n";
+    header << "static std::string MakeBlobKey(const void *key, size_t keySize)\n";
+    header << "{\n";
+    header << "    return std::string(reinterpret_cast<const char *>(key), keySize);\n";
+    header << "}\n";
+    header << "\n";
+    header << "// Persistence helpers\n";
+    header << "[[maybe_unused]] static void LoadBlobCacheFromFile()\n";
+    header << "{\n";
+    header << "    auto path = GetBlobCacheFilePath();\n";
+    header << "    if (path.empty()) return;\n";
+    header << "    std::ifstream in(path, std::ios::binary);\n";
+    header << "    if (!in.good()) { std::cout << \"[Replay][BlobCache] Warning: cannot open for "
+              "read: \" << path << std::endl; return; }\n";
+    header << "    uint32_t magic = 0, version = 0, count = 0;\n";
+    header << "    in.read(reinterpret_cast<char*>(&magic), sizeof(magic));\n";
+    header << "    in.read(reinterpret_cast<char*>(&version), sizeof(version));\n";
+    header << "    if (magic != 0x41424C43 /*ABLC*/ || version != 1) return;\n";
+    header << "    in.read(reinterpret_cast<char*>(&count), sizeof(count));\n";
+    header << "    for (uint32_t i = 0; i < count && in.good(); ++i) {\n";
+    header << "        uint32_t klen = 0, vlen = 0;\n";
+    header << "        in.read(reinterpret_cast<char*>(&klen), sizeof(klen));\n";
+    header << "        in.read(reinterpret_cast<char*>(&vlen), sizeof(vlen));\n";
+    header << "        if (!in.good()) break;\n";
+    header << "        std::string key(klen, '\\0');\n";
+    header << "        if (klen) in.read(&key[0], klen);\n";
+    header << "        std::vector<uint8_t> val; val.resize(vlen);\n";
+    header << "        if (vlen) in.read(reinterpret_cast<char*>(val.data()), vlen);\n";
+    header << "        gBlobCache[std::move(key)] = std::move(val);\n";
+    header << "    }\n";
+    header << "    std::cout << \"[Replay][BlobCache] Loaded \" << gBlobCache.size() << \" entries "
+              "from: \" << path << std::endl;\n";
+    header << "}\n";
+    header << "\n";
+    header << "[[maybe_unused]] static void SaveBlobCacheToFile()\n";
+    header << "{\n";
+    header << "    auto path = GetBlobCacheFilePath();\n";
+    header << "    if (path.empty()) return;\n";
+    header << "    {\n";
+    header << "        std::filesystem::path p(path);\n";
+    header << "        if (p.has_parent_path() && !p.parent_path().empty()) { std::error_code ec; "
+              "std::filesystem::create_directories(p.parent_path(), ec); if (ec) { std::cout << "
+              "\"[Replay][BlobCache] Warning: cannot create directory: \" << "
+              "p.parent_path().string() << \" error: \" << ec.message() << std::endl; } }\n";
+    header << "    }\n";
+    header << "    std::ofstream out(path, std::ios::binary | std::ios::trunc);\n";
+    header << "    if (!out.good()) { std::cout << \"[Replay][BlobCache] Warning: cannot open for "
+              "write: \" << path << std::endl; return; }\n";
+    header << "    uint32_t magic = 0x41424C43, version = 1;\n";
+    header << "    uint32_t count = static_cast<uint32_t>(gBlobCache.size());\n";
+    header << "    out.write(reinterpret_cast<const char*>(&magic), sizeof(magic));\n";
+    header << "    out.write(reinterpret_cast<const char*>(&version), sizeof(version));\n";
+    header << "    out.write(reinterpret_cast<const char*>(&count), sizeof(count));\n";
+    header << "    for (const auto &kv : gBlobCache) {\n";
+    header << "        uint32_t klen = static_cast<uint32_t>(kv.first.size());\n";
+    header << "        uint32_t vlen = static_cast<uint32_t>(kv.second.size());\n";
+    header << "        out.write(reinterpret_cast<const char*>(&klen), sizeof(klen));\n";
+    header << "        out.write(reinterpret_cast<const char*>(&vlen), sizeof(vlen));\n";
+    header << "        if (klen) out.write(kv.first.data(), klen);\n";
+    header
+        << "        if (vlen) out.write(reinterpret_cast<const char*>(kv.second.data()), vlen);\n";
+    header << "    }\n";
+    header << "    std::cout << \"[Replay][BlobCache] Saved \" << gBlobCache.size() << \" entries "
+              "to: \" << path << std::endl;\n";
+    header << "}\n";
+    header << "\n";
+    header
+        << "[[maybe_unused]] static void SaveBlobCacheAtExit() { SaveBlobCacheToFile(); std::cout "
+           "<< \"[Replay][BlobCache] Stats: hits=\" << gBlobCacheHits.load() << \", misses=\" << "
+           "gBlobCacheMisses.load() << \", sets=\" << gBlobCacheSets.load() << std::endl; }\n";
+    header << "\n";
+    header << "// GL_ANGLE_blob_cache callbacks\n";
+    header << "\n";
+    header << "[[maybe_unused]] static GLsizeiptr GL_APIENTRY GLBlobGet(const void *key, "
+              "GLsizeiptr keySize, void *value, GLsizeiptr valueSize, const void *userParam)\n";
+    header << "{\n";
+    header << "    (void)userParam;\n";
+    header << "    auto it = gBlobCache.find(MakeBlobKey(key, static_cast<size_t>(keySize)));\n";
+    header << "    if (it == gBlobCache.end()) { ++gBlobCacheMisses; return 0; }\n";
+    header << "    const auto &blob = it->second;\n";
+    header
+        << "    if (!value) { ++gBlobCacheHits; return static_cast<GLsizeiptr>(blob.size()); }\n";
+    header << "    GLsizeiptr n = static_cast<GLsizeiptr>(std::min<size_t>(blob.size(), "
+              "static_cast<size_t>(valueSize)));\n";
+    header << "    if (n > 0) std::memcpy(value, blob.data(), static_cast<size_t>(n));\n";
+    header << "    ++gBlobCacheHits;\n";
+    header << "    return n;\n";
+    header << "}\n";
+    header << "\n";
+    header << "[[maybe_unused]] static void GL_APIENTRY GLBlobSet(const void *key, GLsizeiptr "
+              "keySize, const void *value, GLsizeiptr valueSize, const void *userParam)\n";
+    header << "{\n";
+    header << "    (void)userParam;\n";
+    header << "    if (!value || valueSize <= 0) return;\n";
+    header << "    auto &slot = gBlobCache[MakeBlobKey(key, static_cast<size_t>(keySize))];\n";
+    header << "    slot.assign(reinterpret_cast<const uint8_t *>(value),\n";
+    header << "                reinterpret_cast<const uint8_t *>(value) + "
+              "static_cast<size_t>(valueSize));\n";
+    header << "    ++gBlobCacheSets;\n";
+    header << "}\n";
+    header << "\n";
+    header << "[[maybe_unused]] static void InitBlobCache()\n";
+    header << "{\n";
+    header << "    // Preload any persisted blobs from disk.\n";
+    header << "    LoadBlobCacheFromFile();\n";
+    header << "    // Try GL_ANGLE_blob_cache.\n";
+    header << "    auto glBlobCacheCallbacksANGLEPtr = "
+              "reinterpret_cast<PFNGLBLOBCACHECALLBACKSANGLEPROC>(eglGetProcAddress("
+              "\"glBlobCacheCallbacksANGLE\"));\n";
+    header << "    if (glBlobCacheCallbacksANGLEPtr)\n";
+    header << "    {\n";
+    header << "        glBlobCacheCallbacksANGLEPtr(&GLBlobSet, &GLBlobGet, nullptr);\n";
+    header << "        std::cout << \"[Replay][BlobCache] GL_ANGLE_blob_cache callbacks "
+              "installed.\" << std::endl;\n";
+    header << "    }\n";
+    header << "    else { std::cout << \"[Replay][BlobCache] GL_ANGLE_blob_cache not available; "
+              "callbacks not installed.\" << std::endl; }\n";
+    header << "    // Ensure cache persistence on process exit.\n";
+    header << "    std::atexit(SaveBlobCacheAtExit);\n";
+    header << "}\n";
+    header << "\n";
+    header << "[[maybe_unused]] static bool HasExtension(const char *ext)\n";
+    header << "{\n";
+    header << "    if (!ext || !ext[0]) return false;\n";
+    header << "    auto getStringi = "
+              "reinterpret_cast<PFNGLGETSTRINGIPROC>(eglGetProcAddress(\"glGetStringi\"));\n";
+    header << "    if (getStringi)\n";
+    header << "    {\n";
+    header << "        GLint n = 0;\n";
+    header << "        glGetIntegerv(GL_NUM_EXTENSIONS, &n);\n";
+    header << "        for (GLint i = 0; i < n; ++i)\n";
+    header << "        {\n";
+    header << "            const char *e = reinterpret_cast<const char*>(getStringi(GL_EXTENSIONS, "
+              "static_cast<GLuint>(i)));\n";
+    header << "            if (e && std::strcmp(e, ext) == 0) return true;\n";
+    header << "        }\n";
+    header << "        return false;\n";
+    header << "    }\n";
+    header << "    // Fallback to space-delimited string.\n";
+    header << "    const char *exts = reinterpret_cast<const char*>(glGetString(GL_EXTENSIONS));\n";
+    header << "    if (!exts) return false;\n";
+    header << "    std::string all(exts); all.push_back(' ');\n";
+    header << "    std::string needle = std::string(ext) + ' ';\n";
+    header << "    return all.find(needle) != std::string::npos;\n";
+    header << "}\n";
+#endif
+}
+
 void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
                                                    const std::vector<CallCapture> &setupCalls,
                                                    StateResetHelper &stateResetHelper)
@@ -9020,7 +9195,7 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
 
         header << "#include \"" << FmtCapturePrefix(context->id(), mCaptureLabel) << ".h\"\n";
         header << "#include \"angle_trace_gl.h\"\n";
-
+        EmitReplayBlobCacheHeader(header);
         std::string headerString = header.str();
         mReplayWriter.setSourcePrologue(headerString);
     }
@@ -9041,6 +9216,10 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
 
             // Setup all of the shared objects.
             out << "    InitReplay();\n";
+#if ANGLE_EMIT_REPLAY_BLOB_CACHE
+            // Initialize blob cache only if ANGLE_REPLAY_BLOB_CACHE_FILE is set.
+            out << "    if (std::getenv(\"ANGLE_REPLAY_BLOB_CACHE_FILE\")) { InitBlobCache(); }\n";
+#endif
             if (usesMidExecutionCapture())
             {
                 out << "    " << FmtSetupFunction(kNoPartId, kSharedContextId, FuncUsage::Call)
