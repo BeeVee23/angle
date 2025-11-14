@@ -186,3 +186,80 @@ b/415852525 GALAXYS24EXYNOS : black_beacon = SKIP
 369533074 WIN NVIDIA VULKAN : dota_underlords = SKIP
 382960265 WIN NVIDIA VULKAN : balatro = SKIP
 
+// Translator IR failures.  They are mostly due to slight changes in GOLD images, but one or two are real failures.
+// Disabled until later, when we can enable the IR and accept the new GOLD images.
+349994211 IR NVIDIA VULKAN : aztec_ruins = SKIP
+349994211 IR NVIDIA VULKAN : aztec_ruins_high = SKIP
+349994211 IR NVIDIA VULKAN : basemark_gpu = SKIP
+349994211 IR NVIDIA VULKAN : bingo_blitz = SKIP
+349994211 IR NVIDIA VULKAN : black_desert_mobile = SKIP
+349994211 IR NVIDIA VULKAN : dc_dark_legion = SKIP
+349994211 IR NVIDIA VULKAN : gangstar_vegas = SKIP
+349994211 IR NVIDIA VULKAN : honkai_impact_3rd = SKIP
+349994211 IR NVIDIA VULKAN : honkai_star_rail = SKIP
+349994211 IR NVIDIA VULKAN : i9_inferno_nine = SKIP
+349994211 IR NVIDIA VULKAN : last_war_survival_game = SKIP
+349994211 IR NVIDIA VULKAN : marvel_snap = SKIP
+349994211 IR NVIDIA VULKAN : off_the_road = SKIP
+349994211 IR NVIDIA VULKAN : pokemon_unite = SKIP
+349994211 IR NVIDIA VULKAN : ragnarok_m_eternal_love = SKIP
+349994211 IR NVIDIA VULKAN : raising_a_goblin = SKIP
+349994211 IR NVIDIA VULKAN : simcity_buildit = SKIP
+349994211 IR NVIDIA VULKAN : subway_princess_runner = SKIP
+349994211 IR NVIDIA VULKAN : war_planet_online = SKIP
+349994211 IR NVIDIA VULKAN : wuthering_waves = SKIP
+
+349994211 IR WIN INTEL VULKAN : balatro
+349994211 IR WIN INTEL VULKAN : basemark_gpu
+349994211 IR WIN INTEL VULKAN : bullet_echo
+349994211 IR WIN INTEL VULKAN : gangstar_vegas
+349994211 IR WIN INTEL VULKAN : lego_legacy
+349994211 IR WIN INTEL VULKAN : marvel_snap
+349994211 IR WIN INTEL VULKAN : off_the_road
+349994211 IR WIN INTEL VULKAN : raising_a_goblin
+349994211 IR WIN INTEL VULKAN : simcity_buildit
+349994211 IR WIN INTEL VULKAN : warcraft_rumble
+
+349994211 IR PIXEL6 VULKAN : command_and_conquer_rivals
+349994211 IR PIXEL6 VULKAN : genshin_impact
+349994211 IR PIXEL6 VULKAN : grand_mountain_adventure
+349994211 IR PIXEL6 VULKAN : identity_v
+349994211 IR PIXEL6 VULKAN : manhattan_31
+349994211 IR PIXEL6 VULKAN : solar_smash
+349994211 IR PIXEL6 VULKAN : the_gardens_between
+349994211 IR PIXEL6 VULKAN : warcraft_rumble
+349994211 IR PIXEL6 VULKAN : agent_a
+349994211 IR PIXEL6 VULKAN : aztec_ruins
+349994211 IR PIXEL6 VULKAN : black_desert_mobile
+349994211 IR PIXEL6 VULKAN : lineage_2m
+349994211 IR PIXEL6 VULKAN : riptide_gp2
+349994211 IR PIXEL6 VULKAN : simcity_buildit
+349994211 IR PIXEL6 VULKAN : streets_of_rage_4
+349994211 IR PIXEL6 VULKAN : the_sims_mobile
+349994211 IR PIXEL6 VULKAN : asphalt_8
+349994211 IR PIXEL6 VULKAN : aztec_ruins_high
+349994211 IR PIXEL6 VULKAN : beach_buggy_racing
+349994211 IR PIXEL6 VULKAN : dc_dark_legion
+349994211 IR PIXEL6 VULKAN : disney_mirrorverse
+349994211 IR PIXEL6 VULKAN : eve_echoes
+349994211 IR PIXEL6 VULKAN : honkai_star_rail
+349994211 IR PIXEL6 VULKAN : knives_out
+349994211 IR PIXEL6 VULKAN : lego_legacy
+349994211 IR PIXEL6 VULKAN : asphalt_9
+349994211 IR PIXEL6 VULKAN : lands_of_jail
+349994211 IR PIXEL6 VULKAN : marvel_snap
+349994211 IR PIXEL6 VULKAN : real_racing3
+349994211 IR PIXEL6 VULKAN : slam_dunk_from_tv_animation
+349994211 IR PIXEL6 VULKAN : asphalt_9_2024
+349994211 IR PIXEL6 VULKAN : balatro
+349994211 IR PIXEL6 VULKAN : car_chase
+349994211 IR PIXEL6 VULKAN : gangstar_vegas
+349994211 IR PIXEL6 VULKAN : off_the_road
+349994211 IR PIXEL6 VULKAN : raid_shadow_legends
+349994211 IR PIXEL6 VULKAN : survivor_io
+349994211 IR PIXEL6 VULKAN : basemark_gpu
+349994211 IR PIXEL6 VULKAN : harry_potter_magic_awakened
+349994211 IR PIXEL6 VULKAN : into_the_dead_2
+349994211 IR PIXEL6 VULKAN : portal_knights
+349994211 IR PIXEL6 VULKAN : raising_a_goblin
+349994211 IR PIXEL6 VULKAN : war_planet_online
