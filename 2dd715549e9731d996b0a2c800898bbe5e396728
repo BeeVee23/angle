@@ -93,6 +93,30 @@
       },
       "revId": "2dd715549e9731d996b0a2c800898bbe5e396728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bded0ef_878e6915",
+        "filename": "infra/specs/test_suite_exceptions.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-11-14T18:16:16Z",
+      "side": 1,
+      "message": "Actually, doesn\u0027t look like we run them anywhere, maybe just remove this whole thing.",
+      "parentUuid": "362ac8f7_2694f81b",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "2dd715549e9731d996b0a2c800898bbe5e396728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
