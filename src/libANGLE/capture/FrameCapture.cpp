@@ -9020,7 +9020,6 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
 
         header << "#include \"" << FmtCapturePrefix(context->id(), mCaptureLabel) << ".h\"\n";
         header << "#include \"angle_trace_gl.h\"\n";
-
         std::string headerString = header.str();
         mReplayWriter.setSourcePrologue(headerString);
     }
@@ -9041,6 +9040,8 @@ void FrameCaptureShared::writeMainContextCppReplay(const gl::Context *context,
 
             // Setup all of the shared objects.
             out << "    InitReplay();\n";
+            out << "    if (std::getenv(\"ANGLE_SIMPLE_BLOB_CACHE_FILE\")) { "
+                   "InitSimpleBlobCache(); }\n";
             if (usesMidExecutionCapture())
             {
                 out << "    " << FmtSetupFunction(kNoPartId, kSharedContextId, FuncUsage::Call)

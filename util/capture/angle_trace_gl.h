@@ -12,5 +12,7 @@
 #include "trace_gles_loader_autogen.h"
 
 #include "trace_fixture.h"
+// Simple blob cache helpers used by traces (test-only infra)
+#include "../simple_blob_cache.h"
 
 #endif  // ANGLE_TRACE_GL_H_
