@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a26fe44_823956b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-11-14T16:58:26Z",
+      "side": 1,
+      "message": "Could you also go over https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/specs/test_suite_exceptions.pyl and add the new bots where applicable?",
+      "revId": "27b2ffee80bbd3220496fdee8295ed765b011668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364d3966_300f30f9",
+        "filename": "infra/specs/angle_mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-11-14T16:58:26Z",
+      "side": 1,
+      "message": "If you don\u0027t use something like angle_remoteexec_release_openclcts_bot, we\u0027ll need to remove OpenCL tests as well.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "27b2ffee80bbd3220496fdee8295ed765b011668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
