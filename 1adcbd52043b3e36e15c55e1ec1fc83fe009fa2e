@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1836962b_1a6f4242",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T16:58:34Z",
+      "side": 1,
+      "message": "This test is missing some synchronization. The spec says:\n\n```\n- If MAP_COHERENT_BIT_EXT is not set and the client performs a write\n  followed by a call to one of the FlushMapped*BufferRange commands\n  with a range including the written range, then in subsequent\n  commands the server will see the writes.\n\n- If MAP_COHERENT_BIT_EXT is set and the client performs a write, then in\n  subsequent commands the server will see the writes.\n```\n\nThe map is not coherent, so an explicit flush is needed.",
+      "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e512a9_f83c25dd",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T16:58:34Z",
+      "side": 1,
+      "message": "Are the swaps for the sake of the tracer? Given glReadPixels (hidden in EXPECT_PIXEL_NEAR) already makes the GPU idle, there\u0027s no need for a swap buffers for the test to work.",
+      "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
