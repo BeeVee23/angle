@@ -1303,6 +1303,12 @@ if (angle_has_frame_capture) {
   }
 }
 
+if (angle_emit_replay_blob_cache) {
+  config("angle_emit_replay_blob_cache") {
+    defines = [ "ANGLE_EMIT_REPLAY_BLOB_CACHE=1" ]
+  }
+}
+
 template("libANGLE_template") {
   angle_source_set("${target_name}") {
     public_deps = invoker.public_deps + [ ":libANGLE_no_vulkan" ]
@@ -1333,6 +1339,10 @@ template("libANGLE_template") {
         sources += [ "src/libANGLE/capture/serialize.cpp" ]
       } else {
         sources += [ "src/libANGLE/capture/serialize_mock.cpp" ]
+      }
+
+      if (angle_emit_replay_blob_cache) {
+        public_configs += [ ":angle_emit_replay_blob_cache" ]
       }
     }
   }
