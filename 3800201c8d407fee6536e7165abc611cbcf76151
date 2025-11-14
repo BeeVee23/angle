@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d12b810_7e94bafb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T19:02:18Z",
+      "side": 1,
+      "message": "There\u0027s a lot of duplication now, could we refactor some of the common code between the two into helpers? Like to set up `BlitResolveShaderParams` or fill up the descriptor sets?",
+      "revId": "3800201c8d407fee6536e7165abc611cbcf76151",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
