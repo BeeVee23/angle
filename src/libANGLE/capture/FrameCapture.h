@@ -264,6 +264,48 @@ enum class ShaderProgramType
     ProgramType
 };
 
+struct PersistentBufferInfo
+{
+    const gl::Context *context;
+    GLuint bufferId;
+    const gl::Buffer *buffer;
+    GLintptr offset;
+    GLsizeiptr length;
+
+    PersistentBufferInfo(const gl::Context *context,
+                         GLuint bufferId,
+                         const gl::Buffer *buffer,
+                         GLintptr offset,
+                         GLsizeiptr length)
+        : context(context), bufferId(bufferId), buffer(buffer), offset(offset), length(length)
+    {}
+};
+
+class PersistentBufferTracker final : angle::NonCopyable
+{
+  public:
+    void addBuffer(const gl::Context *context,
+                   GLuint bufferId,
+                   const gl::Buffer *buffer,
+                   GLintptr offset,
+                   GLsizeiptr length)
+    {
+        mPersistentBuffers.emplace_back(context, bufferId, buffer, offset, length);
+    }
+    void removeBuffer(GLuint id)
+    {
+        mPersistentBuffers.erase(
+            std::remove_if(
+                mPersistentBuffers.begin(), mPersistentBuffers.end(),
+                [id](const PersistentBufferInfo &buffer) { return buffer.bufferId == id; }),
+            mPersistentBuffers.end());
+    }
+    const std::vector<PersistentBufferInfo> &getBuffers() const { return mPersistentBuffers; }
+
+  private:
+    std::vector<PersistentBufferInfo> mPersistentBuffers;
+};
+
 // Helper to track resource changes during the capture
 class ResourceTracker final : angle::NonCopyable
 {
@@ -290,6 +332,8 @@ class ResourceTracker final : angle::NonCopyable
         // And the initial state, to compare during frame loop reset
         mStartingBuffersMappedInitial[id] = mapped;
     }
+
+    const BufferMapStatusMap &getStartingMappedBuffers() { return mStartingBuffersMappedCurrent; }
 
     void onShaderProgramAccess(gl::ShaderProgramID shaderProgramID);
     uint32_t getMaxShaderPrograms() const { return mMaxShaderPrograms; }
@@ -326,6 +370,8 @@ class ResourceTracker final : angle::NonCopyable
     std::map<EGLImage, egl::AttributeMap> &getImageToAttribTable() { return mMatchImageToAttribs; }
 
     std::map<GLuint, egl::ImageID> &getTextureIDToImageTable() { return mMatchTextureIDToImage; }
+
+    PersistentBufferTracker &getPersistentBuffersInfo() { return mPersistentBufferTracker; }
 
     void setShaderProgramType(gl::ShaderProgramID id, angle::ShaderProgramType type)
     {
@@ -400,6 +446,9 @@ class ResourceTracker final : angle::NonCopyable
     DefaultUniformBaseLocationMap mDefaultUniformBaseLocations;
 
     // These data structures must be preserved across all captures
+
+    // Tracking for persistent, non-coherent mapped buffers
+    PersistentBufferTracker mPersistentBufferTracker;
 
     // Tracked resources per context
     TrackedResourceArray mTrackedResourcesShared;
@@ -845,7 +894,8 @@ class FrameCaptureShared final : angle::NonCopyable
                             GLintptr offset,
                             GLsizeiptr length,
                             bool writable,
-                            bool coherent);
+                            bool coherent,
+                            bool persistent);
 
     void trackTextureUpdate(const gl::Context *context, const CallCapture &call);
     void trackImageUpdate(const gl::Context *context, const CallCapture &call);
@@ -999,6 +1049,7 @@ class FrameCaptureShared final : angle::NonCopyable
                                     size_t vertexCount,
                                     size_t instanceCount);
     void captureMappedBufferSnapshot(const gl::Context *context, const CallCapture &call);
+    void capturePersistentlyMappedBufferSnapshot(const PersistentBufferInfo &bufferInfo);
 
     void copyCompressedTextureData(const gl::Context *context, const CallCapture &call);
     void captureCompressedTextureData(const gl::Context *context, const CallCapture &call);

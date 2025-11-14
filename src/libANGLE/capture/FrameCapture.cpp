@@ -3698,7 +3698,8 @@ void CaptureShareGroupMidExecutionSetup(
                 static_cast<GLsizeiptr>(buffer->getMapOffset()),
                 static_cast<GLsizeiptr>(buffer->getMapLength()),
                 (buffer->getAccessFlags() & GL_MAP_WRITE_BIT) != 0,
-                (buffer->getStorageExtUsageFlags() & GL_MAP_COHERENT_BIT_EXT) != 0);
+                (buffer->getStorageExtUsageFlags() & GL_MAP_COHERENT_BIT_EXT) != 0,
+                (buffer->getStorageExtUsageFlags() & GL_MAP_PERSISTENT_BIT_EXT) != 0);
         }
         else
         {
@@ -5727,10 +5728,8 @@ bool SkipCall(EntryPoint entryPoint)
             // - eglPrepareSwapBuffersANGLE is automatically called by eglSwapBuffers
             return true;
 
-        case EntryPoint::EGLSwapBuffers:
-            // Skip these calls because:
-            // - Swap is handled specially by the trace harness.
-            return true;
+            // EntryPoint::EGLSwapBuffers was removed because it can act as a synchronization
+            // point for handling persistenly-mapped non-coherent buffers.
 
         default:
             break;
@@ -6382,7 +6381,8 @@ void FrameCaptureShared::trackBufferMapping(const gl::Context *context,
                                             GLintptr offset,
                                             GLsizeiptr length,
                                             bool writable,
-                                            bool coherent)
+                                            bool coherent,
+                                            bool persistent)
 {
     // Track that the buffer was mapped
     mResourceTracker.setBufferMapped(context->id(), id.value);
@@ -6416,6 +6416,11 @@ void FrameCaptureShared::trackBufferMapping(const gl::Context *context,
                 uintptr_t data = reinterpret_cast<uintptr_t>(buffer->getMapPointer());
                 mCoherentBufferTracker.addBuffer(id, data, length);
             }
+        }
+        if (call->entryPoint == EntryPoint::GLMapBufferRange && !coherent && persistent)
+        {
+            mResourceTracker.getPersistentBuffersInfo().addBuffer(context, id.value, buffer, offset,
+                                                                  length);
         }
     }
 }
@@ -6722,7 +6727,8 @@ void FrameCaptureShared::captureCustomMapBufferFromContext(const gl::Context *co
             call.params.getParam("access", ParamType::TGLbitfield, 3).value.GLbitfieldVal;
 
         trackBufferMapping(context, &call, buffer->id(), buffer, offset, length,
-                           access & GL_MAP_WRITE_BIT, access & GL_MAP_COHERENT_BIT_EXT);
+                           access & GL_MAP_WRITE_BIT, access & GL_MAP_COHERENT_BIT_EXT,
+                           access & GL_MAP_PERSISTENT_BIT_EXT);
     }
     else
     {
@@ -6731,7 +6737,7 @@ void FrameCaptureShared::captureCustomMapBufferFromContext(const gl::Context *co
         bool writeAccess =
             (access == GL_WRITE_ONLY_OES || access == GL_WRITE_ONLY || access == GL_READ_WRITE);
         trackBufferMapping(context, &call, buffer->id(), buffer, 0,
-                           static_cast<GLsizeiptr>(buffer->getSize()), writeAccess, false);
+                           static_cast<GLsizeiptr>(buffer->getSize()), writeAccess, false, false);
     }
 
     CaptureCustomMapBuffer(entryPointName, call, callsOut, buffer->id());
@@ -6842,6 +6848,16 @@ void FrameCaptureShared::maybeOverrideEntryPoint(const gl::Context *context,
         case EntryPoint::EGLCreateNativeClientBufferANDROID:
         {
             CaptureCustomCreateNativeClientbuffer(inCall, outCalls);
+            break;
+        }
+        case EntryPoint::EGLSwapBuffers:
+        {
+            PersistentBufferTracker &persistentBuffers =
+                mResourceTracker.getPersistentBuffersInfo();
+            for (const auto &bufferInfo : persistentBuffers.getBuffers())
+            {
+                capturePersistentlyMappedBufferSnapshot(bufferInfo);
+            }
             break;
         }
         default:
@@ -7428,7 +7444,7 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
             FrameCaptureShared *frameCaptureShared =
                 context->getShareGroup()->getFrameCaptureShared();
             frameCaptureShared->trackBufferMapping(context, &call, buffer->id(), buffer, offset,
-                                                   length, writable, false);
+                                                   length, writable, false, false);
             break;
         }
 
@@ -7447,6 +7463,9 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
 
             // Remove from CoherentBufferTracker
             mCoherentBufferTracker.removeBuffer(buffer->id());
+
+            // Remove from PersistentBuffers
+            mResourceTracker.getPersistentBuffersInfo().removeBuffer(buffer->id().value);
             break;
         }
 
@@ -8264,6 +8283,32 @@ void FrameCaptureShared::captureMappedBufferSnapshot(const gl::Context *context,
     // Unmap the buffer and move on
     GLboolean dontCare;
     (void)buffer->unmap(context, &dontCare);
+}
+
+void FrameCaptureShared::capturePersistentlyMappedBufferSnapshot(
+    const PersistentBufferInfo &bufferInfo)
+{
+    // If the buffer was mapped writable, we need to restore its data, since we have no
+    // visibility into what the client did to the buffer while mapped.
+    // This sequence will result in a replay call like this:
+    //   UpdateClientBufferData(42, &gBinaryData[164631024], 65536);
+
+    ASSERT(bufferInfo.buffer->isMapped());
+    const uint8_t *data = reinterpret_cast<const uint8_t *>(bufferInfo.buffer->getMapPointer());
+
+    // Create the parameters to our helper for use during replay
+    ParamBuffer dataParamBuffer;
+    // Pass in the target buffer ID
+    dataParamBuffer.addValueParam("dest", ParamType::TGLuint, bufferInfo.buffer->id().value);
+    // Capture the current buffer data with a binary param
+    ParamCapture captureData("source", ParamType::TvoidConstPointer);
+    CaptureMemory(data, bufferInfo.length, &captureData);
+    dataParamBuffer.addParam(std::move(captureData));
+    // Also track its size for use with memcpy
+    dataParamBuffer.addValueParam<GLsizeiptr>("size", ParamType::TGLsizeiptr, bufferInfo.length);
+
+    // Call the helper that populates the buffer with captured data
+    mFrameCalls.emplace_back("UpdateClientBufferData", std::move(dataParamBuffer));
 }
 
 void FrameCaptureShared::checkForCaptureTrigger()
