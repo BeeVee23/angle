@@ -34,6 +34,24 @@
       "parentUuid": "acbb49a2_3b6a0247",
       "revId": "a0e32248326c7151a848926d0bfdc65d6f27c489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab3f576_0d6173f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-11-14T08:17:43Z",
+      "side": 1,
+      "message": "Now the test PalettedTextureTestES2.PalettedFormatsValidation is in GLES2 context.",
+      "parentUuid": "8629ac22_33f21b11",
+      "revId": "a0e32248326c7151a848926d0bfdc65d6f27c489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
