@@ -33,6 +33,23 @@
       "message": "anything from you charlie?",
       "revId": "6142ad9d5c6694f50d9cc4539489ff7ea496306d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2fa070_aa88b05b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-14T23:50:05Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org - so i set the auto-submit thing and it has +2, what needs to be done now?",
+      "revId": "6142ad9d5c6694f50d9cc4539489ff7ea496306d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
