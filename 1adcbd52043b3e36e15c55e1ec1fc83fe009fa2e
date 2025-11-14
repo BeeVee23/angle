@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29994888_a2661f7b",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T17:13:12Z",
+      "side": 1,
+      "message": "Then that looks like a game bug, we should report it to them. @cnorthrop@google.com",
+      "parentUuid": "20c80d68_6fe8e020",
+      "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e512a9_f83c25dd",
