@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07606e11_08b4db3d",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-11-14T19:53:39Z",
+      "side": 1,
+      "message": "They may be updating the UBO contents between frames and rely on swapbuffers to sync.  As data, the first frame in the trace renders correctly, and subsequent frames are garbage.",
+      "parentUuid": "29994888_a2661f7b",
+      "revId": "1adcbd52043b3e36e15c55e1ec1fc83fe009fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e512a9_f83c25dd",
