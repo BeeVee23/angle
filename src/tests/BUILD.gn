@@ -75,6 +75,7 @@ angle_test("test_utils_unittest_helper") {
     "test_utils/angle_test_instantiate.h",
     "test_utils/runner/TestSuite_unittest.cpp",
   ]
+  deps = [ "$angle_root/util:angle_simple_blob_cache" ]
 }
 
 test_expectations_sources = [
@@ -606,6 +607,7 @@ template("angle_perftests_common") {
       "$angle_root:angle_gl_enum_utils",
       "$angle_root/src/tests:angle_test_expectations",
       "$angle_root/third_party/rapidjson",
+      "$angle_root/util:angle_simple_blob_cache",
       "${invoker.test_utils}",
     ]
     public_configs += [
