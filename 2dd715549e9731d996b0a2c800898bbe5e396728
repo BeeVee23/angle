@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46180ae7_fcf7a143",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T18:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd3dd4c_73f4e0c0",
+      "range": {
+        "startLine": 362,
+        "startChar": 4,
+        "endLine": 362,
+        "endChar": 62
+      },
+      "revId": "2dd715549e9731d996b0a2c800898bbe5e396728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "362ac8f7_2694f81b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-14T18:09:36Z",
       "side": 1,
       "message": "Here, too.",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "2dd715549e9731d996b0a2c800898bbe5e396728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3b5024_019797ec",
+        "filename": "infra/specs/test_suite_exceptions.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-14T18:15:16Z",
+      "side": 1,
+      "message": "Done.\n\nI noticed this, I wasn\u0027t sure we run the interpreter tests",
+      "parentUuid": "362ac8f7_2694f81b",
       "range": {
         "startLine": 115,
         "startChar": 7,
