@@ -3,6 +3,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
+
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -30,7 +31,7 @@ class GLSLValidationTest : public CompilerTest
         const CompiledShader &shader = compile(shaderType, shaderSource);
         EXPECT_FALSE(shader.success());
 
-        EXPECT_TRUE(shader.hasError(expectedError)) << expectedError;
+        EXPECT_TRUE(shader.hasInfoLog(expectedError)) << expectedError;
         reset();
     }
 
@@ -39,6 +40,15 @@ class GLSLValidationTest : public CompilerTest
     {
         const CompiledShader &shader = compile(shaderType, shaderSource);
         EXPECT_TRUE(shader.success());
+        reset();
+    }
+
+    void validateWarning(GLenum shaderType, const char *shaderSource, const char *expectedWarning)
+    {
+        const CompiledShader &shader = compile(shaderType, shaderSource);
+        EXPECT_TRUE(shader.success());
+        // TODO : Figure out a proper name for this function
+        EXPECT_TRUE(shader.hasInfoLog(expectedWarning)) << expectedWarning;
         reset();
     }
 };
@@ -940,6 +950,370 @@ TEST_P(GLSLValidationTest, TernaryOperatorNonConstantOperand)
         })";
 
     validateError(GL_FRAGMENT_SHADER, kFS, "'=' : assigning non-constant to 'const mediump float'");
+}
+
+// Test that a sampler can't be used in constructor argument list
+TEST_P(GLSLValidationTest, SamplerInConstructorArguments)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+        uniform sampler2D s;
+        void main()
+        {
+            vec2 v = vec2(0.0, s);
+            gl_FragColor = vec4(v, 0.0, 0.0);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'constructor' : cannot convert a variable with type sampler2D");
+}
+
+// Test that void can't be used in constructor argument list
+TEST_P(GLSLValidationTest, VoidInConstructorArguments)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+        void foo() {}
+        void main()
+        {
+            vec2 v = vec2(0.0, foo());
+            gl_FragColor = vec4(v, 0.0, 0.0);
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'constructor' : cannot convert a void");
+}
+
+// Test that a shader with empty constructor parameter list is not accepted.
+TEST_P(GLSLValidationTest_ES3, EmptyArrayConstructor)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         out vec4 my_FragColor;
+         uniform float u;
+         const float[] f = f[]();
+         void main() {
+             my_FragColor = vec4(0.0);
+      })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'f' : undeclared identifier");
+}
+
+// Test that indexing fragment outputs with a non-constant expression is forbidden, even if ANGLE
+// is able to constant fold the index expression. ESSL 3.00 section 4.3.6.
+TEST_P(GLSLValidationTest_ES3, DynamicallyIndexedFragmentOutput)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         uniform int a;
+         out vec4[2] my_FragData;
+         void main()
+         {
+             my_FragData[true ? 0 : a] = vec4(0.0);
+         }
+    )";
+
+    validateError(
+        GL_FRAGMENT_SHADER, kFS,
+        " '[' : array indexes for fragment outputs must be constant integral expressions");
+}
+
+// Test that indexing a uniform buffer array with a non-constant expression is forbidden, even if
+// ANGLE is able to constant fold the index expression. ESSL 3.00 section 4.3.7.
+TEST_P(GLSLValidationTest_ES3, DynamicallyIndexedUniformBuffer)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        uniform int a;
+        uniform B
+        {
+            vec4 f;
+        }
+        blocks[2];
+        out vec4 my_FragColor;
+        void main()
+        {
+            my_FragColor = blocks[true ? 0 : a].f;
+        })";
+
+    validateError(
+        GL_FRAGMENT_SHADER, kFS,
+        "'[' : array indexes for uniform block arrays must be constant integral expressions");
+}
+
+// Test that indexing a storage buffer array with a non-constant expression is forbidden, even if
+// ANGLE is able to constant fold the index expression. ESSL 3.10 section 4.3.9.
+TEST_P(GLSLValidationTest_ES3, DynamicallyIndexedStorageBuffer)
+{
+    constexpr char kFS[] = R"(#version 310 es
+        precision mediump float;
+        uniform int a;
+        layout(std140) buffer B
+        {
+            vec4 f;
+        }
+        blocks[2];
+        out vec4 my_FragColor;
+        void main()
+        {
+            my_FragColor = blocks[true ? 0 : a].f;
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'[' : array indexes for shader storage block arrays must be constant integral "
+                  "expressions");
+}
+
+// Test that indexing a sampler array with a non-constant expression is forbidden, even if ANGLE is
+// able to constant fold the index expression. ESSL 3.00 section 4.1.7.1.
+TEST_P(GLSLValidationTest_ES3, DynamicallyIndexedSampler)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision mediump float;
+        uniform int a;
+        uniform sampler2D s[2];
+        out vec4 my_FragColor;
+        void main()
+        {
+            my_FragColor = texture(s[true ? 0 : a], vec2(0));
+        })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'[' : array index for samplers must be constant integral expressions");
+}
+
+// Test that indexing an image array with a non-constant expression is forbidden, even if ANGLE is
+// able to constant fold the index expression. ESSL 3.10 section 4.1.7.2.
+TEST_P(GLSLValidationTest_ES31, DynamicallyIndexedImage)
+{
+    constexpr char kFS[] = R"(#version 310 es
+        precision mediump float;
+        uniform int a;
+        layout(rgba32f) uniform highp readonly image2D image[2];
+        out vec4 my_FragColor;
+        void main()
+        {
+            my_FragColor = imageLoad(image[true ? 0 : a], ivec2(0));
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  " '[' : array indexes for image arrays must be constant integral expressions");
+}
+
+// Test that a shader that uses a struct definition in place of a struct constructor does not
+// compile. See GLSL ES 1.00 section 5.4.3.
+TEST_P(GLSLValidationTest, StructConstructorWithStructDefinition)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         void main() {
+             struct s { float f; } (0.0);
+             gl_FragColor = vec4(0.0);
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'structure' : constructor can't be a structure definition");
+}
+
+// Test that indexing gl_FragData with a non-constant expression is forbidden in WebGL 2.0, even
+// when ANGLE is able to constant fold the index.
+// WebGL 2.0 spec section 'GLSL ES 1.00 Fragment Shader Output'
+TEST_P(WebGL2GLSLValidationTest, IndexFragDataWithNonConstant)
+{
+
+    constexpr char kFS[] = R"(precision mediump float;
+         void main() {
+             for (int i = 0; i < 2; ++i) {
+                 gl_FragData[true ? 0 : i] = vec4(0.0);
+             }
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'[' : array index for gl_FragData must be constant zero");
+}
+
+// Global variable initializers need to be constant expressions (ESSL 1.00 section 4.3)
+// Initializing with an uniform should generate a warning
+// (we don't generate an error on ESSL 1.00 because of WebGL compatibility)
+TEST_P(WebGL2GLSLValidationTest, AssignUniformToGlobalESSL1)
+{
+
+    constexpr char kFS[] = R"(precision mediump float;
+         uniform float a;
+         float b = a * 2.0;
+         void main() {
+            gl_FragColor = vec4(b);
+    })";
+
+    validateWarning(GL_FRAGMENT_SHADER, kFS,
+                    "'=' : global variable initializers should be constant expressions");
+}
+
+// Test that deferring global variable init works with an empty main().
+TEST_P(WebGL2GLSLValidationTest, DeferGlobalVariableInitWithEmptyMain)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         uniform float u;
+         float foo = u;
+         void main() {}
+    )";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that a non-constant texture offset is not accepted for textureOffset.
+// ESSL 3.00 section 8.8
+TEST_P(GLSLValidationTest_ES3, TextureOffsetNonConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         out vec4 my_FragColor;
+         uniform vec3 u_texCoord;
+         uniform mediump sampler3D u_sampler;
+         uniform int x;
+         void main() {
+            my_FragColor = textureOffset(u_sampler, u_texCoord, ivec3(x, 3, -8));
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'textureOffset' : Texture offset must be a constant expression");
+}
+
+// Test that a non-constant texture offset is not accepted for textureProjOffset with bias.
+// ESSL 3.00 section 8.8
+TEST_P(GLSLValidationTest_ES3, TextureProjOffsetNonConst)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         out vec4 my_FragColor;
+         uniform vec4 u_texCoord;
+         uniform mediump sampler3D u_sampler;
+         uniform int x;
+         void main() {
+            my_FragColor = textureProjOffset(u_sampler, u_texCoord, ivec3(x, 3, -8), 0.0);
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'textureProjOffset' : Texture offset must be a constant expression");
+}
+
+// Test that an out-of-range texture offset is not accepted.
+// GLES 3.0.4 section 3.8.10 specifies that out-of-range offset has undefined behavior.
+TEST_P(GLSLValidationTest_ES3, TextureLodOffsetOutOfRange)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         out vec4 my_FragColor;
+         uniform vec3 u_texCoord;
+         uniform mediump sampler3D u_sampler;
+         void main() {
+            my_FragColor = textureLodOffset(u_sampler, u_texCoord, 0.0, ivec3(0, 0, 8));
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'8' : Texture offset value out of valid range");
+}
+
+// Test that default precision qualifier for uint is not accepted.
+// ESSL 3.00.4 section 4.5.4: Only allowed for float, int and sampler types.
+TEST_P(GLSLValidationTest_ES3, DefaultPrecisionUint)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         precision mediump uint;
+         out vec4 my_FragColor;
+         void main() {
+            my_FragColor = vec4(0.0);
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'uint' : illegal type argument for default precision qualifier");
+}
+
+// Test that sampler3D needs to be precision qualified.
+// ESSL 3.00.4 section 4.5.4: New ESSL 3.00 sampler types don't have predefined precision.
+TEST_P(GLSLValidationTest_ES3, NoPrecisionSampler3D)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         uniform sampler3D s;
+         out vec4 my_FragColor;
+         void main() {
+            my_FragColor = vec4(0.0);
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'sampler3D' : No precision specified");
+}
+
+// Test that using a non-constant expression in a for loop initializer is forbidden in WebGL 1.0,
+// even when ANGLE is able to constant fold the initializer.
+// ESSL 1.00 Appendix A.
+TEST_P(WebGLGLSLValidationTest, NonConstantLoopIndex)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         uniform int u;
+         void main() {
+             for (int i = (true ? 1 : u); i < 5; ++i) {
+                 gl_FragColor = vec4(0.0);
+             }
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'i' : Loop index cannot be initialized with non-constant expression");
+}
+
+// Global variable initializers need to be constant expressions (ESSL 1.00 section 4.3)
+// Initializing with an uniform should generate a warning
+// (we don't generate an error on ESSL 1.00 because of WebGL compatibility)
+TEST_P(WebGLGLSLValidationTest, AssignUniformToGlobalESSL1)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         uniform float a;
+         float b = a * 2.0;
+         void main() {
+            gl_FragColor = vec4(b);
+    })";
+
+    validateWarning(GL_FRAGMENT_SHADER, kFS,
+                    "'=' : global variable initializers should be constant expressions");
+}
+
+// Test that deferring global variable init works with an empty main().
+TEST_P(WebGLGLSLValidationTest, DeferGlobalVariableInitWithEmptyMain)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         uniform float u;
+         float foo = u;
+         void main() {}
+    )";
+
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Check that indices that are not integers are rejected.
+// The check should be done even if ESSL 1.00 Appendix A limitations are not applied.
+TEST_P(GLSLValidationTest, NonIntegerIndex)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         void main() {
+             float f[3];
+             const float i = 2.0;
+             gl_FragColor = vec4(f[i]);
+      })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS, "'[]' : integer expression required");
+}
+
+// ESSL1 shaders with a duplicate function prototype should be rejected.
+// ESSL 1.00.17 section 4.2.7.
+TEST_P(GLSLValidationTest, DuplicatePrototypeESSL1)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+         void foo();
+         void foo();
+         void foo() {}
+         void main()
+         {
+             gl_FragColor = vec4(0.0);
+    })";
+
+    validateError(GL_FRAGMENT_SHADER, kFS,
+                  "'function' : duplicate function prototype declarations are not allowed");
 }
 
 // Verify that using maximum size as atomic counter offset results in compilation failure.
@@ -4020,7 +4394,7 @@ class GLSLValidationExtensionDirectiveTest_ES3 : public GLSLValidationTest_ES3
             src << shaderSource;
             const CompiledShader &shader = compile(shaderType, src.str().c_str());
             EXPECT_FALSE(shader.success());
-            EXPECT_TRUE(shader.hasError(expectWithoutPragma));
+            EXPECT_TRUE(shader.hasInfoLog(expectWithoutPragma));
             reset();
         }
 
@@ -4033,7 +4407,7 @@ class GLSLValidationExtensionDirectiveTest_ES3 : public GLSLValidationTest_ES3
             src << "#extension " << extension << ": disable\n" << shaderSource;
             const CompiledShader &shader = compile(shaderType, src.str().c_str());
             EXPECT_FALSE(shader.success());
-            EXPECT_TRUE(shader.hasError(expectWithExtDisabled));
+            EXPECT_TRUE(shader.hasInfoLog(expectWithExtDisabled));
             reset();
         }
 
@@ -4052,7 +4426,7 @@ class GLSLValidationExtensionDirectiveTest_ES3 : public GLSLValidationTest_ES3
             {
                 const CompiledShader &shader = compile(shaderType, src.str().c_str());
                 EXPECT_FALSE(shader.success());
-                EXPECT_TRUE(shader.hasError("extension is not supported"));
+                EXPECT_TRUE(shader.hasInfoLog("extension is not supported"));
             }
             reset();
         }
@@ -4074,15 +4448,15 @@ class GLSLValidationExtensionDirectiveTest_ES3 : public GLSLValidationTest_ES3
             if (!isExtensionSupported)
             {
                 EXPECT_FALSE(shader.success());
-                EXPECT_TRUE(shader.hasError("extension is not supported"));
+                EXPECT_TRUE(shader.hasInfoLog("extension is not supported"));
             }
             else
             {
                 EXPECT_TRUE(shader.success());
                 if (willWarnOnUse)
                 {
-                    EXPECT_TRUE(shader.hasError("WARNING"));
-                    EXPECT_TRUE(shader.hasError("extension is being used"));
+                    EXPECT_TRUE(shader.hasInfoLog("WARNING"));
+                    EXPECT_TRUE(shader.hasInfoLog("extension is being used"));
                 }
             }
             reset();

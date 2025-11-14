@@ -724,6 +724,26 @@ TEST_P(GLSLTest_ES3, TernaryOperatorAppliedToArrayConstructorIsConst)
     ASSERT_GL_NO_ERROR();
 }
 
+// Test that a shader passing a struct into a constructor of array of structs with 1 element works.
+TEST_P(GLSLTest_ES3, SingleStructArrayConstructor)
+{
+    constexpr char kFS[] = R"(#version 300 es
+         precision mediump float;
+         out vec4 my_FragColor;
+         uniform float u;
+         struct S { float member; };
+         void main()
+         {
+             S[1] sarr = S[1](S(u + 0.5));
+             my_FragColor = vec4(sarr[0].member);
+      })";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor(128, 128, 128, 128), 1);
+    ASSERT_GL_NO_ERROR();
+}
+
 // Tests a shader from conformance.olges/GL/build/build_017_to_024
 // This shader uses chained assign-equals ops with swizzle, often reusing the same variable
 // as part of a swizzle.
