@@ -4099,6 +4099,13 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
         (contextVk->getFeatures().preferMSRTSSFlagByDefault.enabled ||
          mState.hasBeenBoundToMSRTTFramebuffer());
 
+    if (mState.hasBeenBoundToMSRTTFramebuffer() && mImage != nullptr)
+    {
+        WARN() << "TextureVk::initImage hasBeenBoundToMSRTTFramebuffer is true. mImage:" << mImage
+               << " mOwnsImage:" << mOwnsImage;
+        mImage->log();
+    }
+
     if ((mImageUsageFlags & (VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
                              VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT)) != 0 &&
         mOwnsImage && samples == 1 && shouldIncludeMSRTSSBit)

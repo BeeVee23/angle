@@ -6630,6 +6630,10 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportFragmentShadingRateExtExtensions,
                             mFeatures.supportsFragmentShadingRate.enabled);
+
+    WARN() << "enableMultisampledRenderToTexture:"
+           << mFeatures.enableMultisampledRenderToTexture.enabled;
+    WARN() << "preferMSRTSSFlagByDefault:" << mFeatures.preferMSRTSSFlagByDefault.enabled;
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}

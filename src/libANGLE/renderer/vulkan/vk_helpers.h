@@ -2154,7 +2154,8 @@ class ImageHelper final : public Resource, public angle::Subject
                                bool isRobustResourceInitEnabled,
                                bool hasProtectedContent,
                                YcbcrConversionDesc conversionDesc,
-                               const void *compressionControl);
+                               const void *compressionControl,
+                               bool isAHB = false);
     VkResult initMemory(ErrorContext *context,
                         const MemoryProperties &memoryProperties,
                         VkMemoryPropertyFlags flags,
@@ -2873,6 +2874,8 @@ class ImageHelper final : public Resource, public angle::Subject
 
     bool areStagedUpdatesClearOnly();
 
+    void log() const;
+
   private:
     ANGLE_ENABLE_STRUCT_PADDING_WARNINGS
     struct ClearUpdate
@@ -3297,6 +3300,7 @@ class ImageHelper final : public Resource, public angle::Subject
     bool mIsReleasedToExternal;
     // Whether this image came from a foreign source.
     bool mIsForeignImage;
+    bool mIsAHB;
 
     // For imported images
     YcbcrConversionDesc mYcbcrConversionDesc;
