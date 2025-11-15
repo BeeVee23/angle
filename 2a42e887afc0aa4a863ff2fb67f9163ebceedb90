@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9a31b8_567ae561",
+        "filename": "src/compiler/translator/ir/src/builder.h",
+        "patchSetId": 105
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2025-11-15T17:40:55Z",
+      "side": 1,
+      "message": "BTW, it\u0027s 2025. Almost 2026 even.",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a73de6c_2cf08a1a",
+        "filename": "src/compiler/translator/ir/src/builder.h",
+        "patchSetId": 105
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2025-11-15T17:40:55Z",
+      "side": 1,
+      "message": "Not used? If so, please delete this, as it caused a noticeable increase in the Chromium compile size metric.",
+      "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
