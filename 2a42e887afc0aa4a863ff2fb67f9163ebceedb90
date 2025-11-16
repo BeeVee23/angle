@@ -81,6 +81,24 @@
       "parentUuid": "5a73de6c_2cf08a1a",
       "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da44c68a_3442041a",
+        "filename": "src/compiler/translator/ir/src/builder.h",
+        "patchSetId": 105
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2025-11-16T06:24:36Z",
+      "side": 1,
+      "message": "Thanks. My napkin math says it should mitigate 95% of the increase.",
+      "parentUuid": "0d6fff12_f014c4a8",
+      "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
