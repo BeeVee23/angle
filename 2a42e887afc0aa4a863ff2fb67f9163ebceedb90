@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff8c9fa_73ef66d5",
+        "filename": "src/compiler/translator/ir/src/builder.h",
+        "patchSetId": 105
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-16T02:29:55Z",
+      "side": 1,
+      "message": "Yeap, but the code appeared in this CL about a year ago.",
+      "parentUuid": "0d9a31b8_567ae561",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a73de6c_2cf08a1a",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-11-15T17:40:55Z",
       "side": 1,
       "message": "Not used? If so, please delete this, as it caused a noticeable increase in the Chromium compile size metric.",
+      "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6fff12_f014c4a8",
+        "filename": "src/compiler/translator/ir/src/builder.h",
+        "patchSetId": 105
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-16T02:29:55Z",
+      "side": 1,
+      "message": "Thanks for figuring this out, how much does this help? https://chromium-review.googlesource.com/c/angle/angle/+/7157465",
+      "parentUuid": "5a73de6c_2cf08a1a",
       "revId": "2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
