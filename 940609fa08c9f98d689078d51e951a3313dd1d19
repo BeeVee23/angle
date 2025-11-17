@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731edb6a_5abee1c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4465004
+      },
+      "writtenOn": "2025-11-17T00:56:18Z",
+      "side": 1,
+      "message": "Note that current sysroot installs Debian Bullseye with libpci 3.7.0 headers.\nTo build chromium with libpci 3.14.0, I do `ln -s /usr/include/pci ../../build/linux/debian_bullseye_amd64-sysroot/usr/include/x86_64-linux-gnu/pci`.",
+      "revId": "940609fa08c9f98d689078d51e951a3313dd1d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
