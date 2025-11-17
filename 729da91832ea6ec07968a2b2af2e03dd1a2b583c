@@ -34,6 +34,24 @@
       "parentUuid": "6908ef98_7b97d423",
       "revId": "729da91832ea6ec07968a2b2af2e03dd1a2b583c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0600c6c7_541908b4",
+        "filename": "src/tests/gl_tests/DepthStencilFormatsTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T17:09:55Z",
+      "side": 1,
+      "message": "That\u0027s fine, I\u0027m just asking about ES3.1+. Isn\u0027t this sufficient?\n\n```suggestion\nANGLE_INSTANTIATE_TEST_ES2_AND_ES3(DepthStencilFormatsTest);\n```",
+      "parentUuid": "0e87a10b_8e1f9f14",
+      "revId": "729da91832ea6ec07968a2b2af2e03dd1a2b583c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
