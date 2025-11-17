@@ -1222,15 +1222,11 @@ gl::SupportedSampleSet Renderer11::generateSampleSetForEGLConfig(
     const gl::TextureCaps &colorBufferFormatCaps,
     const gl::TextureCaps &depthStencilBufferFormatCaps) const
 {
-    gl::SupportedSampleSet sampleCounts;
-
     // Generate a new set from the set intersection of sample counts between the color and depth
     // format caps.
-    std::set_intersection(colorBufferFormatCaps.sampleCounts.begin(),
-                          colorBufferFormatCaps.sampleCounts.end(),
-                          depthStencilBufferFormatCaps.sampleCounts.begin(),
-                          depthStencilBufferFormatCaps.sampleCounts.end(),
-                          std::inserter(sampleCounts, sampleCounts.begin()));
+    gl::SupportedSampleSet sampleCounts =
+        colorBufferFormatCaps.sampleCounts &
+        depthStencilSampleCountsdepthStencilBufferFormatCaps.sampleCounts;
 
     // Format of GL_NONE results in no supported sample counts.
     // Add back the color sample counts to the supported sample set.
@@ -1243,9 +1239,6 @@ gl::SupportedSampleSet Renderer11::generateSampleSetForEGLConfig(
         // Likewise, add back the depth sample counts to the supported sample set.
         sampleCounts = depthStencilBufferFormatCaps.sampleCounts;
     }
-
-    // Always support 0 samples
-    sampleCounts.insert(0);
 
     return sampleCounts;
 }
