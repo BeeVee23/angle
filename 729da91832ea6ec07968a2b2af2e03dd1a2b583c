@@ -52,6 +52,24 @@
       "parentUuid": "0e87a10b_8e1f9f14",
       "revId": "729da91832ea6ec07968a2b2af2e03dd1a2b583c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607d6afa_8c95f1df",
+        "filename": "src/tests/gl_tests/DepthStencilFormatsTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-11-17T17:21:25Z",
+      "side": 1,
+      "message": "Oh, I misunderstood. Yeah, that should be fine while cutting down on overall test time since all the conditionals are just checking 3.0. Done.",
+      "parentUuid": "0600c6c7_541908b4",
+      "revId": "729da91832ea6ec07968a2b2af2e03dd1a2b583c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
