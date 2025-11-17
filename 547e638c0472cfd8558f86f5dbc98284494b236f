@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "286f0c38_5dbe9c9b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5617,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-17T22:34:21Z",
+      "side": 1,
+      "message": "The non-OpenCL feature `convertLowpAndMediumpFloatUniformsTo16Bits` also relies on `mShaderFloat16Int8Features.shaderFloat16 \u003d\u003d VK_TRUE`. Maybe we should move this statement outside if `if (isOpenCL)` condition?\n\n```\nANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsShaderFloat16, mShaderFloat16Int8Features.shaderFloat16 \u003d\u003d VK_TRUE)\n```",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5d3ebde_0630d553",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 3
@@ -31,6 +48,24 @@
       "writtenOn": "2025-11-17T20:33:15Z",
       "side": 1,
       "message": "@yuxinhu@google.com do we need this for your work, or is it some other feature?",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522bc3d7_67ce2acc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6399,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-17T22:34:21Z",
+      "side": 1,
+      "message": "Yes we do. And also another feature `ANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsShaderFloat16, mShaderFloat16Int8Features.shaderFloat16 \u003d\u003d VK_TRUE)`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6586;drc\u003d932744c81e9e8b5d2374beaf7dfbd0f06c84b1c4",
+      "parentUuid": "f5d3ebde_0630d553",
       "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
