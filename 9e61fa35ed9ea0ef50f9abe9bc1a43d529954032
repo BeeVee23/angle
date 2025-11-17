@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7a03a1f_6b1f0e90",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-17T21:58:54Z",
+      "side": 1,
+      "message": "i think it should be \n```\nmat2x4 foo \u003d mat2x4(0.25);\n```\n\ninstead and GLColor::red is GLColor(255u, 0u, 0u, 255u);\nthe shader yeilds  GLColor(255, 0, 0, 0)",
+      "parentUuid": "15149399_52105f06",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 66
+      },
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "442da7b2_ccd85912",
         "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
         "patchSetId": 4
@@ -71,6 +95,24 @@
       "writtenOn": "2025-11-17T17:41:02Z",
       "side": 1,
       "message": "That\u0027s a weird error message for this, was there perhaps something else in the logs more appropriate to the test? Like the fact that mat4x2 cannot be multiplied by mat4x2?",
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c81f83_3dcfa64d",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-17T21:58:54Z",
+      "side": 1,
+      "message": "The infolog only had that error message nothing else",
+      "parentUuid": "369182f1_aed3c7f6",
       "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
