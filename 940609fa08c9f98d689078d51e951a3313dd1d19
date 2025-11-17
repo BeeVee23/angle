@@ -16,6 +16,41 @@
       "message": "Note that current sysroot installs Debian Bullseye with libpci 3.7.0 headers.\nTo build chromium with libpci 3.14.0, I do `ln -s /usr/include/pci ../../build/linux/debian_bullseye_amd64-sysroot/usr/include/x86_64-linux-gnu/pci`.",
       "revId": "940609fa08c9f98d689078d51e951a3313dd1d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6685f39_057a5e30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T15:41:06Z",
+      "side": 1,
+      "message": "FYI @thakis@chromium.org: an upgrade to libpci would be helpful",
+      "parentUuid": "731edb6a_5abee1c4",
+      "revId": "940609fa08c9f98d689078d51e951a3313dd1d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b8f879_bd35bd3f",
+        "filename": "src/gpu_info_util/SystemInfo_libpci.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T15:41:06Z",
+      "side": 1,
+      "message": "Looking at the source code (https://fossies.org/dox/pciutils-3.14.0/sysfs_8c_source.html#l00337):\n\n```\nif (want_class_ext)\n{\n  d-\u003eprog_if \u003d value \u0026 0xff;\n  value \u003d sysfs_get_value(d, \"revision\", 0);\n  if (value \u003c 0)\n    value \u003d pci_read_byte(d, PCI_REVISION_ID);\n  if (value \u003e\u003d 0)\n    d-\u003erev_id \u003d value;\n}\n```\n\n1. This change seems correct, if `sysfs_get_value` gives the revision, `pci_read_byte` isn\u0027t called.\n2. It looks like we can just implement this ourselves and not have wait for a new libpci version, if you\u0027re motivated to do so (not a blocking request).",
+      "revId": "940609fa08c9f98d689078d51e951a3313dd1d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
