@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86dc7200_af7e9170",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3187,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-17T17:38:57Z",
+      "side": 1,
+      "message": "The following parameters are not used in this function, should they be removed?\n\n```\nconst vk::ImageView *dstView,\ngl::LevelIndex dstLevelIndex,\nuint32_t dstLayerIndex\n```",
+      "revId": "d43a93c1ede2cba6df45dda1d92b44f1c1190fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
