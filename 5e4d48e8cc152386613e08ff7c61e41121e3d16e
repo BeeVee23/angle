@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd88a776_c4ea0e24",
+        "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-11-17T15:50:47Z",
+      "side": 1,
+      "message": "nit: Better to check only the extension since these tests are not backend-specific.",
+      "parentUuid": "2d8b6351_8362a430",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "5e4d48e8cc152386613e08ff7c61e41121e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e20c4dd5_0933fddf",
         "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
         "patchSetId": 17
