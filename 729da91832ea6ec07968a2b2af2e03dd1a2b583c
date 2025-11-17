@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6908ef98_7b97d423",
+        "filename": "src/tests/gl_tests/DepthStencilFormatsTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T17:03:04Z",
+      "side": 1,
+      "message": "Do we really need to run these on ES3.1+? Usually the main difference is between 2.0 and 3.0, I don\u0027t see the tests adjusting behavior between 3.0 and 3.1+ either.",
+      "revId": "729da91832ea6ec07968a2b2af2e03dd1a2b583c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
