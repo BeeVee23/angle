@@ -382,6 +382,78 @@ ImageUnit::ImageUnit(const ImageUnit &other) = default;
 
 ImageUnit::~ImageUnit() = default;
 
+void SupportedSampleSet::insert(GLuint sampleCount)
+{
+    if (sampleCount == 0)
+    {
+        // Sample count 0 is always supported.
+        return;
+    }
+
+    ASSERT(isPow2(sampleCount));
+    int index = log2(sampleCount);
+    mSupportedSamples.set(index);
+}
+
+void SupportedSampleSet::clear()
+{
+    mSupportedSamples.reset();
+}
+
+GLuint SupportedSampleSet::getNearestSamples(GLuint requestedSamples) const
+{
+    if (requestedSamples == 0)
+    {
+        return 0;
+    }
+
+    size_t lowerBoundIndex = log2(requestedSamples);
+    for (size_t sampleIndex : mSupportedSamples)
+    {
+        if (lowerBoundIndex >= sampleIndex)
+        {
+            return 1 << sampleIndex;
+        }
+    }
+
+    return 0;
+}
+
+GLuint SupportedSampleSet::getMaxSamples() const
+{
+    if (!mSupportedSamples.any())
+    {
+        return 0;
+    }
+
+    return 1 << mSupportedSamples.last();
+}
+
+size_t SupportedSampleSet::size() const
+{
+    // Add an extra for the always supported '0' samples
+    return mSupportedSamples.count() + 1;
+}
+
+std::vector<GLint> SupportedSampleSet::sampleCounts() const
+{
+    std::vector<GLint> sampleCounts;
+    sampleCounts.reserve(size());
+    sampleCounts.push_back(0);
+    for (size_t sampleIndex : mSupportedSamples)
+    {
+        sampleCounts.push_back(1 << sampleIndex);
+    }
+    return sampleCounts;
+}
+
+SupportedSampleSet SupportedSampleSet::operator&(const SupportedSampleSet &other) const
+{
+    SupportedSampleSet result;
+    result.mSupportedSamples = mSupportedSamples & other.mSupportedSamples;
+    return result;
+}
+
 BlendStateExt::BlendStateExt(const size_t drawBufferCount)
     : mParameterMask(FactorStorage::GetMask(drawBufferCount)),
       mSrcColor(FactorStorage::GetReplicatedValue(BlendFactorType::One, mParameterMask)),
