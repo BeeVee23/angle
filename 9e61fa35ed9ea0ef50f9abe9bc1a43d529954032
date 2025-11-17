@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3263f935_30608a4e",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T22:07:10Z",
+      "side": 1,
+      "message": "Oh yes, you\u0027re right. And transparent red makes sense with 2x4",
+      "parentUuid": "c7a03a1f_6b1f0e90",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 66
+      },
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "442da7b2_ccd85912",
         "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
         "patchSetId": 4
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "The infolog only had that error message nothing else",
       "parentUuid": "369182f1_aed3c7f6",
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed437e46_0cb322a6",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T22:07:10Z",
+      "side": 1,
+      "message": "Ack. If you\u0027d like to dig deeper in the compiler, it looks like the error is coming from here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/ParseContext.cpp;l\u003d8579;drc\u003d2a42e887afc0aa4a863ff2fb67f9163ebceedb90\n\nI\u0027d have expected the `binaryOpCommonCheck` above (https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/ParseContext.cpp;l\u003d8554;drc\u003d2a42e887afc0aa4a863ff2fb67f9163ebceedb90) to have led to a more precise error message first",
+      "parentUuid": "c3c81f83_3dcfa64d",
       "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
