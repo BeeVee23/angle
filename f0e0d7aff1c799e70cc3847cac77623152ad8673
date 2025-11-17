@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625f97c9_4f7148a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378025
+      },
+      "writtenOn": "2025-11-17T05:46:59Z",
+      "side": 1,
+      "message": "i don\u0027t have committers, you need two angle committers",
+      "revId": "f0e0d7aff1c799e70cc3847cac77623152ad8673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
