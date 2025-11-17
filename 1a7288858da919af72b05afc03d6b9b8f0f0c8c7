@@ -33,6 +33,24 @@
       "message": "output mask was `framebuffer-\u003egetState().getEnabledDrawBuffers().bits()` for all cases (color, depth, stencil):\n\n```\nshaderParams.outputMask \u003d framebuffer-\u003egetState().getEnabledDrawBuffers().bits();\n```\n\nHowever, 0 is set to `outputMask` here, is that intentional?",
       "revId": "1a7288858da919af72b05afc03d6b9b8f0f0c8c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555cb1f3_6d327898",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-17T19:36:31Z",
+      "side": 1,
+      "message": "Right, that is intentional. for depthStencil it is not not writing to color, so 0 is correct.",
+      "parentUuid": "97425887_9c19ad05",
+      "revId": "1a7288858da919af72b05afc03d6b9b8f0f0c8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
