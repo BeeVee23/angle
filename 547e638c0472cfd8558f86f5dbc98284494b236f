@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79eff06_06870e1e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5578,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T20:33:15Z",
+      "side": 1,
+      "message": "While you\u0027re at it, might as well move all the opencl features together so one `if` deals with all of them (and you can use `mGlobalOps-\u003egetFrontendApi() \u003d\u003d GlobalOps::Api::OpenCL` in the condition if you want)",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d3ebde_0630d553",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6399,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T20:33:15Z",
+      "side": 1,
+      "message": "@yuxinhu@google.com do we need this for your work, or is it some other feature?",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df7a142_4b2286ea",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T20:33:15Z",
+      "side": 1,
+      "message": "Probably better to remove the assumption from the class.\n\n```suggestion\n    virtual GlobalOps::Api getFrontendApi() const \u003d 0;\n```",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
