@@ -81,7 +81,11 @@ template <>
 struct ResourceMapParams<BufferID>
 {
     static constexpr size_t kInitialFlatResourcesSize = 6144;
+#if defined(ANGLE_ENABLE_SHARE_CONTEXT_LOCK)
     static constexpr bool kNeedsLock                  = true;
+#else
+    static constexpr bool kNeedsLock = false;
+#endif
 };
 template <>
 struct ResourceMapParams<TextureID>
