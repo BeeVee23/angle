@@ -34,6 +34,24 @@
       "parentUuid": "dee9c834_0451a3cc",
       "revId": "b710300b329e61e6ddfbda0da366423c8f0f8ab5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef1188d_cc47cc5b",
+        "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T15:31:54Z",
+      "side": 1,
+      "message": "Thanks (resolving comment)",
+      "parentUuid": "e6794096_9a4ac624",
+      "revId": "b710300b329e61e6ddfbda0da366423c8f0f8ab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
