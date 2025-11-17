@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "2554d482f30af85783a004d5b4bf268dd890ee3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ac3ee5_c45129a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T20:00:21Z",
+      "side": 1,
+      "message": "Fine with me, but you might want to revert this once rolling ANGLE forward since the buggy test is fixed (or just cherry-pick the fix instead).",
+      "revId": "2554d482f30af85783a004d5b4bf268dd890ee3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
