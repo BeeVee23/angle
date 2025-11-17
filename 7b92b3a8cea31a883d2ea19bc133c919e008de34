@@ -16,6 +16,29 @@
       "message": "Re-LGTM",
       "revId": "7b92b3a8cea31a883d2ea19bc133c919e008de34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38eb87da_5bc7fd55",
+        "filename": "src/tests/gl_tests/DepthStencilFormatsTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-17T19:18:13Z",
+      "side": 1,
+      "message": "nit: `GLenum`?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "7b92b3a8cea31a883d2ea19bc133c919e008de34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
