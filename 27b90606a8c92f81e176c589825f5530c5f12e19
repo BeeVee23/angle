@@ -52,6 +52,24 @@
       "parentUuid": "18444802_5f5e357b",
       "revId": "27b90606a8c92f81e176c589825f5530c5f12e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47650855_d11cb0af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-17T00:02:12Z",
+      "side": 1,
+      "message": "\u003e The right way to implement this change would be to add an api parameter to that and make excluding CL-specific features a runtime decision\n\ntweaked this a little bit but it is now a runtime decision",
+      "parentUuid": "de192336_55697f38",
+      "revId": "27b90606a8c92f81e176c589825f5530c5f12e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
