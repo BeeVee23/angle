@@ -63,6 +63,30 @@
       },
       "revId": "7b92b3a8cea31a883d2ea19bc133c919e008de34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1734dc5a_e23515c1",
+        "filename": "src/tests/gl_tests/DepthStencilFormatsTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-11-17T20:59:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f805f3dc_6c38f354",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "7b92b3a8cea31a883d2ea19bc133c919e008de34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
