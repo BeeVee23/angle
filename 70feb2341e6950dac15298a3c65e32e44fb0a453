@@ -51,6 +51,24 @@
       "parentUuid": "089414ce_c2381c8f",
       "revId": "70feb2341e6950dac15298a3c65e32e44fb0a453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6153f24_e70d1411",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-17T18:59:05Z",
+      "side": 1,
+      "message": "http://b/461525480 preferMSRTSSFlagByDefault should be enabled for IMG",
+      "parentUuid": "26a59379_bacc0ec5",
+      "revId": "70feb2341e6950dac15298a3c65e32e44fb0a453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
