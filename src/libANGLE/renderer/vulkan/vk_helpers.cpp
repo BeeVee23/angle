@@ -5380,14 +5380,14 @@ VkDeviceAddress BufferHelper::getDeviceAddress(Context *context)
     return vkGetBufferDeviceAddressKHR(device, &info);
 }
 
-// Used for ImageHelper non-zero memory allocation when useVmaForImageSuballocation is disabled.
+// Used for ImageHelper non-zero memory allocation when its memory is not initialized using
+// useVmaForImageSuballocation.
 angle::Result InitMappableDeviceMemory(ErrorContext *context,
                                        DeviceMemory *deviceMemory,
                                        VkDeviceSize size,
                                        int value,
                                        VkMemoryPropertyFlags memoryPropertyFlags)
 {
-    ASSERT(!context->getFeatures().useVmaForImageSuballocation.enabled);
     VkDevice device = context->getDevice();
 
     uint8_t *mapPointer;
@@ -6040,7 +6040,7 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
         // Wipe memory to an invalid value when the 'allocateNonZeroMemory' feature is enabled. The
         // invalid values ensures our testing doesn't assume zero-initialized memory.
         constexpr int kNonZeroInitValue = 0x3F;
-        if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
+        if (renderer->getFeatures().useVmaForImageSuballocation.enabled && mVmaAllocation.valid())
         {
             ANGLE_VK_TRY(context,
                          renderer->getImageMemorySuballocator().mapMemoryAndInitWithNonZeroValue(
@@ -6189,7 +6189,7 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
     // To allocate memory here, if possible, we use the image memory suballocator which uses VMA.
     ASSERT(excludedFlags < VK_MEMORY_PROPERTY_FLAG_BITS_MAX_ENUM);
     Renderer *renderer = context->getRenderer();
-    if (renderer->getFeatures().useVmaForImageSuballocation.enabled)
+    if (renderer->getFeatures().useVmaForImageSuballocation.enabled && !allocateDedicatedMemory)
     {
         // While it may be preferable to allocate the image on the device, it should also be
         // possible to allocate on other memory types if the device is out of memory.
