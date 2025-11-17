@@ -39,6 +39,30 @@
       },
       "revId": "7b92b3a8cea31a883d2ea19bc133c919e008de34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f805f3dc_6c38f354",
+        "filename": "src/tests/gl_tests/DepthStencilFormatsTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-11-17T20:58:50Z",
+      "side": 1,
+      "message": "No, `GLint` is correct:\n\n* https://registry.khronos.org/OpenGL-Refpages/es2.0/xhtml/glTexImage2D.xml\n* https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glTexImage2D.xhtml\n\n```\nvoid glTexImage2D(GLenum target,\n \tGLint level,\n \tGLint internalFormat,   \u003c--- this parameter\n \tGLsizei width,\n \tGLsizei height,\n \tGLint border,\n \tGLenum format,\n \tGLenum type,\n \tconst void * data);\n```",
+      "parentUuid": "38eb87da_5bc7fd55",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "7b92b3a8cea31a883d2ea19bc133c919e008de34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
