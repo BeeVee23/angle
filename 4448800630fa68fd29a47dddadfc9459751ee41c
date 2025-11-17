@@ -16,6 +16,23 @@
       "message": "i don\u0027t have committers, you need two angle committers",
       "revId": "4448800630fa68fd29a47dddadfc9459751ee41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f965ba4_6d7cc722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142059
+      },
+      "writtenOn": "2025-11-17T14:36:16Z",
+      "side": 1,
+      "message": "Hm I\u0027d prefer we keep the readme in angle aligned with the chromium one, which I think adheres to the policy in the bug by including a CPEPrefix. Can we just do that?",
+      "revId": "4448800630fa68fd29a47dddadfc9459751ee41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
