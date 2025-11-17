@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7409a0ba_3fc20ab9",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-17T22:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3263f935_30608a4e",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 66
+      },
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "442da7b2_ccd85912",
@@ -106,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b59a816_9a40e4c6",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-17T22:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442da7b2_ccd85912",
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd3ec94_eceeb839",
@@ -119,6 +161,24 @@
       "writtenOn": "2025-11-17T17:41:02Z",
       "side": 1,
       "message": "SSBOs are part of ES3.1\n\n```suggestion\nTEST_P(GLSLValidationTest_ES31, DynamicallyIndexedStorageBuffer)\n```",
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46a8bee_46ee05f6",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-17T22:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fd3ec94_eceeb839",
       "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +249,24 @@
       "writtenOn": "2025-11-17T17:41:02Z",
       "side": 1,
       "message": "```suggestion\n    validateError(GL_COMPUTE_SHADER, kCS, \"\u0027myInput\u0027 : Expected invariant or precise\");\n```",
+      "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f870cb_d656b940",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1903,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-17T22:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae8abf4_c8a78e16",
       "revId": "9e61fa35ed9ea0ef50f9abe9bc1a43d529954032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
