@@ -16,6 +16,24 @@
       "message": "LGTM, but I\u0027m not an ANGLE committer.",
       "revId": "c529396279d9f2628e5a4fc7b47ffb3432fc7202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45c6090_55de5705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T05:20:08Z",
+      "side": 1,
+      "message": "Thanks for checking. I\u0027ll land this as soon as someone gives +2.",
+      "parentUuid": "a41b7a1a_1c32df11",
+      "revId": "c529396279d9f2628e5a4fc7b47ffb3432fc7202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
