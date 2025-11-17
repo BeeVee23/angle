@@ -33,6 +33,24 @@
       "message": "The change is good, but this is a little relevant:\n\nWe have `preferMSRTSSFlagByDefault` which was added to work around QC driver allocating extra memory with MSRTSS. It\u0027s probably not worth to try and respect that with AHBs, only older QC drivers would get a memory savings out of it.\n\nWhile I\u0027m looking at it, the flag is set to only ARM and new QC, but that\u0027s probably too conservative. We should follow up with changing it to `!old_qc` so imagination gets the flag too by default.",
       "revId": "70feb2341e6950dac15298a3c65e32e44fb0a453",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a59379_bacc0ec5",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-17T17:09:06Z",
+      "side": 1,
+      "message": "CC @abdolrashidi@google.com who added that feature flag",
+      "parentUuid": "089414ce_c2381c8f",
+      "revId": "70feb2341e6950dac15298a3c65e32e44fb0a453",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
