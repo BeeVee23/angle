@@ -33,6 +33,24 @@
       "message": "```suggestion\n    ANGLE_SKIP_TEST_IF(!hasAndroidImageNativeBufferExt() || !hasAndroidHardwareBufferSupport());\n    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(\"GL_EXT_multisampled_render_to_texture\"));\n```",
       "revId": "594297a9a765433b81b92e0a76f3e24df2508918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17baa445_f60b36e1",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-17T20:48:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16f53ad_f9d6af48",
+      "revId": "594297a9a765433b81b92e0a76f3e24df2508918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
