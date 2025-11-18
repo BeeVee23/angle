@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca49d49e_5fb904ee",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-18T17:43:19Z",
+      "side": 1,
+      "message": "Please add a comment explain exactly what each \"size\" is tracking.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 4,
+        "endLine": 1129,
+        "endChar": 32
+      },
+      "revId": "0c7921e4996ddfdb1086d14c570ef46965597748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fba07e2c_abe4ce29",
