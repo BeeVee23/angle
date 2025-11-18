@@ -2848,14 +2848,14 @@ angle::Result UtilsVk::setupBlitResolveGraphicsProgram(ContextVk *contextVk,
     shaderParams.invSrcExtent[0] = 1.0f / params.srcExtents[0];
     shaderParams.invSrcExtent[1] = 1.0f / params.srcExtents[1];
     // Depth/stencil copy views are specific to the level/layer, so no need to offset them further.
-    shaderParams.srcMip     = isDepthOrStencil ? 0 : params.srcMip.get();
-    shaderParams.srcLayer   = isDepthOrStencil ? 0 : params.srcLayer;
-    shaderParams.samples    = srcImage.getSamples();
-    shaderParams.invSamples = 1.0f / shaderParams.samples;
-    shaderParams.outputMask = outputMask;
-    shaderParams.flipX      = params.flipX;
-    shaderParams.flipY      = params.flipY;
-    shaderParams.rotateXY   = 0;
+    shaderParams.srcMip          = isDepthOrStencil ? 0 : params.srcMip.get();
+    shaderParams.srcLayer        = isDepthOrStencil ? 0 : params.srcLayer;
+    shaderParams.samples         = srcImage.getSamples();
+    shaderParams.invSamples      = 1.0f / shaderParams.samples;
+    shaderParams.outputMask      = outputMask;
+    shaderParams.flipX           = params.flipX;
+    shaderParams.flipY           = params.flipY;
+    shaderParams.rotateXY        = 0;
 
     // Potentially make adjustments for pre-rotation.  Depending on the angle some of the
     // shaderParams need to be adjusted.
@@ -2942,7 +2942,7 @@ angle::Result UtilsVk::setupBlitResolveGraphicsProgram(ContextVk *contextVk,
                            nullptr);
     vkUpdateDescriptorSets(contextVk->getDevice(), 1, &writeInfos[2], 0, nullptr);
 
-    vk::ShaderLibrary &shaderLibrary                 = contextVk->getShaderLibrary();
+    vk::ShaderLibrary &shaderLibrary = contextVk->getShaderLibrary();
     vk::ShaderModulePtr vertexShader;
     vk::ShaderModulePtr fragmentShader;
     ANGLE_TRY(shaderLibrary.getFullScreenTri_vert(contextVk, 0, &vertexShader));
@@ -3185,6 +3185,8 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
     // Pick layout consistent with GetImageReadAccess() to avoid unnecessary layout change.
     contextVk->onImageRenderPassRead(srcImage->getAspectFlags(), srcImagelayout, srcImage);
 
+    UpdateColorAccess(contextVk, framebuffer->getState().getColorAttachmentsMask(),
+                      framebuffer->getState().getEnabledDrawBuffers());
     UpdateDepthStencilAccess(contextVk, blitDepth, blitStencil);
 
     if (srcImagelayout == vk::ImageAccess::DepthStencilFragmentShaderFeedback)
@@ -3199,9 +3201,10 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
         }
     }
 
-    ANGLE_TRY(setupBlitResolveGraphicsProgram(contextVk, *srcImage, nullptr, srcDepthView,
-                                              srcStencilView, pipelineDesc, flags, 0, params,
-                                              commandBuffer, false, blitDepth, blitStencil));
+    ANGLE_TRY(setupBlitResolveGraphicsProgram(
+        contextVk, *srcImage, nullptr, srcDepthView, srcStencilView, pipelineDesc, flags,
+        framebuffer->getState().getEnabledDrawBuffers().bits(), params, commandBuffer, false,
+        blitDepth, blitStencil));
 
     // Set dynamic state
     VkViewport viewport;
