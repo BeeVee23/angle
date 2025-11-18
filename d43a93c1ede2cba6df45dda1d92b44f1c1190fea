@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "951a5636_227ae1e8",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-18T01:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec40376_fe9b6b3d",
+      "revId": "d43a93c1ede2cba6df45dda1d92b44f1c1190fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86dc7200_af7e9170",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82bd066b_5d8499c3",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3187,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-18T01:24:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "86dc7200_af7e9170",
+      "revId": "d43a93c1ede2cba6df45dda1d92b44f1c1190fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8288446d_d56ad59a",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-11-17T18:52:44Z",
       "side": 1,
       "message": "nit: Technically the new name is not correct, as depth-only blit still calls this even if stencil shader export is not supported. Maybe just `depthStencilBlitResolveImpl` is fine.",
+      "revId": "d43a93c1ede2cba6df45dda1d92b44f1c1190fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7391b1fc_c378403a",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-18T01:24:27Z",
+      "side": 1,
+      "message": "Done. With the depthStencilBlitResolve moved back to FramebufferVk, this has been renamed back to `depthStencilBlitResolve`",
+      "parentUuid": "8288446d_d56ad59a",
       "revId": "d43a93c1ede2cba6df45dda1d92b44f1c1190fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
