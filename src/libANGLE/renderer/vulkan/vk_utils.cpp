@@ -587,6 +587,36 @@ VkResult AllocateImageMemoryWithRequirements(ErrorContext *context,
                                       deviceMemoryOut);
 }
 
+VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
+                                         MemoryAllocationType memoryAllocationType,
+                                         VkMemoryPropertyFlags requestedMemoryPropertyFlags,
+                                         VkMemoryPropertyFlags *memoryPropertyFlagsOut,
+                                         Image *image,
+                                         uint32_t *memoryTypeIndexOut,
+                                         DeviceMemory *deviceMemoryOut,
+                                         VkDeviceSize *sizeOut)
+{
+    VkImageMemoryRequirementsInfo2 info       = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2,
+                                                 nullptr, image->getHandle()};
+    VkTileMemoryRequirementsQCOM tileMemReqs  = {VK_STRUCTURE_TYPE_TILE_MEMORY_REQUIREMENTS_QCOM,
+                                                 nullptr, 0, 0};
+    VkMemoryRequirements2 memoryRequirements2 = {
+        VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2, &tileMemReqs, {}};
+    image->getMemoryRequirements2(context->getDevice(), info, &memoryRequirements2);
+
+    if (tileMemReqs.size > 0)
+    {
+        memoryRequirements2.memoryRequirements.size = tileMemReqs.size;
+        VK_RESULT_TRY(AllocateAndBindImageMemory(
+            context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
+            memoryRequirements2.memoryRequirements, nullptr, nullptr, image, memoryTypeIndexOut,
+            deviceMemoryOut));
+        *sizeOut = memoryRequirements2.memoryRequirements.size;
+        return VK_SUCCESS;
+    }
+    return VK_ERROR_OUT_OF_DEVICE_MEMORY;
+}
+
 VkResult AllocateBufferMemoryWithRequirements(ErrorContext *context,
                                               MemoryAllocationType memoryAllocationType,
                                               VkMemoryPropertyFlags memoryPropertyFlags,

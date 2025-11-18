@@ -2090,6 +2090,12 @@ enum class ApplyImageUpdate
     Defer,
 };
 
+enum class TileMemory
+{
+    Preferred,
+    Prohibited,
+};
+
 constexpr VkImageAspectFlagBits IMAGE_ASPECT_DEPTH_STENCIL =
     static_cast<VkImageAspectFlagBits>(VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT);
 
@@ -2120,7 +2126,8 @@ class ImageHelper final : public Resource, public angle::Subject
                        uint32_t mipLevels,
                        uint32_t layerCount,
                        bool isRobustResourceInitEnabled,
-                       bool hasProtectedContent);
+                       bool hasProtectedContent,
+                       TileMemory tileMemoryPreference);
 
     angle::Result copyToBufferOneOff(ErrorContext *context,
                                      BufferHelper *stagingBuffer,
@@ -2153,6 +2160,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                uint32_t layerCount,
                                bool isRobustResourceInitEnabled,
                                bool hasProtectedContent,
+                               TileMemory tileMemoryPreference,
                                YcbcrConversionDesc conversionDesc,
                                const void *compressionControl);
     VkResult initMemory(ErrorContext *context,
@@ -2873,6 +2881,10 @@ class ImageHelper final : public Resource, public angle::Subject
 
     bool areStagedUpdatesClearOnly();
 
+    // VK_QCOM_tile_memory_heap
+    bool isTileMemoryCompatible() const { return mTileMemoryCompatible; }
+    bool useTileMemory() const { return mUseTileMemory; }
+
   private:
     ANGLE_ENABLE_STRUCT_PADDING_WARNINGS
     struct ClearUpdate
@@ -3333,6 +3345,11 @@ class ImageHelper final : public Resource, public angle::Subject
     MemoryAllocationType mMemoryAllocationType;
     // Memory type index used for the allocation. It can be used to determine the heap index.
     uint32_t mMemoryTypeIndex;
+
+    // True if image is compatible with tile memory
+    bool mTileMemoryCompatible;
+    // True if it actually uses tile memory.
+    bool mUseTileMemory;
 
     // Only used for swapChain images. This is set when an image is acquired and is waited on
     // by the next submission (which uses this image), at which point it is released.
