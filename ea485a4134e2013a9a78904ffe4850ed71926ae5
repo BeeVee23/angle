@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03efd48b_810a1925",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-18T15:32:06Z",
+      "side": 1,
+      "message": "Isn\u0027t this much still allocated initially regardless of the lock?",
+      "revId": "ea485a4134e2013a9a78904ffe4850ed71926ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
