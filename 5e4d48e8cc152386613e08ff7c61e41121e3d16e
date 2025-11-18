@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "893d97ca_c9e05a9b",
+        "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-11-18T03:16:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd88a776_c4ea0e24",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "5e4d48e8cc152386613e08ff7c61e41121e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e20c4dd5_0933fddf",
@@ -61,6 +85,30 @@
       "writtenOn": "2025-11-17T15:34:10Z",
       "side": 1,
       "message": "Here too.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 36
+      },
+      "revId": "5e4d48e8cc152386613e08ff7c61e41121e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a586a37_b6e43375",
+        "filename": "src/tests/gl_tests/PalettedTextureTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2025-11-18T03:16:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20c4dd5_0933fddf",
       "range": {
         "startLine": 87,
         "startChar": 0,
