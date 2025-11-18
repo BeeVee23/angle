@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ad7dce_3aec7e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-18T14:22:41Z",
+      "side": 1,
+      "message": "Now that https://autoroll.skia.org/r/chromium-angle-autoroll has rolled, we should know if my chromium patch was enough.",
+      "revId": "4df4e6dd570390f70d6ad07aabcd2439c2748a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
