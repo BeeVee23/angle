@@ -5130,6 +5130,16 @@ void BufferHelper::recordReadEvent(Context *context,
         // higher overhead. In order to strike the balance, right now we only track it with VkEvent
         // if it ever written by transform feedback.
         useVkEvent = mTransformFeedbackWriteHeuristicBits.any();
+
+        if (!useVkEvent && context->getFeatures().isVertexSyncDeferred.enabled &&
+            (mCurrentWriteStages & VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT) != 0 &&
+            (readPipelineStageFlags & VK_PIPELINE_STAGE_VERTEX_INPUT_BIT) != 0)
+        {
+            // When a buffer is written in compute after read in vertex stage, using vkEvent
+            // for synchronization is generally more performance-friendly than a pipeline barrier,
+            // especially on deferred rendering GPUs.
+            useVkEvent = true;
+        }
     }
 
     if (useVkEvent && refCountedEventArray->initEventAtStage(context, eventStage))
