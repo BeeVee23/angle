@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3684169b_240ccd86",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-18T17:19:02Z",
+      "side": 1,
+      "message": "Instead of feature flag, why not juts play with `mTransformFeedbackWriteHeuristicBits`? You can rename it if needed. Maybe make it also track compute shader write, so it will be something like\n`mXFBOrComputeShaderWriteHeuristicBits`. Anytime compute shader write or XFB write, it will set the bit.",
+      "range": {
+        "startLine": 5134,
+        "startChar": 8,
+        "endLine": 5142,
+        "endChar": 9
+      },
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d667462_a9f7c69c",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
