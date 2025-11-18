@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba07e2c_abe4ce29",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-18T17:23:57Z",
+      "side": 1,
+      "message": "The two-tier algorithm is fine, but I have to mention again that the original 4MB we\u0027re holding on to was completely arbitrary and doesn\u0027t match Chromium at all anymore.\n\nYou might want to experiment with e.g. reducing preferred size to 1MB itself and the initial size to something even lower. As long as there is no difference in CPU cost, that should be safe.",
+      "revId": "0c7921e4996ddfdb1086d14c570ef46965597748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
