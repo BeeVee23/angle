@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fcd736_fe46b1e7",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-18T18:17:45Z",
+      "side": 1,
+      "message": "Yup, all state manager setters will set a dirty bit.",
+      "parentUuid": "e3664dc9_19d89fe0",
+      "revId": "66a328f9659031a2aeb2cebfd33507ffd48ac6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8800704f_2f648455",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-18T17:06:23Z",
       "side": 1,
       "message": "No issues with 3D images? The \"layer vs depth\" thing has been a minefield in `vulkan/`",
+      "revId": "66a328f9659031a2aeb2cebfd33507ffd48ac6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19c1699_c849fed9",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-18T18:17:45Z",
+      "side": 1,
+      "message": "Yea, we have a lot of tests around this luckily. I hit failures in 3D and 2D array which got fixed by tweaking parameters. Cube maps I couldn\u0027t get working consistently.",
+      "parentUuid": "8800704f_2f648455",
       "revId": "66a328f9659031a2aeb2cebfd33507ffd48ac6e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
