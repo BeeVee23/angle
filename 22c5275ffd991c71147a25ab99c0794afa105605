@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d667462_a9f7c69c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-18T17:13:12Z",
+      "side": 1,
+      "message": "nit: Out of context, this feature flag name doesn\u0027t make much sense. Also, to match the imperative language of the other similar features, how about this?\n\n```suggestion\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, useVkEventForVertexInputThenComputeWrite,\n```",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef90ccb_8725d975",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6415,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-18T17:13:12Z",
+      "side": 1,
+      "message": "A flag is fine, though I wouldn\u0027t make it specific to ARM. If someone reports an issue, we can narrow it down.",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
