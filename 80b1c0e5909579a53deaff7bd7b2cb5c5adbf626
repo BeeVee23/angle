@@ -16,6 +16,24 @@
       "message": "Maybe WARN()? Unless GL says only pow2 is expected?",
       "revId": "80b1c0e5909579a53deaff7bd7b2cb5c5adbf626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20aa7a8_da809217",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-18T18:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8319646b_dc2c9b6e",
+      "revId": "80b1c0e5909579a53deaff7bd7b2cb5c5adbf626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
