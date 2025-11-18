@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "185e3e79_0fff5366",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-18T19:52:05Z",
+      "side": 1,
+      "message": "Added comments on top of each related member.",
+      "parentUuid": "ca49d49e_5fb904ee",
+      "range": {
+        "startLine": 1127,
+        "startChar": 4,
+        "endLine": 1129,
+        "endChar": 32
+      },
+      "revId": "0c7921e4996ddfdb1086d14c570ef46965597748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fba07e2c_abe4ce29",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 8
@@ -37,6 +61,24 @@
       "writtenOn": "2025-11-18T17:23:57Z",
       "side": 1,
       "message": "The two-tier algorithm is fine, but I have to mention again that the original 4MB we\u0027re holding on to was completely arbitrary and doesn\u0027t match Chromium at all anymore.\n\nYou might want to experiment with e.g. reducing preferred size to 1MB itself and the initial size to something even lower. As long as there is no difference in CPU cost, that should be safe.",
+      "revId": "0c7921e4996ddfdb1086d14c570ef46965597748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287d223f_64c7cfda",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 2624,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-18T19:52:05Z",
+      "side": 1,
+      "message": "Thanks! I updated the comment here. I remember running some trace tests some time ago by reducing `mPreferredLargeHeapBlockSize` and `kMaxBufferSizeForSuballocation` (256K, 512K, 1M). Some traces showed improvement, while others showed regression. We can run more tests in follow-up.",
+      "parentUuid": "fba07e2c_abe4ce29",
       "revId": "0c7921e4996ddfdb1086d14c570ef46965597748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
