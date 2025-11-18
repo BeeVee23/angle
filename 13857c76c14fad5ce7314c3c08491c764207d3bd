@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2009189_4cd9da15",
+        "filename": "src/libANGLE/Display.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-18T20:57:20Z",
+      "side": 1,
+      "message": "This is a big flip so maybe in a separate CL so we have something easy to revert if needed?",
+      "range": {
+        "startLine": 2429,
+        "startChar": 0,
+        "endLine": 2432,
+        "endChar": 6
+      },
+      "revId": "13857c76c14fad5ce7314c3c08491c764207d3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
