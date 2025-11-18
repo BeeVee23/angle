@@ -33,6 +33,24 @@
       "message": "Hm I\u0027d prefer we keep the readme in angle aligned with the chromium one, which I think adheres to the policy in the bug by including a CPEPrefix. Can we just do that?",
       "revId": "4448800630fa68fd29a47dddadfc9459751ee41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbd9061_1da562e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3388142
+      },
+      "writtenOn": "2025-11-18T04:57:55Z",
+      "side": 1,
+      "message": "I\u0027ll be making a change for that file too, the revision field should have the git revision and version should have a version or N/A. Does flatbuffers have a CPE? If it does that can be added separately.",
+      "parentUuid": "8f965ba4_6d7cc722",
+      "revId": "4448800630fa68fd29a47dddadfc9459751ee41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
