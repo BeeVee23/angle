@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3664dc9_19d89fe0",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-18T17:06:23Z",
+      "side": 1,
+      "message": "(I\u0027m assuming something is recovering the front-end state later)",
+      "revId": "66a328f9659031a2aeb2cebfd33507ffd48ac6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8800704f_2f648455",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-18T17:06:23Z",
+      "side": 1,
+      "message": "No issues with 3D images? The \"layer vs depth\" thing has been a minefield in `vulkan/`",
+      "revId": "66a328f9659031a2aeb2cebfd33507ffd48ac6e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
