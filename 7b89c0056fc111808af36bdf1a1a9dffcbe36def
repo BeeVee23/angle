@@ -16,6 +16,24 @@
       "message": "Need to update `angle_end2end_tests_expectations.txt` as well.",
       "revId": "7b89c0056fc111808af36bdf1a1a9dffcbe36def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "929ee3bc_f1d6b61a",
+        "filename": "src/tests/gl_tests/UniformTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-11-19T21:10:25Z",
+      "side": 0,
+      "message": "Done (I think)",
+      "parentUuid": "3bf7ff85_678bc0f2",
+      "revId": "7b89c0056fc111808af36bdf1a1a9dffcbe36def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
