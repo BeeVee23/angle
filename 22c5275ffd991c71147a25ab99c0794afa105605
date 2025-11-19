@@ -121,6 +121,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed836bcf_7ffc830b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-19T14:52:00Z",
+      "side": 1,
+      "message": "Got it, so doesn\u0027t every tiler fall into this category? (i.e. the condition can be the same as `useVkEventForBufferBarrier`)",
+      "parentUuid": "0df00fd5_0a509fea",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef90ccb_8725d975",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
