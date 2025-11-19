@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45fa0e9f_28f51660",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-19T04:53:24Z",
+      "side": 1,
+      "message": "\u003e Vertex synchronization could be deferred according to Vulkan specification.\n\nI\u0027m not sure I understand what that means; synchronization can be placed anywhere between src and dst usage, so any synchronization can be deferred a bit.\n\nIs this instead trying to say something about the GPU architecture (per the other comment)? Or is it the driver that controls something about where vertex processing is done? Then the condition should probably be something like `isARM \u0026\u0026 !isMaliJobManagerBasedGPU` or `isARM \u0026\u0026 driverVersion \u003e\u003d angle::VersionTriple(...)`, right?\n\n---\n\nIf the feature is talking about the property of the GPU, then a name like `isFoo` is appropriate, but I still couldn\u0027t tell from \"vertex sync deferred\" what that property is; perhaps it\u0027s terminology you use internally at ARM that\u0027s not commonly known.",
+      "parentUuid": "21a00165_96e4f97d",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef90ccb_8725d975",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
