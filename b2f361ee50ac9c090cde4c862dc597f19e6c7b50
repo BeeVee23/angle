@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9dc671_fe2d6d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-19T11:16:29Z",
+      "side": 1,
+      "message": "i just copypasted those comments without reading lol, sorry about that : \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/compiler_tests/ShaderValidation_test.cpp;l\u003d913",
+      "revId": "b2f361ee50ac9c090cde4c862dc597f19e6c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
