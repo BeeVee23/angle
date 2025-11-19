@@ -944,7 +944,7 @@ egl::Error Context::onDestroy(const egl::Display *display)
     // that still have it current.
     ASSERT(mIsDestroyed == true && mRefCount == 0);
 
-    ANGLE_TRY(unMakeCurrent(display));
+    ANGLE_TRY(unMakeCurrent(display, nullptr));
 
     // Dump frame capture if enabled.
     getShareGroup()->getFrameCaptureShared()->onDestroyContext(this);
@@ -1103,9 +1103,9 @@ egl::Error Context::makeCurrent(egl::Display *display,
     return egl::NoError();
 }
 
-egl::Error Context::unMakeCurrent(const egl::Display *display)
+egl::Error Context::unMakeCurrent(const egl::Display *display, const gl::Context *nextContext)
 {
-    ANGLE_TRY(angle::ResultToEGL(mImplementation->onUnMakeCurrent(this)));
+    ANGLE_TRY(angle::ResultToEGL(mImplementation->onUnMakeCurrent(this, nextContext)));
 
     ANGLE_TRY(unsetDefaultFramebuffer());
 

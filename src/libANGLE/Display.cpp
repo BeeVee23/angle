@@ -1780,7 +1780,7 @@ Error Display::makeCurrent(Thread *thread,
         previousContext->release();
         thread->setCurrent(nullptr);
 
-        auto error = previousContext->unMakeCurrent(this);
+        auto error = previousContext->unMakeCurrent(this, context);
         if (!previousContext->isReferenced() && previousContext->isDestroyed())
         {
             // The previous Context may have been created with a different Display.

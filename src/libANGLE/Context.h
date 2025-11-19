@@ -625,7 +625,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     egl::Error makeCurrent(egl::Display *display,
                            egl::Surface *drawSurface,
                            egl::Surface *readSurface);
-    egl::Error unMakeCurrent(const egl::Display *display);
+    egl::Error unMakeCurrent(const egl::Display *display, const gl::Context *nextContext);
 
     // These create and destroy methods pass through to ResourceManager, which owns these objects.
     bool createBuffer(BufferID *outBuffer);

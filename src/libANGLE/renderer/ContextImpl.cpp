@@ -39,7 +39,8 @@ angle::Result ContextImpl::endTiling(const gl::Context *context, GLbitfield pres
     return angle::Result::Stop;
 }
 
-angle::Result ContextImpl::onUnMakeCurrent(const gl::Context *context)
+angle::Result ContextImpl::onUnMakeCurrent(const gl::Context *context,
+                                           const gl::Context *nextContext)
 {
     return angle::Result::Continue;
 }

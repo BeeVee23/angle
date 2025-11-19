@@ -913,14 +913,21 @@ angle::Result ContextGL::onMakeCurrent(const gl::Context *context)
     return mRenderer->getStateManager()->onMakeCurrent(context);
 }
 
-angle::Result ContextGL::onUnMakeCurrent(const gl::Context *context)
+angle::Result ContextGL::onUnMakeCurrent(const gl::Context *context, const gl::Context *nextContext)
 {
-    ANGLE_TRY(flush(context));
+    // Skip flushing if flushOnVirtualContextChange is false and the next context uses the same
+    // renderer.
+    if (getFeaturesGL().flushOnVirtualContextChange.enabled || nextContext == nullptr ||
+        GetImplAs<ContextGL>(nextContext)->mRenderer != mRenderer)
+    {
+        ANGLE_TRY(flush(context));
+    }
+
     if (getFeaturesGL().unbindFBOBeforeSwitchingContext.enabled)
     {
         mRenderer->getStateManager()->bindFramebuffer(GL_FRAMEBUFFER, 0);
     }
-    return ContextImpl::onUnMakeCurrent(context);
+    return ContextImpl::onUnMakeCurrent(context, nextContext);
 }
 
 gl::Caps ContextGL::getNativeCaps() const

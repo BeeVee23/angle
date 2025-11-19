@@ -224,7 +224,8 @@ class ContextImpl : public GLImplFactory
 
     // Context switching
     virtual angle::Result onMakeCurrent(const gl::Context *context) = 0;
-    virtual angle::Result onUnMakeCurrent(const gl::Context *context);
+    virtual angle::Result onUnMakeCurrent(const gl::Context *context,
+                                          const gl::Context *nextContext);
 
     // EXT_fragment_shading_rate
     virtual const angle::ShadingRateMap &getSupportedFragmentShadingRateEXTSampleCounts() const;

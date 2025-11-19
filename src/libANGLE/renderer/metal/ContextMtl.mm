@@ -1431,7 +1431,8 @@ angle::Result ContextMtl::onMakeCurrent(const gl::Context *context)
     mBufferManager.incrementNumContextSwitches();
     return checkCommandBufferError();
 }
-angle::Result ContextMtl::onUnMakeCurrent(const gl::Context *context)
+angle::Result ContextMtl::onUnMakeCurrent(const gl::Context *context,
+                                          const gl::Context *nextContext)
 {
     flushCommandBuffer(mtl::WaitUntilScheduled);
     // Note: this 2nd flush is needed because if there is a query in progress

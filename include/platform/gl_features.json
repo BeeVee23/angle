@@ -828,6 +828,14 @@
                 "Some ES2 Mali drivers are unable to query enough information from a linked program to use passthrough shaders."
             ],
             "issue": "https://crbug.com/451796659"
+        },
+        {
+            "name": "flush_on_virtual_context_change",
+            "category": "Features",
+            "description": [
+                "Controls if glFlush is implicitly called when switching between contexts backed by the same native context"
+            ],
+            "issue": "https://anglebug.com/462095274"
         }
     ]
 }

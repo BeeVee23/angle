@@ -252,7 +252,8 @@ class ContextGL : public ContextImpl
 
     // Context switching
     angle::Result onMakeCurrent(const gl::Context *context) override;
-    angle::Result onUnMakeCurrent(const gl::Context *context) override;
+    angle::Result onUnMakeCurrent(const gl::Context *context,
+                                  const gl::Context *nextContext) override;
 
     // Caps queries
     gl::Caps getNativeCaps() const override;

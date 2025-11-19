@@ -2710,6 +2710,10 @@ void InitializeFeatures(const FunctionsGL *functions, angle::FeaturesGL *feature
     // Mali 400 series drivers fail linking shaders when passthrough shaders are enabled. Likely due
     // to not querying correct information from varyings and uniforms.
     ANGLE_FEATURE_CONDITION(features, disablePassthroughShaders, IsAdreno4xx(functions));
+
+    // To be EGL conformant, we must flush on each eglMakeCurrent call. This can be overridden by
+    // clients wishing to manually flush.
+    ANGLE_FEATURE_CONDITION(features, flushOnVirtualContextChange, true);
 }
 
 void InitializeFrontendFeatures(const FunctionsGL *functions, angle::FrontendFeatures *features)

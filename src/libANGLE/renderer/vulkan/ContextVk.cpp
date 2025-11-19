@@ -6232,7 +6232,7 @@ angle::Result ContextVk::onMakeCurrent(const gl::Context *context)
     return angle::Result::Continue;
 }
 
-angle::Result ContextVk::onUnMakeCurrent(const gl::Context *context)
+angle::Result ContextVk::onUnMakeCurrent(const gl::Context *context, const gl::Context *nextContext)
 {
     ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::ContextChange));
     mCurrentWindowSurface = nullptr;

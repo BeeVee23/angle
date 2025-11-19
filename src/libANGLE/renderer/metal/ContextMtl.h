@@ -206,7 +206,8 @@ class ContextMtl : public ContextImpl, public mtl::Context
 
     // Context switching
     angle::Result onMakeCurrent(const gl::Context *context) override;
-    angle::Result onUnMakeCurrent(const gl::Context *context) override;
+    angle::Result onUnMakeCurrent(const gl::Context *context,
+                                  const gl::Context *nextContext) override;
 
     // Native capabilities, unmodified by gl::Context.
     gl::Caps getNativeCaps() const override;

@@ -308,7 +308,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // Context switching
     angle::Result onMakeCurrent(const gl::Context *context) override;
-    angle::Result onUnMakeCurrent(const gl::Context *context) override;
+    angle::Result onUnMakeCurrent(const gl::Context *context,
+                                  const gl::Context *nextContext) override;
     angle::Result onSurfaceUnMakeCurrent(WindowSurfaceVk *surface);
     angle::Result onSurfaceUnMakeCurrent(OffscreenSurfaceVk *surface);
 
