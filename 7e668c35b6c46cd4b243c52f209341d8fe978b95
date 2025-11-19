@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b26be36_22d926d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-19T18:39:25Z",
+      "side": 1,
+      "message": "typo: `fra,ebufferVk` --\u003e `framebufferVk`",
+      "revId": "7e668c35b6c46cd4b243c52f209341d8fe978b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
