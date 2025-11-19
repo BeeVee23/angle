@@ -16,6 +16,24 @@
       "message": "Chatted offline, we can look into getting rid of this and use `UtilsVk::startRenderPass` in `depthStencilBlitResolve` directly as a follow up.",
       "revId": "0792b83debb65689d7de3717eea2fdab13018e12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7485ad72_7b8ca113",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-19T19:50:22Z",
+      "side": 1,
+      "message": "I end up used UtilsVk::startRenderPass in this CL (PS7). The reason is that the fix in https://chromium-review.googlesource.com/c/angle/angle/+/7169703 has merge conflict and made it harder to keep using framebufferVk\u0027s renderPass. So I just switched to use UtilsVk::startRenderPass here since you also wanted this way. I was originally concerned thinking you did it this way for performance reasons, but since we both agree UtilsVk::startRenderPass is better, here it is.",
+      "parentUuid": "f668202d_95c353b2",
+      "revId": "0792b83debb65689d7de3717eea2fdab13018e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
