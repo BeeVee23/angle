@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b101a6f_0cce3b11",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-19T17:02:22Z",
+      "side": 1,
+      "message": "Right, you can also manipulate the heuristics (or combination of multiple heuristics or other usages) to achieve this. You already have a feature flag to guard the VkEvent usage, so risk is very much contained to ARM.",
+      "parentUuid": "19371bcc_fd44fc52",
+      "range": {
+        "startLine": 5134,
+        "startChar": 8,
+        "endLine": 5142,
+        "endChar": 9
+      },
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d667462_a9f7c69c",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
