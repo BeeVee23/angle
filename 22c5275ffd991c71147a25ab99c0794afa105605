@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0df00fd5_0a509fea",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-19T06:00:15Z",
+      "side": 1,
+      "message": "I mean the GPU implementation https://vkdoc.net/chapters/synchronization#:~:text\u003dImplementations%20may%20not%20support%20synchronization. Yes, it\u0027s about the GPU architecture and agree with your suggestion that we need to refine the condition.",
+      "parentUuid": "45fa0e9f_28f51660",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef90ccb_8725d975",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
