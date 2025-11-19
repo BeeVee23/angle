@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe2351a_fe2059c2",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-19T11:17:15Z",
+      "side": 1,
+      "message": "copypasted from here without reading sorry : \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/compiler_tests/ShaderValidation_test.cpp;l\u003d913",
+      "parentUuid": "9198fd99_0b677061",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "306b1cfb_e8f62615",
@@ -104,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c284b03a_9283ab21",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-19T11:17:15Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "306b1cfb_e8f62615",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef2cea5a_c35a6d07",
@@ -117,6 +153,24 @@
       "writtenOn": "2025-11-19T05:45:07Z",
       "side": 1,
       "message": "Should the comment be: Work group size is bigger than the **maximum** in the z dimension",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f2a2ad_3ec50fb0",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-19T11:17:15Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "ef2cea5a_c35a6d07",
       "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
