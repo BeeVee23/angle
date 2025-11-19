@@ -63,25 +63,64 @@ webgpu::ShaderModuleHandle UtilsWgpu::getShaderModule(ContextWgpu *context, cons
     std::stringstream ss;
     if (key.op == WgpuPipelineOp::ImageCopy)
     {
-        const angle::Format &dstFormat = angle::Format::Get(key.dstActualFormatID);
+        const CopyKey &copyKey         = static_cast<const CopyKey &>(key);
+        const angle::Format &dstFormat = angle::Format::Get(copyKey.dstActualFormatID);
 
         ss << kVertexMain;
         ss << "@group(0) @binding(0)\n var t_source: texture_2d<"
-           << GetWgslTextureComponentTypeFromGlComponent(key.srcComponentType) << ">;\n";
+           << GetWgslTextureComponentTypeFromGlComponent(copyKey.srcComponentType) << ">;\n";
+
+        ss << "fn transformImageCoords(fragCoords: vec2<i32>) -> vec2<i32> {\n";
+        ss << "    var imageCoordsOut = fragCoords - vec2<i32>(" << copyKey.destOffset.x << ", "
+           << copyKey.destOffset.y << ");\n";
+        if (copyKey.flipY)
+        {
+            ss << "    imageCoordsOut.y = -imageCoordsOut.y;\n";
+        }
+        ss << "    return imageCoordsOut;\n";
+        ss << "}\n";
+
+        ss << "fn transformSrcValue(srcValue: vec4<f32>) -> vec4<f32> {\n";
+        ss << "    var outValue = srcValue;\n";
+        if (copyKey.premultiplyAlpha && copyKey.unmultiplyAlpha)
+        {
+            ss << "        // No-op\n";
+        }
+        else if (copyKey.premultiplyAlpha)
+        {
+            ss << "    outValue = vec4<f32>(outValue.rgb * outValue.a, outValue.a);\n";
+        }
+        else if (copyKey.unmultiplyAlpha)
+        {
+            ss << "    if (outValue.a > 0.0) {\n";
+            ss << "        outValue = vec4<f32>(outValue.rgb / outValue.a, outValue.a);\n";
+            ss << "    }\n";
+        }
+        ss << "    return outValue;\n";
+        ss << "}\n";
 
         ss << "@fragment\nfn " << kFragmentEntryPoint
            << "(@builtin(position) frag_coord: vec4<f32>) -> @location(0) "
               "vec4<"
            << GetWgslTextureComponentTypeFromFormat(dstFormat) << "> {\n";
-
-        ss << "    var texel_coords: vec2<i32> = vec2<i32>(floor(frag_coord.xy));\n";
-        ss << "    var srcValue = textureLoad(t_source, texel_coords, 0);\n";
-        if (!key.dstIntentedFormatHasAlphaBits)
+        ss << "    var fragCoords = vec2<i32>(floor(frag_coord.xy));\n";
+        ss << "    var srcSubImageCoords = transformImageCoords(fragCoords);\n";
+        ss << "    var srcOffset = vec2<i32>(" << copyKey.sourceArea.x << ", "
+           << copyKey.sourceArea.y;
+        if (copyKey.flipY)
         {
-            ss << "    srcValue.a = 1;\n";
+            ss << " + " << copyKey.sourceArea.height - 1;
+        }
+        ss << ");\n";
+        ss << "    var srcValue = textureLoad(t_source, srcOffset + srcSubImageCoords, "
+              "0);\n";
+        ss << "    var transformed = transformSrcValue(vec4<f32>(srcValue));\n";
+        if (!copyKey.dstIntentedFormatHasAlphaBits)
+        {
+            ss << "    transformed.a = 1;\n";
         }
         ss << "    return vec4<" << GetWgslTextureComponentTypeFromFormat(dstFormat)
-           << ">(srcValue);\n";
+           << ">(transformed);\n";
         ss << "}\n";
     }
     else
@@ -183,19 +222,29 @@ angle::Result UtilsWgpu::getPipeline(ContextWgpu *context,
 angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
                                    webgpu::TextureViewHandle src,
                                    webgpu::TextureViewHandle dst,
-                                   const WGPUExtent3D &size,
+                                   const gl::Rectangle &sourceArea,
+                                   const gl::Offset &destOffset,
+                                   const WGPUExtent3D &srcSize,
+                                   const WGPUExtent3D &dstSize,
                                    bool flipY,
+                                   bool premultiplyAlpha,
+                                   bool unmultiplyAlpha,
                                    const angle::Format &srcFormat,
                                    angle::FormatID dstIntendedFormatID,
                                    angle::FormatID dstActualFormatID)
 {
     const DawnProcTable *wgpu = webgpu::GetProcs(context);
     const angle::Format &dstIntendedFormat = angle::Format::Get(dstIntendedFormatID);
-    PipelineKey key           = {};
+    CopyKey key                            = {};
     key.op                    = WgpuPipelineOp::ImageCopy;
     key.srcComponentType                   = srcFormat.componentType;
     key.dstActualFormatID     = dstActualFormatID;
     key.dstIntentedFormatHasAlphaBits      = dstIntendedFormat.alphaBits != 0;
+    key.flipY                              = flipY;
+    key.premultiplyAlpha                   = premultiplyAlpha;
+    key.unmultiplyAlpha                    = unmultiplyAlpha;
+    key.sourceArea                         = sourceArea;
+    key.destOffset                         = destOffset;
 
     const CachedPipeline *cachedPipeline = nullptr;
     ANGLE_TRY(getPipeline(context, key, &cachedPipeline));

@@ -28,14 +28,35 @@ struct PipelineKey
 {
     GLenum srcComponentType;
     angle::FormatID dstActualFormatID;
-    bool dstIntentedFormatHasAlphaBits;
     WgpuPipelineOp op;
 
     bool operator<(const PipelineKey &other) const
     {
-        return std::tie(srcComponentType, dstActualFormatID, dstIntentedFormatHasAlphaBits, op) <
-               std::tie(other.srcComponentType, other.dstActualFormatID,
-                        other.dstIntentedFormatHasAlphaBits, other.op);
+        return std::tie(op, srcComponentType, dstActualFormatID) <
+               std::tie(other.op, other.srcComponentType, other.dstActualFormatID);
+    }
+};
+
+struct CopyKey : public PipelineKey
+{
+    bool dstIntentedFormatHasAlphaBits;
+    bool flipY;
+    bool premultiplyAlpha;
+    bool unmultiplyAlpha;
+    gl::Rectangle sourceArea;
+    gl::Offset destOffset;
+
+    bool operator<(const CopyKey &other) const
+    {
+        return std::tie(op, srcComponentType, dstActualFormatID, dstIntentedFormatHasAlphaBits,
+                        flipY, premultiplyAlpha, unmultiplyAlpha, sourceArea.x, sourceArea.y,
+                        sourceArea.width, sourceArea.height, destOffset.x, destOffset.y,
+                        destOffset.z) <
+               std::tie(other.op, other.srcComponentType, other.dstActualFormatID,
+                        other.dstIntentedFormatHasAlphaBits, other.flipY, other.premultiplyAlpha,
+                        other.unmultiplyAlpha, other.sourceArea.x, other.sourceArea.y,
+                        other.sourceArea.width, other.sourceArea.height, other.destOffset.x,
+                        other.destOffset.y, other.destOffset.z);
     }
 };
 
@@ -54,8 +75,13 @@ class UtilsWgpu : angle::NonCopyable
     angle::Result copyImage(ContextWgpu *context,
                             webgpu::TextureViewHandle src,
                             webgpu::TextureViewHandle dst,
-                            const WGPUExtent3D &size,
+                            const gl::Rectangle &sourceArea,
+                            const gl::Offset &destOffset,
+                            const WGPUExtent3D &srcSize,
+                            const WGPUExtent3D &dstSize,
                             bool flipY,
+                            bool premultiplyAlpha,
+                            bool unmultiplyAlpha,
                             const angle::Format &srcFormat,
                             angle::FormatID dstIntendedFormatID,
                             angle::FormatID dstActualFormatID);
