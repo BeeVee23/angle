@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef23a61_dc83cecd",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 4455038
+      },
+      "writtenOn": "2025-11-19T11:01:56Z",
+      "side": 1,
+      "message": "That i think is white the value is transparent red according to https://glsl.app/#~ory4a8ry447osbm57o6oc0g7\n\nas well as during the test by modifying the code with above value it yeilds:\n\nExpected equality of these values:\n  GLColor(255, 255, 255, 255)\n    Which is: White\n  angle::ReadColor(0, 0)\n    Which is: (255, 0, 0, 0)\n\nso i think this one is right",
+      "parentUuid": "6877580a_9feffa72",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9198fd99_0b677061",
