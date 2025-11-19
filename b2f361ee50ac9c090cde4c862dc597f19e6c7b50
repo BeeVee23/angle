@@ -16,6 +16,23 @@
       "message": "i just copypasted those comments without reading lol, sorry about that : \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/compiler_tests/ShaderValidation_test.cpp;l\u003d913",
       "revId": "b2f361ee50ac9c090cde4c862dc597f19e6c7b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ba8171_95d8eb17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-19T14:55:44Z",
+      "side": 1,
+      "message": "Re-LGTM",
+      "revId": "b2f361ee50ac9c090cde4c862dc597f19e6c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

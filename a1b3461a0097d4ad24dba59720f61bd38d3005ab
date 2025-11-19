@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3f6379_9c84c70d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-19T14:55:44Z",
+      "side": 1,
+      "message": "FYI `matRxC(c)` evaluates to a matrix with all zeros, except with `c` on the diagonal.\n\nThe result of the above multiplication is like this:\n\n```\n[1 0]\n[0 1]\n[0 0]\n[0 0]\n```\n\nThe `vec4` constructor takes the first column, which is `1, 0, 0, 0`",
+      "parentUuid": "cef23a61_dc83cecd",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9198fd99_0b677061",
