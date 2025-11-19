@@ -16,6 +16,24 @@
       "message": "Isn\u0027t this much still allocated initially regardless of the lock?",
       "revId": "ea485a4134e2013a9a78904ffe4850ed71926ae5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ac50c8_4304c997",
+        "filename": "src/libANGLE/ResourceMap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-11-19T17:52:28Z",
+      "side": 1,
+      "message": "My mistake, I miss-read the comments about resource growth.\n\nShould be fixed now. I measured Chromium\u0027s resource usage and it\u0027s all very low. Capped out at ~350 textures, 10 buffers, 280 programs.",
+      "parentUuid": "03efd48b_810a1925",
+      "revId": "ea485a4134e2013a9a78904ffe4850ed71926ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
