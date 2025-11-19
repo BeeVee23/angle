@@ -33,6 +33,74 @@
       "message": "done",
       "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6877580a_9feffa72",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-19T05:45:07Z",
+      "side": 1,
+      "message": "Should the expected pixel color be `GLColor(255, 255, 255, 255)`?",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9198fd99_0b677061",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-19T05:45:07Z",
+      "side": 1,
+      "message": "Is this comment a typo? Should it be: Work group size is bigger than the **maximum** in the x dimension.",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306b1cfb_e8f62615",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-19T05:45:07Z",
+      "side": 1,
+      "message": "Should the comment be: Work group size is bigger than the **maximum** in the y dimension",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2cea5a_c35a6d07",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1593,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-19T05:45:07Z",
+      "side": 1,
+      "message": "Should the comment be: Work group size is bigger than the **maximum** in the z dimension",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
