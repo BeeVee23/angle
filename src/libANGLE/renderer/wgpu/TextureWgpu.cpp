@@ -93,7 +93,7 @@ bool CanCopyWithTransferForTexImage(const webgpu::ImageHelper &srcImage,
                                     angle::FormatID dstIntendedFormatID,
                                     angle::FormatID dstActualFormatID,
                                     WGPUTextureUsage dstUsage,
-                                    bool isViewportFlipY)
+                                    bool isViewPortFlipY)
 {
     // For glTex[Sub]Image, only accept same-format transfers.
     // There are cases that two images' actual format is the same, but intended formats are
@@ -103,7 +103,7 @@ bool CanCopyWithTransferForTexImage(const webgpu::ImageHelper &srcImage,
     bool isFormatCompatible = srcImage.getIntendedFormatID() == dstIntendedFormatID &&
                               srcImage.getActualFormatID() == dstActualFormatID;
 
-    return !isViewportFlipY && isFormatCompatible &&
+    return !isViewPortFlipY && isFormatCompatible &&
            (srcImage.getUsage() & WGPUTextureUsage_CopySrc) != 0 &&
            (dstUsage & WGPUTextureUsage_CopyDst) != 0;
 }
@@ -337,15 +337,15 @@ angle::Result TextureWgpu::copySubImageImpl(const gl::Context *context,
                                                        index.hasLayer() ? index.getLayerIndex() : 0,
                                                        dstView));
 
-        WGPUExtent3D size =
-            gl_wgpu::GetExtent3D(gl::Extents(clippedSourceBox.width, clippedSourceBox.height, 1));
+        WGPUExtent3D srcSize = colorReadRT->getImage()->getTextureDescriptor().size;
+        WGPUExtent3D dstSize = mImage->getTextureDescriptor().size;
         const angle::Format &srcFormat =
             angle::Format::Get(colorReadRT->getImage()->getIntendedFormatID());
         const angle::Format &dstAngleFormat = dstFormat.getIntendedFormat();
-
         return contextWgpu->getUtils()->copyImage(contextWgpu, colorReadRT->getTextureView(),
-                                                  dstView, size, isViewportFlipY, srcFormat,
-                                                  dstAngleFormat.id, dstActualFormatID);
+                                                  dstView, clippedSourceArea, modifiedDestOffset,
+                                                  srcSize, dstSize, isViewportFlipY, false, false,
+                                                  srcFormat, dstAngleFormat.id, dstActualFormatID);
     }
 
     return getImage()->copyImageCpuReadback(
@@ -450,7 +450,27 @@ angle::Result TextureWgpu::copySubTextureImpl(const gl::Context *context,
                                  sourceBox);
     }
 
-    // TODO(crbug.com/438268609): Add blit with draw path.
+    if (CanCopyWithDraw(*sourceTextureWgpu->getImage(), mImage->getUsage()))
+    {
+        webgpu::TextureViewHandle srcView;
+        ANGLE_TRY(sourceTextureWgpu->getImage()->createTextureViewSingleLevel(
+            gl::LevelIndex(sourceLevel), 0, srcView));
+        webgpu::TextureViewHandle dstView;
+        ANGLE_TRY(mImage->createTextureViewSingleLevel(gl::LevelIndex(index.getLevelIndex()), 0,
+                                                       dstView));
+
+        WGPUExtent3D srcSize = sourceTextureWgpu->getImage()->getTextureDescriptor().size;
+        WGPUExtent3D dstSize = mImage->getTextureDescriptor().size;
+        const angle::Format &srcFormat =
+            sourceTextureWgpu->getBaseLevelFormat(contextWgpu).getIntendedFormat();
+
+        return contextWgpu->getUtils()->copyImage(
+            contextWgpu, srcView, dstView,
+            gl::Rectangle(sourceBox.x, sourceBox.y, sourceBox.width, sourceBox.height), destOffset,
+            srcSize, dstSize, unpackFlipY, unpackPremultiplyAlpha, unpackUnmultiplyAlpha, srcFormat,
+            dstWebgpuFormat.getIntendedFormatID(), dstWebgpuFormat.getActualImageFormatID());
+    }
+
     const gl::ImageDesc &srcImageDesc = sourceTextureWgpu->mState.getImageDesc(
         NonCubeTextureTypeToTarget(sourceTextureWgpu->mState.getType()),
         gl::LevelIndex(sourceLevel).get());
