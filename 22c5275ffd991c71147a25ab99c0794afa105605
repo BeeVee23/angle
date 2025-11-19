@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19371bcc_fd44fc52",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-19T00:51:31Z",
+      "side": 1,
+      "message": "I will check if it can be combined. As I mentioned in another reply, I would like to reuse this flag also for scenarios:\n1.Image read in vertex and written in compute.\n2.Image read in vertex and written in transfer.\nNeeds to reconsider the naming.",
+      "parentUuid": "3684169b_240ccd86",
+      "range": {
+        "startLine": 5134,
+        "startChar": 8,
+        "endLine": 5142,
+        "endChar": 9
+      },
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d667462_a9f7c69c",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21a00165_96e4f97d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-19T00:51:31Z",
+      "side": 1,
+      "message": "Hi Shahbaz, the planning is to reuse this flag also for scenarios:\n1.Image read in vertex and written in compute.\n2.Image read in vertex and written in transfer.\nWe have investigated the performance impact of using vkEvent for images in these two cases and it proved performance benefit. However, the performance gain also depends on Unified Image Layout usage on ANGLE side. So, it\u0027s not included in this patch.\nWhat do you mean by \"feature flag name doesn\u0027t make much sense\"? Vertex synchronization could be deferred according to Vulkan specification.",
+      "parentUuid": "2d667462_a9f7c69c",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef90ccb_8725d975",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -54,6 +96,24 @@
       "writtenOn": "2025-11-18T17:13:12Z",
       "side": 1,
       "message": "A flag is fine, though I wouldn\u0027t make it specific to ARM. If someone reports an issue, we can narrow it down.",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8275d5d1_fe9e56e9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6415,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-19T00:51:31Z",
+      "side": 1,
+      "message": "For GPUs with non-deferred vertex synchronization, pipeline barrier is probably a better choice. That\u0027s why I enable vkEvent only for ARM.",
+      "parentUuid": "5ef90ccb_8725d975",
       "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
