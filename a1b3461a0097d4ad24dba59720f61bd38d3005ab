@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "191cbbf6_fdd6f420",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-19T18:20:36Z",
+      "side": 1,
+      "message": "I see, thank you both for the explanations!",
+      "parentUuid": "3d3f6379_9c84c70d",
+      "revId": "a1b3461a0097d4ad24dba59720f61bd38d3005ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9198fd99_0b677061",
