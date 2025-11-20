@@ -58,38 +58,68 @@ UtilsWgpu::UtilsWgpu() = default;
 
 UtilsWgpu::~UtilsWgpu() = default;
 
-webgpu::ShaderModuleHandle UtilsWgpu::getShaderModule(ContextWgpu *context, const PipelineKey &key)
+webgpu::ShaderModuleHandle UtilsWgpu::getCopyShaderModule(ContextWgpu *context, const CopyKey &key)
 {
     std::stringstream ss;
-    if (key.op == WgpuPipelineOp::ImageCopy)
+
+    const angle::Format &dstFormat = angle::Format::Get(key.dstActualFormatID);
+
+    ss << kVertexMain;
+    ss << "@group(0) @binding(0)\n var t_source: texture_2d<"
+       << GetWgslTextureComponentTypeFromGlComponent(key.srcComponentType) << ">;\n";
+
+    ss << "fn transformSrcCoords(fragCoords: vec2<i32>) -> vec2<i32> {\n";
+    ss << "    var srcTexelCoords = fragCoords - vec2<i32>(" << key.destOffset.x << ", "
+       << key.destOffset.y << ") + vec2<i32>(" << key.sourceArea.x << ", " << key.sourceArea.y
+       << ");\n";
+    if (key.flipY)
     {
-        const angle::Format &dstFormat = angle::Format::Get(key.dstActualFormatID);
-
-        ss << kVertexMain;
-        ss << "@group(0) @binding(0)\n var t_source: texture_2d<"
-           << GetWgslTextureComponentTypeFromGlComponent(key.srcComponentType) << ">;\n";
-
-        ss << "@fragment\nfn " << kFragmentEntryPoint
-           << "(@builtin(position) frag_coord: vec4<f32>) -> @location(0) "
-              "vec4<"
-           << GetWgslTextureComponentTypeFromFormat(dstFormat) << "> {\n";
-
-        ss << "    var texel_coords: vec2<i32> = vec2<i32>(floor(frag_coord.xy));\n";
-        ss << "    var srcValue = textureLoad(t_source, texel_coords, 0);\n";
-        if (!key.dstIntentedFormatHasAlphaBits)
-        {
-            ss << "    srcValue.a = 1;\n";
-        }
-        ss << "    return vec4<" << GetWgslTextureComponentTypeFromFormat(dstFormat)
-           << ">(srcValue);\n";
-        ss << "}\n";
+        ss << "    srcTexelCoords.y = " << key.sourceArea.y + key.sourceArea.height - 1
+           << " - (fragCoords.y - " << key.destOffset.y << ");\n";
     }
-    else
+    ss << "    return srcTexelCoords;\n";
+    ss << "}\n";
+
+    ss << "fn transformSrcValue(srcValue: vec4<f32>) -> vec4<f32> {\n";
+    ss << "    var outValue = srcValue;\n";
+    if (key.premultiplyAlpha && key.unmultiplyAlpha)
     {
-        UNREACHABLE();
+        ss << "        // No-op\n";
     }
+    else if (key.premultiplyAlpha)
+    {
+        ss << "    outValue = vec4<f32>(outValue.rgb * outValue.a, outValue.a);\n";
+    }
+    else if (key.unmultiplyAlpha)
+    {
+        ss << "    if (outValue.a > 0.0) {\n";
+        ss << "        outValue = vec4<f32>(outValue.rgb / outValue.a, outValue.a);\n";
+        ss << "    }\n";
+    }
+    ss << "    return outValue;\n";
+    ss << "}\n";
 
-    std::string shaderSource      = ss.str();
+    ss << "@fragment\nfn " << kFragmentEntryPoint
+       << "(@builtin(position) frag_coord: vec4<f32>) -> @location(0) "
+          "vec4<"
+       << GetWgslTextureComponentTypeFromFormat(dstFormat) << "> {\n";
+    ss << "    var fragCoords = vec2<i32>(floor(frag_coord.xy));\n";
+    ss << "    var srcTexelCoords = transformSrcCoords(fragCoords);\n";
+    ss << "    var srcValue = textureLoad(t_source, srcTexelCoords, 0);\n";
+    ss << "    var transformed = transformSrcValue(vec4<f32>(srcValue));\n";
+    if (!key.dstIntentedFormatHasAlphaBits)
+    {
+        ss << "    transformed.a = 1;\n";
+    }
+    ss << "    return vec4<" << GetWgslTextureComponentTypeFromFormat(dstFormat)
+       << ">(transformed);\n";
+    ss << "}\n";
+    return getShaderModule(context, ss.str());
+}
+
+webgpu::ShaderModuleHandle UtilsWgpu::getShaderModule(ContextWgpu *context,
+                                                      const std::string &shaderSource)
+{
     WGPUShaderSourceWGSL wgslDesc = WGPU_SHADER_SOURCE_WGSL_INIT;
     wgslDesc.code                 = {shaderSource.c_str(), shaderSource.length()};
 
@@ -103,16 +133,10 @@ webgpu::ShaderModuleHandle UtilsWgpu::getShaderModule(ContextWgpu *context, cons
 
 angle::Result UtilsWgpu::getPipeline(ContextWgpu *context,
                                      const PipelineKey &key,
-                                     const CachedPipeline **cachedPipelineOut)
+                                     const webgpu::ShaderModuleHandle &shader,
+                                     CachedPipeline *cachedPipelineOut)
 {
-    auto it = mPipelineCache.find(key);
-    if (it != mPipelineCache.end())
-    {
-        *cachedPipelineOut = &it->second;
-        return angle::Result::Continue;
-    }
-
-    webgpu::ShaderModuleHandle shaderModule = getShaderModule(context, key);
+    webgpu::ShaderModuleHandle shaderModule = shader;
 
     WGPURenderPipelineDescriptor pipelineDesc = WGPU_RENDER_PIPELINE_DESCRIPTOR_INIT;
     pipelineDesc.primitive.topology           = WGPUPrimitiveTopology_TriangleStrip;
@@ -168,14 +192,9 @@ angle::Result UtilsWgpu::getPipeline(ContextWgpu *context,
         wgpu, wgpu->deviceCreatePipelineLayout(device, &plDesc));
     pipelineDesc.layout = pipelineLayout.get();
 
-    CachedPipeline newCachedPipeline;
-    newCachedPipeline.pipeline = webgpu::RenderPipelineHandle::Acquire(
+    cachedPipelineOut->pipeline = webgpu::RenderPipelineHandle::Acquire(
         wgpu, wgpu->deviceCreateRenderPipeline(device, &pipelineDesc));
-    newCachedPipeline.bindGroupLayout = std::move(bindGroupLayout);
-
-    auto inserted = mPipelineCache.emplace(key, std::move(newCachedPipeline));
-
-    *cachedPipelineOut = &inserted.first->second;
+    cachedPipelineOut->bindGroupLayout = std::move(bindGroupLayout);
 
     return angle::Result::Continue;
 }
@@ -183,22 +202,44 @@ angle::Result UtilsWgpu::getPipeline(ContextWgpu *context,
 angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
                                    webgpu::TextureViewHandle src,
                                    webgpu::TextureViewHandle dst,
-                                   const WGPUExtent3D &size,
+                                   const gl::Rectangle &sourceArea,
+                                   const gl::Offset &destOffset,
+                                   const WGPUExtent3D &srcSize,
+                                   const WGPUExtent3D &dstSize,
                                    bool flipY,
+                                   bool premultiplyAlpha,
+                                   bool unmultiplyAlpha,
                                    const angle::Format &srcFormat,
                                    angle::FormatID dstIntendedFormatID,
                                    angle::FormatID dstActualFormatID)
 {
-    const DawnProcTable *wgpu = webgpu::GetProcs(context);
+    const DawnProcTable *wgpu              = webgpu::GetProcs(context);
     const angle::Format &dstIntendedFormat = angle::Format::Get(dstIntendedFormatID);
-    PipelineKey key           = {};
-    key.op                    = WgpuPipelineOp::ImageCopy;
+    CopyKey key                            = {};
+    key.op                                 = WgpuPipelineOp::ImageCopy;
     key.srcComponentType                   = srcFormat.componentType;
-    key.dstActualFormatID     = dstActualFormatID;
+    key.dstActualFormatID                  = dstActualFormatID;
     key.dstIntentedFormatHasAlphaBits      = dstIntendedFormat.alphaBits != 0;
+    key.flipY                              = flipY;
+    key.premultiplyAlpha                   = premultiplyAlpha;
+    key.unmultiplyAlpha                    = unmultiplyAlpha;
+    key.sourceArea                         = sourceArea;
+    key.destOffset                         = destOffset;
 
     const CachedPipeline *cachedPipeline = nullptr;
-    ANGLE_TRY(getPipeline(context, key, &cachedPipeline));
+    auto it                              = mCopyPipelineCache.find(key);
+    if (it != mCopyPipelineCache.end())
+    {
+        cachedPipeline = &it->second;
+    }
+    else
+    {
+        webgpu::ShaderModuleHandle shaderModule = getCopyShaderModule(context, key);
+        CachedPipeline newCachedPipeline;
+        ANGLE_TRY(getPipeline(context, key, shaderModule, &newCachedPipeline));
+        auto inserted  = mCopyPipelineCache.emplace(key, std::move(newCachedPipeline));
+        cachedPipeline = &inserted.first->second;
+    }
 
     WGPUBindGroupDescriptor bgDesc = WGPU_BIND_GROUP_DESCRIPTOR_INIT;
     WGPUBindGroupEntry bgEntry     = WGPU_BIND_GROUP_ENTRY_INIT;
