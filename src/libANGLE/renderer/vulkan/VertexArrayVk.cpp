@@ -985,9 +985,10 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledNonStreamingAttrib(
     gl::Buffer *bufferGL                            = getVertexArrayBuffer(attrib.bindingIndex);
     const angle::Format &srcFormat                  = vertexFormat.getIntendedFormat();
     unsigned srcFormatSize                          = srcFormat.pixelBytes;
-    bool hasAtLeastOneVertex = (bufferGL->getSize() - binding.getOffset()) >= srcFormatSize;
+    bool hasAtLeastOneVertex =
+        (bufferGL != nullptr) && ((bufferGL->getSize() - binding.getOffset()) >= srcFormatSize);
     // If buffer size is 0, hasAtLeastOneVertex must be false
-    ASSERT(bufferGL->getSize() > 0 || !hasAtLeastOneVertex);
+    ASSERT(bufferGL == nullptr || bufferGL->getSize() > 0 || !hasAtLeastOneVertex);
 
     if (ANGLE_LIKELY(hasAtLeastOneVertex))
     {

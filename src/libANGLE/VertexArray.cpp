@@ -405,8 +405,6 @@ bool VertexArray::detachBuffer(const Context *context, BufferID bufferID)
                            AttributesMask(static_cast<uint32_t>(1 << bindingIndex)));
                     setDirtyAttribBit(bindingIndex, DIRTY_ATTRIB_POINTER);
                 }
-
-                mState.mClientMemoryAttribsMask |= binding.getBoundAttributesMask();
             }
 
             anyBufferDetached = true;
