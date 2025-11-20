@@ -86,6 +86,23 @@
       "parentUuid": "fdbd9061_1da562e5",
       "revId": "4448800630fa68fd29a47dddadfc9459751ee41c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdf9149_77a9df59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142059
+      },
+      "writtenOn": "2025-11-20T18:25:11Z",
+      "side": 1,
+      "message": "Removing myself from attention set since I cannot vote anyway",
+      "revId": "4448800630fa68fd29a47dddadfc9459751ee41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
