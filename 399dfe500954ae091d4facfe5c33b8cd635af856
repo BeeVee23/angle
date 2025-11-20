@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74a7af8_3d58ff93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-20T18:41:03Z",
+      "side": 1,
+      "message": "The trace tests still fail, often due to slight precision changes. I can\u0027t \"accept\" those GOLD images though, since we can\u0027t distinguish between the yes-ir and no-ir bots right now.\n\nI\u0027ll follow up for those, likely skipping the tests with IR for now",
+      "revId": "399dfe500954ae091d4facfe5c33b8cd635af856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
