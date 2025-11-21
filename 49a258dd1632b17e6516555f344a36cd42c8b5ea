@@ -16,6 +16,23 @@
       "message": "LGTM. I also gave you commit privileges",
       "revId": "49a258dd1632b17e6516555f344a36cd42c8b5ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2468901c_cb7baf53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-11-21T16:17:54Z",
+      "side": 1,
+      "message": "Landing this because https://chromium-review.googlesource.com/c/chromium/src/+/7180481 landed.",
+      "revId": "49a258dd1632b17e6516555f344a36cd42c8b5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
