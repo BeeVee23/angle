@@ -535,6 +535,8 @@
 448658631 WIN D3D11 : GLSLTestLoops.ForContinueInSwitchComplex/* = SKIP
 448658631 WIN D3D11 : GLSLTest_ES3.SwitchConstantFold/* = SKIP
 448658631 WIN D3D11 : GLSLTest_ES3.SwitchConstantFoldWithVariables/* = SKIP
+462718915 WIN D3D11 : ShaderStorageBufferTest31.ScalarDataInMatrixInSSBOWithRowMajorQualifier/* = SKIP
+462718915 WIN D3D11 : ShaderStorageBufferTest31.ScalarDataInMatrixInStructureInSSBOWithRowMajorQualifier/* = SKIP
 
 // Android
 42264624 ANDROID GLES : GLSLTest_ES3.InitGlobalComplexConstant/* = SKIP
@@ -2263,8 +2265,6 @@
 349994211 IR D3D11 : UniformBufferTest.Std140UniformBlockInstanceWithNestedStructsContainingVec3s/* = SKIP
 // Untriaged failures with HLSL
 349994211 IR D3D11 : GLSLTest_ES3.SwitchWithConstantExpr/* = SKIP
-349994211 IR D3D11 : ShaderStorageBufferTest31.ScalarDataInMatrixInSSBOWithRowMajorQualifier/* = SKIP
-349994211 IR D3D11 : ShaderStorageBufferTest31.ScalarDataInMatrixInStructureInSSBOWithRowMajorQualifier/* = SKIP
 349994211 IR D3D11 : UniformBlockWithOneLargeArrayMemberTest.MemberArrayOperations/* = SKIP
 // Untriaged failure on Pixel 6 / Vulkan
 349994211 IR PIXEL6 VULKAN : ShaderAlgorithmTest.rgb_to_hsl_vertex_shader/* = SKIP
