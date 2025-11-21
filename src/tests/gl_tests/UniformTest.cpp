@@ -2732,6 +2732,75 @@ void main() {
     glDeleteProgram(program);
 }
 
+// Test that having a combination of different float type uniforms with different precisions work
+// properly with uniform sort
+TEST_P(UniformTestES31, FP16Test)
+{
+    setWindowWidth(1);
+    setWindowHeight(1);
+    constexpr char kFragShader[] = R"(#version 310 es
+layout(std140, binding=0) buffer debugBlock {
+    uvec4 data[];
+};
+precision mediump float;
+//struct Structs{
+    //float floatInStructs;
+//};
+//uniform Structs structUniform1;
+//uniform Structs structUniform2;
+uniform float floatUniform;
+uniform vec2 vec2Uniform;
+uniform vec3 vec3Uniform;
+uniform vec4 vec4Uniform;
+uniform mat2 mat2Uniform;
+uniform mat3 mat3Uniform;
+uniform mat4 mat4Uniform;
+uniform mat2x3 mat2x3Uniform;
+uniform mat3x2 mat3x2Uniform;
+uniform mat2x4 mat2x4Uniform;
+uniform mat4x2 mat4x2Uniform;
+uniform mat3x4 mat3x4Uniform;
+uniform mat4x3 mat4x3Uniform;
+
+out vec4 fragColor;
+
+void main() {
+  //data[0] = floatBitsToUint(vec4(floatUniform, structUniform1.floatInStructs, structUniform2.floatInStructs, 1.0));
+  data[0] = floatBitsToUint(vec4(floatUniform, 0.0, 0.0, 1.0));
+  data[1] = floatBitsToUint(vec4(vec2Uniform.x, vec2Uniform.y, 0.0, 1.0));
+  data[2] = floatBitsToUint(vec4(vec3Uniform.x, vec3Uniform.y, vec3Uniform.z, 1.0));
+  data[3] = floatBitsToUint(vec4Uniform);
+  data[4] = floatBitsToUint(vec4(mat2Uniform[0][0], mat2Uniform[0][1], mat2Uniform[1][0], mat2Uniform[1][1]));
+  data[5] = floatBitsToUint(vec4(mat3Uniform[0][0], mat3Uniform[0][1], mat3Uniform[0][2], 1.0));
+  data[6] = floatBitsToUint(vec4(mat4Uniform[0]));
+  data[7] = floatBitsToUint(vec4(mat2x3Uniform[0][0], mat2x3Uniform[0][1], mat2x3Uniform[0][2], 1.0));
+  data[8] = floatBitsToUint(vec4(mat3x2Uniform[0][0], mat3x2Uniform[0][1], 0.0, 1.0));
+  data[9] = floatBitsToUint(vec4(mat2x4Uniform[0][0], mat2x4Uniform[0][1], mat2x4Uniform[0][2], mat2x4Uniform[0][3]));
+  data[10] = floatBitsToUint(vec4(mat4x2Uniform[0][0], mat4x2Uniform[0][1], 0.0, 1.0));
+  data[11] = floatBitsToUint(vec4(mat3x4Uniform[0][0], mat3x4Uniform[0][1], mat3x4Uniform[0][2], mat3x4Uniform[0][3]));
+  data[12] = floatBitsToUint(vec4(mat4x3Uniform[0][0], mat4x3Uniform[0][1], mat4x3Uniform[0][2], 1.0));
+
+  fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+})";
+    GLuint fs                    = CompileShader(GL_FRAGMENT_SHADER, kFragShader);
+    glDeleteShader(fs);
+
+    //     constexpr char kFragShader[] = R"(#version 310 es
+    // precision mediump float;
+    // uniform vec4 uniVec4Arr1[2];
+    // uniform vec4 uniVec4Arr2[2];
+    // out vec4 fragColor;
+    // void main() {
+    //     // Use the uniforms to prevent them from being optimized out.
+    //     fragColor = uniVec4Arr1[0] + uniVec4Arr2[1];
+    // })";
+
+    // GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    // ASSERT_NE(program, 0u);
+
+    // glDeleteProgram(program);
+}
+
 // Test that nested struct uniform with mediump float works properly with the float being
 // transformed from 32-bit to 16-bit. Also check that highp float member and non-float members
 // are unaffected.
