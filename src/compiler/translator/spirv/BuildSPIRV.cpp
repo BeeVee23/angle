@@ -156,13 +156,26 @@ ShaderVariable SpirvTypeToShaderVariable(const SpirvType &type)
 // This function ignores arrayness in calculating the struct size.
 //
 uint32_t Encode(const ShaderVariable &var,
-                bool isStd140,
+                const TLayoutBlockStorage blockStorageLayout,
                 spirv::IdRef blockTypeId,
                 spirv::Blob *decorationsBlob)
 {
     Std140BlockEncoder std140;
     Std430BlockEncoder std430;
-    BlockLayoutEncoder *encoder = isStd140 ? &std140 : &std430;
+    PackedSPIRVBlockEncoder packSPIRV;
+    BlockLayoutEncoder *encoder = nullptr;
+    switch (blockStorageLayout)
+    {
+        case EbsStd140:
+            encoder = &std140;
+            break;
+        case EbsPackedSPIRV:
+            encoder = &packSPIRV;
+            WARN() << "packSPIRV encoder picked";
+            break;
+        default:
+            encoder = &std430;
+    }
 
     ASSERT(var.isStruct());
     encoder->enterAggregateType(var);
@@ -177,7 +190,7 @@ uint32_t Encode(const ShaderVariable &var,
         if (fieldVar.isStruct())
         {
             // For structs, recursively encode it.
-            const uint32_t structSize = Encode(fieldVar, isStd140, {}, nullptr);
+            const uint32_t structSize = Encode(fieldVar, blockStorageLayout, {}, nullptr);
 
             encoder->enterAggregateType(fieldVar);
             fieldInfo = encoder->encodeArrayOfPreEncodedStructs(structSize, fieldVar.arraySizes);
@@ -217,11 +230,24 @@ uint32_t Encode(const ShaderVariable &var,
     return static_cast<uint32_t>(encoder->getCurrentOffset());
 }
 
-uint32_t GetArrayStrideInBlock(const ShaderVariable &var, bool isStd140)
+uint32_t GetArrayStrideInBlock(const ShaderVariable &var,
+                               const TLayoutBlockStorage blockStorageLayout)
 {
     Std140BlockEncoder std140;
     Std430BlockEncoder std430;
-    BlockLayoutEncoder *encoder = isStd140 ? &std140 : &std430;
+    PackedSPIRVBlockEncoder packSPIRV;
+    BlockLayoutEncoder *encoder = nullptr;
+    switch (blockStorageLayout)
+    {
+        case EbsStd140:
+            encoder = &std140;
+            break;
+        case EbsPackedSPIRV:
+            encoder = &packSPIRV;
+            break;
+        default:
+            encoder = &std430;
+    }
 
     ASSERT(var.isArray());
 
@@ -232,7 +258,7 @@ uint32_t GetArrayStrideInBlock(const ShaderVariable &var, bool isStd140)
         ShaderVariable element = var;
         element.arraySizes.clear();
 
-        const uint32_t structSize = Encode(element, isStd140, {}, nullptr);
+        const uint32_t structSize = Encode(element, blockStorageLayout, {}, nullptr);
 
         // Stride is struct size by inner array size
         return structSize * var.getInnerArraySizeProduct();
@@ -1232,14 +1258,13 @@ SpirvTypeData SPIRVBuilder::declareType(const SpirvType &type, const TSymbol *bl
         ASSERT(!IsOpaqueType(type.type));
 
         const bool isInterfaceBlock = block != nullptr && block->isInterfaceBlock();
-        const bool isStd140         = type.typeSpec.blockStorage != EbsStd430;
 
         if (!type.arraySizes.empty() && !isInterfaceBlock)
         {
             // Write the ArrayStride decoration for arrays inside interface blocks.  An array of
             // interface blocks doesn't need a stride.
             const ShaderVariable var = SpirvTypeToShaderVariable(type);
-            const uint32_t stride    = GetArrayStrideInBlock(var, isStd140);
+            const uint32_t stride    = GetArrayStrideInBlock(var, type.typeSpec.blockStorage);
 
             spirv::WriteDecorate(&mSpirvDecorations, typeId, spv::DecorationArrayStride,
                                  {spirv::LiteralInteger(stride)});
@@ -1248,7 +1273,7 @@ SpirvTypeData SPIRVBuilder::declareType(const SpirvType &type, const TSymbol *bl
         {
             // Write the Offset decoration for interface blocks and structs in them.
             const ShaderVariable var = SpirvTypeToShaderVariable(type);
-            Encode(var, isStd140, typeId, &mSpirvDecorations);
+            Encode(var, type.typeSpec.blockStorage, typeId, &mSpirvDecorations);
         }
     }
 
