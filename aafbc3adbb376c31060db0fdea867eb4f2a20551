@@ -22,6 +22,30 @@
       },
       "revId": "aafbc3adbb376c31060db0fdea867eb4f2a20551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a174ced8_d191209c",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-11-21T20:10:00Z",
+      "side": 1,
+      "message": "Thanks! I tried removing the change to `mState.mClientMemoryAttribsMask` here. In that case, the attribute will go through `syncDirtyEnabledNonStreamingAttrib()`, but can still crash since `bufferGL \u003d\u003d nullptr`. After adding some modification, the crash does not seem to occur and the tests pass.",
+      "parentUuid": "8ce4a052_1d7b1a27",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 415,
+        "endChar": 84
+      },
+      "revId": "aafbc3adbb376c31060db0fdea867eb4f2a20551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
