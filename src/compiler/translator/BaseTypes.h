@@ -1212,8 +1212,9 @@ enum TLayoutBlockStorage
     EbsPacked,
     EbsStd140,
     EbsStd430,
+    EbsPackedSPIRV,
 
-    EbsLast = EbsStd430,
+    EbsLast = EbsPackedSPIRV,
 };
 
 enum TLayoutDepth
@@ -1647,6 +1648,8 @@ inline const char *getBlockStorageString(TLayoutBlockStorage bsq)
             return "std140";
         case EbsStd430:
             return "std430";
+        case EbsPackedSPIRV:
+            return "packed_spirv";
         default:
             UNREACHABLE();
             return "unknown block storage";

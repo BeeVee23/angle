@@ -2127,6 +2127,13 @@
                 "- GL_EXT_fragment_shading_rate_attachment"
             ],
             "issue": "https://anglebug.com/397255625"
+        },
+        {
+            "name": "support_relaxed_block_layout",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_KHR_relaxed_block_layout extension"
+            ]
         }
     ]
 }

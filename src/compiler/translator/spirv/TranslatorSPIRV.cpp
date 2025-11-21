@@ -716,8 +716,12 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
     if (defaultUniformCount > 0)
     {
         const TVariable *uniformBlock;
-        if (!GatherDefaultUniforms(this, root, &getSymbolTable(), packedShaderType,
-                                   kDefaultUniformsBlockName, ImmutableString(""), &uniformBlock))
+        if (!GatherDefaultUniforms(
+                this, root, &getSymbolTable(), packedShaderType, kDefaultUniformsBlockName,
+                ImmutableString(""), &uniformBlock,
+                (compileOptions.transformFloatUniformTo16Bits && compileOptions.packDefaultUniforms)
+                    ? EbsPackedSPIRV
+                    : EbsStd140))
         {
             return false;
         }
