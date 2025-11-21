@@ -46,6 +46,30 @@
       },
       "revId": "aafbc3adbb376c31060db0fdea867eb4f2a20551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354fbc26_b7861c87",
+        "filename": "src/libANGLE/VertexArray.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-21T20:37:05Z",
+      "side": 1,
+      "message": "Looks like a lot of tests are failing. PS3 is better, I guess.",
+      "parentUuid": "a174ced8_d191209c",
+      "range": {
+        "startLine": 409,
+        "startChar": 16,
+        "endLine": 415,
+        "endChar": 84
+      },
+      "revId": "aafbc3adbb376c31060db0fdea867eb4f2a20551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
