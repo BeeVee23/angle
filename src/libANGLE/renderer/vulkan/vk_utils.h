@@ -1505,6 +1505,9 @@ void InitFragmentShadingRateKHRDeviceFunction(VkDevice device);
 // VK_KHR_maintenance5
 void InitMaintenance5Functions(VkDevice device);
 
+// VK_QCOM_tile_memory_heap
+void InitTileMemoryHeapFunctions(VkDevice device);
+
 // VK_GOOGLE_display_timing
 void InitGetPastPresentationTimingGoogleFunction(VkDevice device);
 
@@ -1729,6 +1732,8 @@ enum class RenderPassClosureReason
 
     // In case of reaching the render pass limit in the command buffer, it should be submitted.
     RenderPassCountLimitReached,
+    // VK_QCOM_tile_memory_heap
+    TileMemorySimulatedClear,
 
     InvalidEnum,
     EnumCount = InvalidEnum,
