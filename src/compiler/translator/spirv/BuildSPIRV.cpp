@@ -201,8 +201,8 @@ uint32_t Encode(const ShaderVariable &var,
         }
         else
         {
-            fieldInfo =
-                encoder->encodeType(fieldVar.type, fieldVar.arraySizes, fieldVar.isRowMajorLayout);
+            fieldInfo = encoder->encodeType(fieldVar.type, fieldVar.isFloat16, fieldVar.arraySizes,
+                                            fieldVar.isRowMajorLayout);
         }
 
         if (decorationsBlob)
@@ -272,7 +272,7 @@ uint32_t GetArrayStrideInBlock(const ShaderVariable &var,
 
     // Otherwise encode the basic type.
     BlockMemberInfo memberInfo =
-        encoder->encodeType(var.type, var.arraySizes, var.isRowMajorLayout);
+        encoder->encodeType(var.type, var.isFloat16, var.arraySizes, var.isRowMajorLayout);
 
     // The encoder returns the array stride for the base element type (which is not an array!), so
     // need to multiply by the inner array sizes to get the outermost array's stride.
