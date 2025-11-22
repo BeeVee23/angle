@@ -273,7 +273,7 @@ class UtilsVk : angle::NonCopyable
     // EXT_clear_texture
     angle::Result clearTexture(ContextVk *contextVk,
                                vk::ImageHelper *dst,
-                               ClearTextureParameters &params);
+                               const ClearTextureParameters &params);
 
     angle::Result clearFramebuffer(ContextVk *contextVk,
                                    FramebufferVk *framebuffer,
