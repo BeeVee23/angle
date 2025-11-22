@@ -2792,30 +2792,31 @@ layout(std140, binding=0) buffer debugBlock {
     uvec4 data[];
 };
 precision mediump float;
-//struct Structs{
-    //float floatInStructs;
-//};
-//uniform Structs structUniform1;
-//uniform Structs structUniform2;
+struct Structs{
+    float floatInStructs;
+};
+
 uniform float floatUniform;
 uniform vec2 vec2Uniform;
 uniform vec3 vec3Uniform;
 uniform vec4 vec4Uniform;
 uniform mat2 mat2Uniform;
-uniform mat3 mat3Uniform;
-uniform mat4 mat4Uniform;
 uniform mat2x3 mat2x3Uniform;
-uniform mat3x2 mat3x2Uniform;
 uniform mat2x4 mat2x4Uniform;
-uniform mat4x2 mat4x2Uniform;
+uniform mat3x2 mat3x2Uniform;
+uniform mat3 mat3Uniform;
 uniform mat3x4 mat3x4Uniform;
+uniform mat4x2 mat4x2Uniform;
 uniform mat4x3 mat4x3Uniform;
+uniform mat4 mat4Uniform;
+uniform Structs structUniform1;
+uniform Structs structUniform2;
 
 out vec4 fragColor;
 
 void main() {
-  //data[0] = floatBitsToUint(vec4(floatUniform, structUniform1.floatInStructs, structUniform2.floatInStructs, 1.0));
-  data[0] = floatBitsToUint(vec4(floatUniform, 0.0, 0.0, 1.0));
+  data[0] = floatBitsToUint(vec4(floatUniform, structUniform1.floatInStructs, structUniform2.floatInStructs, 1.0));
+  //data[0] = floatBitsToUint(vec4(floatUniform, 0.0, 0.0, 1.0));
   data[1] = floatBitsToUint(vec4(vec2Uniform.x, vec2Uniform.y, 0.0, 1.0));
   data[2] = floatBitsToUint(vec4(vec3Uniform.x, vec3Uniform.y, vec3Uniform.z, 1.0));
   data[3] = floatBitsToUint(vec4Uniform);
@@ -2846,6 +2847,145 @@ void main() {
 
     GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
     ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLint floatUniformLocation = glGetUniformLocation(program, "floatUniform");
+    ASSERT_NE(floatUniformLocation, -1);
+    GLint floatInStructUniformLocation =
+        glGetUniformLocation(program, "structUniform1.floatInStructs");
+    ASSERT_NE(floatInStructUniformLocation, -1);
+    GLint floatInStructUniform2Location =
+        glGetUniformLocation(program, "structUniform2.floatInStructs");
+    ASSERT_NE(floatInStructUniform2Location, -1);
+    GLint vec2UniformLocation = glGetUniformLocation(program, "vec2Uniform");
+    ASSERT_NE(vec2UniformLocation, -1);
+    GLint vec3UniformLocation = glGetUniformLocation(program, "vec3Uniform");
+    ASSERT_NE(vec3UniformLocation, -1);
+    GLint vec4UniformLocation = glGetUniformLocation(program, "vec4Uniform");
+    ASSERT_NE(vec4UniformLocation, -1);
+    GLint mat2UniformLocation = glGetUniformLocation(program, "mat2Uniform");
+    ASSERT_NE(vec4UniformLocation, -1);
+    GLint mat3UniformLocation = glGetUniformLocation(program, "mat3Uniform");
+    ASSERT_NE(mat3UniformLocation, -1);
+    GLint mat4UniformLocation = glGetUniformLocation(program, "mat4Uniform");
+    ASSERT_NE(mat4UniformLocation, -1);
+    GLint mat23UniformLocation = glGetUniformLocation(program, "mat2x3Uniform");
+    ASSERT_NE(mat23UniformLocation, -1);
+    GLint mat32UniformLocation = glGetUniformLocation(program, "mat3x2Uniform");
+    ASSERT_NE(mat32UniformLocation, -1);
+    GLint mat24UniformLocation = glGetUniformLocation(program, "mat2x4Uniform");
+    ASSERT_NE(mat24UniformLocation, -1);
+    GLint mat42UniformLocation = glGetUniformLocation(program, "mat4x2Uniform");
+    ASSERT_NE(mat42UniformLocation, -1);
+    GLint mat34UniformLocation = glGetUniformLocation(program, "mat3x4Uniform");
+    ASSERT_NE(mat34UniformLocation, -1);
+    GLint mat43UniformLocation = glGetUniformLocation(program, "mat4x3Uniform");
+    ASSERT_NE(mat43UniformLocation, -1);
+
+    GLfloat floatUniformValue        = 1.0;
+    GLfloat vec2UniformValue[2]      = {2.0, 3.0};
+    GLfloat vec3UniformValue[3]      = {4.0, 5.0, 6.0};
+    GLfloat vec4UniformValue[4]      = {88.0, 89.0, 90.0, 91.0};
+    GLfloat mat2UniformValue[4]      = {7.0, 8.0, 9.0, 10.0};
+    GLfloat mat3UniformValue[9]      = {11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0};
+    GLfloat mat4UniformValue[16]     = {20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0,
+                                        28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 35.0};
+    GLfloat mat23UniformValue[6]     = {36.0, 37.0, 38.0, 39.0, 40.0, 41.0};
+    GLfloat mat32UniformValue[6]     = {42.0, 43.0, 44.0, 45.0, 46.0, 47.0};
+    GLfloat mat24UniformValue[8]     = {48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0};
+    GLfloat mat42UniformValue[8]     = {56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0};
+    GLfloat mat34UniformValue[12]    = {64.0, 65.0, 66.0, 67.0, 68.0, 69.0,
+                                        70.0, 71.0, 72.0, 73.0, 74.0, 75.0};
+    GLfloat mat43UniformValue[12]    = {76.0, 77.0, 78.0, 79.0, 80.0, 81.0,
+                                        82.0, 83.0, 84.0, 85.0, 86.0, 87.0};
+    GLfloat structFloatUniformValue  = 92.0;
+    GLfloat structFloatUniform2Value = 93.0;
+    glUniform1f(floatUniformLocation, floatUniformValue);
+    glUniform1f(floatInStructUniformLocation, structFloatUniformValue);
+    glUniform1f(floatInStructUniform2Location, structFloatUniform2Value);
+    glUniform2f(vec2UniformLocation, vec2UniformValue[0], vec2UniformValue[1]);
+    glUniform3f(vec3UniformLocation, vec3UniformValue[0], vec3UniformValue[1], vec3UniformValue[2]);
+    glUniform4fv(vec4UniformLocation, 1, vec4UniformValue);
+    glUniformMatrix2fv(mat2UniformLocation, 1, GL_FALSE, mat2UniformValue);
+    glUniformMatrix3fv(mat3UniformLocation, 1, GL_FALSE, mat3UniformValue);
+    glUniformMatrix4fv(mat4UniformLocation, 1, GL_FALSE, mat4UniformValue);
+    glUniformMatrix2x3fv(mat23UniformLocation, 1, GL_FALSE, mat23UniformValue);
+    glUniformMatrix3x2fv(mat32UniformLocation, 1, GL_FALSE, mat32UniformValue);
+    glUniformMatrix2x4fv(mat24UniformLocation, 1, GL_FALSE, mat24UniformValue);
+    glUniformMatrix4x2fv(mat42UniformLocation, 1, GL_FALSE, mat42UniformValue);
+    glUniformMatrix3x4fv(mat34UniformLocation, 1, GL_FALSE, mat34UniformValue);
+    glUniformMatrix4x3fv(mat43UniformLocation, 1, GL_FALSE, mat43UniformValue);
+    constexpr GLint kBufferSize = 13 * 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+    ASSERT_GL_NO_ERROR();
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 92);
+    ASSERT_EQ(data[2], 93);
+    ASSERT_EQ(data[3], 1);
+    ASSERT_EQ(data[4], 2);
+    ASSERT_EQ(data[5], 3);
+    ASSERT_EQ(data[6], 0);
+    ASSERT_EQ(data[7], 1);
+    ASSERT_EQ(data[8], 4);
+    ASSERT_EQ(data[9], 5);
+    ASSERT_EQ(data[10], 6);
+    ASSERT_EQ(data[11], 1);
+    ASSERT_EQ(data[12], 88);
+    ASSERT_EQ(data[13], 89);
+    ASSERT_EQ(data[14], 90);
+    ASSERT_EQ(data[15], 91);
+    ASSERT_EQ(data[16], 7);
+    ASSERT_EQ(data[17], 8);
+    ASSERT_EQ(data[18], 9);
+    ASSERT_EQ(data[19], 10);
+    ASSERT_EQ(data[20], 11);
+    ASSERT_EQ(data[21], 12);
+    ASSERT_EQ(data[22], 13);
+    ASSERT_EQ(data[23], 1);
+    ASSERT_EQ(data[24], 20);
+    ASSERT_EQ(data[25], 21);
+    ASSERT_EQ(data[26], 22);
+    ASSERT_EQ(data[27], 23);
+    ASSERT_EQ(data[28], 36);
+    ASSERT_EQ(data[29], 37);
+    ASSERT_EQ(data[30], 38);
+    ASSERT_EQ(data[31], 1);
+    ASSERT_EQ(data[32], 42);
+    ASSERT_EQ(data[33], 43);
+    ASSERT_EQ(data[34], 0);
+    ASSERT_EQ(data[35], 1);
+    ASSERT_EQ(data[36], 48);
+    ASSERT_EQ(data[37], 49);
+    ASSERT_EQ(data[38], 50);
+    ASSERT_EQ(data[39], 51);
+    ASSERT_EQ(data[40], 56);
+    ASSERT_EQ(data[41], 57);
+    ASSERT_EQ(data[42], 0);
+    ASSERT_EQ(data[43], 1);
+    ASSERT_EQ(data[44], 64);
+    ASSERT_EQ(data[45], 65);
+    ASSERT_EQ(data[46], 66);
+    ASSERT_EQ(data[47], 67);
+    ASSERT_EQ(data[48], 76);
+    ASSERT_EQ(data[49], 77);
+    ASSERT_EQ(data[50], 78);
+    ASSERT_EQ(data[51], 1);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
 
     glDeleteProgram(program);
 }
