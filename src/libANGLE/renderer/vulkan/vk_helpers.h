@@ -3372,6 +3372,12 @@ class ImageHelper final : public Resource, public angle::Subject
     gl::TexLevelArray<ImageLayerWriteMask> mSubresourcesWrittenSinceBarrier;
 };
 
+struct TileMemoryImageBindInfo
+{
+    ImageHelper *image;
+    bool boundToCommandBuffer;
+};
+
 ANGLE_INLINE bool RenderPassCommandBufferHelper::usesImage(const ImageHelper &image) const
 {
     return image.usedByCommandBuffer(mQueueSerial);

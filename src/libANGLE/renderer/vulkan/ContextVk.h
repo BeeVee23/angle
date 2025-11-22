@@ -576,6 +576,15 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
         ASSERT(mRenderPassCommands->started());
         mRenderPassCommands->depthStencilImagesDraw(level, layerStart, layerCount, image,
                                                     resolveImage, imageSiblingSerial);
+
+        if (image && image->useTileMemory())
+        {
+            addImageWithTileMemory(image);
+        }
+        if (resolveImage && resolveImage->useTileMemory())
+        {
+            addImageWithTileMemory(resolveImage);
+        }
     }
     void onDepthStencilResolve(gl::LevelIndex level,
                                uint32_t layerStart,
@@ -1444,6 +1453,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void generateOutsideRenderPassCommandsQueueSerial();
     void generateRenderPassCommandsQueueSerial(QueueSerial *queueSerialOut);
 
+    void addImageWithTileMemory(vk::ImageHelper *imageToAdd);
+    void finalizeImagesWithTileMemory();
+
     angle::ImageLoadContext mImageLoadContext;
 
     std::array<GraphicsDirtyBitHandler, DIRTY_BIT_MAX> mGraphicsDirtyBitHandlers;
@@ -1580,6 +1592,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // in-flight buffer or not that we need to release at submission time.
     gl::AttribArray<vk::DynamicBuffer> mStreamedVertexBuffers;
     gl::AttributesMask mHasInFlightStreamedVertexBuffers;
+
+    std::vector<vk::TileMemoryImageBindInfo> mImagesWithTileMemory;
 
     // We use a single pool for recording commands. We also keep a free list for pool recycling.
     vk::SecondaryCommandPools mCommandPools;
