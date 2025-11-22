@@ -2217,7 +2217,7 @@ angle::Result UtilsVk::convertLineLoopArrayIndirectBuffer(
 // Used to clear a layer of a renderable texture in part or whole (EXT_clear_texture).
 angle::Result UtilsVk::clearTexture(ContextVk *contextVk,
                                     vk::ImageHelper *dst,
-                                    ClearTextureParameters &params)
+                                    const ClearTextureParameters &params)
 {
     const angle::Format &dstActualFormat = dst->getActualFormat();
     bool isDepthOrStencil                = dstActualFormat.hasDepthOrStencilBits();
