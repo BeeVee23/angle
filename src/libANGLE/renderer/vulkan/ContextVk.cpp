@@ -1221,6 +1221,8 @@ void ContextVk::onDestroy(const gl::Context *context)
 {
     VkDevice device = getDevice();
 
+    ASSERT(mImagesWithTileMemory.empty());
+
     mCommandState.destroy(device);
 
     // If there is a context lost, destroy all the command buffers and resources regardless of
@@ -1450,6 +1452,11 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
         {
             ANGLE_TRY(vk::GetImpl(context.second)->flushOutsideRenderPassCommands());
         }
+    }
+
+    if (getFeatures().supportsTileMemoryHeap.enabled)
+    {
+        mImagesWithTileMemory.reserve(4);
     }
 
     return angle::Result::Continue;
@@ -3743,6 +3750,11 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     if (!mImagesToTransitionToForeign.empty())
     {
         mCommandState.flushImagesTransitionToForeign(std::move(mImagesToTransitionToForeign));
+    }
+
+    if (!mImagesWithTileMemory.empty())
+    {
+        finalizeImagesWithTileMemory();
     }
 
     ANGLE_TRY(mRenderer->submitCommands(this, signalSemaphore, externalFence,
@@ -8088,6 +8100,21 @@ void ContextVk::finalizeImageLayout(vk::ImageHelper *image, UniqueSerial imageSi
                                      RenderPassClosureReason::ForeignImageRelease);
         ASSERT(!hasForeignImagesToTransition());
     }
+
+    if (image->useTileMemory())
+    {
+        for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end(); iter++)
+        {
+            if (iter->image == image)
+            {
+                if (getFeatures().supportsTileMemoryHeap.enabled && !iter->boundToCommandBuffer)
+                {
+                    (void)mCommandState.bindImagesWithTileMemory(this, &mImagesWithTileMemory);
+                }
+                break;
+            }
+        }
+    }
 }
 
 angle::Result ContextVk::beginNewRenderPass(
@@ -8530,6 +8557,11 @@ angle::Result ContextVk::flushAndSubmitOutsideRenderPassCommands()
 
 angle::Result ContextVk::flushOutsideRenderPassCommands()
 {
+    if (getFeatures().supportsTileMemoryHeap.enabled && !mImagesWithTileMemory.empty())
+    {
+        ANGLE_TRY(mCommandState.bindImagesWithTileMemory(this, &mImagesWithTileMemory));
+    }
+
     if (mOutsideRenderPassCommands->empty())
     {
         return angle::Result::Continue;
@@ -9363,5 +9395,58 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
 
     mGraphicsDirtyBits.set(DIRTY_BIT_VERTEX_BUFFERS);
     return angle::Result::Continue;
+}
+
+void ContextVk::addImageWithTileMemory(const vk::ImageHelper *imageToAdd)
+{
+    ASSERT(imageToAdd->useTileMemory());
+    for (const vk::TileMemoryImageBindInfo &image : mImagesWithTileMemory)
+    {
+        if (image.image == imageToAdd)
+        {
+            // Already added.
+            return;
+        }
+    }
+    ASSERT(!imageToAdd->isVkImageContentDefined());
+    mImagesWithTileMemory.emplace_back(vk::TileMemoryImageBindInfo{imageToAdd, false});
+}
+
+void ContextVk::removeImageWithTileMemory(const vk::ImageHelper *imageToRemove)
+{
+    ASSERT(imageToRemove->useTileMemory());
+    for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end(); iter++)
+    {
+        if (iter->image == imageToRemove)
+        {
+            ASSERT(iter->boundToCommandBuffer);
+            mImagesWithTileMemory.erase(iter);
+            break;
+        }
+    }
+}
+
+bool ContextVk::imageWithTileMemoryFinalized(const vk::ImageHelper *image) const
+{
+    ASSERT(image->useTileMemory());
+    for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end(); iter++)
+    {
+        if (iter->image == image)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+void ContextVk::finalizeImagesWithTileMemory()
+{
+    for (const vk::TileMemoryImageBindInfo &image : mImagesWithTileMemory)
+    {
+        ASSERT(!getFeatures().supportsTileMemoryHeap.enabled || image.boundToCommandBuffer);
+        // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
+        // time
+    }
+    mImagesWithTileMemory.clear();
 }
 }  // namespace rx

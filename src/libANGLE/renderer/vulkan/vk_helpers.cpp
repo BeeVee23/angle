@@ -6076,6 +6076,13 @@ void ImageHelper::finalizeImageLayoutInShareContexts(Renderer *renderer,
         {
             vk::GetImpl(context.second)->finalizeImageLayout(this, imageSiblingSerial);
         }
+        if (mUseTileMemory)
+        {
+            for (auto context : contextVk->getShareGroup()->getContexts())
+            {
+                vk::GetImpl(context.second)->removeImageWithTileMemory(this);
+            }
+        }
     }
 }
 
