@@ -6062,6 +6062,13 @@ void ImageHelper::finalizeImageLayoutInShareContexts(Renderer *renderer,
         {
             vk::GetImpl(context.second)->finalizeImageLayout(this, imageSiblingSerial);
         }
+        if (mUseTileMemory)
+        {
+            for (auto context : contextVk->getShareGroup()->getContexts())
+            {
+                vk::GetImpl(context.second)->removeImageWithTileMemory(this);
+            }
+        }
     }
 }
 
@@ -9050,6 +9057,12 @@ void ImageHelper::restoreSubresourceContentImpl(gl::LevelIndex level,
     mCurrentSingleClearValue.reset();
 
     *contentDefinedMask |= layerRangeBits;
+}
+
+bool ImageHelper::isVkImageContentDefined() const
+{
+    return IsAnySubresourceContentDefined(mContentDefined) ||
+           IsAnySubresourceContentDefined(mStencilContentDefined);
 }
 
 angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
