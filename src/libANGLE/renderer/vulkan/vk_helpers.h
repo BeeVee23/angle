@@ -2895,6 +2895,8 @@ class ImageHelper final : public Resource, public angle::Subject
     // VK_QCOM_tile_memory_heap
     bool isTileMemoryCompatible() const { return mTileMemoryCompatible; }
     bool useTileMemory() const { return mUseTileMemory; }
+    // Returns true if VkImage has valid content
+    bool isVkImageContentDefined() const;
 
   private:
     ANGLE_ENABLE_STRUCT_PADDING_WARNINGS
@@ -3370,6 +3372,12 @@ class ImageHelper final : public Resource, public angle::Subject
     // different levels or layers of the image, such as data uploads.
     // See comment on kMaxParallelLayerWrites.
     gl::TexLevelArray<ImageLayerWriteMask> mSubresourcesWrittenSinceBarrier;
+};
+
+struct TileMemoryImageBindInfo
+{
+    const ImageHelper *image;
+    bool boundToCommandBuffer;
 };
 
 ANGLE_INLINE bool RenderPassCommandBufferHelper::usesImage(const ImageHelper &image) const
