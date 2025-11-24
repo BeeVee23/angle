@@ -6416,6 +6416,105 @@ angle::Result ImageHelper::initExternalMemory(ErrorContext *context,
     return angle::Result::Continue;
 }
 
+angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
+{
+    ASSERT(mUseTileMemory);
+    Renderer *renderer = contextVk->getRenderer();
+    UtilsVk &utilsVk   = contextVk->getUtils();
+
+    // Move the necessary information from this ImageHelper to prevImage
+    std::unique_ptr<ImageHelper> prevImage = std::make_unique<ImageHelper>();
+    // Usage info
+    prevImage->Resource::operator=(std::move(*this));
+    // Vulkan objects
+    prevImage->mImage         = std::move(mImage);
+    prevImage->mDeviceMemory  = std::move(mDeviceMemory);
+    prevImage->mVmaAllocation = std::move(mVmaAllocation);
+    // Barrier information.  Note: mLevelCount is set to levelCount so that only the necessary
+    // levels are transitioned when flushing the update.
+    prevImage->mIntendedFormatID            = mIntendedFormatID;
+    prevImage->mActualFormatID              = mActualFormatID;
+    prevImage->mCurrentAccess               = mCurrentAccess;
+    prevImage->mCurrentDeviceQueueIndex     = mCurrentDeviceQueueIndex;
+    prevImage->mLastNonShaderReadOnlyAccess = mLastNonShaderReadOnlyAccess;
+    prevImage->mCurrentShaderReadStageMask  = mCurrentShaderReadStageMask;
+    prevImage->mLevelCount                  = mLevelCount;
+    prevImage->mLayerCount                  = mLayerCount;
+    prevImage->mImageSerial                 = mImageSerial;
+    prevImage->mAllocationSize              = mAllocationSize;
+    prevImage->mMemoryAllocationType        = mMemoryAllocationType;
+    prevImage->mMemoryTypeIndex             = mMemoryTypeIndex;
+    prevImage->mRequestedUsage              = mRequestedUsage;
+    prevImage->mTileMemoryCompatible        = mTileMemoryCompatible;
+    prevImage->mUseTileMemory               = mUseTileMemory;
+    // other
+    prevImage->mVkImageCreateInfo    = mVkImageCreateInfo;
+    prevImage->mImageType            = mImageType;
+    prevImage->mTilingMode           = mTilingMode;
+    prevImage->mCreateFlags          = mCreateFlags;
+    prevImage->mExtents              = mExtents;
+    prevImage->mRotatedAspectRatio   = mRotatedAspectRatio;
+    prevImage->mSamples              = mSamples;
+    prevImage->mRenderPassUsageFlags = mRenderPassUsageFlags;
+    prevImage->mBarrierQueueSerial   = mBarrierQueueSerial;
+    if (mCurrentEvent.valid())
+    {
+        prevImage->mCurrentEvent = std::move(mCurrentEvent);
+    }
+    if (mLastNonShaderReadOnlyEvent.valid())
+    {
+        prevImage->mLastNonShaderReadOnlyEvent = std::move(mLastNonShaderReadOnlyEvent);
+    }
+    prevImage->mPipelineStageAccessHeuristic    = mPipelineStageAccessHeuristic;
+    prevImage->mIsReleasedToExternal            = mIsReleasedToExternal;
+    prevImage->mIsForeignImage                  = mIsForeignImage;
+    prevImage->mYcbcrConversionDesc             = mYcbcrConversionDesc;
+    prevImage->mFirstAllocatedLevel             = mFirstAllocatedLevel;
+    prevImage->mViewFormats                     = mViewFormats;
+    prevImage->mCurrentSingleClearValue         = mCurrentSingleClearValue;
+    prevImage->mVkImageContentDefined           = mVkImageContentDefined;
+    prevImage->mVkImageStencilContentDefined    = mVkImageStencilContentDefined;
+    prevImage->mSubresourcesWrittenSinceBarrier = mSubresourcesWrittenSinceBarrier;
+
+    // Reset information for current (invalid) image.
+    mCurrentAccess               = ImageAccess::Undefined;
+    mLastNonShaderReadOnlyAccess = ImageAccess::Undefined;
+    mCurrentShaderReadStageMask  = 0;
+    mImageSerial                 = renderer->getResourceSerialFactory().generateImageSerial();
+    mTileMemoryCompatible        = false;
+    mUseTileMemory               = false;
+
+    // Recreate VkImage with new usage bits
+    mVkImageCreateInfo.usage = mRequestedUsage;
+    ANGLE_VK_TRY(contextVk, mImage.init(contextVk->getDevice(), mVkImageCreateInfo));
+    contextVk->getPerfCounters().tileMemoryImages--;
+    contextVk->getPerfCounters().fallbackFromTileMemory++;
+
+    // reallocate device memory.
+    VkMemoryRequirements memoryRequirements;
+    mImage.getMemoryRequirements(renderer->getDevice(), &memoryRequirements);
+    bool allocateDedicatedMemory =
+        renderer->getImageMemorySuballocator().needsDedicatedMemory(memoryRequirements.size);
+    VkMemoryPropertyFlags memoryPropertyFlagsOut;
+    VkDeviceSize deviceMemorySizeOut;
+    ANGLE_VK_TRY(contextVk,
+                 initMemory(contextVk, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, 0x0,
+                            &memoryRequirements, allocateDedicatedMemory, mMemoryAllocationType,
+                            &memoryPropertyFlagsOut, &deviceMemorySizeOut));
+
+    // Copy data from the previous image.
+    ANGLE_TRY(utilsVk.copyImageWithTileMemory(contextVk, getAspectFlags(), this, prevImage.get()));
+
+    prevImage->releaseImage(renderer);
+    prevImage.release();
+
+    // Notify RenderBufferVk/SurfaceVk so that they can free all cached objects like ImageViews and
+    // VkFramebuffers.
+    onStateChange(angle::SubjectMessage::InternalMemoryAllocationChanged);
+
+    return angle::Result::Continue;
+}
+
 angle::Result ImageHelper::initLayerImageView(ContextVk *contextVk,
                                               gl::TextureType textureType,
                                               VkImageAspectFlags aspectMask,
