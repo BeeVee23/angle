@@ -9495,6 +9495,25 @@ bool ContextVk::isImageWithTileMemoryFinalized(const vk::ImageHelper *image) con
 
 angle::Result ContextVk::finalizeImagesWithTileMemory()
 {
+    ASSERT(!mImagesWithTileMemory.empty());
+
+    // Check all images with tile memory to see if they have valid content or not. tile memory are
+    // transient, we must reallocate to keep data valid across command buffer boundary.
+    for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end();)
+    {
+        vk::ImageHelper *image = *iter;
+        if (image->isVkImageContentDefined())
+        {
+            ANGLE_TRY(image->fallbackFromTileMemory(this));
+            ASSERT(!image->useTileMemory());
+            iter = mImagesWithTileMemory.erase(iter);
+        }
+        else
+        {
+            ++iter;
+        }
+    }
+
     if (getFeatures().supportsTileMemoryHeap.enabled)
     {
         // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
