@@ -277,6 +277,7 @@ enum class Feature
     RecycleVkEvent,
     RegenerateStructNames,
     RejectWebglShadersWithUndefinedBehavior,
+    RemoveDeferredDepthStencilClearBeforeInvalidate,
     RemoveDynamicIndexingOfSwizzledVector,
     RemoveInvariantAndCentroidForESSL3,
     RequireGpuFamily2,

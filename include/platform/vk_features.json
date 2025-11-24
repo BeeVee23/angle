@@ -2127,6 +2127,16 @@
                 "- GL_EXT_fragment_shading_rate_attachment"
             ],
             "issue": "https://anglebug.com/397255625"
+        },
+        {
+            "name": "remove_deferred_depth_stencil_clear_before_invalidate",
+            "category": "Workarounds",
+            "description": [
+                "Remove deferred depth/stencil clears before invalidate when ",
+                "glInvalidateFramebuffer is called. There are old Unity titles ",
+                "that expect the content to be cleared for later re-use."
+            ],
+            "issue": "https://issuetracker.google.com/462484277"
         }
     ]
 }

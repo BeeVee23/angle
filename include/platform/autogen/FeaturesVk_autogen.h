@@ -1616,6 +1616,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo removeDeferredDepthStencilClearBeforeInvalidate = {
+        "removeDeferredDepthStencilClearBeforeInvalidate",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;
