@@ -4,9 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include "compiler/translator/msl/IdGen.h"
 
 #include <cctype>
 #include <cstring>
@@ -14,7 +12,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include "compiler/translator/msl/IdGen.h"
+#include "common/unsafe_buffers.h"
 
 using namespace sh;
 
@@ -37,17 +35,17 @@ Name IdGen::createNewName(size_t count,
 
     for (size_t i = 0; i < count; ++i)
     {
-        const ImmutableString baseName = toImmutable(baseNames[i]);
+        const ImmutableString baseName = toImmutable(ANGLE_UNSAFE_TODO(baseNames[i]));
         if (!baseName.empty())
         {
             const char *base = baseName.data();
             if (baseName.beginsWith(kAngleInternalPrefix))
             {
                 // skip 'ANGLE' or 'ANGLE_' prefix
-                base += sizeof(kAngleInternalPrefix) - 1;
+                ANGLE_UNSAFE_TODO(base += sizeof(kAngleInternalPrefix) - 1);
                 if (*base == '_')
                 {
-                    ++base;
+                    ANGLE_UNSAFE_TODO(++base);
                 }
             }
 

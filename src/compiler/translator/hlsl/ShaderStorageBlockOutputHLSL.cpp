@@ -23,13 +23,10 @@
 //       | ssbo_structure_access
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "compiler/translator/hlsl/ShaderStorageBlockOutputHLSL.h"
 
 #include "common/span.h"
+#include "common/unsafe_buffers.h"
 #include "compiler/translator/hlsl/ResourcesHLSL.h"
 #include "compiler/translator/hlsl/blocklayoutHLSL.h"
 #include "compiler/translator/tree_util/IntermNode_util.h"
@@ -146,7 +143,7 @@ const InterfaceBlock *FindInterfaceBlock(const TInterfaceBlock *needle,
 {
     for (const InterfaceBlock &block : haystack)
     {
-        if (strcmp(block.name.c_str(), needle->name().data()) == 0)
+        if (ANGLE_UNSAFE_TODO(strcmp(block.name.c_str(), needle->name().data())) == 0)
         {
             ASSERT(block.fields.size() == needle->fields().size());
             return &block;

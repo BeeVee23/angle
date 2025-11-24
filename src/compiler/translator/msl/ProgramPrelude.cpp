@@ -4,17 +4,15 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include "compiler/translator/msl/ProgramPrelude.h"
 
 #include <cctype>
 
+#include "common/unsafe_buffers.h"
 #include "compiler/translator/InfoSink.h"
 #include "compiler/translator/Name.h"
 #include "compiler/translator/Symbol.h"
 #include "compiler/translator/msl/AstHelpers.h"
-#include "compiler/translator/msl/ProgramPrelude.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
 #include "compiler/translator/util.h"
 
@@ -294,15 +292,15 @@ class ProgramPrelude : public TIntermTraverser
 
 ////////////////////////////////////////////////////////////////////////////////
 
-#define PROGRAM_PRELUDE_DECLARE(name, code, ...)                \
-    void ProgramPrelude::name()                                 \
-    {                                                           \
-        ASSERT(code[0] == '\n');                                \
-        if (emitGuard(__LINE__))                                \
-        {                                                       \
-            __VA_ARGS__; /* dependencies */                     \
-            mOut << (static_cast<const char *>(code "\n") + 1); \
-        }                                                       \
+#define PROGRAM_PRELUDE_DECLARE(name, code, ...)                                   \
+    void ProgramPrelude::name()                                                    \
+    {                                                                              \
+        ASSERT(code[0] == '\n');                                                   \
+        if (emitGuard(__LINE__))                                                   \
+        {                                                                          \
+            __VA_ARGS__; /* dependencies */                                        \
+            mOut << (ANGLE_UNSAFE_TODO(static_cast<const char *>(code "\n") + 1)); \
+        }                                                                          \
     }
 
 ////////////////////////////////////////////////////////////////////////////////
