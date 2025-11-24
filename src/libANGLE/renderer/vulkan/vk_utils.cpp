@@ -444,6 +444,71 @@ VkResult MemoryProperties::findCompatibleMemoryIndex(
     return VK_ERROR_INCOMPATIBLE_DRIVER;
 }
 
+uint32_t MemoryProperties::findTileMemoryTypeIndex() const
+{
+    uint32_t tileMemoryHeapIndex = kInvalidMemoryHeapIndex;
+    for (uint32_t heapIndex = 0; heapIndex < mMemoryProperties.memoryTypeCount; heapIndex++)
+    {
+        if (mMemoryProperties.memoryHeaps[heapIndex].flags & VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM)
+        {
+            WARN() << "heapIndex=" << heapIndex << " propertyFlags=0x" << std::hex
+                   << mMemoryProperties.memoryHeaps[heapIndex].flags;
+            // There should be only one tile memory heap
+            ASSERT(tileMemoryHeapIndex == kInvalidMemoryHeapIndex);
+            tileMemoryHeapIndex = heapIndex;
+        }
+    }
+
+    uint32_t tileMemoryTypeIndex = kInvalidMemoryTypeIndex;
+    if (tileMemoryHeapIndex != kInvalidMemoryHeapIndex)
+    {
+        for (uint32_t memoryTypeIndex = 0; memoryTypeIndex < mMemoryProperties.memoryTypeCount;
+             memoryTypeIndex++)
+        {
+            if (mMemoryProperties.memoryTypes[memoryTypeIndex].heapIndex == tileMemoryHeapIndex)
+            {
+                // There should be only one memoryTypeIndex that matches the tile memory heap
+                ASSERT(tileMemoryTypeIndex == kInvalidMemoryTypeIndex);
+                tileMemoryTypeIndex = memoryTypeIndex;
+            }
+        }
+    }
+    return tileMemoryTypeIndex;
+}
+
+void MemoryProperties::log(std::ostringstream &out) const
+{
+    out << "\nmMemoryProperties.memoryHeaps[" << mMemoryProperties.memoryHeapCount << "] = {\n"
+        << std::hex;
+    for (uint32_t heapIndex = 0; heapIndex < mMemoryProperties.memoryHeapCount; heapIndex++)
+    {
+        out << "\t{ .size=0x" << mMemoryProperties.memoryHeaps[heapIndex].size;
+        out << " .flags=0x" << mMemoryProperties.memoryHeaps[heapIndex].flags << " }";
+
+        if (heapIndex < mMemoryProperties.memoryHeapCount - 1)
+        {
+            out << "\n";
+        }
+    }
+    out << " \n}";
+
+    out << "\nmMemoryProperties.memoryTypes[" << mMemoryProperties.memoryTypeCount << "] = {\n"
+        << std::hex;
+    for (uint32_t memoryTypeIndex = 0; memoryTypeIndex < mMemoryProperties.memoryTypeCount;
+         memoryTypeIndex++)
+    {
+        out << "\t{ .heapIndex=0x" << mMemoryProperties.memoryTypes[memoryTypeIndex].heapIndex;
+        out << " .propertyFlags=0x" << mMemoryProperties.memoryTypes[memoryTypeIndex].propertyFlags
+            << " }";
+
+        if (memoryTypeIndex < mMemoryProperties.memoryTypeCount - 1)
+        {
+            out << "\n";
+        }
+    }
+    out << " \n}";
+}
+
 // StagingBuffer implementation.
 StagingBuffer::StagingBuffer() : mSize(0) {}
 
@@ -596,22 +661,59 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
                                          DeviceMemory *deviceMemoryOut,
                                          VkDeviceSize *sizeOut)
 {
+    vk::Renderer *renderer = context->getRenderer();
+    VkDevice device        = renderer->getDevice();
+
     VkImageMemoryRequirementsInfo2 info       = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2,
                                                  nullptr, image->getHandle()};
     VkTileMemoryRequirementsQCOM tileMemReqs  = {VK_STRUCTURE_TYPE_TILE_MEMORY_REQUIREMENTS_QCOM,
                                                  nullptr, 0, 0};
     VkMemoryRequirements2 memoryRequirements2 = {
         VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2, &tileMemReqs, {}};
-    image->getMemoryRequirements2(context->getDevice(), info, &memoryRequirements2);
+    image->getMemoryRequirements2(device, info, &memoryRequirements2);
 
     if (tileMemReqs.size > 0)
     {
-        memoryRequirements2.memoryRequirements.size = tileMemReqs.size;
-        VK_RESULT_TRY(AllocateAndBindImageMemory(
-            context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
-            memoryRequirements2.memoryRequirements, nullptr, nullptr, image, memoryTypeIndexOut,
-            deviceMemoryOut));
-        *sizeOut = memoryRequirements2.memoryRequirements.size;
+        WARN() << "image:" << image->getHandle() << " tileMemReqs.size = " << tileMemReqs.size
+               << " requestedMemoryPropertyFlags=0x" << std::hex << requestedMemoryPropertyFlags
+               << " memoryRequirements2.memoryRequirements.memoryTypeBits=0x"
+               << memoryRequirements2.memoryRequirements.memoryTypeBits;
+
+        requestedMemoryPropertyFlags |= VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT;
+
+        uint32_t tileMemoryTypeIndex = renderer->getTileMemoyTypeIndex();
+        ASSERT(tileMemoryTypeIndex != kInvalidMemoryTypeIndex);
+
+        VkMemoryAllocateInfo allocInfo = {};
+        allocInfo.sType                = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+        allocInfo.pNext                = nullptr;
+        allocInfo.memoryTypeIndex      = tileMemoryTypeIndex;
+        allocInfo.allocationSize       = tileMemReqs.size;
+
+        // Add the new allocation for tracking.
+        renderer->getMemoryAllocationTracker()->setPendingMemoryAlloc(
+            memoryAllocationType, allocInfo.allocationSize, tileMemoryTypeIndex);
+
+        VkResult result = deviceMemoryOut->allocate(device, allocInfo);
+
+        if (result == VK_SUCCESS)
+        {
+            VK_RESULT_TRY(image->bindMemory(device, *deviceMemoryOut));
+            renderer->onMemoryAlloc(memoryAllocationType, allocInfo.allocationSize,
+                                    tileMemoryTypeIndex, deviceMemoryOut->getHandle());
+        }
+
+        *memoryTypeIndexOut = tileMemoryTypeIndex;
+        *memoryPropertyFlagsOut =
+            renderer->getMemoryProperties().getMemoryType(tileMemoryTypeIndex).propertyFlags;
+        *sizeOut = tileMemReqs.size;
+
+        ASSERT((*memoryPropertyFlagsOut & requestedMemoryPropertyFlags) ==
+               requestedMemoryPropertyFlags);
+
+        WARN() << " memoryTypeIndexOut=" << tileMemoryTypeIndex << " memoryPropertyFlagsOut=0x"
+               << std::hex << *memoryPropertyFlagsOut;
+
         return VK_SUCCESS;
     }
     return VK_ERROR_OUT_OF_DEVICE_MEMORY;
