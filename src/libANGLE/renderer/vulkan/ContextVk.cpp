@@ -9496,6 +9496,27 @@ bool ContextVk::isImageWithTileMemoryFinalized(const vk::ImageHelper *image) con
 
 angle::Result ContextVk::finalizeImagesWithTileMemory()
 {
+    ASSERT(!mImagesWithTileMemory.empty());
+
+    // Check all images with tile memory to see if they have valid content or not. tile memory are
+    // transient, we must reallocate to keep data valid across command buffer boundary.
+    for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end();)
+    {
+        vk::ImageHelper *image = *iter;
+        // Other context may have submitted command buffer and causes it fallback already, so check
+        // again.
+        if (image->isVkImageContentDefined() && image->useTileMemory())
+        {
+            ANGLE_TRY(image->fallbackFromTileMemory(this));
+            ASSERT(!image->useTileMemory());
+            iter = mImagesWithTileMemory.erase(iter);
+        }
+        else
+        {
+            ++iter;
+        }
+    }
+
     if (getFeatures().supportsTileMemoryHeap.enabled)
     {
         // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
@@ -9513,11 +9534,14 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
         params.clearArea                       = gl::Box(0, 0, 0, 0, 0, 1);
         for (vk::ImageHelper *image : mImagesWithTileMemory)
         {
-            ASSERT(!image->isVkImageContentDefined());
-            params.aspectFlags      = image->getAspectFlags();
-            params.clearArea.width  = image->getExtents().width;
-            params.clearArea.height = image->getExtents().height;
-            ANGLE_TRY(mUtils.clearTexture(this, image, params));
+            if (image->useTileMemory())
+            {
+                ASSERT(!image->isVkImageContentDefined());
+                params.aspectFlags      = image->getAspectFlags();
+                params.clearArea.width  = image->getExtents().width;
+                params.clearArea.height = image->getExtents().height;
+                ANGLE_TRY(mUtils.clearTexture(this, image, params));
+            }
         }
         ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
             RenderPassClosureReason::TileMemorySimulatedClear));
@@ -9526,8 +9550,11 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
         // clearTexture will end up with content defined, so clear them now.
         for (vk::ImageHelper *image : mImagesWithTileMemory)
         {
-            image->invalidateEntireLevelContent(this, gl::LevelIndex(0));
-            image->invalidateEntireLevelStencilContent(this, gl::LevelIndex(0));
+            if (image->useTileMemory())
+            {
+                image->invalidateEntireLevelContent(this, gl::LevelIndex(0));
+                image->invalidateEntireLevelStencilContent(this, gl::LevelIndex(0));
+            }
         }
     }
 
