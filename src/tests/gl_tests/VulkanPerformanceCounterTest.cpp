@@ -14,6 +14,7 @@
 
 #include "include/platform/Feature.h"
 #include "test_utils/ANGLETest.h"
+#include "test_utils/MultiThreadSteps.h"
 #include "test_utils/angle_test_instantiate.h"
 #include "test_utils/gl_raii.h"
 #include "util/EGLWindow.h"
@@ -9060,6 +9061,161 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory,
     // Verify depth buffer has correct value
     drawQuadToVerifyDepthValue(depthValue);
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+}
+
+// Test one render buffer used in two shared contexts and delete render buffer
+TEST_P(VulkanPerformanceCounterTest_TileMemory, RenderBufferUsedInSharedContexts)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
+
+    EGLDisplay display = getEGLWindow()->getDisplay();
+    EGLConfig config   = getEGLWindow()->getConfig();
+
+    const EGLint attribs[]           = {EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE};
+    const EGLint surfaceAttributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+
+    constexpr size_t kThreadCount                 = 2;
+    std::array<EGLSurface, kThreadCount> surfaces = {EGL_NO_SURFACE, EGL_NO_SURFACE};
+
+    std::array<EGLContext, kThreadCount> contexts;
+    for (size_t i = 0; i < kThreadCount; ++i)
+    {
+        contexts[i] =
+            eglCreateContext(display, config, i == 0 ? EGL_NO_CONTEXT : contexts[0], attribs);
+        ASSERT_EGL_SUCCESS();
+        ASSERT_NE(EGL_NO_CONTEXT, contexts[i]);
+
+        surfaces[i] = eglCreatePbufferSurface(display, config, surfaceAttributes);
+        EXPECT_EGL_SUCCESS();
+        ASSERT_NE(EGL_NO_SURFACE, surfaces[i]);
+    }
+
+    // Create shared resource in context[0]
+    ASSERT_EGL_TRUE(eglMakeCurrent(display, surfaces[0], surfaces[0], contexts[0]));
+    setupPrograms();
+
+    constexpr GLsizei kWidth  = 4;
+    constexpr GLsizei kHeight = 4;
+
+    GLTexture colorTexture1, colorTexture2, colorTexture3, colorTexture4;
+    GLRenderbuffer depthStencil;
+    GLFramebuffer fbo1, fbo2;
+
+    // Setup two fbos share the same depth stencil buffer
+    setupFBO(colorTexture1, depthStencil, fbo1, kWidth, kHeight);
+    setupFBO(colorTexture2, depthStencil, fbo2, kWidth, kHeight);
+
+    uint64_t tileMemoryStartingImageCount = getPerfCounters().tileMemoryImages;
+    ASSERT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+    ASSERT_EGL_SUCCESS();
+
+    // Synchronization tools to ensure the two threads are interleaved as designed by this test.
+    std::mutex mutex;
+    std::condition_variable condVar;
+    enum class Step
+    {
+        Start,
+        Ctx0Current,
+        Ctx1Current,
+        Ctx0BeforeFlush,
+        Ctx1BeforeFlush,
+        Ctx0AfterFlush,
+        Finish,
+        Abort,
+    };
+    Step currentStep = Step::Start;
+
+    std::thread context0Thread = std::thread([&]() {
+        ThreadSynchronization<Step> threadSynchronization(&currentStep, &mutex, &condVar);
+
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Start));
+        ASSERT_EGL_TRUE(eglMakeCurrent(display, surfaces[0], surfaces[0], contexts[0]));
+        ASSERT_EGL_SUCCESS();
+        threadSynchronization.nextStep(Step::Ctx0Current);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Ctx1Current));
+
+        GLfloat depthValue = 0.0f;
+        // Draw to fbo1, keep depth buffer valid
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClearDepthf(depthValue * 0.5f + 0.5f);
+        glClearStencil(0x55);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        glEnable(GL_DEPTH_TEST);
+        drawQuadToVerifyDepthValue(depthValue);
+        EXPECT_GL_NO_ERROR();
+        threadSynchronization.nextStep(Step::Ctx0BeforeFlush);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Ctx1BeforeFlush));
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+        threadSynchronization.nextStep(Step::Ctx0AfterFlush);
+
+        // Draw to fbo2 without modifying depth buffer
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo2);
+        glClear(GL_COLOR_BUFFER_BIT);
+        // Verify depth buffer has correct value
+        drawQuadToVerifyDepthValue(depthValue);
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
+        // DepthStencil should not be using tile memory
+        ASSERT_EGL_TRUE(eglMakeCurrent(display, surfaces[0], surfaces[0], contexts[0]));
+        EXPECT_EQ(tileMemoryStartingImageCount, getPerfCounters().tileMemoryImages);
+        EXPECT_EQ(1u, getPerfCounters().fallbackFromTileMemory);
+        ASSERT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+        ASSERT_EGL_SUCCESS();
+    });
+
+    std::thread context1Thread = std::thread([&]() {
+        ThreadSynchronization<Step> threadSynchronization(&currentStep, &mutex, &condVar);
+
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Ctx0Current));
+        ASSERT_EGL_TRUE(eglMakeCurrent(display, surfaces[1], surfaces[1], contexts[1]));
+        ASSERT_EGL_SUCCESS();
+        threadSynchronization.nextStep(Step::Ctx1Current);
+        GLFramebuffer fbo3, fbo4;
+        setupFBO(colorTexture3, depthStencil, fbo3, kWidth, kHeight);
+        setupFBO(colorTexture4, depthStencil, fbo4, kWidth, kHeight);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Ctx0BeforeFlush));
+
+        GLfloat depthValue = 0.0f;
+        // Draw to fbo2, keep depth buffer valid
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo3);
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClearDepthf(depthValue * 0.5f + 0.5f);
+        glClearStencil(0x55);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        glEnable(GL_DEPTH_TEST);
+        drawQuadToVerifyDepthValue(depthValue);
+        EXPECT_GL_NO_ERROR();
+        threadSynchronization.nextStep(Step::Ctx1BeforeFlush);
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Ctx0AfterFlush));
+        // Draw to fbo4 without modifying depth buffer
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo4);
+        glClear(GL_COLOR_BUFFER_BIT);
+        // Verify depth buffer has correct value
+        drawQuadToVerifyDepthValue(depthValue);
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+
+        threadSynchronization.nextStep(Step::Finish);
+        ASSERT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+        ASSERT_EGL_SUCCESS();
+    });
+
+    context0Thread.join();
+    context1Thread.join();
+
+    ASSERT_NE(currentStep, Step::Abort);
+    ASSERT_EGL_SUCCESS();
+
+    for (size_t t = 0; t < kThreadCount; ++t)
+    {
+        ASSERT_EGL_TRUE(eglDestroySurface(display, surfaces[t]));
+        ASSERT_EGL_SUCCESS();
+    }
 }
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest);
