@@ -8893,6 +8893,63 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, ManyDSBufferUsedInOneSubmit)
     }
 }
 
+// Test one render buffer used in two shared contexts and delete render buffer
+TEST_P(VulkanPerformanceCounterTest_TileMemory, RenderBufferUsedInSharedContexts)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
+
+    setupPrograms();
+
+    // Surface's depth buffer should also using tile memory. There is a separate test cover that.
+    // Let this test focus on renderBuffer.
+    uint64_t expectedTileMemoryImageCount = getPerfCounters().tileMemoryImages + 1;
+
+    constexpr GLsizei kWidth  = 4;
+    constexpr GLsizei kHeight = 4;
+
+    GLTexture colorTexture1, colorTexture2;
+    GLRenderbuffer depthStencil;
+    GLFramebuffer fbo1, fbo2;
+
+    // Setup two fbos share the same depth stencil buffer
+    setupFBO(colorTexture1, depthStencil, fbo1, kWidth, kHeight);
+    setupFBO(colorTexture2, depthStencil, fbo2, kWidth, kHeight);
+
+    uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 2;
+
+    GLfloat depthValue = 0.0f;
+    // draw to fbo1, keep depth buffer valid
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClearDepthf(depthValue * 0.5f + 0.5f);
+    glClearStencil(0x55);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+    glEnable(GL_DEPTH_TEST);
+    drawQuadToVerifyDepthValue(depthValue);
+
+    // draw to fbo2 without modifying depth buffer, and invalidate depth buffer
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo2);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuadToVerifyDepthValue(depthValue);
+    std::array<GLenum, 2> attachments = {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
+    glInvalidateFramebuffer(GL_DRAW_FRAMEBUFFER, 2, attachments.data());
+    EXPECT_GL_NO_ERROR();
+
+    // There should be two render pass.
+    EXPECT_EQ(expectedRenderPassCount, getPerfCounters().renderPasses);
+
+    // For completeness, verify rendering results.
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo2);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+
+    // depthStencil should also be using tile memory
+    EXPECT_EQ(expectedTileMemoryImageCount, getPerfCounters().tileMemoryImages);
+}
+
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VulkanPerformanceCounterTest);
 ANGLE_INSTANTIATE_TEST(
     VulkanPerformanceCounterTest,
