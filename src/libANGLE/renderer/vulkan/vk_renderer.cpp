@@ -6741,7 +6741,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // VK_QCOM_tile_memory_heap is available
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
-                            /*mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE*/ false);
+                            mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsAstc3d,
                             mTextureCompressionASTC3DFeatures.textureCompressionASTC_3D == VK_TRUE);
