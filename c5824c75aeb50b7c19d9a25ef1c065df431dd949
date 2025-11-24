@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d001ea45_6b5b167e",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 9043,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-11-24T20:50:50Z",
+      "side": 1,
+      "message": "Thanks, this is definitely better than inlining it in the capture itself\n\nWe need to be careful that we don\u0027t accidentally influence testing results.  This would probably be better handled as a new parameter to our perf_tests.  You could model it after `--screenshot-dir`.  Call it `--angle-blobcache-dir` and the replay harness can populate the cache.  That would also make it available to other perf_tests.",
+      "range": {
+        "startLine": 9043,
+        "startChar": 0,
+        "endLine": 9043,
+        "endChar": 78
+      },
+      "revId": "c5824c75aeb50b7c19d9a25ef1c065df431dd949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
