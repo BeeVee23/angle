@@ -287,6 +287,8 @@ constexpr const char *kSkippedMessages[] = {
     "VUID-vkBindBufferMemory-size-01037",
     // https://anglebug.com/443133082
     "VUID-vkCmdDraw-None-09549",
+    // https://anglebug.com/447633563
+    "VUID-vkBindImageMemory-memory-01047",
 };
 
 // Validation messages that should be ignored only when VK_EXT_primitive_topology_list_restart is
@@ -2578,6 +2580,10 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
     mMemoryProperties.init(mPhysicalDevice);
     ANGLE_VK_CHECK(context, mMemoryProperties.getMemoryTypeCount() > 0,
                    VK_ERROR_INITIALIZATION_FAILED);
+
+    std::ostringstream out;
+    mMemoryProperties.log(out);
+    WARN() << " mMemoryProperties:\n" << out.str().c_str();
 
     // The counters for the memory allocation tracker should be initialized.
     // Each memory allocation could be made in one of the available memory heaps. We initialize the
