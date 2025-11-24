@@ -6421,6 +6421,54 @@ angle::Result ImageHelper::initExternalMemory(ErrorContext *context,
     return angle::Result::Continue;
 }
 
+angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
+{
+    ASSERT(mUseTileMemory);
+    Renderer *renderer                  = contextVk->getRenderer();
+    UtilsVk &utilsVk                    = contextVk->getUtils();
+    MemoryAllocationType allocationType = mMemoryAllocationType;
+
+    // Move the necessary information from this ImageHelper to prevImage
+    std::unique_ptr<ImageHelper> prevImage = std::make_unique<ImageHelper>();
+    // Move storage from this object to prevImage
+    prevImage->moveImageAndKeepState(this);
+
+    // Recreate VkImage with original usage bits
+    mImageSerial             = renderer->getResourceSerialFactory().generateImageSerial();
+    mVkImageCreateInfo.usage = mRequestedUsage;
+    ANGLE_VK_TRY(contextVk, mImage.init(contextVk->getDevice(), mVkImageCreateInfo));
+    contextVk->getPerfCounters().tileMemoryImages--;
+    contextVk->getPerfCounters().fallbackFromTileMemory++;
+
+    // reallocate device memory.
+    VkMemoryRequirements memoryRequirements;
+    mImage.getMemoryRequirements(renderer->getDevice(), &memoryRequirements);
+    bool allocateDedicatedMemory =
+        renderer->getImageMemorySuballocator().needsDedicatedMemory(memoryRequirements.size);
+    VkMemoryPropertyFlags memoryPropertyFlagsOut;
+    VkDeviceSize deviceMemorySizeOut;
+    ANGLE_VK_TRY(contextVk, initMemory(contextVk, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, 0x0,
+                                       &memoryRequirements, allocateDedicatedMemory, allocationType,
+                                       &memoryPropertyFlagsOut, &deviceMemorySizeOut));
+
+    // Copy data from the previous image.
+    if (prevImage->isVkImageContentDefined())
+    {
+        ANGLE_TRY(
+            utilsVk.copyImageFromTileMemory(contextVk, getAspectFlags(), this, prevImage.get()));
+        ASSERT(isVkImageContentDefined());
+    }
+
+    prevImage->releaseImage(renderer);
+    prevImage.release();
+
+    // Notify RenderBufferVk/SurfaceVk so that they can free all cached objects like ImageViews and
+    // VkFramebuffers.
+    onStateChange(angle::SubjectMessage::VkImageChanged);
+
+    return angle::Result::Continue;
+}
+
 angle::Result ImageHelper::initLayerImageView(ContextVk *contextVk,
                                               gl::TextureType textureType,
                                               VkImageAspectFlags aspectMask,
@@ -9649,8 +9697,7 @@ void ImageHelper::moveImageAndKeepState(ImageHelper *other)
     other->mMemoryAllocationType        = MemoryAllocationType::InvalidEnum;
     other->mTileMemoryCompatible        = false;
     other->mUseTileMemory               = false;
-
-    setEntireContentUndefined();
+    other->setEntireContentUndefined();
 }
 
 void ImageHelper::stageSelfAsSubresourceUpdates(
