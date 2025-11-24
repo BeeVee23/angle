@@ -2237,14 +2237,18 @@ angle::Result FramebufferVk::invalidateImpl(ContextVk *contextVk,
     // Shouldn't try to issue deferred clears if invalidating sub framebuffer.
     ASSERT(mDeferredClears.empty() || !isSubInvalidate);
 
-    // Remove deferred clears for the invalidated attachments.
-    if (invalidateDepthBuffer)
+    // Don't remove the staged clears on platforms that require them to be performed
+    if (!contextVk->getFeatures().performDeferredDepthStencilClearBeforeInvalidate.enabled)
     {
-        mDeferredClears.reset(vk::kUnpackedDepthIndex);
-    }
-    if (invalidateStencilBuffer)
-    {
-        mDeferredClears.reset(vk::kUnpackedStencilIndex);
+        // Remove deferred clears for the invalidated attachments.
+        if (invalidateDepthBuffer)
+        {
+            mDeferredClears.reset(vk::kUnpackedDepthIndex);
+        }
+        if (invalidateStencilBuffer)
+        {
+            mDeferredClears.reset(vk::kUnpackedStencilIndex);
+        }
     }
 
     // Limit invalidateColorBuffers to enabled draw buffers
