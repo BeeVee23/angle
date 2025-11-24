@@ -4,22 +4,20 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #if defined(_MSC_VER)
 #    pragma warning(disable : 4718)
 #endif
 
 #include "compiler/translator/Types.h"
+
+#include <algorithm>
+#include <climits>
+
+#include "common/unsafe_buffers.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/InfoSink.h"
 #include "compiler/translator/IntermNode.h"
 #include "compiler/translator/SymbolTable.h"
-
-#include <algorithm>
-#include <climits>
 
 namespace sh
 {
@@ -458,8 +456,8 @@ const char *TType::buildMangledName() const
     static_assert(TBasicMangledName::mangledNameSize == 2, "Mangled name size is not 2");
     if (basicMangledName[0] != '{')
     {
-        mangledName += basicMangledName[0];
-        mangledName += basicMangledName[1];
+        mangledName += ANGLE_UNSAFE_TODO(basicMangledName[0]);
+        mangledName += ANGLE_UNSAFE_TODO(basicMangledName[1]);
     }
     else
     {
