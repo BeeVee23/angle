@@ -904,8 +904,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
 
-    bool imageWithTileMemoryFinalized(const vk::ImageHelper *image) const;
-    void addImageWithTileMemory(const vk::ImageHelper *imageToAdd);
+    bool isImageWithTileMemoryFinalized(const vk::ImageHelper *image) const;
+    void addImageWithTileMemory(vk::ImageHelper *imageToAdd);
     void removeImageWithTileMemory(const vk::ImageHelper *imageToRemove);
 
   private:
@@ -1597,7 +1597,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     gl::AttribArray<vk::DynamicBuffer> mStreamedVertexBuffers;
     gl::AttributesMask mHasInFlightStreamedVertexBuffers;
 
-    std::vector<vk::TileMemoryImageBindInfo> mImagesWithTileMemory;
+    std::vector<vk::ImageHelper *> mImagesWithTileMemory;
 
     // We use a single pool for recording commands. We also keep a free list for pool recycling.
     vk::SecondaryCommandPools mCommandPools;

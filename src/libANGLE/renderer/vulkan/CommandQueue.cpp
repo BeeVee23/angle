@@ -537,24 +537,6 @@ angle::Result CommandsState::ensurePrimaryCommandBufferValidLocked(ErrorContext 
     return angle::Result::Continue;
 }
 
-angle::Result CommandsState::bindImagesWithTileMemory(
-    ErrorContext *context,
-    std::vector<TileMemoryImageBindInfo> *imagesWithTileMemory)
-{
-    ASSERT(context->getFeatures().supportsTileMemoryHeap.enabled);
-    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
-    for (TileMemoryImageBindInfo &image : *imagesWithTileMemory)
-    {
-        ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context));
-        if (!image.boundToCommandBuffer)
-        {
-            mPrimaryCommands.bindTileMemory(image.image->getDeviceMemory());
-            image.boundToCommandBuffer = true;
-        }
-    }
-    return angle::Result::Continue;
-}
-
 // CommandPoolAccess public API implementation. These must be thread safe and never called from
 // CommandPoolAccess class itself.
 CommandPoolAccess::CommandPoolAccess()  = default;

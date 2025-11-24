@@ -276,10 +276,6 @@ class CommandsState : angle::NonCopyable
     egl::ContextPriority getPriority() const { return mPriority; }
     ProtectionType getProtectionType() const { return mProtectionType; }
 
-    angle::Result bindImagesWithTileMemory(
-        ErrorContext *context,
-        std::vector<TileMemoryImageBindInfo> *imagesWithTileMemory);
-
   private:
     angle::Result ensurePrimaryCommandBufferValidLocked(ErrorContext *context);
 

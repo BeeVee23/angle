@@ -8100,21 +8100,6 @@ void ContextVk::finalizeImageLayout(vk::ImageHelper *image, UniqueSerial imageSi
                                      RenderPassClosureReason::ForeignImageRelease);
         ASSERT(!hasForeignImagesToTransition());
     }
-
-    if (image->useTileMemory())
-    {
-        for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end(); iter++)
-        {
-            if (iter->image == image)
-            {
-                if (getFeatures().supportsTileMemoryHeap.enabled && !iter->boundToCommandBuffer)
-                {
-                    (void)mCommandState.bindImagesWithTileMemory(this, &mImagesWithTileMemory);
-                }
-                break;
-            }
-        }
-    }
 }
 
 angle::Result ContextVk::beginNewRenderPass(
@@ -8557,11 +8542,6 @@ angle::Result ContextVk::flushAndSubmitOutsideRenderPassCommands()
 
 angle::Result ContextVk::flushOutsideRenderPassCommands()
 {
-    if (getFeatures().supportsTileMemoryHeap.enabled && !mImagesWithTileMemory.empty())
-    {
-        ANGLE_TRY(mCommandState.bindImagesWithTileMemory(this, &mImagesWithTileMemory));
-    }
-
     if (mOutsideRenderPassCommands->empty())
     {
         return angle::Result::Continue;
@@ -9397,19 +9377,28 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
     return angle::Result::Continue;
 }
 
-void ContextVk::addImageWithTileMemory(const vk::ImageHelper *imageToAdd)
+void ContextVk::addImageWithTileMemory(vk::ImageHelper *imageToAdd)
 {
     ASSERT(imageToAdd->useTileMemory());
-    for (const vk::TileMemoryImageBindInfo &image : mImagesWithTileMemory)
+    for (const vk::ImageHelper *image : mImagesWithTileMemory)
     {
-        if (image.image == imageToAdd)
+        if (image == imageToAdd)
         {
             // Already added.
             return;
         }
     }
+
+    // If this is first time added, it must have no valid data
     ASSERT(!imageToAdd->isVkImageContentDefined());
-    mImagesWithTileMemory.emplace_back(vk::TileMemoryImageBindInfo{imageToAdd, false});
+
+    if (getFeatures().supportsTileMemoryHeap.enabled)
+    {
+        mOutsideRenderPassCommands->getCommandBuffer().bindTileMemory(
+            imageToAdd->getDeviceMemory());
+    }
+
+    mImagesWithTileMemory.emplace_back(imageToAdd);
 }
 
 void ContextVk::removeImageWithTileMemory(const vk::ImageHelper *imageToRemove)
@@ -9417,21 +9406,20 @@ void ContextVk::removeImageWithTileMemory(const vk::ImageHelper *imageToRemove)
     ASSERT(imageToRemove->useTileMemory());
     for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end(); iter++)
     {
-        if (iter->image == imageToRemove)
+        if (*iter == imageToRemove)
         {
-            ASSERT(iter->boundToCommandBuffer);
             mImagesWithTileMemory.erase(iter);
             break;
         }
     }
 }
 
-bool ContextVk::imageWithTileMemoryFinalized(const vk::ImageHelper *image) const
+bool ContextVk::isImageWithTileMemoryFinalized(const vk::ImageHelper *image) const
 {
     ASSERT(image->useTileMemory());
     for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end(); iter++)
     {
-        if (iter->image == image)
+        if (*iter == image)
         {
             return false;
         }
@@ -9441,12 +9429,8 @@ bool ContextVk::imageWithTileMemoryFinalized(const vk::ImageHelper *image) const
 
 void ContextVk::finalizeImagesWithTileMemory()
 {
-    for (const vk::TileMemoryImageBindInfo &image : mImagesWithTileMemory)
-    {
-        ASSERT(!getFeatures().supportsTileMemoryHeap.enabled || image.boundToCommandBuffer);
-        // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
-        // time
-    }
+    // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
+    // time
     mImagesWithTileMemory.clear();
 }
 }  // namespace rx
