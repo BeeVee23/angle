@@ -4,11 +4,9 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#pragma allow_unsafe_buffers
-#endif
-
 // Color.inc : Inline definitions of some functions from Color.h
+
+#include "common/unsafe_buffers.h"
 
 namespace angle
 {
@@ -51,7 +49,7 @@ bool operator==(const ColorGeneric &a, const ColorGeneric &b)
 {
     // Switching on the type and comparing individual
     // channels yield much less efficient code.
-    return memcmp(&a, &b, sizeof(ColorGeneric)) == 0;
+    return ANGLE_UNSAFE_TODO(memcmp(&a, &b, sizeof(ColorGeneric))) == 0;
 }
 
 bool operator!=(const ColorGeneric &a, const ColorGeneric &b)

@@ -9,11 +9,8 @@
 #ifndef COMMON_ANGLEUTILS_H_
 #define COMMON_ANGLEUTILS_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/platform.h"
+#include "common/unsafe_buffers.h"
 
 #if defined(ANGLE_WITH_LSAN)
 #    include <sanitizer/lsan_interface.h>
@@ -258,7 +255,7 @@ void SafeDeleteArray(T *&resource)
 template <typename T>
 inline bool StructLessThan(const T &a, const T &b)
 {
-    return (memcmp(&a, &b, sizeof(T)) < 0);
+    return ANGLE_UNSAFE_TODO(memcmp(&a, &b, sizeof(T)) < 0;
 }
 
 // Provide a less-than function for comparing structs
@@ -266,13 +263,13 @@ inline bool StructLessThan(const T &a, const T &b)
 template <typename T>
 inline bool StructEquals(const T &a, const T &b)
 {
-    return (memcmp(&a, &b, sizeof(T)) == 0);
+  return ANGLE_UNSAFE_TODO(memcmp(&a, &b, sizeof(T)) == 0;
 }
 
 template <typename T>
 inline void StructZero(T *obj)
 {
-    memset(obj, 0, sizeof(T));
+    ANGLE_UNSAFE_TODO(memset(obj, 0, sizeof(T));
 }
 
 template <typename T>
