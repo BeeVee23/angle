@@ -380,10 +380,8 @@ void Renderer::ensureCapsInitialized() const
     mNativeExtensions.framebufferBlitNV           = true;
     mNativeExtensions.framebufferMultisampleANGLE = true;
     mNativeExtensions.textureMultisampleANGLE     = true;
-    mNativeExtensions.multisampledRenderToTextureEXT =
-        getFeatures().enableMultisampledRenderToTexture.enabled;
-    mNativeExtensions.multisampledRenderToTexture2EXT =
-        getFeatures().enableMultisampledRenderToTexture.enabled;
+    mNativeExtensions.multisampledRenderToTextureEXT = true;
+    mNativeExtensions.multisampledRenderToTexture2EXT = true;
     mNativeExtensions.textureStorageMultisample2dArrayOES =
         (limitsVk.standardSampleLocations == VK_TRUE);
     mNativeExtensions.copyTextureCHROMIUM           = true;
