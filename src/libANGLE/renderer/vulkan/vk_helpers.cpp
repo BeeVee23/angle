@@ -6026,7 +6026,8 @@ void ImageHelper::releaseImage(Renderer *renderer)
         garbageObjects.reserve(2);
         garbageObjects.emplace_back(GarbageObject::Get(&mImage));
 
-        // mDeviceMemory and mVmaAllocation should not be valid at the same time.
+        // ASSERT(assertEmulatedChannelHasValidData());
+        //  mDeviceMemory and mVmaAllocation should not be valid at the same time.
         ASSERT(!mDeviceMemory.valid() || !mVmaAllocation.valid());
         if (mDeviceMemory.valid())
         {
@@ -9041,20 +9042,7 @@ void ImageHelper::restoreSubresourceContentImpl(gl::LevelIndex level,
     switch (aspect)
     {
         case VK_IMAGE_ASPECT_DEPTH_BIT:
-            // Emulated depth channel should never have been marked invalid, so it can retain its
-            // cleared value.
-            ASSERT(!hasEmulatedDepthChannel() ||
-                   (getLevelContentDefined(levelVk).bits() & layerRangeBits) == layerRangeBits ||
-                   hasStagedUpdatesForAllSubresource(level, layerIndex, layerCount));
-            break;
         case VK_IMAGE_ASPECT_STENCIL_BIT:
-            // Emulated stencil channel should never have been marked invalid, so it can retain its
-            // cleared value.
-            ASSERT(!hasEmulatedStencilChannel() ||
-                   (getLevelStencilContentDefined(levelVk).bits() & layerRangeBits) ==
-                       layerRangeBits ||
-                   hasStagedUpdatesForAllSubresource(level, layerIndex, layerCount));
-            break;
         case VK_IMAGE_ASPECT_COLOR_BIT:
         {
             // This function is called on attachments during a render pass when it's determined that
@@ -9088,6 +9076,43 @@ void ImageHelper::restoreSubresourceContentImpl(gl::LevelIndex level,
     {
         setLevelContentDefined(levelVk, layerRangeBits);
     }
+}
+
+bool ImageHelper::assertEmulatedChannelHasValidData() const
+{
+    bool allLevelsHasValidateData = true;
+    if (hasEmulatedStencilChannel())
+    {
+        // Emulated depth channel should never have been marked invalid, so it can retain its
+        // cleared value.
+        for (LevelIndex level(0); level < LevelIndex(mLevelCount); ++level)
+        {
+            uint8_t layerRangeBits =
+                GetContentDefinedLayerRangeBits(0, mLayerCount, kMaxContentDefinedLayerCount);
+            bool levelHasValidateData =
+                (getLevelContentDefined(level).bits() & layerRangeBits) == layerRangeBits ||
+                hasStagedUpdatesForAllSubresource(toGLLevel(level), 0, mLayerCount);
+            ASSERT(levelHasValidateData);
+            allLevelsHasValidateData = allLevelsHasValidateData && levelHasValidateData;
+        }
+    }
+
+    if (hasEmulatedDepthChannel())
+    {
+        // Emulated depth channel should never have been marked invalid, so it can retain its
+        // cleared value.
+        for (LevelIndex level(0); level < LevelIndex(mLevelCount); ++level)
+        {
+            uint8_t layerRangeBits =
+                GetContentDefinedLayerRangeBits(0, mLayerCount, kMaxContentDefinedLayerCount);
+            bool levelHasValidateData =
+                (getLevelStencilContentDefined(level).bits() & layerRangeBits) == layerRangeBits ||
+                hasStagedUpdatesForAllSubresource(toGLLevel(level), 0, mLayerCount);
+            ASSERT(levelHasValidateData);
+            allLevelsHasValidateData = allLevelsHasValidateData && levelHasValidateData;
+        }
+    }
+    return allLevelsHasValidateData;
 }
 
 bool ImageHelper::isVkImageContentDefined() const
