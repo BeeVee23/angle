@@ -2579,6 +2579,10 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
     ANGLE_VK_CHECK(context, mMemoryProperties.getMemoryTypeCount() > 0,
                    VK_ERROR_INITIALIZATION_FAILED);
 
+    std::ostringstream out;
+    mMemoryProperties.log(out);
+    WARN() << " mMemoryProperties:\n" << out.str().c_str();
+
     // The counters for the memory allocation tracker should be initialized.
     // Each memory allocation could be made in one of the available memory heaps. We initialize the
     // per-heap memory allocation trackers for MemoryAllocationType objects here, after
@@ -6683,6 +6687,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_QCOM_tile_memory_heap is available
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
                             mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE);
+
+    ANGLE_FEATURE_CONDITION(&mFeatures, forceFallbackFormat, true);
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
