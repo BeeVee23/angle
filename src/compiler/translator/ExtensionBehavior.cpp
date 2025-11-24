@@ -6,15 +6,12 @@
 // ExtensionBehavior.cpp: Extension name enumeration and data structures for storing extension
 // behavior.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "compiler/translator/ExtensionBehavior.h"
 
-#include "common/debug.h"
-
 #include <string.h>
+
+#include "common/debug.h"
+#include "common/unsafe_buffers.h"
 
 // clang-format off
 // Extension Name, Min ESSL Version, Max ESSL Version
@@ -102,7 +99,7 @@ const char *GetExtensionNameString(TExtension extension)
 }
 
 #define RETURN_EXTENSION_IF_NAME_MATCHES(ext, min_version, max_version) \
-    if (strcmp(extWithoutGLPrefix, #ext) == 0)                          \
+    if (ANGLE_UNSAFE_TODO(strcmp(extWithoutGLPrefix, #ext)) == 0)       \
     {                                                                   \
         return TExtension::ext;                                         \
     }
@@ -110,11 +107,11 @@ const char *GetExtensionNameString(TExtension extension)
 TExtension GetExtensionByName(const char *extension)
 {
     // If first characters of the extension don't equal "GL_", early out.
-    if (strncmp(extension, "GL_", 3) != 0)
+    if (ANGLE_UNSAFE_TODO(strncmp(extension, "GL_", 3)) != 0)
     {
         return TExtension::UNDEFINED;
     }
-    const char *extWithoutGLPrefix = extension + 3;
+    const char *extWithoutGLPrefix = ANGLE_UNSAFE_TODO(extension + 3);
 
     LIST_EXTENSIONS(RETURN_EXTENSION_IF_NAME_MATCHES)
 

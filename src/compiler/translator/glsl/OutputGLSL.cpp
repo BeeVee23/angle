@@ -4,12 +4,9 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "compiler/translator/glsl/OutputGLSL.h"
 
+#include "common/unsafe_buffers.h"
 #include "compiler/translator/Compiler.h"
 
 namespace sh
@@ -112,11 +109,11 @@ ImmutableString TOutputGLSL::translateTextureFunction(const ImmutableString &nam
     const char **mapping =
         (sh::IsGLSL130OrNewer(getShaderOutput())) ? legacyToCoreRename : simpleRename;
 
-    for (int i = 0; mapping[i] != nullptr; i += 2)
+    for (int i = 0; ANGLE_UNSAFE_TODO(mapping[i]) != nullptr; i += 2)
     {
-        if (name == mapping[i])
+        if (name == ANGLE_UNSAFE_TODO(mapping[i]))
         {
-            return ImmutableString(mapping[i + 1]);
+            return ImmutableString(ANGLE_UNSAFE_TODO(mapping[i + 1]));
         }
     }
 
