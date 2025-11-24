@@ -9429,8 +9429,30 @@ bool ContextVk::isImageWithTileMemoryFinalized(const vk::ImageHelper *image) con
 
 void ContextVk::finalizeImagesWithTileMemory()
 {
-    // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
-    // time
+    if (getFeatures().supportsTileMemoryHeap.enabled)
+    {
+        // We dont explicitly unbind tileMemory here. They occur implicitly at endCommandBiuffer
+        // time
+    }
+    else
+    {
+        ASSERT(getFeatures().simulateTileMemoryForTesting.enabled);
+
+        // clear VkImage to simulate the transient nature of tile memory
+        UtilsVk::ClearTextureParameters params = {};
+        params.level                           = vk::LevelIndex(0);
+        params.layer                           = 0;
+        params.clearValue                      = {};
+        params.clearArea                       = gl::Box(0, 0, 0, 0, 0, 1);
+        for (vk::ImageHelper *image : mImagesWithTileMemory)
+        {
+            params.aspectFlags      = image->getAspectFlags();
+            params.clearArea.width  = image->getExtents().width;
+            params.clearArea.height = image->getExtents().height;
+            (void)mUtils.clearTexture(this, image, params);
+        }
+    }
+
     mImagesWithTileMemory.clear();
 }
 }  // namespace rx
