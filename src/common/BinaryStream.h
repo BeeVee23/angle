@@ -9,10 +9,6 @@
 #ifndef COMMON_BINARYSTREAM_H_
 #define COMMON_BINARYSTREAM_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <stdint.h>
 #include <cstddef>
 #include <string>
@@ -21,6 +17,7 @@
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
 #include "common/mathutil.h"
+#include "common/unsafe_buffers.h"
 
 namespace gl
 {
@@ -140,7 +137,7 @@ class BinaryInputStream : angle::NonCopyable
             return;
         }
 
-        v->assign(reinterpret_cast<const char *>(mData) + mOffset, length);
+        v->assign(ANGLE_UNSAFE_TODO(reinterpret_cast<const char *>(mData) + mOffset), length);
         mOffset = checkedOffset.ValueOrDie();
     }
 
@@ -206,10 +203,10 @@ class BinaryInputStream : angle::NonCopyable
             return nullptr;
         }
 
-        const uint8_t *srcBytes = mData + mOffset;
+        const uint8_t *srcBytes = ANGLE_UNSAFE_TODO(mData + mOffset);
         if (v != nullptr)
         {
-            memcpy(v, srcBytes, checkedLength.ValueOrDie());
+            ANGLE_UNSAFE_TODO(memcpy(v, srcBytes, checkedLength.ValueOrDie()));
         }
         mOffset = checkedOffset.ValueOrDie();
 
@@ -324,7 +321,7 @@ class BinaryOutputStream : angle::NonCopyable
     {
         static_assert(std::is_fundamental<T>::value, "T must be a fundamental type.");
         const char *asBytes = reinterpret_cast<const char *>(v);
-        mData.insert(mData.end(), asBytes, asBytes + num * sizeof(T));
+        mData.insert(mData.end(), asBytes, ANGLE_UNSAFE_TODO(asBytes + num * sizeof(T)));
     }
 
     std::vector<uint8_t> mData;

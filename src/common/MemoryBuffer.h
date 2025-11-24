@@ -7,16 +7,14 @@
 #ifndef COMMON_MEMORYBUFFER_H_
 #define COMMON_MEMORYBUFFER_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include <stdint.h>
+
+#include <cstddef>
 
 #include "common/Optional.h"
 #include "common/angleutils.h"
 #include "common/debug.h"
-
-#include <stdint.h>
-#include <cstddef>
+#include "common/unsafe_buffers.h"
 
 namespace angle
 {
@@ -72,12 +70,12 @@ class MemoryBuffer final : NonCopyable
     uint8_t &operator[](size_t pos)
     {
         ASSERT(mData && pos < mSize);
-        return mData[pos];
+        return ANGLE_UNSAFE_TODO(mData[pos]);
     }
     const uint8_t &operator[](size_t pos) const
     {
         ASSERT(mData && pos < mSize);
-        return mData[pos];
+        return ANGLE_UNSAFE_TODO(mData[pos]);
     }
 
     void fill(uint8_t datum);

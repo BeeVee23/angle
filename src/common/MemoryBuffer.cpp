@@ -4,10 +4,6 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/MemoryBuffer.h"
 
 #include <algorithm>
@@ -67,7 +63,7 @@ bool MemoryBuffer::resize(size_t newSize)
         if (mSize > 0)
         {
             // Copy the intersection of the old data and the new data
-            std::copy(mData, mData + mSize, newMemory);
+            std::copy(mData, ANGLE_UNSAFE_TODO(mData + mSize), newMemory);
 
 // Book keeping
 #if defined(ANGLE_ENABLE_ASSERTS)
@@ -139,7 +135,7 @@ bool MemoryBuffer::appendRaw(const uint8_t *buffer, const size_t bufferSize)
         return false;
     }
 
-    std::memcpy(mData + mSize, buffer, bufferSize);
+    ANGLE_UNSAFE_TODO(std::memcpy(mData + mSize, buffer, bufferSize));
     mSize += bufferSize;
 
     return true;
@@ -149,7 +145,7 @@ void MemoryBuffer::fill(uint8_t datum)
 {
     if (!empty())
     {
-        std::fill(mData, mData + mSize, datum);
+        std::fill(mData, ANGLE_UNSAFE_TODO(mData + mSize), datum);
     }
 }
 

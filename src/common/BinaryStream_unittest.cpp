@@ -6,13 +6,10 @@
 
 // BinaryStream_unittest.cpp: Unit tests of the binary stream classes.
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
-#include <gtest/gtest.h>
-
 #include "common/BinaryStream.h"
+
+#include "common/unsafe_buffers.h"
+#include "gtest/gtest.h"
 
 namespace angle
 {
@@ -48,7 +45,7 @@ TEST(BinaryInputStream, Overflow)
         gl::BinaryInputStream stream(data.data(), dataSize);
         stream.readBytes(outputData.data(), dataSize / 2);
         ASSERT_FALSE(stream.error());
-        stream.readBytes(outputData.data() + dataSize / 2, dataSize / 2);
+        ANGLE_UNSAFE_TODO(stream.readBytes(outputData.data() + dataSize / 2, dataSize / 2));
         ASSERT_FALSE(stream.error());
         ASSERT_TRUE(std::all_of(outputData.begin(), outputData.end(), checkDataIsSafe));
         ASSERT_TRUE(stream.endOfStream());
