@@ -71,7 +71,7 @@ angle::Result OverlayVk::createFont(ContextVk *contextVk)
                         gl::LevelIndex(0), gl::overlay::kFontMipCount, gl::overlay::kFontCharacters,
                         kNoRobustInit, false, vk::TileMemory::Prohibited));
 
-    ANGLE_TRY(contextVk->initImageAllocation(&mFontImage, false, renderer->getMemoryProperties(),
+    ANGLE_TRY(contextVk->initImageAllocation(&mFontImage, false,
                                              VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
                                              vk::MemoryAllocationType::FontImage));
 

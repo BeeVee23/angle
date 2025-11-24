@@ -1835,9 +1835,9 @@ angle::Result FramebufferVk::ensureFragmentShadingRateImageAndViewInitialized(
             1, false, contextVk->getProtectionType() == vk::ProtectionType::Protected,
             vk::TileMemory::Prohibited));
 
-        ANGLE_TRY(contextVk->initImageAllocation(
-            &mFragmentShadingRateImage, false, renderer->getMemoryProperties(),
-            VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, vk::MemoryAllocationType::TextureImage));
+        ANGLE_TRY(contextVk->initImageAllocation(&mFragmentShadingRateImage, false,
+                                                 VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+                                                 vk::MemoryAllocationType::TextureImage));
 
         mFragmentShadingRateImageView.init(renderer);
         ANGLE_TRY(mFragmentShadingRateImageView.initFragmentShadingRateView(
