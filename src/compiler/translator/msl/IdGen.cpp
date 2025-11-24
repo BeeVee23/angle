@@ -4,17 +4,13 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include "compiler/translator/msl/IdGen.h"
 
 #include <cctype>
 #include <cstring>
 #include <limits>
 #include <unordered_map>
 #include <unordered_set>
-
-#include "compiler/translator/msl/IdGen.h"
 
 using namespace sh;
 

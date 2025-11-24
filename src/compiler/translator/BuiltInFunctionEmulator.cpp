@@ -4,12 +4,10 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "compiler/translator/BuiltInFunctionEmulator.h"
+
 #include "angle_gl.h"
+#include "common/unsafe_buffers.h"
 #include "compiler/translator/Symbol.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
 
@@ -158,7 +156,7 @@ void BuiltInFunctionEmulator::addFunctionMap(BuiltinQueryFunc queryFunc)
 // static
 void BuiltInFunctionEmulator::WriteEmulatedFunctionName(TInfoSinkBase &out, const char *name)
 {
-    ASSERT(name[strlen(name) - 1] != '(');
+    ASSERT(ANGLE_UNSAFE_TODO(name[strlen(name) - 1]) != '(');
     out << name << "_emu";
 }
 

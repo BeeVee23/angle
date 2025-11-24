@@ -4,9 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include "compiler/translator/msl/ProgramPrelude.h"
 
 #include <cctype>
 
@@ -14,7 +12,6 @@
 #include "compiler/translator/Name.h"
 #include "compiler/translator/Symbol.h"
 #include "compiler/translator/msl/AstHelpers.h"
-#include "compiler/translator/msl/ProgramPrelude.h"
 #include "compiler/translator/tree_util/IntermTraverse.h"
 #include "compiler/translator/util.h"
 

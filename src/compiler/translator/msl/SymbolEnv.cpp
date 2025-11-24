@@ -4,9 +4,7 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
+#include "compiler/translator/msl/SymbolEnv.h"
 
 #include <algorithm>
 #include <limits>
@@ -14,7 +12,6 @@
 #include "compiler/translator/ImmutableStringBuilder.h"
 #include "compiler/translator/IntermRebuild.h"
 #include "compiler/translator/msl/AstHelpers.h"
-#include "compiler/translator/msl/SymbolEnv.h"
 #include "compiler/translator/util.h"
 
 using namespace sh;
