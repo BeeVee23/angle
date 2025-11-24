@@ -2583,6 +2583,10 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
     ANGLE_VK_CHECK(context, mMemoryProperties.getMemoryTypeCount() > 0,
                    VK_ERROR_INITIALIZATION_FAILED);
 
+    std::ostringstream out;
+    mMemoryProperties.log(out);
+    WARN() << " mMemoryProperties:\n" << out.str().c_str();
+
     // The counters for the memory allocation tracker should be initialized.
     // Each memory allocation could be made in one of the available memory heaps. We initialize the
     // per-heap memory allocation trackers for MemoryAllocationType objects here, after
