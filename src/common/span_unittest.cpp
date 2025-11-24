@@ -6,17 +6,14 @@
 // span_unittests.cpp: Unit tests for the angle::Span class.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/span.h"
-
-#include <gtest/gtest.h>
 
 #include <array>
 #include <type_traits>
 #include <vector>
+
+#include "common/unsafe_buffers.h"
+#include "gtest/gtest.h"
 
 namespace angle
 {
@@ -37,22 +34,27 @@ TEST(SpanTest, Comparison)
                                                                  8, 9, 10, 11, 12, 13, 14, 15};
 
     // Don't use ASSERT_EQ at first because the == is more hidden
-    ASSERT_TRUE(Span<const unsigned int>() == Span(kSpanData, 0));
-    ASSERT_TRUE(Span(kSpanData + 3, 4) != Span(kSpanDataDup + 5, 4));
+    ASSERT_TRUE(Span<const unsigned int>() == ANGLE_UNSAFE_TODO(Span(kSpanData, 0)));
+    ASSERT_TRUE(ANGLE_UNSAFE_TODO(Span(kSpanData + 3, 4)) !=
+                ANGLE_UNSAFE_TODO(Span(kSpanDataDup + 5, 4)));
 
     // Check ASSERT_EQ and ASSERT_NE work correctly
-    ASSERT_EQ(Span(kSpanData, kSpanDataSize), Span(kSpanDataDup, kSpanDataSize));
-    ASSERT_NE(Span(kSpanData, kSpanDataSize - 1), Span(kSpanDataDup + 1, kSpanDataSize - 1));
-    ASSERT_NE(Span(kSpanData, kSpanDataSize), Span(kSpanDataDup, kSpanDataSize - 1));
-    ASSERT_NE(Span(kSpanData, kSpanDataSize - 1), Span(kSpanDataDup, kSpanDataSize));
-    ASSERT_NE(Span(kSpanData, 0), Span(kSpanDataDup, 1));
-    ASSERT_NE(Span(kSpanData, 1), Span(kSpanDataDup, 0));
+    ASSERT_EQ(ANGLE_UNSAFE_TODO(Span(kSpanData, kSpanDataSize)),
+              ANGLE_UNSAFE_TODO(Span(kSpanDataDup, kSpanDataSize)));
+    ASSERT_NE(ANGLE_UNSAFE_TODO(Span(kSpanData, kSpanDataSize - 1)),
+              ANGLE_UNSAFE_TODO(Span(kSpanDataDup + 1, kSpanDataSize - 1)));
+    ASSERT_NE(ANGLE_UNSAFE_TODO(Span(kSpanData, kSpanDataSize)),
+              ANGLE_UNSAFE_TODO(Span(kSpanDataDup, kSpanDataSize - 1)));
+    ASSERT_NE(ANGLE_UNSAFE_TODO(Span(kSpanData, kSpanDataSize - 1)),
+              ANGLE_UNSAFE_TODO(Span(kSpanDataDup, kSpanDataSize)));
+    ASSERT_NE(ANGLE_UNSAFE_TODO(Span(kSpanData, 0)), ANGLE_UNSAFE_TODO(Span(kSpanDataDup, 1)));
+    ASSERT_NE(ANGLE_UNSAFE_TODO(Span(kSpanData, 1)), ANGLE_UNSAFE_TODO(Span(kSpanDataDup, 0)));
 }
 
 // Test indexing
 TEST(SpanTest, Indexing)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
 
     for (size_t i = 0; i < kSpanDataSize; ++i)
     {
@@ -60,7 +62,7 @@ TEST(SpanTest, Indexing)
     }
 
     unsigned int storage[kSpanDataSize] = {};
-    angle::Span<unsigned int> writableSpan(storage, kSpanDataSize);
+    angle::Span<unsigned int> ANGLE_UNSAFE_TODO(writableSpan(storage, kSpanDataSize));
 
     for (size_t i = 0; i < kSpanDataSize; ++i)
     {
@@ -72,7 +74,7 @@ TEST(SpanTest, Indexing)
     }
     for (size_t i = 0; i < kSpanDataSize; ++i)
     {
-        ASSERT_EQ(storage[i], i);
+        ASSERT_EQ(ANGLE_UNSAFE_TODO(storage[i]), i);
     }
 }
 
@@ -89,7 +91,7 @@ TEST(SpanTest, Constructors)
 
     // Constexpr construct from pointer and size
     {
-        constexpr Span sp(kSpanData, kSpanDataSize);
+        constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
         static_assert(std::is_same_v<decltype(sp), const Span<const unsigned int, dynamic_extent>>);
         ASSERT_EQ(sp.data(), kSpanData);
         ASSERT_EQ(sp.size(), kSpanDataSize);
@@ -147,19 +149,19 @@ TEST(SpanTest, Constructors)
 // Test accessing the data directly
 TEST(SpanTest, DataAccess)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
     const unsigned int *data = sp.data();
 
     for (size_t i = 0; i < kSpanDataSize; ++i)
     {
-        ASSERT_EQ(data[i], i);
+        ASSERT_EQ(ANGLE_UNSAFE_TODO(data[i]), i);
     }
 }
 
 // Test front and back
 TEST(SpanTest, FrontAndBack)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
     ASSERT_TRUE(sp.front() == 0);
     ASSERT_EQ(sp.back(), kSpanDataSize - 1);
 }
@@ -167,7 +169,7 @@ TEST(SpanTest, FrontAndBack)
 // Test begin and end
 TEST(SpanTest, BeginAndEnd)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
 
     size_t currentIndex = 0;
     for (unsigned int value : sp)
@@ -180,7 +182,7 @@ TEST(SpanTest, BeginAndEnd)
 // Test reverse begin and end
 TEST(SpanTest, RbeginAndRend)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
 
     size_t currentIndex = 0;
     for (auto iter = sp.rbegin(); iter != sp.rend(); ++iter)
@@ -193,7 +195,7 @@ TEST(SpanTest, RbeginAndRend)
 // Test first and last
 TEST(SpanTest, FirstAndLast)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
     constexpr size_t kSplitSize = kSpanDataSize / 4;
     {
         constexpr Span first = sp.first(kSplitSize);
@@ -201,14 +203,15 @@ TEST(SpanTest, FirstAndLast)
 
         static_assert(
             std::is_same_v<decltype(first), const Span<const unsigned int, dynamic_extent>>);
-        ASSERT_EQ(first, Span(kSpanData, kSplitSize));
+        ASSERT_EQ(first, ANGLE_UNSAFE_TODO(Span(kSpanData, kSplitSize)));
         ASSERT_EQ(first.data(), kSpanData);
         ASSERT_EQ(first.size(), kSplitSize);
 
         static_assert(
             std::is_same_v<decltype(last), const Span<const unsigned int, dynamic_extent>>);
-        ASSERT_EQ(last, Span(kSpanData + kSpanDataSize - kSplitSize, kSplitSize));
-        ASSERT_EQ(last.data(), kSpanData + kSpanDataSize - kSplitSize);
+        ASSERT_EQ(last,
+                  ANGLE_UNSAFE_TODO(Span(kSpanData + kSpanDataSize - kSplitSize, kSplitSize)));
+        ASSERT_EQ(last.data(), ANGLE_UNSAFE_TODO(kSpanData + kSpanDataSize - kSplitSize));
         ASSERT_EQ(last.size(), kSplitSize);
     }
 
@@ -217,13 +220,14 @@ TEST(SpanTest, FirstAndLast)
         constexpr Span last  = sp.last<kSplitSize>();
 
         static_assert(std::is_same_v<decltype(first), const Span<const unsigned int, kSplitSize>>);
-        ASSERT_EQ(first, Span(kSpanData, kSplitSize));
+        ASSERT_EQ(first, ANGLE_UNSAFE_TODO(Span(kSpanData, kSplitSize)));
         ASSERT_EQ(first.data(), kSpanData);
         ASSERT_EQ(first.size(), kSplitSize);
 
         static_assert(std::is_same_v<decltype(last), const Span<const unsigned int, kSplitSize>>);
-        ASSERT_EQ(last, Span(kSpanData + kSpanDataSize - kSplitSize, kSplitSize));
-        ASSERT_EQ(last.data(), kSpanData + kSpanDataSize - kSplitSize);
+        ASSERT_EQ(last,
+                  ANGLE_UNSAFE_TODO(Span(kSpanData + kSpanDataSize - kSplitSize, kSplitSize)));
+        ASSERT_EQ(last.data(), ANGLE_UNSAFE_TODO(kSpanData + kSpanDataSize) - kSplitSize);
         ASSERT_EQ(last.size(), kSplitSize);
     }
 }
@@ -231,7 +235,7 @@ TEST(SpanTest, FirstAndLast)
 // Test subspan
 TEST(SpanTest, Subspan)
 {
-    constexpr Span sp(kSpanData, kSpanDataSize);
+    constexpr Span ANGLE_UNSAFE_TODO(sp(kSpanData, kSpanDataSize));
     constexpr size_t kSplitOffset = kSpanDataSize / 4;
     constexpr size_t kSplitSize   = kSpanDataSize / 2;
 
@@ -240,8 +244,9 @@ TEST(SpanTest, Subspan)
         constexpr Span subspan = sp.subspan(kSplitOffset);
         static_assert(
             std::is_same_v<decltype(subspan), const Span<const unsigned int, dynamic_extent>>);
-        ASSERT_EQ(subspan, Span(kSpanData + kSplitOffset, kSpanDataSize - kSplitOffset));
-        ASSERT_EQ(subspan.data(), kSpanData + kSplitOffset);
+        ASSERT_EQ(subspan,
+                  ANGLE_UNSAFE_TODO(Span(kSpanData + kSplitOffset, kSpanDataSize - kSplitOffset)));
+        ASSERT_EQ(subspan.data(), ANGLE_UNSAFE_TODO(kSpanData + kSplitOffset));
         ASSERT_EQ(subspan.size(), kSpanDataSize - kSplitOffset);
     }
 
@@ -250,8 +255,8 @@ TEST(SpanTest, Subspan)
         constexpr Span subspan = sp.subspan(kSplitOffset, kSplitSize);
         static_assert(
             std::is_same_v<decltype(subspan), const Span<const unsigned int, dynamic_extent>>);
-        ASSERT_EQ(subspan, Span(kSpanData + kSplitOffset, kSplitSize));
-        ASSERT_EQ(subspan.data(), kSpanData + kSplitOffset);
+        ASSERT_EQ(subspan, ANGLE_UNSAFE_TODO(Span(kSpanData + kSplitOffset, kSplitSize)));
+        ASSERT_EQ(subspan.data(), ANGLE_UNSAFE_TODO(kSpanData + kSplitOffset));
         ASSERT_EQ(subspan.size(), kSplitSize);
     }
 
@@ -260,8 +265,9 @@ TEST(SpanTest, Subspan)
         constexpr Span subspan = sp.subspan<kSplitOffset>();
         static_assert(
             std::is_same_v<decltype(subspan), const Span<const unsigned int, dynamic_extent>>);
-        ASSERT_EQ(subspan, Span(kSpanData + kSplitOffset, kSpanDataSize - kSplitOffset));
-        ASSERT_EQ(subspan.data(), kSpanData + kSplitOffset);
+        ASSERT_EQ(subspan,
+                  ANGLE_UNSAFE_TODO(Span(kSpanData + kSplitOffset, kSpanDataSize - kSplitOffset)));
+        ASSERT_EQ(subspan.data(), ANGLE_UNSAFE_TODO(kSpanData + kSplitOffset));
         ASSERT_EQ(subspan.size(), kSpanDataSize - kSplitOffset);
     }
 
@@ -270,8 +276,8 @@ TEST(SpanTest, Subspan)
         constexpr Span subspan = sp.subspan<kSplitOffset, kSplitSize>();
         static_assert(
             std::is_same_v<decltype(subspan), const Span<const unsigned int, dynamic_extent>>);
-        ASSERT_EQ(subspan, Span(kSpanData + kSplitOffset, kSplitSize));
-        ASSERT_EQ(subspan.data(), kSpanData + kSplitOffset);
+        ASSERT_EQ(subspan, ANGLE_UNSAFE_TODO(Span(kSpanData + kSplitOffset, kSplitSize)));
+        ASSERT_EQ(subspan.data(), ANGLE_UNSAFE_TODO(kSpanData + kSplitOffset));
         ASSERT_EQ(subspan.size(), kSplitSize);
     }
 }
@@ -282,8 +288,8 @@ TEST(SpanTest, ConstConversions)
     const unsigned int kStorage[kSpanDataSize] = {0, 1, 2,  3,  4,  5,  6,  7,
                                                   8, 9, 10, 11, 12, 13, 14, 15};
     unsigned int storage[kSpanDataSize] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
-    angle::Span readable_span(kStorage, kSpanDataSize);
-    angle::Span writable_span(storage, kSpanDataSize);
+    angle::Span ANGLE_UNSAFE_TODO(readable_span(kStorage, kSpanDataSize));
+    angle::Span ANGLE_UNSAFE_TODO(writable_span(storage, kSpanDataSize));
 
     static_assert(
         std::is_same_v<decltype(readable_span), Span<const unsigned int, dynamic_extent>>);
