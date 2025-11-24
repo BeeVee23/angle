@@ -606,6 +606,10 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
 
     if (tileMemReqs.size > 0)
     {
+        WARN() << "image:" << image->getHandle() << " tileMemReqs.size = " << tileMemReqs.size
+               << " memoryTypeBits=0x" << std::hex
+               << memoryRequirements2.memoryRequirements.memoryTypeBits;
+
         memoryRequirements2.memoryRequirements.size = tileMemReqs.size;
         VK_RESULT_TRY(AllocateAndBindImageMemory(
             context, memoryAllocationType, requestedMemoryPropertyFlags, memoryPropertyFlagsOut,
