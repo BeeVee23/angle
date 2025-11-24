@@ -3278,6 +3278,9 @@ class ImageHelper final : public Resource, public angle::Subject
                           uint32_t *layerStart,
                           uint32_t *layerEnd);
 
+    // For assertion only
+    bool assertEmulatedChannelHasValidData() const;
+
     // Vulkan objects.
     Image mImage;
     DeviceMemory mDeviceMemory;
