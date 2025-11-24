@@ -550,6 +550,7 @@ angle::Result FramebufferVk::invalidateSub(const gl::Context *context,
     // but if the framebuffer's attachments are used after this call not through the framebuffer,
     // those clears wouldn't get flushed otherwise (for example as the destination of
     // glCopyTex[Sub]Image, shader storage image, etc).
+
     restageDeferredClears(contextVk);
 
     if (contextVk->hasActiveRenderPass() &&
@@ -2237,14 +2238,18 @@ angle::Result FramebufferVk::invalidateImpl(ContextVk *contextVk,
     // Shouldn't try to issue deferred clears if invalidating sub framebuffer.
     ASSERT(mDeferredClears.empty() || !isSubInvalidate);
 
-    // Remove deferred clears for the invalidated attachments.
-    if (invalidateDepthBuffer)
+    // Don't remove the staged clears on platforms that require them to be performed
+    if (!contextVk->getFeatures().performDeferredDepthStencilClearBeforeInvalidate.enabled)
     {
-        mDeferredClears.reset(vk::kUnpackedDepthIndex);
-    }
-    if (invalidateStencilBuffer)
-    {
-        mDeferredClears.reset(vk::kUnpackedStencilIndex);
+        // Remove deferred clears for the invalidated attachments.
+        if (invalidateDepthBuffer)
+        {
+            mDeferredClears.reset(vk::kUnpackedDepthIndex);
+        }
+        if (invalidateStencilBuffer)
+        {
+            mDeferredClears.reset(vk::kUnpackedStencilIndex);
+        }
     }
 
     // Limit invalidateColorBuffers to enabled draw buffers

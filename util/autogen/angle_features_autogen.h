@@ -247,6 +247,7 @@ enum class Feature
     PackOverlappingRowsSeparatelyPackBuffer,
     PadBuffersToMaxVertexAttribStride,
     PassHighpToPackUnormSnormBuiltins,
+    PerformDeferredDepthStencilClearBeforeInvalidate,
     PermanentlySwitchToFramebufferFetchMode,
     PersistentlyMappedBuffers,
     PreAddTexelFetchOffsets,
