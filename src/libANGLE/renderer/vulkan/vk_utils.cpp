@@ -674,6 +674,11 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
 
     if (tileMemReqs.size > 0)
     {
+        WARN() << "image:" << image->getHandle() << " tileMemReqs.size = " << tileMemReqs.size
+               << " requestedMemoryPropertyFlags=0x" << std::hex << requestedMemoryPropertyFlags
+               << " memoryRequirements2.memoryRequirements.memoryTypeBits=0x"
+               << memoryRequirements2.memoryRequirements.memoryTypeBits;
+
         requestedMemoryPropertyFlags |= VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT;
 
         uint32_t tileMemoryTypeIndex = renderer->getTileMemoyTypeIndex();
@@ -709,6 +714,8 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
                 ASSERT((*memoryPropertyFlagsOut & requestedMemoryPropertyFlags) ==
                        requestedMemoryPropertyFlags);
 
+                WARN() << " memoryTypeIndexOut=" << tileMemoryTypeIndex
+                       << " memoryPropertyFlagsOut=0x" << std::hex << *memoryPropertyFlagsOut;
                 return VK_SUCCESS;
             }
             else
@@ -1168,6 +1175,9 @@ PFN_vkBindImageMemory2KHR vkBindImageMemory2KHR   = nullptr;
 // VK_KHR_maintenance5
 PFN_vkCmdBindIndexBuffer2KHR vkCmdBindIndexBuffer2KHR = nullptr;
 
+// VK_QCOM_tile_memory_heap
+PFN_vkCmdBindTileMemoryQCOM vkCmdBindTileMemoryQCOM = nullptr;
+
 // VK_KHR_external_fence_capabilities
 PFN_vkGetPhysicalDeviceExternalFencePropertiesKHR vkGetPhysicalDeviceExternalFencePropertiesKHR =
     nullptr;
@@ -1406,6 +1416,12 @@ void InitFragmentShadingRateKHRDeviceFunction(VkDevice device)
 void InitMaintenance5Functions(VkDevice device)
 {
     GET_DEVICE_FUNC(vkCmdBindIndexBuffer2KHR);
+}
+
+// VK_QCOM_tile_memory_heap
+void InitTileMemoryHeapFunctions(VkDevice device)
+{
+    GET_DEVICE_FUNC(vkCmdBindTileMemoryQCOM);
 }
 
 // VK_GOOGLE_display_timing
