@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0715f077_216eb972",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-24T14:36:27Z",
+      "side": 1,
+      "message": "It depends on the GPU hardware design for each product. It was expected to be enabled for Mali G720 and after. However, I found it hard to tell which GPU product is on ANGLE side. The information is included in VkPhysicalDeviceProperties.deviceID which is an implement-dependent value and can be changed. We are discussing internally to find a way.",
+      "parentUuid": "ed836bcf_7ffc830b",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef90ccb_8725d975",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
