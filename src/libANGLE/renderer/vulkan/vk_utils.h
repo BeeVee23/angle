@@ -1732,6 +1732,8 @@ enum class RenderPassClosureReason
 
     // In case of reaching the render pass limit in the command buffer, it should be submitted.
     RenderPassCountLimitReached,
+    // VK_QCOM_tile_memory_heap
+    TileMemorySimulatedClear,
 
     InvalidEnum,
     EnumCount = InvalidEnum,
