@@ -674,6 +674,11 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
 
     if (tileMemReqs.size > 0)
     {
+        WARN() << "image:" << image->getHandle() << " tileMemReqs.size = " << tileMemReqs.size
+               << " requestedMemoryPropertyFlags=0x" << std::hex << requestedMemoryPropertyFlags
+               << " memoryRequirements2.memoryRequirements.memoryTypeBits=0x"
+               << memoryRequirements2.memoryRequirements.memoryTypeBits;
+
         requestedMemoryPropertyFlags |= VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT;
 
         uint32_t tileMemoryTypeIndex = renderer->getTileMemoyTypeIndex();
@@ -709,6 +714,8 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
                 ASSERT((*memoryPropertyFlagsOut & requestedMemoryPropertyFlags) ==
                        requestedMemoryPropertyFlags);
 
+                WARN() << " memoryTypeIndexOut=" << tileMemoryTypeIndex
+                       << " memoryPropertyFlagsOut=0x" << std::hex << *memoryPropertyFlagsOut;
                 return VK_SUCCESS;
             }
             else
