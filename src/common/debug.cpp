@@ -4,10 +4,6 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 // debug.cpp: Debugging utilities.
 
 #include "common/debug.h"
@@ -39,6 +35,7 @@
 #include "common/angleutils.h"
 #include "common/entry_points_enum_autogen.h"
 #include "common/system_utils.h"
+#include "common/unsafe_buffers.h"
 
 namespace gl
 {
@@ -181,8 +178,9 @@ LogMessage::LogMessage(const char *file, const char *function, int line, LogSeve
     // INFO() and EVENT() do not require additional function(line) info.
     if (mSeverity > LOG_INFO)
     {
-        const char *slash = std::max(strrchr(mFile, '/'), strrchr(mFile, '\\'));
-        mStream << (slash ? (slash + 1) : mFile) << ":" << mLine << " (" << mFunction << "): ";
+        const char *slash = ANGLE_UNSAFE_TODO(std::max(strrchr(mFile, '/'), strrchr(mFile, '\\')));
+        mStream << (slash ? ANGLE_UNSAFE_TODO(slash + 1) : mFile) << ":" << mLine << " ("
+                << mFunction << "): ";
     }
 }
 
@@ -297,8 +295,8 @@ void Trace(LogSeverity severity, const char *message)
                          LogSeverityName(severity), str.c_str());
 #else
         // Note: we use fprintf because <iostream> includes static initializers.
-        fprintf((severity >= LOG_WARN) ? stderr : stdout, "%s: %s\n", LogSeverityName(severity),
-                str.c_str());
+        ANGLE_UNSAFE_TODO(fprintf((severity >= LOG_WARN) ? stderr : stdout, "%s: %s\n",
+                                  LogSeverityName(severity), str.c_str()));
 #endif
     }
 

@@ -14,10 +14,6 @@
 #ifndef COMMON_MATRIX_UTILS_H_
 #define COMMON_MATRIX_UTILS_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include <array>
 #include <vector>
 
@@ -107,7 +103,7 @@ class Matrix
         ASSERT(rows() >= 1 && rows() <= 4);
         ASSERT(columns() >= 1 && columns() <= 4);
         for (size_t i = 0; i < size * size; i++)
-            mElements.push_back(elements[i]);
+            mElements.push_back(ANGLE_UNSAFE_TODO(elements[i]));
     }
 
     const T &operator()(const unsigned int rowIndex, const unsigned int columnIndex) const
@@ -492,7 +488,7 @@ class Mat4
         Mat4 result = coft;
         for (int i = 0; i < 16; i++)
         {
-            result.data()[i] /= det;
+            ANGLE_UNSAFE_TODO(result.data()[i]) /= det;
         }
 
         return result;
