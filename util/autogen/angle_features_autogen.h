@@ -305,6 +305,7 @@ enum class Feature
     SlowDownMonolithicPipelineCreationForTesting,
     SrgbBlendingBroken,
     SupportFragmentShadingRateExtExtensions,
+    SupportRelaxedBlockLayout,
     Supports16BitInputOutput,
     Supports16BitPushConstant,
     Supports16BitStorageBuffer,
