@@ -473,6 +473,8 @@ struct ShCompileOptions
     // Whether the ANGLE IR should be used.  Ineffective if ANGLE is built without IR support.
     uint64_t useIR : 1;
 
+    uint64_t packDefaultUniforms : 1;
+
     ShCompileOptionsMetal metal;
     ShPixelLocalStorageOptions pls;
 };
