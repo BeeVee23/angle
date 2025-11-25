@@ -5668,6 +5668,7 @@ angle::Result SpvTransformSpirvCode(const SpvTransformOptions &options,
         ASSERT(spirv::Validate(*spirvBlobOut));
     }
 
+    // spirv::Print(*spirvBlobOut);
     return angle::Result::Continue;
 }
 }  // namespace rx

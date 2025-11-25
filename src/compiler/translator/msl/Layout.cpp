@@ -217,6 +217,7 @@ bool sh::CanBePacked(TLayoutBlockStorage storage)
             return true;
         case TLayoutBlockStorage::EbsStd140:
         case TLayoutBlockStorage::EbsStd430:
+        case TLayoutBlockStorage::EbsPackedSPIRV:
             return false;
         case TLayoutBlockStorage::EbsUnspecified:
             UNREACHABLE();
@@ -370,6 +371,7 @@ Layout sh::GlslLayoutOf(const TType &type,
         case TLayoutBlockStorage::EbsShared:
             return CommonGlslLayoutOf(type, storage, matrixPacking, maskArray, 16);
         case TLayoutBlockStorage::EbsStd140:
+        case TLayoutBlockStorage::EbsPackedSPIRV:
             return CommonGlslLayoutOf(type, storage, matrixPacking, maskArray, 16);
         case TLayoutBlockStorage::EbsStd430:
             return CommonGlslLayoutOf(type, storage, matrixPacking, maskArray, 1);
