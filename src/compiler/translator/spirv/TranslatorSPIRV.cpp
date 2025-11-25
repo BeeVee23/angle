@@ -717,7 +717,8 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
     {
         const TVariable *uniformBlock;
         if (!GatherDefaultUniforms(this, root, &getSymbolTable(), packedShaderType,
-                                   kDefaultUniformsBlockName, ImmutableString(""), &uniformBlock))
+                                   kDefaultUniformsBlockName, ImmutableString(""), &uniformBlock,
+                                   EbsStd140))
         {
             return false;
         }

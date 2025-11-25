@@ -9,6 +9,7 @@
 #include "GLSLANG/ShaderVars.h"
 #include "angle_gl.h"
 #include "common/debug.h"
+#include "compiler/translator/BaseTypes.h"
 #include "compiler/translator/Compiler.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/SymbolUniqueId.h"
@@ -121,7 +122,8 @@ bool GatherDefaultUniforms(TCompiler *compiler,
                            gl::ShaderType shaderType,
                            const ImmutableString &uniformBlockType,
                            const ImmutableString &uniformBlockVarName,
-                           const TVariable **outUniformBlock)
+                           const TVariable **outUniformBlock,
+                           const TLayoutBlockStorage &blockStorageLayout)
 {
     // First, collect all default uniforms and declare a uniform block.
     TFieldList *uniformList = new TFieldList;
@@ -166,7 +168,7 @@ bool GatherDefaultUniforms(TCompiler *compiler,
     else
     {
         TLayoutQualifier layoutQualifier = TLayoutQualifier::Create();
-        layoutQualifier.blockStorage     = EbsStd140;
+        layoutQualifier.blockStorage     = blockStorageLayout;
         TInterfaceBlock *interfaceBlock =
             DeclareInterfaceBlock(symbolTable, uniformList, layoutQualifier, uniformBlockType);
         // Set the mIsDefaultUniformBlock bit because the interfaceBlock represents default uniform
