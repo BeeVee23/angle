@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3eebf5_16352baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-11-25T20:48:30Z",
+      "side": 1,
+      "message": "Ok, will abandon this approach.",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946e38d9_807033f0",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-11-25T19:00:43Z",
       "side": 1,
       "message": "Similar question here, what would these TODO\u0027s turn into",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2700ac0_0d9aa683",
+        "filename": "src/common/FastVector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-11-25T20:48:30Z",
+      "side": 1,
+      "message": "Would need a bounds_check here with an UNSAFE_BUFFERS + safety comment.",
+      "parentUuid": "946e38d9_807033f0",
       "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b759f73d_efc4d83a",
+        "filename": "src/common/angleutils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-11-25T20:48:30Z",
+      "side": 1,
+      "message": "if fmt contains a %n, we can have a security issue here.",
+      "parentUuid": "f3e26c4a_893b2221",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "411b622a_84bf00c1",
@@ -65,6 +118,24 @@
       "writtenOn": "2025-11-25T19:00:43Z",
       "side": 1,
       "message": "This function is unused, you can remove it",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ca277f_139c3d8a",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-11-25T20:48:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "411b622a_84bf00c1",
       "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8206110b_50a25688",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-11-25T20:48:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b1b1d5c_dced074c",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ec2f3b_aa34f9df",
@@ -99,6 +188,24 @@
       "writtenOn": "2025-11-25T19:00:43Z",
       "side": 1,
       "message": "This file looks like a candidate for spannification without having to go through the intermediate step of marking every line as unsafe. There is no risk of anyone adding unsafe calls here.",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8e0f59_69261b20",
+        "filename": "src/common/base/anglebase/sha1.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-11-25T20:48:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b1ec2f3b_aa34f9df",
       "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
