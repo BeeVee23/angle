@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111c9cdf_bbae38af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-11-25T19:37:16Z",
+      "side": 1,
+      "message": "Failed ASAN tests in the **Patchset 1**",
+      "revId": "5af07575e1df41bac44fa74900dee7ca8331da9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
