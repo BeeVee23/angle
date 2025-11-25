@@ -485,6 +485,7 @@ class ConvertStructState : angle::NonCopyable
                     break;
                 case TLayoutBlockStorage::EbsStd140:
                 case TLayoutBlockStorage::EbsStd430:
+                case TLayoutBlockStorage::EbsPackedSPIRV:
                 case TLayoutBlockStorage::EbsUnspecified:
                     break;
             }

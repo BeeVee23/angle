@@ -2761,8 +2761,8 @@ bool TranslatorWGSL::preTranslateTreeModifications(TIntermBlock *root,
     gl::ShaderType packedShaderType = gl::FromGLenum<gl::ShaderType>(getShaderType());
     if (!GatherDefaultUniforms(this, root, &getSymbolTable(), packedShaderType,
                                ImmutableString(kDefaultUniformBlockVarType),
-                               ImmutableString(kDefaultUniformBlockVarName),
-                               defaultUniformBlockOut))
+                               ImmutableString(kDefaultUniformBlockVarName), defaultUniformBlockOut,
+                               EbsStd140))
     {
         return false;
     }

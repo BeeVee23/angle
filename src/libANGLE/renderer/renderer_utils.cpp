@@ -1246,6 +1246,7 @@ ANGLE_INLINE void UpdateBufferWithLayout(GLsizei count,
 {
     const int elementSize = sizeof(T) * componentCount;
     uint8_t *dst = uniformData->data() + layoutInfo.offset;
+    // WARN() << "layoutInfo.offset: " << layoutInfo.offset;
     if (ANGLE_LIKELY(layoutInfo.arrayStride == 0) ||
         ANGLE_LIKELY(layoutInfo.arrayStride == elementSize))
     {
