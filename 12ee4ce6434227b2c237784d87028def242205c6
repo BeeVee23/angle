@@ -34,6 +34,24 @@
       "parentUuid": "2e8757c7_a3932d1f",
       "revId": "12ee4ce6434227b2c237784d87028def242205c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe884b0_96d8fab0",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-11-25T19:46:37Z",
+      "side": 1,
+      "message": "How is reset keeping a deferred clear?\n\nIn other code, we reset after consuming the value:\n```\n    if (isDepth)\n    {\n        clearValue.depth \u003d mDeferredClears.getDepthValue();\n        mDeferredClears.reset(vk::kUnpackedDepthIndex);\n    }\n```",
+      "parentUuid": "2e8757c7_a3932d1f",
+      "revId": "12ee4ce6434227b2c237784d87028def242205c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
