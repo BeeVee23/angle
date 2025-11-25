@@ -1517,7 +1517,9 @@ angle::Result GetAndDecompressPipelineCacheVk(vk::ErrorContext *context,
 
     // Allocate enough memory.
     angle::MemoryBuffer compressedData;
-    ANGLE_VK_CHECK(context, compressedData.resize(chunkSize * numChunks),
+    angle::CheckedNumeric<size_t> safe_size = chunkSize;
+    safe_size *= numChunks;
+    ANGLE_VK_CHECK(context, compressedData.resize(safe_size.ValueOrDie()),
                    VK_ERROR_INITIALIZATION_FAILED);
 
     // To combine the parts of the pipelineCache data.
