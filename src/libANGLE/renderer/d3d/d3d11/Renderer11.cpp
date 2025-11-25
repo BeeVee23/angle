@@ -18,6 +18,7 @@
 #include "anglebase/no_destructor.h"
 #include "common/SimpleMutex.h"
 #include "common/debug.h"
+#include "common/mathutil.h"
 #include "common/tls.h"
 #include "common/utilities.h"
 #include "libANGLE/Buffer.h"
@@ -301,9 +302,12 @@ void GetTriFanIndices(const void *indices,
     }
 
     // For non-primitive-restart draws, the index count is static.
-    GLuint numTris = count - 2;
-    bufferOut->resize(numTris * 3);
+    angle::CheckedNumeric<size_t> safe_size = count;
+    safe_size -= 2;
+    safe_size *= 3;
+    bufferOut->resize(safe_size.ValueOrDie());
 
+    GLuint numTris = count - 2;
     switch (indexType)
     {
         // Non-indexed draw
