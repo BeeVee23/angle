@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fd2aae_d7e04b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-25T23:18:09Z",
+      "side": 1,
+      "message": "PTAL - this is causing quite a bit of perf regression in a broad range of workloads in our testing, need to revert it asap",
+      "revId": "ca1216bfd4fd15b585137743fb33ef8c43252ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
