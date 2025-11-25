@@ -17,8 +17,8 @@
 
 #include "anglebase/no_destructor.h"
 #include "common/SimpleMutex.h"
-#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
+#include "common/mathutil.h"
 #include "common/tls.h"
 #include "common/utilities.h"
 #include "libANGLE/Buffer.h"

@@ -21,7 +21,6 @@
 
 #include "common/aligned_memory.h"
 #include "common/angle_version_info.h"
-#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/frame_capture_utils.h"
 #include "common/gl_enum_utils.h"
 #include "common/mathutil.h"

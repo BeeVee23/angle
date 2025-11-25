@@ -13,7 +13,7 @@
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
 
 #include "common/aligned_memory.h"
-#include "common/base/anglebase/numerics/safe_math.h"
+#include "common/mathutil.h"
 #include "common/utilities.h"
 #include "common/vulkan/vk_headers.h"
 #include "image_util/loadimage.h"

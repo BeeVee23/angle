@@ -18,7 +18,6 @@
 
 #include "common/Color.h"
 #include "common/MemoryBuffer.h"
-#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
 #include "common/mathutil.h"
 #include "image_util/imageformats.h"

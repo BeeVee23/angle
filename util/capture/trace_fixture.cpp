@@ -13,11 +13,10 @@
 
 #include "trace_fixture.h"
 
+#include "angle_trace_gl.h"
+
 #include <filesystem>
 #include <string>
-
-#include "angle_trace_gl.h"
-#include "common/base/anglebase/numerics/safe_math.h"
 
 namespace
 {
@@ -687,11 +686,7 @@ GLuint CreateEGLImageResource(GLsizei width, GLsizei height)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     std::vector<GLubyte> pixels;
-
-    angle::CheckedNumeric<size_t> safe_size = width;
-    safe_size *= height;
-    safe_size *= 3;
-    pixels.reserve(safe_size.ValueOrDie());
+    pixels.reserve(width * height * 3);
     for (int i = 0; i < width * height; i++)
     {
         pixels.push_back(61);

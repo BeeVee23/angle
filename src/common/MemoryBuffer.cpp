@@ -14,8 +14,8 @@
 #include <cstdlib>
 #include <cstring>
 
-#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
+#include "common/mathutil.h"
 
 namespace angle
 {
