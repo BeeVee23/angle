@@ -16,6 +16,24 @@
       "message": "glFlush and glFinish should also capture the persistent buffers, as well as [e]glClientWaitSync at least.\n\nIn general though, are we able to always use a hook to know when to capture persistent-mapped buffers? Like, what if the app does this?\n\n* draw\n* insert sync with native fd\n* change persistently mapped buffer\n* wait on fd outside GL\n* draw again\n\nThen we don\u0027t notice the changes to the mapped buffer. We could recapture the buffers on every draw, dispatch, copy etc, but that gets expensive. Whatever happened to the idea of using userfaultfd to monitor changes to the buffers and recapture them (on draw, dispatch, copy etc)?",
       "revId": "db007812f529acdb9dc114e5848b3aa4b157a68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8755fb60_da53b26b",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-11-25T02:48:56Z",
+      "side": 1,
+      "message": "We were trying to avoid the complexity of the coherent persistent buffer solution, but you might be right that we have no choice.  The spec isn\u0027t clear on when data changes become visible in absence of coherent.  `glUnmapBuffer` or (if `MAP_FLUSH_EXPLICIT_BIT` is set, which it isn\u0027t in this case) `glFlushMappedBufferRange`.  Neither of the modes are covered in the GLES 3.2 spec, just in [EXT_buffer_storage](https://registry.khronos.org/OpenGL/extensions/EXT/EXT_buffer_storage.txt).",
+      "parentUuid": "8d9f4807_2a08522b",
+      "revId": "db007812f529acdb9dc114e5848b3aa4b157a68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
