@@ -1743,35 +1743,39 @@ angle::Result TextureMtl::generateMipmapCPU(const gl::Context *context)
             uint32_t dstHeight = mViewFromBaseToMaxLevel->height(glLevel);
             uint32_t dstDepth  = mViewFromBaseToMaxLevel->depth(glLevel);
 
-            size_t dstRowPitch   = angleFormat.pixelBytes * dstWidth;
-            size_t dstDepthPitch = dstRowPitch * dstHeight;
-            size_t dstDataSize   = dstDepthPitch * dstDepth;
+            angle::CheckedNumeric<size_t> dstRowPitch = angleFormat.pixelBytes;
+            dstRowPitch *= dstWidth;
+            angle::CheckedNumeric<size_t> dstDepthPitch = dstRowPitch;
+            dstDepthPitch *= dstHeight;
+            angle::CheckedNumeric<size_t> dstDataSize = dstDepthPitch;
+            dstDataSize *= dstDepth;
+
             if (!dstLevelData)
             {
                 // Allocate once and reuse the buffer
-                dstLevelData.reset(new (std::nothrow) uint8_t[dstDataSize]);
+                dstLevelData.reset(new (std::nothrow) uint8_t[dstDataSize.ValueOrDie()]);
                 ANGLE_CHECK_GL_ALLOC(contextMtl, dstLevelData);
             }
 
             // Generate mip level
             angleFormat.mipGenerationFunction(prevLevelWidth, prevLevelHeight, prevLevelDepth,
                                               prevLevelData.get(), prevLevelRowPitch,
-                                              prevLevelDepthPitch, dstLevelData.get(), dstRowPitch,
-                                              dstDepthPitch);
+                                              prevLevelDepthPitch, dstLevelData.get(),
+                                              dstRowPitch.ValueOrDie(), dstDepthPitch.ValueOrDie());
 
             mtl::MipmapNativeLevel nativeLevel = mViewFromBaseToMaxLevel->getNativeLevel(glLevel);
 
             // Upload to texture
-            ANGLE_TRY(UploadTextureContents(context, angleFormat,
-                                            MTLRegionMake3D(0, 0, 0, dstWidth, dstHeight, dstDepth),
-                                            nativeLevel, slice, dstLevelData.get(), dstRowPitch,
-                                            dstDepthPitch, false, *mViewFromBaseToMaxLevel));
+            ANGLE_TRY(UploadTextureContents(
+                context, angleFormat, MTLRegionMake3D(0, 0, 0, dstWidth, dstHeight, dstDepth),
+                nativeLevel, slice, dstLevelData.get(), dstRowPitch.ValueOrDie(),
+                dstDepthPitch.ValueOrDie(), false, *mViewFromBaseToMaxLevel));
 
             prevLevelWidth      = dstWidth;
             prevLevelHeight     = dstHeight;
             prevLevelDepth      = dstDepth;
-            prevLevelRowPitch   = dstRowPitch;
-            prevLevelDepthPitch = dstDepthPitch;
+            prevLevelRowPitch   = dstRowPitch.ValueOrDie();
+            prevLevelDepthPitch = dstDepthPitch.ValueOrDie();
             std::swap(prevLevelData, dstLevelData);
         }  // for mip level
 
@@ -2465,22 +2469,24 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
                 ASSERT(loadFunctionInfo.loadFunction);
 
                 // Need to create a buffer to hold entire decompressed image.
-                const size_t dstDepthPitch = dstRowPitch * mtlArea.size.height;
                 angle::MemoryBuffer decompressBuf;
-                ANGLE_CHECK_GL_ALLOC(contextMtl,
-                                     decompressBuf.resize(dstDepthPitch * mtlArea.size.depth));
+                angle::CheckedNumeric<size_t> dstDepthPitch = dstRowPitch;
+                dstDepthPitch *= mtlArea.size.height;
+                ANGLE_CHECK_GL_ALLOC(
+                    contextMtl,
+                    decompressBuf.resize((dstDepthPitch * mtlArea.size.depth).ValueOrDie()));
 
                 // Decompress
-                loadFunctionInfo.loadFunction(contextMtl->getImageLoadContext(), mtlArea.size.width,
-                                              mtlArea.size.height, mtlArea.size.depth, pixels,
-                                              pixelsRowPitch, pixelsDepthPitch,
-                                              decompressBuf.data(), dstRowPitch, dstDepthPitch);
+                loadFunctionInfo.loadFunction(
+                    contextMtl->getImageLoadContext(), mtlArea.size.width, mtlArea.size.height,
+                    mtlArea.size.depth, pixels, pixelsRowPitch, pixelsDepthPitch,
+                    decompressBuf.data(), dstRowPitch, dstDepthPitch.ValueOrDie());
 
                 // Upload to texture
-                ANGLE_TRY(UploadTextureContents(context, dstFormat, mtlArea,
-                                                mtl::kZeroNativeMipLevel, slice,
-                                                decompressBuf.data(), dstRowPitch, dstDepthPitch,
-                                                kAvoidStagingBuffers, imageDef.image));
+                ANGLE_TRY(UploadTextureContents(
+                    context, dstFormat, mtlArea, mtl::kZeroNativeMipLevel, slice,
+                    decompressBuf.data(), dstRowPitch, dstDepthPitch.ValueOrDie(),
+                    kAvoidStagingBuffers, imageDef.image));
             }
             else
             {
@@ -2489,10 +2495,11 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
                        static_cast<unsigned int>(imageDef.image->sizeAt0().width));
                 ASSERT(mtlArea.size.height ==
                        static_cast<unsigned int>(imageDef.image->sizeAt0().height));
-                const size_t dstDepthPitch = dstRowPitch * mtlArea.size.height;
+                angle::CheckedNumeric<size_t> dstDepthPitch = dstRowPitch;
+                dstDepthPitch *= mtlArea.size.height;
                 ANGLE_TRY(UploadTextureContents(
                     context, dstFormat, mtlArea, mtl::kZeroNativeMipLevel, slice, pixels,
-                    dstRowPitch, dstDepthPitch, kAvoidStagingBuffers, imageDef.image));
+                    dstRowPitch, dstDepthPitch.ValueOrDie(), kAvoidStagingBuffers, imageDef.image));
             }
         }  // if (imageFormat.intendedAngleFormat().isBlock)
         else
