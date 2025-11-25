@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ea1636_9dcb36de",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 9668,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:45:06Z",
+      "side": 0,
+      "message": "Eek",
+      "revId": "306e58a9fb0b1d8500165d6bde1796061ab97ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
