@@ -308,6 +308,7 @@ constexpr PackedEnumMap<Feature, const char *> kFeatureNames = {{
     {Feature::SlowDownMonolithicPipelineCreationForTesting, "slowDownMonolithicPipelineCreationForTesting"},
     {Feature::SrgbBlendingBroken, "srgbBlendingBroken"},
     {Feature::SupportFragmentShadingRateExtExtensions, "supportFragmentShadingRateExtExtensions"},
+    {Feature::SupportRelaxedBlockLayout, "supportRelaxedBlockLayout"},
     {Feature::Supports16BitInputOutput, "supports16BitInputOutput"},
     {Feature::Supports16BitPushConstant, "supports16BitPushConstant"},
     {Feature::Supports16BitStorageBuffer, "supports16BitStorageBuffer"},
