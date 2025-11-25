@@ -4004,6 +4004,12 @@ void Renderer::enableDeviceExtensionsPromotedTo11(const vk::ExtensionNameList &d
         vk::AddToPNextChain(&mEnabledFeatures, &m16BitStorageFeatures);
     }
 
+    if (mFeatures.supportRelaxedBlockLayout.enabled)
+    {
+        WARN() << "VK_KHR_relaxed_block_layout extension is supported and will be enabled";
+        mEnabledDeviceExtensions.push_back(VK_KHR_RELAXED_BLOCK_LAYOUT_EXTENSION_NAME);
+    }
+
     vk::AddToPNextChain(&mEnabledFeatures, &mVariablePointersFeatures);
 }
 
@@ -4092,6 +4098,8 @@ void Renderer::enableDeviceExtensionsPromotedTo12(const vk::ExtensionNameList &d
     }
     if (mFeatures.supportsUniformBufferStandardLayout.enabled)
     {
+        WARN()
+            << "VK_KHR_uniform_buffer_standard_layout extension is supported and will be enabled";
         mEnabledDeviceExtensions.push_back(VK_KHR_UNIFORM_BUFFER_STANDARD_LAYOUT_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mUniformBufferStandardLayoutFeatures);
     }
@@ -6690,6 +6698,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_QCOM_tile_memory_heap is available
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
                             /*mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE*/ false);
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportRelaxedBlockLayout,
+        ExtensionFound(VK_KHR_RELAXED_BLOCK_LAYOUT_EXTENSION_NAME, deviceExtensionNames));
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
