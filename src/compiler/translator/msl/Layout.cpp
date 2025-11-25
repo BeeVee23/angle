@@ -217,6 +217,7 @@ bool sh::CanBePacked(TLayoutBlockStorage storage)
             return true;
         case TLayoutBlockStorage::EbsStd140:
         case TLayoutBlockStorage::EbsStd430:
+        case TLayoutBlockStorage::EbsPackedSPIRV:
             return false;
         case TLayoutBlockStorage::EbsUnspecified:
             UNREACHABLE();
