@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8757c7_a3932d1f",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T18:35:01Z",
+      "side": 1,
+      "message": "Unlike what the code looks like here (`reset()`), this flag is now _keeping_ clears and not drop them on invalidate.\n\nA better name could be: `keep_depth_stencil_clear_on_invalidate`",
+      "revId": "12ee4ce6434227b2c237784d87028def242205c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
