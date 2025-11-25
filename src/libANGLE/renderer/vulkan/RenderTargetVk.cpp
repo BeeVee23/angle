@@ -412,11 +412,12 @@ angle::Result RenderTargetVk::flushStagedUpdates(ContextVk *contextVk,
     // is a clear, it will accumulate it in the |deferredClears| array.  Later, when the render pass
     // is started, the deferred clears are applied to the transient multisampled image.
     ASSERT(!isResolveImageOwnerOfData() ||
-           !mImage->hasStagedUpdatesForSubresource(mLevelIndexGL, layerIndex, mLayerCount));
-    ASSERT(isResolveImageOwnerOfData() || mResolveImage == nullptr ||
-           !mResolveImage->hasStagedUpdatesForSubresource(mLevelIndexGL, layerIndex, mLayerCount));
+           !mImage->hasStagedUpdatesForAnySubresource(mLevelIndexGL, layerIndex, mLayerCount));
+    ASSERT(
+        isResolveImageOwnerOfData() || mResolveImage == nullptr ||
+        !mResolveImage->hasStagedUpdatesForAnySubresource(mLevelIndexGL, layerIndex, mLayerCount));
 
-    if (!image->hasStagedUpdatesForSubresource(mLevelIndexGL, layerIndex, framebufferLayerCount))
+    if (!image->hasStagedUpdatesForAnySubresource(mLevelIndexGL, layerIndex, framebufferLayerCount))
     {
         return angle::Result::Continue;
     }
