@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c655d066_975a68fa",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-25T09:17:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b101a6f_0cce3b11",
+      "range": {
+        "startLine": 5134,
+        "startChar": 8,
+        "endLine": 5142,
+        "endChar": 9
+      },
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d667462_a9f7c69c",
@@ -179,6 +203,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc201b3a_8bc72761",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-25T09:17:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0715f077_216eb972",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ef90ccb_8725d975",
@@ -210,6 +252,24 @@
       "side": 1,
       "message": "For GPUs with non-deferred vertex synchronization, pipeline barrier is probably a better choice. That\u0027s why I enable vkEvent only for ARM.",
       "parentUuid": "5ef90ccb_8725d975",
+      "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9723eb_83f4d2ab",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6415,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-25T09:17:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8275d5d1_fe9e56e9",
       "revId": "22c5275ffd991c71147a25ab99c0794afa105605",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
