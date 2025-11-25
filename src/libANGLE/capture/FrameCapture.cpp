@@ -21,6 +21,7 @@
 
 #include "common/aligned_memory.h"
 #include "common/angle_version_info.h"
+#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/frame_capture_utils.h"
 #include "common/gl_enum_utils.h"
 #include "common/mathutil.h"
@@ -4083,7 +4084,11 @@ void CaptureShareGroupMidExecutionSetup(
                     angle::MemoryBuffer tmp;
 
                     // The uncompressed format (R8G8B8A8) is 4 bytes per texel
-                    bool result = tmp.resize(4 * extents.width * extents.height * extents.depth);
+                    angle::CheckedNumeric<size_t> safe_size = 4;
+                    safe_size *= extents.width;
+                    safe_size *= extents.height;
+                    safe_size *= extents.depth;
+                    bool result = tmp.resize(safe_size.ValueOrDie());
                     ASSERT(result);
 
                     (void)texture->getTexImage(context, packState, nullptr, index.getTarget(),

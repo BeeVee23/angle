@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
 
 namespace angle
@@ -51,7 +52,7 @@ bool MemoryBuffer::resize(size_t newSize)
     }
 
     // New size exceeds mCapacity, need to reallocate and copy over previous content.
-    uint8_t *newMemory = static_cast<uint8_t *>(malloc(sizeof(uint8_t) * newSize));
+    uint8_t *newMemory = static_cast<uint8_t *>(malloc(newSize));
     if (newMemory == nullptr)
     {
         return false;
@@ -120,7 +121,9 @@ bool MemoryBuffer::append(const MemoryBuffer &other)
     // Handle the corner case where we are appending to self
     if (this == &other)
     {
-        if (!reserve(mSize * 2))
+        angle::base::CheckedNumeric<size_t> safe_size = mSize;
+        mSize *= 2;
+        if (!reserve(safe_size.ValueOrDie()))
         {
             return false;
         }
@@ -134,7 +137,9 @@ bool MemoryBuffer::appendRaw(const uint8_t *buffer, const size_t bufferSize)
 {
     ASSERT(buffer && bufferSize > 0);
 
-    if (!reserve(mSize + bufferSize))
+    angle::base::CheckedNumeric<size_t> safe_size = mSize;
+    mSize += bufferSize;
+    if (!reserve(safe_size.ValueOrDie()))
     {
         return false;
     }

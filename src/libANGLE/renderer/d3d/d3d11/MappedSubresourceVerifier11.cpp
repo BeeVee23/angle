@@ -15,6 +15,7 @@
 
 #include "libANGLE/renderer/d3d/d3d11/MappedSubresourceVerifier11.h"
 
+#include "common/base/anglebase/numerics/safe_math.h"
 #include "libANGLE/renderer/d3d/d3d11/formatutils11.h"
 
 namespace rx
@@ -92,8 +93,12 @@ bool MappedSubresourceVerifier11::wrap(D3D11_MAP mapType, D3D11_MAPPED_SUBRESOUR
 
     if (kUseWrap)
     {
-        if (!mWrapData.resize(mPitchCount * map->*mPitchType))
+        angle::CheckedNumeric<size_t> safe_size = mPitchCount;
+        safe_size *= map->*mPitchType;
+        if (!mWrapData.resize(safe_size.ValueOrDie()))
+        {
             return false;
+        }
     }
 
     mOrigData = reinterpret_cast<uint8_t *>(map->pData);

@@ -18,6 +18,7 @@
 
 #include "common/Color.h"
 #include "common/MemoryBuffer.h"
+#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
 #include "common/mathutil.h"
 #include "image_util/imageformats.h"
@@ -2465,10 +2466,12 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
                 ASSERT(loadFunctionInfo.loadFunction);
 
                 // Need to create a buffer to hold entire decompressed image.
-                const size_t dstDepthPitch = dstRowPitch * mtlArea.size.height;
                 angle::MemoryBuffer decompressBuf;
-                ANGLE_CHECK_GL_ALLOC(contextMtl,
-                                     decompressBuf.resize(dstDepthPitch * mtlArea.size.depth));
+                angle::CheckedNumeric<size_t> dstDepthPitch = dstRowPitch;
+                dstDepthPitch *= mtlArea.size.height;
+                ANGLE_CHECK_GL_ALLOC(
+                    contextMtl,
+                    decompressBuf.resize((dstDepthPitch * mtlArea.size.depth).ValueOrDie()));
 
                 // Decompress
                 loadFunctionInfo.loadFunction(contextMtl->getImageLoadContext(), mtlArea.size.width,
