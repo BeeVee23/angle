@@ -10,6 +10,7 @@
 #define COMPILER_TRANSLATOR_TREEOPS_GATHERDEFAULTUNIFORMS_H_
 
 #include "common/PackedGLEnums_autogen.h"
+#include "compiler/translator/BaseTypes.h"
 #include "compiler/translator/ImmutableString.h"
 
 namespace sh
@@ -32,7 +33,8 @@ class TType;
                                          gl::ShaderType shaderType,
                                          const ImmutableString &uniformBlockType,
                                          const ImmutableString &uniformBlockVarName,
-                                         const TVariable **outUniformBlock);
+                                         const TVariable **outUniformBlock,
+                                         const TLayoutBlockStorage &blockStorageLayout);
 
 }  // namespace sh
 
