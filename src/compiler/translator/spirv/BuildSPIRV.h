@@ -81,6 +81,8 @@ class SpirvTypeSpec
     // doesn't actually result in duplicated types even if it's specializing the type.
     bool isPatchIOBlock = false;
 
+    bool isDefaultUniform = false;
+
     // The number of bits we use for the Spirv Data Type
     // Unset: Initial value. Must change to UseFP16 or Default before saving to
     // SPIRVBuilder.mTypeMap UseFP16: 16-bit Default: default bit size for various data types. e.g.
