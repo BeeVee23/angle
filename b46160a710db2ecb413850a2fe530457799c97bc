@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "230bc322_7afe0476",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-11-25T17:23:56Z",
+      "side": 1,
+      "message": "the feature bit enable condition is less issue though. positive condition here just helps reading code. If you want to keep negative condition, suggest rename to keepDeferredDepthStencilClearWhileInvalidate.",
+      "parentUuid": "8b36915a_6314b496",
+      "range": {
+        "startLine": 2241,
+        "startChar": 8,
+        "endLine": 2241,
+        "endChar": 90
+      },
+      "revId": "b46160a710db2ecb413850a2fe530457799c97bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23af2297_88f40435",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
