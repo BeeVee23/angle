@@ -155,8 +155,10 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
 
     void testSetUp() override
     {
-        glGenPerfMonitorsAMD(1, &monitor);
-        glBeginPerfMonitorAMD(monitor);
+        GLuint localMonitor;
+        glGenPerfMonitorsAMD(1, &localMonitor);
+        glBeginPerfMonitorAMD(localMonitor);
+        monitor = localMonitor;
     }
 
     void testTearDown() override
