@@ -2152,8 +2152,8 @@
                 "so this we have to disable our optimization that drops the clears on invalidate."
             ],
             "issue": "https://issuetracker.google.com/462484277"
-    	},
-	{
+        },
+        {
             "name": "supports_tile_memory_heap",
             "category": "Features",
             "description": [
@@ -2161,13 +2161,20 @@
             ],
             "issue": "https://issuetracker.google.com/447633563"
         },
-	{
+        {
             "name": "simulate_tile_memory_for_testing",
             "category": "Features",
             "description": [
                 "Simulate VK_QCOM_tile_memory_heap for images on GPUs that do not support VK_QCOM_tile_memory_heap extension for testing purpose."
             ],
             "issue": "https://issuetracker.google.com/447633563"
+        },
+        {
+            "name": "support_relaxed_block_layout",
+            "category": "Features",
+            "description": [
+                "VkDevice supports the VK_KHR_relaxed_block_layout extension"
+            ]
         }
     ]
 }
