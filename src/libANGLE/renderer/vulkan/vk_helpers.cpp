@@ -13,6 +13,7 @@
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
 
 #include "common/aligned_memory.h"
+#include "common/mathutil.h"
 #include "common/utilities.h"
 #include "common/vulkan/vk_headers.h"
 #include "image_util/loadimage.h"
@@ -10930,8 +10931,10 @@ angle::Result ImageHelper::readPixels(ContextVk *contextVk,
 
         // Read the depth values, tightly-packed
         angle::MemoryBuffer depthBuffer;
-        ANGLE_VK_CHECK_ALLOC(contextVk,
-                             depthBuffer.resize(depthFormat.pixelBytes * area.width * area.height));
+        angle::CheckedNumeric<size_t> safe_size = depthFormat.pixelBytes;
+        safe_size *= area.width;
+        safe_size *= area.height;
+        ANGLE_VK_CHECK_ALLOC(contextVk, depthBuffer.resize(safe_size.ValueOrDie()));
         ANGLE_TRY(
             readPixelsImpl(contextVk, area,
                            PackPixelsParams(area, depthFormat, depthFormat.pixelBytes * area.width,
@@ -10940,8 +10943,10 @@ angle::Result ImageHelper::readPixels(ContextVk *contextVk,
 
         // Read the stencil values, tightly-packed
         angle::MemoryBuffer stencilBuffer;
-        ANGLE_VK_CHECK_ALLOC(
-            contextVk, stencilBuffer.resize(stencilFormat.pixelBytes * area.width * area.height));
+        safe_size = stencilFormat.pixelBytes;
+        safe_size *= area.width;
+        safe_size *= area.height;
+        ANGLE_VK_CHECK_ALLOC(contextVk, stencilBuffer.resize(safe_size.ValueOrDie()));
         ANGLE_TRY(readPixelsImpl(
             contextVk, area,
             PackPixelsParams(area, stencilFormat, stencilFormat.pixelBytes * area.width, false,
@@ -10950,8 +10955,10 @@ angle::Result ImageHelper::readPixels(ContextVk *contextVk,
 
         // Interleave them together
         angle::MemoryBuffer readPixelBuffer;
-        ANGLE_VK_CHECK_ALLOC(
-            contextVk, readPixelBuffer.resize(readFormat.pixelBytes * area.width * area.height));
+        safe_size = readFormat.pixelBytes;
+        safe_size *= area.width;
+        safe_size *= area.height;
+        ANGLE_VK_CHECK_ALLOC(contextVk, readPixelBuffer.resize(safe_size.ValueOrDie()));
         readPixelBuffer.fill(0);
         for (int i = 0; i < area.width * area.height; i++)
         {
