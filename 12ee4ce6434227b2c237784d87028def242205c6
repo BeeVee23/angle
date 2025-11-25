@@ -52,6 +52,24 @@
       "parentUuid": "2e8757c7_a3932d1f",
       "revId": "12ee4ce6434227b2c237784d87028def242205c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2595b13_f92a3dcc",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T20:07:29Z",
+      "side": 1,
+      "message": "The flow is:\n\n* Clears are stashed in `vk::ImageHelper`\n* `FramebufferVk::syncState` picks them in `mDeferredClears`, assuming they are about to be applied\n* `glInvalidateFramebuffer` doesn\u0027t actually apply `mDeferredClears`, but stashes them back in `vk::ImageHelper`\n\nSo `mDeferredClears.reset()` here means drop the clear before stashing it back in the image (i.e. clear is lost and won\u0027t be done). If reset is skipped, then clear is not lost, will get stashed, and will be done at a later point in the future.",
+      "parentUuid": "dbe884b0_96d8fab0",
+      "revId": "12ee4ce6434227b2c237784d87028def242205c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
