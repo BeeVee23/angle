@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab9b820_e50786f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:00:43Z",
+      "side": 1,
+      "message": "Looking at the change, I think it might be better to just go ahead with slowly fixing these than to leave TODOs all over the place and then revisit again. If anyone makes modifications to these files that need new unsafe access, the author will just add more TODOs so this change will probably not be effective in stopping the influx of such code. Once the surrounding code is fixed, then new changes will follow suit.",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946e38d9_807033f0",
+        "filename": "src/common/FastVector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:00:43Z",
+      "side": 1,
+      "message": "Similar question here, what would these TODO\u0027s turn into",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e26c4a_893b2221",
+        "filename": "src/common/angleutils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:00:43Z",
+      "side": 1,
+      "message": "Curious, what are we expected to do with a TODO like this? There\u0027s nothing actually unsafe here, is there?",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411b622a_84bf00c1",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:00:43Z",
+      "side": 1,
+      "message": "This function is unused, you can remove it",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1b1d5c_dced074c",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:00:43Z",
+      "side": 1,
+      "message": "This has only one user. The struct being initialized with this is already packed, so if you use `ANGLE_ENABLE_STRUCT_PADDING_WARNINGS` around the struct, you can replace calls to `StructZero` with `\u003d {}` and remove this function",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ec2f3b_aa34f9df",
+        "filename": "src/common/base/anglebase/sha1.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-25T19:00:43Z",
+      "side": 1,
+      "message": "This file looks like a candidate for spannification without having to go through the intermediate step of marking every line as unsafe. There is no risk of anyone adding unsafe calls here.",
+      "revId": "7b40d78dd308de49c336453a701cd122c86020a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
