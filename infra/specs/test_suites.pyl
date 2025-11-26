@@ -184,9 +184,6 @@
         'args': [
           '--use-angle=metal',
         ],
-        'linux_args': [
-          '--no-xvfb',
-        ],
         'merge': {
           'script': '//scripts/angle_deqp_test_merge.py',
         },
@@ -292,6 +289,19 @@
       'angle_deqp_gles2_metal_tests': {
         'args': [
           '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles2_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles2_metal_with_retry_gtests': {
+      'angle_deqp_gles2_metal_tests': {
+        'args': [
+          '--use-angle=metal',
           # Flaky crashes. http://anglebug.com/42265067
           '--flaky-retries=2',
         ],
@@ -364,6 +374,35 @@
       },
     },
 
+    'angle_deqp_gles31_565_no_depth_no_stencil_gl_gtests': {
+      'angle_deqp_gles31_565_no_depth_no_stencil_gl_tests':{
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_565_no_depth_no_stencil_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_565_no_depth_no_stencil_metal_gtests': {
+      'angle_deqp_gles31_565_no_depth_no_stencil_metal_tests':{
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_565_no_depth_no_stencil_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_gles31_565_no_depth_no_stencil_vulkan_gtests': {
       'angle_deqp_gles31_565_no_depth_no_stencil_vulkan_tests':{
         'args': [
@@ -415,6 +454,144 @@
           'shards': 2,
         },
         'test': 'angle_deqp_gles31_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_gl_rotate180_gtests': {
+      'angle_deqp_gles31_gl_rotate180_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_rotate180_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_gl_rotate270_gtests': {
+      'angle_deqp_gles31_gl_rotate270_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_rotate270_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_gl_rotate90_gtests': {
+      'angle_deqp_gles31_gl_rotate90_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_rotate90_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_metal_gtests': {
+      'angle_deqp_gles31_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles31_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_metal_rotate180_gtests': {
+      'angle_deqp_gles31_metal_rotate180_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_rotate180_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_metal_rotate270_gtests': {
+      'angle_deqp_gles31_metal_rotate270_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_rotate270_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_metal_rotate90_gtests': {
+      'angle_deqp_gles31_metal_rotate90_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_rotate90_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_multisample_gl_gtests': {
+      'angle_deqp_gles31_multisample_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles31_multisample_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles31_multisample_metal_gtests': {
+      'angle_deqp_gles31_multisample_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles31_multisample_tests',
         'use_isolated_scripts_api': True,
       },
     },
@@ -476,9 +653,6 @@
         'merge': {
           'script': '//scripts/angle_deqp_test_merge.py',
         },
-        'swarming': {
-          'shards': 1,
-        },
         'test': 'angle_deqp_gles31_rotate180_tests',
         'use_isolated_scripts_api': True,
       },
@@ -494,9 +668,6 @@
         ],
         'merge': {
           'script': '//scripts/angle_deqp_test_merge.py',
-        },
-        'swarming': {
-          'shards': 1,
         },
         'test': 'angle_deqp_gles31_rotate270_tests',
         'use_isolated_scripts_api': True,
@@ -514,10 +685,36 @@
         'merge': {
           'script': '//scripts/angle_deqp_test_merge.py',
         },
-        'swarming': {
-          'shards': 1,
-        },
         'test': 'angle_deqp_gles31_rotate90_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_565_no_depth_no_stencil_gl_gtests': {
+      'angle_deqp_gles3_565_no_depth_no_stencil_gl_tests':{
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles3_565_no_depth_no_stencil_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_565_no_depth_no_stencil_metal_gtests': {
+      'angle_deqp_gles3_565_no_depth_no_stencil_metal_tests':{
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles3_565_no_depth_no_stencil_tests',
         'use_isolated_scripts_api': True,
       },
     },
@@ -577,6 +774,63 @@
       },
     },
 
+    'angle_deqp_gles3_gl_rotate180_gtests': {
+      'angle_deqp_gles3_gl_rotate180_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_rotate180_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_gl_rotate270_gtests': {
+      'angle_deqp_gles3_gl_rotate270_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_rotate270_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_gl_rotate90_gtests': {
+      'angle_deqp_gles3_gl_rotate90_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_rotate90_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_gles3_gl_with_retry_gtests': {
       'angle_deqp_gles3_gl_tests': {
         'args': [
@@ -622,6 +876,70 @@
       'angle_deqp_gles3_metal_tests': {
         'args': [
           '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_metal_rotate180_gtests': {
+      'angle_deqp_gles3_metal_rotate180_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_rotate180_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_metal_rotate270_gtests': {
+      'angle_deqp_gles3_metal_rotate270_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_rotate270_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_metal_rotate90_gtests': {
+      'angle_deqp_gles3_metal_rotate90_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_deqp_gles3_rotate90_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_metal_with_retry_gtests': {
+      'angle_deqp_gles3_metal_tests': {
+        'args': [
+          '--use-angle=metal',
           # Flaky crashes. http://anglebug.com/42265067
           '--flaky-retries=2',
         ],
@@ -632,6 +950,35 @@
           'shards': 2,
         },
         'test': 'angle_deqp_gles3_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_multisample_gl_gtests': {
+      'angle_deqp_gles3_multisample_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles3_multisample_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_gles3_multisample_metal_gtests': {
+      'angle_deqp_gles3_multisample_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_gles3_multisample_tests',
         'use_isolated_scripts_api': True,
       },
     },
@@ -739,6 +1086,41 @@
       },
     },
 
+    'angle_deqp_khr_gles2_gl_gtests': {
+      'angle_deqp_khr_gles2_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles2_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_gles2_metal_gtests': {
+      'angle_deqp_khr_gles2_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles2_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_khr_gles2_vulkan_gtests': {
       'angle_deqp_khr_gles2_vulkan_tests': {
         'args': [
@@ -762,6 +1144,41 @@
       },
     },
 
+    'angle_deqp_khr_gles31_gl_gtests': {
+      'angle_deqp_khr_gles31_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles31_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_gles31_metal_gtests': {
+      'angle_deqp_khr_gles31_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles31_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_khr_gles31_vulkan_gtests': {
       'angle_deqp_khr_gles31_vulkan_tests': {
         'args': [
@@ -781,6 +1198,132 @@
           'script': '//scripts/angle_deqp_test_merge.py',
         },
         'test': 'angle_deqp_khr_gles31_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_gles32_gl_gtests': {
+      'angle_deqp_khr_gles32_gl_tests_seed1_width64_height64': {
+        'args': [
+          '--use-angle=gl',
+          '--deqp-base-seed=1',
+          '--surface-height=64',
+          '--surface-width=64',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+      'angle_deqp_khr_gles32_gl_tests_seed2_width113_height47': {
+        'args': [
+          '--use-angle=gl',
+          '--deqp-base-seed=2',
+          '--surface-width=113',
+          '--surface-height=47',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+      'angle_deqp_khr_gles32_gl_tests_seed3_width-1_height64': {
+        'args': [
+          '--use-angle=gl',
+          '--deqp-base-seed=3',
+          '--surface-width=-1',
+          '--surface-height=64',
+          '--deqp-gl-config-name=rgba8888d24s8',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+      'angle_deqp_khr_gles32_gl_tests_seed3_width64_height-1': {
+        'args': [
+          '--use-angle=gl',
+          '--deqp-base-seed=3',
+          '--surface-width=64',
+          '--surface-height=-1',
+          '--deqp-gl-config-name=rgba8888d24s8',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_gles32_metal_gtests': {
+      'angle_deqp_khr_gles32_metal_tests_seed1_width64_height64': {
+        'args': [
+          '--use-angle=metal',
+          '--deqp-base-seed=1',
+          '--surface-height=64',
+          '--surface-width=64',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+      'angle_deqp_khr_gles32_metal_tests_seed2_width113_height47': {
+        'args': [
+          '--use-angle=metal',
+          '--deqp-base-seed=2',
+          '--surface-width=113',
+          '--surface-height=47',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+      'angle_deqp_khr_gles32_metal_tests_seed3_width-1_height64': {
+        'args': [
+          '--use-angle=metal',
+          '--deqp-base-seed=3',
+          '--surface-width=-1',
+          '--surface-height=64',
+          '--deqp-gl-config-name=rgba8888d24s8',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+      'angle_deqp_khr_gles32_metal_tests_seed3_width64_height-1': {
+        'args': [
+          '--use-angle=metal',
+          '--deqp-base-seed=3',
+          '--surface-width=64',
+          '--surface-height=-1',
+          '--deqp-gl-config-name=rgba8888d24s8',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles32_tests',
         'use_isolated_scripts_api': True,
       },
     },
@@ -870,6 +1413,41 @@
       },
     },
 
+    'angle_deqp_khr_gles3_gl_gtests': {
+      'angle_deqp_khr_gles3_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles3_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_gles3_metal_gtests': {
+      'angle_deqp_khr_gles3_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_gles3_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_khr_gles3_vulkan_gtests': {
       'angle_deqp_khr_gles3_vulkan_tests': {
         'args': [
@@ -889,6 +1467,41 @@
           'script': '//scripts/angle_deqp_test_merge.py',
         },
         'test': 'angle_deqp_khr_gles3_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_glesext_gl_gtests': {
+      'angle_deqp_khr_glesext_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_glesext_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_glesext_metal_gtests': {
+      'angle_deqp_khr_glesext_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+          '--surface-height=64',
+          '--surface-width=64',
+          '--deqp-base-seed=1',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_glesext_tests',
         'use_isolated_scripts_api': True,
       },
     },
@@ -916,6 +1529,35 @@
       },
     },
 
+    'angle_deqp_khr_noctx_gles2_gl_gtests': {
+      'angle_deqp_khr_noctx_gles2_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_noctx_gles2_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_noctx_gles2_metal_gtests': {
+      'angle_deqp_khr_noctx_gles2_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_noctx_gles2_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_khr_noctx_gles2_vulkan_gtests': {
       'angle_deqp_khr_noctx_gles2_vulkan_tests': {
         'args': [
@@ -936,6 +1578,35 @@
       },
     },
 
+    'angle_deqp_khr_noctx_gles32_gl_gtests': {
+      'angle_deqp_khr_noctx_gles32_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_noctx_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_noctx_gles32_metal_gtests': {
+      'angle_deqp_khr_noctx_gles32_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_noctx_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
     'angle_deqp_khr_noctx_gles32_vulkan_gtests': {
       'angle_deqp_khr_noctx_gles32_vulkan_tests': {
         'args': [
@@ -952,6 +1623,35 @@
           'script': '//scripts/angle_deqp_test_merge.py',
         },
         'test': 'angle_deqp_khr_noctx_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_single_gles32_gl_gtests': {
+      'angle_deqp_khr_single_gles32_gl_tests': {
+        'args': [
+          '--use-angle=gl',
+        ],
+        'linux_args': [
+          '--no-xvfb',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_single_gles32_tests',
+        'use_isolated_scripts_api': True,
+      },
+    },
+
+    'angle_deqp_khr_single_gles32_metal_gtests': {
+      'angle_deqp_khr_single_gles32_metal_tests': {
+        'args': [
+          '--use-angle=metal',
+        ],
+        'merge': {
+          'script': '//scripts/angle_deqp_test_merge.py',
+        },
+        'test': 'angle_deqp_khr_single_gles32_tests',
         'use_isolated_scripts_api': True,
       },
     },
@@ -1148,6 +1848,29 @@
           'shards': 6,
         },
       }
+    },
+
+    'angle_trace_perf_metal_smoke_isolated_scripts': {
+      'angle_trace_perf_metal_tests': {
+        'args': [
+          '--log=debug',
+          '--smoke-test-mode',
+          '--show-test-stdout',
+          '--use-angle=metal',
+          '--trace-tests',
+        ],
+        'merge': {
+          'script': '//scripts/process_angle_perf_results.py',
+          # Does not upload to the perf dashboard
+          'args': [
+            '--smoke-test-mode',
+          ],
+        },
+        'swarming': {
+          'shards': 2,
+        },
+        'test': 'angle_trace_perf_tests',
+      },
     },
 
     'angle_trace_perf_native_isolated_scripts': {
@@ -1606,6 +2329,14 @@
       'angle_trace_perf_vulkan_smoke_isolated_scripts',
     ],
 
+    'isolated_scripts_group_mac': [
+      'angle_capture_isolated_scripts',
+      'angle_perf_smoke_isolated_scripts',
+      'angle_restricted_trace_gold_isolated_scripts',
+      'angle_trace_perf_native_smoke_isolated_scripts',
+      'angle_trace_perf_metal_smoke_isolated_scripts',
+    ],
+
     'isolated_scripts_group_perf': [
       'angle_perf_isolated_scripts',
       'angle_trace_perf_native_isolated_scripts',
@@ -1708,12 +2439,64 @@
       'angle_deqp_egl_gl_gtests',
       'angle_deqp_egl_metal_gtests',
       'angle_deqp_gles2_gl_with_retry_gtests',
-      'angle_deqp_gles2_metal_gtests',
+      'angle_deqp_gles2_metal_with_retry_gtests',
       'angle_deqp_gles2_webgpu_with_retry_gtests',
       'angle_deqp_gles3_gl_with_retry_gtests',
-      'angle_deqp_gles3_metal_gtests',
+      'angle_deqp_gles3_metal_with_retry_gtests',
       'angle_end2end_with_retry_gtests',
       'angle_unit_gtests',
+    ],
+
+    'mac_apple_gtests': [
+      'angle_deqp_egl_gl_gtests',
+      'angle_deqp_egl_metal_gtests',
+      'angle_deqp_gles2_gl_gtests',
+      'angle_deqp_gles2_metal_gtests',
+      'angle_deqp_gles2_webgpu_gtests',
+      'angle_deqp_khr_gles2_gl_gtests',
+      'angle_deqp_khr_gles2_metal_gtests',
+      'angle_deqp_khr_noctx_gles2_gl_gtests',
+      'angle_deqp_khr_noctx_gles2_metal_gtests',
+      'angle_deqp_gles3_gl_gtests',
+      'angle_deqp_gles3_metal_gtests',
+      'angle_deqp_gles3_565_no_depth_no_stencil_gl_gtests',
+      'angle_deqp_gles3_565_no_depth_no_stencil_metal_gtests',
+      'angle_deqp_gles3_multisample_gl_gtests',
+      'angle_deqp_gles3_multisample_metal_gtests',
+      'angle_deqp_gles3_gl_rotate180_gtests',
+      'angle_deqp_gles3_metal_rotate180_gtests',
+      'angle_deqp_gles3_gl_rotate270_gtests',
+      'angle_deqp_gles3_metal_rotate270_gtests',
+      'angle_deqp_gles3_gl_rotate90_gtests',
+      'angle_deqp_gles3_metal_rotate90_gtests',
+      'angle_deqp_khr_gles3_gl_gtests',
+      'angle_deqp_khr_gles3_metal_gtests',
+      'angle_deqp_gles31_gl_gtests',
+      'angle_deqp_gles31_metal_gtests',
+      'angle_deqp_gles31_565_no_depth_no_stencil_gl_gtests',
+      'angle_deqp_gles31_565_no_depth_no_stencil_metal_gtests',
+      'angle_deqp_gles31_multisample_gl_gtests',
+      'angle_deqp_gles31_multisample_metal_gtests',
+      'angle_deqp_gles31_gl_rotate180_gtests',
+      'angle_deqp_gles31_metal_rotate180_gtests',
+      'angle_deqp_gles31_gl_rotate270_gtests',
+      'angle_deqp_gles31_metal_rotate270_gtests',
+      'angle_deqp_gles31_gl_rotate90_gtests',
+      'angle_deqp_gles31_metal_rotate90_gtests',
+      'angle_deqp_khr_gles31_gl_gtests',
+      'angle_deqp_khr_gles31_metal_gtests',
+      'angle_deqp_khr_gles32_gl_gtests',
+      'angle_deqp_khr_gles32_metal_gtests',
+      'angle_deqp_khr_noctx_gles32_gl_gtests',
+      'angle_deqp_khr_noctx_gles32_metal_gtests',
+      'angle_deqp_khr_single_gles32_gl_gtests',
+      'angle_deqp_khr_single_gles32_metal_gtests',
+      'angle_deqp_khr_glesext_gl_gtests',
+      'angle_deqp_khr_glesext_metal_gtests',
+      'angle_end2end_gtests',
+      'angle_gles1_conformance_gtests',
+      'angle_unit_gtests',
+      'angle_white_box_gtests',
     ],
 
     'swangle_gtests': [
