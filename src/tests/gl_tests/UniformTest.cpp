@@ -2887,6 +2887,85 @@ TEST_P(UniformTestES31, UniformReorderDoesNotBreakStructUniformsV2)
     ASSERT_NE(program, 0u);
 }
 
+TEST_P(UniformTestES31, FP16StructUniform)
+{
+    constexpr char kFragShader[] = R"(#version 310 es
+precision mediump float;
+uniform float uf_one;
+uniform int ui_two;
+
+struct S {
+    float    a;
+    vec3    b;
+    int                c;
+};
+uniform S a;
+uniform S b;
+uniform S c;
+
+out vec4 fragColor;
+
+void main (void)
+{
+    fragColor.x = 0.0;
+    fragColor.y = 0.0;
+    fragColor.z = 0.0;
+    fragColor.w = 1.0;
+    S d = S(uf_one, vec3(0.0, floor(0.0+1.0), 2.0), ui_two);
+    if (a == b) fragColor.x = 1.0;
+    if (a == c) fragColor.y = 1.0;
+    if (a == d) fragColor.z = 1.0;
+    fragColor.z = 1.0;
+})";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+    GLint ufoneLocation = glGetUniformLocation(program, "uf_one");
+    ASSERT_NE(ufoneLocation, -1);
+    glUniform1f(ufoneLocation, 1.0f);
+    GLint uitwoLocation = glGetUniformLocation(program, "ui_two");
+    ASSERT_NE(uitwoLocation, -1);
+    glUniform1i(uitwoLocation, 2);
+    GLfloat structVec3UniformValue[3] = {0.0, 1.0, 2.0};
+    GLfloat structFloatUniformValue   = 1.0;
+    GLint structIntUniformValue       = 2;
+    GLint aalocation                  = glGetUniformLocation(program, "a.a");  // 16
+    ASSERT_NE(aalocation, -1);
+    glUniform1f(aalocation, structFloatUniformValue);
+    GLint ablocation = glGetUniformLocation(program, "a.b");  // 18
+    ASSERT_NE(ablocation, -1);
+    glUniform3fv(ablocation, 1, structVec3UniformValue);
+    GLint aclocation = glGetUniformLocation(program, "a.c");
+    ASSERT_NE(aclocation, -1);
+    glUniform1i(aclocation, structIntUniformValue);
+    GLint balocation = glGetUniformLocation(program, "b.a");  // 32
+    ASSERT_NE(balocation, -1);
+    glUniform1f(balocation, structFloatUniformValue);
+    GLint bblocation = glGetUniformLocation(program, "b.b");  // 34
+    ASSERT_NE(bblocation, -1);
+    glUniform3fv(bblocation, 1, structVec3UniformValue);
+    GLint bclocation = glGetUniformLocation(program, "b.c");
+    ASSERT_NE(bclocation, -1);
+    glUniform1i(bclocation, structIntUniformValue);
+    GLint calocation = glGetUniformLocation(program, "c.a");  // 48
+    ASSERT_NE(calocation, -1);
+    glUniform1f(calocation, structFloatUniformValue);
+    GLint cblocation = glGetUniformLocation(program, "c.b");  // 50
+    ASSERT_NE(cblocation, -1);
+    glUniform3fv(cblocation, 1, structVec3UniformValue);
+    GLint cclocation = glGetUniformLocation(program, "c.c");
+    ASSERT_NE(cclocation, -1);
+    glUniform1i(cclocation, structIntUniformValue);
+
+    glClearColor(1.0, 0.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl31_shaders::PositionAttrib(), 0.0f);
+
+    ASSERT_GL_NO_ERROR();
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::white);
+}
+
 // Test a uniform struct containing a non-square matrix and a boolean.
 // Minimal test case for a bug revealed by dEQP tests.
 TEST_P(UniformTestES3, StructWithNonSquareMatrixAndBool)
