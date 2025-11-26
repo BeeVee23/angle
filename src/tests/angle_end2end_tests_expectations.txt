@@ -2167,9 +2167,6 @@
 // WebGPU does not support BGRA
 42267264 WGPU : ClearTest.*BGRA* = SKIP
 
-// Fails on Vulkan
-406807990 VULKAN : TextureUploadFormatTest.AllWithPBO/* = SKIP
-
 // Fails on Mac & OpenGL & NVIDIA
 406807990 MAC NVIDIA OPENGL : TextureUploadFormatTest.AllWithPBO/* = SKIP
 
