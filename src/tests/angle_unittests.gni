@@ -25,6 +25,7 @@ angle_unittests_sources = [
   "../common/matrix_utils_unittest.cpp",
   "../common/span_unittest.cpp",
   "../common/string_utils_unittest.cpp",
+  "../common/struct_util_unittest.cpp",
   "../common/system_utils_unittest.cpp",
   "../common/utilities_unittest.cpp",
   "../common/vector_utils_unittest.cpp",
