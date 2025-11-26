@@ -187,6 +187,18 @@ class PackedSPIRVBlockEncoder : public BlockLayoutEncoder
   public:
     PackedSPIRVBlockEncoder();
 
+    BlockMemberInfo encodeType(GLenum type,
+                               const std::vector<unsigned int> &arraySizes,
+                               bool isRowMajorMatrix) override;
+
+    BlockMemberInfo encodeArrayOfPreEncodedStructs(
+        size_t size,
+        const std::vector<unsigned int> &arraySizes) override;
+
+    size_t getCurrentOffset() const override;
+
+    size_t getShaderVariableSize(const ShaderVariable &structVar, bool isRowMajor) override;
+
     void enterAggregateType(const ShaderVariable &structVar) override;
     void exitAggregateType(const ShaderVariable &structVar) override;
 

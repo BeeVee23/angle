@@ -292,15 +292,73 @@ void StubBlockEncoder::getBlockLayoutInfo(GLenum type,
 // PackedSPIRVBlockEncoder implementation.
 PackedSPIRVBlockEncoder::PackedSPIRVBlockEncoder() {}
 
+BlockMemberInfo PackedSPIRVBlockEncoder::encodeType(GLenum type,
+                                                    const std::vector<unsigned int> &arraySizes,
+                                                    bool isRowMajorMatrix)
+{
+    int arrayStride;
+    int matrixStride;
+
+    getBlockLayoutInfo(type, arraySizes, isRowMajorMatrix, &arrayStride, &matrixStride);
+
+    const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset), arrayStride,
+                                     matrixStride, gl::ArraySizeProduct(arraySizes),
+                                     isRowMajorMatrix);
+
+    advanceOffset(type, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
+
+    return memberInfo;
+}
+
+BlockMemberInfo PackedSPIRVBlockEncoder::encodeArrayOfPreEncodedStructs(
+    size_t size,
+    const std::vector<unsigned int> &arraySizes)
+{
+    const unsigned int innerArraySizeProduct = gl::InnerArraySizeProduct(arraySizes);
+    const unsigned int outermostArraySize    = gl::OutermostArraySize(arraySizes);
+
+    // The size of struct is expected to be already aligned appropriately.
+    const size_t arrayStride = size * innerArraySizeProduct;
+    GLenum type              = GL_INVALID_ENUM;
+    const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset),
+                                     static_cast<int>(arrayStride), -1,
+                                     gl::ArraySizeProduct(arraySizes), false);
+
+    angle::base::CheckedNumeric<size_t> checkedOffset(arrayStride);
+    checkedOffset *= outermostArraySize;
+    checkedOffset += mCurrentOffset;
+    mCurrentOffset = checkedOffset.ValueOrDefault(std::numeric_limits<size_t>::max());
+
+    return memberInfo;
+}
+
+size_t PackedSPIRVBlockEncoder::getCurrentOffset() const
+{
+    angle::base::CheckedNumeric<size_t> checkedOffset(mCurrentOffset);
+    return checkedOffset.ValueOrDefault(std::numeric_limits<size_t>::max());
+}
+
+size_t PackedSPIRVBlockEncoder::getShaderVariableSize(const ShaderVariable &structVar,
+                                                      bool isRowMajor)
+{
+    size_t currentOffset = mCurrentOffset;
+    mCurrentOffset       = 0;
+    BlockEncoderVisitor visitor("", "", this);
+    enterAggregateType(structVar);
+    TraverseShaderVariables(structVar.fields, isRowMajor, &visitor);
+    exitAggregateType(structVar);
+    size_t structVarSize = getCurrentOffset();
+    mCurrentOffset       = currentOffset;
+    return structVarSize;
+}
+
 void PackedSPIRVBlockEncoder::enterAggregateType(const ShaderVariable &structVar)
 {
-    // TODO: change implementation
     align(getBaseAlignment(structVar));
 }
 
 void PackedSPIRVBlockEncoder::exitAggregateType(const ShaderVariable &structVar)
 {
-    // TODO: change implementation
     align(getBaseAlignment(structVar));
 }
 
@@ -310,10 +368,6 @@ void PackedSPIRVBlockEncoder::getBlockLayoutInfo(GLenum type,
                                                  int *arrayStrideOut,
                                                  int *matrixStrideOut)
 {
-    // TODO: change implementation later
-    // We assume we are only dealing with 4 byte components (no doubles or half-words currently)
-    ASSERT(gl::VariableComponentSize(gl::VariableComponentType(type)) == kBytesPerComponent);
-
     size_t baseAlignment = 0;
     int matrixStride     = 0;
     int arrayStride      = 0;
@@ -338,7 +392,7 @@ void PackedSPIRVBlockEncoder::getBlockLayoutInfo(GLenum type,
     else
     {
         const size_t numComponents = static_cast<size_t>(gl::VariableComponentCount(type));
-        baseAlignment              = ComponentAlignment(numComponents);
+        baseAlignment              = 4u * ComponentAlignment(numComponents);
     }
 
     align(baseAlignment);
@@ -371,21 +425,21 @@ void PackedSPIRVBlockEncoder::advanceOffset(GLenum type,
     else
     {
         angle::base::CheckedNumeric<size_t> checkedOffset(mCurrentOffset);
-        checkedOffset += gl::VariableComponentCount(type);
+        checkedOffset += (gl::VariableComponentCount(type) * 4u);
         mCurrentOffset = checkedOffset.ValueOrDefault(std::numeric_limits<size_t>::max());
     }
 }
 
 size_t PackedSPIRVBlockEncoder::getBaseAlignment(const ShaderVariable &variable) const
 {
-    // TODO: Change implementation
-    return kComponentsPerRegister;
+    // Default to 16 bytes
+    return kComponentsPerRegister * 4u;
 }
 
 size_t PackedSPIRVBlockEncoder::getTypeBaseAlignment(GLenum type, bool isRowMajorMatrix) const
 {
-    // TODO: Change implementation
-    return kComponentsPerRegister;
+    // Default to 16 bytes
+    return kComponentsPerRegister * 4u;
 }
 
 // Std140BlockEncoder implementation.
