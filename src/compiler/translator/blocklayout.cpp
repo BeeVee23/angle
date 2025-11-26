@@ -190,20 +190,21 @@ class BaseAlignmentVisitor : public ShaderVariableVisitor
 BlockLayoutEncoder::BlockLayoutEncoder() : mCurrentOffset(0) {}
 
 BlockMemberInfo BlockLayoutEncoder::encodeType(GLenum type,
+                                               bool isFloat16,
                                                const std::vector<unsigned int> &arraySizes,
                                                bool isRowMajorMatrix)
 {
     int arrayStride;
     int matrixStride;
 
-    getBlockLayoutInfo(type, arraySizes, isRowMajorMatrix, &arrayStride, &matrixStride);
+    getBlockLayoutInfo(type, isFloat16, arraySizes, isRowMajorMatrix, &arrayStride, &matrixStride);
 
     const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset * kBytesPerComponent),
                                      static_cast<int>(arrayStride * kBytesPerComponent),
                                      static_cast<int>(matrixStride * kBytesPerComponent),
                                      gl::ArraySizeProduct(arraySizes), isRowMajorMatrix);
 
-    advanceOffset(type, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
+    advanceOffset(type, isFloat16, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
 
     return memberInfo;
 }
@@ -281,6 +282,7 @@ void BlockLayoutEncoder::align(size_t baseAlignment)
 
 // StubBlockEncoder implementation.
 void StubBlockEncoder::getBlockLayoutInfo(GLenum type,
+                                          bool isFloat16,
                                           const std::vector<unsigned int> &arraySizes,
                                           bool isRowMajorMatrix,
                                           int *arrayStrideOut,
@@ -294,6 +296,7 @@ void StubBlockEncoder::getBlockLayoutInfo(GLenum type,
 PackedSPIRVBlockEncoder::PackedSPIRVBlockEncoder() {}
 
 BlockMemberInfo PackedSPIRVBlockEncoder::encodeType(GLenum type,
+                                                    bool isFloat16,
                                                     const std::vector<unsigned int> &arraySizes,
                                                     bool isRowMajorMatrix)
 {
@@ -303,13 +306,13 @@ BlockMemberInfo PackedSPIRVBlockEncoder::encodeType(GLenum type,
     int arrayStride;
     int matrixStride;
 
-    getBlockLayoutInfo(type, arraySizes, isRowMajorMatrix, &arrayStride, &matrixStride);
+    getBlockLayoutInfo(type, isFloat16, arraySizes, isRowMajorMatrix, &arrayStride, &matrixStride);
 
     const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset), arrayStride,
                                      matrixStride, gl::ArraySizeProduct(arraySizes),
                                      isRowMajorMatrix);
 
-    advanceOffset(type, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
+    advanceOffset(type, isFloat16, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
 
     return memberInfo;
 }
@@ -361,6 +364,7 @@ void PackedSPIRVBlockEncoder::exitAggregateType(const ShaderVariable &structVar)
 }
 
 void PackedSPIRVBlockEncoder::getBlockLayoutInfo(GLenum type,
+                                                 bool isFloat16,
                                                  const std::vector<unsigned int> &arraySizes,
                                                  bool isRowMajorMatrix,
                                                  int *arrayStrideOut,
@@ -392,17 +396,33 @@ void PackedSPIRVBlockEncoder::getBlockLayoutInfo(GLenum type,
     }
     else
     {
-        const size_t numComponents = static_cast<size_t>(gl::VariableComponentCount(type));
-        baseAlignment              = ComponentAlignment(numComponents) * kBytesPerComponent;
+        if (isFloat16 && gl::IsFloatVectorType(type))
+        {
+            baseAlignment = 2u;
+        }
+        else
+        {
+            const size_t numComponents = static_cast<size_t>(gl::VariableComponentCount(type));
+            baseAlignment              = ComponentAlignment(numComponents) * kBytesPerComponent;
+        }
     }
 
     align(baseAlignment);
+
+    if (isFloat16 && gl::IsFloatVectorType(type))
+    {
+        if (isVectorStraddle(type))
+        {
+            adjustAlignmentForStraddleVector();
+        }
+    }
 
     *matrixStrideOut = matrixStride;
     *arrayStrideOut  = arrayStride;
 }
 
 void PackedSPIRVBlockEncoder::advanceOffset(GLenum type,
+                                            bool isFloat16,
                                             const std::vector<unsigned int> &arraySizes,
                                             bool isRowMajorMatrix,
                                             int arrayStride,
@@ -426,7 +446,7 @@ void PackedSPIRVBlockEncoder::advanceOffset(GLenum type,
     else
     {
         angle::base::CheckedNumeric<size_t> checkedOffset(mCurrentOffset);
-        checkedOffset += (gl::VariableComponentCount(type) * kBytesPerComponent);
+        checkedOffset += (gl::VariableComponentCount(type) * (isFloat16 ? 2u : kBytesPerComponent));
         mCurrentOffset = checkedOffset.ValueOrDefault(std::numeric_limits<size_t>::max());
     }
 }
@@ -443,6 +463,30 @@ size_t PackedSPIRVBlockEncoder::getTypeBaseAlignment(GLenum type, bool isRowMajo
     return kComponentsPerRegister * kBytesPerComponent;
 }
 
+bool PackedSPIRVBlockEncoder::isVectorStraddle(GLenum type)
+{
+    angle::base::CheckedNumeric<size_t> checked16ByteOffset(mCurrentOffset);
+    checked16ByteOffset /= 16;
+    const size_t vectorSize = 2u * static_cast<size_t>(gl::VariableComponentCount(type));
+    angle::base::CheckedNumeric<size_t> checkedOffsetWithVector(mCurrentOffset);
+    checkedOffsetWithVector += vectorSize;
+    angle::base::CheckedNumeric<size_t> checkedOffSet16ByteWithVector(
+        checkedOffsetWithVector.ValueOrDefault(std::numeric_limits<size_t>::max()));
+    checkedOffSet16ByteWithVector /= 16;
+    if (checked16ByteOffset.ValueOrDefault(std::numeric_limits<size_t>::max()) !=
+        checkedOffSet16ByteWithVector.ValueOrDefault(std::numeric_limits<size_t>::max()))
+    {
+        return true;
+    }
+    return false;
+}
+
+void PackedSPIRVBlockEncoder::adjustAlignmentForStraddleVector()
+{
+    // align the mCurrentOffset to the next 16 byte
+    align(16u);
+}
+
 // Std140BlockEncoder implementation.
 Std140BlockEncoder::Std140BlockEncoder() {}
 
@@ -457,6 +501,7 @@ void Std140BlockEncoder::exitAggregateType(const ShaderVariable &structVar)
 }
 
 void Std140BlockEncoder::getBlockLayoutInfo(GLenum type,
+                                            bool isFloat16,
                                             const std::vector<unsigned int> &arraySizes,
                                             bool isRowMajorMatrix,
                                             int *arrayStrideOut,
@@ -499,6 +544,7 @@ void Std140BlockEncoder::getBlockLayoutInfo(GLenum type,
 }
 
 void Std140BlockEncoder::advanceOffset(GLenum type,
+                                       bool isFloat16,
                                        const std::vector<unsigned int> &arraySizes,
                                        bool isRowMajorMatrix,
                                        int arrayStride,
@@ -786,7 +832,7 @@ void BlockEncoderVisitor::visitNamedVariable(const ShaderVariable &variable,
         innermostArraySize.push_back(variable.getNestedArraySize(0));
     }
     BlockMemberInfo variableInfo =
-        mEncoder->encodeType(variable.type, innermostArraySize, isRowMajor);
+        mEncoder->encodeType(variable.type, variable.isFloat16, innermostArraySize, isRowMajor);
     if (!mIsTopLevelArrayStrideReady)
     {
         ASSERT(mTopLevelArrayStride);
