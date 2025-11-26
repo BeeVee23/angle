@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24f5022_8e62f319",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6419,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-26T19:57:29Z",
+      "side": 1,
+      "message": "FYI this doesn\u0027t match the comment. If this is to be restricted to Mali-but-not-JM, it should be:\n\n```suggestion\n        mFeatures.useVkEventForBufferBarrier.enabled \u0026\u0026 isARM \u0026\u0026 !isMaliJobManagerBasedGPU);\n```",
+      "range": {
+        "startLine": 6419,
+        "startChar": 56,
+        "endLine": 6419,
+        "endChar": 81
+      },
+      "revId": "6324d4f4f8a976f83afdabb75958216c1c733b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
