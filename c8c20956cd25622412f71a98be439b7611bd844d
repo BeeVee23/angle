@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46ebaf6_190afbc3",
+        "filename": "src/tests/gl_tests/MultiviewMultisampledRenderToTextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-26T19:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2389384f_3ce7bcce",
+      "revId": "c8c20956cd25622412f71a98be439b7611bd844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0502db2b_594478f0",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Done. Is that okay to also add `egl_platform::VULKAN()` to `SelectViewInVertexShader` and `NoAcceleration` so that we can get all performance data to compare?",
       "parentUuid": "0502db2b_594478f0",
+      "revId": "c8c20956cd25622412f71a98be439b7611bd844d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e14bcc_57f63333",
+        "filename": "src/tests/perf_tests/MultiviewPerf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-11-26T19:05:05Z",
+      "side": 1,
+      "message": "Yes that\u0027s a good idea :)",
+      "parentUuid": "2927e59f_9fe9ad87",
       "revId": "c8c20956cd25622412f71a98be439b7611bd844d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
