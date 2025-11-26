@@ -37,6 +37,7 @@ class WgpuDefaultBlockEncoder : public sh::Std140BlockEncoder
 {
   public:
     void advanceOffset(GLenum type,
+                       bool isFloat16,
                        const std::vector<unsigned int> &arraySizes,
                        bool isRowMajorMatrix,
                        int arrayStride,
@@ -47,8 +48,8 @@ class WgpuDefaultBlockEncoder : public sh::Std140BlockEncoder
             return;
         }
 
-        sh::Std140BlockEncoder::advanceOffset(type, arraySizes, isRowMajorMatrix, arrayStride,
-                                              matrixStride);
+        sh::Std140BlockEncoder::advanceOffset(type, isFloat16, arraySizes, isRowMajorMatrix,
+                                              arrayStride, matrixStride);
     }
 };
 

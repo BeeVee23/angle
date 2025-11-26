@@ -995,9 +995,6 @@ TEST_P(SimpleUniformTestES3, TernarySelectAnArrayElement)
 {
     constexpr char kFragShader[] = R"(#version 300 es
 precision mediump float;
-struct NestedUniforms {
-    vec2 x[5];
-};
 struct Uniforms {
     float a;
     float b[2];
@@ -1061,9 +1058,6 @@ TEST_P(SimpleUniformTestES3, TernarySelectAnArrayThenIndex)
 {
     constexpr char kFragShader[] = R"(#version 300 es
 precision mediump float;
-struct NestedUniforms {
-    vec2 x[5];
-};
 struct Uniforms {
     float a;
     float b[2];
@@ -2994,6 +2988,100 @@ TEST_P(UniformTestES31, PackedEncoderDoesNotApplyToCustomizedUBONamedDefaultUnif
             data[1] = floatBitsToUint(vec4(defaultUniformsBufferInstance.vec3Uniform2.x, defaultUniformsBufferInstance.vec3Uniform2.y, defaultUniformsBufferInstance.vec3Uniform2.z, 1.0));
             data[2] = floatBitsToUint(vec4(vec3Uniform1.x, vec3Uniform1.y, vec3Uniform1.z, 1.0));
             data[3] = floatBitsToUint(vec4(vec3Uniform2.x, vec3Uniform2.y, vec3Uniform2.z, 1.0));
+            my_color = vec4(1.0, 0.0, 0.0, 1.0);
+        })";
+
+    GLuint program = CompileProgram(essl31_shaders::vs::Simple(), kFragShader);
+    ASSERT_NE(program, 0u);
+    glUseProgram(program);
+
+    GLint vec3Uniform1Location = glGetUniformLocation(program, "vec3Uniform1");
+    ASSERT_NE(vec3Uniform1Location, -1);
+    GLfloat vec3Uniform1Value[3] = {11.0f, 12.0f, 13.0f};
+    glUniform3fv(vec3Uniform1Location, 1, vec3Uniform1Value);
+
+    GLint vec3Uniform2Location = glGetUniformLocation(program, "vec3Uniform2");
+    ASSERT_NE(vec3Uniform2Location, -1);
+    GLfloat vec3Uniform2Value[3] = {14.0f, 15.0f, 16.0f};
+    glUniform3fv(vec3Uniform2Location, 1, vec3Uniform2Value);
+
+    std::vector<float> uboData;
+    uboData.insert(uboData.end(), {1.0f, 2.0f, 3.0f, 0.0f});
+    uboData.insert(uboData.end(), {4.0f, 5.0f, 6.0f, 0.0f});
+    GLBuffer ubo;
+    glBindBufferBase(GL_UNIFORM_BUFFER, 0, ubo);
+    glBufferData(GL_UNIFORM_BUFFER, uboData.size() * sizeof(float), uboData.data(), GL_STATIC_DRAW);
+    ASSERT_GL_NO_ERROR();
+
+    GLuint uboIndex = glGetUniformBlockIndex(program, "defaultUniforms");
+    EXPECT_NE(GL_INVALID_INDEX, uboIndex);
+    glBindBufferRange(GL_UNIFORM_BUFFER, 0, ubo, 0, uboData.size() * sizeof(float));
+    glUniformBlockBinding(program, uboIndex, 0);
+
+    constexpr GLint kBufferSize = 4 * 4 * sizeof(GLuint);
+    GLBuffer buffer;
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffer);
+    glBufferData(GL_SHADER_STORAGE_BUFFER, kBufferSize, nullptr, GL_STATIC_DRAW);
+    glBindBufferRange(GL_SHADER_STORAGE_BUFFER, 0, buffer, 0, kBufferSize);
+
+    glClearColor(1.0, 1.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);
+
+    ASSERT_GL_NO_ERROR();
+
+    void *ptr = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0, kBufferSize, GL_MAP_READ_BIT);
+    ASSERT_GL_NO_ERROR();
+    ASSERT(ptr);
+    float *data = static_cast<float *>(ptr);
+
+    ASSERT_EQ(data[0], 1);
+    ASSERT_EQ(data[1], 2);
+    ASSERT_EQ(data[2], 3);
+    ASSERT_EQ(data[3], 1);
+    ASSERT_EQ(data[4], 4);
+    ASSERT_EQ(data[5], 5);
+    ASSERT_EQ(data[6], 6);
+    ASSERT_EQ(data[7], 1);
+    ASSERT_EQ(data[8], 11);
+    ASSERT_EQ(data[9], 12);
+    ASSERT_EQ(data[10], 13);
+    ASSERT_EQ(data[11], 1);
+    ASSERT_EQ(data[12], 14);
+    ASSERT_EQ(data[13], 15);
+    ASSERT_EQ(data[14], 16);
+    ASSERT_EQ(data[15], 1);
+
+    glUnmapBuffer(GL_SHADER_STORAGE_BUFFER);
+    glBindBuffer(GL_SHADER_STORAGE_BUFFER, 0);
+    glDeleteProgram(program);
+}
+
+// Same as PackedEncoderDoesNotApplyToCustomizedUBONamedDefaultUniforms, except the SSBO
+// data type is changed from uvec4 to vec4 to add more coverage
+TEST_P(UniformTestES31, PackedEncoderDoesNotApplyToCustomizedUBONamedDefaultUniformsV2)
+{
+    setWindowWidth(1);
+    setWindowHeight(1);
+
+    constexpr char kFragShader[] = R"(#version 310 es
+        precision mediump float;
+        layout(std140, binding=0) buffer debugBlock {
+            vec4 data[];
+        };
+        uniform vec3 vec3Uniform1;
+        uniform vec3 vec3Uniform2;
+        layout(std140) uniform defaultUniforms {
+            vec3 vec3Uniform1;
+            vec3 vec3Uniform2;
+        } defaultUniformsBufferInstance;
+
+        out highp vec4 my_color;
+        void main() {
+            data[0] = vec4(defaultUniformsBufferInstance.vec3Uniform1.x, defaultUniformsBufferInstance.vec3Uniform1.y, defaultUniformsBufferInstance.vec3Uniform1.z, 1.0);
+            data[1] = vec4(defaultUniformsBufferInstance.vec3Uniform2.x, defaultUniformsBufferInstance.vec3Uniform2.y, defaultUniformsBufferInstance.vec3Uniform2.z, 1.0);
+            data[2] = vec4(vec3Uniform1.x, vec3Uniform1.y, vec3Uniform1.z, 1.0);
+            data[3] = vec4(vec3Uniform2.x, vec3Uniform2.y, vec3Uniform2.z, 1.0);
             my_color = vec4(1.0, 0.0, 0.0, 1.0);
         })";
 
