@@ -119,6 +119,7 @@ class BlockLayoutEncoder
     virtual ~BlockLayoutEncoder() {}
 
     virtual BlockMemberInfo encodeType(GLenum type,
+                                       bool isFloat16,
                                        const std::vector<unsigned int> &arraySizes,
                                        bool isRowMajorMatrix);
     // Advance the offset based on struct size and array dimensions.  Size can be calculated with
@@ -145,11 +146,13 @@ class BlockLayoutEncoder
     void align(size_t baseAlignment);
 
     virtual void getBlockLayoutInfo(GLenum type,
+                                    bool isFloat16,
                                     const std::vector<unsigned int> &arraySizes,
                                     bool isRowMajorMatrix,
                                     int *arrayStrideOut,
                                     int *matrixStrideOut) = 0;
     virtual void advanceOffset(GLenum type,
+                               bool isFloat16,
                                const std::vector<unsigned int> &arraySizes,
                                bool isRowMajorMatrix,
                                int arrayStride,
@@ -169,12 +172,14 @@ class StubBlockEncoder : public BlockLayoutEncoder
 
   protected:
     void getBlockLayoutInfo(GLenum type,
+                            bool isFloat16,
                             const std::vector<unsigned int> &arraySizes,
                             bool isRowMajorMatrix,
                             int *arrayStrideOut,
                             int *matrixStrideOut) override;
 
     void advanceOffset(GLenum type,
+                       bool isFloat16,
                        const std::vector<unsigned int> &arraySizes,
                        bool isRowMajorMatrix,
                        int arrayStride,
@@ -192,6 +197,7 @@ class PackedSPIRVBlockEncoder : public BlockLayoutEncoder
     PackedSPIRVBlockEncoder();
 
     BlockMemberInfo encodeType(GLenum type,
+                               bool isFloat16,
                                const std::vector<unsigned int> &arraySizes,
                                bool isRowMajorMatrix) override;
 
@@ -208,11 +214,13 @@ class PackedSPIRVBlockEncoder : public BlockLayoutEncoder
 
   protected:
     void getBlockLayoutInfo(GLenum type,
+                            bool isFloat16,
                             const std::vector<unsigned int> &arraySizes,
                             bool isRowMajorMatrix,
                             int *arrayStrideOut,
                             int *matrixStrideOut) override;
     void advanceOffset(GLenum type,
+                       bool isFloat16,
                        const std::vector<unsigned int> &arraySizes,
                        bool isRowMajorMatrix,
                        int arrayStride,
@@ -220,6 +228,10 @@ class PackedSPIRVBlockEncoder : public BlockLayoutEncoder
 
     virtual size_t getBaseAlignment(const ShaderVariable &variable) const;
     virtual size_t getTypeBaseAlignment(GLenum type, bool isRowMajorMatrix) const;
+
+  private:
+    bool isVectorStraddle(GLenum type);
+    void adjustAlignmentForStraddleVector();
 };
 
 // Block layout according to the std140 block layout
@@ -235,11 +247,13 @@ class Std140BlockEncoder : public BlockLayoutEncoder
 
   protected:
     void getBlockLayoutInfo(GLenum type,
+                            bool isFloat16,
                             const std::vector<unsigned int> &arraySizes,
                             bool isRowMajorMatrix,
                             int *arrayStrideOut,
                             int *matrixStrideOut) override;
     void advanceOffset(GLenum type,
+                       bool isFloat16,
                        const std::vector<unsigned int> &arraySizes,
                        bool isRowMajorMatrix,
                        int arrayStride,
