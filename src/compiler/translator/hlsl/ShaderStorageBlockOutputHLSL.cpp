@@ -125,7 +125,7 @@ const BlockMemberInfo GetBlockMemberInfoByType(const TType &type,
     {
         arraySizes.assign(typeArraySizes.begin(), typeArraySizes.end());
     }
-    return encoder->encodeType(GLVariableType(type), arraySizes, rowMajor);
+    return encoder->encodeType(GLVariableType(type), false, arraySizes, rowMajor);
 }
 
 const TField *GetFieldMemberInShaderStorageBlock(const TInterfaceBlock *interfaceBlock,
