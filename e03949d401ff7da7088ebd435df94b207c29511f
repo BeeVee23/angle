@@ -22,6 +22,30 @@
       },
       "revId": "e03949d401ff7da7088ebd435df94b207c29511f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac946ce_f7f6eaa7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5141,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-26T15:28:26Z",
+      "side": 1,
+      "message": "Sorry. It should be deprecated.",
+      "parentUuid": "966ed612_b7fbeca4",
+      "range": {
+        "startLine": 5134,
+        "startChar": 7,
+        "endLine": 5141,
+        "endChar": 30
+      },
+      "revId": "e03949d401ff7da7088ebd435df94b207c29511f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
