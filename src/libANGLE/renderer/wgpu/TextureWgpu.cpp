@@ -342,9 +342,17 @@ angle::Result TextureWgpu::copySubImageImpl(const gl::Context *context,
         const angle::Format &srcFormat =
             angle::Format::Get(colorReadRT->getImage()->getIntendedFormatID());
         const angle::Format &dstAngleFormat = dstFormat.getIntendedFormat();
-        return contextWgpu->getUtils()->copyImage(
-            contextWgpu, colorReadRT->getTextureView(), dstView, clippedSourceArea,
-            modifiedDestOffset, srcSize, dstSize, srcFormat, dstAngleFormat.id, dstActualFormatID);
+        gl::Rectangle finalSourceArea       = clippedSourceArea;
+        if (isViewportFlipY)
+        {
+            finalSourceArea.y = colorReadRT->getImage()->getTextureDescriptor().size.height -
+                                finalSourceArea.y - finalSourceArea.height;
+        }
+
+        return contextWgpu->getUtils()->copyImage(contextWgpu, colorReadRT->getTextureView(),
+                                                  dstView, finalSourceArea, modifiedDestOffset,
+                                                  srcSize, dstSize, false, false, srcFormat,
+                                                  dstAngleFormat.id, dstActualFormatID);
     }
 
     return getImage()->copyImageCpuReadback(
@@ -463,11 +471,17 @@ angle::Result TextureWgpu::copySubTextureImpl(const gl::Context *context,
         const angle::Format &srcFormat =
             sourceTextureWgpu->getBaseLevelFormat(contextWgpu).getIntendedFormat();
 
+        gl::Rectangle sourceRect(sourceBox.x, sourceBox.y, sourceBox.width, sourceBox.height);
+        if (unpackFlipY)
+        {
+            sourceRect.y = sourceTextureWgpu->getImage()->getTextureDescriptor().size.height -
+                           sourceRect.y - sourceRect.height;
+        }
+
         return contextWgpu->getUtils()->copyImage(
-            contextWgpu, srcView, dstView,
-            gl::Rectangle(sourceBox.x, sourceBox.y, sourceBox.width, sourceBox.height), destOffset,
-            srcSize, dstSize, srcFormat, dstWebgpuFormat.getIntendedFormatID(),
-            dstWebgpuFormat.getActualImageFormatID());
+            contextWgpu, srcView, dstView, sourceRect, destOffset, srcSize, dstSize,
+            unpackPremultiplyAlpha, unpackUnmultiplyAlpha, srcFormat,
+            dstWebgpuFormat.getIntendedFormatID(), dstWebgpuFormat.getActualImageFormatID());
     }
 
     const gl::ImageDesc &srcImageDesc = sourceTextureWgpu->mState.getImageDesc(
