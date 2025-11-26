@@ -245,6 +245,30 @@
       },
       "revId": "8763bb56f0a39be8c5ea82841deac7f2a0fe6665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e9da2a_75ba49b8",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 4281,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-26T20:59:07Z",
+      "side": 1,
+      "message": "Measured driver_overhead_2 on Pixel 8, the change reduces cpu instruction count by 1.5%. No measurable change in genshin_impact.",
+      "parentUuid": "9928c821_81323782",
+      "range": {
+        "startLine": 4270,
+        "startChar": 6,
+        "endLine": 4281,
+        "endChar": 0
+      },
+      "revId": "8763bb56f0a39be8c5ea82841deac7f2a0fe6665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
