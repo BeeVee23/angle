@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aefd2b_8302f8a9",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4235,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-26T15:22:01Z",
+      "side": 1,
+      "message": "Something went wrong here 😄",
+      "range": {
+        "startLine": 4234,
+        "startChar": 0,
+        "endLine": 4235,
+        "endChar": 90
+      },
+      "revId": "49909918a57e02e0274845eb0c49a175c9a54dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
