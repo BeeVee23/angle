@@ -16,6 +16,24 @@
       "message": "Should this fix be in `getEnabledLevelCount()` itself? It\u0027s strange for that helper to return something `\u003c\u003d 0`",
       "revId": "df24ddc982ceaa677d3a485bfd070cbe900d5868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b57227_e274aa91",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4409,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-11-26T09:37:31Z",
+      "side": 1,
+      "message": "I thought it should be a Vulkan backend fix so that I didn\u0027t change `TextureState` function. But you are right, move `std::max` to the `getEnabledLevelCount` in Patchset 2.",
+      "parentUuid": "2ca7c177_73ca15e3",
+      "revId": "df24ddc982ceaa677d3a485bfd070cbe900d5868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
