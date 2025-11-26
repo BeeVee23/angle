@@ -251,6 +251,7 @@ void MetalAlignmentVisitor::visitVariable(const sh::ShaderVariable &variable, bo
 BlockLayoutEncoderMTL::BlockLayoutEncoderMTL() : BlockLayoutEncoder() {}
 
 void BlockLayoutEncoderMTL::getBlockLayoutInfo(GLenum type,
+                                               bool isFloat16,
                                                const std::vector<unsigned int> &arraySizes,
                                                bool isRowMajorMatrix,
                                                int *arrayStrideOut,
@@ -353,6 +354,7 @@ size_t BlockLayoutEncoderMTL::getShaderVariableSize(const sh::ShaderVariable &st
 }
 
 void BlockLayoutEncoderMTL::advanceOffset(GLenum type,
+                                          bool isFloat16,
                                           const std::vector<unsigned int> &arraySizes,
                                           bool isRowMajorMatrix,
                                           int arrayStride,
