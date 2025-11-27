@@ -187,7 +187,9 @@ angle::Result CLContextVk::getSupportedImageFormats(cl::MemFlags flags,
         VkFormatProperties formatProperties;
         VkFormat vkFormat = getVkFormatFromCL(format);
         ASSERT(vkFormat != VK_FORMAT_UNDEFINED);
-        vkGetPhysicalDeviceFormatProperties(physicalDevice, vkFormat, &formatProperties);
+        ANGLE_VK_CALL(
+            angle::VulkanApiPerfCounterGroup::Other,
+            vkGetPhysicalDeviceFormatProperties(physicalDevice, vkFormat, &formatProperties));
         if (formatProperties.optimalTilingFeatures != 0)
         {
             supportedFormats.push_back(format);

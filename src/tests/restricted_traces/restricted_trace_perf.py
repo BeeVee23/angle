@@ -253,7 +253,7 @@ def run_trace(trace, args, screenshot_device_dir):
         memory_process = run_async_adb_shell_command(memory_command)
 
     flags = [
-        '--gtest_filter=TraceTest.' + trace, '--use-gl=native', '--verbose', '--verbose-logging'
+        '--gtest_filter=TraceTest.' + trace, '--use-gl=angle', '--verbose', '--verbose-logging'
     ]
     if mode != '':
         flags.append('--' + mode)
@@ -277,6 +277,8 @@ def run_trace(trace, args, screenshot_device_dir):
         flags.append('--add-swap-into-gpu-time')
     if args.add_swap_into_frame_wall_time:
         flags.append('--add-swap-into-frame-wall-time')
+    if args.track_vulkan_api_wall_time:
+        flags.append('--track-vulkan-api-wall-time 1')
 
     # Build a command that can be run directly over ADB, for example:
     r'''
@@ -465,6 +467,22 @@ def get_frame_wall_time():
     return frame_wall_time
 
 
+def get_vk_api_wall_time():
+    # Pull the results from the device and parse
+    result = run_adb_shell_command_with_run_as('cat ' + _global.storage_dir + '/out.txt')
+    vk_api_wall_time = '0'
+
+    for line in result.splitlines():
+        # Look for "vk_api_wall_time" in the line and grab the second to last entry:
+        logging.debug('Checking line: %s' % line)
+
+        if "vk_api_wall_time" in line:
+            vk_api_wall_time = line.split()[-2]
+            break
+
+    return vk_api_wall_time
+
+
 def get_cpu_time():
     # Pull the results from the device and parse
     result = run_adb_shell_command_with_run_as('cat ' + _global.storage_dir + '/out.txt')
@@ -629,8 +647,8 @@ def collect_cpu_inst(done_event, test_fixedtime, results):
 
         # Filter simpleperf record within actual test running time
         temp_filter_file = run_adb_shell_command('mktemp /data/local/tmp/tmp.XXXXXX').strip()
-        run_adb_shell_command(f'echo "CLOCK monotonic\n\
-            GLOBAL_BEGIN {start_ns}\n\
+        run_adb_shell_command(f'echo "CLOCK monotonic\n \
+            GLOBAL_BEGIN {start_ns}\n \
             GLOBAL_END {end_ns}" > {temp_filter_file}')
 
         perf_output = run_adb_shell_command(f'''simpleperf report \
@@ -915,6 +933,11 @@ def main():
         help='Adds swap/offscreen blit into the frame_wall_time tracking',
         action='store_true',
         default=False)
+    parser.add_argument(
+        '--track-vulkan-api-wall-time',
+        help='Enables ANGLE vulkan back-end `vk*()` calls wall time tracking',
+        action='store_true',
+        default=False)
 
     args = parser.parse_args()
 
@@ -977,6 +1000,7 @@ def run_traces(args):
         'wall_time': 15,
         'gpu_time': 15,
         'frame_wall_time': 15,
+        'vk_api_wall_time': 16,
         'cpu_time': 15,
         'gpu_power': 10,
         'cpu_power': 10,
@@ -994,45 +1018,49 @@ def run_traces(args):
     if args.walltimeonly:
         print('%-*s' % (trace_width, 'wall_time_per_frame'))
     else:
-        print('%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s' % (
-            column_width['trace'],
-            'trace',
-            column_width['wall_time'],
-            'wall_time',
-            column_width['gpu_time'],
-            'gpu_time',
-            column_width['frame_wall_time'],
-            'frame_wall_time',
-            column_width['cpu_time'],
-            'cpu_time',
-            column_width['gpu_power'],
-            'gpu_power',
-            column_width['cpu_power'],
-            'cpu_power',
-            column_width['gpu_mem_sustained'],
-            'gpu_mem_sustained',
-            column_width['gpu_mem_peak'],
-            'gpu_mem_peak',
-            column_width['proc_mem_median'],
-            'proc_mem_median',
-            column_width['proc_mem_peak'],
-            'proc_mem_peak',
-            column_width['process_cpuinst'],
-            'process_cpuinst',
-            column_width['gfxlib_cpuinst'],
-            'gfxlib_cpuinst',
-            column_width['angle_cpuinst'],
-            'angle_cpuinst',
-            column_width['vulkan_cpuinst'],
-            'vulkan_cpuinst',
-            column_width['gles_cpuinst'],
-            'gles_cpuinst',
-        ))
+        print(
+            '%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s'
+            % (
+                column_width['trace'],
+                'trace',
+                column_width['wall_time'],
+                'wall_time',
+                column_width['gpu_time'],
+                'gpu_time',
+                column_width['frame_wall_time'],
+                'frame_wall_time',
+                column_width['vk_api_wall_time'],
+                'vk_api_wall_time',
+                column_width['cpu_time'],
+                'cpu_time',
+                column_width['gpu_power'],
+                'gpu_power',
+                column_width['cpu_power'],
+                'cpu_power',
+                column_width['gpu_mem_sustained'],
+                'gpu_mem_sustained',
+                column_width['gpu_mem_peak'],
+                'gpu_mem_peak',
+                column_width['proc_mem_median'],
+                'proc_mem_median',
+                column_width['proc_mem_peak'],
+                'proc_mem_peak',
+                column_width['process_cpuinst'],
+                'process_cpuinst',
+                column_width['gfxlib_cpuinst'],
+                'gfxlib_cpuinst',
+                column_width['angle_cpuinst'],
+                'angle_cpuinst',
+                column_width['vulkan_cpuinst'],
+                'vulkan_cpuinst',
+                column_width['gles_cpuinst'],
+                'gles_cpuinst',
+            ))
         output_writer.writerow([
-            'trace', 'wall_time(ms)', 'gpu_time(ms)', 'frame_wall_time(ms)', 'cpu_time(ms)',
-            'gpu_power(W)', 'cpu_power(W)', 'gpu_mem_sustained', 'gpu_mem_peak', 'proc_mem_median',
-            'proc_mem_peak', 'process_cpuinst', 'gfxlib_cpuinst', 'angle_cpuinst',
-            'vulkan_cpuinst', 'gles_cpuinst'
+            'trace', 'wall_time(ms)', 'gpu_time(ms)', 'frame_wall_time(ms)',
+            'vk_api_wall_time(ms)', 'cpu_time(ms)', 'gpu_power(W)', 'cpu_power(W)',
+            'gpu_mem_sustained', 'gpu_mem_peak', 'proc_mem_median', 'proc_mem_peak',
+            'process_cpuinst', 'gfxlib_cpuinst', 'angle_cpuinst', 'vulkan_cpuinst', 'gles_cpuinst'
         ])
 
     if args.power:
@@ -1048,6 +1076,7 @@ def run_traces(args):
     wall_times = defaultdict(dict)
     gpu_times = defaultdict(dict)
     frame_wall_times = defaultdict(dict)
+    vk_api_wall_times = defaultdict(dict)
     cpu_times = defaultdict(dict)
     gpu_powers = defaultdict(dict)
     cpu_powers = defaultdict(dict)
@@ -1210,6 +1239,7 @@ def run_traces(args):
         wall_times.clear()
         gpu_times.clear()
         frame_wall_times.clear()
+        vk_api_wall_times.clear()
         cpu_times.clear()
         gpu_powers.clear()
         cpu_powers.clear()
@@ -1356,6 +1386,8 @@ def run_traces(args):
 
                 frame_wall_time = get_frame_wall_time()
 
+                vk_api_wall_time = get_vk_api_wall_time()
+
                 cpu_time = get_cpu_time()
 
                 gpu_mem_sustained, gpu_mem_peak = 0, 0
@@ -1385,6 +1417,10 @@ def run_traces(args):
                 if len(frame_wall_times[test]) == 0:
                     frame_wall_times[test] = defaultdict(list)
                 frame_wall_times[test][renderer].append(safe_cast_float(frame_wall_time))
+
+                if len(vk_api_wall_times[test]) == 0:
+                    vk_api_wall_times[test] = defaultdict(list)
+                vk_api_wall_times[test][renderer].append(safe_cast_float(vk_api_wall_time))
 
                 if len(cpu_times[test]) == 0:
                     cpu_times[test] = defaultdict(list)
@@ -1438,7 +1474,7 @@ def run_traces(args):
                     print('%-*s' % (trace_width, wall_time))
                 else:
                     print(
-                        '%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*i %-*i %-*i %-*i %-*s %-*s %-*s %-*s %-*s'
+                        '%-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*s %-*i %-*i %-*i %-*i %-*s %-*s %-*s %-*s %-*s'
                         % (
                             column_width['trace'],
                             trace_name,
@@ -1448,6 +1484,8 @@ def run_traces(args):
                             gpu_time,
                             column_width['frame_wall_time'],
                             frame_wall_time,
+                            column_width['vk_api_wall_time'],
+                            vk_api_wall_time,
                             column_width['cpu_time'],
                             cpu_time,
                             column_width['gpu_power'],
@@ -1475,9 +1513,9 @@ def run_traces(args):
                         ))
                     output_writer.writerow([
                         mode + renderer + '_' + test, wall_time, gpu_time, frame_wall_time,
-                        cpu_time, gpu_power, cpu_power, gpu_mem_sustained, gpu_mem_peak,
-                        proc_mem_median, proc_mem_peak, process_cpuinst, gfxlib_cpuinst,
-                        angle_cpuinst, vulkan_cpuinst, gles_cpuinst
+                        vk_api_wall_time, cpu_time, gpu_power, cpu_power, gpu_mem_sustained,
+                        gpu_mem_peak, proc_mem_median, proc_mem_peak, process_cpuinst,
+                        gfxlib_cpuinst, angle_cpuinst, vulkan_cpuinst, gles_cpuinst
                     ])
 
 
@@ -1507,6 +1545,9 @@ def run_traces(args):
             populate_row(rows, name, results)
 
         for name, results in frame_wall_times.items():
+            populate_row(rows, name, results)
+
+        for name, results in vk_api_wall_times.items():
             populate_row(rows, name, results)
 
         for name, results in cpu_times.items():
