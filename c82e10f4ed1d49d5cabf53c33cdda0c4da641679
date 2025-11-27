@@ -34,6 +34,24 @@
       "parentUuid": "dfbbcf87_5e6fc6e1",
       "revId": "c82e10f4ed1d49d5cabf53c33cdda0c4da641679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795ce7d5_bfe7187c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-27T04:22:46Z",
+      "side": 1,
+      "message": "And now I see `Patches` is missing (the change is 3 years old as you might have noticed :-S)",
+      "parentUuid": "4e1a9421_62a9bc98",
+      "revId": "c82e10f4ed1d49d5cabf53c33cdda0c4da641679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
