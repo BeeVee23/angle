@@ -16,6 +16,24 @@
       "message": "nit: maybe it is better to sort the keys by alphabetical order?\n\n```\nconstexpr angle::PackedEnumMap\u003cgl::PrimitiveMode, gl::PrimitiveMode\u003e kPrimitiveModeClass \u003d {{\n    {gl::PrimitiveMode::LineLoop, gl::PrimitiveMode::Lines},\n    {gl::PrimitiveMode::Lines, gl::PrimitiveMode::Lines},\n    {gl::PrimitiveMode::LinesAdjacency, gl::PrimitiveMode::Lines},\n    {gl::PrimitiveMode::LineStrip, gl::PrimitiveMode::Lines},\n    {gl::PrimitiveMode::LineStripAdjacency, gl::PrimitiveMode::Lines},\n    {gl::PrimitiveMode::Points, gl::PrimitiveMode::Points},\n    {gl::PrimitiveMode::TriangleFan, gl::PrimitiveMode::Triangles},\n    {gl::PrimitiveMode::Triangles, gl::PrimitiveMode::Triangles},\n    {gl::PrimitiveMode::TrianglesAdjacency, gl::PrimitiveMode::Triangles},\n    {gl::PrimitiveMode::TriangleStrip, gl::PrimitiveMode::Triangles},\n    {gl::PrimitiveMode::TriangleStripAdjacency, gl::PrimitiveMode::Triangles},\n    // Use Unused1 as a placeholder for \"uninitialized\".  Using that instead of InvalidEnum allows a\n    // look up in this table and avoid special-casing it.\n    {gl::PrimitiveMode::Unused1, gl::PrimitiveMode::InvalidEnum},\n}};\n```",
       "revId": "c82e10f4ed1d49d5cabf53c33cdda0c4da641679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1a9421_62a9bc98",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-11-27T04:19:14Z",
+      "side": 1,
+      "message": "The order matches the `PrimitiveMode` enum! https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/common/PackedEnums.h;l\u003d250;drc\u003da02670d6565d412cf60542ca35b06a16ccceb443",
+      "parentUuid": "dfbbcf87_5e6fc6e1",
+      "revId": "c82e10f4ed1d49d5cabf53c33cdda0c4da641679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
