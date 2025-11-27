@@ -58,6 +58,13 @@ double GetCurrentSystemTime()
     return currentTime.tv_sec + currentTime.tv_nsec * 1e-9;
 }
 
+uint64_t GetPerformanceTimeNs()
+{
+    struct timespec currentTime;
+    clock_gettime(CLOCK_MONOTONIC, &currentTime);
+    return static_cast<uint64_t>(currentTime.tv_sec) * 1000'000'000 + currentTime.tv_nsec;
+}
+
 void SetCurrentThreadName(const char *name)
 {
     // There's a 15-character (16 including '\0') limit.  If the name is too big (and ERANGE is

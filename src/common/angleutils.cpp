@@ -21,6 +21,70 @@ namespace angle
 // dirtyPointer is a special value that will make the comparison with any valid pointer fail and
 // force the renderer to re-apply the state.
 const uintptr_t DirtyPointer = std::numeric_limits<uintptr_t>::max();
+
+const char *GetVulkanApiPerfCounterGroupName(VulkanApiPerfCounterGroup group)
+{
+#define ANGLE_VK_API_PERF_COUNTER_CASE_GROUP_RETURN_NAME(GROUP) \
+    case VulkanApiPerfCounterGroup::GROUP:                      \
+        return ANGLE_STRINGIFY(GROUP);
+
+    switch (group)
+    {
+        ANGLE_VK_API_PERF_COUNTER_GROUPS_X(ANGLE_VK_API_PERF_COUNTER_CASE_GROUP_RETURN_NAME)
+        default:
+            UNREACHABLE();
+            return "INVALID_VulkanApiPerfCounterGroup";
+    }
+
+#undef ANGLE_VK_API_PERF_COUNTER_CASE_GROUP_RETURN_NAME
+}
+
+const char *GetVulkanApiPerfCounterTypeName(VulkanApiPerfCounterType type)
+{
+#define ANGLE_VK_API_PERF_COUNTER_CASE_TYPE_RETURN_NAME(TYPE) \
+    case VulkanApiPerfCounterType::TYPE:                      \
+        return ANGLE_STRINGIFY(TYPE);
+
+    switch (type)
+    {
+        ANGLE_VK_API_PERF_COUNTER_TYPES_X(ANGLE_VK_API_PERF_COUNTER_CASE_TYPE_RETURN_NAME)
+        default:
+            UNREACHABLE();
+            return "INVALID_VulkanApiPerfCounterType";
+    }
+
+#undef ANGLE_VK_API_PERF_COUNTER_CASE_TYPE_RETURN_NAME
+}
+
+const char *GetVulkanApiPerfCounterName(VulkanApiPerfCounterGroup group,
+                                        VulkanApiPerfCounterType type)
+{
+#define ANGLE_VK_API_PERF_COUNTER_CASE_TYPE_RETURN_COUNTER_NAME(TYPE, GROUP) \
+    case VulkanApiPerfCounterType::TYPE:                                     \
+        return ANGLE_STRINGIFY(vk##GROUP##Api##TYPE);
+
+#define ANGLE_VK_API_PERF_COUNTER_CASE_GROUP_SWITCH_TYPE(GROUP)                 \
+    case VulkanApiPerfCounterGroup::GROUP:                                      \
+        switch (type)                                                           \
+        {                                                                       \
+            ANGLE_VK_API_PERF_COUNTER_TYPES_X(                                  \
+                ANGLE_VK_API_PERF_COUNTER_CASE_TYPE_RETURN_COUNTER_NAME, GROUP) \
+            default:                                                            \
+                UNREACHABLE();                                                  \
+                return "INVALID_VulkanApiPerfCounterType";                      \
+        }
+
+    switch (group)
+    {
+        ANGLE_VK_API_PERF_COUNTER_GROUPS_X(ANGLE_VK_API_PERF_COUNTER_CASE_GROUP_SWITCH_TYPE)
+        default:
+            UNREACHABLE();
+            return "INVALID_VulkanApiPerfCounterGroup";
+    }
+
+#undef ANGLE_VK_API_PERF_COUNTER_CASE_TYPE_RETURN_COUNTER_NAME
+#undef ANGLE_VK_API_PERF_COUNTER_CASE_GROUP_SWITCH_TYPE
+}
 }  // namespace angle
 
 std::string ArrayString(unsigned int i)
