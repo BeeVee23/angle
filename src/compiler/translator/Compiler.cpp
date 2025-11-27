@@ -512,9 +512,12 @@ TIntermBlock *TCompiler::compileTreeForTesting(const char *const shaderStrings[]
 
 TIntermBlock *TCompiler::compileTreeImpl(const char *const shaderStrings[],
                                          size_t numStrings,
-                                         const ShCompileOptions &compileOptions)
+                                         const ShCompileOptions &compileOptions_)
 {
     // Remember the compile options for helper functions such as validateAST.
+    ShCompileOptions compileOptions = compileOptions_;
+    compileOptions.useIR            = true;
+
     mCompileOptions = compileOptions;
 
     clearResults();
