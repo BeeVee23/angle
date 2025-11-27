@@ -22,6 +22,30 @@
       },
       "revId": "6324d4f4f8a976f83afdabb75958216c1c733b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b8dab5_d0dfed60",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 6419,
+      "author": {
+        "id": 3482110
+      },
+      "writtenOn": "2025-11-27T01:22:16Z",
+      "side": 1,
+      "message": "Oh yes, I need to consider not only ARM but also other vendors.",
+      "parentUuid": "a24f5022_8e62f319",
+      "range": {
+        "startLine": 6419,
+        "startChar": 56,
+        "endLine": 6419,
+        "endChar": 81
+      },
+      "revId": "6324d4f4f8a976f83afdabb75958216c1c733b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
