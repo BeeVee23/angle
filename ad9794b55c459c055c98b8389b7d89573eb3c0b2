@@ -22,6 +22,30 @@
       },
       "revId": "ad9794b55c459c055c98b8389b7d89573eb3c0b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb9efca_9bcf253e",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-11-28T11:21:50Z",
+      "side": 1,
+      "message": "I also noticed this, but ANGLE is selected in a different way, using:\n```\nsettings put global angle_gl_driver_selection_pkgs com.android.angle.test\nsettings put global angle_gl_driver_selection_values angle\n```\nThese settings affecting Android platform GLES loading.\n\nSo the test \"thinks\" it uses \"native\", but will be using ANGLE from the same package. I did not check if this makes any difference on performance (`angle_trace_tests` using ANGLE directly, or indirectly by means of the system settings)",
+      "parentUuid": "c73605b4_ca79e8ad",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "ad9794b55c459c055c98b8389b7d89573eb3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
