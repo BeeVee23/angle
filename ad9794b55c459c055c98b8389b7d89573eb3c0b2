@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73605b4_ca79e8ad",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 4313932
+      },
+      "writtenOn": "2025-11-28T06:14:52Z",
+      "side": 1,
+      "message": "\"restricted_trace_perf.py\" scrirpt chooses whether to use native gles driver or angle by using this command:\n\"settings put global angle_gl_driver_selection_values native\"\n\nThus it seems if \"--use-gl\u003dangle\" is passed, native gles driver can not be selected.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "ad9794b55c459c055c98b8389b7d89573eb3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
