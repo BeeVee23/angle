@@ -46,6 +46,30 @@
       },
       "revId": "ad9794b55c459c055c98b8389b7d89573eb3c0b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f738eae1_41f9c7bc",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-11-28T11:25:47Z",
+      "side": 1,
+      "message": "\u003e Thus it seems if \"--use-gl\u003dangle\" is passed, native gles driver can not be selected.\n\nSorry. I read your comment not carefully.\n\nThe \u0027--use-gl\u003dangle\u0027 change was not intentional (used for local debugging on older device). Thank you very much for pointing it out!",
+      "parentUuid": "dbb9efca_9bcf253e",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "ad9794b55c459c055c98b8389b7d89573eb3c0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
