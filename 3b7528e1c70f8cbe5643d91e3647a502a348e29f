@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5bf748_39c1a664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-11-28T23:26:55Z",
+      "side": 1,
+      "message": "@timvp@google.com - you added this skip \n`ANGLE_SKIP_TEST_IF(getDriverType() !\u003d GLESDriverType::SystemEGL);` in the test\n`GetPlatformDisplayAndroidValidation` but you did not remove these tests from the expectations file -\u003e https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/tests/angle_end2end_tests_expectations.txt#2189\n\nwas this intentional?",
+      "revId": "3b7528e1c70f8cbe5643d91e3647a502a348e29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
