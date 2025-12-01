@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b1ee99_4adbe56b",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T15:40:02Z",
+      "side": 1,
+      "message": "`CLOCK_MONOTONIC` is affected by the CPU frequency. `CLOCK_MONOTONIC_RAW` isn\u0027t. You probably want the latter.",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77439028_ce3af3b7",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T15:40:02Z",
+      "side": 1,
+      "message": "FWIW, the name should be `ANGLE_VK_CALL_TRY`. `TRY` is the suffix to say this is an (explicit) exception handling thing like `try` in C++.",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148c3f64_99893029",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T15:40:02Z",
+      "side": 1,
+      "message": "```suggestion\n            \"angle_enable_vulkan_api_perf_counters currently does not have Apple platforms support\"\n```",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec807241_423c2245",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T15:40:02Z",
+      "side": 1,
+      "message": "nit: These should all be `void`\n\n```suggestion\n            command;                      \\\n```",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
