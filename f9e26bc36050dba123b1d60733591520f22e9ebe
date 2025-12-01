@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30a60ff0_7c863c48",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 30
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-01T20:22:24Z",
+      "side": 1,
+      "message": "Maybe it is clearer to change the description to the following?\n\n```\nSimulate VK_QCOM_tile_memory_heap for images on GPUs that do not support VK_QCOM_tile_memory_heap extension for testing purpose.\n```",
+      "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f19f7bb_267bb26f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 6667,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-01T20:22:24Z",
+      "side": 1,
+      "message": "Do you intend to add the feature condition for `simulateTileMemoryForTesting` after the implementation CLs, too?\n\n```\nANGLE_FEATURE_CONDITION(\u0026mFeatures, simulateTileMemoryForTesting, !mFeatures.supportsTileMemoryHeap.enabled);\n```",
+      "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9089e31_7f41a533",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 30
