@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640a6681_1e333129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-01T19:21:59Z",
+      "side": 1,
+      "message": "Hi, let me know how much you dislike this, however it has proven a way to tighten up memcpy-happy code ...",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
