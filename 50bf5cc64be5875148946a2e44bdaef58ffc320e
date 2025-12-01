@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df951111_32fc4885",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 5190,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T18:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16d8752_26fdc38f",
+      "range": {
+        "startLine": 5190,
+        "startChar": 22,
+        "endLine": 5190,
+        "endChar": 34
+      },
+      "revId": "50bf5cc64be5875148946a2e44bdaef58ffc320e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c56d3d77_83161fcc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-12-01T17:24:25Z",
       "side": 1,
       "message": "Why not just use `supportsExtendedDynamicState` instead of adding another feature flag? We have way too much feature flags.",
+      "range": {
+        "startLine": 6027,
+        "startChar": 40,
+        "endLine": 6027,
+        "endChar": 72
+      },
+      "revId": "50bf5cc64be5875148946a2e44bdaef58ffc320e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06ac064_4382d26d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 6027,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T18:08:53Z",
+      "side": 1,
+      "message": "Because of driver bugs. We used to have one flag, then ended up splitting them in the past. Maybe one day we can consolidate again, but I\u0027d rather have a separate toggle here in case yet another driver bug is exposed from this dynamic state (that we never used before).",
+      "parentUuid": "c56d3d77_83161fcc",
       "range": {
         "startLine": 6027,
         "startChar": 40,
