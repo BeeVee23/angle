@@ -16,6 +16,74 @@
       "message": "Hi, let me know how much you dislike this, however it has proven a way to tighten up memcpy-happy code ...",
       "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4391fc0e_27277ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T19:59:46Z",
+      "side": 1,
+      "message": "Is it worth keeping the `mem` in the name to make it clear these aren\u0027t doing something like `std::array::fill`, which as the comment in `FillWithNullptr` points out is slower? Typically functions getting C++-y args like span don\u0027t call `mem*`. There are other implications too, like `memset` clearing padding where a loop+set_to_{} wouldn\u0027t.\n\nIf you agree, we can call these `SpanMemcpy`, `SpanMemmove` and `SpanMemset` to make it extra clear to the caller.",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d42e836_de2b1f3c",
+        "filename": "src/common/span_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T19:59:46Z",
+      "side": 1,
+      "message": "In our coding style, this would be `SpanCopy`\n\n```suggestion\ninline void SpanCopy(angle::Span\u003cT1, N1\u003e dst, angle::Span\u003cT2, N2\u003e src)\n```",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277e47cf_d9f4f918",
+        "filename": "src/common/span_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T19:59:46Z",
+      "side": 1,
+      "message": "```suggestion\ninline void SpanMove(angle::Span\u003cT1, N1\u003e dst, angle::Span\u003cT2, N2\u003e src)\n```",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc0fd35_8f07355b",
+        "filename": "src/common/span_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T19:59:46Z",
+      "side": 1,
+      "message": "```suggestion\ninline void SpanSet(angle::Span\u003cT, N\u003e dst, uint8_t val)\n```",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
