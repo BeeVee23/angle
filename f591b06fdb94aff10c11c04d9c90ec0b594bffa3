@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8eca3e5_d792af44",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T18:36:46Z",
+      "side": 1,
+      "message": "From the man page:\n\n\u003e The  CLOCK_MONOTONIC clock is not affected by discontinuous jumps in the system time (e.g., if the system administrator manually changes the clock), but is affected by frequency adjustments.  ...\n\n---\n\n\u003e CLOCK_MONOTONIC_RAW\nSimilar  to CLOCK_MONOTONIC, but provides access to a raw hardware-based time that is not subject to frequency adjustments.  ...",
+      "parentUuid": "b6e66df9_9d4b8e51",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77439028_ce3af3b7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 5
