@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cf0b0a_d2f90e7e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 6667,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T20:44:15Z",
+      "side": 1,
+      "message": "We shouldn\u0027t enable that anywhere outside tests, that\u0027s best done in end2end tests with e.g. `ES2_Vulkan().enable(Feature::SimulateTileMemoryForTesting)`",
+      "parentUuid": "8f19f7bb_267bb26f",
+      "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9089e31_7f41a533",
