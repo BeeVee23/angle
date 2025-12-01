@@ -16,6 +16,24 @@
       "message": "The feature does nothing anyway right now, might as well enable the ext.\n\n```suggestion\n                            mTileMemoryHeapFeatures.tileMemoryHeap \u003d\u003d VK_TRUE);\n```",
       "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35ae419_198f3a25",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-01T18:35:04Z",
+      "side": 1,
+      "message": "I can\u0027t enable it right now since I am going to land the implementation in the next few CLs, and then enable the extension (try to break into multiple CLs to ease review). Otherwise, things will be in broken state if until the chain of CLs landed.",
+      "parentUuid": "c9089e31_7f41a533",
+      "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
