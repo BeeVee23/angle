@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a648338e_4f690867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-01T20:09:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4391fc0e_27277ade",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d42e836_de2b1f3c",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-01T19:59:46Z",
       "side": 1,
       "message": "In our coding style, this would be `SpanCopy`\n\n```suggestion\ninline void SpanCopy(angle::Span\u003cT1, N1\u003e dst, angle::Span\u003cT2, N2\u003e src)\n```",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475e7aa3_d5c15fcd",
+        "filename": "src/common/span_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-01T20:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d42e836_de2b1f3c",
       "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b6466f_03e9c324",
+        "filename": "src/common/span_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-01T20:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277e47cf_d9f4f918",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc0fd35_8f07355b",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-12-01T19:59:46Z",
       "side": 1,
       "message": "```suggestion\ninline void SpanSet(angle::Span\u003cT, N\u003e dst, uint8_t val)\n```",
+      "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ad05be_0dd8d2f0",
+        "filename": "src/common/span_util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-01T20:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc0fd35_8f07355b",
       "revId": "0409d1f13a576f4cfda9a6a09ab2cc7859c7f22c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
