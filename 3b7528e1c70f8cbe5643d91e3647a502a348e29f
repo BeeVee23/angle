@@ -16,6 +16,24 @@
       "message": "@timvp@google.com - you added this skip \n`ANGLE_SKIP_TEST_IF(getDriverType() !\u003d GLESDriverType::SystemEGL);` in the test\n`GetPlatformDisplayAndroidValidation` but you did not remove these tests from the expectations file -\u003e https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/tests/angle_end2end_tests_expectations.txt#2189\n\nwas this intentional?",
       "revId": "3b7528e1c70f8cbe5643d91e3647a502a348e29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903e49ba_2d92c5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-12-01T22:01:23Z",
+      "side": 1,
+      "message": "\u003e was this intentional?\n\nNo, admittedly I didn\u0027t go through and scrape the expectations file for where there may overlap with each of these `ANGLE_SKIP_TEST_IF()` checks.\n\nLooking at `src/tests/egl_tests/EGLDisplayTest.cpp` here you can see that it used to be instantiated for `ES3_EGL()`, which was the old way of attempting to test the system EGL. The `getDriverType() !\u003d GLESDriverType::SystemEGL` check that was added is essentially the same thing, since it\u0027s skipping the test if it\u0027s *not* testing the system EGL (GN arg `angle_test_enable_system_egl \u003d false`) for the specified backend (`ES3_VULKAN` in this case). With the GN arg `angle_test_enable_system_egl \u003d false`, this test will always be skipped, while with `angle_test_enable_system_egl \u003d true` it will run.\n\nI don\u0027t have either of those devices to test against, but presumably(?) they still fail since the system EGL should be still be what\u0027s tested. You can try removing them and seeing what the bots say though, if you\u0027re looking to clean things up here.\n\nIs there something in particular which pointed to these that you\u0027re concerned about?",
+      "parentUuid": "4a5bf748_39c1a664",
+      "revId": "3b7528e1c70f8cbe5643d91e3647a502a348e29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
