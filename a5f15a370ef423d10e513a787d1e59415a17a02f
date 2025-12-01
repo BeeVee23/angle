@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c05ee9a_13d187ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T15:24:01Z",
+      "side": 1,
+      "message": "nit: Out of context, this title is not very helpful.\n\n```suggestion\nFix incorrect framebuffer completeness error with multiview MSRTT\n```",
+      "revId": "a5f15a370ef423d10e513a787d1e59415a17a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40bcdc1_8b2bd403",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T15:24:01Z",
+      "side": 1,
+      "message": "Took me a bit to find it, for posterity I believe this is referring to:\n\n\u003e Add the following to the list of conditions required for framebuffer\n\u003e attachment completeness in section 9.4.1 (Framebuffer Attachment\n\u003e Completeness):\n\u003e \n\u003e \"If \u003cimage\u003e is a two-dimensional array and the attachment\n\u003e is multiview, all the selected layers, [\u003cbaseViewIndex\u003e,\n\u003e \u003cbaseViewIndex\u003e + \u003cnumViews\u003e), are less than the layer count of the\n\u003e texture.\"",
+      "revId": "a5f15a370ef423d10e513a787d1e59415a17a02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
