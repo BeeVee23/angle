@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3616c9f_19338533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T18:34:01Z",
+      "side": 1,
+      "message": "Some test failures. Let\u0027s chat about this tomorrow also. `ImageHelper` is supposed to logically be the same thing as `VkImage`, just wrapped (+ bunch of tracking obviously). So in a way, you could think of updates getting staged and not immediately apply to `VkImage` as an implementation detail. Looking at it that way, we could also fix the inconsistency the other way: mark contents valid as soon as an update is staged.\n\nIs there a need to ever distinguish the case where VkImage is invalid and there are vs aren\u0027t staged updates?",
+      "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d01eb77_175b77e8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8939,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T18:34:01Z",
+      "side": 1,
+      "message": "FWIW this logic is for color-only, as the comments on D/S used to say, emulated D/S channels are differently handled.\n\nThe assert probably still works correctly for D/S though, so maybe just updating the comment to say \"for D/S, \u003cthe old comment\u003e\"",
+      "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
