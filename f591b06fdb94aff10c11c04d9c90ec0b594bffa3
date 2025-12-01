@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6e66df9_9d4b8e51",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-01T17:55:26Z",
+      "side": 1,
+      "message": "Can you point a source regarding this?\n\nWhat I was able to find by quick googling is that `CLOCK_MONOTONIC_RAW` is not affected (adjusted) by the NTP, while `CLOCK_MONOTONIC` is. This also means that `CLOCK_MONOTONIC_RAW` may has less CPU overhead.\n\nI will check `CLOCK_MONOTONIC_RAW` on my devices. Thanks for pointing it out.",
+      "parentUuid": "31b1ee99_4adbe56b",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77439028_ce3af3b7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-01T15:40:02Z",
       "side": 1,
       "message": "FWIW, the name should be `ANGLE_VK_CALL_TRY`. `TRY` is the suffix to say this is an (explicit) exception handling thing like `try` in C++.",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10073352_28a48d0a",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-01T17:55:26Z",
+      "side": 1,
+      "message": "I was not sure how to name it. Thanks for clearing this out.",
+      "parentUuid": "77439028_ce3af3b7",
       "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b77e4b2_80bb9ad6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-01T17:55:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "148c3f64_99893029",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec807241_423c2245",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-12-01T15:40:02Z",
       "side": 1,
       "message": "nit: These should all be `void`\n\n```suggestion\n            command;                      \\\n```",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038c1e21_64e5e543",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-01T17:55:26Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ec807241_423c2245",
       "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
