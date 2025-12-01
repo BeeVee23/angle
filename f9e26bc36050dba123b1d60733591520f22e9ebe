@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9089e31_7f41a533",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 30
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-01T18:30:11Z",
+      "side": 1,
+      "message": "The feature does nothing anyway right now, might as well enable the ext.\n\n```suggestion\n                            mTileMemoryHeapFeatures.tileMemoryHeap \u003d\u003d VK_TRUE);\n```",
+      "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
