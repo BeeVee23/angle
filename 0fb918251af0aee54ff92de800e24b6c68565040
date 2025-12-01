@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbca0524_8ce5078b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-01T19:47:36Z",
+      "side": 1,
+      "message": "All bots was happy before I rebase, let me look into why some test are failing now.\n\nThe reason I need this is that I want to assert that when I use tiled memory, it must not have any valid data. Without this change, it will hit assertion because there is a staged clear has not flushed (it will be flused using renderPass clear later). I remember it is due to interaction with deferred clear stuff and my no valid content assert was added before render pass starts, which means you will see staged clear. And that assertion is important for me to catch potential bugs. And also if there is unused/emulated channel, we could also use tile memory (like D24 no stencil). In almost all usage cases, we actually means vkImage has valid data or not, except the emulated clear.",
+      "parentUuid": "b3616c9f_19338533",
+      "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d01eb77_175b77e8",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-01T18:34:01Z",
       "side": 1,
       "message": "FWIW this logic is for color-only, as the comments on D/S used to say, emulated D/S channels are differently handled.\n\nThe assert probably still works correctly for D/S though, so maybe just updating the comment to say \"for D/S, \u003cthe old comment\u003e\"",
+      "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869fb7cc_d14853ba",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8939,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-01T19:47:36Z",
+      "side": 1,
+      "message": "The original assertion for D/S will not work because I have removed `setContentDefined` from line 9609 on left.",
+      "parentUuid": "2d01eb77_175b77e8",
       "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
