@@ -52,6 +52,24 @@
       "parentUuid": "903e49ba_2d92c5f8",
       "revId": "3b7528e1c70f8cbe5643d91e3647a502a348e29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e9345d_bcd6c886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-01T22:38:50Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7213867",
+      "parentUuid": "619fff9e_ec6811b5",
+      "revId": "3b7528e1c70f8cbe5643d91e3647a502a348e29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
