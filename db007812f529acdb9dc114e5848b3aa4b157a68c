@@ -34,6 +34,24 @@
       "parentUuid": "8d9f4807_2a08522b",
       "revId": "db007812f529acdb9dc114e5848b3aa4b157a68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8040e1c_22eb9dbb",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2025-12-02T22:57:12Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "8755fb60_da53b26b",
+      "revId": "db007812f529acdb9dc114e5848b3aa4b157a68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
