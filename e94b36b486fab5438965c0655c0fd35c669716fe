@@ -33,6 +33,24 @@
       "message": "Given that we are trying to limit the use of `exposeNonConformantExtensionsAndVersions` under `exposeES32ForTesting`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d5730;drc\u003d237fe08c736982cdd1ab753ddc30ab92d0895f91, should we remove the `!mFeatures.exposeNonConformantExtensionsAndVersions.enabled` in the if statement?",
       "revId": "e94b36b486fab5438965c0655c0fd35c669716fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f01f48_a058e604",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-02T14:07:23Z",
+      "side": 1,
+      "message": "Oh yeah sure. This is such an old CL I\u0027ve been rerunning it every year to see when it can land :P\n\nLooks like bots are good without it, thanks for catching",
+      "parentUuid": "2b8f294b_3ee29169",
+      "revId": "e94b36b486fab5438965c0655c0fd35c669716fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
