@@ -22,6 +22,30 @@
       },
       "revId": "66a3818f89ffee0a7237ac098d75a89c66944cd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a1ee6e_22cd938f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6057,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-02T18:42:21Z",
+      "side": 1,
+      "message": "Maybe, or it might need a different version check. I was originally doing `\u0026\u0026 !isARMExtendedDynamicStateBuggy \u0026\u0026 !(isARM \u0026\u0026 version \u003c ...)` but then ended up disabling it on ARM entirely which is how it ended up unused.",
+      "parentUuid": "b65c0357_78ebcf33",
+      "range": {
+        "startLine": 6057,
+        "startChar": 79,
+        "endLine": 6057,
+        "endChar": 95
+      },
+      "revId": "66a3818f89ffee0a7237ac098d75a89c66944cd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
