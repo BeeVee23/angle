@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "844a4de8_4ab37444",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-02T15:14:32Z",
+      "side": 1,
+      "message": "I\u0027ve always used `CLOCK_MONOTONIC_RAW`, lol\n\nIn small scales, like the length of a perf test, there\u0027s probably no real difference, just RAW might be faster (especially if they managed to implement it in user space). IIUC, raw is just reading the local oscillator, while the non-raw talks with ntpd, checks clock drift against server (which itself can\u0027t be too precise because of network delay, right?) then adjusts the frequency/speed of the clock value such that it slowly converges to the server time.",
+      "parentUuid": "3a5ee32d_e8d8ee14",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77439028_ce3af3b7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 5
