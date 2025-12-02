@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d685fd9a_e5e2e806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-02T23:06:24Z",
+      "side": 1,
+      "message": "Can you preface this with `FrameCapture:`",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "b279620469bafd3aeb3049ea594743ed19897430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62705078_652efb62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-02T23:06:24Z",
+      "side": 1,
+      "message": "ppedp",
+      "revId": "b279620469bafd3aeb3049ea594743ed19897430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f98cb72_388d67df",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6414,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-02T23:06:24Z",
+      "side": 1,
+      "message": "Since this is a public bug, let\u0027s use the public URL:\nhttp://issuetracker.google.com/460704266\n\nAlso, can you update the title of the bug?",
+      "range": {
+        "startLine": 6414,
+        "startChar": 48,
+        "endLine": 6414,
+        "endChar": 59
+      },
+      "revId": "b279620469bafd3aeb3049ea594743ed19897430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0465cf17_d3fea0a2",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8421,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-02T23:06:24Z",
+      "side": 1,
+      "message": "nit:  mapped\n\nAlso worth mentioning http://issuetracker.google.com/394107532 here.",
+      "range": {
+        "startLine": 8421,
+        "startChar": 58,
+        "endLine": 8421,
+        "endChar": 65
+      },
+      "revId": "b279620469bafd3aeb3049ea594743ed19897430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
