@@ -8966,8 +8966,10 @@ void ImageHelper::restoreSubresourceContentImpl(gl::LevelIndex level,
 
 bool ImageHelper::isVkImageContentDefined() const
 {
+    // Ignore zero fill on emulated stencil channel.
     return IsAnySubresourceContentDefined(mVkImageContentDefined) ||
-           IsAnySubresourceContentDefined(mVkImageStencilContentDefined);
+           (!hasEmulatedStencilChannel() &&
+            IsAnySubresourceContentDefined(mVkImageStencilContentDefined));
 }
 
 angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
