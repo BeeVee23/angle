@@ -40,16 +40,20 @@ struct PipelineKey
 struct CopyKey : public PipelineKey
 {
     bool dstIntentedFormatHasAlphaBits;
+    bool premultiplyAlpha;
+    bool unmultiplyAlpha;
     gl::Rectangle sourceArea;
     gl::Offset destOffset;
 
     bool operator<(const CopyKey &other) const
     {
         return std::tie(op, srcComponentType, dstActualFormatID, dstIntentedFormatHasAlphaBits,
-                        sourceArea.x, sourceArea.y, sourceArea.width, sourceArea.height,
-                        destOffset.x, destOffset.y, destOffset.z) <
+                        premultiplyAlpha, unmultiplyAlpha, sourceArea.x, sourceArea.y,
+                        sourceArea.width, sourceArea.height, destOffset.x, destOffset.y,
+                        destOffset.z) <
                std::tie(other.op, other.srcComponentType, other.dstActualFormatID,
-                        other.dstIntentedFormatHasAlphaBits, other.sourceArea.x, other.sourceArea.y,
+                        other.dstIntentedFormatHasAlphaBits, other.premultiplyAlpha,
+                        other.unmultiplyAlpha, other.sourceArea.x, other.sourceArea.y,
                         other.sourceArea.width, other.sourceArea.height, other.destOffset.x,
                         other.destOffset.y, other.destOffset.z);
     }
@@ -74,6 +78,8 @@ class UtilsWgpu : angle::NonCopyable
                             const gl::Offset &destOffset,
                             const WGPUExtent3D &srcSize,
                             const WGPUExtent3D &dstSize,
+                            bool premultiplyAlpha,
+                            bool unmultiplyAlpha,
                             const angle::Format &srcFormat,
                             angle::FormatID dstIntendedFormatID,
                             angle::FormatID dstActualFormatID);

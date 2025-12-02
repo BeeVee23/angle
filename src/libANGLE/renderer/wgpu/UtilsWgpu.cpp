@@ -82,12 +82,24 @@ webgpu::ShaderModuleHandle UtilsWgpu::getCopyShaderModule(ContextWgpu *context, 
     ss << "    var fragCoords = vec2<i32>(floor(frag_coord.xy));\n";
     ss << "    var srcTexelCoords = transformSrcCoords(fragCoords);\n";
     ss << "    var srcValue = textureLoad(t_source, srcTexelCoords, 0);\n";
+    ss << "    var out_rgb = srcValue.rgb;\n";
+    if (key.premultiplyAlpha && !key.unmultiplyAlpha)
+    {
+        ss << "    out_rgb = out_rgb * srcValue.a;\n";
+    }
+    else if (key.unmultiplyAlpha && !key.premultiplyAlpha)
+    {
+        ss << "    if (srcValue.a > 0.0) {\n";
+        ss << "        out_rgb = out_rgb / srcValue.a;\n";
+        ss << "    }\n";
+    }
+    ss << "    var out_a = srcValue.a;\n";
     if (!key.dstIntentedFormatHasAlphaBits)
     {
-        ss << "    srcValue.a = 1;\n";
+        ss << "    out_a = 1.0;\n";
     }
     ss << "    return vec4<" << GetWgslTextureComponentTypeFromFormat(dstFormat)
-       << ">(srcValue);\n";
+       << ">(out_rgb, out_a);\n";
     ss << "}\n";
     return getShaderModule(context, ss.str());
 }
@@ -181,6 +193,8 @@ angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
                                    const gl::Offset &destOffset,
                                    const WGPUExtent3D &srcSize,
                                    const WGPUExtent3D &dstSize,
+                                   bool premultiplyAlpha,
+                                   bool unmultiplyAlpha,
                                    const angle::Format &srcFormat,
                                    angle::FormatID dstIntendedFormatID,
                                    angle::FormatID dstActualFormatID)
@@ -192,6 +206,8 @@ angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
     key.srcComponentType                   = srcFormat.componentType;
     key.dstActualFormatID                  = dstActualFormatID;
     key.dstIntentedFormatHasAlphaBits      = dstIntendedFormat.alphaBits != 0;
+    key.premultiplyAlpha                   = premultiplyAlpha;
+    key.unmultiplyAlpha                    = unmultiplyAlpha;
     key.sourceArea                         = sourceArea;
     key.destOffset                         = destOffset;
 
