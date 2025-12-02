@@ -357,6 +357,14 @@
           'gtest_tests': 'mac_amd_and_intel_gtests',
         },
       },
+      'mac-x64-amd-555x-test': {
+        'os_type': 'mac',
+        'mixins': [
+          'mac_retina_amd_555x_gpu_stable',
+        ],
+        # TODO(crbug.com/462477380): Enable tests when builder is set up.
+        'test_suites': {},
+      },
       'win10-x64-exp-intel': {
         'os_type': 'win',
         'mixins': [

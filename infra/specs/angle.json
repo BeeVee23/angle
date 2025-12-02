@@ -10256,6 +10256,7 @@
       }
     ]
   },
+  "mac-x64-amd-555x-test": {},
   "win10-x64-exp-intel": {
     "gtest_tests": [
       {
