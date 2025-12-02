@@ -2465,6 +2465,32 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         ANGLE_TRY(recordPresentLayoutBarrierIfNecessary(contextVk));
     }
 
+    // Auto-invalidate the contents of the surface.  According to EGL, on swap:
+    //
+    // - When EGL_BUFFER_DESTROYED is specified, the contents of the color image can be
+    //   invalidated.
+    //    * This is disabled when buffer age has been queried to work around a dEQP test bug.
+    // - Depth/Stencil can always be invalidated
+    //
+    // In all cases, when in shared present mode, swap is implicit and the swap behavior
+    // doesn't apply so no invalidation is done.
+    if (!isSharedPresentMode())
+    {
+        if (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
+        {
+            image.image->invalidateEntireLevelContent(contextVk, gl::LevelIndex(0));
+            if (mColorImageMS.valid())
+            {
+                mColorImageMS.invalidateEntireLevelContent(contextVk, gl::LevelIndex(0));
+            }
+        }
+        if (mDepthStencilImage.valid())
+        {
+            mDepthStencilImage.invalidateEntireLevelContent(contextVk, gl::LevelIndex(0));
+            mDepthStencilImage.invalidateEntireLevelStencilContent(contextVk, gl::LevelIndex(0));
+        }
+    }
+
     ANGLE_TRY(contextVk->flushAndSubmitCommands(shouldDrawOverlay ? nullptr : &presentSemaphore,
                                                 nullptr, RenderPassClosureReason::EGLSwapBuffers));
 
@@ -3038,32 +3064,6 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     {
         mColorRenderTarget.updateSwapchainImage(image.image.get(), &image.imageViews, nullptr,
                                                 nullptr);
-    }
-
-    // Auto-invalidate the contents of the surface.  According to EGL, on swap:
-    //
-    // - When EGL_BUFFER_DESTROYED is specified, the contents of the color image can be
-    //   invalidated.
-    //    * This is disabled when buffer age has been queried to work around a dEQP test bug.
-    // - Depth/Stencil can always be invalidated
-    //
-    // In all cases, when in shared present mode, swap is implicit and the swap behavior
-    // doesn't apply so no invalidation is done.
-    if (!isSharedPresentMode())
-    {
-        if (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
-        {
-            image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            if (mColorImageMS.valid())
-            {
-                mColorImageMS.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            }
-        }
-        if (mDepthStencilImage.valid())
-        {
-            mDepthStencilImage.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            mDepthStencilImage.invalidateEntireLevelStencilContent(context, gl::LevelIndex(0));
-        }
     }
 
     // Note that an acquire and result processing is no longer needed.
