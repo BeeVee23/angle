@@ -79,6 +79,28 @@ struct LibPCI : private angle::NonCopyable
     decltype(&::pci_lookup_name) LookupName = nullptr;
     decltype(&::pci_read_byte) PCIReadByte  = nullptr;
 
+    uint8_t GetRevisionId(pci_dev *device)
+    {
+        char revision_path[45];
+        snprintf(revision_path, sizeof(revision_path),
+                 "/sys/bus/pci/devices/%04x:%02x:%02x.%d/revision", device->domain, device->bus,
+                 device->dev, device->func);
+
+        FILE *file = fopen(revision_path, "r");
+        if (file)
+        {
+            unsigned int rev;
+            bool ok = fscanf(file, "0x%02x", &rev) == 1;
+            fclose(file);
+            if (ok)
+            {
+                return rev;
+            }
+        }
+
+        return PCIReadByte(device, PCI_REVISION_ID);
+    }
+
   private:
     void *mHandle = nullptr;
     bool mValid   = false;
@@ -126,7 +148,7 @@ bool GetPCIDevicesWithLibPCI(std::vector<GPUDeviceInfo> *devices)
 #if PCI_LIB_VERSION >= 0x030800
         info.revisionId = device->rev_id;
 #else
-        info.revisionId = pci.PCIReadByte(device, PCI_REVISION_ID);
+        info.revisionId = pci.GetRevisionId(device);
 #endif
 
         devices->push_back(info);
