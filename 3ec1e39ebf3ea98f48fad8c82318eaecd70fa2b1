@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387708ef_0b4b8acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4465004
+      },
+      "writtenOn": "2025-12-02T05:03:45Z",
+      "side": 1,
+      "message": "The style uses as much as possible what already exists in the angle project.\nI am unsure where to place the method, it could also be before or after the desctructor.",
+      "revId": "3ec1e39ebf3ea98f48fad8c82318eaecd70fa2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
