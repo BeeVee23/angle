@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc765091_4ebad6d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-02T15:19:08Z",
+      "side": 1,
+      "message": "Aurora, it looks like this CL is causing Pixel 6 perf test failures:\n\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-pixel6-perf\n\nCan you take a look and do a follow up CL that fixes it?",
+      "revId": "663725902e36b773ac7bbbc86a84d160acf1223c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
