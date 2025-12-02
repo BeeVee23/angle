@@ -343,16 +343,11 @@ angle::Result TextureWgpu::copySubImageImpl(const gl::Context *context,
             angle::Format::Get(colorReadRT->getImage()->getIntendedFormatID());
         const angle::Format &dstAngleFormat = dstFormat.getIntendedFormat();
         gl::Rectangle finalSourceArea       = clippedSourceArea;
-        if (isViewportFlipY)
-        {
-            finalSourceArea.y = colorReadRT->getImage()->getTextureDescriptor().size.height -
-                                finalSourceArea.y - finalSourceArea.height;
-        }
 
-        return contextWgpu->getUtils()->copyImage(contextWgpu, colorReadRT->getTextureView(),
-                                                  dstView, finalSourceArea, modifiedDestOffset,
-                                                  srcSize, dstSize, false, false, srcFormat,
-                                                  dstAngleFormat.id, dstActualFormatID);
+        return contextWgpu->getUtils()->copyImage(
+            contextWgpu, colorReadRT->getTextureView(), dstView, finalSourceArea,
+            modifiedDestOffset, srcSize, dstSize, false, false, isViewportFlipY, false, srcFormat,
+            dstAngleFormat.id, dstActualFormatID);
     }
 
     return getImage()->copyImageCpuReadback(
@@ -475,7 +470,7 @@ angle::Result TextureWgpu::copySubTextureImpl(const gl::Context *context,
 
         return contextWgpu->getUtils()->copyImage(
             contextWgpu, srcView, dstView, sourceRect, destOffset, srcSize, dstSize,
-            unpackPremultiplyAlpha, unpackUnmultiplyAlpha, srcFormat,
+            unpackPremultiplyAlpha, unpackUnmultiplyAlpha, false, unpackFlipY, srcFormat,
             dstWebgpuFormat.getIntendedFormatID(), dstWebgpuFormat.getActualImageFormatID());
     }
 

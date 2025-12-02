@@ -75,12 +75,27 @@ webgpu::ShaderModuleHandle UtilsWgpu::getCopyShaderModule(ContextWgpu *context, 
     ss << "    return srcTexelCoords;\n";
     ss << "}\n";
 
+    ss << "fn transformSrcCoordsFlipY(fragCoords: vec2<i32>) -> vec2<i32> {\n";
+    ss << "    let y_rel = fragCoords.y - " << key.destOffset.y << ";\n";
+    ss << "    return vec2<i32>(\n";
+    ss << "        fragCoords.x - " << key.destOffset.x << " + " << key.sourceArea.x << ",\n";
+    ss << "        " << key.sourceArea.y << " + " << key.sourceArea.height << " - 1 - y_rel\n";
+    ss << "    );\n";
+    ss << "}\n";
+
     ss << "@fragment\nfn " << kFragmentEntryPoint
        << "(@builtin(position) frag_coord: vec4<f32>) -> @location(0) "
           "vec4<"
        << GetWgslTextureComponentTypeFromFormat(dstFormat) << "> {\n";
     ss << "    var fragCoords = vec2<i32>(floor(frag_coord.xy));\n";
-    ss << "    var srcTexelCoords = transformSrcCoords(fragCoords);\n";
+    if (key.srcFlipY != key.dstFlipY)
+    {
+        ss << "    var srcTexelCoords = transformSrcCoordsFlipY(fragCoords);\n";
+    }
+    else
+    {
+        ss << "    var srcTexelCoords = transformSrcCoords(fragCoords);\n";
+    }
     ss << "    var srcValue = textureLoad(t_source, srcTexelCoords, 0);\n";
     ss << "    var out_rgb = srcValue.rgb;\n";
     if (key.premultiplyAlpha && !key.unmultiplyAlpha)
@@ -158,7 +173,7 @@ angle::Result UtilsWgpu::getPipeline(ContextWgpu *context,
     }
     else
     {
-        bglEntry.texture.sampleType = WGPUTextureSampleType_UnfilterableFloat;
+        bglEntry.texture.sampleType = WGPUTextureSampleType_Float;
     }
 
     WGPUBindGroupLayoutDescriptor bglDesc = WGPU_BIND_GROUP_LAYOUT_DESCRIPTOR_INIT;
@@ -195,6 +210,8 @@ angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
                                    const WGPUExtent3D &dstSize,
                                    bool premultiplyAlpha,
                                    bool unmultiplyAlpha,
+                                   bool srcFlipY,
+                                   bool dstFlipY,
                                    const angle::Format &srcFormat,
                                    angle::FormatID dstIntendedFormatID,
                                    angle::FormatID dstActualFormatID)
@@ -208,6 +225,8 @@ angle::Result UtilsWgpu::copyImage(ContextWgpu *context,
     key.dstIntentedFormatHasAlphaBits      = dstIntendedFormat.alphaBits != 0;
     key.premultiplyAlpha                   = premultiplyAlpha;
     key.unmultiplyAlpha                    = unmultiplyAlpha;
+    key.srcFlipY                           = srcFlipY;
+    key.dstFlipY                           = dstFlipY;
     key.sourceArea                         = sourceArea;
     key.destOffset                         = destOffset;
 

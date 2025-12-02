@@ -42,20 +42,22 @@ struct CopyKey : public PipelineKey
     bool dstIntentedFormatHasAlphaBits;
     bool premultiplyAlpha;
     bool unmultiplyAlpha;
+    bool srcFlipY;
+    bool dstFlipY;
     gl::Rectangle sourceArea;
     gl::Offset destOffset;
 
     bool operator<(const CopyKey &other) const
     {
         return std::tie(op, srcComponentType, dstActualFormatID, dstIntentedFormatHasAlphaBits,
-                        premultiplyAlpha, unmultiplyAlpha, sourceArea.x, sourceArea.y,
-                        sourceArea.width, sourceArea.height, destOffset.x, destOffset.y,
-                        destOffset.z) <
+                        premultiplyAlpha, unmultiplyAlpha, srcFlipY, dstFlipY, sourceArea.x,
+                        sourceArea.y, sourceArea.width, sourceArea.height, destOffset.x,
+                        destOffset.y, destOffset.z) <
                std::tie(other.op, other.srcComponentType, other.dstActualFormatID,
                         other.dstIntentedFormatHasAlphaBits, other.premultiplyAlpha,
-                        other.unmultiplyAlpha, other.sourceArea.x, other.sourceArea.y,
-                        other.sourceArea.width, other.sourceArea.height, other.destOffset.x,
-                        other.destOffset.y, other.destOffset.z);
+                        other.unmultiplyAlpha, other.srcFlipY, other.dstFlipY, other.sourceArea.x,
+                        other.sourceArea.y, other.sourceArea.width, other.sourceArea.height,
+                        other.destOffset.x, other.destOffset.y, other.destOffset.z);
     }
 };
 
@@ -80,6 +82,8 @@ class UtilsWgpu : angle::NonCopyable
                             const WGPUExtent3D &dstSize,
                             bool premultiplyAlpha,
                             bool unmultiplyAlpha,
+                            bool srcFlipY,
+                            bool dstFlipY,
                             const angle::Format &srcFormat,
                             angle::FormatID dstIntendedFormatID,
                             angle::FormatID dstActualFormatID);
