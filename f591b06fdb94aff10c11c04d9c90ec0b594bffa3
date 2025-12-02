@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a5ee32d_e8d8ee14",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-02T14:52:23Z",
+      "side": 1,
+      "message": "This is from **man2** (System Calls Manual)\n\nBut in **man3** (Linux Programmer\u0027s Manual) the wording is different:\n\u003e The CLOCK_MONOTONIC ..., but is affected by the incremental adjustments performed by adjtime(3) and NTP.\n\n\u003e  CLOCK_MONOTONIC_RAW\nSimilar to CLOCK_MONOTONIC, but provides access to a raw hard‐ware-based time that is not subject to NTP adjustments or the incremental adjustments performed by adjtime(3).\n\nSo words \"frequency adjustments\" replaced with \"incremental adjustments performed by adjtime(3) and NTP\". And it is still not clear what \"frequency adjustments\" in **man2** actually means. There is no mention of CPU frequency. And I should have been more specific in my question, where I meant to ask regarding CPU frequency.\n\nAlso from **man2**\n\u003e  CLOCK_REALTIME\nA settable system-wide clock that measures real (i.e., wall-clock) time.  Setting this clock requires appropriate privileges.  This clock is affected by discontinuous jumps in the system time (e.g., if the system administrator manually changes the clock), and by frequency adjustments performed by NTP and similar applications via adjtime(3), adjtimex(2), clock_adjtime(2), and ntp_adjtime(3).\n\nWhich means that \"frequency adjustments\" is \"NTP and adjtime(3)\" adjustments. So looks like this is a frequency of system-wide clock and not CPU clock.\n\nThis means that `CLOCK_MONOTONIC_RAW` may return time that runs faster/slower than time synchronized via NTP. In this case, `CLOCK_MONOTONIC` will produce results comparable across different devices (with different system-wide clock frequencies).\n\nI\u0027m interested to check `CLOCK_MONOTONIC_RAW`, because I always was using `CLOCK_MONOTONIC` for this kinds of measurements.",
+      "parentUuid": "f8eca3e5_d792af44",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77439028_ce3af3b7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 5
