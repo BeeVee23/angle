@@ -11640,21 +11640,7 @@ bool ImageHelper::hasEmulatedImageChannels() const
     const angle::Format &angleFmt   = getIntendedFormat();
     const angle::Format &textureFmt = getActualFormat();
 
-    // Block formats may be decoded and emulated with a non-block format.
-    if (angleFmt.isBlock)
-    {
-        return !textureFmt.isBlock;
-    }
-
-    // The red channel is never emulated.
-    ASSERT((angleFmt.redBits != 0 || angleFmt.luminanceBits != 0 || angleFmt.alphaBits != 0) ==
-           (textureFmt.redBits != 0));
-
-    return (angleFmt.alphaBits == 0 && textureFmt.alphaBits > 0) ||
-           (angleFmt.blueBits == 0 && textureFmt.blueBits > 0) ||
-           (angleFmt.greenBits == 0 && textureFmt.greenBits > 0) ||
-           (angleFmt.depthBits == 0 && textureFmt.depthBits > 0) ||
-           (angleFmt.stencilBits == 0 && textureFmt.stencilBits > 0);
+    return HasEmulatedImageChannels(angleFmt, textureFmt);
 }
 
 bool ImageHelper::hasEmulatedDepthChannel() const
@@ -11680,6 +11666,8 @@ bool ImageHelper::hasInefficientlyEmulatedImageFormat() const
 
 VkColorComponentFlags ImageHelper::getEmulatedChannelsMask() const
 {
+    ASSERT(hasEmulatedImageChannels());
+
     const angle::Format &angleFmt   = getIntendedFormat();
     const angle::Format &textureFmt = getActualFormat();
 
@@ -11691,18 +11679,6 @@ VkColorComponentFlags ImageHelper::getEmulatedChannelsMask() const
     {
         emulatedChannelsMask |= VK_COLOR_COMPONENT_A_BIT;
     }
-    if (angleFmt.blueBits == 0 && textureFmt.blueBits > 0)
-    {
-        emulatedChannelsMask |= VK_COLOR_COMPONENT_B_BIT;
-    }
-    if (angleFmt.greenBits == 0 && textureFmt.greenBits > 0)
-    {
-        emulatedChannelsMask |= VK_COLOR_COMPONENT_G_BIT;
-    }
-
-    // The red channel is never emulated.
-    ASSERT((angleFmt.redBits != 0 || angleFmt.luminanceBits != 0 || angleFmt.alphaBits != 0) ==
-           (textureFmt.redBits != 0));
 
     return emulatedChannelsMask;
 }
