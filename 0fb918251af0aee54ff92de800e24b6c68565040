@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c651e791_a0a5edaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-02T20:33:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cbca0524_8ce5078b",
+      "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d01eb77_175b77e8",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The original assertion for D/S will not work because I have removed `setContentDefined` from line 9609 on left.",
       "parentUuid": "2d01eb77_175b77e8",
+      "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1530a4e6_a7a695d2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8939,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-02T20:33:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "869fb7cc_d14853ba",
       "revId": "0fb918251af0aee54ff92de800e24b6c68565040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
