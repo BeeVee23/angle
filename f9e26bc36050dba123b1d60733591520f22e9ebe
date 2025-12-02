@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b63a20d_b981cf5b",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 30
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-02T01:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a60ff0_7c863c48",
+      "revId": "f9e26bc36050dba123b1d60733591520f22e9ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f19f7bb_267bb26f",
