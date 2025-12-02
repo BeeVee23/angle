@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4baad31_039320af",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-02T16:29:30Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve always used `CLOCK_MONOTONIC_RAW`, lol\n\nWhy `GetCurrentSystemTime()` uses `CLOCK_MONOTONIC` and not `CLOCK_MONOTONIC_RAW`?\nThe `Timer:getElapsedWallClockTime()` also uses `GetCurrentSystemTime()`. Maybe we also need to use `CLOCK_MONOTONIC_RAW` for `GetCurrentSystemTime()`?\n\nBecause existing `frame_wall_time` is calculated using `Timer` (`CLOCK_MONOTONIC`), and I wanted for `vk_api_walll_time` to also use the same clock.\n\n\u003e In small scales, like the length of a perf test, there\u0027s probably no real difference, just RAW might be faster\n\nThis is also my expectation.\n\n\u003e which itself can\u0027t be too precise because of network delay, right?\n\nI do not know. I only know what it is)\n\n\u003e then adjusts the frequency/speed of the clock value such that it slowly converges to the server time\n\nConverges and stay synchronized (ideally), so the next check there will be almost no adjustments.",
+      "parentUuid": "844a4de8_4ab37444",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77439028_ce3af3b7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 5
