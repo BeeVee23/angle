@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42269391_17a4f15e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-02T14:31:23Z",
+      "side": 1,
+      "message": "I believe this is causing dEQP failures when rolling to Android.\nhttps://issuetracker.google.com/465407446",
+      "revId": "5f8142364ab9cd0fb94f6f9e259360e928057cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
