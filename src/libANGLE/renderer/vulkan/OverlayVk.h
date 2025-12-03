@@ -19,7 +19,7 @@ namespace rx
 {
 class ContextVk;
 
-class OverlayVk : public OverlayImpl
+class OverlayVk : public OverlayImpl, public vk::ImageHelperOwner
 {
   public:
     OverlayVk(const gl::OverlayState &state);

@@ -513,7 +513,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
         displayVk, usage, actualRenderableFormatID, &externalMemoryImageCreateInfo,
         &imageFormatListInfoStorage, &imageListFormatsStorage, &imageCreateFlags);
 
-    ANGLE_TRY(mImage->initExternal(displayVk, textureType, vkExtents,
+    ANGLE_TRY(mImage->initExternal(displayVk, this, textureType, vkExtents,
                                    vkFormat->getIntendedFormatID(), actualRenderableFormatID, 1,
                                    usage, imageCreateFlags, vk::ImageAccess::ExternalPreInitialized,
                                    imageCreateInfoPNext, gl::LevelIndex(0), mLevelCount, layerCount,

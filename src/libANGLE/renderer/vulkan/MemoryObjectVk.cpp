@@ -171,6 +171,7 @@ angle::Result MemoryObjectVk::createImage(ContextVk *contextVk,
                                           GLenum internalFormat,
                                           const gl::Extents &size,
                                           GLuint64 offset,
+                                          vk::ImageHelperOwner *imageOwner,
                                           vk::ImageHelper *image,
                                           GLbitfield createFlags,
                                           GLbitfield usageFlags,
@@ -197,11 +198,11 @@ angle::Result MemoryObjectVk::createImage(ContextVk *contextVk,
     // VkExternalMemoryImageCreateInfo.
     bool hasProtectedContent = mProtectedMemory;
     ANGLE_TRY(image->initExternal(
-        contextVk, type, vkExtents, vkFormat.getIntendedFormatID(), actualFormatID, 1, usageFlags,
-        createFlags, vk::ImageAccess::ExternalPreInitialized, &externalMemoryImageCreateInfo,
-        gl::LevelIndex(0), static_cast<uint32_t>(levels), layerCount,
-        contextVk->isRobustResourceInitEnabled(), hasProtectedContent, vk::YcbcrConversionDesc{},
-        nullptr));
+        contextVk, imageOwner, type, vkExtents, vkFormat.getIntendedFormatID(), actualFormatID, 1,
+        usageFlags, createFlags, vk::ImageAccess::ExternalPreInitialized,
+        &externalMemoryImageCreateInfo, gl::LevelIndex(0), static_cast<uint32_t>(levels),
+        layerCount, contextVk->isRobustResourceInitEnabled(), hasProtectedContent,
+        vk::YcbcrConversionDesc{}, nullptr));
 
     VkMemoryRequirements externalMemoryRequirements;
     image->getImage().getMemoryRequirements(renderer->getDevice(), &externalMemoryRequirements);

@@ -20,7 +20,10 @@
 
 namespace rx
 {
-class SurfaceVk : public SurfaceImpl, public angle::ObserverInterface, public vk::Resource
+class SurfaceVk : public SurfaceImpl,
+                  public angle::ObserverInterface,
+                  public vk::Resource,
+                  public vk::ImageHelperOwner
 {
   public:
     angle::Result getAttachmentRenderTarget(const gl::Context *context,
@@ -103,6 +106,7 @@ class OffscreenSurfaceVk : public SurfaceVk
         ~AttachmentImage();
 
         angle::Result initialize(DisplayVk *displayVk,
+                                 vk::ImageHelperOwner *owner,
                                  EGLint width,
                                  EGLint height,
                                  const vk::Format &vkFormat,
@@ -114,7 +118,6 @@ class OffscreenSurfaceVk : public SurfaceVk
 
         vk::ImageHelper image;
         vk::ImageViewHelper imageViews;
-        angle::ObserverBinding imageObserverBinding;
     };
 
     virtual angle::Result initializeImpl(DisplayVk *displayVk);
@@ -521,7 +524,6 @@ class WindowSurfaceVk : public SurfaceVk
     std::deque<impl::SwapchainCleanupData> mOldSwapchains;
 
     std::vector<impl::SwapchainImage> mSwapchainImages;
-    std::vector<angle::ObserverBinding> mSwapchainImageBindings;
     uint32_t mCurrentSwapchainImageIndex;
 
     // There is no direct signal from Vulkan regarding when a Present semaphore can be be reused.
@@ -537,12 +539,10 @@ class WindowSurfaceVk : public SurfaceVk
     // Depth/stencil image.  Possibly multisampled.
     vk::ImageHelper mDepthStencilImage;
     vk::ImageViewHelper mDepthStencilImageViews;
-    angle::ObserverBinding mDepthStencilImageBinding;
 
     // Multisample color image, view and framebuffer, if multisampling enabled.
     vk::ImageHelper mColorImageMS;
     vk::ImageViewHelper mColorImageMSViews;
-    angle::ObserverBinding mColorImageMSBinding;
     vk::Framebuffer mFramebufferMS;
 
     impl::ImageAcquireOperation mAcquireOperation;

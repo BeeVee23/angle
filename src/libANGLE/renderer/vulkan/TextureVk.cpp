@@ -50,8 +50,6 @@ constexpr VkFormatFeatureFlags kBlitFeatureFlags =
 constexpr VkImageAspectFlags kDepthStencilAspects =
     VK_IMAGE_ASPECT_STENCIL_BIT | VK_IMAGE_ASPECT_DEPTH_BIT;
 
-constexpr angle::SubjectIndex kTextureImageSubjectIndex = 0;
-
 // Test whether a texture level is within the range of levels for which the current image is
 // allocated.  This is used to ensure out-of-range updates are staged in the image, and not
 // attempted to be directly applied.
@@ -566,7 +564,6 @@ TextureVk::TextureVk(const gl::TextureState &state, vk::Renderer *renderer)
       mImage(nullptr),
       mImageUsageFlags(0),
       mImageCreateFlags(0),
-      mImageObserverBinding(this, kTextureImageSubjectIndex),
       mCurrentBaseLevel(state.getBaseLevel()),
       mCurrentMaxLevel(state.getMaxLevel()),
       mCachedImageViewSubresourceSerialSRGBDecode{},
@@ -1882,7 +1879,7 @@ angle::Result TextureVk::copySubImageImplWithTransfer(ContextVk *contextVk,
         VkImageType imageType = gl_vk::GetImageType(mState.getType());
         const gl::ImageIndex stagingIndex =
             gl::ImageIndex::Make2DArrayRange(level.get(), baseLayer, layerCount);
-        mImage->stageSubresourceUpdateFromImage(stagingImage.release(), stagingIndex,
+        mImage->stageSubresourceUpdateFromImage(contextVk, stagingImage.release(), stagingIndex,
                                                 vk::LevelIndex(0), dstOffsetModified, extents,
                                                 imageType);
     }
@@ -2058,7 +2055,7 @@ angle::Result TextureVk::copySubImageImplWithDraw(ContextVk *contextVk,
         VkImageType imageType = gl_vk::GetImageType(mState.getType());
         const gl::ImageIndex stagingIndex =
             gl::ImageIndex::Make2DArrayRange(level.get(), baseLayer, layerCount);
-        mImage->stageSubresourceUpdateFromImage(stagingImage.release(), stagingIndex,
+        mImage->stageSubresourceUpdateFromImage(contextVk, stagingImage.release(), stagingIndex,
                                                 vk::LevelIndex(0), dstOffsetModified, extents,
                                                 imageType);
     }
@@ -2171,7 +2168,8 @@ angle::Result TextureVk::setStorageExternalMemory(const gl::Context *context,
                    VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
 
     ANGLE_TRY(memoryObjectVk->createImage(contextVk, type, levels, internalFormat, size, offset,
-                                          mImage, createFlags, usageFlags, imageCreateInfoPNext));
+                                          this, mImage, createFlags, usageFlags,
+                                          imageCreateInfoPNext));
     mImageUsageFlags  = usageFlags;
     mImageCreateFlags = createFlags;
 
@@ -2377,7 +2375,6 @@ void TextureVk::releaseAndDeleteImageAndViews(ContextVk *contextVk)
             releaseStagedUpdates(contextVk);
         }
         releaseImage(contextVk);
-        mImageObserverBinding.bind(nullptr);
         mRequiresMutableStorage = false;
         mRequiredFormatSupport  = vk::ImageFormatSupport::SampleOnly;
         mImageCreateFlags       = 0;
@@ -2467,8 +2464,6 @@ void TextureVk::setImageHelper(ContextVk *contextVk,
                                UniqueSerial siblingSerial)
 {
     ASSERT(mImage == nullptr);
-
-    mImageObserverBinding.bind(imageHelper);
 
     ASSERT(selfOwned == !siblingSerial.valid());
     mOwnsImage          = selfOwned;
@@ -2995,7 +2990,7 @@ angle::Result TextureVk::copyAndStageImageData(ContextVk *contextVk,
     }
 
     // Stage the staging image in the destination
-    dstImage->stageSubresourceUpdatesFromAllImageLevels(stagingImage.release(),
+    dstImage->stageSubresourceUpdatesFromAllImageLevels(contextVk, stagingImage.release(),
                                                         previousFirstAllocateLevel);
 
     return angle::Result::Continue;
@@ -3274,7 +3269,7 @@ angle::Result TextureVk::getAttachmentRenderTarget(const gl::Context *context,
 
             // Create the implicit multisampled image.
             ANGLE_TRY(multisampledImage.initImplicitMultisampledRenderToTexture(
-                contextVk, mState.hasProtectedContent(), renderer->getMemoryProperties(),
+                contextVk, this, mState.hasProtectedContent(), renderer->getMemoryProperties(),
                 mState.getType(), samples, *mImage, extents, useRobustInit));
         }
     }
@@ -3294,7 +3289,7 @@ angle::Result TextureVk::getAttachmentRenderTarget(const gl::Context *context,
 
         // Initialize implicit RGB image and image view
         ANGLE_TRY(mRgbDrawImageForYuvResolve->initRgbDrawImageForYuvResolve(
-            contextVk, renderer->getMemoryProperties(), *mImage,
+            contextVk, this, renderer->getMemoryProperties(), *mImage,
             contextVk->isRobustResourceInitEnabled()));
         mRgbDrawImageViewsForYuvResolve->init(renderer);
     }
@@ -4198,8 +4193,8 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
     }
 
     ANGLE_TRY(mImage->initExternal(
-        contextVk, mState.getType(), vkExtent, intendedImageFormatID, actualImageFormatID, samples,
-        mImageUsageFlags, mImageCreateFlags, vk::ImageAccess::Undefined, nullptr,
+        contextVk, this, mState.getType(), vkExtent, intendedImageFormatID, actualImageFormatID,
+        samples, mImageUsageFlags, mImageCreateFlags, vk::ImageAccess::Undefined, nullptr,
         gl::LevelIndex(firstLevel), levelCount, layerCount,
         contextVk->isRobustResourceInitEnabled(), mState.hasProtectedContent(),
         vk::ImageHelper::deriveConversionDesc(contextVk, actualImageFormatID,
@@ -4287,7 +4282,6 @@ void TextureVk::releaseImage(ContextVk *contextVk)
         else
         {
             mImage->finalizeImageLayoutInShareContexts(renderer, contextVk, mImageSiblingSerial);
-            mImageObserverBinding.bind(nullptr);
             mImage = nullptr;
         }
     }
@@ -4606,14 +4600,21 @@ const vk::Format &TextureVk::getBaseLevelFormat(vk::Renderer *renderer) const
     return renderer->getFormat(baseLevelDesc.format.info->sizedInternalFormat);
 }
 
-void TextureVk::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+void TextureVk::onImageStateChanged(vk::Renderer *renderer, vk::ImageHelperOwner::Message message)
 {
-    ASSERT(index == kTextureImageSubjectIndex &&
-           (message == angle::SubjectMessage::SubjectChanged ||
-            message == angle::SubjectMessage::InitializationComplete));
-
     // Forward the notification to the parent that the staging buffer changed.
-    onStateChange(message);
+    if (message == vk::ImageHelperOwner::Message::UpdateStaged)
+    {
+        onStateChange(angle::SubjectMessage::SubjectChanged);
+    }
+    else if (message == vk::ImageHelperOwner::Message::InitializationComplete)
+    {
+        onStateChange(angle::SubjectMessage::InitializationComplete);
+    }
+    else
+    {
+        UNREACHABLE();
+    }
 }
 
 vk::ImageOrBufferViewSubresourceSerial TextureVk::getImageViewSubresourceSerialImpl(

@@ -15,7 +15,8 @@
 namespace rx
 {
 
-class HardwareBufferImageSiblingVkAndroid : public ExternalImageSiblingVk
+class HardwareBufferImageSiblingVkAndroid : public ExternalImageSiblingVk,
+                                            public vk::ImageHelperOwner
 {
   public:
     HardwareBufferImageSiblingVkAndroid(EGLClientBuffer buffer);

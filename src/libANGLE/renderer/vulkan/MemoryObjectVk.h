@@ -42,6 +42,7 @@ class MemoryObjectVk : public MemoryObjectImpl
                               GLenum internalFormat,
                               const gl::Extents &size,
                               GLuint64 offset,
+                              vk::ImageHelperOwner *imageOwner,
                               vk::ImageHelper *image,
                               GLbitfield createFlags,
                               GLbitfield usageFlags,
