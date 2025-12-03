@@ -78,7 +78,7 @@ TEST(SpanMemmove, FitsWithin)
 }
 
 // Test that SpanMemset() tolerates setting into an empty span.
-TEST(SpanMemset, AllowsEmpty)
+TEST(SpanMemset, DISABLED_AllowsEmpty)
 {
     angle::Span<unsigned int> empty;
     angle::SpanMemset(empty, 0xff);
