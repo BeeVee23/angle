@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8f9e4c1_7e97dc6d",
+        "filename": "src/common/system_utils_linux.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-03T14:10:01Z",
+      "side": 1,
+      "message": "I have checked `CLOCK_MONOTONIC` vs `CLOCK_MONOTONIC_RAW` on Android (S921B, S921U, G996B) and Ubuntu 24.04.3 LTS (WSL - Virtual Machine) and found no difference in performance or returned values.\n\nExample test output from S921U:\n```\nclockid: 1; kCycles: 1000000; time: 65.6249 ms\nclockid: 4; kCycles: 1000000; time: 65.8453 ms\n rawDelta: 52 ns\n rawDrift: 52 ns\n rawDrift: 52 ns\n rawDrift: 52 ns\n rawDrift: 0 ns\n rawDrift: 104 ns\n rawDrift: 52 ns\n rawDrift: 52 ns\n rawDrift: 52 ns\n rawDrift: 52 ns\n rawDrift: 52 ns\n\n```\n\nSo I think I will use `CLOCK_MONOTONIC_RAW` in both functions.\n\n---\n\n**Test app:**\n```\n#include \u003ctime.h\u003e\n#include \u003cunistd.h\u003e\n#include \u003ccstdint\u003e\n#include \u003ciostream\u003e\n\nint64_t GetTimeNanos(clockid_t clockid)\n{\n    struct timespec time;\n    clock_gettime(CLOCK_MONOTONIC, \u0026time);\n    return static_cast\u003cint64_t\u003e(time.tv_sec) * 1000\u0027000\u0027000 + time.tv_nsec;\n}\n\nvoid RunTimerPerfTest(clockid_t clockid)\n{\n    constexpr uint32_t kCycles \u003d 1000000;\n\n    for (uint32_t i \u003d 0; i \u003c kCycles; ++i)\n    {\n        struct timespec currentTime;\n        clock_gettime(clockid, \u0026currentTime);\n    }\n\n    const volatile int64_t t1 \u003d GetTimeNanos(CLOCK_MONOTONIC_RAW);\n\n    for (uint32_t i \u003d 0; i \u003c kCycles; ++i)\n    {\n        struct timespec currentTime;\n        clock_gettime(clockid, \u0026currentTime);\n    }\n\n    const volatile int64_t t2 \u003d GetTimeNanos(CLOCK_MONOTONIC_RAW);\n\n    std::cout \u003c\u003c \"    clockid: \" \u003c\u003c clockid \u003c\u003c \"; kCycles: \" \u003c\u003c kCycles\n              \u003c\u003c \"; time: \" \u003c\u003c ((t2 - t1) / 1e6) \u003c\u003c \" ms\\n\";\n}\n\nvoid RunTimerDriftTest()\n{\n    constexpr uint32_t kCycles       \u003d 10;\n    constexpr useconds_t kIntervalUs \u003d 100\u0027000\u0027000;\n\n    const int64_t baseTime    \u003d GetTimeNanos(CLOCK_MONOTONIC);\n    const int64_t baseRawTime \u003d GetTimeNanos(CLOCK_MONOTONIC_RAW);\n\n    std::cout \u003c\u003c \"    rawDelta: \" \u003c\u003c (baseRawTime - baseTime) \u003c\u003c \" ns\\n\";\n\n    for (uint32_t c \u003d 0; c \u003c kCycles; ++c)\n    {\n        usleep(kIntervalUs);\n\n        const int64_t time    \u003d GetTimeNanos(CLOCK_MONOTONIC);\n        const int64_t rawTime \u003d GetTimeNanos(CLOCK_MONOTONIC_RAW);\n\n        const int64_t relTime    \u003d time - baseTime;\n        const int64_t relRawTime \u003d rawTime - baseRawTime;\n\n        const int64_t rawDrift \u003d relRawTime - relTime;\n        std::cout \u003c\u003c \"    rawDrift: \" \u003c\u003c rawDrift \u003c\u003c \" ns\\n\";\n    }\n}\n\nvoid RunTimerTests()\n{\n    constexpr int kTrials \u003d 5;\n\n    for (int trial \u003d 1; trial \u003c\u003d kTrials; ++trial)\n    {\n        std::cout \u003c\u003c \"Trial: \" \u003c\u003c trial \u003c\u003c \"\\n\";\n        RunTimerPerfTest(CLOCK_MONOTONIC);\n        RunTimerPerfTest(CLOCK_MONOTONIC_RAW);\n        RunTimerDriftTest();\n    }\n}\n\nint main()\n{\n    RunTimerTests();\n    return 0;\n}\n```",
+      "parentUuid": "1e44d777_e5f93e5f",
+      "revId": "f591b06fdb94aff10c11c04d9c90ec0b594bffa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77439028_ce3af3b7",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 5
