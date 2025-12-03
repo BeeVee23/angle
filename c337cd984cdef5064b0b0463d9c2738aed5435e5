@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "c337cd984cdef5064b0b0463d9c2738aed5435e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b44f86_2086bed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-03T14:50:25Z",
+      "side": 1,
+      "message": "Thanks a lot for the unexpected hand 😊",
+      "revId": "c337cd984cdef5064b0b0463d9c2738aed5435e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497bd80e_aa2c5797",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-03T14:50:25Z",
+      "side": 1,
+      "message": "Please remove these, whatever bug this is (I have a sense of deja vu, but I don\u0027t recall what the conclusion was), it\u0027s unrelated to the new tests.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 94
+      },
+      "revId": "c337cd984cdef5064b0b0463d9c2738aed5435e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4be9ae_c9c336fa",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6474,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-03T14:50:25Z",
+      "side": 1,
+      "message": "nit: This is not necessary IMO, the fact that the compiler takes no-version as `#version 100` is tested a bunch already.",
+      "range": {
+        "startLine": 6466,
+        "startChar": 0,
+        "endLine": 6474,
+        "endChar": 5
+      },
+      "revId": "c337cd984cdef5064b0b0463d9c2738aed5435e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
