@@ -4818,6 +4818,9 @@ angle::Result BufferHelper::initializeNonZeroMemory(ErrorContext *context,
 
         commandBuffer.copyBuffer(stagingBuffer.getBuffer(), getBuffer(), 1, &copyRegion);
 
+        ANGLE_TRY(renderer->insertSubmitDebugMarkerInCommandBuffer(
+            commandBuffer, QueueSubmitReason::InitNonZeroMemory));
+
         ANGLE_VK_TRY(context, commandBuffer.end());
 
         QueueSerial queueSerial;
@@ -5627,6 +5630,10 @@ angle::Result ImageHelper::copyToBufferOneOff(ErrorContext *context,
                             &acquireNextImageSemaphore);
     commandBuffer.copyBufferToImage(stagingBuffer->getBuffer().getHandle(), getImage(),
                                     getCurrentLayout(renderer), 1, &copyRegion);
+
+    ANGLE_TRY(renderer->insertSubmitDebugMarkerInCommandBuffer(
+        commandBuffer, QueueSubmitReason::CopyBufferToImage));
+
     ANGLE_VK_TRY(context, commandBuffer.end());
 
     QueueSerial submitQueueSerial;
@@ -6158,6 +6165,9 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
                                                  &subresource);
         }
     }
+
+    ANGLE_TRY(renderer->insertSubmitDebugMarkerInCommandBuffer(
+        commandBuffer, QueueSubmitReason::InitNonZeroMemory));
 
     ANGLE_VK_TRY(context, commandBuffer.end());
 
@@ -10576,6 +10586,9 @@ angle::Result ImageHelper::copySurfaceImageToBuffer(DisplayVk *displayVk,
     primaryCommandBuffer.copyImageToBuffer(mImage, getCurrentLayout(renderer),
                                            bufferHelper->getBuffer().getHandle(), 1, &region);
 
+    ANGLE_TRY(renderer->insertSubmitDebugMarkerInCommandBuffer(
+        primaryCommandBuffer, QueueSubmitReason::CopySurfaceImageToBuffer));
+
     ANGLE_VK_TRY(displayVk, primaryCommandBuffer.end());
 
     QueueSerial submitQueueSerial;
@@ -10624,6 +10637,9 @@ angle::Result ImageHelper::copyBufferToSurfaceImage(DisplayVk *displayVk,
                             &acquireNextImageSemaphore);
     commandBuffer.copyBufferToImage(bufferHelper->getBuffer().getHandle(), mImage,
                                     getCurrentLayout(renderer), 1, &region);
+
+    ANGLE_TRY(renderer->insertSubmitDebugMarkerInCommandBuffer(
+        commandBuffer, QueueSubmitReason::CopyBufferToSurfaceImage));
 
     ANGLE_VK_TRY(displayVk, commandBuffer.end());
 

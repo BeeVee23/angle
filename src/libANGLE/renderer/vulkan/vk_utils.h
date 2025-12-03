@@ -1723,6 +1723,91 @@ enum class RenderPassClosureReason
     EnumCount = InvalidEnum,
 };
 
+enum class QueueSubmitReason
+{
+    EGLSwapBuffers,
+
+    DrawOverlay,
+    InitNonZeroMemory,
+    CopyBufferToImage,
+    CopySurfaceImageToBuffer,
+    CopyBufferToSurfaceImage,
+    SyncCPUGPUTime,
+    GetTimestamp,
+
+    Flush,
+    DeferredFlush,
+    OutsideRPFlush,
+    Finish,
+
+    RenderPassCountLimitReached,
+    RenderPassCountLimitReachedAtDraw,
+
+    ContextChange,
+    ContextPriorityChange,
+    SurfaceUnMakeCurrent,
+    ReleaseTextures,
+    ExcessivePendingGarbage,
+    ForeignImageRelease,
+    SyncObjectInit,
+    SyncObjectWithFdInit,
+    SyncObjectClientWait,
+    WaitForIdle,
+    WaitSemaphore,
+    GetQueryResult,
+    ExternalSemaphoreSignal,
+    AcquireNextImage,
+
+    InvalidEnum,
+    EnumCount = InvalidEnum,
+};
+
+constexpr angle::PackedEnumMap<QueueSubmitReason, const char *> kQueueSubmitReason = {{
+    {QueueSubmitReason::EGLSwapBuffers, "Queue submission imminent due to eglSwapBuffers()"},
+    {QueueSubmitReason::DrawOverlay, "Queue submission imminent due to drawing overlay"},
+    {QueueSubmitReason::InitNonZeroMemory,
+     "Queue submission imminent due to initializing non-zero memory"},
+    {QueueSubmitReason::CopyBufferToImage,
+     "Queue submission imminent after copying buffer to image"},
+    {QueueSubmitReason::CopySurfaceImageToBuffer,
+     "Queue submission imminent after copying surface image to buffer"},
+    {QueueSubmitReason::CopyBufferToSurfaceImage,
+     "Queue submission imminent after copying buffer to surface image"},
+    {QueueSubmitReason::SyncCPUGPUTime,
+     "Queue submission imminent after synchronizing CPU and GPU time"},
+    {QueueSubmitReason::GetTimestamp, "Queue submission imminent after getting the timestamp"},
+    {QueueSubmitReason::Flush, "Queue submission imminent after flushing"},
+    {QueueSubmitReason::DeferredFlush, "Queue submission imminent after deferred flushing"},
+    {QueueSubmitReason::OutsideRPFlush,
+     "Queue submission imminent after flushing the outside command buffer"},
+    {QueueSubmitReason::Finish, "Queue submission imminent after finishing"},
+    {QueueSubmitReason::RenderPassCountLimitReached,
+     "Queue submission imminent after exceeding the threshold for render pass command count"},
+    {QueueSubmitReason::RenderPassCountLimitReachedAtDraw,
+     "Queue submission imminent after exceeding the threshold for render pass command count at "
+     "draw time"},
+    {QueueSubmitReason::ContextChange, "Queue submission imminent after context change"},
+    {QueueSubmitReason::ContextPriorityChange,
+     "Queue submission imminent after context priority change"},
+    {QueueSubmitReason::SurfaceUnMakeCurrent,
+     "Queue submission imminent after unmaking current on surface"},
+    {QueueSubmitReason::ReleaseTextures, "Queue submission imminent after releasing textures"},
+    {QueueSubmitReason::ExcessivePendingGarbage,
+     "Queue submission imminent after exceeding pending garbage memory threshold"},
+    {QueueSubmitReason::ForeignImageRelease,
+     "Queue submission imminent after releasing foreign image"},
+    {QueueSubmitReason::SyncObjectInit, "Queue submission imminent after initializing sync object"},
+    {QueueSubmitReason::SyncObjectWithFdInit,
+     "Queue submission imminent after initializing sync object via file descriptor"},
+    {QueueSubmitReason::SyncObjectClientWait, "Queue submission imminent after waiting for client"},
+    {QueueSubmitReason::WaitForIdle, "Queue submission imminent after waiting for idle"},
+    {QueueSubmitReason::WaitSemaphore, "Queue submission imminent after waiting for semaphore"},
+    {QueueSubmitReason::GetQueryResult, "Queue submission imminent after getting query result"},
+    {QueueSubmitReason::ExternalSemaphoreSignal,
+     "Queue submission imminent after external semaphore"},
+    {QueueSubmitReason::AcquireNextImage, "Queue submission imminent after acquiring next image"},
+}};
+
 // The scope of synchronization for a sync object.  Synchronization is done between the signal
 // entity (src) and the entities waiting on the signal (dst)
 //

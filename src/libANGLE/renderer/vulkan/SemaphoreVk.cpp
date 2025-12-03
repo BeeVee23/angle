@@ -185,6 +185,7 @@ angle::Result SemaphoreVk::signal(gl::Context *context,
         ANGLE_TRY(contextVk->syncExternalMemory());
     }
 
+    contextVk->setQueueSubmitReason(QueueSubmitReason::ExternalSemaphoreSignal);
     return contextVk->flushAndSubmitCommands(&mSemaphore, nullptr,
                                              RenderPassClosureReason::ExternalSemaphoreSignal);
 }

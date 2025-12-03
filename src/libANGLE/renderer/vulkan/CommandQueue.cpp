@@ -467,7 +467,8 @@ CommandsState::CommandsState(Renderer *renderer,
                              egl::ContextPriority priority)
     : mCmdPoolMutex(renderer->getCommandPoolAccess().mCmdPoolMutex),
       mProtectionType(protectionType),
-      mPriority(priority)
+      mPriority(priority),
+      mQueueSubmitReason(QueueSubmitReason::InvalidEnum)
 {}
 
 CommandsState::~CommandsState()

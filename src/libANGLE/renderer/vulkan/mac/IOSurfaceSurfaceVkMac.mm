@@ -133,6 +133,7 @@ egl::Error IOSurfaceSurfaceVkMac::unMakeCurrent(const gl::Context *context)
 {
     ASSERT(context != nullptr);
     ContextVk *contextVk = vk::GetImpl(context);
+    contextVk->setQueueSubmitReason(QueueSubmitReason::ContextChange);
     angle::Result result =
         contextVk->flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::ContextChange);
     return angle::ToEGL(result, EGL_BAD_SURFACE);
