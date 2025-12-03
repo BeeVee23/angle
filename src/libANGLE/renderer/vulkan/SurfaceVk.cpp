@@ -2465,6 +2465,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         ANGLE_TRY(recordPresentLayoutBarrierIfNecessary(contextVk));
     }
 
+    contextVk->setQueueSubmitReason(QueueSubmitReason::EGLSwapBuffers);
     ANGLE_TRY(contextVk->flushAndSubmitCommands(shouldDrawOverlay ? nullptr : &presentSemaphore,
                                                 nullptr, RenderPassClosureReason::EGLSwapBuffers));
 
@@ -2475,6 +2476,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
 
         ANGLE_TRY(recordPresentLayoutBarrierIfNecessary(contextVk));
 
+        contextVk->setQueueSubmitReason(QueueSubmitReason::DrawOverlay);
         ANGLE_TRY(contextVk->flushAndSubmitCommands(
             &presentSemaphore, nullptr, RenderPassClosureReason::AlreadySpecifiedElsewhere));
     }
@@ -3008,6 +3010,11 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
             image.image->recordWriteBarrierOneOff(renderer, vk::ImageAccess::SharedPresent,
                                                   &primaryCommandBuffer, &semaphore);
             ASSERT(semaphore == acquireImageSemaphore);
+
+            ASSERT(renderer->insertSubmitDebugMarkerInCommandBuffer(
+                       primaryCommandBuffer, QueueSubmitReason::AcquireNextImage) ==
+                   angle::Result::Continue);
+
             if (primaryCommandBuffer.end() != VK_SUCCESS)
             {
                 setDesiredSwapInterval(mState.swapInterval);

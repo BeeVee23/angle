@@ -327,7 +327,8 @@ class Resource : angle::NonCopyable
     // Complete all recorded and in-flight commands involving this resource
     angle::Result waitForIdle(ContextVk *contextVk,
                               const char *debugMessage,
-                              RenderPassClosureReason reason);
+                              RenderPassClosureReason closureReason,
+                              QueueSubmitReason submitReason);
 
     void setSerial(SerialIndex index, Serial serial) { mUse.setSerial(index, serial); }
 
@@ -369,9 +370,10 @@ class ReadWriteResource : public Resource
     // Complete all recorded and in-flight commands involving this resource
     angle::Result waitForIdle(ContextVk *contextVk,
                               const char *debugMessage,
-                              RenderPassClosureReason reason)
+                              RenderPassClosureReason closureReason,
+                              QueueSubmitReason submitReason)
     {
-        return Resource::waitForIdle(contextVk, debugMessage, reason);
+        return Resource::waitForIdle(contextVk, debugMessage, closureReason, submitReason);
     }
 
     void setWriteQueueSerial(const QueueSerial &writeQueueSerial)

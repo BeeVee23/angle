@@ -840,6 +840,32 @@ ANGLE_INLINE void ContextVk::onRenderPassFinished(RenderPassClosureReason reason
     mGraphicsDirtyBits.set(DIRTY_BIT_RENDER_PASS);
 }
 
+ANGLE_INLINE void ContextVk::onQueueSubmit(QueueSubmitReason reason)
+{
+    if (!isDebugEnabled())
+    {
+        return;
+    }
+    // If reason is specified, add it to the command buffer right before submission so it will show
+    // up in GPU debuggers.
+    const char *reasonText = kQueueSubmitReason[reason];
+    ASSERT(reasonText != nullptr);
+    insertEventMarkerImpl(GL_DEBUG_SOURCE_API, reasonText);
+}
+
+ANGLE_INLINE void ContextVk::onOutsideRPQueueSubmit(QueueSubmitReason reason)
+{
+    if (!isDebugEnabled())
+    {
+        return;
+    }
+    // If reason is specified, add it to the command buffer right before submission so it will show
+    // up in GPU debuggers.
+    const char *reasonText = kQueueSubmitReason[reason];
+    ASSERT(reasonText != nullptr);
+    insertEventMarkerOutsideImpl(GL_DEBUG_SOURCE_API, reasonText);
+}
+
 // ContextVk implementation.
 ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Renderer *renderer)
     : ContextImpl(state, errorSet),
@@ -1535,6 +1561,7 @@ angle::Result ContextVk::flushImpl(const gl::Context *context)
         // If the device is now idle, the pending work should be submitted.
         if (mRenderer->isInFlightCommandsEmpty())
         {
+            setQueueSubmitReason(QueueSubmitReason::Flush);
             ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::GLFlush));
             return angle::Result::Continue;
         }
@@ -1552,6 +1579,7 @@ angle::Result ContextVk::flushImpl(const gl::Context *context)
         return mCurrentWindowSurface->onSharedPresentContextFlush(this);
     }
 
+    setQueueSubmitReason(QueueSubmitReason::Flush);
     return flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::GLFlush);
 }
 
@@ -1616,6 +1644,10 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
                        mRenderer->getMinRenderPassWriteCommandCountToEarlySubmit()) &&
         (mCommandsPendingSubmissionCount > 0))
     {
+        ANGLE_TRY(mRenderer->insertOneOffSubmitDebugMarker(
+            this, getProtectionType(), getPriority(),
+            QueueSubmitReason::RenderPassCountLimitReachedAtDraw));
+
         ANGLE_TRY(submitCommands(nullptr, nullptr));
         mCommandsPendingSubmissionCount = 0;
     }
@@ -3811,6 +3843,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
         mShareGroupVk->pruneDefaultBufferPools();
     }
 
+    setQueueSubmitReason(QueueSubmitReason::InvalidEnum);
+
     return angle::Result::Continue;
 }
 
@@ -3960,6 +3994,9 @@ angle::Result ContextVk::synchronizeCpuGpuTime()
         timestampQuery.writeTimestampToPrimary(this, &commandBuffer);
 
         commandBuffer.setEvent(gpuDone.get().getHandle(), VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT);
+
+        ANGLE_TRY(mRenderer->insertSubmitDebugMarkerInCommandBuffer(
+            commandBuffer, QueueSubmitReason::SyncCPUGPUTime));
 
         ANGLE_VK_TRY(this, commandBuffer.end());
 
@@ -4775,6 +4812,19 @@ void ContextVk::insertEventMarkerImpl(GLenum source, const char *marker)
     {
         mOutsideRenderPassCommands->getCommandBuffer().insertDebugUtilsLabelEXT(label);
     }
+}
+
+void ContextVk::insertEventMarkerOutsideImpl(GLenum source, const char *marker)
+{
+    if (!isDebugEnabled())
+    {
+        return;
+    }
+
+    VkDebugUtilsLabelEXT label;
+    vk::MakeDebugUtilsLabel(source, marker, &label);
+
+    mOutsideRenderPassCommands->getCommandBuffer().insertDebugUtilsLabelEXT(label);
 }
 
 angle::Result ContextVk::pushGroupMarker(GLsizei length, const char *marker)
@@ -6300,6 +6350,7 @@ angle::Result ContextVk::onMakeCurrent(const gl::Context *context)
 
 angle::Result ContextVk::onUnMakeCurrent(const gl::Context *context)
 {
+    setQueueSubmitReason(QueueSubmitReason::ContextChange);
     ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::ContextChange));
     mCurrentWindowSurface = nullptr;
 
@@ -6327,6 +6378,7 @@ angle::Result ContextVk::onSurfaceUnMakeCurrent(WindowSurfaceVk *surface)
     {
         // May be nullptr if only used as a readSurface.
         ASSERT(mCurrentWindowSurface == surface || mCurrentWindowSurface == nullptr);
+        setQueueSubmitReason(QueueSubmitReason::SurfaceUnMakeCurrent);
         ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr,
                                          RenderPassClosureReason::SurfaceUnMakeCurrent));
         mCurrentWindowSurface = nullptr;
@@ -7056,6 +7108,7 @@ angle::Result ContextVk::releaseTextures(const gl::Context *context,
             ConvertImageAccessToGLImageLayout(mRenderer, image.getCurrentImageAccess());
     }
 
+    setQueueSubmitReason(QueueSubmitReason::ReleaseTextures);
     return flushAndSubmitCommands(nullptr, nullptr,
                                   RenderPassClosureReason::ImageUseThenReleaseToExternal);
 }
@@ -7545,6 +7598,7 @@ angle::Result ContextVk::releaseBufferAllocation(vk::BufferHelper *bufferHelper)
 
     if (ANGLE_UNLIKELY(hasExcessPendingGarbage()))
     {
+        setQueueSubmitReason(QueueSubmitReason::ExcessivePendingGarbage);
         ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr,
                                          RenderPassClosureReason::ExcessivePendingGarbage));
     }
@@ -7922,6 +7976,8 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
                                 TRACE_EVENT_PHASE_END, eventName));
     }
 
+    onQueueSubmit(mCommandState.getQueueSubmitReason());
+
     // This will handle any commands that might be recorded above as well as flush any wait
     // semaphores.
     ANGLE_TRY(flushOutsideRenderPassCommands());
@@ -7978,6 +8034,7 @@ angle::Result ContextVk::finishImpl(RenderPassClosureReason renderPassClosureRea
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::finishImpl");
 
+    setQueueSubmitReason(QueueSubmitReason::Finish);
     ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, renderPassClosureReason));
 
     // You must have to wait for all queue indices ever used to finish. Just wait for
@@ -8076,6 +8133,10 @@ angle::Result ContextVk::getTimestamp(uint64_t *timestampOut)
     vk::PrimaryCommandBuffer &commandBuffer = scopedCommandBuffer.get();
 
     timestampQuery.writeTimestampToPrimary(this, &commandBuffer);
+
+    ANGLE_TRY(mRenderer->insertSubmitDebugMarkerInCommandBuffer(
+        commandBuffer, QueueSubmitReason::CopyBufferToSurfaceImage));
+
     ANGLE_VK_TRY(this, commandBuffer.end());
 
     QueueSerial submitQueueSerial;
@@ -8152,6 +8213,7 @@ void ContextVk::finalizeImageLayout(vk::ImageHelper *image, UniqueSerial imageSi
         // to use the image while the barrier-to-foreign is cached in the context, it will attempt
         // to acquire the image from foreign while the release is still cached.  A submission is
         // made to finalize the queue family ownership transfer back to foreign.
+        setQueueSubmitReason(QueueSubmitReason::ForeignImageRelease);
         (void)flushAndSubmitCommands(nullptr, nullptr,
                                      RenderPassClosureReason::ForeignImageRelease);
         ASSERT(!hasForeignImagesToTransition());
@@ -8377,21 +8439,25 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
 
     // In some cases, it is recommended to flush and submit the command buffer to boost performance
     // or avoid too much memory allocation.
-    RenderPassClosureReason submitReason;
+    RenderPassClosureReason closureReason;
+    QueueSubmitReason submitReason;
     if (mHasDeferredFlush)
     {
         // If we have deferred glFlush call in the middle of render pass, perform a flush now.
-        submitReason = RenderPassClosureReason::AlreadySpecifiedElsewhere;
+        closureReason = RenderPassClosureReason::AlreadySpecifiedElsewhere;
+        submitReason  = QueueSubmitReason::DeferredFlush;
     }
     else if (hasExcessPendingGarbage())
     {
         // If there is too much pending garbage, perform a flush now.
-        submitReason = RenderPassClosureReason::ExcessivePendingGarbage;
+        closureReason = RenderPassClosureReason::ExcessivePendingGarbage;
+        submitReason  = QueueSubmitReason::ExcessivePendingGarbage;
     }
     else if (mRenderPassCountSinceSubmit >= kMaxRenderPassCountPerCommandBuffer)
     {
         // If there are too many render passes in the command buffer, perform a flush now.
-        submitReason = RenderPassClosureReason::RenderPassCountLimitReached;
+        closureReason = RenderPassClosureReason::RenderPassCountLimitReached;
+        submitReason  = QueueSubmitReason::RenderPassCountLimitReached;
     }
     else
     {
@@ -8399,7 +8465,8 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
         return angle::Result::Continue;
     }
 
-    return flushAndSubmitCommands(nullptr, nullptr, submitReason);
+    setQueueSubmitReason(submitReason);
+    return flushAndSubmitCommands(nullptr, nullptr, closureReason);
 }
 
 angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirtyBitsIterator,
@@ -8454,6 +8521,7 @@ angle::Result ContextVk::onSyncObjectInit(vk::SyncHelper *syncHelper, SyncFenceS
     // pass).
     if (scope != SyncFenceScope::CurrentContextToShareGroup || !mRenderPassCommands->started())
     {
+        setQueueSubmitReason(QueueSubmitReason::SyncObjectInit);
         ANGLE_TRY(
             flushAndSubmitCommands(nullptr, nullptr, RenderPassClosureReason::SyncObjectInit));
         // Even if no commands is generated, and flushAndSubmitCommands bails out, queueSerial is
@@ -8589,6 +8657,7 @@ uint32_t GetDriverUniformSize(vk::ErrorContext *context, PipelineType pipelineTy
 angle::Result ContextVk::flushAndSubmitOutsideRenderPassCommands()
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::flushAndSubmitOutsideRenderPassCommands");
+    onOutsideRPQueueSubmit(QueueSubmitReason::OutsideRPFlush);
     ANGLE_TRY(flushOutsideRenderPassCommands());
     ASSERT(mLastFlushedQueueSerial.valid());
     ASSERT(QueueSerialsHaveDifferentIndexOrSmaller(mLastSubmittedQueueSerial,

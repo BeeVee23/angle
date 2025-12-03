@@ -276,6 +276,9 @@ class CommandsState : angle::NonCopyable
     egl::ContextPriority getPriority() const { return mPriority; }
     ProtectionType getProtectionType() const { return mProtectionType; }
 
+    void setQueueSubmitReason(QueueSubmitReason reason) { mQueueSubmitReason = reason; }
+    QueueSubmitReason getQueueSubmitReason() const { return mQueueSubmitReason; }
+
   private:
     angle::Result ensurePrimaryCommandBufferValidLocked(ErrorContext *context);
 
@@ -289,6 +292,8 @@ class CommandsState : angle::NonCopyable
     std::vector<VkPipelineStageFlags> mWaitSemaphoreStageMasks;
     PrimaryCommandBuffer mPrimaryCommands;
     SecondaryCommandBufferCollector mSecondaryCommands;
+
+    QueueSubmitReason mQueueSubmitReason;
 };
 
 class CommandPoolAccess : angle::NonCopyable

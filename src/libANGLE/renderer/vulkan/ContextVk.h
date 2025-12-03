@@ -256,6 +256,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result popGroupMarker() override;
 
     void insertEventMarkerImpl(GLenum source, const char *marker);
+    void insertEventMarkerOutsideImpl(GLenum source, const char *marker);
 
     // KHR_debug
     angle::Result pushDebugGroup(const gl::Context *context,
@@ -405,6 +406,15 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // Effective Context Priority
     egl::ContextPriority getPriority() const { return mCommandState.getPriority(); }
     vk::ProtectionType getProtectionType() const { return mCommandState.getProtectionType(); }
+
+    void setQueueSubmitReason(QueueSubmitReason reason)
+    {
+        if (!isDebugEnabled())
+        {
+            return;
+        }
+        mCommandState.setQueueSubmitReason(reason);
+    }
 
     ANGLE_INLINE const angle::FeaturesVk &getFeatures() const { return mRenderer->getFeatures(); }
 
@@ -1370,6 +1380,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // closed and can be restored with restoreFinishedRenderPass if necessary, for example to append
     // a resolve attachment.
     void onRenderPassFinished(RenderPassClosureReason reason);
+
+    void onQueueSubmit(QueueSubmitReason reason);
+    void onOutsideRPQueueSubmit(QueueSubmitReason reason);
 
     void initIndexTypeMap();
 
