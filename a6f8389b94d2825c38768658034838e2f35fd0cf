@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85d18f0_7be5112a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-03T18:37:22Z",
+      "side": 1,
+      "message": "FWIW, you could also just disable the failing test, it looked like it was a test bug?",
+      "revId": "a6f8389b94d2825c38768658034838e2f35fd0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
