@@ -256,6 +256,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result popGroupMarker() override;
 
     void insertEventMarkerImpl(GLenum source, const char *marker);
+    void insertEventMarkerOutsideImpl(GLenum source, const char *marker);
 
     // KHR_debug
     angle::Result pushDebugGroup(const gl::Context *context,
@@ -475,7 +476,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     angle::Result flushAndSubmitCommands(const vk::Semaphore *semaphore,
                                          const vk::SharedExternalFence *externalFence,
-                                         RenderPassClosureReason renderPassClosureReason);
+                                         RenderPassClosureReason renderPassClosureReason,
+                                         QueueSubmitReason queueSubmitReason);
 
     angle::Result finishImpl(RenderPassClosureReason renderPassClosureReason);
 
@@ -1370,6 +1372,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // closed and can be restored with restoreFinishedRenderPass if necessary, for example to append
     // a resolve attachment.
     void onRenderPassFinished(RenderPassClosureReason reason);
+
+    void onQueueSubmit(QueueSubmitReason reason);
+    void onOutsideRPQueueSubmit(QueueSubmitReason reason);
 
     void initIndexTypeMap();
 
