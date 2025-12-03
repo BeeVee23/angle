@@ -3264,6 +3264,11 @@ class ImageHelper final : public Resource, public angle::Subject
                           uint32_t *layerStart,
                           uint32_t *layerEnd);
 
+    // Similar to semantics of  move operator, except that we want to make it explicit function to
+    // deter unintended use. After this call, other object will still have most parameters intact
+    // except storages.
+    void moveImageAndKeepState(ImageHelper *other);
+
     // Vulkan objects.
     Image mImage;
     DeviceMemory mDeviceMemory;
