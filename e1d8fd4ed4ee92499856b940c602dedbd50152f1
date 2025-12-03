@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2d71ad_1bf24489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-03T18:00:50Z",
+      "side": 1,
+      "message": "Alternatively, https://chromium-review.googlesource.com/c/angle/angle/+/7225193 , take your pick.  Thanks!",
+      "revId": "e1d8fd4ed4ee92499856b940c602dedbd50152f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
