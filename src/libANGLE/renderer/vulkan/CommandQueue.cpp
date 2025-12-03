@@ -537,6 +537,11 @@ angle::Result CommandsState::ensurePrimaryCommandBufferValidLocked(ErrorContext 
     return angle::Result::Continue;
 }
 
+void CommandsState::insertSubmitDebugMarker(Renderer *renderer, QueueSubmitReason reason)
+{
+    renderer->insertSubmitDebugMarkerInCommandBuffer(mPrimaryCommands, reason);
+}
+
 // CommandPoolAccess public API implementation. These must be thread safe and never called from
 // CommandPoolAccess class itself.
 CommandPoolAccess::CommandPoolAccess()  = default;
