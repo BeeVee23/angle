@@ -43,9 +43,9 @@ TEST(SpanMemcpy, FitsWithin)
 // Test that SpanMemcpy() tolerates empty src arguments.
 TEST(SpanMemcpy, EmptyCopyWithin)
 {
-    std::vector<char> src(2, 'A');
+    std::vector<char> src;
     std::vector<char> dst(4, 'B');
-    angle::SpanMemcpy(angle::Span(dst).subspan<1u>(), angle::Span(src).subspan<2u>());
+    angle::SpanMemcpy(angle::Span(dst).subspan<1u>(), angle::Span(src));
     EXPECT_EQ(dst[0], 'B');
     EXPECT_EQ(dst[1], 'B');
     EXPECT_EQ(dst[2], 'B');
@@ -55,13 +55,9 @@ TEST(SpanMemcpy, EmptyCopyWithin)
 // Test that SpanMemcpy() tolerates copies between two empty spans.
 TEST(SpanMemcpy, EmptyCopyToEmpty)
 {
-    std::vector<char> src(2, 'A');
-    std::vector<char> dst(4, 'B');
-    angle::SpanMemcpy(angle::Span(dst).subspan<4u>(), angle::Span(src).subspan<2u>());
-    EXPECT_EQ(dst[0], 'B');
-    EXPECT_EQ(dst[1], 'B');
-    EXPECT_EQ(dst[2], 'B');
-    EXPECT_EQ(dst[3], 'B');
+    std::vector<char> src;
+    std::vector<char> dst;
+    angle::SpanMemcpy(angle::Span(dst), angle::Span(src));
 }
 
 // Test that SpanMemmove() actually moves characters.
@@ -77,14 +73,34 @@ TEST(SpanMemmove, FitsWithin)
     EXPECT_EQ(dst[3], 'B');
 }
 
+// Test that SpanMemmove() tolerates empty src arguments.
+TEST(SpanMemmove, EmptyCopyWithin)
+{
+    std::vector<char> src;
+    std::vector<char> dst(4, 'B');
+    angle::SpanMemmove(angle::Span(dst).subspan<1u>(), angle::Span(src));
+    EXPECT_EQ(dst[0], 'B');
+    EXPECT_EQ(dst[1], 'B');
+    EXPECT_EQ(dst[2], 'B');
+    EXPECT_EQ(dst[3], 'B');
+}
+
+// Test that SpanMemmove() tolerates copies between two empty spans.
+TEST(SpanMemmove, EmptyCopyToEmpty)
+{
+    std::vector<char> src;
+    std::vector<char> dst;
+    angle::SpanMemmove(angle::Span(dst), angle::Span(src));
+}
+
 // Test that SpanMemset() tolerates setting into an empty span.
-TEST(SpanMemset, DISABLED_AllowsEmpty)
+TEST(SpanMemset, AllowsEmpty)
 {
     angle::Span<unsigned int> empty;
     angle::SpanMemset(empty, 0xff);
 }
 
-// Test that spanse() writes all the bytes of a larger type.
+// Test that SpanMemset() writes all the bytes of a larger type.
 TEST(SpanMemset, WritesAll)
 {
     std::vector<uint32_t> dst(2);
