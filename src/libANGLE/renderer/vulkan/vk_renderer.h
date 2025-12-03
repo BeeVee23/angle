@@ -440,6 +440,14 @@ class Renderer : angle::NonCopyable
                                            egl::ContextPriority dstContextPriority,
                                            SerialIndex index);
 
+    angle::Result insertOneOffSubmitDebugMarker(vk::ErrorContext *context,
+                                                vk::ProtectionType protectionType,
+                                                egl::ContextPriority priority,
+                                                QueueSubmitReason reason,
+                                                QueueSerial &queueSerial);
+    angle::Result insertSubmitDebugMarkerInCommandBuffer(PrimaryCommandBuffer &commandBuffer,
+                                                         QueueSubmitReason reason);
+
     void handleDeviceLost();
     angle::Result finishResourceUse(vk::ErrorContext *context, const vk::ResourceUse &use);
     angle::Result finishQueueSerial(vk::ErrorContext *context, const QueueSerial &queueSerial);
