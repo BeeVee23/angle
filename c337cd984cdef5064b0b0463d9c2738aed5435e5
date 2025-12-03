@@ -84,6 +84,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "834eb063_4a29fdfe",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-03T15:27:00Z",
+      "side": 1,
+      "message": "Could you please open an issue about it?\n\nI think any other test you run might hit the same issue. The bots don\u0027t generate this error, I\u0027m not sure what it\u0027s about yet. ANGLE doesn\u0027t use `VK_PRESENT_MODE_FIFO_LATEST_READY_KHR`.",
+      "parentUuid": "941cb1b8_decde0be",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 94
+      },
+      "revId": "c337cd984cdef5064b0b0463d9c2738aed5435e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8d4be9ae_c9c336fa",
         "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
         "patchSetId": 1
