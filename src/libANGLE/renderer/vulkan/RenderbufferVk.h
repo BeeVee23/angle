@@ -17,7 +17,7 @@
 namespace rx
 {
 
-class RenderbufferVk : public RenderbufferImpl, public angle::ObserverInterface
+class RenderbufferVk : public RenderbufferImpl, public vk::ImageHelperOwner
 {
   public:
     RenderbufferVk(const gl::RenderbufferState &state);
@@ -104,7 +104,8 @@ class RenderbufferVk : public RenderbufferImpl, public angle::ObserverInterface
     const gl::InternalFormat &getImplementationSizedFormat() const;
 
     // We monitor the staging buffer for changes. This handles staged data from outside this class.
-    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
+    void onImageStateChanged(vk::Renderer *renderer,
+                             vk::ImageHelperOwner::Message message) override;
 
     bool mOwnsImage;
     // Generated from ImageVk if EGLImage target.
@@ -125,8 +126,6 @@ class RenderbufferVk : public RenderbufferImpl, public angle::ObserverInterface
     vk::ImageViewHelper mMultisampledImageViews;
 
     RenderTargetVk mRenderTarget;
-
-    angle::ObserverBinding mImageObserverBinding;
 };
 
 }  // namespace rx

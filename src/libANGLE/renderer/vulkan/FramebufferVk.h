@@ -25,7 +25,7 @@ namespace rx
 class RenderTargetVk;
 class WindowSurfaceVk;
 
-class FramebufferVk : public FramebufferImpl
+class FramebufferVk : public FramebufferImpl, public vk::ImageHelperOwner
 {
   public:
     FramebufferVk(vk::Renderer *renderer, const gl::FramebufferState &state);

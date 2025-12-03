@@ -64,7 +64,7 @@ angle::Result OverlayVk::createFont(ContextVk *contextVk)
 
     // Create the font image.
     ANGLE_TRY(mFontImage.init(
-        contextVk, gl::TextureType::_2D,
+        contextVk, this, gl::TextureType::_2D,
         VkExtent3D{gl::overlay::kFontGlyphWidth, gl::overlay::kFontGlyphHeight, 1},
         renderer->getFormat(angle::FormatID::R8_UNORM), 1,
         VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, gl::LevelIndex(0),

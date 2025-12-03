@@ -2118,14 +2118,30 @@ bool CanCopyWithTransfer(Renderer *renderer,
                          angle::FormatID dstFormatID,
                          VkImageTiling dstTilingMode);
 
+class ImageHelperOwner : public angle::NonCopyable
+{
+  public:
+    virtual ~ImageHelperOwner() {}
+    enum class Message
+    {
+        InitializationComplete,
+        UpdateStaged,
+    };
+    virtual void onImageStateChanged(Renderer *renderer, Message message)
+    {
+        // Do nothing by default. Override it for customized processing
+    }
+};
+
 class ImageViewHelper;
-class ImageHelper final : public Resource, public angle::Subject
+class ImageHelper final : public Resource
 {
   public:
     ImageHelper();
     ~ImageHelper() override;
 
     angle::Result init(ErrorContext *context,
+                       ImageHelperOwner *owner,
                        gl::TextureType textureType,
                        const VkExtent3D &extents,
                        const Format &format,
@@ -2141,6 +2157,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                      BufferHelper *stagingBuffer,
                                      VkBufferImageCopy copyRegion);
     angle::Result initMSAASwapchain(ErrorContext *context,
+                                    ImageHelperOwner *owner,
                                     gl::TextureType textureType,
                                     const VkExtent3D &extents,
                                     bool rotatedAspectRatio,
@@ -2154,6 +2171,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                     bool isRobustResourceInitEnabled,
                                     bool hasProtectedContent);
     angle::Result initExternal(ErrorContext *context,
+                               ImageHelperOwner *owner,
                                gl::TextureType textureType,
                                const VkExtent3D &extents,
                                angle::FormatID intendedFormatID,
@@ -2268,6 +2286,7 @@ class ImageHelper final : public Resource, public angle::Subject
     // Create a multisampled image for use as the implicit image in multisampled render to texture
     // rendering.  If LAZILY_ALLOCATED memory is available, it will prefer that.
     angle::Result initImplicitMultisampledRenderToTexture(ErrorContext *context,
+                                                          ImageHelperOwner *owner,
                                                           bool hasProtectedContent,
                                                           const MemoryProperties &memoryProperties,
                                                           gl::TextureType textureType,
@@ -2277,6 +2296,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                                           bool isRobustResourceInitEnabled);
     // Create a 2d image for use as the implicit RGB draw image in YUV rendering.
     angle::Result initRgbDrawImageForYuvResolve(ErrorContext *context,
+                                                ImageHelperOwner *owner,
                                                 const MemoryProperties &memoryProperties,
                                                 const ImageHelper &resolveImage,
                                                 bool isRobustResourceInitEnabled);
@@ -2543,7 +2563,8 @@ class ImageHelper final : public Resource, public angle::Subject
                                                         ImageFormatSupport formatSupport,
                                                         FramebufferVk *framebufferVk);
 
-    void stageSubresourceUpdateFromImage(RefCounted<ImageHelper> *image,
+    void stageSubresourceUpdateFromImage(ErrorContext *context,
+                                         RefCounted<ImageHelper> *image,
                                          const gl::ImageIndex &index,
                                          LevelIndex srcMipLevel,
                                          const gl::Offset &destOffset,
@@ -2552,11 +2573,13 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Takes an image and stages a subresource update for each level of it, including its full
     // extent and all its layers, at the specified GL level.
-    void stageSubresourceUpdatesFromAllImageLevels(RefCounted<ImageHelper> *image,
+    void stageSubresourceUpdatesFromAllImageLevels(ErrorContext *context,
+                                                   RefCounted<ImageHelper> *image,
                                                    gl::LevelIndex baseLevel);
 
     // Stage a clear to an arbitrary value.
-    void stageClear(const gl::ImageIndex &index,
+    void stageClear(ErrorContext *context,
+                    const gl::ImageIndex &index,
                     VkImageAspectFlags aspectFlags,
                     const VkClearValue &clearValue);
 
@@ -2566,7 +2589,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                                      const gl::Extents &glExtents,
                                                      const angle::Format &intendedFormat,
                                                      const angle::Format &imageFormat);
-    void stageRobustResourceClear(const gl::ImageIndex &index);
+    void stageRobustResourceClear(ErrorContext *context, const gl::ImageIndex &index);
 
     angle::Result stageResourceClearWithFormat(ContextVk *contextVk,
                                                const gl::ImageIndex &index,
@@ -3074,7 +3097,9 @@ class ImageHelper final : public Resource, public angle::Subject
     // If the image has emulated channels, we clear them once so as not to leave garbage on those
     // channels.
     VkColorComponentFlags getEmulatedChannelsMask() const;
-    void stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, bool isExternalImage);
+    void stageClearIfEmulatedFormat(ErrorContext *context,
+                                    bool isRobustResourceInitEnabled,
+                                    bool isExternalImage);
     bool verifyEmulatedClearsAreBeforeOtherUpdates(const SubresourceUpdates &updates);
 
     // Clear either color or depth/stencil based on image format.
@@ -3143,8 +3168,12 @@ class ImageHelper final : public Resource, public angle::Subject
     SubresourceUpdates *getLevelUpdates(gl::LevelIndex level);
     const SubresourceUpdates *getLevelUpdates(gl::LevelIndex level) const;
 
-    void appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
-    void prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update);
+    void appendSubresourceUpdate(ErrorContext *context,
+                                 gl::LevelIndex level,
+                                 SubresourceUpdate &&update);
+    void prependSubresourceUpdate(ErrorContext *context,
+                                  gl::LevelIndex level,
+                                  SubresourceUpdate &&update);
 
     enum class PruneReason
     {
@@ -3362,6 +3391,9 @@ class ImageHelper final : public Resource, public angle::Subject
     // different levels or layers of the image, such as data uploads.
     // See comment on kMaxParallelLayerWrites.
     gl::TexLevelArray<ImageLayerWriteMask> mSubresourcesWrittenSinceBarrier;
+
+    // For notifications
+    ImageHelperOwner *mOwner;
 };
 
 ANGLE_INLINE bool RenderPassCommandBufferHelper::usesImage(const ImageHelper &image) const

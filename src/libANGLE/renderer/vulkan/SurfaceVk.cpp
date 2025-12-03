@@ -32,8 +32,6 @@ namespace rx
 
 namespace
 {
-angle::SubjectIndex kAnySurfaceImageSubjectIndex = 0;
-
 // Special value for currentExtent if surface size is determined by the swapchain's extent.  See
 // the VkSurfaceCapabilitiesKHR spec for more details.
 constexpr uint32_t kSurfaceSizedBySwapchain = 0xFFFFFFFFu;
@@ -182,6 +180,7 @@ angle::Result InitImageHelper(DisplayVk *displayVk,
                               GLint samples,
                               bool isRobustResourceInitEnabled,
                               bool hasProtectedContent,
+                              vk::ImageHelperOwner *owner,
                               vk::ImageHelper *imageHelper)
 {
     const angle::Format &textureFormat = vkFormat.getActualRenderableImageFormat();
@@ -214,7 +213,7 @@ angle::Result InitImageHelper(DisplayVk *displayVk,
     VkImageCreateFlags imageCreateFlags =
         hasProtectedContent ? VK_IMAGE_CREATE_PROTECTED_BIT : vk::kVkImageCreateFlagsNone;
     ANGLE_TRY(imageHelper->initExternal(
-        displayVk, gl::TextureType::_2D, extents, vkFormat.getIntendedFormatID(),
+        displayVk, owner, gl::TextureType::_2D, extents, vkFormat.getIntendedFormatID(),
         renderableFormatId, samples, usage, imageCreateFlags, vk::ImageAccess::Undefined, nullptr,
         gl::LevelIndex(0), 1, 1, isRobustResourceInitEnabled, hasProtectedContent,
         vk::YcbcrConversionDesc{}, nullptr));
@@ -618,14 +617,13 @@ gl::Extents SurfaceVk::getSize() const
 }
 
 OffscreenSurfaceVk::AttachmentImage::AttachmentImage(SurfaceVk *surfaceVk)
-    : imageObserverBinding(surfaceVk, kAnySurfaceImageSubjectIndex)
 {
-    imageObserverBinding.bind(&image);
 }
 
 OffscreenSurfaceVk::AttachmentImage::~AttachmentImage() = default;
 
 angle::Result OffscreenSurfaceVk::AttachmentImage::initialize(DisplayVk *displayVk,
+                                                              vk::ImageHelperOwner *owner,
                                                               EGLint width,
                                                               EGLint height,
                                                               const vk::Format &vkFormat,
@@ -634,7 +632,7 @@ angle::Result OffscreenSurfaceVk::AttachmentImage::initialize(DisplayVk *display
                                                               bool hasProtectedContent)
 {
     ANGLE_TRY(InitImageHelper(displayVk, width, height, vkFormat, samples,
-                              isRobustResourceInitEnabled, hasProtectedContent, &image));
+                              isRobustResourceInitEnabled, hasProtectedContent, owner, &image));
 
     vk::Renderer *renderer      = displayVk->getRenderer();
     VkMemoryPropertyFlags flags = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
@@ -709,7 +707,7 @@ angle::Result OffscreenSurfaceVk::initializeImpl(DisplayVk *displayVk)
 
     if (config->renderTargetFormat != GL_NONE)
     {
-        ANGLE_TRY(mColorAttachment.initialize(displayVk, mWidth, mHeight,
+        ANGLE_TRY(mColorAttachment.initialize(displayVk, this, mWidth, mHeight,
                                               renderer->getFormat(config->renderTargetFormat),
                                               samples, robustInit, mState.hasProtectedContent()));
         mColorRenderTarget.init(&mColorAttachment.image, &mColorAttachment.imageViews, nullptr,
@@ -720,8 +718,8 @@ angle::Result OffscreenSurfaceVk::initializeImpl(DisplayVk *displayVk)
     if (config->depthStencilFormat != GL_NONE)
     {
         ANGLE_TRY(mDepthStencilAttachment.initialize(
-            displayVk, mWidth, mHeight, renderer->getFormat(config->depthStencilFormat), samples,
-            robustInit, mState.hasProtectedContent()));
+            displayVk, this, mWidth, mHeight, renderer->getFormat(config->depthStencilFormat),
+            samples, robustInit, mState.hasProtectedContent()));
         mDepthStencilRenderTarget.init(&mDepthStencilAttachment.image,
                                        &mDepthStencilAttachment.imageViews, nullptr, nullptr, {},
                                        gl::LevelIndex(0), 0, 1, RenderTargetTransience::Default);
@@ -821,14 +819,14 @@ angle::Result OffscreenSurfaceVk::initializeContents(const gl::Context *context,
     {
         case GL_BACK:
             ASSERT(mColorAttachment.image.valid());
-            mColorAttachment.image.stageRobustResourceClear(imageIndex);
+            mColorAttachment.image.stageRobustResourceClear(contextVk, imageIndex);
             ANGLE_TRY(mColorAttachment.image.flushAllStagedUpdates(contextVk));
             break;
 
         case GL_DEPTH:
         case GL_STENCIL:
             ASSERT(mDepthStencilAttachment.image.valid());
-            mDepthStencilAttachment.image.stageRobustResourceClear(imageIndex);
+            mDepthStencilAttachment.image.stageRobustResourceClear(contextVk, imageIndex);
             ANGLE_TRY(mDepthStencilAttachment.image.flushAllStagedUpdates(contextVk));
             break;
 
@@ -1028,8 +1026,6 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mCompositeAlpha(VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR),
       mSurfaceColorSpace(VK_COLOR_SPACE_SRGB_NONLINEAR_KHR),
       mCurrentSwapchainImageIndex(0),
-      mDepthStencilImageBinding(this, kAnySurfaceImageSubjectIndex),
-      mColorImageMSBinding(this, kAnySurfaceImageSubjectIndex),
       mFrameCount(1),
       mPresentID(0),
       mIsBufferAgeQueried(false)
@@ -1040,11 +1036,8 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
                             gl::LevelIndex(0), 0, 1, RenderTargetTransience::Default);
     mDepthStencilRenderTarget.init(&mDepthStencilImage, &mDepthStencilImageViews, nullptr, nullptr,
                                    {}, gl::LevelIndex(0), 0, 1, RenderTargetTransience::Default);
-    mDepthStencilImageBinding.bind(&mDepthStencilImage);
-    mColorImageMSBinding.bind(&mColorImageMS);
     // Reserve enough room upfront to avoid storage re-allocation.
     mSwapchainImages.reserve(8);
-    mSwapchainImageBindings.reserve(8);
 }
 
 WindowSurfaceVk::~WindowSurfaceVk()
@@ -1607,18 +1600,14 @@ angle::Result WindowSurfaceVk::recreateSwapchain(vk::ErrorContext *context)
 void WindowSurfaceVk::createSwapchainImages(uint32_t imageCount)
 {
     ASSERT(mSwapchainImages.empty());
-    ASSERT(mSwapchainImageBindings.empty());
 
     // Because the observer binding class uses raw pointers we need to first ensure the entire image
     // vector is fully allocated before binding the subject and observer together.
     mSwapchainImages.resize(imageCount);
-    mSwapchainImageBindings.resize(imageCount);
 
     for (uint32_t index = 0; index < imageCount; ++index)
     {
         mSwapchainImages[index].image  = std::make_unique<vk::ImageHelper>();
-        mSwapchainImageBindings[index] = angle::ObserverBinding(this, kAnySurfaceImageSubjectIndex);
-        mSwapchainImageBindings[index].bind(mSwapchainImages[index].image.get());
     }
 }
 
@@ -1793,7 +1782,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         // with the rest of ANGLE, (e.g. which calculates the Vulkan scissor with non-rotated
         // values and then rotates the final rectangle).
         ANGLE_TRY(mColorImageMS.initMSAASwapchain(
-            context, gl::TextureType::_2D, vkExtents, Is90DegreeRotation(getPreTransform()),
+            context, this, gl::TextureType::_2D, vkExtents, Is90DegreeRotation(getPreTransform()),
             intendedFormatID, actualFormatID, samples, usage, gl::LevelIndex(0), 1, 1, robustInit,
             mState.hasProtectedContent()));
         ANGLE_TRY(mColorImageMS.initMemoryAndNonZeroFillIfNeeded(
@@ -1838,7 +1827,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
             dsUsage |= VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT;
         }
 
-        ANGLE_TRY(mDepthStencilImage.init(context, gl::TextureType::_2D, vkExtents, dsFormat,
+        ANGLE_TRY(mDepthStencilImage.init(context, this, gl::TextureType::_2D, vkExtents, dsFormat,
                                           samples, dsUsage, gl::LevelIndex(0), 1, 1, robustInit,
                                           mState.hasProtectedContent()));
         ANGLE_TRY(mDepthStencilImage.initMemoryAndNonZeroFillIfNeeded(
@@ -2101,8 +2090,6 @@ void WindowSurfaceVk::releaseSwapchainImages(vk::Renderer *renderer)
         mColorImageMS.releaseImage(renderer);
         mColorImageMS.releaseStagedUpdates(renderer);
     }
-
-    mSwapchainImageBindings.clear();
 
     for (SwapchainImage &swapchainImage : mSwapchainImages)
     {
@@ -2378,7 +2365,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
                 // Apply clear color directly to the single sampled image if the EGL surface is
                 // double buffered and when EGL_SWAP_BEHAVIOR is EGL_BUFFER_DESTROYED
                 gl::ImageIndex imageIndex = gl::ImageIndex::Make2D(gl::LevelIndex(0).get());
-                image.image->stageClear(imageIndex, VK_IMAGE_ASPECT_COLOR_BIT,
+                image.image->stageClear(contextVk, imageIndex, VK_IMAGE_ASPECT_COLOR_BIT,
                                         deferredClearValues[0]);
                 ANGLE_TRY(image.image->flushStagedUpdates(contextVk, gl::LevelIndex(0),
                                                           gl::LevelIndex(1), 0, 1, {}));
@@ -3369,14 +3356,14 @@ angle::Result WindowSurfaceVk::initializeContents(const gl::Context *context,
             vk::ImageHelper *image =
                 isMultiSampled() ? &mColorImageMS
                                  : mSwapchainImages[mCurrentSwapchainImageIndex].image.get();
-            image->stageRobustResourceClear(imageIndex);
+            image->stageRobustResourceClear(contextVk, imageIndex);
             ANGLE_TRY(image->flushAllStagedUpdates(contextVk));
             break;
         }
         case GL_DEPTH:
         case GL_STENCIL:
             ASSERT(mDepthStencilImage.valid());
-            mDepthStencilImage.stageRobustResourceClear(gl::ImageIndex::Make2D(0));
+            mDepthStencilImage.stageRobustResourceClear(contextVk, gl::ImageIndex::Make2D(0));
             ANGLE_TRY(mDepthStencilImage.flushAllStagedUpdates(contextVk));
             break;
         default:

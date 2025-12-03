@@ -1829,7 +1829,7 @@ angle::Result FramebufferVk::ensureFragmentShadingRateImageAndViewInitialized(
         }
 
         ANGLE_TRY(mFragmentShadingRateImage.init(
-            contextVk, gl::TextureType::_2D,
+            contextVk, this, gl::TextureType::_2D,
             VkExtent3D{fragmentShadingRateAttachmentWidth, fragmentShadingRateAttachmentHeight, 1},
             renderer->getFormat(angle::FormatID::R8_UINT), 1, imageUsageFlags, gl::LevelIndex(0), 1,
             1, false, contextVk->getProtectionType() == vk::ProtectionType::Protected));
@@ -3435,8 +3435,8 @@ void FramebufferVk::restageDeferredClearsImpl(ContextVk *contextVk)
         RenderTargetVk *renderTarget = getColorDrawRenderTarget(colorIndexGL);
         gl::ImageIndex imageIndex =
             renderTarget->getImageIndexForClear(mCurrentFramebufferDesc.getLayerCount());
-        renderTarget->getImageForWrite().stageClear(imageIndex, VK_IMAGE_ASPECT_COLOR_BIT,
-                                                    mDeferredClears[colorIndexGL]);
+        renderTarget->getImageForWrite().stageClear(
+            contextVk, imageIndex, VK_IMAGE_ASPECT_COLOR_BIT, mDeferredClears[colorIndexGL]);
         mDeferredClears.reset(colorIndexGL);
     }
 
@@ -3447,7 +3447,8 @@ void FramebufferVk::restageDeferredClearsImpl(ContextVk *contextVk)
 
         gl::ImageIndex imageIndex =
             renderTarget->getImageIndexForClear(mCurrentFramebufferDesc.getLayerCount());
-        renderTarget->getImageForWrite().stageClear(imageIndex, dsAspectFlags, dsClearValue);
+        renderTarget->getImageForWrite().stageClear(contextVk, imageIndex, dsAspectFlags,
+                                                    dsClearValue);
     }
 }
 

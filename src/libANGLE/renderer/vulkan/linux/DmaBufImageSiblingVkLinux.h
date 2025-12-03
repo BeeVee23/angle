@@ -27,7 +27,7 @@ enum InitResult
     Failed
 };
 
-class DmaBufImageSiblingVkLinux : public ExternalImageSiblingVk
+class DmaBufImageSiblingVkLinux : public ExternalImageSiblingVk, public vk::ImageHelperOwner
 {
   public:
     DmaBufImageSiblingVkLinux(const egl::AttributeMap &attribs);

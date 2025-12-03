@@ -5605,6 +5605,7 @@ YcbcrConversionDesc ImageHelper::deriveConversionDesc(ErrorContext *context,
 }
 
 angle::Result ImageHelper::init(ErrorContext *context,
+                                ImageHelperOwner *owner,
                                 gl::TextureType textureType,
                                 const VkExtent3D &extents,
                                 const Format &format,
@@ -5616,7 +5617,7 @@ angle::Result ImageHelper::init(ErrorContext *context,
                                 bool isRobustResourceInitEnabled,
                                 bool hasProtectedContent)
 {
-    return initExternal(context, textureType, extents, format.getIntendedFormatID(),
+    return initExternal(context, owner, textureType, extents, format.getIntendedFormatID(),
                         format.getActualRenderableImageFormatID(), samples, usage,
                         kVkImageCreateFlagsNone, ImageAccess::Undefined, nullptr, firstLevel,
                         mipLevels, layerCount, isRobustResourceInitEnabled, hasProtectedContent,
@@ -5653,6 +5654,7 @@ angle::Result ImageHelper::copyToBufferOneOff(ErrorContext *context,
 }
 
 angle::Result ImageHelper::initMSAASwapchain(ErrorContext *context,
+                                             ImageHelperOwner *owner,
                                              gl::TextureType textureType,
                                              const VkExtent3D &extents,
                                              bool rotatedAspectRatio,
@@ -5666,8 +5668,8 @@ angle::Result ImageHelper::initMSAASwapchain(ErrorContext *context,
                                              bool isRobustResourceInitEnabled,
                                              bool hasProtectedContent)
 {
-    ANGLE_TRY(initExternal(context, textureType, extents, intendedFormatID, actualFormatID, samples,
-                           usage, kVkImageCreateFlagsNone, ImageAccess::Undefined, nullptr,
+    ANGLE_TRY(initExternal(context, owner, textureType, extents, intendedFormatID, actualFormatID,
+                           samples, usage, kVkImageCreateFlagsNone, ImageAccess::Undefined, nullptr,
                            firstLevel, mipLevels, layerCount, isRobustResourceInitEnabled,
                            hasProtectedContent, YcbcrConversionDesc{}, nullptr));
     if (rotatedAspectRatio)
@@ -5679,6 +5681,7 @@ angle::Result ImageHelper::initMSAASwapchain(ErrorContext *context,
 }
 
 angle::Result ImageHelper::initExternal(ErrorContext *context,
+                                        ImageHelperOwner *owner,
                                         gl::TextureType textureType,
                                         const VkExtent3D &extents,
                                         angle::FormatID intendedFormatID,
@@ -5702,6 +5705,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 
     Renderer *renderer = context->getRenderer();
 
+    mOwner               = owner;
     mImageType           = gl_vk::GetImageType(textureType);
     mExtents             = extents;
     mRotatedAspectRatio  = false;
@@ -5809,7 +5813,8 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     mVkImageCreateInfo.pNext         = nullptr;
     mVkImageCreateInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
 
-    stageClearIfEmulatedFormat(isRobustResourceInitEnabled, externalImageCreateInfo != nullptr);
+    stageClearIfEmulatedFormat(context, isRobustResourceInitEnabled,
+                               externalImageCreateInfo != nullptr);
 
     // Consider the contents defined for any image that has the PREINITIALIZED layout, or is
     // imported from external.
@@ -6553,7 +6558,7 @@ void ImageHelper::init2DWeakReference(ErrorContext *context,
 
     mImage.setHandle(handle);
 
-    stageClearIfEmulatedFormat(isRobustResourceInitEnabled, false);
+    stageClearIfEmulatedFormat(context, isRobustResourceInitEnabled, false);
 }
 
 angle::Result ImageHelper::init2DStaging(ErrorContext *context,
@@ -6643,6 +6648,7 @@ angle::Result ImageHelper::initStaging(ErrorContext *context,
 
 angle::Result ImageHelper::initImplicitMultisampledRenderToTexture(
     ErrorContext *context,
+    ImageHelperOwner *owner,
     bool hasProtectedContent,
     const MemoryProperties &memoryProperties,
     gl::TextureType textureType,
@@ -6690,7 +6696,7 @@ angle::Result ImageHelper::initImplicitMultisampledRenderToTexture(
     // Multisampled images have only 1 level
     constexpr uint32_t kLevelCount = 1;
 
-    ANGLE_TRY(initExternal(context, textureType, multisampleImageExtents,
+    ANGLE_TRY(initExternal(context, owner, textureType, multisampleImageExtents,
                            resolveImage.getIntendedFormatID(), resolveImage.getActualFormatID(),
                            samples, kMultisampledUsageFlags, kMultisampledCreateFlags,
                            ImageAccess::Undefined, nullptr, resolveImage.getFirstAllocatedLevel(),
@@ -6716,6 +6722,7 @@ angle::Result ImageHelper::initImplicitMultisampledRenderToTexture(
 }
 
 angle::Result ImageHelper::initRgbDrawImageForYuvResolve(ErrorContext *context,
+                                                         ImageHelperOwner *owner,
                                                          const MemoryProperties &memoryProperties,
                                                          const ImageHelper &resolveImage,
                                                          bool isRobustResourceInitEnabled)
@@ -6735,11 +6742,12 @@ angle::Result ImageHelper::initRgbDrawImageForYuvResolve(ErrorContext *context,
         (resolveImage.getCreateFlags() & VK_IMAGE_CREATE_PROTECTED_BIT) != 0;
     const VkImageCreateFlags createFlags = hasProtectedContent ? VK_IMAGE_CREATE_PROTECTED_BIT : 0;
 
-    ANGLE_TRY(initExternal(context, gl::TextureType::_2D, resolveImage.getExtents(), formatID,
-                           formatID, 1, usageFlags, createFlags, ImageAccess::Undefined, nullptr,
-                           resolveImage.getFirstAllocatedLevel(), resolveImage.getLevelCount(),
-                           resolveImage.getLayerCount(), isRobustResourceInitEnabled,
-                           hasProtectedContent, YcbcrConversionDesc{}, nullptr));
+    ANGLE_TRY(initExternal(context, owner, gl::TextureType::_2D, resolveImage.getExtents(),
+                           formatID, formatID, 1, usageFlags, createFlags, ImageAccess::Undefined,
+                           nullptr, resolveImage.getFirstAllocatedLevel(),
+                           resolveImage.getLevelCount(), resolveImage.getLayerCount(),
+                           isRobustResourceInitEnabled, hasProtectedContent, YcbcrConversionDesc{},
+                           nullptr));
 
     ASSERT(!hasEmulatedImageChannels());
 
@@ -8324,7 +8332,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
             copy.imageSubresource.baseArrayLayer = 0;
             copy.imageSubresource.aspectMask     = kPlaneAspectFlags[plane];
             appendSubresourceUpdate(
-                gl::LevelIndex(0),
+                contextVk, gl::LevelIndex(0),
                 SubresourceUpdate(stagingBuffer.get(), currentBuffer, copy, storageFormat.id));
         }
 
@@ -8386,8 +8394,9 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
         stencilCopy.imageOffset                     = copy.imageOffset;
         stencilCopy.imageExtent                     = copy.imageExtent;
         stencilCopy.imageSubresource.aspectMask     = VK_IMAGE_ASPECT_STENCIL_BIT;
-        appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(stagingBuffer.get(), currentBuffer,
-                                                                 stencilCopy, storageFormat.id));
+        appendSubresourceUpdate(
+            contextVk, updateLevelGL,
+            SubresourceUpdate(stagingBuffer.get(), currentBuffer, stencilCopy, storageFormat.id));
 
         aspectFlags &= ~VK_IMAGE_ASPECT_STENCIL_BIT;
     }
@@ -8411,9 +8420,10 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
     {
         copy.imageSubresource.aspectMask = aspectFlags;
         appendSubresourceUpdate(
-            updateLevelGL, SubresourceUpdate(stagingBuffer.get(), currentBuffer, copy,
-                                             useComputeTransCoding ? vkFormat.getIntendedFormatID()
-                                                                   : storageFormat.id));
+            contextVk, updateLevelGL,
+            SubresourceUpdate(
+                stagingBuffer.get(), currentBuffer, copy,
+                useComputeTransCoding ? vkFormat.getIntendedFormatID() : storageFormat.id));
         pruneSupersededUpdatesForLevel(contextVk, updateLevelGL, PruneReason::MemoryOptimization);
     }
 
@@ -8898,7 +8908,7 @@ void ImageHelper::invalidateSubresourceContentImpl(vk::ErrorContext *context,
         clearValue.color = kEmulatedInitColorValue;
 
         prependSubresourceUpdate(
-            level, SubresourceUpdate(aspect, clearValue, level, layerIndex, layerCount));
+            context, level, SubresourceUpdate(aspect, clearValue, level, layerIndex, layerCount));
         mSubresourceUpdates[level.get()].front().updateSource = UpdateSource::ClearAfterInvalidate;
     }
 }
@@ -9040,12 +9050,12 @@ angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
         const gl::ImageIndex index = gl::ImageIndex::MakeFromType(
             textureType, levelIndex, 0, useLayerAsDepth ? clearArea.depth : 1);
 
-        appendSubresourceUpdate(gl::LevelIndex(levelIndex),
+        appendSubresourceUpdate(contextVk, gl::LevelIndex(levelIndex),
                                 SubresourceUpdate(aspectFlags, clearValue, index));
     }
     else
     {
-        appendSubresourceUpdate(gl::LevelIndex(levelIndex),
+        appendSubresourceUpdate(contextVk, gl::LevelIndex(levelIndex),
                                 SubresourceUpdate(aspectFlags, clearValue, textureType, levelIndex,
                                                   layerIndex, layerCount, clearArea));
     }
@@ -9115,7 +9125,8 @@ angle::Result ImageHelper::stageSubresourceUpdateAndGetData(ContextVk *contextVk
     gl_vk::GetExtent(glExtents, &copy.imageExtent);
 
     appendSubresourceUpdate(
-        updateLevelGL, SubresourceUpdate(stagingBuffer.release(), currentBuffer, copy, formatID));
+        contextVk, updateLevelGL,
+        SubresourceUpdate(stagingBuffer.release(), currentBuffer, copy, formatID));
     return angle::Result::Continue;
 }
 
@@ -9221,13 +9232,15 @@ angle::Result ImageHelper::stageSubresourceUpdateFromFramebuffer(
     gl_vk::GetExtent(dstExtent, &copyToImage.imageExtent);
 
     // 3- enqueue the destination image subresource update
-    appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(stagingBuffer.release(), currentBuffer,
-                                                             copyToImage, storageFormat.id));
+    appendSubresourceUpdate(
+        contextVk, updateLevelGL,
+        SubresourceUpdate(stagingBuffer.release(), currentBuffer, copyToImage, storageFormat.id));
 
     return angle::Result::Continue;
 }
 
-void ImageHelper::stageSubresourceUpdateFromImage(RefCounted<ImageHelper> *image,
+void ImageHelper::stageSubresourceUpdateFromImage(ErrorContext *context,
+                                                  RefCounted<ImageHelper> *image,
                                                   const gl::ImageIndex &index,
                                                   LevelIndex srcMipLevel,
                                                   const gl::Offset &destOffset,
@@ -9266,10 +9279,12 @@ void ImageHelper::stageSubresourceUpdateFromImage(RefCounted<ImageHelper> *image
     gl_vk::GetExtent(glExtents, &copyToImage.extent);
 
     appendSubresourceUpdate(
-        updateLevelGL, SubresourceUpdate(image, copyToImage, image->get().getActualFormatID()));
+        context, updateLevelGL,
+        SubresourceUpdate(image, copyToImage, image->get().getActualFormatID()));
 }
 
-void ImageHelper::stageSubresourceUpdatesFromAllImageLevels(RefCounted<ImageHelper> *image,
+void ImageHelper::stageSubresourceUpdatesFromAllImageLevels(ErrorContext *context,
+                                                            RefCounted<ImageHelper> *image,
                                                             gl::LevelIndex baseLevel)
 {
     for (LevelIndex levelVk(0); levelVk < LevelIndex(image->get().getLevelCount()); ++levelVk)
@@ -9278,21 +9293,23 @@ void ImageHelper::stageSubresourceUpdatesFromAllImageLevels(RefCounted<ImageHelp
         const gl::ImageIndex index =
             gl::ImageIndex::Make2DArrayRange(levelGL.get(), 0, image->get().getLayerCount());
 
-        stageSubresourceUpdateFromImage(image, index, levelVk, gl::kOffsetZero,
+        stageSubresourceUpdateFromImage(context, image, index, levelVk, gl::kOffsetZero,
                                         image->get().getLevelExtents(levelVk),
                                         image->get().getType());
     }
 }
 
-void ImageHelper::stageClear(const gl::ImageIndex &index,
+void ImageHelper::stageClear(ErrorContext *context,
+                             const gl::ImageIndex &index,
                              VkImageAspectFlags aspectFlags,
                              const VkClearValue &clearValue)
 {
     gl::LevelIndex updateLevelGL(index.getLevelIndex());
-    appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
+    appendSubresourceUpdate(context, updateLevelGL,
+                            SubresourceUpdate(aspectFlags, clearValue, index));
 }
 
-void ImageHelper::stageRobustResourceClear(const gl::ImageIndex &index)
+void ImageHelper::stageRobustResourceClear(ErrorContext *context, const gl::ImageIndex &index)
 {
     const VkImageAspectFlags aspectFlags = getAspectFlags();
 
@@ -9300,7 +9317,8 @@ void ImageHelper::stageRobustResourceClear(const gl::ImageIndex &index)
     VkClearValue clearValue = GetRobustResourceClearValue(getIntendedFormat(), getActualFormat());
 
     gl::LevelIndex updateLevelGL(index.getLevelIndex());
-    appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
+    appendSubresourceUpdate(context, updateLevelGL,
+                            SubresourceUpdate(aspectFlags, clearValue, index));
 }
 
 angle::Result ImageHelper::stageResourceClearWithFormat(ContextVk *contextVk,
@@ -9354,12 +9372,13 @@ angle::Result ImageHelper::stageResourceClearWithFormat(ContextVk *contextVk,
 
         // The update structure owns the staging buffer.
         appendSubresourceUpdate(
-            updateLevelGL,
+            contextVk, updateLevelGL,
             SubresourceUpdate(stagingBuffer.release(), currentBuffer, copyRegion, imageFormat.id));
     }
     else
     {
-        appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
+        appendSubresourceUpdate(contextVk, updateLevelGL,
+                                SubresourceUpdate(aspectFlags, clearValue, index));
     }
 
     return angle::Result::Continue;
@@ -9388,7 +9407,9 @@ angle::Result ImageHelper::stageRobustResourceClearWithFormat(ContextVk *context
                                         intendedFormat, imageFormat, clearValue);
 }
 
-void ImageHelper::stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, bool isExternalImage)
+void ImageHelper::stageClearIfEmulatedFormat(ErrorContext *context,
+                                             bool isRobustResourceInitEnabled,
+                                             bool isExternalImage)
 {
     // Skip staging extra clears if robust resource init is enabled.
     if (!hasEmulatedImageChannels() || isRobustResourceInitEnabled)
@@ -9435,12 +9456,12 @@ void ImageHelper::stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, b
 
         if (clearOnlyEmulatedChannels)
         {
-            prependSubresourceUpdate(updateLevelGL,
+            prependSubresourceUpdate(context, updateLevelGL,
                                      SubresourceUpdate(colorMaskFlags, clearValue.color, index));
         }
         else
         {
-            prependSubresourceUpdate(updateLevelGL,
+            prependSubresourceUpdate(context, updateLevelGL,
                                      SubresourceUpdate(aspectFlags, clearValue, index));
         }
     }
@@ -9546,8 +9567,8 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
             const gl::ImageIndex index =
                 gl::ImageIndex::Make2DArrayRange(levelGL.get(), 0, mLayerCount);
 
-            stageSubresourceUpdateFromImage(prevImage.get(), index, levelVk, gl::kOffsetZero,
-                                            getLevelExtents(levelVk), mImageType);
+            stageSubresourceUpdateFromImage(contextVk, prevImage.get(), index, levelVk,
+                                            gl::kOffsetZero, getLevelExtents(levelVk), mImageType);
         }
         else if (textureType == gl::TextureType::CubeMap)
         {
@@ -9558,7 +9579,7 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
                     const gl::ImageIndex index =
                         gl::ImageIndex::Make2DArrayRange(levelGL.get(), face, 1);
 
-                    stageSubresourceUpdateFromImage(prevImage.get(), index, levelVk,
+                    stageSubresourceUpdateFromImage(contextVk, prevImage.get(), index, levelVk,
                                                     gl::kOffsetZero, getLevelExtents(levelVk),
                                                     mImageType);
                 }
@@ -10076,7 +10097,7 @@ angle::Result ImageHelper::flushStagedUpdates(ContextVk *contextVk,
     if (mSubresourceUpdates.empty())
     {
         ASSERT(mTotalStagedBufferUpdateSize == 0);
-        onStateChange(angle::SubjectMessage::InitializationComplete);
+        mOwner->onImageStateChanged(renderer, ImageHelperOwner::Message::InitializationComplete);
     }
 
     return angle::Result::Continue;
@@ -11601,7 +11622,9 @@ const ImageHelper::SubresourceUpdates *ImageHelper::getLevelUpdates(gl::LevelInd
                : nullptr;
 }
 
-void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
+void ImageHelper::appendSubresourceUpdate(ErrorContext *context,
+                                          gl::LevelIndex level,
+                                          SubresourceUpdate &&update)
 {
     if (mSubresourceUpdates.size() <= static_cast<size_t>(level.get()))
     {
@@ -11612,10 +11635,12 @@ void ImageHelper::appendSubresourceUpdate(gl::LevelIndex level, SubresourceUpdat
                                         ? update.data.buffer.bufferHelper->getSize()
                                         : 0;
     mSubresourceUpdates[level.get()].emplace_back(std::move(update));
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    mOwner->onImageStateChanged(context->getRenderer(), ImageHelperOwner::Message::UpdateStaged);
 }
 
-void ImageHelper::prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpdate &&update)
+void ImageHelper::prependSubresourceUpdate(ErrorContext *context,
+                                           gl::LevelIndex level,
+                                           SubresourceUpdate &&update)
 {
     if (mSubresourceUpdates.size() <= static_cast<size_t>(level.get()))
     {
@@ -11627,7 +11652,7 @@ void ImageHelper::prependSubresourceUpdate(gl::LevelIndex level, SubresourceUpda
                                         ? update.data.buffer.bufferHelper->getSize()
                                         : 0;
     mSubresourceUpdates[level.get()].emplace_front(std::move(update));
-    onStateChange(angle::SubjectMessage::SubjectChanged);
+    mOwner->onImageStateChanged(context->getRenderer(), ImageHelperOwner::Message::UpdateStaged);
 }
 
 bool ImageHelper::hasEmulatedImageChannels() const

@@ -25,7 +25,7 @@ enum class TextureUpdateResult
     ImageRespecified,
 };
 
-class TextureVk : public TextureImpl, public angle::ObserverInterface
+class TextureVk : public TextureImpl, public vk::ImageHelperOwner
 {
   public:
     TextureVk(const gl::TextureState &state, vk::Renderer *renderer);
@@ -609,7 +609,8 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
 
     // We monitor the staging buffer and set dirty bits if the staging buffer changes. Note that we
     // support changes in the staging buffer even outside the TextureVk class.
-    void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
+    void onImageStateChanged(vk::Renderer *renderer,
+                             vk::ImageHelperOwner::Message message) override;
 
     ANGLE_INLINE VkImageTiling getTilingMode()
     {
@@ -747,8 +748,6 @@ class TextureVk : public TextureImpl, public angle::ObserverInterface
     //
     // Note: the elements of this array are bitmasks indexed by gl::LevelIndex, not vk::LevelIndex
     gl::CubeFaceArray<gl::TexLevelMask> mRedefinedLevels;
-
-    angle::ObserverBinding mImageObserverBinding;
 
     // Saved between updates.
     gl::LevelIndex mCurrentBaseLevel;

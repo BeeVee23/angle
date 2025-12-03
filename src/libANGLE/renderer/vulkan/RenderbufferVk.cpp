@@ -20,14 +20,10 @@ namespace rx
 {
 namespace
 {
-angle::SubjectIndex kRenderbufferImageSubjectIndex = 0;
 }  // namespace
 
 RenderbufferVk::RenderbufferVk(const gl::RenderbufferState &state)
-    : RenderbufferImpl(state),
-      mOwnsImage(false),
-      mImage(nullptr),
-      mImageObserverBinding(this, kRenderbufferImageSubjectIndex)
+    : RenderbufferImpl(state), mOwnsImage(false), mImage(nullptr)
 {}
 
 RenderbufferVk::~RenderbufferVk() {}
@@ -76,7 +72,6 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
         mImage              = new vk::ImageHelper();
         mOwnsImage          = true;
         mImageSiblingSerial = {};
-        mImageObserverBinding.bind(mImage);
         mImageViews.init(renderer);
     }
 
@@ -128,9 +123,9 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
 
     VkExtent3D extents = {static_cast<uint32_t>(width), static_cast<uint32_t>(height), 1u};
     ANGLE_TRY(mImage->initExternal(
-        contextVk, gl::TextureType::_2D, extents, format.getIntendedFormatID(), textureFormatID,
-        imageSamples, usage, createFlags, vk::ImageAccess::Undefined, nullptr, gl::LevelIndex(0), 1,
-        1, robustInit, false, vk::YcbcrConversionDesc{}, nullptr));
+        contextVk, this, gl::TextureType::_2D, extents, format.getIntendedFormatID(),
+        textureFormatID, imageSamples, usage, createFlags, vk::ImageAccess::Undefined, nullptr,
+        gl::LevelIndex(0), 1, 1, robustInit, false, vk::YcbcrConversionDesc{}, nullptr));
 
     VkMemoryPropertyFlags flags = VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT;
     ANGLE_TRY(contextVk->initImageAllocation(mImage, false, renderer->getMemoryProperties(), flags,
@@ -144,7 +139,7 @@ angle::Result RenderbufferVk::setStorageImpl(const gl::Context *context,
         mMultisampledImageViews.init(renderer);
 
         ANGLE_TRY(mMultisampledImage.initImplicitMultisampledRenderToTexture(
-            contextVk, false, renderer->getMemoryProperties(), gl::TextureType::_2D, samples,
+            contextVk, this, false, renderer->getMemoryProperties(), gl::TextureType::_2D, samples,
             *mImage, mImage->getExtents(), robustInit));
 
         mRenderTarget.init(&mMultisampledImage, &mMultisampledImageViews, mImage, &mImageViews,
@@ -195,7 +190,6 @@ angle::Result RenderbufferVk::setStorageEGLImageTarget(const gl::Context *contex
     mImage              = imageVk->getImage();
     mOwnsImage          = false;
     mImageSiblingSerial = imageVk->generateSiblingSerial();
-    mImageObserverBinding.bind(mImage);
     mImageViews.init(renderer);
 
     // Update ImageViewHelper's colorspace related state
@@ -282,9 +276,11 @@ angle::Result RenderbufferVk::initializeContents(const gl::Context *context,
                                                  GLenum binding,
                                                  const gl::ImageIndex &imageIndex)
 {
+    ContextVk *contextVk = vk::GetImpl(context);
+
     // Note: stageSubresourceRobustClear only uses the intended format to count channels.
-    mImage->stageRobustResourceClear(imageIndex);
-    return mImage->flushAllStagedUpdates(vk::GetImpl(context));
+    mImage->stageRobustResourceClear(contextVk, imageIndex);
+    return mImage->flushAllStagedUpdates(contextVk);
 }
 
 void RenderbufferVk::releaseOwnershipOfImage(const gl::Context *context)
@@ -301,7 +297,6 @@ void RenderbufferVk::releaseAndDeleteImage(ContextVk *contextVk)
 {
     releaseImage(contextVk);
     SafeDelete(mImage);
-    mImageObserverBinding.bind(nullptr);
 }
 
 void RenderbufferVk::releaseImage(ContextVk *contextVk)
@@ -331,7 +326,6 @@ void RenderbufferVk::releaseImage(ContextVk *contextVk)
             mImage->finalizeImageLayoutInShareContexts(renderer, contextVk, mImageSiblingSerial);
         }
         mImage = nullptr;
-        mImageObserverBinding.bind(nullptr);
     }
 
     if (mMultisampledImage.valid())
@@ -389,14 +383,14 @@ angle::Result RenderbufferVk::ensureImageInitialized(const gl::Context *context)
     return mImage->flushAllStagedUpdates(vk::GetImpl(context));
 }
 
-void RenderbufferVk::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message)
+void RenderbufferVk::onImageStateChanged(vk::Renderer *renderer,
+                                         vk::ImageHelperOwner::Message message)
 {
-    ASSERT(index == kRenderbufferImageSubjectIndex &&
-           (message == angle::SubjectMessage::SubjectChanged ||
-            message == angle::SubjectMessage::InitializationComplete));
+    ASSERT(message == vk::ImageHelperOwner::Message::UpdateStaged ||
+           message == vk::ImageHelperOwner::Message::InitializationComplete);
 
     // Forward the notification to the parent class that the staging buffer changed.
-    if (message == angle::SubjectMessage::SubjectChanged)
+    if (message == vk::ImageHelperOwner::Message::UpdateStaged)
     {
         onStateChange(angle::SubjectMessage::SubjectChanged);
     }
