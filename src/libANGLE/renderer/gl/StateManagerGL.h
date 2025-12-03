@@ -24,6 +24,7 @@ namespace gl
 {
 struct Caps;
 class FramebufferState;
+class Framebuffer;
 class State;
 }  // namespace gl
 
@@ -380,6 +381,10 @@ class StateManagerGL final : angle::NonCopyable
     void updateMultiviewBaseViewLayerIndexUniformImpl(
         const gl::ProgramExecutable *executable,
         const gl::FramebufferState &drawFramebufferState) const;
+
+    void updateAngleNumSamplesUniform(const gl::ProgramExecutable *executable,
+                                      const gl::Framebuffer *framebuffer,
+                                      const gl::Context *context) const;
 
     void syncBlendFromNativeContext(const gl::Extensions &extensions, ExternalContextState *state);
     void restoreBlendNativeContext(const gl::Extensions &extensions,

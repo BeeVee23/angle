@@ -87,6 +87,8 @@ class ProgramExecutableGL : public ProgramExecutableImpl
 
     void updateEmulatedClipOrigin(gl::ClipOrigin origin) const;
 
+    void updateNumSamples(GLint numSamples) const;
+
     void enableLayeredRenderingPath(int baseViewIndex) const;
 
     void syncUniformBlockBindings();
@@ -118,6 +120,11 @@ class ProgramExecutableGL : public ProgramExecutableImpl
     GLint mClipOriginUniformLocation;
 
     GLint mMultiviewBaseViewLayerIndexUniformLocation;
+
+    // internal uniform angle_NumSamples
+    GLint mNumSamplesUniformLocation;
+    mutable GLint mCachedNumSamples;
+    mutable bool mHasCachedNumSamples;
 
     // Indiciates which uniform blocks have had their bindings changed since last sync.  These
     // changes are a result of calls to glUniformBlockBinding, and only the GL backend needs to
