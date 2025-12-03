@@ -92,6 +92,9 @@
 // ANGLE is broken if a context is made current before a surface is created in the presence of multiple queue families
 42266900 VULKAN : EGLContextSharingTestNoFixture.*/*ForceDelayedDeviceCreationForTesting* = SKIP
 42266900 VULKAN : EGLSurfacelessContextTest.*/*ForceDelayedDeviceCreationForTesting* = SKIP
+// Vulkan swapchain creation fails on NVIDIA with VK_PRESENT_MODE_FIFO_LATEST_READY_KHR
+368647924 LINUX NVIDIA VULKAN : GLSLValidationTest.FragDepthFailsESSL100/* = SKIP
+368647924 LINUX NVIDIA VULKAN : GLSLValidationTest_ES3.FragDepthExtensionFailsESSL300/* = SKIP
 
 // Windows
 42262429 WIN NVIDIA D3D11 : BufferDataOverflowTest.VertexBufferIntegerOverflow/* = SKIP
