@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811f33b0_5da70d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-03T21:49:34Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org, although we talked about we don\u0027t need to explicitly enable VK_KHR_relaxed_block_layout because it was promoted to vulkan 1.1, but I see we have this function Renderer::enableDeviceExtensionsPromotedTo11(): https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d3974;drc\u003d6ca1aa6cf3462f58aa58bd1f55a7479997895894. So maybe we should still explicitly enabling VK_KHR_relaxed_block_layout in that function?",
+      "revId": "a67e530bda573aa8b0569ffdcc87483f13c9d607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
