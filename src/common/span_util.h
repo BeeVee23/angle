@@ -23,10 +23,13 @@ inline void SpanMemcpy(angle::Span<T1, N1> dst, angle::Span<T2, N2> src)
     static_assert(sizeof(T1) == sizeof(T2) && std::is_trivially_copyable_v<T1> &&
                   std::is_trivially_copyable_v<T2>);
     CHECK(dst.size() >= src.size());
-    // SAFETY: static_assert() ensures `sizeof(T1)` equals `sizeof(T2)`, so
-    // comparing `size()` for equality ensures `size_bytes()` are equal, and
-    // `size_bytes()` accurately describes `data()`.
-    ANGLE_UNSAFE_BUFFERS(memcpy(dst.data(), src.data(), src.size_bytes()));
+    if (src.size())
+    {
+        // SAFETY: static_assert() ensures `sizeof(T1)` equals `sizeof(T2)`, so
+        // comparing `size()` for equality ensures `size_bytes()` are equal, and
+        // `size_bytes()` accurately describes `data()`.
+        ANGLE_UNSAFE_BUFFERS(memcpy(dst.data(), src.data(), src.size_bytes()));
+    }
 }
 
 // Bounds-checked byte-for-byte moves from spans into spans.
@@ -36,10 +39,13 @@ inline void SpanMemmove(angle::Span<T1, N1> dst, angle::Span<T2, N2> src)
     static_assert(sizeof(T1) == sizeof(T2) && std::is_trivially_copyable_v<T1> &&
                   std::is_trivially_copyable_v<T2>);
     CHECK(dst.size() >= src.size());
-    // SAFETY: static_assert()  ensures `sizeof(T1)` equals `sizeof(T2)`, so
-    // comparing `size()` for equality ensures `size_bytes()` are equal, and
-    // `size_bytes()` accurately describes `data()`.
-    ANGLE_UNSAFE_BUFFERS(memmove(dst.data(), src.data(), src.size_bytes()));
+    if (src.size())
+    {
+        // SAFETY: static_assert()  ensures `sizeof(T1)` equals `sizeof(T2)`, so
+        // comparing `size()` for equality ensures `size_bytes()` are equal, and
+        // `size_bytes()` accurately describes `data()`.
+        ANGLE_UNSAFE_BUFFERS(memmove(dst.data(), src.data(), src.size_bytes()));
+    }
 }
 
 // Bounds-checked memsets into spans.
@@ -47,8 +53,11 @@ template <typename T, size_t N>
 inline void SpanMemset(angle::Span<T, N> dst, uint8_t val)
 {
     static_assert(std::is_trivially_copyable_v<T>);
-    // SAFETY: `dst.data()` is valid for `dst.size_bytes()` bytes.
-    ANGLE_UNSAFE_BUFFERS(memset(dst.data(), val, dst.size_bytes()));
+    if (dst.size())
+    {
+        // SAFETY: `dst.data()` is valid for `dst.size_bytes()` bytes.
+        ANGLE_UNSAFE_BUFFERS(memset(dst.data(), val, dst.size_bytes()));
+    }
 }
 
 }  // namespace angle
