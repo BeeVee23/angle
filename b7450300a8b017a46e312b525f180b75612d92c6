@@ -16,6 +16,24 @@
       "message": "Before you land this, I think the parent https://chromium-review.googlesource.com/c/angle/angle/+/7204969 needs to be reverted because of UBSAN here https://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20UBSan%20Tests/12110/overview",
       "revId": "b7450300a8b017a46e312b525f180b75612d92c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274430d0_66b5253e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-03T17:40:01Z",
+      "side": 1,
+      "message": "Disabling the test should allow the bot to be happy, as this is not called elsewhere, right?",
+      "parentUuid": "980af682_9a9d977e",
+      "revId": "b7450300a8b017a46e312b525f180b75612d92c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
