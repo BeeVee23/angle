@@ -2263,6 +2263,8 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
                 if (executable)
                 {
                     updateMultiviewBaseViewLayerIndexUniform(executable, framebufferGL->getState());
+                    // Update the angle_NumSamples uniform
+                    updateAngleNumSamplesUniform(executable, framebuffer, context);
                 }
 
                 // Changing the draw framebuffer binding sometimes requires resetting srgb blending.
@@ -2377,6 +2379,8 @@ angle::Result StateManagerGL::syncState(const gl::Context *context,
                     {
                         updateEmulatedClipOriginUniform(executable, state.getClipOrigin());
                     }
+                    // Update the angle_NumSamples uniform
+                    updateAngleNumSamplesUniform(executable, state.getDrawFramebuffer(), context);
                 }
 
                 if (!executable || !executable->hasLinkedShaderStage(gl::ShaderType::Compute))
@@ -2851,6 +2855,21 @@ void StateManagerGL::updateMultiviewBaseViewLayerIndexUniformImpl(
     {
         executableGL->enableLayeredRenderingPath(drawFramebufferState.getBaseViewIndex());
     }
+}
+
+void StateManagerGL::updateAngleNumSamplesUniform(const gl::ProgramExecutable *executable,
+                                                  const gl::Framebuffer *framebuffer,
+                                                  const gl::Context *context) const
+{
+    // Whenever the bound program or draw framebuffer changes, push the new sample count into
+    // angle_NumSamples so the shader clamps gl_SampleMask/gl_SampleMaskIn correctly.
+    if (!executable || !framebuffer)
+    {
+        return;
+    }
+
+    const GLint numSamples = framebuffer->getSamples(context);
+    GetImplAs<ProgramExecutableGL>(executable)->updateNumSamples(numSamples);
 }
 
 void StateManagerGL::updateEmulatedClipDistanceState(const gl::ProgramExecutable *executable,

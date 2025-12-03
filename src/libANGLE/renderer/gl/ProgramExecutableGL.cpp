@@ -24,6 +24,9 @@ ProgramExecutableGL::ProgramExecutableGL(const gl::ProgramExecutable *executable
       mClipDistanceEnabledUniformLocation(-1),
       mClipOriginUniformLocation(-1),
       mMultiviewBaseViewLayerIndexUniformLocation(-1),
+      mNumSamplesUniformLocation(-1),
+      mCachedNumSamples(0),
+      mHasCachedNumSamples(false),
       mProgramID(0),
       mFunctions(nullptr),
       mStateManager(nullptr)
@@ -41,6 +44,9 @@ void ProgramExecutableGL::reset()
     mClipDistanceEnabledUniformLocation         = -1;
     mClipOriginUniformLocation                  = -1;
     mMultiviewBaseViewLayerIndexUniformLocation = -1;
+    mNumSamplesUniformLocation                  = -1;
+    mCachedNumSamples                           = 0;
+    mHasCachedNumSamples                        = false;
 }
 
 void ProgramExecutableGL::postLink(const FunctionsGL *functions,
@@ -108,6 +114,10 @@ void ProgramExecutableGL::postLink(const FunctionsGL *functions,
             functions->getUniformLocation(programID, "multiviewBaseViewLayerIndex");
         ASSERT(mMultiviewBaseViewLayerIndexUniformLocation != -1);
     }
+
+    mNumSamplesUniformLocation = functions->getUniformLocation(programID, "angle_NumSamples");
+    mCachedNumSamples          = 0;
+    mHasCachedNumSamples       = false;
 }
 
 void ProgramExecutableGL::updateEnabledClipDistances(uint8_t enabledClipDistancesPacked) const
@@ -138,6 +148,34 @@ void ProgramExecutableGL::updateEmulatedClipOrigin(gl::ClipOrigin origin) const
         mStateManager->useProgram(mProgramID);
         mFunctions->uniform1f(mClipOriginUniformLocation, originValue);
     }
+}
+
+void ProgramExecutableGL::updateNumSamples(GLint numSamples) const
+{
+    // The translator rewrites gl_NumSamples to angle_NumSamples, so keep that uniform in sync here.
+    if (mNumSamplesUniformLocation == -1)
+    {
+        return;
+    }
+
+    // Just return when the framebuffer sample count hasn't changed.
+    if (mHasCachedNumSamples && mCachedNumSamples == numSamples)
+    {
+        return;
+    }
+
+    if (mFunctions->programUniform1i != nullptr)
+    {
+        mFunctions->programUniform1i(mProgramID, mNumSamplesUniformLocation, numSamples);
+    }
+    else
+    {
+        mStateManager->useProgram(mProgramID);
+        mFunctions->uniform1i(mNumSamplesUniformLocation, numSamples);
+    }
+
+    mCachedNumSamples    = numSamples;
+    mHasCachedNumSamples = true;
 }
 
 void ProgramExecutableGL::enableLayeredRenderingPath(int baseViewIndex) const
