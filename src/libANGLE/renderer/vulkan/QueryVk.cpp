@@ -493,7 +493,8 @@ angle::Result QueryVk::getResult(const gl::Context *context, bool wait)
     if (contextVk->hasUnsubmittedUse(mQueryHelper.get()))
     {
         ANGLE_TRY(contextVk->flushAndSubmitCommands(nullptr, nullptr,
-                                                    RenderPassClosureReason::GetQueryResult));
+                                                    RenderPassClosureReason::SubmitCommands,
+                                                    QueueSubmitReason::GetQueryResult));
 
         ASSERT(contextVk->getRenderer()->hasResourceUseSubmitted(
             mQueryHelperTimeElapsedBegin.getResourceUse()));

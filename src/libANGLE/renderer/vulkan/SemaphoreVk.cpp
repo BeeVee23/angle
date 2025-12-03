@@ -186,7 +186,8 @@ angle::Result SemaphoreVk::signal(gl::Context *context,
     }
 
     return contextVk->flushAndSubmitCommands(&mSemaphore, nullptr,
-                                             RenderPassClosureReason::ExternalSemaphoreSignal);
+                                             RenderPassClosureReason::SubmitCommands,
+                                             QueueSubmitReason::ExternalSemaphoreSignal);
 }
 
 angle::Result SemaphoreVk::importOpaqueFd(ContextVk *contextVk, GLint fd)

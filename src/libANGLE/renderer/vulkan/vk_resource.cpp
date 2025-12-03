@@ -22,12 +22,13 @@ namespace vk
 // Resource implementation.
 angle::Result Resource::waitForIdle(ContextVk *contextVk,
                                     const char *debugMessage,
-                                    RenderPassClosureReason reason)
+                                    QueueSubmitReason submitReason)
 {
     // If there are pending commands for the resource, flush them.
     if (contextVk->hasUnsubmittedUse(mUse))
     {
-        ANGLE_TRY(contextVk->flushAndSubmitCommands(nullptr, nullptr, reason));
+        ANGLE_TRY(contextVk->flushAndSubmitCommands(
+            nullptr, nullptr, RenderPassClosureReason::SubmitCommands, submitReason));
     }
 
     Renderer *renderer = contextVk->getRenderer();
