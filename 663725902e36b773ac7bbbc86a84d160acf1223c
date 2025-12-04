@@ -34,6 +34,24 @@
       "parentUuid": "cc765091_4ebad6d9",
       "revId": "663725902e36b773ac7bbbc86a84d160acf1223c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc78f4d4_3d864db3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-04T15:46:46Z",
+      "side": 1,
+      "message": "For `ANGLEPerfTest`, maybe the best way to skip it is calling the `skipTest` member function, example: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/perf_tests/MultisampledRenderToTexturePerf.cpp;l\u003d105;drc\u003dbdefcffd2617666919bcbf2b1bb816872c4890cb",
+      "parentUuid": "b82720b4_c838a4c4",
+      "revId": "663725902e36b773ac7bbbc86a84d160acf1223c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
