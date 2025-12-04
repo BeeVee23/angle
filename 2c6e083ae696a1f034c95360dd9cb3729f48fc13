@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5033166_a10d7390",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-12-04T19:03:28Z",
+      "side": 1,
+      "message": "We talked about ways to refactor this a bit in person, but just to get it written down:\n\nWe want to modify the vertex shader to generate vertices which match the destination and add a new inter-shader varying for the texcoords which matches the source area.\n\nThis will simplify the fragment shader generated here to just sampling with the provided texcoords and doing the alpha modifications.\n\nWe can then pre-compute what the vertex data (position + texcoord) should be on the CPU, upload it to a buffer issue the draw.\n\nBlitGL does *almost* this, it computes texcoord vertex data and uses a uniform scale + offset to calculate the position in the shader. It does an extra trick that always sets the viewport to the destination so that the vertex data can remain constant. [shader generation](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/gl/BlitGL.cpp;l\u003d1531-1544;drc\u003d25390156aefd6991c268c6c2c1477e9bb1d4a6f1) [vertex generation](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/gl/BlitGL.cpp;l\u003d1337-1341;drc\u003d25390156aefd6991c268c6c2c1477e9bb1d4a6f1)",
+      "revId": "2c6e083ae696a1f034c95360dd9cb3729f48fc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab574fe_606946f5",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-12-04T19:03:28Z",
+      "side": 1,
+      "message": "These are not used.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 63
+      },
+      "revId": "2c6e083ae696a1f034c95360dd9cb3729f48fc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c97dae_1418faa1",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2025-12-04T19:03:28Z",
+      "side": 1,
+      "message": "I think there is not much value in using inheritance here since these are stored by value in the map. Might as well merge all the members together into one struct and simplify the operators.",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "2c6e083ae696a1f034c95360dd9cb3729f48fc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
