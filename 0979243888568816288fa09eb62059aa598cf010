@@ -34,6 +34,24 @@
       "parentUuid": "29fc0ece_77cf7fa5",
       "revId": "0979243888568816288fa09eb62059aa598cf010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4340611_9618de0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-04T20:42:56Z",
+      "side": 1,
+      "message": "mm, that still lots of diffs. Maybe just use the RenderPassClosureReason for submission reason as well? I saw most of places when we do submit, it also close the render pass. So one idea is to make RenderPassClosureReason more general and use it for submission reason as well (and add a few more enums for places that only do submit but not RenderPass close)? Not sure what shabi think.",
+      "parentUuid": "491afe58_179760fa",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
