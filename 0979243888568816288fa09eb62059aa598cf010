@@ -16,6 +16,24 @@
       "message": "My suggestion is add a variable to CommandsState instead of passing it via function argument with diffs all over the place. It will be much simpler and less intrusive via a debug variable in CommandsState.",
       "revId": "0979243888568816288fa09eb62059aa598cf010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491afe58_179760fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-04T20:15:26Z",
+      "side": 1,
+      "message": "Added `mQueueSubmitReason` to `CommandsState`, which is updated just before `flushAndSubmitCommands()` (instead of passing the reason as an arg.\n\nDid you mean something similar to this method?",
+      "parentUuid": "29fc0ece_77cf7fa5",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
