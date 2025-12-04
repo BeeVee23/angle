@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f77815b_54dbfef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2025-12-04T13:18:43Z",
+      "side": 1,
+      "message": "@cnorthrop@google.com\n\nHi. When you have free time could you take a quick look at this CL?\n\n\nI made it for our internal use, but wandering if it can be landed to the repository.\n\nIf change is fine, I will mark it as Active with you and Shahbaz as reviewers.",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
