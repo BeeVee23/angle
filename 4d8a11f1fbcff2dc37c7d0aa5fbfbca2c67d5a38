@@ -51,6 +51,24 @@
       "message": "Also FYI, this points to the public tracker instead of internal:\n\n```suggestion\nFixed: angleproject:465581404\n```",
       "revId": "4d8a11f1fbcff2dc37c7d0aa5fbfbca2c67d5a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae2b5c1_4c6397b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-04T18:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "444db438_ff93b6c2",
+      "revId": "4d8a11f1fbcff2dc37c7d0aa5fbfbca2c67d5a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
