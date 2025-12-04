@@ -5533,10 +5533,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             mFaultFeatures.deviceFault == VK_TRUE);
 
     // TODO: http://anglebug.com/42264464 - drop dependency on customBorderColorWithoutFormat.
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, supportsCustomBorderColor,
-        mCustomBorderColorFeatures.customBorderColors == VK_TRUE &&
-            mCustomBorderColorFeatures.customBorderColorWithoutFormat == VK_TRUE);
+    // TODO: Testing
+    ANGLE_FEATURE_CONDITION(&mFeatures, supportsCustomBorderColor,
+                            mCustomBorderColorFeatures.customBorderColors == VK_TRUE);
 
     // If format is undefined, the borderColor is VK_BORDER_COLOR_INT_CUSTOM_EXT, and the sampler is
     // used with an image with a stencil format, then the implementation must source the custom
