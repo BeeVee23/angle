@@ -16,6 +16,24 @@
       "message": "Aurora, it looks like this CL is causing Pixel 6 perf test failures:\n\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-pixel6-perf\n\nCan you take a look and do a follow up CL that fixes it?",
       "revId": "663725902e36b773ac7bbbc86a84d160acf1223c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82720b4_c838a4c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-12-04T03:21:17Z",
+      "side": 1,
+      "message": "Sorry to cause that failure. I\u0027d like to skip the failed test for now and take a look later. But I cannot find which way to skip perftests. Is that impossible to skip a perftest?",
+      "parentUuid": "cc765091_4ebad6d9",
+      "revId": "663725902e36b773ac7bbbc86a84d160acf1223c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
