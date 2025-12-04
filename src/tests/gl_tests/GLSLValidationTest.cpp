@@ -6486,6 +6486,30 @@ void main() {
     validateError(GL_FRAGMENT_SHADER, kFS, "extension is not supported");
 }
 
+// Using samplerVideoWEBGL without enabling GL_WEBGL_video_texture extension fails to compile.
+TEST_P(GLSLValidationTest_ES3, SamplerVideoWEBGLWithoutExtension)
+{
+    constexpr char kFS[] = R"(precision mediump float;
+uniform mediump samplerVideoWEBGL s;
+void main() {
+    gl_FragColor = textureVideoWEBGL(s, vec2(0.0, 0.0));
+})";
+    validateError(GL_FRAGMENT_SHADER, kFS, "syntax error");
+}
+
+// Using samplerVideoWEBGL without enabling GL_WEBGL_video_texture extension fails in ESSL 300.
+TEST_P(GLSLValidationTest_ES3, SamplerVideoWEBGLWithoutExtensionESSL300)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+uniform mediump samplerVideoWEBGL s;
+out vec4 my_FragColor;
+void main() {
+    my_FragColor = texture(s, vec2(0.0, 0.0));
+})";
+    validateError(GL_FRAGMENT_SHADER, kFS, "syntax error");
+}
+
 // GL_EXT_shader_framebuffer_fetch or GL_EXT_shader_framebuffer_fetch_non_coherent needs to be
 // enabled in GLSL 100 to be able to use gl_LastFragData and in GLSL 300+ to use inout.
 TEST_P(GLSLValidationExtensionDirectiveTest_ES3, LastFragData)
