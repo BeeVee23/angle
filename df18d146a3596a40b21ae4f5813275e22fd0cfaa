@@ -50,6 +50,24 @@
       "message": "There\u0027s a test suite for this sort of test: `GLSLValidationExtensionDirectiveTest_ES3`. This test is very similar to `SamplerExternal2DY2YEXT` and it has the same `syntax error` message.",
       "revId": "df18d146a3596a40b21ae4f5813275e22fd0cfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00b7fef_40d273e5",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6490,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-05T15:18:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf46636_e5202579",
+      "revId": "df18d146a3596a40b21ae4f5813275e22fd0cfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
