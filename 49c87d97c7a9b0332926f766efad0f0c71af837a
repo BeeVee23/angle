@@ -16,6 +16,23 @@
       "message": "Thanks again for the help with these ports 😊",
       "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9443ee09_057914a2",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6291,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-05T23:05:28Z",
+      "side": 1,
+      "message": "nit: should we add the test without `#version 300 es` version header, to be consistent with the original test code?\n\n```\n    testCompileNeedsExtensionDirective(\n        GL_FRAGMENT_SHADER, kFS, nullptr, \"GL_WEBGL_video_texture\", hasExt,\n        \"\u0027s\u0027 : syntax error\", hasExt ? \"\u0027s\u0027 : syntax error\" : \"extension is not supported\");\n```",
+      "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
