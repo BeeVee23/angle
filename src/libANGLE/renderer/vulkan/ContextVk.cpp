@@ -9543,6 +9543,7 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
                 ANGLE_TRY(mUtils.clearTexture(this, image, params));
             }
         }
+
         ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
             RenderPassClosureReason::TileMemorySimulatedClear));
         ASSERT(mLastFlushedQueueSerial > mLastSubmittedQueueSerial);
