@@ -16,6 +16,24 @@
       "message": "Suggest changing the comment to:\n```\n// If the right hand side is not safe to execute, short-circuiting is needed\n// For example: if ((index \u003e 0u) \u0026\u0026 (data[index] \u003d\u003d data[index-1]))\n```",
       "revId": "f2f11c3fdeb5a47133c19808750a18553f9ee00e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f1e069_8c58b24f",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-05T19:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72b6b048_1e663092",
+      "revId": "f2f11c3fdeb5a47133c19808750a18553f9ee00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
