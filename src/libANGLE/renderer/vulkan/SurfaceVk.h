@@ -541,6 +541,8 @@ class WindowSurfaceVk : public SurfaceVk
 
     // Multisample color image, view and framebuffer, if multisampling enabled.
     vk::ImageHelper mColorImageMS;
+    // mColorImageMS (if emulated format) must be initially cleared for emulated channels.
+    bool mSkipNextSwapMSAAClearOptimization;
     vk::ImageViewHelper mColorImageMSViews;
     angle::ObserverBinding mColorImageMSBinding;
     vk::Framebuffer mFramebufferMS;

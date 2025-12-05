@@ -1029,6 +1029,7 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mSurfaceColorSpace(VK_COLOR_SPACE_SRGB_NONLINEAR_KHR),
       mCurrentSwapchainImageIndex(0),
       mDepthStencilImageBinding(this, kAnySurfaceImageSubjectIndex),
+      mSkipNextSwapMSAAClearOptimization(false),
       mColorImageMSBinding(this, kAnySurfaceImageSubjectIndex),
       mFrameCount(1),
       mPresentID(0),
@@ -1804,6 +1805,12 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         // the render target will be updated to refer to a swapchain image on every acquire.
         mColorRenderTarget.init(&mColorImageMS, &mColorImageMSViews, nullptr, nullptr, {},
                                 gl::LevelIndex(0), 0, 1, RenderTargetTransience::Default);
+
+        if (mColorImageMS.hasEmulatedImageChannels() &&
+            context->getFeatures().preferSkippingInvalidateForEmulatedFormats.enabled)
+        {
+            mSkipNextSwapMSAAClearOptimization = true;
+        }
     }
 
     createSwapchainImages(imageCount);
@@ -2368,7 +2375,8 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         // Under that situation, this optimization will not apply.
 
         if (!isSharedPresentMode() &&
-            (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried))
+            (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried) &&
+            !mSkipNextSwapMSAAClearOptimization)
         {
             vk::ClearValuesArray deferredClearValues;
             ANGLE_TRY(mColorImageMS.flushSingleSubresourceStagedUpdates(
@@ -2392,6 +2400,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
             // EGL_BUFFER_PRESERVED
             ANGLE_TRY(mColorImageMS.flushStagedUpdates(contextVk, gl::LevelIndex(0),
                                                        gl::LevelIndex(1), 0, 1, {}));
+            mSkipNextSwapMSAAClearOptimization = false;
         }
     }
     else

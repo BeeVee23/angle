@@ -2723,6 +2723,58 @@ TEST_P(EGLSurfaceTest, EmulatedFormatInvalidate)
     ASSERT_GL_NO_ERROR();
 }
 
+// Test that initial clear for MSAA image with emulated channels won't be optimized.
+TEST_P(EGLSurfaceTest, ClearMultisampledRGB)
+{
+    initializeDisplay();
+    ASSERT_NE(mDisplay, EGL_NO_DISPLAY);
+
+    EGLint attribs[] = {EGL_RED_SIZE,
+                        8,
+                        EGL_GREEN_SIZE,
+                        8,
+                        EGL_BLUE_SIZE,
+                        8,
+                        EGL_ALPHA_SIZE,
+                        0,
+                        EGL_SURFACE_TYPE,
+                        EGL_WINDOW_BIT,
+                        EGL_SAMPLE_BUFFERS,
+                        1,
+                        EGL_SAMPLES,
+                        4,
+                        EGL_NONE};
+
+    EGLint configCount     = 0;
+    EGLConfig config       = nullptr;
+    EGLBoolean validConfig = eglChooseConfig(mDisplay, attribs, &config, 1, &configCount);
+
+    ANGLE_SKIP_TEST_IF(!validConfig || configCount == 0);
+
+    initializeSurface(config);
+
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    initializeMainContext();
+
+    ASSERT_NE(mContext, EGL_NO_CONTEXT);
+
+    EXPECT_EGL_TRUE(eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent failed.";
+
+    // Swap should not optimize clears for emulated channels
+    eglSwapBuffers(mDisplay, mWindowSurface);
+
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    glUseProgram(program);
+
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+
+    // color shouldn't be transparent
+    EXPECT_PIXEL_COLOR_EQ(32, 32, GLColor::blue);
+    ASSERT_GL_NO_ERROR();
+}
+
 // Tests that Window resize does not invalidate the previous content.
 TEST_P(EGLSingleBufferTest, WindowResize)
 {
