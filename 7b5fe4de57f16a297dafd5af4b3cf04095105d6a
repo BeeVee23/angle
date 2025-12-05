@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ccad54_d63dc4d4",
+        "filename": "src/tests/perf_tests/MultiviewPerf.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-05T14:38:27Z",
+      "side": 1,
+      "message": "Note: We typically use this shorthand:\n\n```suggestion\n                \"http://anglebug.com/463416137 Fails on Pixel 6 Vulkan with no \"\n```",
+      "revId": "7b5fe4de57f16a297dafd5af4b3cf04095105d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
