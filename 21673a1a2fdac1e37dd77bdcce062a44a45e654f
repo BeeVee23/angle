@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f541396b_52d01cea",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-05T21:53:14Z",
+      "side": 1,
+      "message": "So is it not possible that the last submission contains draw commands that still need to access the depth/stencil buffer?",
+      "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
