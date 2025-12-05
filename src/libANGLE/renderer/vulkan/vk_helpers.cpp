@@ -9406,8 +9406,6 @@ void ImageHelper::stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, b
         clearValue.color = kEmulatedInitColorValue;
     }
 
-    const VkImageAspectFlags aspectFlags = getAspectFlags();
-
     // If the image has an emulated channel and robust resource init is not enabled, always clear
     // it. These channels will be masked out in future writes, and shouldn't contain uninitialized
     // values.
@@ -9440,6 +9438,8 @@ void ImageHelper::stageClearIfEmulatedFormat(bool isRobustResourceInitEnabled, b
         }
         else
         {
+            const VkImageAspectFlags aspectFlags = getAspectFlags();
+
             prependSubresourceUpdate(updateLevelGL,
                                      SubresourceUpdate(aspectFlags, clearValue, index));
         }
