@@ -884,6 +884,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mPrimaryBufferEventCounter(0),
       mHasDeferredFlush(false),
       mHasAnyCommandsPendingSubmission(false),
+      mIsCurrentlySubmittingCommands(false),
       mIsInColorFramebufferFetchMode(false),
       mAllowRenderPassToReactivate(true),
       mUseSizePointerForBindingVertexBuffers(false),
@@ -3778,6 +3779,12 @@ void ContextVk::addOverlayUsedBuffersCount(vk::CommandBufferHelperCommon *comman
 angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
                                         const vk::SharedExternalFence *externalFence)
 {
+    ASSERT(!mIsCurrentlySubmittingCommands);
+    mIsCurrentlySubmittingCommands = true;
+
+    // Since we just about to flush, deferred flush is no longer deferred.
+    mHasDeferredFlush = false;
+
     if (kEnableCommandStreamDiagnostics)
     {
         dumpCommandStreamDiagnostics();
@@ -3797,6 +3804,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     ANGLE_TRY(mRenderer->submitCommands(this, signalSemaphore, externalFence,
                                         mLastFlushedQueueSerial, std::move(mCommandState)));
 
+    mIsCurrentlySubmittingCommands = false;
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
 
@@ -7982,8 +7990,6 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
                                 TRACE_EVENT_PHASE_BEGIN, eventName));
     }
 
-    // Since we just flushed, deferred flush is no longer deferred.
-    mHasDeferredFlush = false;
     return angle::Result::Continue;
 }
 
@@ -8387,6 +8393,11 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     ASSERT(!mHasDeferredFlush || mRenderPassCommands->started());
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
+
+    if (mIsCurrentlySubmittingCommands)
+    {
+        return angle::Result::Continue;
+    }
 
     // In some cases, it is recommended to flush and submit the command buffer to boost performance
     // or avoid too much memory allocation.
