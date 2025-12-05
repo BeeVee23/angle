@@ -595,6 +595,10 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                UniqueSerial imageSiblingSerial)
     {
         ASSERT(mRenderPassCommands->started());
+        if (image && image->useTileMemory())
+        {
+            addImageWithTileMemory(image);
+        }
         mRenderPassCommands->addDepthStencilResolveAttachment(
             image, view, aspects, level, layerStart, layerCount, imageSiblingSerial);
     }
@@ -1675,6 +1679,10 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // shared-present mode, and the app is unnecessarily calling eglSwapBuffers (which equates
     // glFlush in that mode).
     bool mHasAnyCommandsPendingSubmission;
+
+    // True if it is currently inside submitCommands call. THis is used to avoid recursive call to
+    // submitCommands.
+    bool mIsCurrentlySubmittingCommands;
 
     // Whether color framebuffer fetch is active.  When the permanentlySwitchToFramebufferFetchMode
     // feature is enabled, if any program uses framebuffer fetch, rendering switches to assuming
