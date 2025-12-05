@@ -9502,7 +9502,9 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
     for (auto iter = mImagesWithTileMemory.begin(); iter != mImagesWithTileMemory.end();)
     {
         vk::ImageHelper *image = *iter;
-        if (image->isVkImageContentDefined())
+        // Other context may have submitted command buffer and causes it fallback already, so check
+        // again.
+        if (image->isVkImageContentDefined() && image->useTileMemory())
         {
             ANGLE_TRY(image->fallbackFromTileMemory(this));
             ASSERT(!image->useTileMemory());
@@ -9531,10 +9533,15 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
         params.clearArea                       = gl::Box(0, 0, 0, 0, 0, 1);
         for (vk::ImageHelper *image : mImagesWithTileMemory)
         {
-            params.aspectFlags      = image->getAspectFlags();
-            params.clearArea.width  = image->getExtents().width;
-            params.clearArea.height = image->getExtents().height;
-            ANGLE_TRY(mUtils.clearTexture(this, image, params));
+            // Other context may have submitted command buffer and causes it fallback already, so
+            // check again.
+            if (image->useTileMemory())
+            {
+                params.aspectFlags      = image->getAspectFlags();
+                params.clearArea.width  = image->getExtents().width;
+                params.clearArea.height = image->getExtents().height;
+                ANGLE_TRY(mUtils.clearTexture(this, image, params));
+            }
         }
         ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
             RenderPassClosureReason::TileMemorySimulatedClear));

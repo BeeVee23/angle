@@ -2489,6 +2489,11 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         ANGLE_TRY(recordPresentLayoutBarrierIfNecessary(contextVk));
     }
 
+    if (mColorImageMS.valid() && !isSharedPresentMode() &&
+        mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
+    {
+        mColorImageMS.invalidateEntireLevelContent(contextVk, gl::LevelIndex(0));
+    }
     if (mDepthStencilImage.valid())
     {
         // EGL specification says depth/stencil buffer data is no longer valid after swap. Set their
@@ -3081,17 +3086,14 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     //
     // In all cases, when in shared present mode, swap is implicit and the swap behavior
     // doesn't apply so no invalidation is done.
-    if (!isSharedPresentMode())
+    if (!isSharedPresentMode() && mState.swapBehavior == EGL_BUFFER_DESTROYED &&
+        !mIsBufferAgeQueried)
     {
-        if (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
-        {
-            image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            if (mColorImageMS.valid())
-            {
-                mColorImageMS.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            }
-        }
+        image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
+        ASSERT(!mColorImageMS.valid() || !mColorImageMS.isVkImageContentDefined());
     }
+    // Depth buffer should have been invalidated before the last submission of previous frame
+    ASSERT(!mDepthStencilImage.valid() || !mDepthStencilImage.isVkImageContentDefined());
 
     // Note that an acquire and result processing is no longer needed.
     mAcquireOperation.state = ImageAcquireState::Ready;
