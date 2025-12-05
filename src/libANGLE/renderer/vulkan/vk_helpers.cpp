@@ -9888,6 +9888,11 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
 {
     Renderer *renderer = contextVk->getRenderer();
 
+    if (mUseTileMemory && hasStagedUpdatesInAllocatedLevels())
+    {
+        ANGLE_TRY(fallbackFromTileMemory(contextVk));
+    }
+
     const angle::FormatID &actualformat   = getActualFormatID();
     const angle::FormatID &intendedFormat = getIntendedFormatID();
 
@@ -11039,7 +11044,8 @@ bool ImageHelper::canCopyWithTransformForReadPixels(const PackPixelsParams &pack
 
     // Don't allow copies from emulated formats for simplicity.
     return !hasEmulatedImageFormat() && isSameFormatCopy && !needsTransformation &&
-           isPitchMultipleOfTexelSize && isOffsetMultipleOfTexelSize && isRowLengthEnough;
+           isPitchMultipleOfTexelSize && isOffsetMultipleOfTexelSize && isRowLengthEnough &&
+           canTransferFrom();
 }
 
 bool ImageHelper::canCopyWithComputeForReadPixels(const PackPixelsParams &packPixelsParams,
@@ -11374,6 +11380,11 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
     }
 
     ANGLE_TRACE_EVENT0("gpu.angle", "ImageHelper::readPixelsImpl - CPU Readback");
+    if (!canTransferFrom())
+    {
+        ASSERT(useTileMemory());
+        ANGLE_TRY(fallbackFromTileMemory(contextVk));
+    }
 
     RendererScoped<vk::BufferHelper> readBuffer(renderer);
     vk::BufferHelper *stagingBuffer = &readBuffer.get();

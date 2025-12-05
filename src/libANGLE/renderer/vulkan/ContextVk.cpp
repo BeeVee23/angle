@@ -9550,9 +9550,6 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
                 ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
                     RenderPassClosureReason::TileMemorySimulatedClear));
                 ASSERT(mLastFlushedQueueSerial > mLastSubmittedQueueSerial);
-
-                image->invalidateEntireLevelContent(this, gl::LevelIndex(0));
-                image->invalidateEntireLevelStencilContent(this, gl::LevelIndex(0));
             }
         }
     }
