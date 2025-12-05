@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ee5a1d_622c55fa",
+        "filename": "src/gpu_info_util/SystemInfo_libpci.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 4465004
+      },
+      "writtenOn": "2025-12-05T00:46:36Z",
+      "side": 1,
+      "message": "func is an u8, so the string can be at most 33+4+2+2+3 \u003d 44 + null. Ok for 100.",
+      "parentUuid": "5396bbd9_a27751a8",
+      "revId": "3ec1e39ebf3ea98f48fad8c82318eaecd70fa2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3daa0bb2_30c35964",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-02T14:26:57Z",
       "side": 1,
       "message": "In case revision is a longer number:\n\n```suggestion\n            bool ok \u003d fscanf(file, \"0x%x\", \u0026rev) \u003d\u003d 1;\n```\n\nI\u0027d have used just `\"%x\"`, given the format of this file is unlikely to change, but enforcing an existing `0x` is safer I agree.",
+      "revId": "3ec1e39ebf3ea98f48fad8c82318eaecd70fa2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62eb7437_69110e6f",
+        "filename": "src/gpu_info_util/SystemInfo_libpci.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4465004
+      },
+      "writtenOn": "2025-12-05T00:46:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "3daa0bb2_30c35964",
       "revId": "3ec1e39ebf3ea98f48fad8c82318eaecd70fa2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
