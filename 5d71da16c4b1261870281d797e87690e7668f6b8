@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ced4f0_e8d8281c",
+        "filename": "src/gpu_info_util/SystemInfo_linux.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-12-05T00:56:53Z",
+      "side": 0,
+      "message": "This if-block can be removed.",
+      "revId": "5d71da16c4b1261870281d797e87690e7668f6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
