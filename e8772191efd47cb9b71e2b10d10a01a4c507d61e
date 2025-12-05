@@ -16,6 +16,24 @@
       "message": "```suggestion\n    // Forward the notification to observing class that the staging buffer changed.\n```",
       "revId": "e8772191efd47cb9b71e2b10d10a01a4c507d61e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c752d4aa_9dafc57f",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3681,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-05T23:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4e9961_7fbc2258",
+      "revId": "e8772191efd47cb9b71e2b10d10a01a4c507d61e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
