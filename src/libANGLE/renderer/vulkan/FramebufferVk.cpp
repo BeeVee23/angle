@@ -2237,29 +2237,6 @@ angle::Result FramebufferVk::invalidateImpl(ContextVk *contextVk,
     // Shouldn't try to issue deferred clears if invalidating sub framebuffer.
     ASSERT(mDeferredClears.empty() || !isSubInvalidate);
 
-    if (contextVk->getFeatures().dropDepthStencilClearOnInvalidate.enabled)
-    {
-        // Remove deferred clears for the invalidated attachments.
-        if (invalidateDepthBuffer)
-        {
-            mDeferredClears.reset(vk::kUnpackedDepthIndex);
-        }
-        if (invalidateStencilBuffer)
-        {
-            mDeferredClears.reset(vk::kUnpackedStencilIndex);
-        }
-    }
-
-    // Limit invalidateColorBuffers to enabled draw buffers
-    invalidateColorBuffers &= mState.getEnabledDrawBuffers();
-    for (size_t colorIndexGL : invalidateColorBuffers)
-    {
-        mDeferredClears.reset(colorIndexGL);
-    }
-
-    // If there are still deferred clears, restage them. See relevant comment in invalidateSub.
-    restageDeferredClears(contextVk);
-
     const auto &colorRenderTargets           = mRenderTargetCache.getColors();
     RenderTargetVk *depthStencilRenderTarget = mRenderTargetCache.getDepthStencil();
 
@@ -2305,6 +2282,29 @@ angle::Result FramebufferVk::invalidateImpl(ContextVk *contextVk,
             }
         }
     }
+
+    if (contextVk->getFeatures().dropDepthStencilClearOnInvalidate.enabled)
+    {
+        // Remove deferred clears for the invalidated attachments.
+        if (invalidateDepthBuffer)
+        {
+            mDeferredClears.reset(vk::kUnpackedDepthIndex);
+        }
+        if (invalidateStencilBuffer)
+        {
+            mDeferredClears.reset(vk::kUnpackedStencilIndex);
+        }
+    }
+
+    // Limit invalidateColorBuffers to enabled draw buffers
+    invalidateColorBuffers &= mState.getEnabledDrawBuffers();
+    for (size_t colorIndexGL : invalidateColorBuffers)
+    {
+        mDeferredClears.reset(colorIndexGL);
+    }
+
+    // If there are still deferred clears, restage them. See relevant comment in invalidateSub.
+    restageDeferredClears(contextVk);
 
     // To ensure we invalidate the right renderpass we require that the current framebuffer be the
     // same as the current renderpass' framebuffer. E.g. prevent sequence like:

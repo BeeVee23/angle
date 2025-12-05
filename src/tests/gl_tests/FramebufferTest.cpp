@@ -7207,6 +7207,59 @@ void main()
     ASSERT_EGL_SUCCESS();
 }
 
+// Test that layer beyond kMaxContentDefinedLayerCount stays defined after invalidation.
+TEST_P(FramebufferTest_ES3, InvalidateAlwaysDefinedLayer)
+{
+    // GLES3 required for glFramebufferTextureLayer and glInvalidateFramebuffer
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3);
+
+    constexpr int kWidth  = 8;
+    constexpr int kHeight = 8;
+    constexpr int kLayers = 9;
+
+    GLTexture texArray;
+    glBindTexture(GL_TEXTURE_2D_ARRAY, texArray);
+    glTexStorage3D(GL_TEXTURE_2D_ARRAY, 1, GL_RGBA8, kWidth, kHeight, kLayers);
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    // Fill each layer with a unique clear color
+    std::array<GLColor, kLayers> layerColors;
+    for (int layer = 0; layer < kLayers; ++layer)
+    {
+        glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, texArray, 0, layer);
+        EXPECT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+
+        GLColor color;
+        color.R = static_cast<GLubyte>(255.0f * layer / (kLayers - 1) + 0.5f);
+        color.G = 255 - color.R;
+        color.B = (layer % 2 == 0) ? 255 : 0;
+        color.A = 255;
+
+        glClearColor(color.R / 255.0f, color.G / 255.0f, color.B / 255.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        layerColors[layer] = color;
+    }
+
+    // Invalidate always defined layer
+    glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, texArray, 0, kLayers - 1);
+    GLenum attachment = GL_COLOR_ATTACHMENT0;
+    glInvalidateFramebuffer(GL_FRAMEBUFFER, 1, &attachment);
+
+    // Confirm layers' content not lost
+    for (int layer = 0; layer < kLayers; ++layer)
+    {
+        glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, texArray, 0, layer);
+        EXPECT_GLENUM_EQ(GL_FRAMEBUFFER_COMPLETE, glCheckFramebufferStatus(GL_FRAMEBUFFER));
+
+        EXPECT_PIXEL_COLOR_EQ(0, 0, layerColors[layer]);
+    }
+
+    EXPECT_GL_NO_ERROR();
+}
+
 class FramebufferExtensionsTest : public FramebufferTest
 {
   protected:

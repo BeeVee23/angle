@@ -2664,6 +2664,65 @@ TEST_P(EGLSingleBufferTest, SharedPresentLayoutWithMSAA)
     context = EGL_NO_CONTEXT;
 }
 
+// Test that invalidation won't remove initial clear for emulated channels.
+TEST_P(EGLSurfaceTest, EmulatedFormatInvalidate)
+{
+    initializeDisplay();
+    ASSERT_NE(mDisplay, EGL_NO_DISPLAY);
+
+    EGLint attribs[] = {EGL_RED_SIZE,
+                        8,
+                        EGL_GREEN_SIZE,
+                        8,
+                        EGL_BLUE_SIZE,
+                        8,
+                        EGL_ALPHA_SIZE,
+                        0,
+                        EGL_SURFACE_TYPE,
+                        EGL_WINDOW_BIT,
+                        EGL_SAMPLE_BUFFERS,
+                        0,
+                        EGL_NONE};
+
+    EGLint configCount     = 0;
+    EGLConfig config       = nullptr;
+    EGLBoolean validConfig = eglChooseConfig(mDisplay, attribs, &config, 1, &configCount);
+
+    ANGLE_SKIP_TEST_IF(!validConfig || configCount == 0);
+
+    initializeSurface(config);
+
+    ASSERT_NE(mWindowSurface, EGL_NO_SURFACE);
+
+    initializeMainContext();
+
+    ASSERT_NE(mContext, EGL_NO_CONTEXT);
+
+    EXPECT_EGL_TRUE(eglMakeCurrent(mDisplay, mWindowSurface, mWindowSurface, mContext));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent failed.";
+
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGB8, 64, 64);
+    ASSERT_GL_NO_ERROR();
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    std::array<GLenum, 1> attachments = {GL_COLOR_ATTACHMENT0};
+    glInvalidateFramebuffer(GL_FRAMEBUFFER, attachments.size(), attachments.data());
+    EXPECT_GL_NO_ERROR();
+
+    ANGLE_GL_PROGRAM(drawRed, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());
+    drawQuad(drawRed.get(), essl3_shaders::PositionAttrib(), 0.8f);
+
+    EXPECT_PIXEL_COLOR_EQ(32, 32, GLColor::red);
+    ASSERT_GL_NO_ERROR();
+}
+
 // Tests that Window resize does not invalidate the previous content.
 TEST_P(EGLSingleBufferTest, WindowResize)
 {
