@@ -2829,6 +2829,8 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Used by framebuffer and render pass functions to decide loadOps and invalidate/un-invalidate
     // render target contents.
+    void setSubresourceContentDefined(gl::LevelIndex levelStart, uint32_t layerStart);
+
     bool hasSubresourceDefinedContent(gl::LevelIndex level,
                                       uint32_t layerIndex,
                                       uint32_t layerCount) const;

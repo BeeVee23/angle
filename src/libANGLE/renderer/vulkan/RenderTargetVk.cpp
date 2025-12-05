@@ -426,6 +426,12 @@ angle::Result RenderTargetVk::flushStagedUpdates(ContextVk *contextVk,
                                                       deferredClearIndex);
 }
 
+void RenderTargetVk::setContentDefined()
+{
+    vk::ImageHelper *image = getOwnerOfData();
+    image->setSubresourceContentDefined(mLevelIndexGL, mLayerIndex);
+}
+
 bool RenderTargetVk::hasDefinedContent() const
 {
     vk::ImageHelper *image = getOwnerOfData();

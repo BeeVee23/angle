@@ -171,6 +171,7 @@ angle::Result RenderTargetCache<RenderTargetT>::updateCachedRenderTarget(
         ASSERT(attachment->isAttached());
         ANGLE_TRY(attachment->getRenderTarget(context, attachment->getRenderToTextureSamples(),
                                               &newRenderTarget));
+        newRenderTarget->setContentDefined();
     }
     *cachedRenderTarget = newRenderTarget;
     return angle::Result::Continue;

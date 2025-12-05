@@ -139,6 +139,8 @@ class RenderTargetVk final : public FramebufferAttachmentRenderTarget
                                      uint32_t deferredClearIndex,
                                      uint32_t framebufferLayerCount);
 
+    void setContentDefined();
+
     bool hasDefinedContent() const;
     bool hasDefinedStencilContent() const;
     // Mark content as undefined so that certain optimizations are possible such as using DONT_CARE

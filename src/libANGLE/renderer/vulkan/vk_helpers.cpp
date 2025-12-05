@@ -8734,6 +8734,12 @@ void ImageHelper::onWrite(gl::LevelIndex levelStart,
     setSubresourcesWrittenSinceBarrier(levelStart, levelCount, layerStart, layerCount);
 }
 
+void ImageHelper::setSubresourceContentDefined(gl::LevelIndex levelStart, uint32_t layerStart)
+{
+    setContentDefined(toVkLevel(levelStart), mLevelCount, layerStart, mLayerCount,
+                      getAspectFlags());
+}
+
 bool ImageHelper::hasSubresourceDefinedContent(gl::LevelIndex level,
                                                uint32_t layerIndex,
                                                uint32_t layerCount) const
