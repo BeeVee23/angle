@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef4ed03_dd83823a",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-05T20:04:29Z",
+      "side": 1,
+      "message": "A comment would be good. Usually each of these \"type specializations\" correspond to something that makes the same GL type turn into two different SPIR-V types (in this case, I guess a user struct with the same members as the default uniforms?), so the comment should point out what makes the SPIR-V type different with or without it.\n\n---\n\nI was at first hesitant that this is the right place for it, but given the example above, you\u0027re probably right to put it here. Definitely untested though, could you please add a test that uses these?\n\n```\n// Make sure the order is the same as in our sort:\nuniform type1 name1;\nuniform type2 name2;\nuniform type3 name3;\n// Not uniform\nstruct ANGLEUniformBlock\n{\n    type1 name1;\n    type2 name2;\n    type3 name3;\n};\n// Later main could maybe construct a `ANGLEUniformBlock` out of the uniforms and pass it around\n```\n\nI guess an even safer variation (uniform sort won\u0027t matter) would be to use a single uniform\n\n```\nuniform type1 name1;\n// Not uniform\nstruct ANGLEUniformBlock\n{\n    type1 name1;\n};\n```\n\nI\u0027ve deliberately made the names and types match, as well as the struct name matching what ANGLE uses internally. All this is to make sure this bool here is working as expected, differentiating between the struct made out of gathered uniforms and the user struct with identical name and content.",
+      "revId": "1cdde4f9fa2230f3e103a7aa868158626f1206b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
