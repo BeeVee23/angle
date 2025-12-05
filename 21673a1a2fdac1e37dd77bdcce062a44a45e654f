@@ -34,6 +34,24 @@
       "parentUuid": "f541396b_52d01cea",
       "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79689bd6_10377f02",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-05T22:13:55Z",
+      "side": 1,
+      "message": "Since invalidate is not called after ANI, could you please also verify that in the very first frame the D/S image content is considered invalid?\n\nIt should be, since it\u0027s a new image that by default is always invalid, but better check.\n\n---\n\nAnd FWIW, you should be able to move the MSAA color invalidate (but not the swapchain image) to the same spot here for consistency, as that is also an ancillary surface image just like D/S.",
+      "parentUuid": "55b64224_0f39943b",
+      "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
