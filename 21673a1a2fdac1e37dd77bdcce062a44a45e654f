@@ -16,6 +16,24 @@
       "message": "So is it not possible that the last submission contains draw commands that still need to access the depth/stencil buffer?",
       "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b64224_0f39943b",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-05T21:58:50Z",
+      "side": 1,
+      "message": "This is the submission right before preset call (as the name `prePresentSubmit` suggest), once present, the depth buffer is considered invalid, per spec. We are doing that already, but the current implementation is calling invalidateEntireLevelContent right before next frame\u0027s first draw (tied to ANI). That was okay, but for tiled memory, it is important that we invalidate the content before we did the last submission. Otherwise, we may end up think the data is still needed and fall back to regular memory. This CL should avoid that.",
+      "parentUuid": "f541396b_52d01cea",
+      "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
