@@ -3081,15 +3081,13 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     //
     // In all cases, when in shared present mode, swap is implicit and the swap behavior
     // doesn't apply so no invalidation is done.
-    if (!isSharedPresentMode())
+    if (!isSharedPresentMode() && mState.swapBehavior == EGL_BUFFER_DESTROYED &&
+        !mIsBufferAgeQueried)
     {
-        if (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
+        image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
+        if (mColorImageMS.valid())
         {
-            image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            if (mColorImageMS.valid())
-            {
-                mColorImageMS.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            }
+            mColorImageMS.invalidateEntireLevelContent(context, gl::LevelIndex(0));
         }
     }
     // Depth buffer should have been invalidated before the last submission of previous frame
