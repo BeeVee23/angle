@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec18b4e9_c1c0c693",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-12-05T22:38:01Z",
+      "side": 1,
+      "message": "Please file an issue at https://issues.angleproject.org/issues/new containing the following:\n- The affected driver names/ids/versions (whatever applicable)\n- Clear description of the incorrect driver behavior.\n\nUnlike other APIs, OpenGL differentiates between multisampled rendering with sample count set to one and true single-sampled rendering. Since support for the former is not required, a much simpler workaround would be to not expose support for sample count one on the affected drivers.",
+      "revId": "cc7f80d853f0a3a1f2466432bcfb18871f5ff492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
