@@ -47,13 +47,15 @@ constexpr unsigned int kEmulatedAlphaValue = 1;
 bool HasSrcBlitFeature(vk::Renderer *renderer, RenderTargetVk *srcRenderTarget)
 {
     angle::FormatID srcFormatID = srcRenderTarget->getImageActualFormatID();
-    return renderer->hasImageFormatFeatureBits(srcFormatID, VK_FORMAT_FEATURE_BLIT_SRC_BIT);
+    return renderer->hasImageFormatFeatureBits(srcFormatID, VK_FORMAT_FEATURE_BLIT_SRC_BIT) &&
+           srcRenderTarget->getImageForCopy().canTransferFrom();
 }
 
 bool HasDstBlitFeature(vk::Renderer *renderer, RenderTargetVk *dstRenderTarget)
 {
     angle::FormatID dstFormatID = dstRenderTarget->getImageActualFormatID();
-    return renderer->hasImageFormatFeatureBits(dstFormatID, VK_FORMAT_FEATURE_BLIT_DST_BIT);
+    return renderer->hasImageFormatFeatureBits(dstFormatID, VK_FORMAT_FEATURE_BLIT_DST_BIT) &&
+           dstRenderTarget->getImageForWrite().canTransferTo();
 }
 
 // Returns false if destination has any channel the source doesn't.  This means that channel was
@@ -1587,6 +1589,21 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
     {
         RenderTargetVk *readRenderTarget      = srcFramebufferVk->getDepthStencilRenderTarget();
         RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
+
+        if (!readRenderTarget->getImageForCopy().canTransferFrom())
+        {
+            // This is only possible with SimulateTileMemoryForTesting. Qualcomm GPUs
+            // support supportsShaderStencilExport.
+            ASSERT(readRenderTarget->getImageForCopy().useTileMemory());
+            ASSERT(!renderer->getFeatures().supportsTileMemoryHeap.enabled);
+            ANGLE_TRY(readRenderTarget->getImageForCopy().fallbackFromTileMemory(contextVk));
+        }
+        if (!drawRenderTarget->getImageForWrite().canTransferTo())
+        {
+            ASSERT(drawRenderTarget->getImageForWrite().useTileMemory());
+            ASSERT(!renderer->getFeatures().supportsTileMemoryHeap.enabled);
+            ANGLE_TRY(drawRenderTarget->getImageForWrite().fallbackFromTileMemory(contextVk));
+        }
 
         AdjustBlitAreas(readRenderTarget, &sourceArea, &destArea, &srcFramebufferDimensions,
                         dstFramebufferDimensions, srcFramebufferRotation, &dstFramebufferRotation,
