@@ -47,13 +47,15 @@ constexpr unsigned int kEmulatedAlphaValue = 1;
 bool HasSrcBlitFeature(vk::Renderer *renderer, RenderTargetVk *srcRenderTarget)
 {
     angle::FormatID srcFormatID = srcRenderTarget->getImageActualFormatID();
-    return renderer->hasImageFormatFeatureBits(srcFormatID, VK_FORMAT_FEATURE_BLIT_SRC_BIT);
+    return renderer->hasImageFormatFeatureBits(srcFormatID, VK_FORMAT_FEATURE_BLIT_SRC_BIT) &&
+           srcRenderTarget->getImageForCopy().canTransferFrom();
 }
 
 bool HasDstBlitFeature(vk::Renderer *renderer, RenderTargetVk *dstRenderTarget)
 {
     angle::FormatID dstFormatID = dstRenderTarget->getImageActualFormatID();
-    return renderer->hasImageFormatFeatureBits(dstFormatID, VK_FORMAT_FEATURE_BLIT_DST_BIT);
+    return renderer->hasImageFormatFeatureBits(dstFormatID, VK_FORMAT_FEATURE_BLIT_DST_BIT) &&
+           dstRenderTarget->getImageForWrite().canTransferTo();
 }
 
 // Returns false if destination has any channel the source doesn't.  This means that channel was
@@ -1736,6 +1738,16 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                 // If shader stencil export is not present, blit stencil through a different path.
                 if (blitStencilBuffer && !hasShaderStencilExport)
                 {
+                    if (!dstImage->canTransferTo())
+                    {
+                        // This is only possible with SimulateTileMemoryForTesting. Qualcomm GPUs
+                        // support supportsShaderStencilExport.
+                        ASSERT(dstImage->useTileMemory());
+                        ASSERT(!renderer->getFeatures().supportsTileMemoryHeap.enabled);
+
+                        ANGLE_TRY(dstImage->fallbackFromTileMemory(contextVk));
+                    }
+
                     ANGLE_VK_PERF_WARNING(
                         contextVk, GL_DEBUG_SEVERITY_LOW,
                         "Inefficient BlitFramebuffer operation on the stencil aspect "
