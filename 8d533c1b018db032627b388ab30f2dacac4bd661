@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06c4ad3_5fecdcc0",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8515,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-05T22:33:22Z",
+      "side": 1,
+      "message": "`drawRed` is not used in this test, should this line be removed?",
+      "revId": "8d533c1b018db032627b388ab30f2dacac4bd661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5eacc04_9459ed4f",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8558,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-05T22:33:22Z",
+      "side": 1,
+      "message": "Do you intend to use `glDepthMask(GL_TRUE)`? Since the test name implies the first renderpass involves depth write.",
+      "revId": "8d533c1b018db032627b388ab30f2dacac4bd661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb43ec73_18d05465",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8559,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-05T22:33:22Z",
+      "side": 1,
+      "message": "Should this `glEnable(GL_DEPTH_TEST)` be removed, given there is a already a `glEnable(GL_DEPTH_TEST)` 2 lines above?",
+      "revId": "8d533c1b018db032627b388ab30f2dacac4bd661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae83ad8_df5dbaa7",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8570,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-05T22:33:22Z",
+      "side": 1,
+      "message": "Suggest adding a comment for the 3rd renderpass here:\n\n// draw to fbo1 with depth write.",
+      "revId": "8d533c1b018db032627b388ab30f2dacac4bd661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
