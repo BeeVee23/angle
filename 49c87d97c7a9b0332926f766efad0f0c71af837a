@@ -123,6 +123,24 @@
       "parentUuid": "eea4944a_d1f1dda3",
       "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a93fe89_6d985bc4",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6291,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-06T05:08:19Z",
+      "side": 1,
+      "message": "Thank you Aaron! @syoussefi@chromium.org we need a new +2 on this change to submit, can you help when you have a chance? Thank you!",
+      "parentUuid": "8f77b129_518aed46",
+      "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
