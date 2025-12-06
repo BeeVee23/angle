@@ -51,6 +51,24 @@
       "parentUuid": "9443ee09_057914a2",
       "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01001f13_5e07dfc0",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6291,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-06T01:25:01Z",
+      "side": 1,
+      "message": "Can you skip the test on `OpenGL` backend? You can add an entry in this file: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/angle_end2end_tests_expectations.txt;",
+      "parentUuid": "4a2cfe91_4ee34003",
+      "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
