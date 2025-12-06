@@ -87,6 +87,24 @@
       "parentUuid": "01001f13_5e07dfc0",
       "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea4944a_d1f1dda3",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6291,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-06T02:20:27Z",
+      "side": 1,
+      "message": "Yuxin\u0027s suggested method is best. You could split the test in two, one for ESSL 100, one for ESSL 300, then skip the former in the expectations file. That way we can also create an issue at anglebug.com/new to track and maybe one day fix this.",
+      "parentUuid": "050f9878_8a6bd04d",
+      "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
