@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b92a7b1_0a80cb7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-06T01:54:28Z",
+      "side": 1,
+      "message": "CQ\u0027ing.",
+      "revId": "4c228d102eec42cf47066b82281bcdcf34e034da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46103740_b46c2fe0",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-12-05T23:48:57Z",
       "side": 1,
       "message": "Does this test catch the previous error? In my testing, it didn\u0027t show up as a GL error, but as a crash and only with the Metal debug layers enabled.",
+      "revId": "4c228d102eec42cf47066b82281bcdcf34e034da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76c1ac8_157b348d",
+        "filename": "src/tests/gl_tests/PackUnpackTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-06T01:54:28Z",
+      "side": 1,
+      "message": "Resolving since Geoff is out now. We\u0027ll confirm this next week.",
+      "parentUuid": "46103740_b46c2fe0",
       "revId": "4c228d102eec42cf47066b82281bcdcf34e034da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
