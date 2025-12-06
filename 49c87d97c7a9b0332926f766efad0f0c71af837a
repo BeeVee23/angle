@@ -105,6 +105,24 @@
       "parentUuid": "050f9878_8a6bd04d",
       "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f77b129_518aed46",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6291,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-06T02:40:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea4944a_d1f1dda3",
+      "revId": "49c87d97c7a9b0332926f766efad0f0c71af837a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
