@@ -33,6 +33,24 @@
       "message": "I hate to nitpick you to death, but just consider what this variable name means inside this giant function :-S\n\nYou can either put something about the feature name in the variable, or TBH just as well inline it. The condition becomes long but it\u0027s not too bad IMO.",
       "revId": "f620672ba56a0cf7fb055473ec87b8a64900d36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd1bb1a_5c81a0fa",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6630,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-08T16:48:17Z",
+      "side": 1,
+      "message": "i like caching into meaningful vars, updated name for clarity",
+      "parentUuid": "60183a77_43da24dd",
+      "revId": "f620672ba56a0cf7fb055473ec87b8a64900d36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
