@@ -52,6 +52,24 @@
       "parentUuid": "55b64224_0f39943b",
       "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86896e54_7d8b1e92",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-08T19:25:11Z",
+      "side": 1,
+      "message": "Added assertion that depthStencil does not have valid content at ANI.\nLets deal with MSAA image separately when we make it using tile memory later.",
+      "parentUuid": "79689bd6_10377f02",
+      "revId": "21673a1a2fdac1e37dd77bdcce062a44a45e654f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
