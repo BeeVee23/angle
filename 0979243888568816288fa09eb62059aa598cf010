@@ -52,6 +52,58 @@
       "parentUuid": "491afe58_179760fa",
       "revId": "0979243888568816288fa09eb62059aa598cf010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273c880f_a797dd0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-08T20:05:54Z",
+      "side": 1,
+      "message": "I think PS#4 was better in the end, it\u0027s about the same complexity but not stateful so usually easier to debugger.\n\nProbably cleaner to keep the reasons as separate. Given RP closure already comes with a reason, the reason for flushing can be focused on something else (like too many RPs, too many commands, etc, something that gives more information compared to why RP was closed).",
+      "parentUuid": "e4340611_9618de0e",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff276ed2_6166a428",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-08T20:05:54Z",
+      "side": 1,
+      "message": "This reason is kind of vague. It\u0027d be helpful to know _why_ the outside RP commands is being submitted, so a reason should be passed to this function.",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb6a727_235b9e40",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-08T20:05:54Z",
+      "side": 1,
+      "message": "This should go right before submission, otherwise the marker is far from the actual submission.\n\nThe best way to ensure this is to pass the reason to `submitCommands` and set it _right_ before `mRenderer-\u003esubmitCommands`. That way it would end up for example after the foreign image transitions, i.e. it\u0027d really be the last command that is recorded before submission.\n\nIf you manage to do that, I think you can remove `onQueueSubmit` etc, and especially avoid recording the marker in the outside-RP commands and flush it. Instead, you can have `submitCommands` directly record the marker in the _primary_ command buffer and be done with it.",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
