@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac8e51b_2eaa82cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-12-08T12:05:51Z",
+      "side": 1,
+      "message": "Looks like this broke tests on https://ci.chromium.org/ui/p/chromium/builders/ci/linux-chromeos-dbg/43457/overview\nwhen rolled into Chromium here https://chromium-review.googlesource.com/c/chromium/src/+/7234686.\nWith:\n```\n[ RUN      ] TestSuiteTest.RunMockTests\nthird_party/angle/src/tests/test_utils/runner/TestSuite_unittest.cpp:97: Failure\nExpected equality of these values:\n  process-\u003egetStderr()\n    Which is: \"WARN: SystemInfo_vulkan.cpp:197 (HasKhronosValidationLayer): Vulkan validation layers are missing\\n\"\n  \"\"\n```\n\nNot sure if we should revert. Maybe suppress the failure on this bot? Let me try that.",
+      "revId": "a326ff5ba176e484746fc7eeefe59c6ff9f8baf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
