@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afaba61_dad2e755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-08T14:17:01Z",
+      "side": 1,
+      "message": "functional bug in the driver was fixed but perf evaluation is in progress. not expecting -ve surprises but it is going to take a while to get back that data\n\nin the meantime we can enable the feature",
+      "revId": "4967707758fed7717acfdcb1070a858b9acfb35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
