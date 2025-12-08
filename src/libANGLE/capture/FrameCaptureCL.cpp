@@ -484,7 +484,7 @@ void WriteCppReplayForCallCL(const CallCapture &call,
                             out << ", ";
                         }
                         data          = &param.data[i];
-                        const size_t offset = binaryData->append(data->data(), data->size());
+                        const size_t offset = binaryData->append(*data);
                         out << tempStructureType << "GetBinaryData[" << offset << "]";
                     }
                     out << "};\n    ";
