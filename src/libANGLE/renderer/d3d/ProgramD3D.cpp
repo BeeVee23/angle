@@ -518,7 +518,7 @@ class ProgramD3D::LoadTaskD3D final : public LinkLoadTaskD3D
         ASSERT(linkSubTasksOut && linkSubTasksOut->empty());
         ASSERT(postLinkSubTasksOut && postLinkSubTasksOut->empty());
 
-        gl::BinaryInputStream stream(mStreamData.data(), mStreamData.size());
+        gl::BinaryInputStream stream(angle::Span<const uint8_t>(mStreamData));
         mResult = mExecutable->loadBinaryShaderExecutables(this, mProgram->mRenderer, &stream);
 
         return;
@@ -568,7 +568,8 @@ angle::Result ProgramD3D::load(const gl::Context *context,
             << "Failed to copy program binary data to local buffer.";
         return angle::Result::Stop;
     }
-    memcpy(streamData.data(), stream->data() + stream->offset(), dataSize);
+    angle::SpanMemcpy(angle::Span<uint8_t>(streamData),
+                      stream->data_span().subspan(stream->offset()));
 
     // Note: pretty much all the above can also be moved to the task
     *loadTaskOut = std::shared_ptr<LinkTask>(new LoadTaskD3D(this, std::move(streamData)));
