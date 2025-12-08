@@ -18,6 +18,7 @@
 #include "common/angle_version_info.h"
 #include "common/mathutil.h"
 #include "common/string_utils.h"
+#include "common/unsafe_buffers.h"
 #include "common/utilities.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/ErrorStrings.h"
@@ -5045,9 +5046,10 @@ bool ValidateShaderBinary(const Context *context,
     }
 
     // Check ANGLE version used to generate binary matches the current version.
-    BinaryInputStream stream(binary, length);
-    std::vector<uint8_t> versionString(angle::GetANGLEShaderProgramVersionHashSize(), 0);
-    stream.readBytes(versionString.data(), versionString.size());
+    angle::Span<const uint8_t> binary_span(static_cast<const uint8_t *>(binary), length);
+    BinaryInputStream stream(binary_span);
+    std::vector<uint8_t> versionString(angle::GetANGLEShaderProgramVersionHashSize());
+    stream.readBytes(versionString);
     if (memcmp(versionString.data(), angle::GetANGLEShaderProgramVersion(), versionString.size()) !=
         0)
     {
