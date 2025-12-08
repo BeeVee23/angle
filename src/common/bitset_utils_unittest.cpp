@@ -8,12 +8,18 @@
 //
 
 #include <array>
+#include <string>
 
 #include <gtest/gtest.h>
 
 #include "common/bitset_utils.h"
 
 using namespace angle;
+
+bool Foo(const std::string &foo)
+{
+    return foo.contains("blah");
+}
 
 namespace
 {
