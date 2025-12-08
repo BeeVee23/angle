@@ -454,11 +454,6 @@ Span<const uint8_t> as_byte_span(const T &arg)
 {
     return as_bytes(Span(arg));
 }
-template <typename T>
-Span<const uint8_t> as_byte_span(T &&arg)
-{
-    return as_bytes(Span(arg));
-}
 
 // Convenience function for converting an object which is itself convertible
 // to span into a span of mutable bytes (i.e. span of uint8_t). Typically used

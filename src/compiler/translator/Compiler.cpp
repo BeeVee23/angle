@@ -781,8 +781,8 @@ bool TCompiler::getShaderBinary(const ShHandle compilerHandle,
         mOutputType);
 
     stream.writeBytes(
-        reinterpret_cast<const unsigned char *>(angle::GetANGLEShaderProgramVersion()),
-        angle::GetANGLEShaderProgramVersionHashSize());
+        {reinterpret_cast<const unsigned char *>(angle::GetANGLEShaderProgramVersion()),
+         static_cast<size_t>(angle::GetANGLEShaderProgramVersionHashSize())});
     stream.writeEnum(shaderType);
     stream.writeEnum(mOutputType);
 
@@ -794,12 +794,10 @@ bool TCompiler::getShaderBinary(const ShHandle compilerHandle,
         sourceString.append(shaderStrings[i]);
     }
     stream.writeString(sourceString);
-
-    stream.writeBytes(reinterpret_cast<const uint8_t *>(&compileOptions), sizeof(compileOptions));
-    stream.writeBytes(reinterpret_cast<const uint8_t *>(&mResources), sizeof(mResources));
+    stream.writeBytes(angle::byte_span_from_ref(compileOptions));
+    stream.writeBytes(angle::byte_span_from_ref(mResources));
 
     state.serialize(stream);
-
     *binaryOut = stream.takeData();
     return true;
 }
