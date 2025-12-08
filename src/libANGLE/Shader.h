@@ -193,7 +193,7 @@ class Shader final : angle::NonCopyable, public LabeledObject
     void writeShaderKey(BinaryOutputStream *streamOut) const
     {
         ASSERT(streamOut && !mShaderHash.empty());
-        streamOut->writeBytes(mShaderHash.data(), egl::BlobCache::kKeyLength);
+        streamOut->writeBytes(angle::Span(mShaderHash));
         return;
     }
 

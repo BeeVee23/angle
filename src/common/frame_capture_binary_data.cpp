@@ -14,11 +14,13 @@
 #define USE_SYSTEM_ZLIB
 #include "compression_utils_portable.h"
 
-#include "common/mathutil.h"
 #include "frame_capture_binary_data.h"
 
 #include <array>
 #include <string>
+
+#include "common/mathutil.h"
+#include "common/span_util.h"
 
 namespace angle
 {
@@ -226,7 +228,7 @@ void FrameCaptureBinaryData::constructBlockDescIndex(size_t indexOffset)
     }
 }
 
-size_t FrameCaptureBinaryData::append(const void *data, size_t size)
+size_t FrameCaptureBinaryData::append(angle::Span<const uint8_t> data)
 {
     if (mData.empty())
     {
@@ -236,7 +238,7 @@ size_t FrameCaptureBinaryData::append(const void *data, size_t size)
 
     ASSERT(totalSize() % kBinaryAlignment == 0);
     size_t startingOffset       = totalSize();
-    const size_t sizeToIncrease = rx::roundUpPow2(size, kBinaryAlignment);
+    const size_t sizeToIncrease = rx::roundUpPow2(data.size(), kBinaryAlignment);
 
     // If the requested data size will not fit into the current block, allocate
     // a new block
@@ -265,7 +267,7 @@ size_t FrameCaptureBinaryData::append(const void *data, size_t size)
         startingOffset = totalSize();
     }
 
-    memcpy(mData.back().data() + mCurrentBlockOffset, data, size);
+    angle::SpanMemcpy(angle::Span(mData.back()).subspan(mCurrentBlockOffset), data);
     mCurrentBlockOffset += sizeToIncrease;
     return startingOffset;
 }

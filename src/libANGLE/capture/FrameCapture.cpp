@@ -190,19 +190,20 @@ void WriteStringParamReplay(ReplayWriter &replayWriter,
                             FrameCaptureBinaryData *binaryData)
 {
     const std::vector<uint8_t> &data = param.data[0];
-    // null terminate C style string
     ASSERT(data.size() > 0 && data.back() == '\0');
-    std::string str(data.begin(), data.end() - 1);
 
     constexpr size_t kMaxInlineStringLength = 20000;
-    if (str.size() > kMaxInlineStringLength)
+    if (data.size() > kMaxInlineStringLength)
     {
         // Store in binary file if the string is too long.
         // Round up to 16-byte boundary for cross ABI safety.
-        const size_t offset = binaryData->append(str.data(), str.size() + 1);
+        const size_t offset = binaryData->append(data);
         out << "(const char *)GetBinaryData(" << offset << ")";
+        return;
     }
-    else if (str.find('\n') != std::string::npos)
+
+    std::string str(data.begin(), data.end() - 1);
+    if (str.find('\n') != std::string::npos)
     {
         std::string varName = replayWriter.getInlineVariableName(call.entryPoint, param.name);
         header << "const char " << varName << "[] = \n" << FmtMultiLineString(str) << ";";
