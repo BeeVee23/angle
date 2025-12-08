@@ -226,7 +226,7 @@ angle::Result ProgramGL::load(const gl::Context *context,
     // Read the binary format, size and blob
     GLenum binaryFormat   = stream->readInt<GLenum>();
     GLint binaryLength    = stream->readInt<GLint>();
-    const uint8_t *binary = stream->data() + stream->offset();
+    const uint8_t *binary = stream->remainingSpan().data();
     stream->skip(binaryLength);
 
     // Load the binary
@@ -270,7 +270,7 @@ void ProgramGL::save(const gl::Context *context, gl::BinaryOutputStream *stream)
         ++binary[0];
     }
 
-    stream->writeBytes(binary.data(), binaryLength);
+    stream->writeBytes(angle::Span(binary).first(binaryLength));
 
     // Re-apply UBO bindings to work around driver bugs.
     if (features.reapplyUBOBindingsAfterUsingBinaryProgram.enabled)
