@@ -11,6 +11,7 @@
 #define FRAME_CAPTURE_BINARY_DATA_H_
 
 #include "common/debug.h"
+#include "common/span.h"
 
 #include <stddef.h>
 #include <fstream>
@@ -86,7 +87,7 @@ class FrameCaptureBinaryData
     // Create binary memory block description index from binary file information
     void constructBlockDescIndex(size_t indexOffset);
 
-    size_t append(const void *data, size_t size);
+    size_t append(angle::Span<const uint8_t> data);
     void clear();
     const uint8_t *getData(size_t offset);
 

@@ -17,6 +17,7 @@
 #include <cstring>
 
 #include "common/BinaryStream.h"
+#include "common/span.h"
 #include "common/utilities.h"
 
 namespace gl
@@ -453,8 +454,7 @@ void CompiledShaderState::serialize(gl::BinaryOutputStream &stream) const
             }
             stream.writeInt(advancedBlendEquations.bits());
             stream.writeInt<size_t>(pixelLocalStorageFormats.size());
-            stream.writeBytes(reinterpret_cast<const uint8_t *>(pixelLocalStorageFormats.data()),
-                              pixelLocalStorageFormats.size());
+            stream.writeBytes(angle::as_byte_span(pixelLocalStorageFormats));
             break;
         }
         case gl::ShaderType::Geometry:
@@ -470,19 +470,9 @@ void CompiledShaderState::serialize(gl::BinaryOutputStream &stream) const
                 WriteShaderVar(&stream, shaderVariable);
             }
 
-            {
-                unsigned char value = static_cast<unsigned char>(geometryShaderInputPrimitiveType);
-                stream.writeBytes(&value, 1);
-            }
-            {
-                unsigned char value = static_cast<unsigned char>(geometryShaderOutputPrimitiveType);
-                stream.writeBytes(&value, 1);
-            }
-            {
-                int value = static_cast<int>(geometryShaderMaxVertices);
-                stream.writeInt(value);
-            }
-
+            stream.writeBytes(angle::byte_span_from_ref(geometryShaderInputPrimitiveType));
+            stream.writeBytes(angle::byte_span_from_ref(geometryShaderOutputPrimitiveType));
+            stream.writeInt(static_cast<int>(geometryShaderMaxVertices));
             stream.writeInt(geometryShaderInvocations);
             break;
         }
@@ -628,8 +618,7 @@ void CompiledShaderState::deserialize(gl::BinaryInputStream &stream)
             stream.readInt(&advancedBlendEquationBits);
             advancedBlendEquations = gl::BlendEquationBitSet(advancedBlendEquationBits);
             pixelLocalStorageFormats.resize(stream.readInt<size_t>());
-            stream.readBytes(reinterpret_cast<uint8_t *>(pixelLocalStorageFormats.data()),
-                             pixelLocalStorageFormats.size());
+            stream.readBytes(angle::as_writable_byte_span(pixelLocalStorageFormats));
             break;
         }
         case gl::ShaderType::Geometry:
@@ -649,13 +638,13 @@ void CompiledShaderState::deserialize(gl::BinaryInputStream &stream)
 
             {
                 unsigned char value;
-                stream.readBytes(&value, 1);
+                stream.readBytes(angle::byte_span_from_ref(value));
                 geometryShaderInputPrimitiveType = static_cast<gl::PrimitiveMode>(value);
             }
 
             {
                 unsigned char value;
-                stream.readBytes(&value, 1);
+                stream.readBytes(angle::byte_span_from_ref(value));
                 geometryShaderOutputPrimitiveType = static_cast<gl::PrimitiveMode>(value);
             }
 

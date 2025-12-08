@@ -85,7 +85,7 @@ void WriteBinaryParamReplay(ReplayWriter &replayWriter,
     {
         // Store in binary file if data are not of type string
         // Round up to 16-byte boundary for cross ABI safety
-        const size_t offset = binaryData->append(data.data(), data.size());
+        const size_t offset = binaryData->append(data);
         out << "(" << ParamTypeToString(overrideType) << ")GetBinaryData(" << offset << ")";
     }
 }
