@@ -34,6 +34,40 @@
       "parentUuid": "f667d40a_ef206de9",
       "revId": "748147c5cebf5d7a60c3434b1a928174ad9f94c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2164c043_fd1e8ec8",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-08T19:41:28Z",
+      "side": 1,
+      "message": "Nit: I think we usually call these variables \"iter\" instead of \"ite\".",
+      "revId": "748147c5cebf5d7a60c3434b1a928174ad9f94c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee67505_07814cf8",
+        "filename": "src/libANGLE/renderer/d3d/d3d11/Renderer11.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-08T19:41:28Z",
+      "side": 1,
+      "message": "Does this if-test work as expected with the new 12_0 and 12_1 enums showing up in the list?",
+      "revId": "748147c5cebf5d7a60c3434b1a928174ad9f94c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
