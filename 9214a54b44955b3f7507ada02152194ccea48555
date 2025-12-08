@@ -16,6 +16,24 @@
       "message": "Hi, I do not have the permission to vote Commit-Queue +1, could you help me trigger the CQ Dry Run Test?",
       "revId": "9214a54b44955b3f7507ada02152194ccea48555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6777851a_3dad712d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-08T15:27:28Z",
+      "side": 1,
+      "message": "Hi, thank you for the contribution. I\u0027m afraid this is not the correct fix. The render target is a \"view\" of the image. Whether the image contents are valid or not is a property of the image itself, if we change views that doesn\u0027t make the image contents defined.\n\nBefore we get to a fix, could we please clarify the problem? We pay attention to loadOp and tracking content validity, so it\u0027s not obvious what corner case we might have missed. The best way to start is by adding an end2end test somewhere in `src/tests/gl_tests/` that reproduces the incorrect loadOp. Once we know what triggers the bug, we could help you figure out what the fix is.\n\nCheers, and thanks for the contribution!",
+      "parentUuid": "c67afef7_1b45beea",
+      "revId": "9214a54b44955b3f7507ada02152194ccea48555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
