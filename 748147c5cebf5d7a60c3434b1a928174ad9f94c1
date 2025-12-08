@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f667d40a_ef206de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-12-08T17:24:45Z",
+      "side": 1,
+      "message": "Geoff is OOO, Could you review this? @syoussefi@chromium.org",
+      "revId": "748147c5cebf5d7a60c3434b1a928174ad9f94c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
