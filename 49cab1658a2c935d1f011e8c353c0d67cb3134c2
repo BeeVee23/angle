@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458ca097_e88ec509",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 9521,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-08T22:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa239e6_ae7cd0ac",
+      "range": {
+        "startLine": 9514,
+        "startChar": 0,
+        "endLine": 9521,
+        "endChar": 5
+      },
+      "revId": "49cab1658a2c935d1f011e8c353c0d67cb3134c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2873e2_2251f85d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-12-06T23:57:36Z",
       "side": 1,
       "message": "nit: Given most of this class is state, I\u0027d say this is not very similar to move operator anymore.\n\nAlso the name doesn\u0027t make it clear if the move is from `other` to `this` or from `this` to `other`.\n\nHow about calling it something like `copyStateAndMoveStorageFrom(other)`?",
+      "range": {
+        "startLine": 3268,
+        "startChar": 29,
+        "endLine": 3269,
+        "endChar": 23
+      },
+      "revId": "49cab1658a2c935d1f011e8c353c0d67cb3134c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7acfa851_a5fdd527",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 3269,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-08T22:22:24Z",
+      "side": 1,
+      "message": "Done. Agree. I was having a bit hard time figure out how to call this function. Your suggestion looks fine to me.",
+      "parentUuid": "ec2873e2_2251f85d",
       "range": {
         "startLine": 3268,
         "startChar": 29,
