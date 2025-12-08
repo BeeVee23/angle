@@ -16,6 +16,23 @@
       "message": "functional bug in the driver was fixed but perf evaluation is in progress. not expecting -ve surprises but it is going to take a while to get back that data\n\nin the meantime we can enable the feature",
       "revId": "4967707758fed7717acfdcb1070a858b9acfb35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3572ead_c3a1d2f8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6632,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-08T14:36:25Z",
+      "side": 1,
+      "message": "Given there was a bug, this should be `|| (isSamsung \u0026\u0026 driverVersion \u003e ...)`",
+      "revId": "4967707758fed7717acfdcb1070a858b9acfb35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
