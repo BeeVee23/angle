@@ -16,6 +16,24 @@
       "message": "Geoff is OOO, Could you review this? @syoussefi@chromium.org",
       "revId": "748147c5cebf5d7a60c3434b1a928174ad9f94c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9217ac3_a5d90f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-08T17:27:57Z",
+      "side": 1,
+      "message": "Stamping, I don\u0027t know what I\u0027m looking at or what the repercussions are. Please keep an eye on Canary crash reports.",
+      "parentUuid": "f667d40a_ef206de9",
+      "revId": "748147c5cebf5d7a60c3434b1a928174ad9f94c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
