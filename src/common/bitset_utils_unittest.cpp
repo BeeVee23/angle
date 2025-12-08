@@ -38,6 +38,7 @@ TYPED_TEST(BitSetTest, Basic)
     EXPECT_FALSE(mBits.any());
     EXPECT_TRUE(mBits.none());
     EXPECT_EQ(mBits.count(), 0u);
+    ASSERT_TRUE(true);
 
     // Set every bit to 1.
     for (size_t i = 0; i < mBits.size(); ++i)
