@@ -34,6 +34,24 @@
       "parentUuid": "c67afef7_1b45beea",
       "revId": "9214a54b44955b3f7507ada02152194ccea48555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbadb88_b2ed9c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4509535
+      },
+      "writtenOn": "2025-12-09T03:22:37Z",
+      "side": 1,
+      "message": "Reason for Change:\nWhen neither glClear nor glInvalidateFramebuffer APIs are called, the loadOp of attachments should be set to vk::RenderPassLoadOp::Load.\n\nCurrent Implementation in ANGLE:\nThe loadOp of an attachment is determined in the FramebufferVk::startNewRenderPass function. This function checks whether the render target has “defined content.” If colorRenderTarget-\u003ehasDefinedContent() returns false, the loadOp is set to vk::RenderPassLoadOp::DontCare.\n\nIn ANGLE, content can be marked as defined in three ways:\n- setEntireContentDefined()\nCalled during external image initialization.\n\n- RenderPassAttachment::restoreContent()\nThis function has 2 usages:\n(a) Called when endRenderPass is executed. As noted in the comment, “If the image is being written to, mark its contents defined.” This occurs at the end of the render pass.\n(b) Called via RenderPassAttachment::onAccess during ContextVk::setupDraw, which happens after the render pass begins. However, onAccessImpl returns early if the attachment was never invalidated or is no longer invalidated, causing restoreContent() to be skipped.\n\n- setContentDefined()\nCurrently invoked when executing glTexImage2D, which eventually calls ImageHelper::onWrite to mark content as defined.\n\nProblem:\nIf a color attachment is neither cleared nor invalidated, its content defined mask remains 0 when FramebufferVk::startNewRenderPass sets up loadOp. As a result, loadOp is incorrectly set to DontCare instead of Load.",
+      "parentUuid": "6777851a_3dad712d",
+      "revId": "9214a54b44955b3f7507ada02152194ccea48555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
