@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39b87fc_3660536d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-09T04:08:41Z",
+      "side": 1,
+      "message": "CI failures were caused by this CL, I\u0027ll follow up with the author:\nhttps://chromium-review.googlesource.com/c/angle/angle/+/7219293",
+      "revId": "07aae9395584d717ba2039a1b534231b2c3b6ddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
