@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdb5223_d66512fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2025-12-09T18:38:39Z",
+      "side": 1,
+      "message": "also @syoussefi@chromium.org, this is a good segue into vendor extensions going forward. is there any special handling of them in ANGLE? like, should they be separated/organized away from KHR ones?\n\nif not, LGTM 👍",
+      "parentUuid": "6d8bb4ac_320c6c42",
+      "revId": "bf28e8548cc2baebab29e65964b3b14b1b303332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b0412c5f_9aecc258",
