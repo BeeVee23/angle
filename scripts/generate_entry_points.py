@@ -376,6 +376,7 @@ TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN = """\
         if (ANGLE_LIKELY(isCallValid))
         {{
             returnValue = context->{name_lower_no_suffix}({internal_params});
+{return_modification}
         }}
         else
         {{
@@ -1300,6 +1301,22 @@ TEMPLATE_EVENT_COMMENT = """\
     // It can interfere with the debug events being set by the caller.
     // """
 
+TEMPLATE_RETURN_MODIFICATION = """\
+#if ANGLE_CAPTURE_ENABLED
+            angle::FrameCaptureShared *frameCaptureShared = context->getShareGroup()->getFrameCaptureShared();
+            if (returnValue != nullptr && frameCaptureShared->enabled())
+            {{
+#    define MAYBE_GET_SHADOW_MEMORY_POINTER(returnVar, targetPacked, unused, length, access) \
+        Buffer *buffer = context->getState().getTargetBuffer(targetPacked);                  \
+        ASSERT(buffer);                                                                      \
+        returnVar = frameCaptureShared->maybeGetShadowMemoryPointer(buffer, length, access);
+
+                MAYBE_GET_SHADOW_MEMORY_POINTER(returnValue, {internal_params})
+
+#    undef MAYBE_GET_SHADOW_MEMORY_POINTER
+            }}
+#endif"""
+
 TEMPLATE_CAPTURE_PROTO = "angle::CallCapture Capture%s(%s);"
 
 TEMPLATE_VALIDATION_PROTO = "%s Validate%s(%s);"
@@ -1672,6 +1689,11 @@ def is_egl_entry_point_accessing_both_sync_and_non_sync_API_resources(cmd_name):
         return True
     return False
 
+
+def is_cmd_map_buffer_range(cmd_name):
+    if cmd_name == "glMapBufferRange" or cmd_name == "glMapBufferRangeEXT":
+        return True
+    return False
 
 def validation_needs_private_state_cache(name):
     return name in VALIDATION_NEEDS_PRIVATE_STATE_CACHE_LIST
@@ -2067,6 +2089,8 @@ def format_entry_point_def(api, command_node, cmd_name, proto, params, cmd_packe
     return_type = proto[:-len(cmd_name)].strip()
     initialization = "InitBackEnds(%s);\n" % INIT_DICT[cmd_name] if cmd_name in INIT_DICT else ""
     event_comment = TEMPLATE_EVENT_COMMENT if cmd_name in NO_EVENT_MARKER_EXCEPTIONS_LIST else ""
+    return_modification = TEMPLATE_RETURN_MODIFICATION.format(
+        internal_params=", ".join(internal_params)) if is_cmd_map_buffer_range(cmd_name) else ""
     name_no_suffix = strip_suffix(api, cmd_name[2:])
     name_lower_no_suffix = name_no_suffix[0:1].lower() + name_no_suffix[1:]
     entry_point_name = "angle::EntryPoint::GL" + strip_api_prefix(cmd_name)
@@ -2118,6 +2142,8 @@ def format_entry_point_def(api, command_node, cmd_name, proto, params, cmd_packe
             get_constext_lost_error_generator(cmd_name, entry_point_name),
         "event_comment":
             event_comment,
+        "return_modification":
+            return_modification,
         "labeled_object":
             get_egl_entry_point_labeled_object(ep_to_object, cmd_name, params, packed_enums),
         "context_lock":
