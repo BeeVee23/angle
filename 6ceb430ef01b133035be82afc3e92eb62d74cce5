@@ -16,6 +16,23 @@
       "message": "This is a minimal fixup to https://chromium-review.googlesource.com/c/angle/angle/+/7230446 on trogdor. Are we better off to change all `isQualcomm` to `!isMesa \u0026\u0026 isQualcomm`?",
       "revId": "6ceb430ef01b133035be82afc3e92eb62d74cce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226bfc11_e30dce30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426942
+      },
+      "writtenOn": "2025-12-09T22:00:24Z",
+      "side": 1,
+      "message": "lgtm, but I dont have +1 here unfortunately!",
+      "revId": "6ceb430ef01b133035be82afc3e92eb62d74cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
