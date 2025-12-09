@@ -33,6 +33,24 @@
       "message": "lgtm, but I dont have +1 here unfortunately!",
       "revId": "6ceb430ef01b133035be82afc3e92eb62d74cce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e78e19b_fe640756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-12-09T22:10:23Z",
+      "side": 1,
+      "message": "After 7230446, gpu detection started working on cros and `isQualcomm` became true. Most features check for `!isMesa \u0026\u0026 isQualcomm` and are not affected. There are however several features that only check for `isQualcomm` and were enabled as a result\n\n - `emulateImmutableCompressedTexture3D`\n - `passHighpToPackUnormSnormBuiltins`\n - `emulateClipDistanceState`\n - `explicitFragmentLocations`\n - `srgbBlendingBroken`\n - `bgraTexImageFormatsBroken`\n - `resetSampleCoverageOnFBOChange`\n\nShould we change all of them to `!isMesa \u0026\u0026 isQualcomm` to minimize the impact?",
+      "parentUuid": "d292f049_a0b295c3",
+      "revId": "6ceb430ef01b133035be82afc3e92eb62d74cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
