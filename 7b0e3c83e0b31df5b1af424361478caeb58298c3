@@ -33,6 +33,24 @@
       "message": "win-trace and linux-trace are added to CQ on DEPS rolls and some other folders, and this currently blocks our rollers.\nPTAL ASAP, maybe we need to revert the whole chain.",
       "revId": "7b0e3c83e0b31df5b1af424361478caeb58298c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6c6770_4745f136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-09T17:41:44Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7242745 \nPlease +2 to get roller unblocked.",
+      "parentUuid": "bafa1d08_a72601ea",
+      "revId": "7b0e3c83e0b31df5b1af424361478caeb58298c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
