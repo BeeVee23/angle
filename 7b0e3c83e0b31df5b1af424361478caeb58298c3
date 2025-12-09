@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44dea193_aa9ec243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-09T04:05:59Z",
+      "side": 1,
+      "message": "It looks like this broke win-trace and linux-trace if you can take a look.\n\nAll tests fail with:\n```\nSurfaceVk.cpp:3072 (acquireNextSwapchainImage): \t! Assert failed in acquireNextSwapchainImage (../../src/libANGLE/renderer/vulkan/SurfaceVk.cpp:3072): !mDepthStencilImage.valid() || !mDepthStencilImage.isVkImageContentDefined()\n```\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-trace\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-trace",
+      "revId": "7b0e3c83e0b31df5b1af424361478caeb58298c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
