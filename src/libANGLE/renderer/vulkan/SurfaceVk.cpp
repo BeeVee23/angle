@@ -2469,7 +2469,10 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         // EGL specification says depth/stencil buffer data is no longer valid after swap. Set their
         // content invalid right before last submission so that we dont need to store.
         mDepthStencilImage.invalidateEntireLevelContent(contextVk, gl::LevelIndex(0));
-        mDepthStencilImage.invalidateEntireLevelStencilContent(contextVk, gl::LevelIndex(0));
+        if (!mDepthStencilImage.hasEmulatedStencilChannel())
+        {
+            mDepthStencilImage.invalidateEntireLevelStencilContent(contextVk, gl::LevelIndex(0));
+        }
     }
 
     ANGLE_TRY(contextVk->flushAndSubmitCommands(shouldDrawOverlay ? nullptr : &presentSemaphore,
@@ -3068,7 +3071,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
         }
     }
     // Depth buffer should have been invalidated before the last submission of previous frame
-    // ASSERT(!mDepthStencilImage.valid() || !mDepthStencilImage.isVkImageContentDefined());
+    ASSERT(!mDepthStencilImage.valid() || !mDepthStencilImage.isVkImageContentDefined());
 
     // Note that an acquire and result processing is no longer needed.
     mAcquireOperation.state = ImageAcquireState::Ready;
