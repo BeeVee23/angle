@@ -16,6 +16,23 @@
       "message": "It looks like this broke win-trace and linux-trace if you can take a look.\n\nAll tests fail with:\n```\nSurfaceVk.cpp:3072 (acquireNextSwapchainImage): \t! Assert failed in acquireNextSwapchainImage (../../src/libANGLE/renderer/vulkan/SurfaceVk.cpp:3072): !mDepthStencilImage.valid() || !mDepthStencilImage.isVkImageContentDefined()\n```\nhttps://ci.chromium.org/ui/p/angle/builders/try/win-trace\nhttps://ci.chromium.org/ui/p/angle/builders/try/linux-trace",
       "revId": "7b0e3c83e0b31df5b1af424361478caeb58298c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bafa1d08_a72601ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-12-09T12:27:49Z",
+      "side": 1,
+      "message": "win-trace and linux-trace are added to CQ on DEPS rolls and some other folders, and this currently blocks our rollers.\nPTAL ASAP, maybe we need to revert the whole chain.",
+      "revId": "7b0e3c83e0b31df5b1af424361478caeb58298c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
