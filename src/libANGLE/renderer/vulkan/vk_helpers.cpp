@@ -8959,8 +8959,20 @@ void ImageHelper::restoreSubresourceContentImpl(gl::LevelIndex level,
 
 bool ImageHelper::isVkImageContentDefined() const
 {
-    return IsAnySubresourceContentDefined(mVkImageContentDefined) ||
-           IsAnySubresourceContentDefined(mVkImageStencilContentDefined);
+    if (isDepthOrStencil())
+    {
+        // The emulated channel will always have valid content since we stage clear for emulated
+        // channel. When we query if VkImage has defined content or not, we only care about user
+        // content. So ignore the emulated channel when checking content defined.
+        return (getIntendedFormat().depthBits > 0 &&
+                IsAnySubresourceContentDefined(mVkImageContentDefined)) ||
+               (getIntendedFormat().stencilBits > 0 &&
+                IsAnySubresourceContentDefined(mVkImageStencilContentDefined));
+    }
+    else
+    {
+        return IsAnySubresourceContentDefined(mVkImageContentDefined);
+    }
 }
 
 angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
