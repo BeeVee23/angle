@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "533bc042_afc8c4b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-09T20:09:42Z",
+      "side": 1,
+      "message": "\u003e is there any special handling of them in ANGLE?\n\nNot really. Of course, sorting, grouping etc helps readability, but we don\u0027t particularly care what the extension tag is.",
+      "parentUuid": "dcdb5223_d66512fd",
+      "revId": "bf28e8548cc2baebab29e65964b3b14b1b303332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b0412c5f_9aecc258",
