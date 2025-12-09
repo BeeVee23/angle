@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286e6d52_d61b660f",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-09T23:56:47Z",
+      "side": 1,
+      "message": "Suggestion: If-statement using `ANGLE_CAPTURE_ENABLED`? Or a `constexpr` value? (to reduce `#ifdef` statements in the code body)\n* Example for the latter:\n```\n// In `entry_points_utils.h`\n#if ANGLE_CAPTURE_ENABLED\nconstexpr bool kCaptureEnabled \u003d true;\n#else\nconstexpr bool kCaptureEnabled \u003d false;\n#endif\n...\n// Here\nif (kCaptureEnabled)\n{\n...\n}\n```",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 25
+      },
+      "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9559bb_e577d576",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-09T23:56:47Z",
+      "side": 1,
+      "message": "Suggestion: `is_cmd_map_buffer_range()`",
+      "range": {
+        "startLine": 2065,
+        "startChar": 15,
+        "endLine": 2065,
+        "endChar": 82
+      },
+      "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd46add3_fc8c5aac",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-09T23:56:47Z",
+      "side": 1,
+      "message": "Suggestion: Since this entry is only used for `maybeGetShadowMemoryPointer()`, I suggest either something more descriptive, or a separate function which uses `internal_params` which would then call `maybeGetShadowMemoryPointer()` using the necessary args.\n* More descriptive name\n  * e.g., `shadow_memory_pointer_args_after_buffer`?\n  * Or separate entries for each arg? (`shadow_memory_pointer_arg_length`, `shadow_memory_pointer_arg_access`)\n\n* Function calling `maybeGetShadowMemoryPointer()`\n  * e.g., `maybeGetShadowMemoryPointerFor{name}(buffer, {internal_params})`?",
+      "range": {
+        "startLine": 2135,
+        "startChar": 9,
+        "endLine": 2135,
+        "endChar": 35
+      },
+      "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
