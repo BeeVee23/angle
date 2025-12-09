@@ -55,6 +55,7 @@ template("angle_trace") {
       ]
       configs += [ "//build/config/compiler:no_optimize" ]
     }
+    suppressed_configs += [ "//build/config/compiler:default_symbols" ]
 
     include_dirs = [ "." ]
 
