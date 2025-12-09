@@ -52,6 +52,24 @@
       "parentUuid": "6777851a_3dad712d",
       "revId": "9214a54b44955b3f7507ada02152194ccea48555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29175fe3_4de2f4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-09T15:58:52Z",
+      "side": 1,
+      "message": "My question is, what happened to the image before the render pass started? If an image is freshly created, never initialized and then a render pass starts using it, we use LOAD_OP_DONT_CARE because the image just doesn\u0027t have any contents.\n\nLike I said, the best way to start looking at this is to reproduce the problem in an end2end test. We eventually need that to avoid regressions anyway 😊",
+      "parentUuid": "2dbadb88_b2ed9c34",
+      "revId": "9214a54b44955b3f7507ada02152194ccea48555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
