@@ -3185,6 +3185,21 @@ void *GL_APIENTRY GL_MapBufferRange(GLenum target,
         if (ANGLE_LIKELY(isCallValid))
         {
             returnValue = context->mapBufferRange(targetPacked, offset, length, access);
+#if ANGLE_CAPTURE_ENABLED
+            angle::FrameCaptureShared *frameCaptureShared =
+                context->getShareGroup()->getFrameCaptureShared();
+            if (returnValue != nullptr && frameCaptureShared->enabled())
+            {
+#    define MAYBE_GET_SHADOW_MEMORY_POINTER(returnVar, targetPacked, unused, length, access) \
+        Buffer *buffer = context->getState().getTargetBuffer(targetPacked);                  \
+        ASSERT(buffer);                                                                      \
+        returnVar = frameCaptureShared->maybeGetShadowMemoryPointer(buffer, length, access);
+
+                MAYBE_GET_SHADOW_MEMORY_POINTER(returnValue, targetPacked, offset, length, access)
+
+#    undef MAYBE_GET_SHADOW_MEMORY_POINTER
+            }
+#endif
         }
         else
         {
