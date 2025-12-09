@@ -34,6 +34,24 @@
       "parentUuid": "9ef4ed03_dd83823a",
       "revId": "1cdde4f9fa2230f3e103a7aa868158626f1206b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6d3d81_3787f452",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-09T20:18:43Z",
+      "side": 1,
+      "message": "Oh right, the problem is that when you have an interface block without an instance name, then the shader can just reference the members as if they were separate variables. You can fix that by giving it a name:\n\n```\n#version 310 es\n\nprecision mediump float;\nuniform vec3 vec3Uniform1;\nuniform vec3 vec3Uniform2;\nlayout(std140) uniform defaultUniforms {\n      vec3 vec3Uniform1;\n      vec3 vec3Uniform2;\n} A_NAME_HERE_WOULD_DO;\n```",
+      "parentUuid": "e0b24dbe_98ccd522",
+      "revId": "1cdde4f9fa2230f3e103a7aa868158626f1206b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
