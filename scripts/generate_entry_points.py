@@ -361,6 +361,52 @@ void GL_APIENTRY GL_{name}({params})
 }}
 """
 
+TEMPLATE_MAP_BUFFER_RANGE_ENTRY_POINT = """\
+{return_type} GL_APIENTRY GL_{name}({params})
+{{
+    ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    Context *context = {context_getter};
+    {event_comment}EVENT(context, GL{name}, "context = %d{comma_if_needed}{format_params}", CID(context){comma_if_needed}{pass_params});
+
+    {return_type} returnValue;
+    if ({valid_context_check})
+    {{{packed_gl_enum_conversions}
+        {context_lock}{implicit_pls_disable}
+        {validation_expression}
+        if (ANGLE_LIKELY(isCallValid))
+        {{
+            returnValue = context->{name_lower_no_suffix}({internal_params});
+#if ANGLE_CAPTURE_ENABLED
+            angle::FrameCaptureShared *frameCaptureShared = context->getShareGroup()->getFrameCaptureShared();
+            if (returnValue != nullptr && frameCaptureShared->enabled())
+            {{
+#    define maybeGetShadowMemoryPointer(returnVar, targetPacked, unused, length, access) \
+        Buffer *buffer = context->getState().getTargetBuffer(targetPacked);              \
+        ASSERT(buffer);                                                                  \
+        returnVar = frameCaptureShared->maybeGetShadowMemoryPointer(buffer, length, access);
+
+                maybeGetShadowMemoryPointer(returnValue, {internal_params})
+
+#    undef maybeGetShadowMemoryPointer
+            }}
+#endif
+        }}
+        else
+        {{
+            returnValue = GetDefaultReturnValue<angle::EntryPoint::GL{name}, {return_type}>();
+        }}
+        ANGLE_CAPTURE_GL({name}, isCallValid, {gl_capture_params}, returnValue);
+    }}
+    else
+    {{
+        {constext_lost_error_generator}
+        returnValue = GetDefaultReturnValue<angle::EntryPoint::GL{name}, {return_type}>();
+    }}
+    {epilog}
+    return returnValue;
+}}
+"""
+
 TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN = """\
 {return_type} GL_APIENTRY GL_{name}({params})
 {{
@@ -1675,6 +1721,11 @@ def is_egl_entry_point_accessing_both_sync_and_non_sync_API_resources(cmd_name):
     return False
 
 
+def is_cmd_map_buffer_range(cmd_name):
+    if cmd_name == "glMapBufferRange" or cmd_name == "glMapBufferRangeEXT":
+        return True
+    return False
+
 def validation_needs_private_state_cache(name):
     return name in VALIDATION_NEEDS_PRIVATE_STATE_CACHE_LIST
 
@@ -2021,7 +2072,10 @@ def get_def_template(api, cmd_name, return_type, has_errcode_ret):
         elif is_context_private_state_command(api, cmd_name):
             return TEMPLATE_GLES_CONTEXT_PRIVATE_ENTRY_POINT_WITH_RETURN
         else:
-            return TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN
+            if is_cmd_map_buffer_range(cmd_name):
+                return TEMPLATE_MAP_BUFFER_RANGE_ENTRY_POINT
+            else:
+                return TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN
 
 
 def format_entry_point_def(api, command_node, cmd_name, proto, params, cmd_packed_enums,
