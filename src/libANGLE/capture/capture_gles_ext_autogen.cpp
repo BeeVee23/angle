@@ -8,11 +8,15 @@
 // capture_gles_ext_autogen.cpp:
 //   Capture functions for the OpenGL ES extension entry points.
 
-#include "libANGLE/capture/capture_gles_ext_autogen.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_gles_ext_autogen.h"
+#endif
 
 #include "common/gl_enum_utils.h"
 #include "libANGLE/Context.h"
-#include "libANGLE/capture/FrameCapture.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/FrameCapture.h"
+#endif
 #include "libANGLE/validationESEXT.h"
 
 using namespace angle;

@@ -12,7 +12,9 @@
 #define LIBANGLE_CAPTURE_GLES_2_0_AUTOGEN_H_
 
 #include "common/PackedEnums.h"
-#include "libANGLE/capture/FrameCapture.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/FrameCapture.h"
+#endif
 #ifdef ANGLE_ENABLE_CL
 #    include "common/PackedCLEnums_autogen.h"
 #endif

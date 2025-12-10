@@ -8,11 +8,15 @@
 // capture_gles_3_0_autogen.cpp:
 //   Capture functions for the OpenGL ES 3.0 entry points.
 
-#include "libANGLE/capture/capture_gles_3_0_autogen.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_gles_3_0_autogen.h"
+#endif
 
 #include "common/gl_enum_utils.h"
 #include "libANGLE/Context.h"
-#include "libANGLE/capture/FrameCapture.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/FrameCapture.h"
+#endif
 #include "libANGLE/validationES3.h"
 
 using namespace angle;
