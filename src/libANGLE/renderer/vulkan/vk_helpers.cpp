@@ -8838,21 +8838,30 @@ void ImageHelper::invalidateSubresourceContentImpl(vk::ErrorContext *context,
     // simply skipped for the emulated channel on all devices.
     const bool hasEmulatedChannels = hasEmulatedImageChannels();
     bool skip                      = false;
-    switch (aspect)
+    if (layerIndex < kMaxContentDefinedLayerCount)
     {
-        case VK_IMAGE_ASPECT_DEPTH_BIT:
-            skip = hasEmulatedDepthChannel();
-            break;
-        case VK_IMAGE_ASPECT_STENCIL_BIT:
-            skip = hasEmulatedStencilChannel();
-            break;
-        case VK_IMAGE_ASPECT_COLOR_BIT:
-            skip = hasEmulatedChannels &&
-                   context->getFeatures().preferSkippingInvalidateForEmulatedFormats.enabled;
-            break;
-        default:
-            UNREACHABLE();
-            skip = true;
+        switch (aspect)
+        {
+            case VK_IMAGE_ASPECT_DEPTH_BIT:
+                skip = hasEmulatedDepthChannel();
+                break;
+            case VK_IMAGE_ASPECT_STENCIL_BIT:
+                skip = hasEmulatedStencilChannel();
+                break;
+            case VK_IMAGE_ASPECT_COLOR_BIT:
+                skip = hasEmulatedChannels &&
+                       context->getFeatures().preferSkippingInvalidateForEmulatedFormats.enabled;
+                break;
+            default:
+                UNREACHABLE();
+                skip = true;
+        }
+    }
+    else
+    {
+        ASSERT(layerLimitReachedOut != nullptr);
+        *layerLimitReachedOut = true;
+        skip                  = true;
     }
 
     if (preferToKeepContentsDefinedOut)
@@ -8861,13 +8870,6 @@ void ImageHelper::invalidateSubresourceContentImpl(vk::ErrorContext *context,
     }
     if (skip)
     {
-        return;
-    }
-
-    if (layerIndex >= kMaxContentDefinedLayerCount)
-    {
-        ASSERT(layerLimitReachedOut != nullptr);
-        *layerLimitReachedOut = true;
         return;
     }
 
