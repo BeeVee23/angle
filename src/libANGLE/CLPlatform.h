@@ -79,7 +79,9 @@ class Platform final : public _cl_platform_id, public Object
 
     const std::shared_ptr<angle::WorkerThreadPool> &getMultiThreadPool() const;
 
+#if ANGLE_CAPTURE_ENABLED
     angle::FrameCaptureShared *getFrameCaptureShared();
+#endif
 
   private:
     explicit Platform(const rx::CLPlatformImpl::CreateFunc &createFunc);
