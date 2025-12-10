@@ -10,11 +10,13 @@
 
 #include "libGLESv2/entry_points_cl_autogen.h"
 
-#include "libANGLE/capture/capture_cl_autogen.h"
-#include "libANGLE/entry_points_utils.h"
 #include "libANGLE/validationCL_autogen.h"
 #include "libGLESv2/cl_stubs_autogen.h"
 #include "libGLESv2/entry_points_cl_utils.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_cl_autogen.h"
+#endif
+#include "libANGLE/entry_points_utils.h"
 
 namespace cl
 {
