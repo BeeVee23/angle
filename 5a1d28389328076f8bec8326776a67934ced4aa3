@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0039a5d_2f15a867",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-10T19:00:13Z",
+      "side": 1,
+      "message": "Technically the surface D/S buffer could be stencil-only and emulated to include depth. So this also needs to be guarded by `!hasEmulatedDepthChannel()`\n\n---\n\nThat said, is it easier if the ImageHelper\u0027s `invalidate...Content` calls no-op automatically when there are emulated channels? Then the callers don\u0027t need to worry about that.",
+      "revId": "5a1d28389328076f8bec8326776a67934ced4aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca08d54_889bf999",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8970,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-10T19:00:13Z",
+      "side": 1,
+      "message": "```suggestion\n        return (getIntendedFormat().depthBits \u003d\u003d 0 ||\n                IsAnySubresourceContentDefined(mVkImageContentDefined)) \u0026\u0026\n               (getIntendedFormat().stencilBits \u003d\u003d 0 ||\n                IsAnySubresourceContentDefined(mVkImageStencilContentDefined));\n```",
+      "range": {
+        "startLine": 8967,
+        "startChar": 0,
+        "endLine": 8970,
+        "endChar": 79
+      },
+      "revId": "5a1d28389328076f8bec8326776a67934ced4aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
