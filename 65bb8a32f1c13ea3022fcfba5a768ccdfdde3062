@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e2f48e_3ad6bce4",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-10T23:50:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e9332aa4_a7eaac3a",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 25
+      },
+      "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d9559bb_e577d576",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I used a locally defined MACRO to fix it instead of creating a C++ function.",
       "parentUuid": "cd46add3_fc8c5aac",
+      "range": {
+        "startLine": 2135,
+        "startChar": 9,
+        "endLine": 2135,
+        "endChar": 35
+      },
+      "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1bb420_875fed61",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-10T23:50:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "61145065_523cca82",
       "range": {
         "startLine": 2135,
         "startChar": 9,
