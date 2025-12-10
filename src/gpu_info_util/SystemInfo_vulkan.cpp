@@ -395,7 +395,7 @@ class VulkanLibrary final : NonCopyable
             return VK_NULL_HANDLE;
         }
 
-        mPfnDestroyInstance = getProcWithDLSym<PFN_vkDestroyInstance>("vkDestroyInstance");
+        mPfnDestroyInstance = getProc<PFN_vkDestroyInstance>("vkDestroyInstance");
         if (!mPfnDestroyInstance)
         {
             return VK_NULL_HANDLE;
