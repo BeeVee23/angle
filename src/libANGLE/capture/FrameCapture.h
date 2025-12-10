@@ -1145,6 +1145,7 @@ class FrameCaptureShared final : angle::NonCopyable
     std::unordered_map<EntryPoint, size_t> mInvalidCallCountsInactive;
 };
 
+#if ANGLE_CAPTURE_ENABLED
 template <typename CaptureFuncT, typename... ArgsT>
 void CaptureGLCallToFrameCapture(CaptureFuncT captureFunc,
                                  bool isCallValid,
@@ -1171,6 +1172,7 @@ void CaptureGLCallToFrameCapture(CaptureFuncT captureFunc,
     CallCapture call = captureFunc(context->getState(), isCallValid, captureParams...);
     frameCaptureShared->captureCall(context, std::move(call), isCallValid);
 }
+#endif
 
 template <typename FirstT, typename... OthersT>
 egl::Display *GetEGLDisplayArg(FirstT display, OthersT... others)
@@ -1182,6 +1184,7 @@ egl::Display *GetEGLDisplayArg(FirstT display, OthersT... others)
     return nullptr;
 }
 
+#if ANGLE_CAPTURE_ENABLED
 template <typename CaptureFuncT, typename... ArgsT>
 void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
                                   bool isCallValid,
@@ -1224,6 +1227,7 @@ void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
     angle::CallCapture call = captureFunc(thread, isCallValid, captureParams...);
     frameCaptureShared->captureCall(context, std::move(call), true);
 }
+#endif
 
 #ifdef ANGLE_ENABLE_CL
 template <typename CaptureFuncT, typename... ArgsT>
