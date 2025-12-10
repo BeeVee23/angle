@@ -873,7 +873,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     const angle::FrontendFeatures &getFrontendFeatures() const;
 
+#if ANGLE_CAPTURE_ENABLED
     angle::FrameCapture *getFrameCapture() const { return mFrameCapture.get(); }
+#endif
 
     const VertexArrayMap &getVertexArraysForCapture() const
     {
@@ -1139,8 +1141,10 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     mutable Optional<angle::ScratchBuffer> mScratchBuffer;
     mutable Optional<angle::ScratchBuffer> mZeroFilledBuffer;
 
+#if ANGLE_CAPTURE_ENABLED
     // Note: we use a raw pointer here so we can exclude frame capture sources from the build.
     std::unique_ptr<angle::FrameCapture> mFrameCapture;
+#endif
 
     // Cache representation of the serialized context string.
     mutable std::string mCachedSerializedStateString;

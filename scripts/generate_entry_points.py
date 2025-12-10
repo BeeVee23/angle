@@ -1145,7 +1145,9 @@ TEMPLATE_SOURCES_INCLUDES = """\
 #include "libANGLE/Context.inl.h"
 #include "libANGLE/context_private_call_autogen.h"
 #include "libANGLE/context_private_call.inl.h"
-#include "libANGLE/capture/capture_{header_version}_autogen.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_{header_version}_autogen.h"
+#endif
 #include "libANGLE/validation{validation_header_version}.h"
 #include "libANGLE/entry_points_utils.h"
 #include "libGLESv2/global_state.h"
@@ -1163,11 +1165,13 @@ GLES_EXT_HEADER_INCLUDES = TEMPLATE_HEADER_INCLUDES.format(
 
 GLES_EXT_SOURCE_INCLUDES = TEMPLATE_SOURCES_INCLUDES.format(
     header_version="gles_ext", validation_header_version="ESEXT") + """
-#include "libANGLE/capture/capture_gles_1_0_autogen.h"
-#include "libANGLE/capture/capture_gles_2_0_autogen.h"
-#include "libANGLE/capture/capture_gles_3_0_autogen.h"
-#include "libANGLE/capture/capture_gles_3_1_autogen.h"
-#include "libANGLE/capture/capture_gles_3_2_autogen.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_gles_1_0_autogen.h"
+#    include "libANGLE/capture/capture_gles_2_0_autogen.h"
+#    include "libANGLE/capture/capture_gles_3_0_autogen.h"
+#    include "libANGLE/capture/capture_gles_3_1_autogen.h"
+#    include "libANGLE/capture/capture_gles_3_2_autogen.h"
+#endif
 #include "libANGLE/validationES1.h"
 #include "libANGLE/validationES2.h"
 #include "libANGLE/validationES3.h"
@@ -1186,7 +1190,9 @@ EGL_SOURCE_INCLUDES = """\
 #include "libGLESv2/entry_points_egl_autogen.h"
 #include "libGLESv2/entry_points_egl_ext_autogen.h"
 
-#include "libANGLE/capture/capture_egl_autogen.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_egl_autogen.h"
+#endif
 #include "libANGLE/entry_points_utils.h"
 #include "libANGLE/validationEGL_autogen.h"
 #include "libGLESv2/egl_context_lock_impl.h"
@@ -1206,7 +1212,9 @@ EGL_EXT_HEADER_INCLUDES = """\
 EGL_EXT_SOURCE_INCLUDES = """\
 #include "libGLESv2/entry_points_egl_ext_autogen.h"
 
-#include "libANGLE/capture/capture_egl_autogen.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_egl_autogen.h"
+#endif
 #include "libANGLE/entry_points_utils.h"
 #include "libANGLE/validationEGL_autogen.h"
 #include "libGLESv2/egl_context_lock_impl.h"
@@ -1292,8 +1300,10 @@ LIBCL_SOURCE_INCLUDES = """\
 #include "libANGLE/validationCL_autogen.h"
 #include "libGLESv2/cl_stubs_autogen.h"
 #include "libGLESv2/entry_points_cl_utils.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/capture_cl_autogen.h"
+#endif
 #include "libANGLE/entry_points_utils.h"
-#include "libANGLE/capture/capture_cl_autogen.h"
 """
 
 TEMPLATE_EVENT_COMMENT = """\

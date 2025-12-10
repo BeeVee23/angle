@@ -2230,6 +2230,7 @@ angle::Result Program::serialize(const Context *context)
                            "on this driver.");
     }
 
+#if ANGLE_CAPTURE_ENABLED
     if (context->getShareGroup()->getFrameCaptureShared()->enabled())
     {
         // Serialize the source for each stage for re-use during capture
@@ -2252,6 +2253,7 @@ angle::Result Program::serialize(const Context *context)
             }
         }
     }
+#endif
 
     mProgram->save(context, &stream);
     ASSERT(mState.mExecutable->mPostLinkSubTasks.empty());
@@ -2340,6 +2342,7 @@ bool Program::deserialize(const Context *context, BinaryInputStream &stream)
         mState.mExecutable->mTransformFeedbackVaryingNames = mState.mTransformFeedbackVaryingNames;
     }
 
+#if ANGLE_CAPTURE_ENABLED
     if (context->getShareGroup()->getFrameCaptureShared()->enabled())
     {
         // Extract the source for each stage from the program binary
@@ -2355,6 +2358,7 @@ bool Program::deserialize(const Context *context, BinaryInputStream &stream)
         context->getShareGroup()->getFrameCaptureShared()->setProgramSources(id(),
                                                                              std::move(sources));
     }
+#endif
 
     return true;
 }

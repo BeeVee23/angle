@@ -11,7 +11,9 @@
 #endif
 
 #include "libANGLE/Context.h"
-#include "libANGLE/capture/FrameCapture.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/FrameCapture.h"
+#endif
 
 #include "libANGLE/CLPlatform.h"
 
@@ -320,6 +322,7 @@ DevicePtrs Platform::createDevices(rx::CLDeviceImpl::CreateDatas &&createDatas)
     return devices;
 }
 
+#if ANGLE_CAPTURE_ENABLED
 angle::FrameCaptureShared *Platform::getFrameCaptureShared()
 {
     if (mFrameCaptureShared == nullptr)
@@ -328,6 +331,7 @@ angle::FrameCaptureShared *Platform::getFrameCaptureShared()
     }
     return mFrameCaptureShared;
 }
+#endif
 
 angle::FrameCaptureShared *Platform::mFrameCaptureShared = nullptr;
 constexpr char Platform::kVendor[];
