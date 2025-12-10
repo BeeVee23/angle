@@ -52,8 +52,11 @@ void ShareGroupState::removeSharedContext(gl::Context *context)
 // ShareGroup
 ShareGroup::ShareGroup(rx::EGLImplFactory *factory)
     : mRefCount(1),
-      mImplementation(factory->createShareGroup(mState)),
+      mImplementation(factory->createShareGroup(mState))
+#if ANGLE_CAPTURE_ENABLED
+      ,
       mFrameCaptureShared(new angle::FrameCaptureShared)
+#endif
 {}
 
 ShareGroup::~ShareGroup()
