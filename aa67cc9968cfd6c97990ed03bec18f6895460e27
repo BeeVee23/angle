@@ -16,6 +16,24 @@
       "message": "Thank you. Can we add a test in a follow-up change? A test that \"using glTexStorage2D with paletted formats should fail\".",
       "revId": "aa67cc9968cfd6c97990ed03bec18f6895460e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c47eec_c6a91110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3675899
+      },
+      "writtenOn": "2025-12-10T08:28:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f0cf0ecb_30fdb5a2",
+      "revId": "aa67cc9968cfd6c97990ed03bec18f6895460e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
