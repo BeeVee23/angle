@@ -68,6 +68,29 @@
       },
       "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd535b25_9e0e0c41",
+        "filename": "src/libGLESv2/entry_points_gles_3_0_autogen.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3191,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-10T21:06:05Z",
+      "side": 1,
+      "message": "returnValue \u0026\u0026",
+      "range": {
+        "startLine": 3191,
+        "startChar": 0,
+        "endLine": 3191,
+        "endChar": 46
+      },
+      "revId": "65bb8a32f1c13ea3022fcfba5a768ccdfdde3062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
