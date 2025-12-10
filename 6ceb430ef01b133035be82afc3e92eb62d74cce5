@@ -103,6 +103,23 @@
       "message": "I wonder if my review is enough?",
       "revId": "6ceb430ef01b133035be82afc3e92eb62d74cce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3d0bb5_59db119d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-12-10T15:10:35Z",
+      "side": 1,
+      "message": "Ah, no, it only satisfies Review-Enforcement but not Code-Review.",
+      "revId": "6ceb430ef01b133035be82afc3e92eb62d74cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
