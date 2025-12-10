@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c12ec2_5487d1d7",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-10T02:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786792d9_c2616262",
+      "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f50c39a_793b2dc3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762a9358_c204ed90",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8966,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-10T02:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f50c39a_793b2dc3",
+      "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aea396b_9bb0a097",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-12-10T01:17:37Z",
       "side": 1,
       "message": "Now the code reads to me that \"when there is emulated channel, and it is depth / stencil image, `isVkImageContentDefined()` will always return false\". Is it not possible that when depth stencil image has emulated channels, there is valid user content?",
+      "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9882b333_e1dad84a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8967,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-10T02:15:08Z",
+      "side": 1,
+      "message": "Switched to `getIntendedFormat().depthBits \u003e 0`  and `getIntendedFormat().stencilBits \u003e 0`. This should make it easy to read.",
+      "parentUuid": "5aea396b_9bb0a097",
       "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
