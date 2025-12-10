@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb10729_979cabdf",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-10T22:10:01Z",
+      "side": 1,
+      "message": "Made the check inside invalidate...Content.",
+      "parentUuid": "a0039a5d_2f15a867",
+      "revId": "5a1d28389328076f8bec8326776a67934ced4aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca08d54_889bf999",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-12-10T19:00:13Z",
       "side": 1,
       "message": "```suggestion\n        return (getIntendedFormat().depthBits \u003d\u003d 0 ||\n                IsAnySubresourceContentDefined(mVkImageContentDefined)) \u0026\u0026\n               (getIntendedFormat().stencilBits \u003d\u003d 0 ||\n                IsAnySubresourceContentDefined(mVkImageStencilContentDefined));\n```",
+      "range": {
+        "startLine": 8967,
+        "startChar": 0,
+        "endLine": 8970,
+        "endChar": 79
+      },
+      "revId": "5a1d28389328076f8bec8326776a67934ced4aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043a443e_ef415ee1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 8970,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-10T22:10:01Z",
+      "side": 1,
+      "message": "That will make the \"emulated channel\" show up has valid data, which is causing the assertion gets hit. My fix is inteneded to have emulated channel show up as invalid data. This will also help preventing tile memory from fallback to regular memory just because of the existence of emulate channel.",
+      "parentUuid": "cca08d54_889bf999",
       "range": {
         "startLine": 8967,
         "startChar": 0,
