@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "468feef5_0be5299f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-10T23:34:57Z",
+      "side": 1,
+      "message": "I agree that the complexity looks similar. For now, I have reverted the change back to a design similar to PS4 (without the additional variable in `CommandsState`). One factor was also that there are also one-off submissions (`queueSubmitOneOff()`) that do not use `CommandsState`.\n\nRegarding `QueueSubmitReason` and `RenderPassClosureReason`: Currently 14 enums (out of 29) from `QueueSubmitReason` are similar to the ones in `RenderPassClosureReasons` (which has 65 enums). It would be better to try to make the enums in `QueueSubmitReason` more unique. Although we could also unify them (e.g., `CommandStatusUpdate`?) and have special messages for the ones that perform submission.",
+      "parentUuid": "273c880f_a797dd0d",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff276ed2_6166a428",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 4
@@ -102,6 +120,42 @@
       "writtenOn": "2025-12-08T20:05:54Z",
       "side": 1,
       "message": "This should go right before submission, otherwise the marker is far from the actual submission.\n\nThe best way to ensure this is to pass the reason to `submitCommands` and set it _right_ before `mRenderer-\u003esubmitCommands`. That way it would end up for example after the foreign image transitions, i.e. it\u0027d really be the last command that is recorded before submission.\n\nIf you manage to do that, I think you can remove `onQueueSubmit` etc, and especially avoid recording the marker in the outside-RP commands and flush it. Instead, you can have `submitCommands` directly record the marker in the _primary_ command buffer and be done with it.",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30952f59_f9b7c43a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-10T23:34:57Z",
+      "side": 1,
+      "message": "Makes sense. Thanks!\nUpdated.",
+      "parentUuid": "ccb6a727_235b9e40",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41185c56_e12a7c39",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-10T23:34:57Z",
+      "side": 1,
+      "message": "Updated. Currently the conditions where the outside RP commands alone are submitted are buffer-to-image update size and staged texture updates.",
+      "parentUuid": "ff276ed2_6166a428",
       "revId": "0979243888568816288fa09eb62059aa598cf010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
