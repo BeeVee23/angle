@@ -48,6 +48,7 @@ ANGLE_CHROMIUM_DEPS = [
     'third_party/android_build_tools/manifest_merger/cipd',
     'third_party/android_build_tools/nullaway/cipd',
     'third_party/android_deps',
+    'third_party/android_deps/autorolled/cipd',
     'third_party/android_platform',
     'third_party/android_sdk',
     'third_party/android_sdk/public',
