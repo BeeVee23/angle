@@ -1308,8 +1308,11 @@ template("libANGLE_template") {
     public_deps = invoker.public_deps + [ ":libANGLE_no_vulkan" ]
     public_configs = [ ":angle_frame_capture_disabled" ]
 
-    # gl_enum_utils defaults included in with_capture build
-    deps = [ ":angle_frame_capture_mock" ]
+    deps = []
+    if (angle_has_frame_capture) {
+      # gl_enum_utils defaults included in with_capture build
+      deps += [ ":angle_frame_capture_mock" ]
+    }
     if (angle_enable_trace || is_debug) {
       deps += [ ":angle_gl_enum_utils" ]
     }
