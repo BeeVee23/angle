@@ -51,8 +51,10 @@
 #include "libANGLE/Texture.h"
 #include "libANGLE/TransformFeedback.h"
 #include "libANGLE/VertexArray.h"
-#include "libANGLE/capture/FrameCapture.h"
-#include "libANGLE/capture/serialize.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/FrameCapture.h"
+#    include "libANGLE/capture/serialize.h"
+#endif
 #include "libANGLE/context_private_call.inl.h"
 #include "libANGLE/context_private_call_autogen.h"
 #include "libANGLE/formatutils.h"
@@ -720,7 +722,9 @@ Context::Context(egl::Display *display,
       mReadFramebufferObserverBinding(this, kReadFramebufferSubjectIndex),
       mProgramObserverBinding(this, kProgramSubjectIndex),
       mProgramPipelineObserverBinding(this, kProgramPipelineSubjectIndex),
+#if ANGLE_CAPTURE_ENABLED
       mFrameCapture(new angle::FrameCapture),
+#endif
       mRefCount(0),
       mOverlay(mImplementation.get()),
       mIsDestroyed(false)
@@ -946,8 +950,10 @@ egl::Error Context::onDestroy(const egl::Display *display)
 
     ANGLE_TRY(unMakeCurrent(display));
 
+#if ANGLE_CAPTURE_ENABLED
     // Dump frame capture if enabled.
     getShareGroup()->getFrameCaptureShared()->onDestroyContext(this);
+#endif
 
     // Remove context from the capture share group
     getShareGroup()->removeSharedContext(this);
@@ -1058,8 +1064,12 @@ egl::Error Context::makeCurrent(egl::Display *display,
     EGLint width  = 0;
     EGLint height = 0;
 
+#if ANGLE_CAPTURE_ENABLED
     angle::FrameCaptureShared *frameCaptureShared = getShareGroup()->getFrameCaptureShared();
     if ((frameCaptureShared->enabled() || !mHasBeenCurrent) && drawSurface != nullptr)
+#else
+    if (!mHasBeenCurrent && drawSurface != nullptr)
+#endif
     {
         ANGLE_TRY(drawSurface->getUserSize(display, &width, &height));
     }
@@ -1082,7 +1092,9 @@ egl::Error Context::makeCurrent(egl::Display *display,
 
     ANGLE_TRY(unsetDefaultFramebuffer());
 
+#if ANGLE_CAPTURE_ENABLED
     frameCaptureShared->onMakeCurrent(this, drawSurface, width, height);
+#endif
 
     // TODO(jmadill): Rework this when we support ContextImpl
     mState.setAllDirtyBits();
@@ -3663,6 +3675,7 @@ const GLubyte *Context::getString(GLenum name) const
             return reinterpret_cast<const GLubyte *>(mRequestableExtensionString);
 
         case GL_SERIALIZED_CONTEXT_STRING_ANGLE:
+#if ANGLE_CAPTURE_ENABLED
             if (angle::SerializeContextToString(this, &mCachedSerializedStateString) ==
                 angle::Result::Continue)
             {
@@ -3672,6 +3685,9 @@ const GLubyte *Context::getString(GLenum name) const
             {
                 return nullptr;
             }
+#else
+            return reinterpret_cast<const GLubyte *>(mCachedSerializedStateString.c_str());
+#endif
 
         default:
             UNREACHABLE();
@@ -4401,14 +4417,20 @@ void Context::initCaps()
 
     // If we're capturing application calls for replay, apply some feature limits to increase
     // portability of the trace.
+#if ANGLE_CAPTURE_ENABLED
     if (getShareGroup()->getFrameCaptureShared()->enabled() ||
         getFrontendFeatures().enableCaptureLimits.enabled)
+#else
+    if (getFrontendFeatures().enableCaptureLimits.enabled)
+#endif
     {
+#if ANGLE_CAPTURE_ENABLED
         INFO() << "Limit some features because "
                << (getShareGroup()->getFrameCaptureShared()->enabled()
                        ? "FrameCapture is enabled"
                        : "FrameCapture limits were forced")
                << std::endl;
+#endif
 
         if (!getFrontendFeatures().enableProgramBinaryForCapture.enabled)
         {
@@ -4530,8 +4552,10 @@ void Context::initCaps()
         INFO() << "Limiting GL_MAX_SAMPLES to " << maxSamples;
         ANGLE_LIMIT_CAP(caps->maxSamples, maxSamples);
 
+#if ANGLE_CAPTURE_ENABLED
         // Test if we require shadow memory for coherent buffer tracking
         getShareGroup()->getFrameCaptureShared()->determineMemoryProtectionSupport(this);
+#endif
     }
 
     // Disable support for OES_get_program_binary
@@ -9270,9 +9294,14 @@ std::shared_ptr<angle::WaitableEvent> Context::postCompileLinkTask(
     // If the job is thread-safe, but it's still not going to be threaded, then it's performed as an
     // unlocked tail call to allow other threads to proceed.  This is only possible if the results
     // of the call are not immediately needed in the same entry point call.
+#if ANGLE_CAPTURE_ENABLED
     if (isThreadSafe && !workerPool->isAsync() &&
         resultExpectancy == angle::JobResultExpectancy::Future &&
         !getShareGroup()->getFrameCaptureShared()->enabled())
+#else
+    if (isThreadSafe && !workerPool->isAsync() &&
+        resultExpectancy == angle::JobResultExpectancy::Future)
+#endif
     {
         std::shared_ptr<angle::AsyncWaitableEvent> event =
             std::make_shared<angle::AsyncWaitableEvent>();
@@ -9542,8 +9571,10 @@ egl::Error Context::unsetDefaultFramebuffer()
 
 void Context::onPreSwap()
 {
+#if ANGLE_CAPTURE_ENABLED
     // Dump frame capture if enabled.
     getShareGroup()->getFrameCaptureShared()->onEndFrame(this);
+#endif
 }
 
 void Context::getTexImage(TextureTarget target,

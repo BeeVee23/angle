@@ -1156,6 +1156,7 @@ void CaptureGLCallToFrameCapture(CaptureFuncT captureFunc,
         // Return immediately to reduce overhead of compile-time flag
         return;
     }
+#if ANGLE_CAPTURE_ENABLED
     FrameCaptureShared *frameCaptureShared = context->getShareGroup()->getFrameCaptureShared();
 
     // EGL calls are protected by the global context mutex but only a subset of GL calls
@@ -1170,6 +1171,7 @@ void CaptureGLCallToFrameCapture(CaptureFuncT captureFunc,
 
     CallCapture call = captureFunc(context->getState(), isCallValid, captureParams...);
     frameCaptureShared->captureCall(context, std::move(call), isCallValid);
+#endif
 }
 
 template <typename FirstT, typename... OthersT>
@@ -1214,6 +1216,7 @@ void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
     }
     std::lock_guard<egl::ContextMutex> lock(context->getContextMutex());
 
+#if ANGLE_CAPTURE_ENABLED
     angle::FrameCaptureShared *frameCaptureShared =
         context->getShareGroup()->getFrameCaptureShared();
     if (!frameCaptureShared->isCapturing())
@@ -1223,6 +1226,7 @@ void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
 
     angle::CallCapture call = captureFunc(thread, isCallValid, captureParams...);
     frameCaptureShared->captureCall(context, std::move(call), true);
+#endif
 }
 
 #ifdef ANGLE_ENABLE_CL
