@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786792d9_c2616262",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-10T01:17:37Z",
+      "side": 1,
+      "message": "Can we add a comment here describing what the behavior is when there is emulated channels?",
+      "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f50c39a_793b2dc3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8966,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-10T01:17:37Z",
+      "side": 1,
+      "message": "nit: is it a typo? Do you mean `So ignore the emulated channel when checking content defined`",
+      "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aea396b_9bb0a097",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8967,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-10T01:17:37Z",
+      "side": 1,
+      "message": "Now the code reads to me that \"when there is emulated channel, and it is depth / stencil image, `isVkImageContentDefined()` will always return false\". Is it not possible that when depth stencil image has emulated channels, there is valid user content?",
+      "revId": "d93dbfb317ecc96e744f9cc3fab7de9ed1aa7128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
