@@ -24,11 +24,13 @@ void CaptureGetPlatformIDs_platforms(bool isCallValid,
                                      cl_uint *num_platforms,
                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (platforms)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLPlatformIndices(platforms,
                                                                                   num_entries);
     }
+#endif
 }
 void CaptureGetPlatformIDs_num_platforms(bool isCallValid,
                                          cl_uint num_entries,
@@ -75,6 +77,7 @@ void CaptureGetDeviceIDs_devices(bool isCallValid,
                                  cl_uint *num_devices,
                                  angle::ParamCapture *paramCapture)
 {
+#if 0
     if (devices)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLDeviceIndices(devices,
@@ -82,6 +85,7 @@ void CaptureGetDeviceIDs_devices(bool isCallValid,
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             devices, num_entries, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureGetDeviceIDs_num_devices(bool isCallValid,
                                      cl_platform_id platform,
@@ -156,8 +160,10 @@ void CaptureCreateContext_devices(bool isCallValid,
                                   cl_int *errcode_ret,
                                   angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         devices, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureCreateContext_pfn_notify(bool isCallValid,
                                      const cl_context_properties *properties,
@@ -515,8 +521,10 @@ void CaptureCreateProgramWithBinary_device_list(bool isCallValid,
                                                 cl_int *errcode_ret,
                                                 angle::ParamCapture *paramCapture)
 {
+#if 0
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         device_list, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureCreateProgramWithBinary_lengths(bool isCallValid,
                                             cl_context context,
@@ -594,12 +602,14 @@ void CaptureBuildProgram_device_list(bool isCallValid,
                                      void *user_data,
                                      angle::ParamCapture *paramCapture)
 {
+#if 0
     if (device_list)
     {
 
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             device_list, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 
 void CaptureBuildProgram_options(bool isCallValid,
@@ -721,6 +731,7 @@ void CaptureCreateKernelsInProgram_kernels(bool isCallValid,
                                            cl_uint *num_kernels_ret,
                                            angle::ParamCapture *paramCapture)
 {
+#if 0
     if (kernels)
     {
         cl_uint maxKernels =
@@ -732,6 +743,7 @@ void CaptureCreateKernelsInProgram_kernels(bool isCallValid,
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             kernels, maxKernels, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureCreateKernelsInProgram_num_kernels_ret(bool isCallValid,
                                                    cl_program program,
@@ -752,6 +764,7 @@ void CaptureSetKernelArg_arg_value(bool isCallValid,
                                    const void *arg_value,
                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (arg_size == sizeof(cl_mem) && cl::Platform::GetDefault()->getFrameCaptureShared()->getIndex(
                                           static_cast<const cl_mem *>(arg_value)) != SIZE_MAX)
     {
@@ -776,6 +789,7 @@ void CaptureSetKernelArg_arg_value(bool isCallValid,
     {
         CaptureMemory(arg_value, arg_size, paramCapture);
     }
+#endif
 }
 void CaptureGetKernelInfo_param_value(bool isCallValid,
                                       cl_kernel kernel,
@@ -836,11 +850,13 @@ void CaptureWaitForEvents_event_list(bool isCallValid,
                                      const cl_event *event_list,
                                      angle::ParamCapture *paramCapture)
 {
+#if 0
     if (event_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_list, num_events, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureGetEventInfo_param_value(bool isCallValid,
                                      cl_event event,
@@ -920,12 +936,14 @@ void CaptureEnqueueReadBuffer_event_wait_list(bool isCallValid,
                                               cl_event *event,
                                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueReadBuffer_event(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -939,11 +957,13 @@ void CaptureEnqueueReadBuffer_event(bool isCallValid,
                                     cl_event *event,
                                     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueWriteBuffer_ptr(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -974,12 +994,14 @@ void CaptureEnqueueWriteBuffer_event_wait_list(bool isCallValid,
                                                cl_event *event,
                                                angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueWriteBuffer_event(bool isCallValid,
                                      cl_command_queue command_queue,
@@ -993,11 +1015,13 @@ void CaptureEnqueueWriteBuffer_event(bool isCallValid,
                                      cl_event *event,
                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueCopyBuffer_event_wait_list(bool isCallValid,
                                               cl_command_queue command_queue,
@@ -1011,12 +1035,14 @@ void CaptureEnqueueCopyBuffer_event_wait_list(bool isCallValid,
                                               cl_event *event,
                                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueCopyBuffer_event(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -1030,11 +1056,13 @@ void CaptureEnqueueCopyBuffer_event(bool isCallValid,
                                     cl_event *event,
                                     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueReadImage_origin(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -1118,12 +1146,14 @@ void CaptureEnqueueReadImage_event_wait_list(bool isCallValid,
                                              cl_event *event,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueReadImage_event(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -1139,11 +1169,13 @@ void CaptureEnqueueReadImage_event(bool isCallValid,
                                    cl_event *event,
                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueWriteImage_origin(bool isCallValid,
                                      cl_command_queue command_queue,
@@ -1229,12 +1261,14 @@ void CaptureEnqueueWriteImage_event_wait_list(bool isCallValid,
                                               cl_event *event,
                                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueWriteImage_event(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -1250,11 +1284,13 @@ void CaptureEnqueueWriteImage_event(bool isCallValid,
                                     cl_event *event,
                                     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueCopyImage_src_origin(bool isCallValid,
                                         cl_command_queue command_queue,
@@ -1319,12 +1355,14 @@ void CaptureEnqueueCopyImage_event_wait_list(bool isCallValid,
                                              cl_event *event,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueCopyImage_event(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -1338,11 +1376,13 @@ void CaptureEnqueueCopyImage_event(bool isCallValid,
                                    cl_event *event,
                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueCopyImageToBuffer_src_origin(bool isCallValid,
                                                 cl_command_queue command_queue,
@@ -1390,12 +1430,14 @@ void CaptureEnqueueCopyImageToBuffer_event_wait_list(bool isCallValid,
                                                      cl_event *event,
                                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueCopyImageToBuffer_event(bool isCallValid,
                                            cl_command_queue command_queue,
@@ -1409,11 +1451,13 @@ void CaptureEnqueueCopyImageToBuffer_event(bool isCallValid,
                                            cl_event *event,
                                            angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueCopyBufferToImage_dst_origin(bool isCallValid,
                                                 cl_command_queue command_queue,
@@ -1461,12 +1505,14 @@ void CaptureEnqueueCopyBufferToImage_event_wait_list(bool isCallValid,
                                                      cl_event *event,
                                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueCopyBufferToImage_event(bool isCallValid,
                                            cl_command_queue command_queue,
@@ -1480,11 +1526,13 @@ void CaptureEnqueueCopyBufferToImage_event(bool isCallValid,
                                            cl_event *event,
                                            angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueMapBuffer_event_wait_list(bool isCallValid,
                                              cl_command_queue command_queue,
@@ -1499,12 +1547,14 @@ void CaptureEnqueueMapBuffer_event_wait_list(bool isCallValid,
                                              cl_int *errcode_ret,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueMapBuffer_event(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -1519,11 +1569,13 @@ void CaptureEnqueueMapBuffer_event(bool isCallValid,
                                    cl_int *errcode_ret,
                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueMapBuffer_errcode_ret(bool isCallValid,
                                          cl_command_queue command_queue,
@@ -1538,10 +1590,12 @@ void CaptureEnqueueMapBuffer_errcode_ret(bool isCallValid,
                                          cl_int *errcode_ret,
                                          angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (errcode_ret)
     {
         paramCapture->readBufferSizeBytes = sizeof(cl_int);
     }
+#endif
 }
 void CaptureEnqueueMapImage_origin(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -1638,12 +1692,14 @@ void CaptureEnqueueMapImage_event_wait_list(bool isCallValid,
                                             cl_int *errcode_ret,
                                             angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueMapImage_event(bool isCallValid,
                                   cl_command_queue command_queue,
@@ -1660,11 +1716,13 @@ void CaptureEnqueueMapImage_event(bool isCallValid,
                                   cl_int *errcode_ret,
                                   angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueMapImage_errcode_ret(bool isCallValid,
                                         cl_command_queue command_queue,
@@ -1706,12 +1764,14 @@ void CaptureEnqueueUnmapMemObject_event_wait_list(bool isCallValid,
                                                   cl_event *event,
                                                   angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueUnmapMemObject_event(bool isCallValid,
                                         cl_command_queue command_queue,
@@ -1722,11 +1782,13 @@ void CaptureEnqueueUnmapMemObject_event(bool isCallValid,
                                         cl_event *event,
                                         angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueNDRangeKernel_global_work_offset(bool isCallValid,
                                                     cl_command_queue command_queue,
@@ -1791,12 +1853,14 @@ void CaptureEnqueueNDRangeKernel_event_wait_list(bool isCallValid,
                                                  cl_event *event,
                                                  angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueNDRangeKernel_event(bool isCallValid,
                                        cl_command_queue command_queue,
@@ -1810,11 +1874,13 @@ void CaptureEnqueueNDRangeKernel_event(bool isCallValid,
                                        cl_event *event,
                                        angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueNativeKernel_user_func(bool isCallValid,
                                           cl_command_queue command_queue,
@@ -1866,8 +1932,10 @@ void CaptureEnqueueNativeKernel_mem_list(bool isCallValid,
                                          cl_event *event,
                                          angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         mem_list, num_mem_objects, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureEnqueueNativeKernel_args_mem_loc(bool isCallValid,
                                              cl_command_queue command_queue,
@@ -1882,8 +1950,10 @@ void CaptureEnqueueNativeKernel_args_mem_loc(bool isCallValid,
                                              cl_event *event,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setOffsetsVector(
         args, args_mem_loc, num_mem_objects, paramCapture);
+#endif
 }
 void CaptureEnqueueNativeKernel_event_wait_list(bool isCallValid,
                                                 cl_command_queue command_queue,
@@ -1898,12 +1968,14 @@ void CaptureEnqueueNativeKernel_event_wait_list(bool isCallValid,
                                                 cl_event *event,
                                                 angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueNativeKernel_event(bool isCallValid,
                                       cl_command_queue command_queue,
@@ -1918,11 +1990,13 @@ void CaptureEnqueueNativeKernel_event(bool isCallValid,
                                       cl_event *event,
                                       angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureSetCommandQueueProperty_old_properties(bool isCallValid,
                                                    cl_command_queue command_queue,
@@ -2142,11 +2216,13 @@ void CaptureEnqueueMarker_event(bool isCallValid,
                                 cl_event *event,
                                 angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueWaitForEvents_event_list(bool isCallValid,
                                             cl_command_queue command_queue,
@@ -2154,11 +2230,13 @@ void CaptureEnqueueWaitForEvents_event_list(bool isCallValid,
                                             const cl_event *event_list,
                                             angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_list, num_events, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureGetExtensionFunctionAddress_func_name(bool isCallValid,
                                                   const char *func_name,
@@ -2202,12 +2280,14 @@ void CaptureEnqueueTask_event_wait_list(bool isCallValid,
                                         cl_event *event,
                                         angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueTask_event(bool isCallValid,
                               cl_command_queue command_queue,
@@ -2217,11 +2297,13 @@ void CaptureEnqueueTask_event(bool isCallValid,
                               cl_event *event,
                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureCreateSubBuffer_buffer_create_info(bool isCallValid,
                                                cl_mem buffer,
@@ -2421,12 +2503,14 @@ void CaptureEnqueueReadBufferRect_event_wait_list(bool isCallValid,
                                                   cl_event *event,
                                                   angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueReadBufferRect_event(bool isCallValid,
                                         cl_command_queue command_queue,
@@ -2445,11 +2529,13 @@ void CaptureEnqueueReadBufferRect_event(bool isCallValid,
                                         cl_event *event,
                                         angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueWriteBufferRect_buffer_origin(bool isCallValid,
                                                  cl_command_queue command_queue,
@@ -2571,12 +2657,14 @@ void CaptureEnqueueWriteBufferRect_event_wait_list(bool isCallValid,
                                                    cl_event *event,
                                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueWriteBufferRect_event(bool isCallValid,
                                          cl_command_queue command_queue,
@@ -2595,11 +2683,13 @@ void CaptureEnqueueWriteBufferRect_event(bool isCallValid,
                                          cl_event *event,
                                          angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueCopyBufferRect_src_origin(bool isCallValid,
                                              cl_command_queue command_queue,
@@ -2680,12 +2770,14 @@ void CaptureEnqueueCopyBufferRect_event_wait_list(bool isCallValid,
                                                   cl_event *event,
                                                   angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueCopyBufferRect_event(bool isCallValid,
                                         cl_command_queue command_queue,
@@ -2703,11 +2795,13 @@ void CaptureEnqueueCopyBufferRect_event(bool isCallValid,
                                         cl_event *event,
                                         angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureCreateSubDevices_properties(bool isCallValid,
                                         cl_device_id in_device,
@@ -2735,6 +2829,7 @@ void CaptureCreateSubDevices_out_devices(bool isCallValid,
                                          cl_uint *num_devices_ret,
                                          angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (out_devices)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLDeviceIndices(out_devices,
@@ -2742,6 +2837,7 @@ void CaptureCreateSubDevices_out_devices(bool isCallValid,
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             out_devices, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureCreateSubDevices_num_devices_ret(bool isCallValid,
                                              cl_device_id in_device,
@@ -2847,8 +2943,10 @@ void CaptureCreateProgramWithBuiltInKernels_device_list(bool isCallValid,
                                                         cl_int *errcode_ret,
                                                         angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         device_list, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureCreateProgramWithBuiltInKernels_kernel_names(bool isCallValid,
                                                          cl_context context,
@@ -2889,11 +2987,13 @@ void CaptureCompileProgram_device_list(bool isCallValid,
                                        void *user_data,
                                        angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (device_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             device_list, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureCompileProgram_options(bool isCallValid,
                                    cl_program program,
@@ -2926,8 +3026,10 @@ void CaptureCompileProgram_input_headers(bool isCallValid,
                                          void *user_data,
                                          angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         input_headers, num_input_headers, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureCompileProgram_header_include_names(bool isCallValid,
                                                 cl_program program,
@@ -2992,11 +3094,13 @@ void CaptureLinkProgram_device_list(bool isCallValid,
                                     cl_int *errcode_ret,
                                     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (device_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             device_list, num_devices, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureLinkProgram_options(bool isCallValid,
                                 cl_context context,
@@ -3028,8 +3132,10 @@ void CaptureLinkProgram_input_programs(bool isCallValid,
                                        cl_int *errcode_ret,
                                        angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         input_programs, num_input_programs, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureLinkProgram_pfn_notify(bool isCallValid,
                                    cl_context context,
@@ -3137,12 +3243,14 @@ void CaptureEnqueueFillBuffer_event_wait_list(bool isCallValid,
                                               cl_event *event,
                                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueFillBuffer_event(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -3156,11 +3264,13 @@ void CaptureEnqueueFillBuffer_event(bool isCallValid,
                                     cl_event *event,
                                     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueFillImage_fill_color(bool isCallValid,
                                         cl_command_queue command_queue,
@@ -3269,12 +3379,14 @@ void CaptureEnqueueFillImage_event_wait_list(bool isCallValid,
                                              cl_event *event,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueFillImage_event(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -3287,11 +3399,13 @@ void CaptureEnqueueFillImage_event(bool isCallValid,
                                    cl_event *event,
                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueMigrateMemObjects_mem_objects(bool isCallValid,
                                                  cl_command_queue command_queue,
@@ -3303,8 +3417,10 @@ void CaptureEnqueueMigrateMemObjects_mem_objects(bool isCallValid,
                                                  cl_event *event,
                                                  angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
         mem_objects, num_mem_objects, paramCapture, &angle::FrameCaptureShared::getIndex);
+#endif
 }
 void CaptureEnqueueMigrateMemObjects_event_wait_list(bool isCallValid,
                                                      cl_command_queue command_queue,
@@ -3316,12 +3432,14 @@ void CaptureEnqueueMigrateMemObjects_event_wait_list(bool isCallValid,
                                                      cl_event *event,
                                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueMigrateMemObjects_event(bool isCallValid,
                                            cl_command_queue command_queue,
@@ -3333,11 +3451,13 @@ void CaptureEnqueueMigrateMemObjects_event(bool isCallValid,
                                            cl_event *event,
                                            angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueMarkerWithWaitList_event_wait_list(bool isCallValid,
                                                       cl_command_queue command_queue,
@@ -3346,12 +3466,14 @@ void CaptureEnqueueMarkerWithWaitList_event_wait_list(bool isCallValid,
                                                       cl_event *event,
                                                       angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueMarkerWithWaitList_event(bool isCallValid,
                                             cl_command_queue command_queue,
@@ -3360,11 +3482,13 @@ void CaptureEnqueueMarkerWithWaitList_event(bool isCallValid,
                                             cl_event *event,
                                             angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueBarrierWithWaitList_event_wait_list(bool isCallValid,
                                                        cl_command_queue command_queue,
@@ -3373,12 +3497,14 @@ void CaptureEnqueueBarrierWithWaitList_event_wait_list(bool isCallValid,
                                                        cl_event *event,
                                                        angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueBarrierWithWaitList_event(bool isCallValid,
                                              cl_command_queue command_queue,
@@ -3387,11 +3513,13 @@ void CaptureEnqueueBarrierWithWaitList_event(bool isCallValid,
                                              cl_event *event,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureGetExtensionFunctionAddressForPlatform_func_name(bool isCallValid,
                                                              cl_platform_id platform,
@@ -3560,11 +3688,13 @@ void CaptureEnqueueSVMFree_svm_pointers(bool isCallValid,
                                         cl_event *event,
                                         angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (svm_pointers)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLVoidVectorIndex(
             const_cast<const void **>(svm_pointers), num_svm_pointers, paramCapture);
     }
+#endif
 }
 void CaptureEnqueueSVMFree_pfn_free_func(bool isCallValid,
                                          cl_command_queue command_queue,
@@ -3614,12 +3744,14 @@ void CaptureEnqueueSVMFree_event_wait_list(
     cl_event *event,
     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueSVMFree_event(bool isCallValid,
                                  cl_command_queue command_queue,
@@ -3635,11 +3767,13 @@ void CaptureEnqueueSVMFree_event(bool isCallValid,
                                  cl_event *event,
                                  angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueSVMMemcpy_dst_ptr(bool isCallValid,
                                      cl_command_queue command_queue,
@@ -3652,11 +3786,13 @@ void CaptureEnqueueSVMMemcpy_dst_ptr(bool isCallValid,
                                      cl_event *event,
                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (src_ptr &&
         cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(src_ptr) == SIZE_MAX)
     {
         paramCapture->readBufferSizeBytes = size;
     }
+#endif
 }
 void CaptureEnqueueSVMMemcpy_src_ptr(bool isCallValid,
                                      cl_command_queue command_queue,
@@ -3669,11 +3805,13 @@ void CaptureEnqueueSVMMemcpy_src_ptr(bool isCallValid,
                                      cl_event *event,
                                      angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (src_ptr &&
         cl::Platform::GetDefault()->getFrameCaptureShared()->getCLVoidIndex(src_ptr) == SIZE_MAX)
     {
         CaptureMemory(src_ptr, size, paramCapture);
     }
+#endif
 }
 void CaptureEnqueueSVMMemcpy_event_wait_list(bool isCallValid,
                                              cl_command_queue command_queue,
@@ -3686,12 +3824,14 @@ void CaptureEnqueueSVMMemcpy_event_wait_list(bool isCallValid,
                                              cl_event *event,
                                              angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueSVMMemcpy_event(bool isCallValid,
                                    cl_command_queue command_queue,
@@ -3704,11 +3844,13 @@ void CaptureEnqueueSVMMemcpy_event(bool isCallValid,
                                    cl_event *event,
                                    angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueSVMMemFill_svm_ptr(bool isCallValid,
                                       cl_command_queue command_queue,
@@ -3750,12 +3892,14 @@ void CaptureEnqueueSVMMemFill_event_wait_list(bool isCallValid,
                                               cl_event *event,
                                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueSVMMemFill_event(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -3768,11 +3912,13 @@ void CaptureEnqueueSVMMemFill_event(bool isCallValid,
                                     cl_event *event,
                                     angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueSVMMap_svm_ptr(bool isCallValid,
                                   cl_command_queue command_queue,
@@ -3798,12 +3944,14 @@ void CaptureEnqueueSVMMap_event_wait_list(bool isCallValid,
                                           cl_event *event,
                                           angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueSVMMap_event(bool isCallValid,
                                 cl_command_queue command_queue,
@@ -3816,11 +3964,13 @@ void CaptureEnqueueSVMMap_event(bool isCallValid,
                                 cl_event *event,
                                 angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureEnqueueSVMUnmap_svm_ptr(bool isCallValid,
                                     cl_command_queue command_queue,
@@ -3840,12 +3990,14 @@ void CaptureEnqueueSVMUnmap_event_wait_list(bool isCallValid,
                                             cl_event *event,
                                             angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueSVMUnmap_event(bool isCallValid,
                                   cl_command_queue command_queue,
@@ -3855,11 +4007,13 @@ void CaptureEnqueueSVMUnmap_event(bool isCallValid,
                                   cl_event *event,
                                   angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureGetDeviceAndHostTimer_device_timestamp(bool isCallValid,
                                                    cl_device_id device,
@@ -3986,11 +4140,13 @@ void CaptureEnqueueSVMMigrateMem_svm_pointers(bool isCallValid,
                                               cl_event *event,
                                               angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (svm_pointers)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLVoidVectorIndex(
             svm_pointers, num_svm_pointers, paramCapture);
     }
+#endif
 }
 void CaptureEnqueueSVMMigrateMem_sizes(bool isCallValid,
                                        cl_command_queue command_queue,
@@ -4019,12 +4175,14 @@ void CaptureEnqueueSVMMigrateMem_event_wait_list(bool isCallValid,
                                                  cl_event *event,
                                                  angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 void CaptureEnqueueSVMMigrateMem_event(bool isCallValid,
                                        cl_command_queue command_queue,
@@ -4037,11 +4195,13 @@ void CaptureEnqueueSVMMigrateMem_event(bool isCallValid,
                                        cl_event *event,
                                        angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 void CaptureSetProgramReleaseCallback_pfn_notify(bool isCallValid,
                                                  cl_program program,
@@ -4248,11 +4408,13 @@ void CaptureEnqueueAcquireExternalMemObjectsKHR_mem_objects(bool isCallValid,
                                                             cl_event *event,
                                                             angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (mem_objects)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             mem_objects, num_mem_objects, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 
 void CaptureEnqueueAcquireExternalMemObjectsKHR_event_wait_list(bool isCallValid,
@@ -4264,12 +4426,14 @@ void CaptureEnqueueAcquireExternalMemObjectsKHR_event_wait_list(bool isCallValid
                                                                 cl_event *event,
                                                                 angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 
 void CaptureEnqueueAcquireExternalMemObjectsKHR_event(bool isCallValid,
@@ -4281,11 +4445,13 @@ void CaptureEnqueueAcquireExternalMemObjectsKHR_event(bool isCallValid,
                                                       cl_event *event,
                                                       angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 
 void CaptureEnqueueReleaseExternalMemObjectsKHR_mem_objects(bool isCallValid,
@@ -4297,11 +4463,13 @@ void CaptureEnqueueReleaseExternalMemObjectsKHR_mem_objects(bool isCallValid,
                                                             cl_event *event,
                                                             angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (mem_objects)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             mem_objects, num_mem_objects, paramCapture, &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 
 void CaptureEnqueueReleaseExternalMemObjectsKHR_event_wait_list(bool isCallValid,
@@ -4313,12 +4481,14 @@ void CaptureEnqueueReleaseExternalMemObjectsKHR_event_wait_list(bool isCallValid
                                                                 cl_event *event,
                                                                 angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event_wait_list)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLObjVectorMap(
             event_wait_list, num_events_in_wait_list, paramCapture,
             &angle::FrameCaptureShared::getIndex);
     }
+#endif
 }
 
 void CaptureEnqueueReleaseExternalMemObjectsKHR_event(bool isCallValid,
@@ -4330,11 +4500,13 @@ void CaptureEnqueueReleaseExternalMemObjectsKHR_event(bool isCallValid,
                                                       cl_event *event,
                                                       angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (event)
     {
         InitParamValue(angle::ParamType::Tcl_event, *event, &paramCapture->value);
         cl::Platform::GetDefault()->getFrameCaptureShared()->setIndex(event);
     }
+#endif
 }
 
 void CaptureIcdGetPlatformIDsKHR_platforms(bool isCallValid,
@@ -4343,11 +4515,13 @@ void CaptureIcdGetPlatformIDsKHR_platforms(bool isCallValid,
                                            cl_uint *num_platforms,
                                            angle::ParamCapture *paramCapture)
 {
+#if ANGLE_CAPTURE_ENABLED
     if (platforms)
     {
         cl::Platform::GetDefault()->getFrameCaptureShared()->setCLPlatformIndices(platforms,
                                                                                   num_entries);
     }
+#endif
 }
 void CaptureIcdGetPlatformIDsKHR_num_platforms(bool isCallValid,
                                                cl_uint num_entries,

@@ -26,7 +26,9 @@
 #include "libANGLE/Context.h"
 #include "libANGLE/Debug.h"
 #include "libANGLE/Uniform.h"
-#include "libANGLE/capture/FrameCapture.h"
+#if ANGLE_CAPTURE_ENABLED
+#    include "libANGLE/capture/FrameCapture.h"
+#endif
 #include "libANGLE/histogram_macros.h"
 #include "libANGLE/renderer/ProgramImpl.h"
 #include "platform/PlatformMethods.h"
@@ -105,7 +107,11 @@ void MemoryProgramCache::ComputeHash(const Context *context,
     hashStream.writeInt(program->getTransformFeedbackBufferMode());
 
     // Include the status of FrameCapture, which adds source strings to the binary
+#if ANGLE_CAPTURE_ENABLED
     hashStream.writeBool(context->getShareGroup()->getFrameCaptureShared()->enabled());
+#else
+    hashStream.writeBool(false);
+#endif
 
     // Call the secure SHA hashing function.
     std::vector<uint8_t> programKey = hashStream.takeData();
