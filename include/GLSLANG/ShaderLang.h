@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 388
+#define ANGLE_SH_VERSION 389
 
 enum ShShaderSpec
 {
@@ -573,12 +573,6 @@ struct ShBuiltInResources
     // EXT_draw_buffers by using it in combination with GLES3.0 glDrawBuffers
     // function. This applies to Tegra K1 devices.
     int NV_draw_buffers;
-
-    // Set to 1 if highp precision is supported in the ESSL 1.00 version of the
-    // fragment language. Does not affect versions of the language where highp
-    // support is mandatory.
-    // Default is 0.
-    int FragmentPrecisionHigh;
 
     // GLSL ES 3.0 constants.
     int MaxVertexOutputVectors;
