@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5daead4a_a9735894",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2025-12-11T19:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a56c6a50_52b2949f",
+      "revId": "5b34fd830c2c9087f1f9eb4817e35bb9cb563a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7272fd_ace0f107",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-12-11T15:23:31Z",
       "side": 1,
       "message": "nit: Looks like the change is missing `git cl format` to fix the formatting.\n\nAnyway the if could have been part of the assert:\n\n```suggestion\n            ASSERT(renderer-\u003eisDeviceLost() || orphanNonEmptyBufferBlock);\n```",
+      "range": {
+        "startLine": 3325,
+        "startChar": 0,
+        "endLine": 3326,
+        "endChar": 48
+      },
+      "revId": "5b34fd830c2c9087f1f9eb4817e35bb9cb563a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f062bc4_7c1be24d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1157604
+      },
+      "writtenOn": "2025-12-11T19:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7272fd_ace0f107",
       "range": {
         "startLine": 3325,
         "startChar": 0,
