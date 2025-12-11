@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60b0eca_d0828e18",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T20:37:50Z",
+      "side": 1,
+      "message": "As a side note, if you could provide this feedback to the team that\u0027s responsible, it should have been obvious to the compiler that this is safe (instead of blanket assuming `memcpy` is unsafe)",
+      "revId": "593fd7b1c1cf8b2631479646c5c3838a770fe23f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
