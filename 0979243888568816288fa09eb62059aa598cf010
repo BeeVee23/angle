@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41c1864e_89738bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T02:35:59Z",
+      "side": 1,
+      "message": "\u003e Although we could also unify them\n\nI\u0027m in favor of keeping them separate, because they are really about different things. That said, now that we have the submission reason in the command buffer, we _could_ simplify render pass closure reasons. Everywhere the render pass is getting closed because a submission is needed can just use one reason: `RenderPassClosureReason::SubmitCommands`. Current RP closure reasons like `EGLSwapBuffers`, `GLFlush` etc are really reasons for \"submission\", and the RP is closed because of the submission.",
+      "parentUuid": "468feef5_0be5299f",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff276ed2_6166a428",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 4
