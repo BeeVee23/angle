@@ -3517,6 +3517,10 @@ angle::Result UtilsVk::copyImageFromTileMemory(ContextVk *contextVk,
             vk::ImageHelper::kDefaultImageViewUsageFlags, formatID, GL_NONE));
     }
 
+    INFO() << " Copy data " << (blitDepthBuffer ? " depth" : "")
+           << (blitStencilBuffer ? " stencil" : "")
+           << " from VkImage:" << srcImage->getImage().getHandle()
+           << " to VkImage:" << dstImage->getImage().getHandle();
     if (blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport))
     {
         vk::DeviceScoped<vk::ImageView> dstDepthStencilImageView(contextVk->getDevice());

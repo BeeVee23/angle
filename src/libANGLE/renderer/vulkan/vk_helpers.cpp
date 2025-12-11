@@ -5501,6 +5501,11 @@ void ImageHelper::resetCachedProperties()
 
 ANGLE_INLINE void ImageHelper::setEntireContentDefined()
 {
+    if (mUseTileMemory)
+    {
+        INFO() << " setEntireContentDefined for VkImage " << mImage.getHandle()
+               << " with tile memory";
+    }
     for (LevelContentDefinedMask &levelContentDefined : mVkImageContentDefined)
     {
         levelContentDefined.set();
@@ -5533,6 +5538,10 @@ ANGLE_INLINE void ImageHelper::setContentDefined(LevelIndex levelStart,
                                                  uint32_t layerCount,
                                                  VkImageAspectFlags aspectFlags)
 {
+    if (mUseTileMemory)
+    {
+        INFO() << " setContentDefined for VkImage " << mImage.getHandle() << " with tile memory";
+    }
     // Mark the range as defined.  Layers above 8 are discarded, and are always assumed to have
     // defined contents.
     if (layerStart >= kMaxContentDefinedLayerCount)
@@ -5561,6 +5570,11 @@ ANGLE_INLINE void ImageHelper::setContentDefined(LevelIndex levelStart,
 ANGLE_INLINE void ImageHelper::setLevelContentDefined(LevelIndex level,
                                                       const uint8_t layerRangeBits)
 {
+    if (mUseTileMemory)
+    {
+        INFO() << " setLevelContentDefined for VkImage " << mImage.getHandle()
+               << " with tile memory";
+    }
     mVkImageContentDefined[level.get()] |= layerRangeBits;
 }
 
@@ -5573,6 +5587,11 @@ ANGLE_INLINE void ImageHelper::clearLevelContentDefined(LevelIndex level,
 ANGLE_INLINE void ImageHelper::setLevelStencilContentDefined(LevelIndex level,
                                                              const uint8_t layerRangeBits)
 {
+    if (mUseTileMemory)
+    {
+        INFO() << " setLevelStencilContentDefined for VkImage " << mImage.getHandle()
+               << " with tile memory";
+    }
     mVkImageStencilContentDefined[level.get()] |= layerRangeBits;
 }
 
@@ -6313,6 +6332,8 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
 
         if (mDeviceMemory.valid())
         {
+            ALOG(" using tile memory for VkImage %p withVkFormat %u", mImage.getHandle(),
+                 getActualVkFormat(renderer));
             context->getPerfCounters().tileMemoryImages++;
         }
         else
@@ -6439,6 +6460,7 @@ angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
     UtilsVk &utilsVk                    = contextVk->getUtils();
     MemoryAllocationType allocationType = mMemoryAllocationType;
 
+    ALOG(" falling back from tile memory for VkImage %p", mImage.getHandle());
     ANGLE_VK_PERF_WARNING(contextVk, GL_DEBUG_SEVERITY_LOW,
                           "The Vulkan driver has to copy from tile memory to regular memory. "
                           "Consider calling glInvalidateFramebuffer");

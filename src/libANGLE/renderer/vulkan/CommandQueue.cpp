@@ -862,6 +862,7 @@ angle::Result CommandQueue::submitCommands(ErrorContext *context,
 
     ANGLE_TRY(commandsState.getCommandsAndWaitSemaphores(
         context, &mCommandPoolAccess, &batch, &waitSemaphores, &waitSemaphoreStageMasks));
+    INFO() << "submitting primaryCommandBuffer:" << batch.getPrimaryCommands().getHandle();
 
     mPerfCounters.commandQueueWaitSemaphoresTotal += waitSemaphores.size();
 

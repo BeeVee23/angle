@@ -477,12 +477,12 @@ uint32_t MemoryProperties::findTileMemoryTypeIndex() const
 
 void MemoryProperties::log(std::ostringstream &out) const
 {
-    out << "\nmMemoryProperties.memoryHeaps[" << mMemoryProperties.memoryHeapCount << "] = {\n"
-        << std::hex;
+    out << "\nmMemoryProperties.memoryHeaps[" << std::dec << mMemoryProperties.memoryHeapCount
+        << "] = {\n";
     for (uint32_t heapIndex = 0; heapIndex < mMemoryProperties.memoryHeapCount; heapIndex++)
     {
-        out << "\t{ .size=0x" << mMemoryProperties.memoryHeaps[heapIndex].size;
-        out << " .flags=0x" << mMemoryProperties.memoryHeaps[heapIndex].flags << " }";
+        out << "\t{ .size=" << std::dec << mMemoryProperties.memoryHeaps[heapIndex].size;
+        out << " .flags=0x" << std::hex << mMemoryProperties.memoryHeaps[heapIndex].flags << " }";
 
         if (heapIndex < mMemoryProperties.memoryHeapCount - 1)
         {
@@ -491,14 +491,15 @@ void MemoryProperties::log(std::ostringstream &out) const
     }
     out << " \n}";
 
-    out << "\nmMemoryProperties.memoryTypes[" << mMemoryProperties.memoryTypeCount << "] = {\n"
-        << std::hex;
+    out << "\nmMemoryProperties.memoryTypes[" << std::dec << mMemoryProperties.memoryTypeCount
+        << "] = {\n";
     for (uint32_t memoryTypeIndex = 0; memoryTypeIndex < mMemoryProperties.memoryTypeCount;
          memoryTypeIndex++)
     {
-        out << "\t{ .heapIndex=0x" << mMemoryProperties.memoryTypes[memoryTypeIndex].heapIndex;
-        out << " .propertyFlags=0x" << mMemoryProperties.memoryTypes[memoryTypeIndex].propertyFlags
-            << " }";
+        out << "\t{ .heapIndex=" << std::dec
+            << mMemoryProperties.memoryTypes[memoryTypeIndex].heapIndex;
+        out << " .propertyFlags=0x" << std::hex
+            << mMemoryProperties.memoryTypes[memoryTypeIndex].propertyFlags << " }";
 
         if (memoryTypeIndex < mMemoryProperties.memoryTypeCount - 1)
         {
@@ -708,6 +709,9 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
     ASSERT((*memoryPropertyFlagsOut & requestedMemoryPropertyFlags) ==
            requestedMemoryPropertyFlags);
 
+    INFO() << " memoryTypeIndexOut:" << *memoryTypeIndexOut
+           << " deviceMemoryOut:" << (*deviceMemoryOut).getHandle() << " sizeOut:" << *sizeOut
+           << " memoryPropertyFlagsOut:0x" << std::hex << *memoryPropertyFlagsOut;
     return VK_SUCCESS;
 }
 
