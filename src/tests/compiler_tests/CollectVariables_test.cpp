@@ -705,7 +705,6 @@ TEST_F(CollectFragmentVariablesTest, OutputVarESSL1FragDepthHighp)
 
     ShBuiltInResources resources    = mTranslator->getResources();
     resources.EXT_frag_depth        = 1;
-    resources.FragmentPrecisionHigh = 1;
     initTranslator(resources);
 
     const ShaderVariable *outputVariable = nullptr;
