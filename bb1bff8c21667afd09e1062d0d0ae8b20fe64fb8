@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159cece7_7dd93101",
+        "filename": "src/common/BinaryStream_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-11T00:01:39Z",
+      "side": 1,
+      "message": "Is this header necessary?",
+      "revId": "bb1bff8c21667afd09e1062d0d0ae8b20fe64fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
