@@ -2365,6 +2365,12 @@ angle::Result ContextVk::handleDirtyAnySamplePassedQueryEnd(DirtyBits::Iterator 
 {
     if (mRenderPassCommands->started())
     {
+        if (!mImagesWithTileMemory.empty())
+        {
+            std::ostringstream out;
+            logImagesWithTileMemory(out);
+            ALOG("handleDirtyAnySamplePassedQueryEnd: %s", out.str().c_str());
+        }
         // When we switch from query enabled draw to query disabled draw, we do immediate flush to
         // ensure the query result will be ready early so that application thread calling
         // getQueryResult gets unblocked sooner.
@@ -3790,6 +3796,12 @@ angle::Result ContextVk::onCopyUpdate(VkDeviceSize size, bool *commandBufferWasF
     // If the copy size exceeds the specified threshold, submit the outside command buffer.
     if (mTotalBufferToImageCopySize >= kMaxBufferToImageCopySize)
     {
+        if (!mImagesWithTileMemory.empty())
+        {
+            std::ostringstream out;
+            logImagesWithTileMemory(out);
+            ALOG("onCopyUpdate: %s", out.str().c_str());
+        }
         ANGLE_TRY(flushAndSubmitOutsideRenderPassCommands(
             QueueSubmitReason::BufferToImageUpdateLimitReached));
         *commandBufferWasFlushedOut = true;
@@ -5591,6 +5603,12 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 if ((shouldSubmitAtFBOBoundary || mState.getDrawFramebuffer()->isDefault()) &&
                     mRenderPassCommands->started())
                 {
+                    if (!mImagesWithTileMemory.empty())
+                    {
+                        std::ostringstream out;
+                        logImagesWithTileMemory(out);
+                        ALOG("DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING %s", out.str().c_str());
+                    }
                     // This will behave as if user called glFlush, but the actual flush will be
                     // triggered at endRenderPass time.
                     mHasDeferredFlush = true;
@@ -9149,5 +9167,17 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
     mImagesWithTileMemory.clear();
 
     return angle::Result::Continue;
+}
+
+void ContextVk::logImagesWithTileMemory(std::ostringstream &out) const
+{
+    out << " mImagesWithTileMemory is not empty:" << mImagesWithTileMemory.size() << " {";
+    for (auto it = mImagesWithTileMemory.begin(); it != mImagesWithTileMemory.end(); ++it)
+    {
+        vk::ImageHelper *image = *it;
+        out << " Image:" << image->getImage().getHandle()
+            << " hasValidData:" << image->isVkImageContentDefined();
+    }
+    out << " }";
 }
 }  // namespace rx

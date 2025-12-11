@@ -1416,6 +1416,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void generateRenderPassCommandsQueueSerial(QueueSerial *queueSerialOut);
 
     angle::Result finalizeImagesWithTileMemory();
+    void logImagesWithTileMemory(std::ostringstream &out) const;
 
     angle::ImageLoadContext mImageLoadContext;
 
