@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2f76cf_7d45ce2d",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T16:39:59Z",
+      "side": 1,
+      "message": "This change is unnecessary",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ca826b_bba45b8b",
+        "filename": "src/compiler/translator/blocklayout.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T16:39:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the bytes-per-component here be adjusted?",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611c060a_d0412f7c",
+        "filename": "src/compiler/translator/blocklayout.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T16:39:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure how complicated this suggestion is going to be, so definitely something to play with as a follow up:\n\nThe bool flag is a little limiting. Like imagine later us adding int16 support, and then also int8 for `lowp`. But more importantly I have the feeling that doing the more generic way is going to look very similar, so what if this was something like `int bytesPerComponent` and we pass `4` everywhere except for float16 like right now (with the added documentation that it only applies to scalars and vectors) we pass `2`. Then later we have the option to pass `2` for integers or `1` if needed.",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0627fc5_c7c9671d",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T16:39:59Z",
+      "side": 1,
+      "message": "```suggestion\n            // isFieldFloat16 for each defaultUniform member should be:\n```",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f56bfa9_c61447cb",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T16:39:59Z",
+      "side": 1,
+      "message": "Amazing, I didn\u0027t think we\u0027d bother with structs.\n\nCould you please make sure nested structs with mediump float in them work / are tested? Also arrays of structs? And arrays of nested structs?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
