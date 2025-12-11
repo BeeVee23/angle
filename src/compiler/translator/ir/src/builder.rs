@@ -701,10 +701,12 @@ impl CFGBuilder {
 // A helper to build the IR from scratch.  The helper is invoked while parsing the shader, and
 // its main purpose is to maintain in-progress items until completed, and adapt the incoming GLSL
 // syntax to the IR.
-#[cfg_attr(debug_assertions, derive(Debug))]
 pub struct Builder {
     // The IR being built
     ir: IR,
+
+    // Flags controlling the IR generation
+    options: Options,
 
     // The current function that is being built (if any).
     current_function: Option<FunctionId>,
@@ -742,9 +744,10 @@ pub struct Builder {
 }
 
 impl Builder {
-    pub fn new(shader_type: ShaderType) -> Builder {
+    pub fn new(shader_type: ShaderType, options: Options) -> Builder {
         Builder {
             ir: IR::new(shader_type),
+            options,
             current_function: None,
             current_function_cfg: CFGBuilder::new(),
             global_initializers_cfg: CFGBuilder::new(),
@@ -968,6 +971,18 @@ impl Builder {
     pub fn begin_function(&mut self, id: FunctionId) {
         debug_assert!(self.current_function_cfg.is_empty());
         self.current_function = Some(id);
+
+        // If there are out parameters and initialize_uninitialized_variables is set, make sure
+        // they are zero-initialized.
+        let function = self.ir.meta.get_function(id);
+        let ids_to_initialize = function
+            .params
+            .iter()
+            .filter_map(|param| {
+                (param.direction == FunctionParamDirection::Output).then_some(param.variable_id)
+            })
+            .collect::<Vec<_>>();
+        ids_to_initialize.iter().for_each(|&id| self.uninitialized(id));
     }
 
     // Declare a parameter for the function that is being defined.  Called for each parameters
@@ -1052,20 +1067,212 @@ impl Builder {
         self.add_instruction(result);
     }
 
+    fn is_initializer_allowed(&self, id: VariableId) -> bool {
+        // If the initializer value is a constant, it can be set as the initializer.  However, that
+        // is disallowed in the following case:
+        //
+        // * initializer_allowed_on_non_constant_global_variables is false
+        // * It's the global scope
+        // * The variable is not `const`.
+        //
+        // Additionally, function parameters cannot have an initializer.
+        let variable = self.ir.meta.get_variable(id);
+        variable.scope != VariableScope::FunctionParam
+            && (self.current_function.is_some()
+                || self.options.initializer_allowed_on_non_constant_global_variables
+                || variable.is_const)
+    }
+
+    fn initialize_with_value(&mut self, id: VariableId, value: TypedId) {
+        let is_initializer_allowed = self.is_initializer_allowed(id);
+
+        if let Id::Constant(constant_id) = value.id
+            && is_initializer_allowed
+        {
+            self.ir.meta.set_variable_initializer(id, constant_id);
+        } else {
+            let id = TypedId::from_variable_id(&self.ir.meta, id);
+            self.scope().add_void_instruction(OpCode::Store(id, value));
+        }
+    }
+
     // Use the value at the top of the id stack as the initializer for the given variable.  If the
     // initializer is a constant, it will be set in `Variable::initializer`.  Otherwise similarly
     // to `store()`, the non-constant expression is stored with `OpCode::Store` to be deferred to
     // the beginning of `main()`.
     pub fn initialize(&mut self, id: VariableId) {
         let value = self.load();
+        self.initialize_with_value(id, value);
+    }
 
-        match value.id {
-            Id::Constant(constant_id) => self.ir.meta.set_variable_initializer(id, constant_id),
-            _ => {
-                let id = TypedId::from_variable_id(&self.ir.meta, id);
-                self.scope().add_void_instruction(OpCode::Store(id, value))
+    // The declared variable is uninitialized.  If the build flags indicate the need, initialize
+    // the variable with all zeros.
+    pub fn uninitialized(&mut self, id: VariableId) {
+        if !self.options.initialize_uninitialized_variables {
+            return;
+        }
+
+        let variable = self.ir.meta.get_variable(id);
+        debug_assert!(variable.initializer.is_none());
+
+        let type_info = self.ir.meta.get_type(variable.type_id);
+        debug_assert!(type_info.is_pointer());
+        let type_id = type_info.get_element_type_id().unwrap();
+        let type_info = self.ir.meta.get_type(type_id);
+
+        // Some variables cannot be initialized, like uniforms, inputs, etc.
+        if type_info.is_image()
+            || type_info.is_unsized_array()
+            || variable.built_in.is_some()
+            || variable.decorations.has(Decoration::Input)
+            || variable.decorations.has(Decoration::Output)
+            || variable.decorations.has(Decoration::InputOutput)
+            || variable.decorations.has(Decoration::Uniform)
+            || variable.decorations.has(Decoration::Buffer)
+            || variable.decorations.has(Decoration::Shared)
+        {
+            return;
+        }
+
+        // If using an initializer is allowed and the type is simple, create a zero initializer and
+        // set it as the initializer for the variable.
+        let is_initializer_allowed = self.is_initializer_allowed(id);
+
+        // TODO(http://anglebug.com/349994211): Eventually it's best for SPIR-V if
+        // initialize_with_value is always used because it can use OpConstantNull as the
+        // initializer.  This can be done when SPIR-V generation is done from IR, at which point
+        // it's likely best not to initialize variables here so a possibly giant constant is not
+        // generated in the IR only to be replaced by OpConstantNull, and zero-init variables
+        // directly while generating SPIR-V.
+        if is_initializer_allowed
+            && (type_info.is_scalar() || type_info.is_vector() || type_info.is_matrix())
+        {
+            let null_value =
+                TypedId::from_constant_id(self.ir.meta.get_constant_null(type_id), type_id);
+            self.initialize_with_value(id, null_value);
+        } else {
+            self.initialize_with_zeros(TypedId::from_variable_id(&self.ir.meta, id));
+        }
+
+        // TODO: check with gl_Position init and outputs init, see if they can all be done at the
+        // same time here.  Could also exclude those for now, then add them in a follow up
+        // CL possibly under more flags. Yeap:
+        //   - gl_Position init needs `initGLPosition`
+        //   - Output variables need `initOutputVariables` if !COMPUTE, or
+        //     `initFragmentOutputVariables` if FRAGMENT.
+        // self.initialize_with_value(id, zeroes);
+    }
+
+    fn initialize_with_zeros(&mut self, id: TypedId) {
+        let type_info = self.ir.meta.get_type(id.type_id);
+        debug_assert!(type_info.is_pointer());
+        let type_id = type_info.get_element_type_id().unwrap();
+        let type_info = self.ir.meta.get_type(type_id);
+
+        match type_info {
+            &Type::Struct(_, ref fields, _) => {
+                // For structs, initialize field by field.
+                (0..fields.len()).for_each(|index| {
+                    // selected_field = AccessStructField id index
+                    let selected_field =
+                        instruction::struct_field(&mut self.ir.meta, id, index as u32)
+                            .get_result_id();
+                    self.scope().add_typed_instruction(selected_field.to_register_id().id);
+                    // Recursively set the field to zeros.
+                    self.initialize_with_zeros(selected_field);
+                });
             }
-        };
+            &Type::Array(element_id, count) => {
+                // For arrays, initialize element by element, either with a loop or unrolled.
+                let element_type_info = self.ir.meta.get_type(element_id);
+                let is_small_array = count <= 1
+                    || (!element_type_info.is_struct()
+                        && !element_type_info.is_array()
+                        && count <= 3);
+                let use_loop =
+                    self.options.loops_allowed_when_initializing_variables && !is_small_array;
+                if use_loop {
+                    // Note: `uint` would be a better loop index type, but ESSL 100 doesn't support
+                    // that.
+                    let count_constant = TypedId::from_constant_id(
+                        self.ir.meta.get_constant_int(count as i32),
+                        TYPE_ID_INT,
+                    );
+
+                    // Loop variable, int index = 0:
+                    let loop_index_id = self.ir.meta.declare_variable(
+                        Name::new_temp(""),
+                        TYPE_ID_INT,
+                        Precision::High,
+                        Decorations::new_none(),
+                        None,
+                        Some(CONSTANT_ID_INT_ZERO),
+                        VariableScope::Local,
+                    );
+                    self.scope().add_variable_declaration(loop_index_id);
+                    let loop_index_id = TypedId::from_variable_id(&self.ir.meta, loop_index_id);
+
+                    // Add the loop condition, index < count:
+                    {
+                        self.scope().begin_loop_condition();
+                        // loaded_index = Load loop_index_id
+                        let loaded_index =
+                            instruction::load(&mut self.ir.meta, loop_index_id).get_result_id();
+                        self.scope().add_typed_instruction(loaded_index.to_register_id().id);
+                        // compare_with_count = LessThan loop_index_id count
+                        let compare_with_count =
+                            instruction::less_than(&mut self.ir.meta, loaded_index, count_constant)
+                                .get_result_id();
+                        self.scope().add_typed_instruction(compare_with_count.to_register_id().id);
+                        self.scope().end_loop_condition(compare_with_count);
+                    }
+
+                    // Add the loop continue block, ++index:
+                    {
+                        let increment_index =
+                            instruction::prefix_increment(&mut self.ir.meta, loop_index_id)
+                                .get_result_id();
+                        self.scope().add_typed_instruction(increment_index.to_register_id().id);
+                        self.scope().end_loop_continue();
+                    }
+
+                    // Add the loop body, recursively initialize id[index]
+                    {
+                        // loaded_index = Load loop_index_id
+                        let loaded_index =
+                            instruction::load(&mut self.ir.meta, loop_index_id).get_result_id();
+                        self.scope().add_typed_instruction(loaded_index.to_register_id().id);
+                        // selected_element = AccessArrayElement id index
+                        let selected_element =
+                            instruction::index(&mut self.ir.meta, id, loaded_index).get_result_id();
+                        self.scope().add_typed_instruction(selected_element.to_register_id().id);
+                        // Recursively set the element to zeros.
+                        self.initialize_with_zeros(selected_element);
+                        self.scope().end_loop();
+                    }
+                } else {
+                    (0..count).for_each(|index| {
+                        let index_constant = TypedId::from_constant_id(
+                            self.ir.meta.get_constant_int(index as i32),
+                            TYPE_ID_INT,
+                        );
+                        // selected_element = AccessArrayElement id index
+                        let selected_element =
+                            instruction::index(&mut self.ir.meta, id, index_constant)
+                                .get_result_id();
+                        self.scope().add_typed_instruction(selected_element.to_register_id().id);
+                        // Recursively set the element to zeros.
+                        self.initialize_with_zeros(selected_element);
+                    });
+                }
+            }
+            _ => {
+                // For scalars, vectors and matrices, use a zero constant which is not very big.
+                let null_value =
+                    TypedId::from_constant_id(self.ir.meta.get_constant_null(type_id), type_id);
+                self.scope().add_void_instruction(OpCode::Store(id, null_value));
+            }
+        }
     }
 
     // Flow control helpers.
@@ -2599,6 +2806,16 @@ impl Builder {
 
 #[cxx::bridge(namespace = "sh::ir::ffi")]
 pub mod ffi {
+    // Flags controlling the way the IR is built, applying transformations during IR generation.
+    struct BuildOptions {
+        // Whether uninitialized local and global variables should be initialized to 0 values.
+        initialize_uninitialized_variables: bool,
+        // Whether loops can be used when 0-initializing variables.
+        loops_allowed_when_initializing_variables: bool,
+        // Whether non-const variables in global scope can have an initializer
+        initializer_allowed_on_non_constant_global_variables: bool,
+    }
+
     // The following enums and types must be identical to what's found in BaseTypes.h.  This
     // duplication is not ideal, but necessary during the transition to IR.  Once the translator
     // switches over to IR completely, it can directly use the types exported from here (or better
@@ -2966,7 +3183,7 @@ pub mod ffi {
         #[derive(ExternType)]
         type IR;
 
-        fn builder_new(shader_type: ASTShaderType) -> Box<BuilderWrapper>;
+        fn builder_new(shader_type: ASTShaderType, options: BuildOptions) -> Box<BuilderWrapper>;
         fn builder_finish(mut builder: Box<BuilderWrapper>) -> Box<IR>;
         fn builder_fail(mut builder: Box<BuilderWrapper>) -> Box<IR>;
 
@@ -3034,6 +3251,7 @@ pub mod ffi {
         fn end_function(self: &mut BuilderWrapper);
         fn store(self: &mut BuilderWrapper);
         fn initialize(self: &mut BuilderWrapper, id: VariableId);
+        fn uninitialized(self: &mut BuilderWrapper, id: VariableId);
         fn begin_if_true_block(self: &mut BuilderWrapper);
         fn end_if_true_block(self: &mut BuilderWrapper);
         fn begin_if_false_block(self: &mut BuilderWrapper);
@@ -3283,6 +3501,8 @@ pub mod ffi {
     }
 }
 
+pub use ffi::BuildOptions as Options;
+
 impl From<TypeId> for ffi::TypeId {
     fn from(id: TypeId) -> Self {
         ffi::TypeId { id: id.id }
@@ -3410,7 +3630,7 @@ impl From<ffi::ASTLayoutPrimitiveType> for GeometryPrimitive {
     }
 }
 
-fn builder_new(shader_type: ffi::ASTShaderType) -> Box<BuilderWrapper> {
+fn builder_new(shader_type: ffi::ASTShaderType, options: ffi::BuildOptions) -> Box<BuilderWrapper> {
     let shader_type = match shader_type {
         ffi::ASTShaderType::Vertex => ShaderType::Vertex,
         ffi::ASTShaderType::TessControl => ShaderType::TessellationControl,
@@ -3420,7 +3640,7 @@ fn builder_new(shader_type: ffi::ASTShaderType) -> Box<BuilderWrapper> {
         ffi::ASTShaderType::Compute => ShaderType::Compute,
         _ => panic!("Internal error: Impossible shader type enum value"),
     };
-    Box::new(BuilderWrapper { builder: Builder::new(shader_type) })
+    Box::new(BuilderWrapper { builder: Builder::new(shader_type, options) })
 }
 
 fn builder_finish(mut builder: Box<BuilderWrapper>) -> Box<IR> {
@@ -4385,6 +4605,10 @@ impl BuilderWrapper {
 
     fn initialize(&mut self, id: ffi::VariableId) {
         self.builder.initialize(id.into());
+    }
+
+    fn uninitialized(&mut self, id: ffi::VariableId) {
+        self.builder.uninitialized(id.into());
     }
 
     fn begin_if_true_block(&mut self) {

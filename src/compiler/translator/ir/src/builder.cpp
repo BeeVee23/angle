@@ -39,6 +39,16 @@ rust::Str Str(const ImmutableString &str)
     return rust::Str(str.data(), str.length());
 }
 
+ffi::BuildOptions MakeBuildOptions(const ShCompileOptions &options)
+{
+    return ffi::BuildOptions{
+        .initialize_uninitialized_variables        = options.initializeUninitializedLocals,
+        .loops_allowed_when_initializing_variables = !options.dontUseLoopsToInitializeVariables,
+        .initializer_allowed_on_non_constant_global_variables =
+            !options.forceDeferNonConstGlobalInitializers,
+    };
+}
+
 ffi::ASTLayoutQualifier MakeASTLayoutQualifier(const TLayoutQualifier &qualifier)
 {
     return ffi::ASTLayoutQualifier{
@@ -82,9 +92,10 @@ ffi::ASTType MakeASTType(const TType &type, TypeId typeId)
 }
 }  // anonymous namespace
 
-Builder::Builder(gl::ShaderType shaderType)
+Builder::Builder(gl::ShaderType shaderType, const ShCompileOptions &options)
     :  // C++ and Rust enums are identically defined.
-      mBuilder(ffi::builder_new(static_cast<ffi::ASTShaderType>(shaderType)))
+      mBuilder(
+          ffi::builder_new(static_cast<ffi::ASTShaderType>(shaderType), MakeBuildOptions(options)))
 
 {}
 
@@ -250,6 +261,14 @@ void Builder::initialize(VariableId id)
     if (!mHasError)
     {
         mBuilder->initialize(id);
+    }
+}
+
+void Builder::uninitialized(VariableId id)
+{
+    if (!mHasError)
+    {
+        mBuilder->uninitialized(id);
     }
 }
 

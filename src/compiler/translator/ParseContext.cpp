@@ -484,7 +484,7 @@ TParseContext::TParseContext(TSymbolTable &symt,
       mAdvancedBlendEquations(0),
       mFunctionBodyNewScope(false),
       mOutputType(outputType),
-      mIRBuilder(gl::FromGLenum<gl::ShaderType>(type))
+      mIRBuilder(gl::FromGLenum<gl::ShaderType>(type), options)
 {
     mDiagnostics->setIRBuilder(&mIRBuilder);
 
@@ -4519,6 +4519,7 @@ TIntermDeclaration *TParseContext::parseSingleDeclaration(
         {
             symbol = new TIntermSymbol(variable);
         }
+        uninitialized(variable);
     }
 
     TIntermDeclaration *declaration = new TIntermDeclaration();
@@ -4580,6 +4581,7 @@ TIntermDeclaration *TParseContext::parseSingleArrayDeclaration(
         symbol->setLine(identifierLocation);
         declaration->appendDeclarator(symbol);
     }
+    uninitialized(variable);
 
     return declaration;
 }
@@ -4772,6 +4774,7 @@ void TParseContext::parseDeclarator(TPublicType &publicType,
         symbol->setLine(identifierLocation);
         declarationOut->appendDeclarator(symbol);
     }
+    uninitialized(variable);
 }
 
 void TParseContext::parseArrayDeclarator(TPublicType &elementType,
@@ -4824,6 +4827,7 @@ void TParseContext::parseArrayDeclarator(TPublicType &elementType,
             symbol->setLine(identifierLocation);
             declarationOut->appendDeclarator(symbol);
         }
+        uninitialized(variable);
     }
 }
 
@@ -9578,6 +9582,16 @@ const TConstantUnion *TParseContext::pushConstant(const TConstantUnion *constant
     }
 
     return constant;
+}
+
+void TParseContext::uninitialized(const TVariable *variable)
+{
+    if (mDiagnostics->numErrors() > 0)
+    {
+        return;
+    }
+
+    mIRBuilder.uninitialized(mVariableToId.at(variable).id);
 }
 
 void TParseContext::endStatementWithValue(TIntermNode *statement)
