@@ -708,6 +708,9 @@ VkResult AllocateImageMemoryFromTileHeap(ErrorContext *context,
     ASSERT((*memoryPropertyFlagsOut & requestedMemoryPropertyFlags) ==
            requestedMemoryPropertyFlags);
 
+    INFO() << " memoryTypeIndexOut:" << *memoryTypeIndexOut
+           << " deviceMemoryOut:" << (*deviceMemoryOut).getHandle() << " sizeOut:" << *sizeOut
+           << " memoryPropertyFlagsOut:0x" << std::hex << *memoryPropertyFlagsOut;
     return VK_SUCCESS;
 }
 

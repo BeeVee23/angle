@@ -309,6 +309,8 @@ void SecondaryCommandBuffer::executeCommands(PrimaryCommandBuffer *primary)
                         getParamPtr<BindTileMemoryParams>(currentCommand);
                     const VkTileMemoryBindInfoQCOM tileMemoryBindInfo = {
                         VK_STRUCTURE_TYPE_TILE_MEMORY_BIND_INFO_QCOM, nullptr, params->tileMemory};
+                    INFO() << "BindTileMemory: cmdBuffer:" << cmdBuffer
+                           << " tileMemory:" << params->tileMemory;
                     vkCmdBindTileMemoryQCOM(cmdBuffer, &tileMemoryBindInfo);
                     break;
                 }
