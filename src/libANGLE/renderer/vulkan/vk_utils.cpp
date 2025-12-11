@@ -447,16 +447,20 @@ VkResult MemoryProperties::findCompatibleMemoryIndex(
 
 uint32_t MemoryProperties::findTileMemoryTypeIndex() const
 {
+    std::ostringstream out;
     uint32_t tileMemoryHeapIndex = kInvalidMemoryHeapIndex;
     for (uint32_t heapIndex = 0; heapIndex < mMemoryProperties.memoryTypeCount; heapIndex++)
     {
         if (mMemoryProperties.memoryHeaps[heapIndex].flags & VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM)
         {
+            out << "heapIndex=" << heapIndex << " propertyFlags=0x" << std::hex
+                << mMemoryProperties.memoryHeaps[heapIndex].flags;
             // There should be only one tile memory heap
             ASSERT(tileMemoryHeapIndex == kInvalidMemoryHeapIndex);
             tileMemoryHeapIndex = heapIndex;
         }
     }
+    ALOG("MemoryProperties::findTileMemoryTypeIndex: %s", out.str().c_str());
 
     uint32_t tileMemoryTypeIndex = kInvalidMemoryTypeIndex;
     if (tileMemoryHeapIndex != kInvalidMemoryHeapIndex)
