@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56c6a50_52b2949f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T15:23:31Z",
+      "side": 1,
+      "message": "Thank you for the fix, could you please open an issue at anglebug.com/new with this description and attribute it here? We reserve `Bug: None` for very rare cases.\n\n```suggestion\nBug: angleproject:NNNNNNN\n```",
+      "revId": "5b34fd830c2c9087f1f9eb4817e35bb9cb563a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7272fd_ace0f107",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3326,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T15:23:31Z",
+      "side": 1,
+      "message": "nit: Looks like the change is missing `git cl format` to fix the formatting.\n\nAnyway the if could have been part of the assert:\n\n```suggestion\n            ASSERT(renderer-\u003eisDeviceLost() || orphanNonEmptyBufferBlock);\n```",
+      "range": {
+        "startLine": 3325,
+        "startChar": 0,
+        "endLine": 3326,
+        "endChar": 48
+      },
+      "revId": "5b34fd830c2c9087f1f9eb4817e35bb9cb563a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
