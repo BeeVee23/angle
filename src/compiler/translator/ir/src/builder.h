@@ -66,7 +66,7 @@ inline bool IsVariableIdValid(VariableId id)
 class Builder
 {
   public:
-    Builder(gl::ShaderType shaderType);
+    Builder(gl::ShaderType shaderType, const ShCompileOptions &options);
     static IR destroy(Builder &&builder);
 
     void onError() { mHasError = true; }
@@ -101,6 +101,7 @@ class Builder
     void markVariableInvariant(VariableId id);
     void markVariablePrecise(VariableId id);
     void initialize(VariableId id);
+    void uninitialized(VariableId id);
 
     FunctionId newFunction(const ImmutableString &name,
                            const angle::Span<VariableId> &params,
@@ -201,7 +202,7 @@ inline bool IsVariableIdValid(VariableId id)
 class Builder
 {
   public:
-    Builder(gl::ShaderType shaderType) {}
+    Builder(gl::ShaderType shaderType, const ShCompileOptions &options) {}
     static IR destroy(Builder &&builder) { return nullptr; }
 
     void onError() {}
@@ -251,6 +252,7 @@ class Builder
     void markVariableInvariant(VariableId id) {}
     void markVariablePrecise(VariableId id) {}
     void initialize(VariableId id) {}
+    void uninitialized(VariableId id) {}
 
     FunctionId newFunction(const ImmutableString &name,
                            const angle::Span<VariableId> &params,
