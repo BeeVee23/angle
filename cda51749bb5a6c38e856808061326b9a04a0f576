@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfa8f55_d94f329d",
+        "filename": "src/libANGLE/renderer/vulkan/BufferVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T15:10:44Z",
+      "side": 1,
+      "message": "I\u0027d clarify these wait for idle reasons separately too. Without context, a `WaitForIdle` reason in the command stream does not clarify why the submission is done.",
+      "revId": "cda51749bb5a6c38e856808061326b9a04a0f576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

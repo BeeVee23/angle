@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8302e51e_da77c7ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T15:10:44Z",
+      "side": 1,
+      "message": "(We could reduce the RP reasons in a follow up if you prefer)",
+      "parentUuid": "41c1864e_89738bb3",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff276ed2_6166a428",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 4
@@ -174,6 +192,24 @@
       "side": 1,
       "message": "Updated. Currently the conditions where the outside RP commands alone are submitted are buffer-to-image update size and staged texture updates.",
       "parentUuid": "ff276ed2_6166a428",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5709439_43862d1a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8659,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T15:10:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41185c56_e12a7c39",
       "revId": "0979243888568816288fa09eb62059aa598cf010",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
