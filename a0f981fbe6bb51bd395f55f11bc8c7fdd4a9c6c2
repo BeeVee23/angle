@@ -16,6 +16,24 @@
       "message": "It\u0027s annoying that `std::move` even works on a const object 😐",
       "revId": "a0f981fbe6bb51bd395f55f11bc8c7fdd4a9c6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01143b54_63591fcb",
+        "filename": "src/common/BinaryStream.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-11T21:11:38Z",
+      "side": 1,
+      "message": "That\u0027s the way C++ is spec\u0027d, unfortunately.  Seems to have lost the +2 BTW",
+      "parentUuid": "75823fb8_0a28f8c4",
+      "revId": "a0f981fbe6bb51bd395f55f11bc8c7fdd4a9c6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
