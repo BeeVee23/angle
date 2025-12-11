@@ -6303,6 +6303,7 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
 
         if (mDeviceMemory.valid())
         {
+            ALOG(" using tile memory for VkImage %p", mImage.getHandle());
             context->getPerfCounters().tileMemoryImages++;
         }
         else
@@ -6429,6 +6430,7 @@ angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
     UtilsVk &utilsVk                    = contextVk->getUtils();
     MemoryAllocationType allocationType = mMemoryAllocationType;
 
+    ALOG(" falling back from tile memory for VkImage %p", mImage.getHandle());
     ANGLE_VK_PERF_WARNING(contextVk, GL_DEBUG_SEVERITY_LOW,
                           "The Vulkan driver has to copy from tile memory to regular memory. "
                           "Consider calling glInvalidateFramebuffer");
