@@ -782,6 +782,8 @@ class TParseContext : angle::NonCopyable
     void pushVariable(const TVariable *variable);
     // Push a constant to the IR builder.
     const TConstantUnion *pushConstant(const TConstantUnion *constant, const TType &type);
+    // Declare to the IR that a variable is not initialized by the shader.
+    void uninitialized(const TVariable *variable);
 
     // Certain operations become illegal only iff the shader declares pixel local storage uniforms.
     enum class PLSIllegalOperations
