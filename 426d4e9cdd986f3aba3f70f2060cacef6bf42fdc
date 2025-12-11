@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1c8785_a11ba27a",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-11T19:45:23Z",
+      "side": 1,
+      "message": "This _is_ set by Chrome\u0027s validating command decoder, which is being replaced with passthrough (which unconditionally sets this without any reports of issues). I kept this for now so Chrome continues to build.",
+      "revId": "426d4e9cdd986f3aba3f70f2060cacef6bf42fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
