@@ -16,6 +16,24 @@
       "message": "Is this header necessary?",
       "revId": "bb1bff8c21667afd09e1062d0d0ae8b20fe64fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9a12c6_b28c2dbf",
+        "filename": "src/common/BinaryStream_unittest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-11T00:05:57Z",
+      "side": 1,
+      "message": "No, was going to use std::equal but decided against it.  Removed.",
+      "parentUuid": "159cece7_7dd93101",
+      "revId": "bb1bff8c21667afd09e1062d0d0ae8b20fe64fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
