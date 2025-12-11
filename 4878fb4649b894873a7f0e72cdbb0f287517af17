@@ -16,6 +16,24 @@
       "message": "That\u0027s a weird restriction, is this not even dependent on dawn\u0027s backend? Like if it\u0027s broken on d3d but not vulkan, you could restrict the suppression to windows. Or at least mention the backend in the comment.",
       "revId": "4878fb4649b894873a7f0e72cdbb0f287517af17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6087bba7_8b8d6828",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2025-12-11T23:19:47Z",
+      "side": 1,
+      "message": "So I just filed a separate bug (anglebug.com/468025322) for this because it there is something going on with these transforms on the dawn backend on nvidia gpus specifically, the trybots running the test suite on intel gpus did not pass. Geoff and I started investigating but didn\u0027t get far before his PTO, and I don\u0027t have a local windows machine I can test on so I wanted to just have these test expectations for now.\n\nI also made the expectations comment a bit more descriptive and linked to this new specific bug too. I can take out the y-flip transformation entirely in this CL for now, but I feel like it\u0027s worth keeping \u0027cause with the tests all running fine on every other platform I doubt it\u0027s an issue with the math or logic of the transformation itself.",
+      "parentUuid": "4be87861_6a5eec81",
+      "revId": "4878fb4649b894873a7f0e72cdbb0f287517af17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
