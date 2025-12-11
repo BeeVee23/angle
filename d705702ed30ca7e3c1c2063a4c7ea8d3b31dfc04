@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbbcd03_f4a701fd",
+        "filename": "src/common/BinaryStream_unittest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-11T00:26:39Z",
+      "side": 1,
+      "message": "The `BinaryStream.h` already included `\u003cvector\u003e`, `\u003cstring\u003e` and `\u003cstdint.h\u003e`, `\"common/PackedEnums.h\"`, should we remove these 4 `#include` here?",
+      "revId": "d705702ed30ca7e3c1c2063a4c7ea8d3b31dfc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
