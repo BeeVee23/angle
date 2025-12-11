@@ -33,6 +33,24 @@
       "message": "nit: for uniformity with our other links:\n\n```suggestion\n    // Disable the feature on Samsung devices - http://anglebug.com/467875813\n```",
       "revId": "2f5207d1acc98b89b53057487cf1fe023d17c58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb63752_9089eb6b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6641,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-11T17:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9c9d53_ab968476",
+      "revId": "2f5207d1acc98b89b53057487cf1fe023d17c58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
