@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ccf69c_337efc57",
+        "filename": "src/compiler/translator/tree_ops/InitializeVariables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-12T21:23:58Z",
+      "side": 1,
+      "message": "Can we add a comment explaining why this requires \"highp\"?",
+      "revId": "b31616a58208c001dc4a90c886ecae6f1cf554db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
