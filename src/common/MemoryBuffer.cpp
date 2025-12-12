@@ -4,17 +4,15 @@
 // found in the LICENSE file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #include "common/MemoryBuffer.h"
 
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
 
+#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
+#include "common/unsafe_buffers.h"
 
 namespace angle
 {
@@ -27,12 +25,8 @@ MemoryBuffer::~MemoryBuffer()
 
 void MemoryBuffer::destroy()
 {
-    if (mData)
-    {
-        free(mData);
-        mData = nullptr;
-    }
-
+    free(mData);
+    mData     = nullptr;
     mSize     = 0;
     mCapacity = 0;
 #if defined(ANGLE_ENABLE_ASSERTS)
@@ -43,51 +37,12 @@ void MemoryBuffer::destroy()
 
 bool MemoryBuffer::resize(size_t newSize)
 {
-    // If new size is within mCapacity, update mSize and early-return
-    if (newSize <= mCapacity)
-    {
-        mSize = newSize;
-        return true;
-    }
-
-    // New size exceeds mCapacity, need to reallocate and copy over previous content.
-    uint8_t *newMemory = static_cast<uint8_t *>(malloc(sizeof(uint8_t) * newSize));
-    if (newMemory == nullptr)
+    if (!reserve(newSize))
     {
         return false;
     }
-
-// Book keeping
-#if defined(ANGLE_ENABLE_ASSERTS)
-    mTotalAllocatedBytes += newSize;
-#endif  // ANGLE_ENABLE_ASSERTS
-
-    if (mData)
-    {
-        if (mSize > 0)
-        {
-            // Copy the intersection of the old data and the new data
-            std::copy(mData, mData + mSize, newMemory);
-
-// Book keeping
-#if defined(ANGLE_ENABLE_ASSERTS)
-            mTotalCopiedBytes += mSize;
-#endif  // ANGLE_ENABLE_ASSERTS
-        }
-        free(mData);
-    }
-
-    mData     = newMemory;
-    mSize     = newSize;
-    mCapacity = newSize;
-
+    mSize = newSize;
     return true;
-}
-
-bool MemoryBuffer::clearAndReserve(size_t newSize)
-{
-    clear();
-    return reserve(newSize);
 }
 
 bool MemoryBuffer::reserve(size_t newSize)
@@ -98,18 +53,46 @@ bool MemoryBuffer::reserve(size_t newSize)
         return true;
     }
 
-    // Cache original size
-    size_t originalSize = mSize;
+    // New size exceeds mCapacity, need to reallocate and copy over previous content.
+    // Dynamic allocators always give us a multiple of eight bytes, take advantage of
+    // this to potentially allow a subsequent small resize to operate in place.
+    base::CheckedNumeric<size_t> safeCapacity = newSize;
+    safeCapacity += 7;
+    safeCapacity &= ~7;
+    size_t newCapacity = safeCapacity.ValueOrDie();
 
-    if (!resize(newSize))
+    uint8_t *newMemory = static_cast<uint8_t *>(malloc(newCapacity));
+    if (newMemory == nullptr)
     {
         return false;
     }
 
-    // reserve(...) won't affect mSize, reset to original value.
-    mSize = originalSize;
+// Book keeping
+#if defined(ANGLE_ENABLE_ASSERTS)
+    mTotalAllocatedBytes += newSize;
+#endif  // ANGLE_ENABLE_ASSERTS
 
+    if (mSize > 0)
+    {
+        // Copy the intersection of the old data and the new data.
+        // SAFETY: Relies on correct size allocation above.
+        ANGLE_UNSAFE_BUFFERS(memcpy(newMemory, mData, mSize));
+// Book keeping
+#if defined(ANGLE_ENABLE_ASSERTS)
+        mTotalCopiedBytes += mSize;
+#endif  // ANGLE_ENABLE_ASSERTS
+    }
+
+    free(mData);
+    mData     = newMemory;
+    mCapacity = newCapacity;
     return true;
+}
+
+bool MemoryBuffer::clearAndReserve(size_t newSize)
+{
+    clear();
+    return reserve(newSize);
 }
 
 bool MemoryBuffer::append(const MemoryBuffer &other)
@@ -124,7 +107,7 @@ bool MemoryBuffer::append(const MemoryBuffer &other)
         {
             return false;
         }
-        srcBuffer = other.mData;
+        srcBuffer = mData;
     }
 
     return appendRaw(srcBuffer, srcBufferSize);
@@ -134,12 +117,17 @@ bool MemoryBuffer::appendRaw(const uint8_t *buffer, const size_t bufferSize)
 {
     ASSERT(buffer && bufferSize > 0);
 
-    if (!reserve(mSize + bufferSize))
+    base::CheckedNumeric<size_t> safeSize = mSize;
+    safeSize += bufferSize;
+    size_t newSize = safeSize.ValueOrDie();
+
+    if (!reserve(newSize))
     {
         return false;
     }
 
-    std::memcpy(mData + mSize, buffer, bufferSize);
+    // SAFETY: correctness of reserve call above.
+    ANGLE_UNSAFE_BUFFERS(memcpy(mData + mSize, buffer, bufferSize));
     mSize += bufferSize;
 
     return true;
@@ -148,12 +136,12 @@ bool MemoryBuffer::appendRaw(const uint8_t *buffer, const size_t bufferSize)
 void MemoryBuffer::fill(uint8_t datum)
 {
     if (!empty())
-    {
-        std::fill(mData, mData + mSize, datum);
+    {  // SAFETY: `mData` is always valid for `mSize`.
+        ANGLE_UNSAFE_BUFFERS(std::fill(mData, mData + mSize, datum));
     }
 }
 
-MemoryBuffer::MemoryBuffer(MemoryBuffer &&other) : MemoryBuffer()
+MemoryBuffer::MemoryBuffer(MemoryBuffer &&other)
 {
     *this = std::move(other);
 }

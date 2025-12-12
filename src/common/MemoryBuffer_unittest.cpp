@@ -8,7 +8,8 @@
 
 #include "common/MemoryBuffer.h"
 
-#include <gtest/gtest.h>
+#include "gmock/gmock.h"
+#include "gtest/gtest.h"
 
 using namespace angle;
 
@@ -16,7 +17,7 @@ namespace
 {
 
 // Test usage of MemoryBuffer with multiple resizes
-TEST(MemoryBufferTest, MultipleResizes)
+TEST(MemoryBuffer, MultipleResizes)
 {
     MemoryBuffer buffer;
 
@@ -42,7 +43,7 @@ TEST(MemoryBufferTest, MultipleResizes)
 }
 
 // Test usage of MemoryBuffer with reserve and then multiple resizes
-TEST(MemoryBufferTest, ReserveThenResize)
+TEST(MemoryBuffer, ReserveThenResize)
 {
     MemoryBuffer buffer;
 
@@ -71,7 +72,7 @@ TEST(MemoryBufferTest, ReserveThenResize)
 }
 
 // Test usage of MemoryBuffer with clearAndReserve and then multiple resizes
-TEST(MemoryBufferTest, ClearAndReserveThenResize)
+TEST(MemoryBuffer, ClearAndReserveThenResize)
 {
     MemoryBuffer buffer;
 
@@ -103,7 +104,7 @@ TEST(MemoryBufferTest, ClearAndReserveThenResize)
 }
 
 // Test appending and destroying MemoryBuffer
-TEST(MemoryBufferTest, AppendAndDestroy)
+TEST(MemoryBuffer, AppendAndDestroy)
 {
     MemoryBuffer bufferSrc;
     MemoryBuffer bufferDst;
@@ -140,6 +141,130 @@ TEST(MemoryBufferTest, AppendAndDestroy)
     ASSERT_EQ(bufferDst.size(), 0u);
     bufferDst.assertTotalAllocatedBytes(0u);
     bufferDst.assertTotalCopiedBytes(0u);
+}
+
+// Test that the span() method returns entire buffer.
+TEST(MemoryBuffer, Span)
+{
+    MemoryBuffer buf;
+    {
+        Span<uint8_t> s = buf.span();
+        EXPECT_EQ(s.size(), 0u);
+        EXPECT_EQ(s.data(), nullptr);
+    }
+    ASSERT_TRUE(buf.resize(2u));
+    {
+        Span<uint8_t> s = buf.span();
+        EXPECT_EQ(s.size(), 2u);
+        EXPECT_EQ(s.data(), buf.data());
+    }
+}
+
+// Test that the subspan() method returns correct portion of buffer.
+TEST(MemoryBuffer, Subspan)
+{
+    MemoryBuffer buf;
+    {
+        Span<uint8_t> s = buf.subspan(0);
+        EXPECT_EQ(s.size(), 0u);
+        EXPECT_EQ(s.data(), nullptr);
+    }
+    {
+        Span<uint8_t> s = buf.subspan(0, 0);
+        EXPECT_EQ(s.size(), 0u);
+        EXPECT_EQ(s.data(), nullptr);
+    }
+    ASSERT_TRUE(buf.resize(4u));
+    for (size_t i = 0; i < buf.size(); ++i)
+    {
+        buf[i] = i;
+    }
+    {
+        Span<uint8_t> s = buf.subspan(0, 0);
+        EXPECT_EQ(s.size(), 0u);
+    }
+    {
+        Span<uint8_t> s = buf.subspan(2, 0);
+        EXPECT_THAT(s.size(), 0u);
+    }
+    {
+        Span<uint8_t> s = buf.subspan(0, 1);
+        EXPECT_THAT(s, testing::ElementsAre(0u));
+    }
+    {
+        Span<uint8_t> s = buf.subspan(1, 2);
+        EXPECT_THAT(s, testing::ElementsAre(1u, 2u));
+    }
+    {
+        Span<uint8_t> s = buf.subspan(3);
+        EXPECT_THAT(s, testing::ElementsAre(3u));
+    }
+    {
+        Span<uint8_t> s = buf.subspan(4);
+        EXPECT_THAT(s.size(), 0u);
+    }
+}
+
+// Test that the first() method returns correct portion of buffer.
+TEST(MemoryBuffer, First)
+{
+    MemoryBuffer buf;
+    {
+        Span<uint8_t> s = buf.first(0);
+        EXPECT_EQ(s.size(), 0u);
+        EXPECT_EQ(s.data(), nullptr);
+    }
+    ASSERT_TRUE(buf.resize(4u));
+    for (size_t i = 0; i < buf.size(); ++i)
+    {
+        buf[i] = i;
+    }
+    {
+        Span<uint8_t> s = buf.first(0);
+        EXPECT_EQ(s.size(), 0u);
+    }
+    {
+        Span<uint8_t> s = buf.first(2u);
+        EXPECT_THAT(s, testing::ElementsAre(0u, 1u));
+    }
+}
+
+// Test that the last() method returns correct portion of buffer.
+TEST(MemoryBuffer, Last)
+{
+    MemoryBuffer buf;
+    {
+        Span<uint8_t> s = buf.last(0);
+        EXPECT_EQ(s.size(), 0u);
+        EXPECT_EQ(s.data(), nullptr);
+    }
+    ASSERT_TRUE(buf.resize(4u));
+    for (size_t i = 0; i < buf.size(); ++i)
+    {
+        buf[i] = i;
+    }
+    {
+        Span<uint8_t> s = buf.last(0);
+        EXPECT_EQ(s.size(), 0u);
+    }
+    {
+        Span<uint8_t> s = buf.last(2u);
+        EXPECT_THAT(s, testing::ElementsAre(2u, 3u));
+    }
+}
+
+// Test that filling a memory buffer writes the expected value.
+TEST(MemoryBuffer, Fill)
+{
+    MemoryBuffer buf;
+
+    // Test fill is a no-op on an empty buffer.
+    buf.fill(0x41);
+
+    ASSERT_TRUE(buf.resize(2));
+    buf.fill(0x41);
+    EXPECT_EQ(0x41u, buf[0]);
+    EXPECT_EQ(0x41u, buf[1]);
 }
 
 }  // namespace
