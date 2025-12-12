@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d84ae56_a9bf2e93",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-12T18:15:46Z",
+      "side": 1,
+      "message": "Nothing wrong with what you have here per se, I was just mentioning what we did in `vulkan/` for inspiration. That would let you avoid creating temp buffers and share the same vertex shader for all helpers, but it\u0027s an optimization that could be done in the future.\n\nLet me resolve this for you",
+      "parentUuid": "e3ecefbd_d65395f7",
+      "revId": "2c6e083ae696a1f034c95360dd9cb3729f48fc13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fab574fe_606946f5",
