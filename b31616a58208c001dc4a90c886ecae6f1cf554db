@@ -16,6 +16,24 @@
       "message": "Can we add a comment explaining why this requires \"highp\"?",
       "revId": "b31616a58208c001dc4a90c886ecae6f1cf554db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cb2155_de0439c4",
+        "filename": "src/compiler/translator/tree_ops/InitializeVariables.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-12T21:34:27Z",
+      "side": 1,
+      "message": "Done.\n\nFWIW, this sentence is removed two CLs later.",
+      "parentUuid": "58ccf69c_337efc57",
+      "revId": "b31616a58208c001dc4a90c886ecae6f1cf554db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
