@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84053561_20acab4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-12T00:40:31Z",
+      "side": 1,
+      "message": "Adding `SubmitCommands` to `RenderPassClosureReason` sounds good. I updated both `Reason` classes and their messages. Some functions were changed to pass submission reason instead of RP closure reason.\n\nFor `flushAndSubmitCommands()`, all RP closure reasons are now `SubmitCommands` except for `DrawOverlays` and `DeferredFlush`, where it is `AlreadySpecifiedElsewhere`.",
+      "parentUuid": "8302e51e_da77c7ea",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff276ed2_6166a428",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 4
