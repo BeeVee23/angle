@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b7aa25_1d37c241",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 7385,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-12T21:30:59Z",
+      "side": 1,
+      "message": "```suggestion\n    return queueSubmitOneOff(context, std::move(scopedCommandBuffer), protectionType, priority,\n                                VK_NULL_HANDLE, 0, \u0026queueSerial));\n```",
+      "range": {
+        "startLine": 7382,
+        "startChar": 0,
+        "endLine": 7385,
+        "endChar": 35
+      },
+      "revId": "c023ebfd07d32dd1aa9099e49e3b3e37bf1e00d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
