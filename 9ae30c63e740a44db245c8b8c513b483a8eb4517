@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f955be_d842d4e8",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-12T01:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b2f76cf_7d45ce2d",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85ca826b_bba45b8b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-11T16:39:59Z",
       "side": 1,
       "message": "Shouldn\u0027t the bytes-per-component here be adjusted?",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5750041a_4185b145",
+        "filename": "src/compiler/translator/blocklayout.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-12T01:41:35Z",
+      "side": 1,
+      "message": "This does not need to be changed, because `PackedSPIRVBlockEncoder` overrides this virtual function `encodeType`, and the `bytes-per-component` is adjusted in the overridden function `PackedSPIRVBlockEncoder::encodeType()`.\n\nThis `encodeType()` implementation is still inherited by other encoder child classes: `Std140BlockEncoder`, `HLSLBlockEncoder`, etc. We don\u0027t want to change how these encoder encode data types, and hence this implementation is left untouched.",
+      "parentUuid": "85ca826b_bba45b8b",
       "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff73775_edc38722",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-12T01:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0627fc5_c7c9671d",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f56bfa9_c61447cb",
@@ -82,6 +136,30 @@
       "writtenOn": "2025-12-11T16:39:59Z",
       "side": 1,
       "message": "Amazing, I didn\u0027t think we\u0027d bother with structs.\n\nCould you please make sure nested structs with mediump float in them work / are tested? Also arrays of structs? And arrays of nested structs?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 60
+      },
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd88aaa9_bedf9233",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 42
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-12T01:41:35Z",
+      "side": 1,
+      "message": "nested structs are covered by some existing tests, for example: \n`SimpleUniformTest.NestedStructAlignedCorrectly`\n\nI added 1 test for arrays of structs, and 1 test for arrays of nested structs. For struct, the alignment is 16 bytes, but members inside struct can be packed tighter, which can help reduce the total number of 16 bytes the struct needed.\n\nFor example: for this struct uniform:\n```\nprecision mediump float;\nstruct UniformStruct {\n    float floatMember; // offset before: 0 after: 0\n    vec2 vec2Member; // offset before: 8 after: 2\n    vec3 vec3Member; // offset before: 16 after: 6\n    vec4 vec4Member; // offset before: 32 after: 16\n};\nuniform UniformStruct uniformStructArray[3];\n```\nBefore: array stride \u003d 48\nAfter: array stride \u003d 32\n\n\n**Here are the some spirv examples after the change**\n\n```\nstruct UniformStruct {\n    float floatMember;\n    vec2 vec2Member;\n    vec3 vec3Member;\n    vec4 vec4Member;\n};\n\nuniform UniformStruct uniformStructArray[3];\n\n%53 \u003d OpTypeFloat 16\n%54 \u003d OpTypeVector %53 2\n%55 \u003d OpTypeVector %53 3\n%56 \u003d OpTypeVector %53 4\n%67 \u003d OpTypeStruct %53 %54 %55 %56\n%68 \u003d OpConstant %13 3\n%69 \u003d OpTypeArray %67 %68                  ; ArrayStride 32\n%36 \u003d OpTypeStruct %69                     ; Block\n```\n\n```\nstruct InnerStruct {\n    float innerFloatMember;\n    vec2 innerVec2Member;\n    vec3 innerVec3Member;\n    vec4 innerVec4Member;\n};\n\nstruct OuterStruct {\n    InnerStruct innerStructMember;\n    float outerFloatMember;\n    vec2 outerVec2Member;\n    vec3 outerVec3Member;\n    vec4 outerVec4Member;\n};\n\nuniform OuterStruct uniformNestedStructArray[3];\n\n%53 \u003d OpTypeFloat 16\n%54 \u003d OpTypeVector %53 2\n%55 \u003d OpTypeVector %53 3\n%56 \u003d OpTypeVector %53 4\n%67 \u003d OpTypeStruct %53 %54 %55 %56\n%68 \u003d OpTypeStruct %67 %53 %54 %55 %56\n%69 \u003d OpConstant %13 3\n%70 \u003d OpTypeArray %68 %69                  ; ArrayStride 64\n%36 \u003d OpTypeStruct %70                     ; Block\n\n```",
+      "parentUuid": "4f56bfa9_c61447cb",
       "range": {
         "startLine": 153,
         "startChar": 0,
