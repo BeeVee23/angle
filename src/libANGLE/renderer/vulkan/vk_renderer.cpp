@@ -6765,6 +6765,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // This feature flag shows reduced CPU instruction.
     ANGLE_FEATURE_CONDITION(&mFeatures, enableMergeClientAttribBuffer, true);
+
+    ANGLE_FEATURE_CONDITION(&mFeatures, simulateTileMemoryForTesting, true);
 }
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
