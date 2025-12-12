@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5949f100_e4612ae8",
+        "filename": "src/compiler/translator/blocklayout.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-12T01:55:01Z",
+      "side": 1,
+      "message": "Thank you very much for the suggestions.\n\nI like the idea you proposed, I imagine the change would be something like:\n\n```\nif (bytesPerComponent \u003c 4)\n{\n    baseAlignment \u003d bytesPerComponent;\n}\nelse\n{\n    ASSERT(bytesPerComponent \u003d\u003d 4);\n    const size_t numComponents \u003d static_cast\u003csize_t(gl::VariableComponentCount(type));\n    baseAlignment  \u003d ComponentAlignment(numComponents) * kBytesPerComponent;\n}\n\nif (bytesPerComponent \u003c 4 \u0026\u0026 isVectorStraddle(type)) {\n    adjustAlignmentForStraddleVector();\n}\n```\n\nIt doesn\u0027t sound complicated. Let me try it and see how bots like it.",
+      "parentUuid": "611c060a_d0412f7c",
+      "revId": "9ae30c63e740a44db245c8b8c513b483a8eb4517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0627fc5_c7c9671d",
