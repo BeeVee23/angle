@@ -1934,6 +1934,22 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(
             {
                 compatiblePresentModesOut->resize(compatibleModes.presentModeCount);
 
+                // Filter out VK_PRESENT_MODE_FIFO_LATEST_READY_KHR if the required feature is not
+                // enabled. Some drivers (e.g., NVIDIA) may return this mode as compatible even
+                // though the presentModeFifoLatestReady feature is not enabled.
+                // TODO(http://anglebug.com/468047549): Remove this workaround when the issue is
+                // fixed.
+                auto it =
+                    std::remove_if(compatiblePresentModesOut->begin(),
+                                   compatiblePresentModesOut->end(), [](VkPresentModeKHR mode) {
+                                       return mode == VK_PRESENT_MODE_FIFO_LATEST_READY_KHR;
+                                   });
+                compatiblePresentModesOut->resize(
+                    std::distance(compatiblePresentModesOut->begin(), it));
+
+                // Ensure at least one mode remains after filtering.
+                ASSERT(!compatiblePresentModesOut->empty());
+
                 // The implementation must always return the given present mode as compatible with
                 // itself.
                 ASSERT(IsCompatiblePresentMode(presentMode, compatiblePresentModesOut->data(),
