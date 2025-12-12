@@ -54,6 +54,14 @@ bool MemoryBuffer::reserve(size_t newCapacity)
         return true;
     }
 
+    // Memory allocators always return chunks that are at least a multiple of 8
+    // bytes, so optimize for repeated small reservations by rounding up to that
+    // boundary to use all memory already available.
+    base::CheckedNumeric<size_t> safeCapacity = newCapacity;
+    safeCapacity += 7;
+    safeCapacity &= ~7;
+    newCapacity = safeCapacity.ValueOrDie();
+
     uint8_t *newMemory = static_cast<uint8_t *>(malloc(newCapacity));
     if (newMemory == nullptr)
     {
