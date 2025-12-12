@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f407237_1c27db25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-12T01:26:05Z",
+      "side": 1,
+      "message": "Updated `flushAndSubmitCommands()` to only take `QueueSubmitReason`. The RP closure reason will be set inside this function.\nShould we just set the RP reason to `SubmitCommands` for all cases in `flushAndSubmitCommands()`?",
+      "parentUuid": "84053561_20acab4d",
+      "revId": "0979243888568816288fa09eb62059aa598cf010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff276ed2_6166a428",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 4
