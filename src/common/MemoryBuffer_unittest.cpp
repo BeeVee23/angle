@@ -295,16 +295,10 @@ TEST(ScratchBuffer, Lifetime)
     EXPECT_EQ(out->data(), oldPtr);
 
     scratch.tick();
-    EXPECT_EQ(out->data(), oldPtr);
+    out->assertDataBufferFreed();
 
     scratch.tick();
-    EXPECT_EQ(out->data(), oldPtr);
-
-    scratch.tick();
-    EXPECT_EQ(out->data(), oldPtr);
-
-    scratch.tick();
-    EXPECT_EQ(out->data(), oldPtr);
+    out->assertDataBufferFreed();
 }
 
 }  // namespace

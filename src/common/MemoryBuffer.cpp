@@ -190,7 +190,8 @@ void ScratchBuffer::tick()
         --mResetCounter;
         if (mResetCounter == 0)
         {
-            clear();
+            mResetCounter = mLifetime;
+            mScratchMemory.destroy();
         }
     }
 }
@@ -198,10 +199,7 @@ void ScratchBuffer::tick()
 void ScratchBuffer::clear()
 {
     mResetCounter = mLifetime;
-    if (mScratchMemory.size() > 0)
-    {
-        mScratchMemory.clear();
-    }
+    mScratchMemory.clear();
 }
 
 }  // namespace angle
