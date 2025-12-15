@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2229a57b_076e10eb",
+        "filename": "src/common/MemoryBuffer_unittest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-15T19:06:15Z",
+      "side": 1,
+      "message": "Shall we add a check after this line to ensure it is no-op?",
+      "revId": "f8bbc51c18761261b07acd982beb6f9c1ee4494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
