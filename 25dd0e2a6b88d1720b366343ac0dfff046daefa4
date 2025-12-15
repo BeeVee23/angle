@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46de46e_b0593660",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-15T14:51:00Z",
+      "side": 1,
+      "message": "I didn\u0027t notice this one",
+      "revId": "25dd0e2a6b88d1720b366343ac0dfff046daefa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e63e60_d10a686f",
+        "filename": "src/common/MemoryBuffer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-15T14:51:00Z",
+      "side": 1,
+      "message": "nit: Matching the coding style:\n\n```suggestion\n    {\n        // SAFETY: `mData` is always valid for `mSize`.\n```",
+      "revId": "25dd0e2a6b88d1720b366343ac0dfff046daefa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
