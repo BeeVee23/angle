@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <utility>
 
+#include "common/base/anglebase/numerics/safe_math.h"
 #include "common/debug.h"
 #include "common/unsafe_buffers.h"
 
@@ -52,6 +53,14 @@ bool MemoryBuffer::reserve(size_t newCapacity)
         // Can already accommodate newCapacity, nothing to do.
         return true;
     }
+
+    // Memory allocators give chunks that are at least a multiple of 8 bytes
+    // in size, so round up the capacity to this boundary to alllow the possible
+    // re-use of this memory when resizing marginally larger.
+    base::CheckedNumeric<size_t> safeCapacity = newCapacity;
+    safeCapacity += 7;
+    safeCapacity &= ~7;
+    newCapacity = safeCapacity.ValueOrDie();
 
     uint8_t *newMemory = static_cast<uint8_t *>(malloc(newCapacity));
     if (newMemory == nullptr)
@@ -150,21 +159,21 @@ bool ScratchBuffer::getImpl(size_t requestedSize,
                             MemoryBuffer **memoryBufferOut,
                             Optional<uint8_t> initValue)
 {
-    mScratchMemory.setSizeToCapacity();
+    static constexpr size_t kTolerance = 32;
 
-    if (mScratchMemory.size() == requestedSize)
+    if (mScratchMemory.capacity() >= requestedSize)
     {
-        mResetCounter    = mLifetime;
-        *memoryBufferOut = &mScratchMemory;
-        return true;
+        if (mScratchMemory.capacity() - requestedSize <= kTolerance)
+        {
+            mResetCounter = mLifetime;
+        }
+        else
+        {
+            tick();
+        }
+        mScratchMemory.setSize(requestedSize);
     }
-
-    if (mScratchMemory.size() > requestedSize)
-    {
-        tick();
-    }
-
-    if (mScratchMemory.size() < requestedSize)
+    else
     {
         if (!mScratchMemory.resize(requestedSize))
         {
@@ -176,9 +185,6 @@ bool ScratchBuffer::getImpl(size_t requestedSize,
             mScratchMemory.fill(initValue.value());
         }
     }
-
-    ASSERT(mScratchMemory.size() >= requestedSize);
-
     *memoryBufferOut = &mScratchMemory;
     return true;
 }

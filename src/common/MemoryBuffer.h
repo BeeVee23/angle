@@ -51,7 +51,6 @@ class MemoryBuffer final : NonCopyable
         ASSERT(size <= mCapacity);
         mSize = size;
     }
-    void setSizeToCapacity() { setSize(mCapacity); }
 
     // Sets current size to 0, but retains buffer for future use.
     void clear() { (void)resize(0); }
