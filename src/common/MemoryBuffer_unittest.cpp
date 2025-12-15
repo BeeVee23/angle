@@ -19,58 +19,71 @@ using namespace angle;
 namespace
 {
 
-// Test usage of MemoryBuffer with multiple resizes
+// Test usage of MemoryBuffer with multiple resizes, noting round-up of
+// capacity to allocator boundary.
 TEST(MemoryBuffer, MultipleResizes)
 {
     MemoryBuffer buffer;
 
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
-    buffer.assertTotalAllocatedBytes(100u);
+    ASSERT_EQ(buffer.capacity(), 104u);
+    buffer.assertTotalAllocatedBytes(104u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(300));
     ASSERT_EQ(buffer.size(), 300u);
-    buffer.assertTotalAllocatedBytes(400u);
+    ASSERT_EQ(buffer.capacity(), 304u);
+    buffer.assertTotalAllocatedBytes(408u);
     buffer.assertTotalCopiedBytes(100u);
 
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
-    buffer.assertTotalAllocatedBytes(400u);
+    ASSERT_EQ(buffer.capacity(), 304u);
+    buffer.assertTotalAllocatedBytes(408u);
     buffer.assertTotalCopiedBytes(100u);
 
     ASSERT_TRUE(buffer.resize(400));
     ASSERT_EQ(buffer.size(), 400u);
-    buffer.assertTotalAllocatedBytes(800u);
+    ASSERT_EQ(buffer.capacity(), 400u);
+    buffer.assertTotalAllocatedBytes(808u);
     buffer.assertTotalCopiedBytes(200u);
 }
 
-// Test usage of MemoryBuffer with reserve and then multiple resizes
+// Test usage of MemoryBuffer with reserve and then multiple resizes, noting
+// round-up of capacity to allocator boundary.
 TEST(MemoryBuffer, ReserveThenResize)
 {
     MemoryBuffer buffer;
 
     ASSERT_TRUE(buffer.reserve(300));
     ASSERT_EQ(buffer.size(), 0u);
+    ASSERT_EQ(buffer.capacity(), 304u);
+    buffer.assertTotalAllocatedBytes(304u);
+    buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
-    buffer.assertTotalAllocatedBytes(300u);
+    ASSERT_EQ(buffer.capacity(), 304u);
+    buffer.assertTotalAllocatedBytes(304u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(300));
     ASSERT_EQ(buffer.size(), 300u);
-    buffer.assertTotalAllocatedBytes(300u);
+    ASSERT_EQ(buffer.capacity(), 304u);
+    buffer.assertTotalAllocatedBytes(304u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
-    buffer.assertTotalAllocatedBytes(300u);
+    ASSERT_EQ(buffer.capacity(), 304u);
+    buffer.assertTotalAllocatedBytes(304u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(400));
     ASSERT_EQ(buffer.size(), 400u);
-    buffer.assertTotalAllocatedBytes(700u);
+    ASSERT_EQ(buffer.capacity(), 400u);
+    buffer.assertTotalAllocatedBytes(704u);
     buffer.assertTotalCopiedBytes(100u);
 }
 
@@ -80,8 +93,9 @@ TEST(MemoryBuffer, Clear)
     MemoryBuffer buffer;
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
+    ASSERT_EQ(buffer.capacity(), 104u);
     ASSERT_NE(buffer.data(), nullptr);
-    buffer.assertTotalAllocatedBytes(100u);
+    buffer.assertTotalAllocatedBytes(104u);
     buffer.assertTotalCopiedBytes(0u);
 
     uint8_t *oldPtr = buffer.data();
@@ -89,13 +103,15 @@ TEST(MemoryBuffer, Clear)
     buffer.clear();
     EXPECT_EQ(buffer.size(), 0u);
     EXPECT_EQ(buffer.data(), oldPtr);
-    buffer.assertTotalAllocatedBytes(100u);
+    ASSERT_EQ(buffer.capacity(), 104u);
+    buffer.assertTotalAllocatedBytes(104u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
+    ASSERT_EQ(buffer.capacity(), 104u);
     EXPECT_EQ(buffer.data(), oldPtr);
-    buffer.assertTotalAllocatedBytes(100u);
+    buffer.assertTotalAllocatedBytes(104u);
     buffer.assertTotalCopiedBytes(0u);
 }
 
@@ -106,20 +122,23 @@ TEST(MemoryBuffer, Destroy)
     MemoryBuffer buffer;
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
+    ASSERT_EQ(buffer.capacity(), 104u);
     ASSERT_NE(buffer.data(), nullptr);
-    buffer.assertTotalAllocatedBytes(100u);
+    buffer.assertTotalAllocatedBytes(104u);
     buffer.assertTotalCopiedBytes(0u);
 
     buffer.destroy();
     EXPECT_EQ(buffer.size(), 0u);
+    ASSERT_EQ(buffer.capacity(), 0u);
     buffer.assertDataBufferFreed();
     buffer.assertTotalAllocatedBytes(0u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(100));
     ASSERT_EQ(buffer.size(), 100u);
+    ASSERT_EQ(buffer.capacity(), 104u);
     ASSERT_NE(buffer.data(), nullptr);
-    buffer.assertTotalAllocatedBytes(100u);
+    buffer.assertTotalAllocatedBytes(104u);
     buffer.assertTotalCopiedBytes(0u);
 }
 
@@ -129,6 +148,7 @@ TEST(MemoryBuffer, ClearAndReserve)
     MemoryBuffer buffer;
     ASSERT_TRUE(buffer.resize(200));
     ASSERT_EQ(buffer.size(), 200u);
+    ASSERT_EQ(buffer.capacity(), 200u);
     ASSERT_NE(buffer.data(), nullptr);
     buffer.assertTotalAllocatedBytes(200u);
     buffer.assertTotalCopiedBytes(0u);
@@ -137,20 +157,23 @@ TEST(MemoryBuffer, ClearAndReserve)
 
     ASSERT_TRUE(buffer.clearAndReserve(100));
     ASSERT_EQ(buffer.size(), 0u);
+    ASSERT_EQ(buffer.capacity(), 200u);
     EXPECT_EQ(buffer.data(), oldPtr);
     buffer.assertTotalAllocatedBytes(200u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(200));
     ASSERT_EQ(buffer.size(), 200u);
+    ASSERT_EQ(buffer.capacity(), 200u);
     EXPECT_EQ(buffer.data(), oldPtr);
     buffer.assertTotalAllocatedBytes(200u);
     buffer.assertTotalCopiedBytes(0u);
 
     ASSERT_TRUE(buffer.resize(300));
     ASSERT_EQ(buffer.size(), 300u);
+    ASSERT_EQ(buffer.capacity(), 304u);
     EXPECT_NE(buffer.data(), oldPtr);
-    buffer.assertTotalAllocatedBytes(500u);
+    buffer.assertTotalAllocatedBytes(504u);
     buffer.assertTotalCopiedBytes(200u);
 }
 
