@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "bad790b3cc94ca91ee8b02ef8c828da82d5bdd96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5976004f_87d97138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-15T23:41:45Z",
+      "side": 1,
+      "message": "Hmm, could you please click CQ+2 again? It looks like the bot crashed during execution. Thanks!",
+      "revId": "bad790b3cc94ca91ee8b02ef8c828da82d5bdd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
