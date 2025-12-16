@@ -2,9 +2,9 @@
   "src/libANGLE/es3_format_type_combinations.json":
     "a1b6346f897ae0a78c900a1a7bf095bc",
   "src/libANGLE/format_map_autogen.cpp":
-    "0af6c5aba2a2392d0cd96ef1b0ea3a00",
+    "2b03a65533f7923f1377b5225dfb6330",
   "src/libANGLE/format_map_data.json":
-    "4234d7b249edacad5105d4b049339125",
+    "f7a1e304a100b850b74f69546b9463fc",
   "src/libANGLE/gen_format_map.py":
     "32b43aedcbad2aa5eaa47052cc8573ac",
   "src/libANGLE/renderer/angle_format.py":

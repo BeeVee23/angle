@@ -108,7 +108,7 @@ struct CopyTexImageImageFormat
 CopyTexImageImageFormat GetCopyTexImageImageFormat(const FunctionsGL *functions,
                                                    const angle::FeaturesGL &features,
                                                    GLenum internalFormat,
-                                                   GLenum framebufferType);
+                                                   GLenum type);
 
 struct TexStorageFormat
 {
