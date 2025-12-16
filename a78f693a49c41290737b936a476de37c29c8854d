@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aafc61e_105f8132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-16T22:26:41Z",
+      "side": 1,
+      "message": "Just make sure once IMG fix the driver we out driver version here.",
+      "revId": "a78f693a49c41290737b936a476de37c29c8854d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
