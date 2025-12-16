@@ -33,6 +33,24 @@
       "message": "Hmm, could you please click CQ+2 again? It looks like the bot crashed during execution. Thanks!",
       "revId": "bad790b3cc94ca91ee8b02ef8c828da82d5bdd96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef56368_a024a5e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-16T03:24:18Z",
+      "side": 1,
+      "message": "Thanks to Yuxin for the follow-up, the tryjobs you ran independently have now passed.",
+      "parentUuid": "5976004f_87d97138",
+      "revId": "bad790b3cc94ca91ee8b02ef8c828da82d5bdd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
