@@ -70,6 +70,24 @@
       "parentUuid": "3bb98253_d1a289c7",
       "revId": "2db1452f816960b60f509daa6f4386d9c7ff7df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22133619_b76fe8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T20:27:16Z",
+      "side": 1,
+      "message": "We use traces of real applications for this sort of work. Amirali, perhaps we could use the combination of \"cpu time\" and \"peak memory\" metrics to measure the effect of this change, do you happen to know which traces could be good to look at?",
+      "parentUuid": "98bd877e_de3595c2",
+      "revId": "2db1452f816960b60f509daa6f4386d9c7ff7df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
