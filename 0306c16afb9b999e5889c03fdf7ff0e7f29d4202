@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a0e8d1_383b0d1a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-16T23:57:02Z",
+      "side": 1,
+      "message": "Thanks. Moved the code to `CalculateMaxVertexCountForConversion()`.",
+      "parentUuid": "17021d0c_9041ffb3",
+      "range": {
+        "startLine": 705,
+        "startChar": 45,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "0306c16afb9b999e5889c03fdf7ff0e7f29d4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caef0192_2213a193",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-12-16T22:38:23Z",
       "side": 1,
       "message": "This seems a bug in `CalculateMaxVertexCountForConversion()`?",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 0
+      },
+      "revId": "0306c16afb9b999e5889c03fdf7ff0e7f29d4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb85284_61f8e2a4",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2025-12-16T23:57:02Z",
+      "side": 1,
+      "message": "I moved the code here to limit `maxNumVertices` to the source buffer limit. However, when I used `srcBuffer-\u003egetSize()`, some other tests going through the GPU path started failing. It seems that `srcBuffer-\u003egetSize()` returns a different value than `srcBuffer-\u003egetBuffer().getSize()`. Which one should be used for this purpose?",
+      "parentUuid": "caef0192_2213a193",
       "range": {
         "startLine": 706,
         "startChar": 0,
