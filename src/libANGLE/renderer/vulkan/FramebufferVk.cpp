@@ -658,10 +658,8 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
     const gl::DrawBufferMask colorAttachmentMask = mState.getColorAttachmentsMask();
     const auto &colorRenderTargets               = mRenderTargetCache.getColors();
     bool anyAttachmentWithColorspaceOverride     = false;
-    for (size_t colorIndexGL = 0; colorIndexGL < colorAttachmentMask.size(); ++colorIndexGL)
+    for (size_t colorIndexGL : colorAttachmentMask)
     {
-        if (colorAttachmentMask[colorIndexGL])
-        {
             adjustedClearColorValues[colorIndexGL] = clearColorValue;
 
             RenderTargetVk *colorRenderTarget = colorRenderTargets[colorIndexGL];
@@ -698,7 +696,6 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
                         clearColorValue, angle::Format::Get(colorRenderTargetFormat));
                 }
             }
-        }
     }
 
     const uint8_t stencilMask =
@@ -3764,6 +3761,7 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
 
         if (mDeferredClears.testDepth() || mDeferredClears.testStencil())
         {
+            VkImageAspectFlags aspectFlags = 0;
             VkClearValue clearValue = {};
 
             if (mDeferredClears.testDepth())
@@ -3771,6 +3769,7 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                 depthLoadOp                   = vk::RenderPassLoadOp::Clear;
                 clearValue.depthStencil.depth = mDeferredClears.getDepthValue();
                 mDeferredClears.reset(vk::kUnpackedDepthIndex);
+                aspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
             }
 
             if (mDeferredClears.testStencil())
@@ -3778,9 +3777,17 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                 stencilLoadOp                   = vk::RenderPassLoadOp::Clear;
                 clearValue.depthStencil.stencil = mDeferredClears.getStencilValue();
                 mDeferredClears.reset(vk::kUnpackedStencilIndex);
+                aspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
             }
 
             packedClearValues.storeDepthStencil(depthStencilAttachmentIndex, clearValue);
+
+            // Remember the latest operation is a clear call.
+            depthStencilRenderTarget->getImageForRenderPass()
+                .setCurrentSingleDepthStencilClearValue(aspectFlags, clearValue,
+                                                        depthStencilRenderTarget->getLevelIndex(),
+                                                        depthStencilRenderTarget->getLayerIndex(),
+                                                        depthStencilRenderTarget->getLayerCount());
         }
         else
         {

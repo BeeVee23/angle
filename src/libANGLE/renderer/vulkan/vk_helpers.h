@@ -2850,6 +2850,15 @@ class ImageHelper final : public Resource, public angle::Subject
     void restoreSubresourceStencilContent(gl::LevelIndex level,
                                           uint32_t layerIndex,
                                           uint32_t layerCount);
+
+    void setCurrentSingleDepthStencilClearValue(VkImageAspectFlags aspectFlags,
+                                                const VkClearValue &clearValue,
+                                                gl::LevelIndex level,
+                                                uint32_t layerIndex,
+                                                uint32_t layerCount);
+    void convertDepthStencilStoreOpToStagedClear(RenderPassStoreOp *depthStoreOp,
+                                                 RenderPassStoreOp *stencilStoreOp);
+
     angle::Result reformatStagedBufferUpdates(ContextVk *contextVk,
                                               angle::FormatID srcFormatID,
                                               angle::FormatID dstFormatID);
@@ -2962,6 +2971,8 @@ class ImageHelper final : public Resource, public angle::Subject
                           gl::LevelIndex level,
                           uint32_t layerIndex,
                           uint32_t layerCount);
+        SubresourceUpdate(const ClearUpdate &clearupdate);
+
         SubresourceUpdate(VkColorComponentFlags colorMaskFlags,
                           const VkClearColorValue &clearValue,
                           const gl::ImageIndex &imageIndex);
