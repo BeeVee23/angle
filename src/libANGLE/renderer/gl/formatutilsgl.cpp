@@ -900,8 +900,24 @@ CopyTexImageImageFormat GetCopyTexImageImageFormat(const FunctionsGL *functions,
                                                    GLenum framebufferType)
 {
     CopyTexImageImageFormat result;
-    result.internalFormat = GetTexImageNativeInternalFormat(
-        functions, features, gl::GetInternalFormatInfo(internalFormat, framebufferType));
+    // CopyTexImage2D has no explicit "type", but GetInternalFormatInfo() is keyed by the
+    // (internalFormat, type) pair. The framebuffer read type may not form a valid pair, so
+    // fall back to a canonical type, then to sized format info.
+    const gl::InternalFormat *internalFormatInfo =
+        &gl::GetInternalFormatInfo(internalFormat, framebufferType);
+    if (internalFormatInfo->internalFormat == GL_NONE)
+    {
+        internalFormatInfo = &gl::GetInternalFormatInfo(internalFormat, GL_UNSIGNED_BYTE);
+    }
+    if (internalFormatInfo->internalFormat == GL_NONE)
+    {
+        internalFormatInfo = &gl::GetSizedInternalFormatInfo(internalFormat);
+    }
+
+    result.internalFormat =
+        (internalFormatInfo->internalFormat != GL_NONE)
+            ? GetTexImageNativeInternalFormat(functions, features, *internalFormatInfo)
+            : internalFormat;
     return result;
 }
 
