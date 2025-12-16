@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8a554a_23e39f81",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-16T18:25:39Z",
+      "side": 1,
+      "message": "A reserve() method for most containers ensures that there is at least newCapacity bytes available, possibly reserving more if doing so aligns with some strategy (e.g. matching allocator granularity as in a future CL).  So to avoid painting us into a corner where a small incremental re-reserve might already be satisified, the word \u0027may\u0027 was picked.",
+      "parentUuid": "4e6ef050_2325e4f1",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d89dc90_b3ca47e7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-16T14:58:58Z",
       "side": 1,
       "message": "```suggestion\n    // Updates mCapacity iff newCapacity \u003e mCapacity. Will cause a reallocation if\n```",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b428071_da5282ae",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-16T18:25:39Z",
+      "side": 1,
+      "message": "as above.",
+      "parentUuid": "3d89dc90_b3ca47e7",
       "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff41534b_093b975e",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-16T18:25:39Z",
+      "side": 1,
+      "message": "as above.",
+      "parentUuid": "c068e5c4_24cdad34",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d8db0fd_85cf5d72",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-12-16T14:58:58Z",
       "side": 1,
       "message": "```suggestion\n    // Validate data buffer is no longer present. Needed because data() may\n```",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df557359_e201124e",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-16T18:25:39Z",
+      "side": 1,
+      "message": "as above.",
+      "parentUuid": "4d8db0fd_85cf5d72",
       "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
