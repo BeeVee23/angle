@@ -8274,6 +8274,12 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
         onRenderPassFinished(RenderPassClosureReason::AlreadySpecifiedElsewhere);
         return angle::Result::Continue;
     }
+    else if (reason == RenderPassClosureReason::ImageUseThenOutOfRPRead ||
+             reason == RenderPassClosureReason::ImageUseThenOutOfRPWrite)
+    {
+        // Outside render pass needs to access image data, we must make sure VkImage has valid data.
+        mRenderPassCommands->disableDepthStencilStageClearLoadOpOptimization();
+    }
 
     // Set dirty bits if render pass was open (and thus will be closed).
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;

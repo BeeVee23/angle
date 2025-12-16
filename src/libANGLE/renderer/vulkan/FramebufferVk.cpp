@@ -658,10 +658,8 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
     const gl::DrawBufferMask colorAttachmentMask = mState.getColorAttachmentsMask();
     const auto &colorRenderTargets               = mRenderTargetCache.getColors();
     bool anyAttachmentWithColorspaceOverride     = false;
-    for (size_t colorIndexGL = 0; colorIndexGL < colorAttachmentMask.size(); ++colorIndexGL)
+    for (size_t colorIndexGL : colorAttachmentMask)
     {
-        if (colorAttachmentMask[colorIndexGL])
-        {
             adjustedClearColorValues[colorIndexGL] = clearColorValue;
 
             RenderTargetVk *colorRenderTarget = colorRenderTargets[colorIndexGL];
@@ -698,7 +696,6 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
                         clearColorValue, angle::Format::Get(colorRenderTargetFormat));
                 }
             }
-        }
     }
 
     const uint8_t stencilMask =
@@ -1678,6 +1675,12 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             }
             else
             {
+                if (drawRenderTarget->getImageForWrite().hasAnyRenderPassUsageFlags() &&
+                    contextVk->hasStartedRenderPass())
+                {
+                    contextVk->getStartedRenderPassCommands()
+                        .disableDepthStencilStageClearLoadOpOptimization();
+                }
                 // See comment for the draw-based color blit.  The render pass must be flushed
                 // before creating the views.
                 ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(

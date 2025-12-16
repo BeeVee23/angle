@@ -1420,6 +1420,7 @@ RenderPassCommandBufferHelper::RenderPassCommandBufferHelper()
       mValidTransformFeedbackBufferCount(0),
       mRebindTransformFeedbackBuffers(false),
       mIsTransformFeedbackActiveUnpaused(false),
+      mIsDepthStencilStageClearLoadOpAllowed(true),
       mPreviousSubpassesCmdCount(0),
       mDepthStencilAttachmentIndex(kAttachmentIndexInvalid),
       mColorAttachmentsCount(0),
@@ -1468,6 +1469,7 @@ angle::Result RenderPassCommandBufferHelper::reset(
     mRenderPassStarted                     = false;
     mValidTransformFeedbackBufferCount     = 0;
     mRebindTransformFeedbackBuffers        = false;
+    mIsDepthStencilStageClearLoadOpAllowed = true;
     mHasShaderStorageOutput                = false;
     mHasGLMemoryBarrierIssued              = false;
     mPreviousSubpassesCmdCount             = 0;
@@ -2058,23 +2060,55 @@ void RenderPassCommandBufferHelper::finalizeDepthStencilLoadStore(Context *conte
         stencilStoreOp = RenderPassStoreOp::DontCare;
     }
 
+    ImageHelper *depthStencilImage = mDepthAttachment.getImage();
     // If the image is being written to, mark its contents defined.
     // This has to be done after storeOp has been finalized.
-    ASSERT(mDepthAttachment.getImage() == mStencilAttachment.getImage());
-    if (!mDepthAttachment.getImage()->hasRenderPassUsageFlag(
-            RenderPassUsage::DepthReadOnlyAttachment))
+    ASSERT(depthStencilImage == mStencilAttachment.getImage());
+    if (!depthStencilImage->hasRenderPassUsageFlag(RenderPassUsage::DepthReadOnlyAttachment))
     {
         if (depthStoreOp == RenderPassStoreOp::Store)
         {
             mDepthAttachment.restoreContent();
         }
     }
-    if (!mStencilAttachment.getImage()->hasRenderPassUsageFlag(
-            RenderPassUsage::StencilReadOnlyAttachment))
+    if (!depthStencilImage->hasRenderPassUsageFlag(RenderPassUsage::StencilReadOnlyAttachment))
     {
         if (stencilStoreOp == RenderPassStoreOp::Store)
         {
             mStencilAttachment.restoreContent();
+        }
+    }
+
+    if (mIsDepthStencilStageClearLoadOpAllowed)
+    {
+        // If we know the current content is just the clear value, we could just convert it to
+        // staged clear update to avoid more expensive storeOp.
+        VkImageAspectFlags dsAspectFlags = 0;
+        gl::ImageIndex imageIndex;
+        if (!mDepthAttachment.hasWriteAccess() && depthLoadOp == RenderPassLoadOp::Clear &&
+            depthStoreOp == RenderPassStoreOp::Store)
+        {
+            dsAspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
+            imageIndex = mDepthAttachment.getImageIndex();
+        }
+        if (!mStencilAttachment.hasWriteAccess() && stencilLoadOp == RenderPassLoadOp::Clear &&
+            stencilStoreOp == RenderPassStoreOp::Store &&
+            (!imageIndex.valid() || imageIndex == mStencilAttachment.getImageIndex()))
+        {
+            dsAspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
+        }
+        if (dsAspectFlags == depthStencilImage->getAspectFlags())
+        {
+            depthStencilImage->stageClearAndInvalidateContent(
+                imageIndex, dsAspectFlags, mClearValues[mDepthStencilAttachmentIndex]);
+            if (dsAspectFlags & VK_IMAGE_ASPECT_DEPTH_BIT)
+            {
+                depthStoreOp = RenderPassStoreOp::DontCare;
+            }
+            if (dsAspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT)
+            {
+                stencilStoreOp = RenderPassStoreOp::DontCare;
+            }
         }
     }
 
@@ -8911,10 +8945,9 @@ void ImageHelper::invalidateSubresourceContentImpl(vk::ErrorContext *context,
     {
         VkClearValue clearValue;
         clearValue.color = kEmulatedInitColorValue;
-
+        const ClearUpdate clearUpdate(aspect, clearValue, level.get(), layerIndex, layerCount);
         prependSubresourceUpdate(
-            level, SubresourceUpdate(aspect, clearValue, level, layerIndex, layerCount));
-        mSubresourceUpdates[level.get()].front().updateSource = UpdateSource::ClearAfterInvalidate;
+            level, SubresourceUpdate(UpdateSource::ClearAfterInvalidate, clearUpdate));
     }
 }
 
@@ -9318,6 +9351,26 @@ void ImageHelper::stageClear(const gl::ImageIndex &index,
 {
     gl::LevelIndex updateLevelGL(index.getLevelIndex());
     appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
+}
+
+void ImageHelper::stageClearAndInvalidateContent(const gl::ImageIndex &index,
+                                                 VkImageAspectFlags aspectFlags,
+                                                 const VkClearValue &clearValue)
+{
+    gl::LevelIndex updateLevelGL(index.getLevelIndex());
+    appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
+
+    uint8_t layerRangeBits = GetContentDefinedLayerRangeBits(
+        index.getLayerIndex(), index.getLayerCount(), kMaxContentDefinedLayerCount);
+    LevelIndex levelVk = toVkLevel(updateLevelGL);
+    if (aspectFlags == VK_IMAGE_ASPECT_STENCIL_BIT)
+    {
+        clearLevelStencilContentDefined(levelVk, layerRangeBits);
+    }
+    else
+    {
+        clearLevelContentDefined(levelVk, layerRangeBits);
+    }
 }
 
 void ImageHelper::stageRobustResourceClear(const gl::ImageIndex &index)
@@ -11434,6 +11487,16 @@ ImageHelper::SubresourceUpdate::SubresourceUpdate(VkImageAspectFlags aspectFlags
     data.clear.layerIndex     = layerIndex;
     data.clear.layerCount     = layerCount;
     data.clear.colorMaskFlags = 0;
+}
+
+ImageHelper::SubresourceUpdate::SubresourceUpdate(UpdateSource updateSource,
+                                                  const ClearUpdate &clearupdate)
+    : updateSource(UpdateSource::Clear)
+{
+    ASSERT(updateSource == UpdateSource::Clear ||
+           updateSource == UpdateSource::ClearAfterInvalidate);
+    refCounted.image = nullptr;
+    data.clear       = clearupdate;
 }
 
 ImageHelper::SubresourceUpdate::SubresourceUpdate(VkColorComponentFlags colorMaskFlags,

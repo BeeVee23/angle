@@ -1218,6 +1218,11 @@ class RenderPassAttachment final
         return mImage == image && mImageSiblingSerial.getValue() == imageSiblingSerial.getValue();
     }
 
+    gl::ImageIndex getImageIndex() const
+    {
+        return gl::ImageIndex::Make2DArrayRange(mLevelIndex.get(), mLayerIndex, mLayerCount);
+    }
+
   private:
     bool hasWriteAfterInvalidate(uint32_t currentCmdCount) const;
     bool isInvalidated(uint32_t currentCmdCount) const;
@@ -1316,6 +1321,10 @@ constexpr RenderPassUsageFlags kDepthStencilReadOnlyBits = RenderPassUsageFlags(
     {RenderPassUsage::DepthReadOnlyAttachment, RenderPassUsage::StencilReadOnlyAttachment});
 constexpr RenderPassUsageFlags kDepthStencilFeedbackModeBits = RenderPassUsageFlags(
     {RenderPassUsage::DepthFeedbackLoop, RenderPassUsage::StencilFeedbackLoop});
+constexpr RenderPassUsageFlags kDepthStencilReadWriteBits = RenderPassUsageFlags(
+    {RenderPassUsage::RenderTargetAttachment, RenderPassUsage::DepthReadOnlyAttachment,
+     RenderPassUsage::StencilReadOnlyAttachment, RenderPassUsage::DepthFeedbackLoop,
+     RenderPassUsage::StencilFeedbackLoop});
 
 // The following are used to help track the state of an invalidated attachment.
 // This value indicates an "infinite" CmdCount that is not valid for comparing
@@ -1961,6 +1970,10 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                                                        angle::VulkanPerfCounters *countersOut);
 
     bool isDefault() const { return mFramebuffer.isDefault(); }
+    void disableDepthStencilStageClearLoadOpOptimization()
+    {
+        mIsDepthStencilStageClearLoadOpAllowed = false;
+    }
 
   private:
     uint32_t getSubpassCommandBufferCount() const { return mCurrentSubpassCommandBufferIndex + 1; }
@@ -2019,6 +2032,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     uint32_t mValidTransformFeedbackBufferCount;
     bool mRebindTransformFeedbackBuffers;
     bool mIsTransformFeedbackActiveUnpaused;
+    bool mIsDepthStencilStageClearLoadOpAllowed;
 
     // State tracking for whether to optimize the storeOp to DONT_CARE
     uint32_t mPreviousSubpassesCmdCount;
@@ -2554,6 +2568,9 @@ class ImageHelper final : public Resource, public angle::Subject
     void stageClear(const gl::ImageIndex &index,
                     VkImageAspectFlags aspectFlags,
                     const VkClearValue &clearValue);
+    void stageClearAndInvalidateContent(const gl::ImageIndex &index,
+                                        VkImageAspectFlags aspectFlags,
+                                        const VkClearValue &clearValue);
 
     // Stage a clear based on robust resource init.
     angle::Result stageRobustResourceClearWithFormat(ContextVk *contextVk,
@@ -2962,6 +2979,8 @@ class ImageHelper final : public Resource, public angle::Subject
                           gl::LevelIndex level,
                           uint32_t layerIndex,
                           uint32_t layerCount);
+        SubresourceUpdate(UpdateSource updateSource, const ClearUpdate &clearupdate);
+
         SubresourceUpdate(VkColorComponentFlags colorMaskFlags,
                           const VkClearColorValue &clearValue,
                           const gl::ImageIndex &imageIndex);

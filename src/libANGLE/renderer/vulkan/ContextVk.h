@@ -538,6 +538,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                 vk::ImageHelper *image)
     {
         ASSERT(mRenderPassCommands->started());
+        ASSERT(!image->hasStagedUpdatesForSubresource(level, layerStart, layerCount));
         mRenderPassCommands->imageWrite(this, level, layerStart, layerCount, aspectFlags,
                                         imageAccess, image);
     }
@@ -551,6 +552,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                      vk::PackedAttachmentIndex packedAttachmentIndex)
     {
         ASSERT(mRenderPassCommands->started());
+        ASSERT(!image->hasStagedUpdatesForSubresource(level, layerStart, layerCount));
         mRenderPassCommands->colorImagesDraw(level, layerStart, layerCount, image, resolveImage,
                                              imageSiblingSerial, packedAttachmentIndex);
     }
@@ -574,6 +576,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                             UniqueSerial imageSiblingSerial)
     {
         ASSERT(mRenderPassCommands->started());
+        ASSERT(!image->hasStagedUpdatesForSubresource(level, layerStart, layerCount));
         mRenderPassCommands->depthStencilImagesDraw(level, layerStart, layerCount, image,
                                                     resolveImage, imageSiblingSerial);
     }
