@@ -16,6 +16,52 @@
       "message": "@mpdenton@chromium.org ICYMI",
       "revId": "1f79d0bb7cefc142afc0cc1d9e61857d9f4f711b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf54578_8a2d619e",
+        "filename": "src/compiler/translator/ir/src/transform/remove_unused_framebuffer_fetch.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-12-16T00:17:49Z",
+      "side": 1,
+      "message": "I know we have things like this everywhere but it always feel a little error prone to list out the opcodes that have pointers without making it reusable. We probably aren\u0027t adding more opcodes but if there ever were more opcodes to be added, we\u0027d miss all the `match` statements that use default cases.\n\nIt\u0027s hard to make it reusable while combining it with other behavior (like tracking use of discard), so nothing really to be done here.",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 21
+      },
+      "revId": "1f79d0bb7cefc142afc0cc1d9e61857d9f4f711b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12f8e17_b1e15b46",
+        "filename": "src/tests/gl_tests/FramebufferFetchTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6992,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2025-12-16T00:17:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t this also write to the input variable in the main() function body",
+      "range": {
+        "startLine": 6992,
+        "startChar": 45,
+        "endLine": 6992,
+        "endChar": 62
+      },
+      "revId": "1f79d0bb7cefc142afc0cc1d9e61857d9f4f711b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
