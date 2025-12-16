@@ -182,8 +182,7 @@ size_t GetVertexCountForRange(GLint64 srcBufferBytes,
         return 0;
     }
 
-    size_t numVertices =
-        static_cast<size_t>(srcBufferBytes + srcVertexStride - 1) / srcVertexStride;
+    size_t numVertices = static_cast<size_t>(srcBufferBytes) / srcVertexStride;
     return numVertices;
 }
 
