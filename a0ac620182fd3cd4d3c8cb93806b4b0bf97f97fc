@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98905794_10e6600d",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T15:14:08Z",
+      "side": 1,
+      "message": "Is there a need to check for other types? `GL_UNSIGNED_BYTE` is very common, but it\u0027s not correct for every format, should `framebufferType` be consulted to know signed-ness etc?",
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0836adcb_5e61a4f8",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T15:14:08Z",
+      "side": 1,
+      "message": "Should this be done first, in case `internalFormat` is already sized?",
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ff8c48e_fe070954",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 2
@@ -14,6 +48,30 @@
       "writtenOn": "2025-12-16T07:42:51Z",
       "side": 1,
       "message": "Since I don\u0027t have a device running macOS, I can\u0027t locally test whether this patch also fixes the tests that were skipped on macOS.\n\nIt would be great if someone could help me confirm the fix on macOS or grant me permission to click CQ+1.",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 106
+      },
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4617b0_91a06472",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T15:14:08Z",
+      "side": 1,
+      "message": "Thanks for the fix!\n\nYou should be able to CQ+1 now. Please bear in mind that on ANGLE we don\u0027t have a terribly large bot capacity. In cases like this, you should be able to run the `mac-test` bot only first to confirm the fix before running the whole CQ.",
+      "parentUuid": "0ff8c48e_fe070954",
       "range": {
         "startLine": 351,
         "startChar": 0,
