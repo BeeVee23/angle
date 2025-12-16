@@ -10,6 +10,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include <optional>
+
 #include "common/Optional.h"
 #include "common/angleutils.h"
 #include "common/debug.h"
@@ -38,12 +40,15 @@ class MemoryBuffer final : NonCopyable
     [[nodiscard]] bool resize(size_t newSize);
 
     // Updates mCapacity iff newCapacity > mCapacity. May cause a reallocation if
-    // newCapacity > mCapacity.
-    [[nodiscard]] bool reserve(size_t newCapacity);
+    // newCapacity > mCapacity. Upon success, the return value is a span describing
+    // the entire reserved buffer, which is useful since span() only returns a span
+    // up to size() bytes.
+    [[nodiscard]] std::optional<angle::Span<uint8_t>> reserve(size_t newCapacity);
 
     // Sets size to zero and updates mCapacity iff newCapacity > mCapacity. May cause
     // a reallocation if newCapacity is greater than mCapacity prior to the clear.
-    [[nodiscard]] bool clearAndReserve(size_t newCapacity);
+    // Return value is as described for reserve().
+    [[nodiscard]] std::optional<angle::Span<uint8_t>> clearAndReserve(size_t newCapacity);
 
     // Sets size bound by capacity.
     void setSize(size_t size)
@@ -51,7 +56,6 @@ class MemoryBuffer final : NonCopyable
         ASSERT(size <= mCapacity);
         mSize = size;
     }
-    void setSizeToCapacity() { setSize(mCapacity); }
 
     // Sets current size to 0, but retains buffer for future use.
     void clear() { (void)resize(0); }
