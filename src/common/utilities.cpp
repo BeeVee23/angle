@@ -69,6 +69,27 @@ gl::IndexRange ComputeTypedIndexRange(const IndexType *indices,
     return gl::IndexRange(minIndex, maxIndex);
 }
 
+template <typename T>
+T ArraySizeProduct(const std::vector<unsigned int> &arraySizes)
+{
+    T arraySizeProduct = 1u;
+    for (unsigned int arraySize : arraySizes)
+    {
+        arraySizeProduct *= arraySize;
+    }
+    return arraySizeProduct;
+}
+
+template <typename T>
+T InnerArraySizeProduct(const std::vector<unsigned int> &arraySizes)
+{
+    T arraySizeProduct = 1u;
+    for (size_t index = 0; index + 1 < arraySizes.size(); ++index)
+    {
+        arraySizeProduct *= arraySizes[index];
+    }
+    return arraySizeProduct;
+}
 }  // anonymous namespace
 
 namespace gl
@@ -976,27 +997,53 @@ bool SamplerNameContainsNonZeroArrayElement(const std::string &name)
 
 unsigned int ArraySizeProduct(const std::vector<unsigned int> &arraySizes)
 {
-    unsigned int arraySizeProduct = 1u;
-    for (unsigned int arraySize : arraySizes)
-    {
-        arraySizeProduct *= arraySize;
-    }
-    return arraySizeProduct;
+    return ::ArraySizeProduct<unsigned int>(arraySizes);
+}
+
+angle::base::CheckedNumeric<unsigned int> CheckedArraySizeProduct(
+    const std::vector<unsigned int> &arraySizes)
+{
+    return ::ArraySizeProduct<angle::base::CheckedNumeric<unsigned int>>(arraySizes);
 }
 
 unsigned int InnerArraySizeProduct(const std::vector<unsigned int> &arraySizes)
 {
-    unsigned int arraySizeProduct = 1u;
-    for (size_t index = 0; index + 1 < arraySizes.size(); ++index)
-    {
-        arraySizeProduct *= arraySizes[index];
-    }
-    return arraySizeProduct;
+    return ::InnerArraySizeProduct<unsigned int>(arraySizes);
+}
+
+angle::base::CheckedNumeric<unsigned int> CheckedInnerArraySizeProduct(
+    const std::vector<unsigned int> &arraySizes)
+{
+    return ::InnerArraySizeProduct<angle::base::CheckedNumeric<unsigned int>>(arraySizes);
 }
 
 unsigned int OutermostArraySize(const std::vector<unsigned int> &arraySizes)
 {
     return arraySizes.empty() || arraySizes.back() == 0 ? 1 : arraySizes.back();
+}
+
+angle::base::CheckedNumeric<unsigned int> GetShaderVariableExternalSize(
+    const sh::ShaderVariable &var)
+{
+    angle::base::CheckedNumeric<unsigned int> memorySize = 0;
+
+    if (var.isStruct())
+    {
+        // Have a structure, need to compute the structure size.
+        for (const auto &field : var.fields)
+        {
+            memorySize += GetShaderVariableExternalSize(field);
+        }
+    }
+    else
+    {
+        memorySize += VariableExternalSize(var.type);
+    }
+
+    // multiply by array size to get total memory size of this variable / struct.
+    memorySize *= CheckedArraySizeProduct(var.arraySizes);
+
+    return memorySize;
 }
 
 unsigned int ParseArrayIndex(const std::string &name, size_t *nameLengthWithoutArrayIndexOut)

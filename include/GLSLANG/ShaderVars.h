@@ -104,8 +104,6 @@ struct ShaderVariable
     // ARRAY_SIZE value that can be queried through the API.
     unsigned int getBasicTypeElementCount() const;
 
-    unsigned int getExternalSize() const;
-
     bool isStruct() const { return !fields.empty(); }
     const std::string &getStructName() const { return structOrBlockName; }
     void setStructName(const std::string &newName) { structOrBlockName = newName; }

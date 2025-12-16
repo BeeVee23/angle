@@ -200,10 +200,12 @@ BlockMemberInfo BlockLayoutEncoder::encodeType(GLenum type,
     getBlockLayoutInfo(type, bytesPerComponent, arraySizes, isRowMajorMatrix, &arrayStride,
                        &matrixStride);
 
+    const uint32_t totalArraySize =
+        gl::CheckedArraySizeProduct(arraySizes).ValueOrDefault(std::numeric_limits<int32_t>::max());
     const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset * kBytesPerComponent),
                                      static_cast<int>(arrayStride * kBytesPerComponent),
                                      static_cast<int>(matrixStride * kBytesPerComponent),
-                                     gl::ArraySizeProduct(arraySizes), isRowMajorMatrix);
+                                     static_cast<int>(totalArraySize), isRowMajorMatrix);
 
     advanceOffset(type, bytesPerComponent, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
 
@@ -214,15 +216,19 @@ BlockMemberInfo BlockLayoutEncoder::encodeArrayOfPreEncodedStructs(
     size_t size,
     const std::vector<unsigned int> &arraySizes)
 {
-    const unsigned int innerArraySizeProduct = gl::InnerArraySizeProduct(arraySizes);
+    const unsigned int innerArraySizeProduct =
+        gl::CheckedInnerArraySizeProduct(arraySizes)
+            .ValueOrDefault(std::numeric_limits<uint32_t>::max());
     const unsigned int outermostArraySize    = gl::OutermostArraySize(arraySizes);
+    const uint32_t totalArraySize =
+        gl::CheckedArraySizeProduct(arraySizes).ValueOrDefault(std::numeric_limits<int32_t>::max());
 
     // The size of struct is expected to be already aligned appropriately.
     const size_t arrayStride = size * innerArraySizeProduct;
     GLenum type              = GL_INVALID_ENUM;
     const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset * kBytesPerComponent),
                                      static_cast<int>(arrayStride), -1,
-                                     gl::ArraySizeProduct(arraySizes), false);
+                                     static_cast<int>(totalArraySize), false);
 
     angle::base::CheckedNumeric<size_t> checkedOffset(arrayStride);
     checkedOffset *= outermostArraySize;
@@ -309,8 +315,10 @@ BlockMemberInfo PackedSPIRVBlockEncoder::encodeType(GLenum type,
     getBlockLayoutInfo(type, bytesPerComponent, arraySizes, isRowMajorMatrix, &arrayStride,
                        &matrixStride);
 
+    const uint32_t totalArraySize =
+        gl::CheckedArraySizeProduct(arraySizes).ValueOrDefault(std::numeric_limits<int32_t>::max());
     const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset), arrayStride,
-                                     matrixStride, gl::ArraySizeProduct(arraySizes),
+                                     matrixStride, static_cast<int>(totalArraySize),
                                      isRowMajorMatrix);
 
     advanceOffset(type, bytesPerComponent, arraySizes, isRowMajorMatrix, arrayStride, matrixStride);
@@ -324,15 +332,19 @@ BlockMemberInfo PackedSPIRVBlockEncoder::encodeArrayOfPreEncodedStructs(
 {
     // Similar to BlockLayoutEncoder::encodeArrayOfPreEncodedStructs, except mCurrentOffset tracks
     // offset in number of byte, instead of number of 4-byte.
-    const unsigned int innerArraySizeProduct = gl::InnerArraySizeProduct(arraySizes);
+    const unsigned int innerArraySizeProduct =
+        gl::CheckedInnerArraySizeProduct(arraySizes)
+            .ValueOrDefault(std::numeric_limits<uint32_t>::max());
     const unsigned int outermostArraySize    = gl::OutermostArraySize(arraySizes);
+    const uint32_t totalArraySize =
+        gl::CheckedArraySizeProduct(arraySizes).ValueOrDefault(std::numeric_limits<int32_t>::max());
 
     // The size of struct is expected to be already aligned appropriately.
     const size_t arrayStride = size * innerArraySizeProduct;
     GLenum type              = GL_INVALID_ENUM;
     const BlockMemberInfo memberInfo(type, static_cast<int>(mCurrentOffset),
                                      static_cast<int>(arrayStride), -1,
-                                     gl::ArraySizeProduct(arraySizes), false);
+                                     static_cast<int>(totalArraySize), false);
 
     angle::base::CheckedNumeric<size_t> checkedOffset(arrayStride);
     checkedOffset *= outermostArraySize;
@@ -436,7 +448,7 @@ void PackedSPIRVBlockEncoder::advanceOffset(GLenum type,
     if (!arraySizes.empty())
     {
         angle::base::CheckedNumeric<size_t> checkedOffset(arrayStride);
-        checkedOffset *= gl::ArraySizeProduct(arraySizes);
+        checkedOffset *= gl::CheckedArraySizeProduct(arraySizes);
         checkedOffset += mCurrentOffset;
         mCurrentOffset = checkedOffset.ValueOrDefault(std::numeric_limits<size_t>::max());
     }
@@ -560,7 +572,7 @@ void Std140BlockEncoder::advanceOffset(GLenum type,
     if (!arraySizes.empty())
     {
         angle::base::CheckedNumeric<size_t> checkedOffset(arrayStride);
-        checkedOffset *= gl::ArraySizeProduct(arraySizes);
+        checkedOffset *= gl::CheckedArraySizeProduct(arraySizes);
         checkedOffset += mCurrentOffset;
         mCurrentOffset = checkedOffset.ValueOrDefault(std::numeric_limits<size_t>::max());
     }
@@ -802,7 +814,10 @@ void BlockEncoderVisitor::enterArrayElement(const sh::ShaderVariable &arrayVar,
         if (arrayElement == 0)
         {
             mTopLevelArraySize          = arrayVar.getOutermostArraySize();
-            mTopLevelArrayStride        = arrayVar.getInnerArraySizeProduct();
+            const uint32_t innerArraySizeProduct =
+                gl::CheckedInnerArraySizeProduct(arrayVar.arraySizes)
+                    .ValueOrDefault(std::numeric_limits<int32_t>::max());
+            mTopLevelArrayStride        = innerArraySizeProduct;
             mIsTopLevelArrayStrideReady = false;
         }
         else

@@ -756,7 +756,8 @@ unsigned int TCompiler::getSharedMemorySize() const
     unsigned int sharedMemSize = 0;
     for (const sh::ShaderVariable &var : mSharedVariables)
     {
-        sharedMemSize += var.getExternalSize();
+        const unsigned int varSize = gl::GetShaderVariableExternalSize(var).ValueOrDie();
+        sharedMemSize += varSize;
     }
 
     return sharedMemSize;

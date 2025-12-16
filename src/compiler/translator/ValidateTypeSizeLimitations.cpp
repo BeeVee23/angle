@@ -115,8 +115,19 @@ class ValidateTypeSizeLimitationsTraverser : public TIntermTraverser
             // calculation matters.  Instead, for arrays, the size is reduced to 2 (so array-ness
             // and padding is taken into account), and the total size is derived from the array
             // size.
+            const angle::base::CheckedNumeric<uint32_t> checkedArraySizeProduct =
+                shaderVar.isArray() ? gl::CheckedArraySizeProduct(shaderVar.arraySizes) : 1;
             const uint32_t arraySizeProduct =
-                shaderVar.isArray() ? shaderVar.getArraySizeProduct() : 1;
+                checkedArraySizeProduct.ValueOrDefault(std::numeric_limits<uint32_t>::max());
+            // If the array size itself is too large, don't bother with the rest of the
+            // calculations.
+            if (arraySizeProduct > kMaxTotalPrivateVariableSizeInBytes)
+            {
+                error(location, "Size of declared variable exceeds implementation-defined limit",
+                      variable.name());
+                return false;
+            }
+
             if (arraySizeProduct > 1)
             {
                 shaderVar.arraySizes.resize(1);

@@ -2504,6 +2504,20 @@ void main() {
                   "'a' : Size of declared private variable exceeds implementation-defined limit");
 }
 
+// Test that too large varyings are rejected when there is a multidimensional array and the array
+// size product overflows uint32_t.
+TEST_P(GLSLValidationTest_ES31, LargeMultidimensionalArray)
+{
+    constexpr char kVS[] = R"(#version 310 es
+precision mediump float;
+float a[65536][65536];
+void main() {
+    gl_Position = vec4(a[0][0]);
+})";
+    validateError(GL_VERTEX_SHADER, kVS,
+                  "'a' : Size of declared private variable exceeds implementation-defined limit");
+}
+
 // Test that too large color outputs are rejected
 TEST_P(GLSLValidationTest_ES3, LargeColorOutput)
 {
