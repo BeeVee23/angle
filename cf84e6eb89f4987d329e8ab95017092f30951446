@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5afb0ab_922e4104",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-16T21:52:11Z",
+      "side": 1,
+      "message": "nit: is `is is` a typo? Can we correct it in any followup changes? Thank you.",
+      "revId": "cf84e6eb89f4987d329e8ab95017092f30951446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
