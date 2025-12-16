@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15858aab_b88a0567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-16T18:37:12Z",
+      "side": 1,
+      "message": "Thanks for the review, is there any way to measure the consequences in terms of memory overhead vs. reallocation costs?",
+      "revId": "2db1452f816960b60f509daa6f4386d9c7ff7df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
