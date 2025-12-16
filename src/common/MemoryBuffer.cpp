@@ -37,7 +37,7 @@ void MemoryBuffer::destroy()
 
 bool MemoryBuffer::resize(size_t newSize)
 {
-    if (!reserve(newSize))
+    if (!reserve_xx(newSize))
     {
         return false;
     }
@@ -45,18 +45,19 @@ bool MemoryBuffer::resize(size_t newSize)
     return true;
 }
 
-bool MemoryBuffer::reserve(size_t newCapacity)
+std::optional<angle::Span<uint8_t>> MemoryBuffer::reserve_xx(size_t newCapacity)
 {
     if (newCapacity <= mCapacity)
     {
         // Can already accommodate newCapacity, nothing to do.
-        return true;
+        // SAFETY: mData is always valid for mCacpacity bytes.
+        return ANGLE_UNSAFE_BUFFERS(angle::Span(mData, mCapacity));
     }
 
     uint8_t *newMemory = static_cast<uint8_t *>(malloc(newCapacity));
     if (newMemory == nullptr)
     {
-        return false;
+        return std::nullopt;
     }
 
 // Book keeping
@@ -77,13 +78,15 @@ bool MemoryBuffer::reserve(size_t newCapacity)
 
     free(std::exchange(mData, newMemory));
     mCapacity = newCapacity;
-    return true;
+
+    // SAFETY: mData is always valid for mCacpacity bytes.
+    return ANGLE_UNSAFE_BUFFERS(angle::Span(mData, mCapacity));
 }
 
-bool MemoryBuffer::clearAndReserve(size_t newCapacity)
+std::optional<angle::Span<uint8_t>> MemoryBuffer::clearAndReserve_xx(size_t newCapacity)
 {
     clear();
-    return reserve(newCapacity);
+    return reserve_xx(newCapacity);
 }
 
 void MemoryBuffer::fill(uint8_t datum)
@@ -150,7 +153,7 @@ bool ScratchBuffer::getImpl(size_t requestedSize,
                             MemoryBuffer **memoryBufferOut,
                             Optional<uint8_t> initValue)
 {
-    mScratchMemory.setSizeToCapacity();
+    mScratchMemory.setSize(mScratchMemory.capacity());
 
     if (mScratchMemory.size() == requestedSize)
     {

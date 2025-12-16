@@ -1155,13 +1155,16 @@ bool CompressBlob(const size_t cacheSize, const uint8_t *cacheData, MemoryBuffer
     uLong actualCompressedSize   = expectedCompressedSize;
 
     // Clear previous contents and reserve enough memory.
-    if (!compressedData->clearAndReserve(expectedCompressedSize))
+    std::optional<angle::Span<uint8_t>> reservation =
+        compressedData->clearAndReserve_xx(expectedCompressedSize);
+
+    if (!reservation)
     {
         ERR() << "Failed to allocate memory for compression";
         return false;
     }
 
-    int zResult = zlib_internal::GzipCompressHelper(compressedData->data(), &actualCompressedSize,
+    int zResult = zlib_internal::GzipCompressHelper(reservation->data(), &actualCompressedSize,
                                                     cacheData, uncompressedSize, nullptr, nullptr);
 
     if (zResult != Z_OK)
@@ -1201,15 +1204,18 @@ bool DecompressBlob(const uint8_t *compressedData,
     }
 
     // Clear previous contents and reserve enough memory.
-    if (!uncompressedData->clearAndReserve(uncompressedSize))
+    std::optional<angle::Span<uint8_t>> reservation =
+        uncompressedData->clearAndReserve_xx(uncompressedSize);
+
+    if (!reservation)
     {
         ERR() << "Failed to allocate memory for decompression";
         return false;
     }
 
     uLong destLen = uncompressedSize;
-    int zResult   = zlib_internal::GzipUncompressHelper(
-        uncompressedData->data(), &destLen, compressedData, static_cast<uLong>(compressedSize));
+    int zResult = zlib_internal::GzipUncompressHelper(reservation->data(), &destLen, compressedData,
+                                                      static_cast<uLong>(compressedSize));
 
     if (zResult != Z_OK)
     {
