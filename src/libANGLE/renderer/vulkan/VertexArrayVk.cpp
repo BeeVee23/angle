@@ -701,6 +701,15 @@ angle::Result VertexArrayVk::convertVertexBufferCPU(ContextVk *contextVk,
         size_t dstOffset        = 0;
         const uint8_t *srcBytes = src + srcOffset;
         size_t bytesToCopy      = maxNumVertices * dstFormat.pixelBytes;
+
+        // The copy size must not exceed the source buffer's limit.
+        size_t maxCopySize = conversion->getBuffer()->getSize() - srcOffset;
+        if (bytesToCopy > maxCopySize)
+        {
+            maxNumVertices = maxCopySize / dstFormat.pixelBytes;
+            bytesToCopy    = maxNumVertices * dstFormat.pixelBytes;
+        }
+
         ANGLE_TRY(StreamVertexData(contextVk, conversion->getBuffer(), srcBytes, bytesToCopy,
                                    dstOffset, maxNumVertices, srcStride, vertexLoadFunction));
     }
