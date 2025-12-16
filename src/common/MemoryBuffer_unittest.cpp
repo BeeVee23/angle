@@ -50,7 +50,7 @@ TEST(MemoryBuffer, ReserveThenResize)
 {
     MemoryBuffer buffer;
 
-    ASSERT_TRUE(buffer.reserve_xx(300));
+    ASSERT_TRUE(buffer.reserve(300));
     ASSERT_EQ(buffer.size(), 0u);
     ASSERT_EQ(buffer.capacity(), 300u);
 
@@ -133,7 +133,7 @@ TEST(MemoryBuffer, Destroy)
     buffer.assertTotalCopiedBytes(0u);
 }
 
-// Test usage of MemoryBuffer with clearAndReserve_xx() and then multiple resizes.
+// Test usage of MemoryBuffer with clearAndReserve() and then multiple resizes.
 TEST(MemoryBuffer, ClearAndReserve)
 {
     MemoryBuffer buffer;
@@ -146,7 +146,7 @@ TEST(MemoryBuffer, ClearAndReserve)
 
     uint8_t *oldPtr = buffer.data();
 
-    ASSERT_TRUE(buffer.clearAndReserve_xx(100));
+    ASSERT_TRUE(buffer.clearAndReserve(100));
     ASSERT_EQ(buffer.size(), 0u);
     ASSERT_EQ(buffer.capacity(), 200u);
     EXPECT_EQ(buffer.data(), oldPtr);

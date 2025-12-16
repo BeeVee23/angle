@@ -1156,7 +1156,7 @@ bool CompressBlob(const size_t cacheSize, const uint8_t *cacheData, MemoryBuffer
 
     // Clear previous contents and reserve enough memory.
     std::optional<angle::Span<uint8_t>> reservation =
-        compressedData->clearAndReserve_xx(expectedCompressedSize);
+        compressedData->clearAndReserve(expectedCompressedSize);
 
     if (!reservation)
     {
@@ -1205,7 +1205,7 @@ bool DecompressBlob(const uint8_t *compressedData,
 
     // Clear previous contents and reserve enough memory.
     std::optional<angle::Span<uint8_t>> reservation =
-        uncompressedData->clearAndReserve_xx(uncompressedSize);
+        uncompressedData->clearAndReserve(uncompressedSize);
 
     if (!reservation)
     {

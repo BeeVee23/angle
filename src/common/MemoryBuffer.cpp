@@ -37,7 +37,7 @@ void MemoryBuffer::destroy()
 
 bool MemoryBuffer::resize(size_t newSize)
 {
-    if (!reserve_xx(newSize))
+    if (!reserve(newSize))
     {
         return false;
     }
@@ -45,7 +45,7 @@ bool MemoryBuffer::resize(size_t newSize)
     return true;
 }
 
-std::optional<angle::Span<uint8_t>> MemoryBuffer::reserve_xx(size_t newCapacity)
+std::optional<angle::Span<uint8_t>> MemoryBuffer::reserve(size_t newCapacity)
 {
     if (newCapacity <= mCapacity)
     {
@@ -83,10 +83,10 @@ std::optional<angle::Span<uint8_t>> MemoryBuffer::reserve_xx(size_t newCapacity)
     return ANGLE_UNSAFE_BUFFERS(angle::Span(mData, mCapacity));
 }
 
-std::optional<angle::Span<uint8_t>> MemoryBuffer::clearAndReserve_xx(size_t newCapacity)
+std::optional<angle::Span<uint8_t>> MemoryBuffer::clearAndReserve(size_t newCapacity)
 {
     clear();
-    return reserve_xx(newCapacity);
+    return reserve(newCapacity);
 }
 
 void MemoryBuffer::fill(uint8_t datum)

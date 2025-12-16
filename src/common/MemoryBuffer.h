@@ -43,12 +43,12 @@ class MemoryBuffer final : NonCopyable
     // newCapacity > mCapacity. Upon success, the return value is a span describing
     // the entire reserved buffer, which is useful since span() only returns a span
     // up to size() bytes.
-    [[nodiscard]] std::optional<angle::Span<uint8_t>> reserve_xx(size_t newCapacity);
+    [[nodiscard]] std::optional<angle::Span<uint8_t>> reserve(size_t newCapacity);
 
     // Sets size to zero and updates mCapacity iff newCapacity > mCapacity. May cause
     // a reallocation if newCapacity is greater than mCapacity prior to the clear.
     // Return value is as described for reserve().
-    [[nodiscard]] std::optional<angle::Span<uint8_t>> clearAndReserve_xx(size_t newCapacity);
+    [[nodiscard]] std::optional<angle::Span<uint8_t>> clearAndReserve(size_t newCapacity);
 
     // Sets size bound by capacity.
     void setSize(size_t size)
