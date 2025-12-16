@@ -157,6 +157,24 @@
       "parentUuid": "df557359_e201124e",
       "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d61884_733ae706",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-16T21:58:32Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "85611902_46be2316",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
