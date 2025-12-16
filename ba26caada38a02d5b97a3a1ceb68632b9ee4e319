@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6ef050_2325e4f1",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T14:58:58Z",
+      "side": 1,
+      "message": "Given `iff`, \"may\" doesn\u0027t seem right\n\n```suggestion\n    // Updates mSize to newSize. Will cause a reallocation iff newSize \u003e mCapacity.\n```",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d89dc90_b3ca47e7",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T14:58:58Z",
+      "side": 1,
+      "message": "```suggestion\n    // Updates mCapacity iff newCapacity \u003e mCapacity. Will cause a reallocation if\n```",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c068e5c4_24cdad34",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T14:58:58Z",
+      "side": 1,
+      "message": "```suggestion\n    // Sets size to zero and updates mCapacity iff newCapacity \u003e mCapacity. Will cause\n```",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8db0fd_85cf5d72",
+        "filename": "src/common/MemoryBuffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T14:58:58Z",
+      "side": 1,
+      "message": "```suggestion\n    // Validate data buffer is no longer present. Needed because data() may\n```",
+      "revId": "ba26caada38a02d5b97a3a1ceb68632b9ee4e319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
