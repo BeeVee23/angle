@@ -851,6 +851,11 @@ static GLenum GetNativeReadFormat(const FunctionsGL *functions,
     return result;
 }
 
+static GLenum DeriveCanonicalTypeFromFramebufferType(GLenum framebufferType)
+{
+    return framebufferType;
+}
+
 TexImageFormat GetTexImageFormat(const FunctionsGL *functions,
                                  const angle::FeaturesGL &features,
                                  GLenum internalFormat,
@@ -900,8 +905,18 @@ CopyTexImageImageFormat GetCopyTexImageImageFormat(const FunctionsGL *functions,
                                                    GLenum framebufferType)
 {
     CopyTexImageImageFormat result;
-    result.internalFormat = GetTexImageNativeInternalFormat(
-        functions, features, gl::GetInternalFormatInfo(internalFormat, framebufferType));
+    // Fallback: try sized format first, then framebuffer type.
+    const gl::InternalFormat *internalFormatInfo = &gl::GetSizedInternalFormatInfo(internalFormat);
+    if (internalFormatInfo->internalFormat == GL_NONE)
+    {
+        GLenum canonicalType = DeriveCanonicalTypeFromFramebufferType(framebufferType);
+        internalFormatInfo   = &gl::GetInternalFormatInfo(internalFormat, canonicalType);
+    }
+
+    result.internalFormat =
+        (internalFormatInfo->internalFormat != GL_NONE)
+            ? GetTexImageNativeInternalFormat(functions, features, *internalFormatInfo)
+            : internalFormat;
     return result;
 }
 
