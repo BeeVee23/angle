@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17021d0c_9041ffb3",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-16T22:38:23Z",
+      "side": 1,
+      "message": "This does not match line 706. conversion is destination buffer, not source buffer",
+      "range": {
+        "startLine": 705,
+        "startChar": 45,
+        "endLine": 705,
+        "endChar": 51
+      },
+      "revId": "0306c16afb9b999e5889c03fdf7ff0e7f29d4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caef0192_2213a193",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-16T22:38:23Z",
+      "side": 1,
+      "message": "This seems a bug in `CalculateMaxVertexCountForConversion()`?",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 0
+      },
+      "revId": "0306c16afb9b999e5889c03fdf7ff0e7f29d4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
