@@ -658,10 +658,8 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
     const gl::DrawBufferMask colorAttachmentMask = mState.getColorAttachmentsMask();
     const auto &colorRenderTargets               = mRenderTargetCache.getColors();
     bool anyAttachmentWithColorspaceOverride     = false;
-    for (size_t colorIndexGL = 0; colorIndexGL < colorAttachmentMask.size(); ++colorIndexGL)
+    for (size_t colorIndexGL : colorAttachmentMask)
     {
-        if (colorAttachmentMask[colorIndexGL])
-        {
             adjustedClearColorValues[colorIndexGL] = clearColorValue;
 
             RenderTargetVk *colorRenderTarget = colorRenderTargets[colorIndexGL];
@@ -698,7 +696,6 @@ angle::Result FramebufferVk::clearImpl(const gl::Context *context,
                         clearColorValue, angle::Format::Get(colorRenderTargetFormat));
                 }
             }
-        }
     }
 
     const uint8_t stencilMask =
