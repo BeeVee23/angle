@@ -897,11 +897,28 @@ CompressedTexSubImageFormat GetCompressedSubTexImageFormat(const FunctionsGL *fu
 CopyTexImageImageFormat GetCopyTexImageImageFormat(const FunctionsGL *functions,
                                                    const angle::FeaturesGL &features,
                                                    GLenum internalFormat,
-                                                   GLenum framebufferType)
+                                                   GLenum type)
 {
     CopyTexImageImageFormat result;
-    result.internalFormat = GetTexImageNativeInternalFormat(
-        functions, features, gl::GetInternalFormatInfo(internalFormat, framebufferType));
+    // Try to get sized format info first.
+    const gl::InternalFormat &sizedFormatInfo = gl::GetSizedInternalFormatInfo(internalFormat);
+
+    if (sizedFormatInfo.internalFormat != GL_NONE)
+    {
+        // It's a sized format, use it directly.
+        result.internalFormat =
+            GetTexImageNativeInternalFormat(functions, features, sizedFormatInfo);
+    }
+    else
+    {
+        // It's an unsized format, need to use the type to resolve it.
+        const gl::InternalFormat &unsizedFormatInfo =
+            gl::GetInternalFormatInfo(internalFormat, type);
+        result.internalFormat =
+            (unsizedFormatInfo.internalFormat != GL_NONE)
+                ? GetTexImageNativeInternalFormat(functions, features, unsizedFormatInfo)
+                : internalFormat;
+    }
     return result;
 }
 
