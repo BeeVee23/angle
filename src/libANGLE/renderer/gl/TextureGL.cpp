@@ -839,18 +839,68 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
                         type = GL_HALF_FLOAT;
                     }
 
-                    ANGLE_GL_TRY_ALWAYS_CHECK(
-                        context,
-                        functions->texImage2D(
-                            ToGLenum(target), static_cast<GLint>(level),
-                            copyTexImageFormat.internalFormat, sourceArea.width, sourceArea.height,
-                            0, gl::GetUnsizedFormat(copyTexImageFormat.internalFormat), type,
-                            nullptr));
-                    ANGLE_GL_TRY_ALWAYS_CHECK(
-                        context,
-                        functions->copyTexSubImage2D(ToGLenum(target), static_cast<GLint>(level), 0,
-                                                     0, sourceArea.x, sourceArea.y,
-                                                     sourceArea.width, sourceArea.height));
+                    // If the source is the same texture/level being redefined, first read back the
+                    // pixels before redefining the texture.
+                    bool isSelfCopy = false;
+                    if (readBuffer && readBuffer->type() == GL_TEXTURE)
+                    {
+                        TextureGL *sourceTexture = GetImplAs<TextureGL>(readBuffer->getTexture());
+                        isSelfCopy = sourceTexture && sourceTexture->mTextureID == mTextureID &&
+                                     readBuffer->mipLevel() == static_cast<GLint>(level);
+                    }
+
+                    if (isSelfCopy)
+                    {
+                        const GLenum unsizedFormat =
+                            gl::GetUnsizedFormat(copyTexImageFormat.internalFormat);
+                        const GLuint pixelBytes =
+                            gl::GetInternalFormatInfo(copyTexImageFormat.internalFormat, type)
+                                .pixelBytes;
+                        std::vector<uint8_t> pixels(sourceArea.width * sourceArea.height *
+                                                    pixelBytes);
+
+                        gl::PixelPackState pack;
+                        pack.alignment = 1;
+                        ANGLE_TRY(stateManager->setPixelPackState(context, pack));
+                        ANGLE_TRY(stateManager->setPixelPackBuffer(context, nullptr));
+
+                        GLenum framebufferTarget = stateManager->getHasSeparateFramebufferBindings()
+                                                       ? GL_READ_FRAMEBUFFER
+                                                       : GL_FRAMEBUFFER;
+                        stateManager->bindFramebuffer(framebufferTarget,
+                                                      sourceFramebufferGL->getFramebufferID());
+
+                        ANGLE_GL_TRY(context,
+                                     functions->readPixels(sourceArea.x, sourceArea.y,
+                                                           sourceArea.width, sourceArea.height,
+                                                           unsizedFormat, type, pixels.data()));
+
+                        gl::PixelUnpackState unpack;
+                        unpack.alignment = 1;
+                        ANGLE_TRY(stateManager->setPixelUnpackState(context, unpack));
+                        ANGLE_TRY(stateManager->setPixelUnpackBuffer(context, nullptr));
+
+                        ANGLE_GL_TRY_ALWAYS_CHECK(
+                            context, functions->texImage2D(
+                                         ToGLenum(target), static_cast<GLint>(level),
+                                         copyTexImageFormat.internalFormat, sourceArea.width,
+                                         sourceArea.height, 0, unsizedFormat, type, pixels.data()));
+                    }
+                    else
+                    {
+                        ANGLE_GL_TRY_ALWAYS_CHECK(
+                            context, functions->texImage2D(
+                                         ToGLenum(target), static_cast<GLint>(level),
+                                         copyTexImageFormat.internalFormat, sourceArea.width,
+                                         sourceArea.height, 0,
+                                         gl::GetUnsizedFormat(copyTexImageFormat.internalFormat),
+                                         type, nullptr));
+                        ANGLE_GL_TRY_ALWAYS_CHECK(
+                            context,
+                            functions->copyTexSubImage2D(
+                                ToGLenum(target), static_cast<GLint>(level), 0, 0, sourceArea.x,
+                                sourceArea.y, sourceArea.width, sourceArea.height));
+                    }
                 }
                 else
                 {
