@@ -218,16 +218,28 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     ASSERT(srcStride != 0);
     ASSERT(conversion->dirty());
 
-    // Start the range with the range from the the beginning of the buffer to the end of
+    // Start the range with the range from the beginning of the buffer to the end of the
     // buffer. Then scissor it with the dirtyRange.
     size_t srcOffset  = conversion->getCacheKey().offset;
     GLint64 srcLength = srcBuffer->getSize() - srcOffset;
 
     // The max number of vertices from binding to the end of the buffer
     size_t maxNumVertices = GetVertexCountForRange(srcLength, srcFormatSize, srcStride);
+
     if (maxNumVertices == 0)
     {
         return angle::Result::Continue;
+    }
+
+    // The intended data size must not exceed the source buffer's limit.
+    VkDeviceSize intendedSrcDataSize =
+        static_cast<VkDeviceSize>(maxNumVertices - 1) * static_cast<VkDeviceSize>(srcStride) +
+        srcFormatSize;
+    VkDeviceSize maxBufferSize = srcBuffer->getSize();
+    if (intendedSrcDataSize > maxBufferSize)
+    {
+        maxNumVertices = static_cast<size_t>(maxBufferSize) / static_cast<size_t>(srcStride);
+        ASSERT(maxNumVertices != 0);
     }
 
     // Allocate buffer for results
@@ -238,7 +250,7 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
                                                        hostVisible));
 
     // Calculate numVertices to convert
-    *maxNumVerticesOut = GetVertexCountForRange(srcLength, srcFormatSize, srcStride);
+    *maxNumVerticesOut = maxNumVertices;
 
     return angle::Result::Continue;
 }
