@@ -441,6 +441,10 @@ GLenum GetSizedFormatInternal(GLenum format, GLenum type)
                     return GL_RGB9_E5;
                 case GL_UNSIGNED_SHORT:
                     return GL_RGB16_EXT;
+                case GL_UNSIGNED_SHORT_4_4_4_4:
+                    return GL_RGBA4;
+                case GL_UNSIGNED_SHORT_5_5_5_1:
+                    return GL_RGB5_A1;
                 case GL_UNSIGNED_SHORT_5_6_5:
                     return GL_RGB565;
                 default:
