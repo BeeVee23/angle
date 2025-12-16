@@ -713,7 +713,7 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
     const gl::InternalFormat &originalInternalFormatInfo =
         gl::GetInternalFormatInfo(internalFormat, type);
     nativegl::CopyTexImageImageFormat copyTexImageFormat =
-        nativegl::GetCopyTexImageImageFormat(functions, features, internalFormat, type);
+        nativegl::GetCopyTexImageImageFormat(functions, features, internalFormat);
 
     stateManager->bindTexture(getType(), mTextureID);
 
@@ -736,8 +736,9 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
     // framebuffer.
     if (requiresInitialization)
     {
-        GLuint pixelBytes =
-            gl::GetInternalFormatInfo(copyTexImageFormat.internalFormat, type).pixelBytes;
+        const gl::InternalFormat &copyInternalFormatInfo =
+            gl::GetInternalFormatInfo(copyTexImageFormat.internalFormat, GL_UNSIGNED_BYTE);
+        GLuint pixelBytes = copyInternalFormatInfo.pixelBytes;
         angle::MemoryBuffer *zero;
         ANGLE_CHECK_GL_ALLOC(
             contextGL,
@@ -748,18 +749,20 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
         ANGLE_TRY(stateManager->setPixelUnpackState(context, unpack));
         ANGLE_TRY(stateManager->setPixelUnpackBuffer(context, nullptr));
 
-        // getImplementationColorReadType aligns the type with ES client version
-        if (type == GL_HALF_FLOAT_OES && functions->standard == STANDARD_GL_DESKTOP)
+        GLenum initType   = copyInternalFormatInfo.type;
+        GLenum initFormat = copyInternalFormatInfo.format;
+
+        // Align half-float type with desktop GL expectations.
+        if (initType == GL_HALF_FLOAT_OES && functions->standard == STANDARD_GL_DESKTOP)
         {
-            type = GL_HALF_FLOAT;
+            initType = GL_HALF_FLOAT;
         }
 
         ANGLE_GL_TRY_ALWAYS_CHECK(
-            context, functions->texImage2D(ToGLenum(target), static_cast<GLint>(level),
-                                           copyTexImageFormat.internalFormat, sourceArea.width,
-                                           sourceArea.height, 0,
-                                           gl::GetUnsizedFormat(copyTexImageFormat.internalFormat),
-                                           type, zero->data()));
+            context,
+            functions->texImage2D(ToGLenum(target), static_cast<GLint>(level),
+                                  copyTexImageFormat.internalFormat, sourceArea.width,
+                                  sourceArea.height, 0, initFormat, initType, zero->data()));
     }
 
     // Clip source area to framebuffer and copy if remaining area is not empty.
