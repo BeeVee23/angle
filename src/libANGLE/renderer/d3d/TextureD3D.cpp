@@ -12,6 +12,8 @@
 
 #include "libANGLE/renderer/d3d/TextureD3D.h"
 
+#include <memory>
+
 #include "common/mathutil.h"
 #include "common/utilities.h"
 #include "libANGLE/Buffer.h"
@@ -76,6 +78,41 @@ angle::Result GetUnpackPointer(const gl::Context *context,
 bool IsRenderTargetUsage(GLenum usage)
 {
     return (usage == GL_FRAMEBUFFER_ATTACHMENT_ANGLE);
+}
+
+angle::Result SnapshotReadFramebufferToImage(const gl::Context *context,
+                                             RendererD3D *renderer,
+                                             gl::TextureType type,
+                                             GLenum sizedInternalFormat,
+                                             const gl::Rectangle &sourceArea,
+                                             const gl::Framebuffer *sourceFBO,
+                                             std::unique_ptr<ImageD3D> *outImage)
+{
+    ASSERT(outImage != nullptr);
+
+    ContextD3D *contextD3D = GetImplAs<ContextD3D>(context);
+    outImage->reset(renderer->createImage());
+    ANGLE_CHECK_GL_ALLOC(contextD3D, outImage->get() != nullptr);
+
+    const bool redefineResult = (*outImage)->redefine(
+        type, sizedInternalFormat, gl::Extents(sourceArea.width, sourceArea.height, 1), true);
+    ANGLE_CHECK_GL_ALLOC(contextD3D, redefineResult);
+
+    ANGLE_TRY(
+        (*outImage)->copyFromFramebuffer(context, gl::Offset(0, 0, 0), sourceArea, sourceFBO));
+    return angle::Result::Continue;
+}
+
+angle::Result CopyImageToDest(RendererD3D *renderer,
+                              const gl::Context *context,
+                              ImageD3D *destImage,
+                              ImageD3D *sourceImage,
+                              const gl::Rectangle &sourceArea,
+                              const gl::Offset &destOffset)
+{
+    const gl::Box sourceBox(0, 0, 0, sourceArea.width, sourceArea.height, 1);
+    return renderer->copyImage(context, destImage, sourceImage, sourceBox, destOffset, false, false,
+                               false);
 }
 }  // namespace
 
@@ -1116,8 +1153,6 @@ angle::Result TextureD3D_2D::copyImage(const gl::Context *context,
     const gl::InternalFormat &internalFormatInfo =
         gl::GetInternalFormatInfo(internalFormat, GL_UNSIGNED_BYTE);
     gl::Extents sourceExtents(sourceArea.width, sourceArea.height, 1);
-    ANGLE_TRY(redefineImage(context, index.getLevelIndex(), internalFormatInfo.sizedInternalFormat,
-                            sourceExtents, false));
 
     gl::Extents fbSize = source->getReadColorAttachment()->getSize();
 
@@ -1125,6 +1160,54 @@ angle::Result TextureD3D_2D::copyImage(const gl::Context *context,
     bool outside = sourceArea.x < 0 || sourceArea.y < 0 ||
                    sourceArea.x + sourceArea.width > fbSize.width ||
                    sourceArea.y + sourceArea.height > fbSize.height;
+
+    const gl::FramebufferAttachment *readAttachment = source->getReadColorAttachment();
+    const bool isSelfCopy = readAttachment && readAttachment->type() == GL_TEXTURE &&
+                            GetImplAs<TextureD3D>(readAttachment->getTexture()) == this &&
+                            readAttachment->mipLevel() == index.getLevelIndex();
+
+    // If redefining the destination would invalidate the source attachment, snapshot the source
+    // first.
+    if (isSelfCopy)
+    {
+        gl::Rectangle clippedArea;
+        if (!ClipRectangle(sourceArea, gl::Rectangle(0, 0, fbSize.width, fbSize.height),
+                           &clippedArea))
+        {
+            // Empty source area, nothing to do.
+            return angle::Result::Continue;
+        }
+
+        const gl::Offset destOffset(clippedArea.x - sourceArea.x, clippedArea.y - sourceArea.y, 0);
+
+        std::unique_ptr<ImageD3D> sourceCopy;
+        ANGLE_TRY(SnapshotReadFramebufferToImage(context, mRenderer, gl::TextureType::_2D,
+                                                 internalFormatInfo.sizedInternalFormat,
+                                                 clippedArea, source, &sourceCopy));
+
+        ANGLE_TRY(redefineImage(context, index.getLevelIndex(),
+                                internalFormatInfo.sizedInternalFormat, sourceExtents, false));
+
+        if (outside && (context->isWebGL() || context->isRobustResourceInitEnabled()))
+        {
+            ANGLE_TRY(initializeContents(context, GL_NONE, index));
+        }
+
+        ImageD3D *destImage = nullptr;
+        ANGLE_TRY(getImageAndSyncFromStorage(context, index, &destImage));
+
+        ANGLE_TRY(CopyImageToDest(mRenderer, context, destImage, sourceCopy.get(), clippedArea,
+                                  destOffset));
+
+        mDirtyImages = true;
+        const gl::Box destRegion(destOffset.x, destOffset.y, 0, clippedArea.width,
+                                 clippedArea.height, 1);
+        ANGLE_TRY(commitRegion(context, index, destRegion));
+        return angle::Result::Continue;
+    }
+
+    ANGLE_TRY(redefineImage(context, index.getLevelIndex(), internalFormatInfo.sizedInternalFormat,
+                            sourceExtents, false));
 
     // WebGL requires that pixels that would be outside the framebuffer are treated as zero values,
     // so clear the mip level to 0 prior to making the copy if any pixel would be sampled outside.
@@ -1885,8 +1968,6 @@ angle::Result TextureD3D_Cube::copyImage(const gl::Context *context,
         gl::GetInternalFormatInfo(internalFormat, GL_UNSIGNED_BYTE);
 
     gl::Extents size(sourceArea.width, sourceArea.height, 1);
-    ANGLE_TRY(redefineImage(context, faceIndex, index.getLevelIndex(),
-                            internalFormatInfo.sizedInternalFormat, size, false));
 
     gl::Extents fbSize = source->getReadColorAttachment()->getSize();
 
@@ -1894,6 +1975,53 @@ angle::Result TextureD3D_Cube::copyImage(const gl::Context *context,
     bool outside = sourceArea.x < 0 || sourceArea.y < 0 ||
                    sourceArea.x + sourceArea.width > fbSize.width ||
                    sourceArea.y + sourceArea.height > fbSize.height;
+
+    const gl::FramebufferAttachment *readAttachment = source->getReadColorAttachment();
+    const bool isSelfCopy = readAttachment && readAttachment->type() == GL_TEXTURE &&
+                            GetImplAs<TextureD3D>(readAttachment->getTexture()) == this &&
+                            readAttachment->mipLevel() == index.getLevelIndex() &&
+                            readAttachment->cubeMapFace() == index.getTarget();
+
+    if (isSelfCopy)
+    {
+        gl::Rectangle clippedArea;
+        if (!ClipRectangle(sourceArea, gl::Rectangle(0, 0, fbSize.width, fbSize.height),
+                           &clippedArea))
+        {
+            // Empty source area, nothing to do.
+            return angle::Result::Continue;
+        }
+
+        const gl::Offset destOffset(clippedArea.x - sourceArea.x, clippedArea.y - sourceArea.y, 0);
+
+        std::unique_ptr<ImageD3D> sourceCopy;
+        ANGLE_TRY(SnapshotReadFramebufferToImage(context, mRenderer, gl::TextureType::CubeMap,
+                                                 internalFormatInfo.sizedInternalFormat,
+                                                 clippedArea, source, &sourceCopy));
+
+        ANGLE_TRY(redefineImage(context, faceIndex, index.getLevelIndex(),
+                                internalFormatInfo.sizedInternalFormat, size, false));
+
+        if (outside && (context->isWebGL() || context->isRobustResourceInitEnabled()))
+        {
+            ANGLE_TRY(initializeContents(context, GL_NONE, index));
+        }
+
+        ImageD3D *destImage = nullptr;
+        ANGLE_TRY(getImageAndSyncFromStorage(context, index, &destImage));
+
+        ANGLE_TRY(CopyImageToDest(mRenderer, context, destImage, sourceCopy.get(), clippedArea,
+                                  destOffset));
+
+        mDirtyImages = true;
+        const gl::Box destRegion(destOffset.x, destOffset.y, 0, clippedArea.width,
+                                 clippedArea.height, 1);
+        ANGLE_TRY(commitRegion(context, index, destRegion));
+        return angle::Result::Continue;
+    }
+
+    ANGLE_TRY(redefineImage(context, faceIndex, index.getLevelIndex(),
+                            internalFormatInfo.sizedInternalFormat, size, false));
 
     // WebGL requires that pixels that would be outside the framebuffer are treated as zero values,
     // so clear the mip level to 0 prior to making the copy if any pixel would be sampled outside.
