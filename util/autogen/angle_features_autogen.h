@@ -251,6 +251,7 @@ enum class Feature
     PassHighpToPackUnormSnormBuiltins,
     PermanentlySwitchToFramebufferFetchMode,
     PersistentlyMappedBuffers,
+    PipelineCacheVkUpdateEveryFrame,
     PreAddTexelFetchOffsets,
     PreemptivelyStartProvokingVertexCommandBuffer,
     PreferAggregateBarrierCalls,

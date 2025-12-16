@@ -2030,6 +2030,7 @@ Renderer::Renderer()
       mCurrentPipelineCacheBlobCacheSlotIndex(0),
       mPipelineCacheChunkCount(0),
       mPipelineCacheVkUpdateTimeout(kPipelineCacheVkUpdatePeriod),
+      mPipelineCacheVkUpdatePeriod(kPipelineCacheVkUpdatePeriod),
       mPipelineCacheSizeAtLastSync(0),
       mPipelineCacheInitialized(false),
       mValidationMessageCount(0),
@@ -6757,6 +6758,14 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_QCOM_tile_memory_heap is available
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
                             /*mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE*/ false);
+
+    // Force the pipeline cache to be updated every frame.
+    ANGLE_FEATURE_CONDITION(&mFeatures, pipelineCacheVkUpdateEveryFrame, false);
+    if (mFeatures.pipelineCacheVkUpdateEveryFrame.enabled)
+    {
+        mPipelineCacheVkUpdateTimeout = 1;
+        mPipelineCacheVkUpdatePeriod  = 1;
+    }
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
@@ -6983,7 +6992,7 @@ angle::Result Renderer::syncPipelineCacheVk(const gl::Context *contextGL)
         return angle::Result::Continue;
     }
 
-    mPipelineCacheVkUpdateTimeout = kPipelineCacheVkUpdatePeriod;
+    mPipelineCacheVkUpdateTimeout = mPipelineCacheVkUpdatePeriod;
 
     ContextVk *contextVk = vk::GetImpl(contextGL);
 

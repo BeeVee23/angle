@@ -2160,6 +2160,14 @@
                 "Simulate VK_QCOM_tile_memory_heap for images on GPUs that do not support VK_QCOM_tile_memory_heap extension for testing purpose."
             ],
             "issue": "https://issuetracker.google.com/447633563"
+        },
+    {
+            "name": "pipeline_cache_vk_update_every_frame",
+            "category": "Workarounds",
+            "description": [
+                "Update the Vulkan pipeline cache every frame."
+            ],
+            "issue": "https://issuetracker.google.com/467732555"
         }
     ]
 }

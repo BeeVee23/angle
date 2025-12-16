@@ -1640,6 +1640,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo pipelineCacheVkUpdateEveryFrame = {
+        "pipelineCacheVkUpdateEveryFrame",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;

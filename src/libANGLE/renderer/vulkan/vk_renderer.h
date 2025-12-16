@@ -1001,6 +1001,7 @@ class Renderer : angle::NonCopyable
     size_t mCurrentPipelineCacheBlobCacheSlotIndex;
     size_t mPipelineCacheChunkCount;
     uint32_t mPipelineCacheVkUpdateTimeout;
+    uint32_t mPipelineCacheVkUpdatePeriod;
     size_t mPipelineCacheSizeAtLastSync;
     std::atomic<bool> mPipelineCacheInitialized;
 
