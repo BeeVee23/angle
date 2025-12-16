@@ -1218,6 +1218,11 @@ class RenderPassAttachment final
         return mImage == image && mImageSiblingSerial.getValue() == imageSiblingSerial.getValue();
     }
 
+    gl::ImageIndex getImageIndex() const
+    {
+        return gl::ImageIndex::Make2DArrayRange(mLevelIndex.get(), mLayerIndex, mLayerCount);
+    }
+
   private:
     bool hasWriteAfterInvalidate(uint32_t currentCmdCount) const;
     bool isInvalidated(uint32_t currentCmdCount) const;
@@ -2850,6 +2855,7 @@ class ImageHelper final : public Resource, public angle::Subject
     void restoreSubresourceStencilContent(gl::LevelIndex level,
                                           uint32_t layerIndex,
                                           uint32_t layerCount);
+
     angle::Result reformatStagedBufferUpdates(ContextVk *contextVk,
                                               angle::FormatID srcFormatID,
                                               angle::FormatID dstFormatID);
@@ -2962,6 +2968,8 @@ class ImageHelper final : public Resource, public angle::Subject
                           gl::LevelIndex level,
                           uint32_t layerIndex,
                           uint32_t layerCount);
+        SubresourceUpdate(UpdateSource updateSource, const ClearUpdate &clearupdate);
+
         SubresourceUpdate(VkColorComponentFlags colorMaskFlags,
                           const VkClearColorValue &clearValue,
                           const gl::ImageIndex &imageIndex);

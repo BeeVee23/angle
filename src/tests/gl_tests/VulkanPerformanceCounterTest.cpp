@@ -5378,6 +5378,168 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+// If we have clear only render pass, we could optimize it by staging a clear at end of render pass,
+// thus skipping the storeOp. Example usage: street_fighter_duel
+TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
+       RenderPassWithClearAndDepthMaskFalseShouldNotStore)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    angle::VulkanPerfCounters expected;
+
+    // Expect rpCount+1, depth(Clears+1, Loads+0, LoadNones+0, Stores+0, StoreNones+0),
+    // stencil(Clears+1, Loads+0, LoadNones+1, Stores+0, StoreNones+0)
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 1, 0, 0, 0, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 1, 0, 0, 0, 0, &expected);
+
+    constexpr GLsizei kSize = 64;
+
+    // Create FBO with color, depth and stencil.  Leave depth/stencil uninitialized.
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+    GLRenderbuffer renderbuffer;
+    glBindRenderbuffer(GL_RENDERBUFFER, renderbuffer);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kSize, kSize);
+
+    GLFramebuffer framebuffer;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                              renderbuffer);
+    glViewport(0, 0, kSize, kSize);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    GLProgram drawRed;
+    GLProgram drawGreen;
+    GLProgram drawBlue;
+    drawRed.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ASSERT_TRUE(drawRed.valid());
+    drawGreen.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    ASSERT_TRUE(drawGreen.valid());
+    drawBlue.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    ASSERT_TRUE(drawBlue.valid());
+
+    // Clear depth/stencil.
+    GLfloat depthValue      = 0.0f;
+    GLfloat kErrorTolerance = 0.01f;
+    glDepthMask(GL_TRUE);
+    glClearColor(0, 0, 0, 0);
+    glClearDepthf(depthValue * 0.5f + 0.5f);
+    glClearStencil(0);
+    glClear(GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+
+    // Draw quad with depth mask off and depth test enabled
+    glDepthMask(GL_FALSE);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+
+    // Break the render pass and ensure no depth/stencil load/store was done.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
+
+    // Verify depth buffer data is valid
+    // Expect rpCount+1, depth  (Clears+1, Loads+0, LoadNones+0, Stores+0, StoreNones+1),
+    //                   stencil(Clears+1, Loads+0, LoadNones+0, Stores+0, StoreNones+1)
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 1, 0, 0, 0, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 1, 0, 0, 0, 0, &expected);
+    // This should pass
+    glDepthFunc(GL_LESS);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+    // This should fail
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue + kErrorTolerance);
+    glDepthFunc(GL_GREATER);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+
+    // Break the render pass and ensure no depth/stencil load/store was done.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
+}
+
+// If we have clear only render pass, we could optimize it by staging a clear at end of render pass,
+// thus skipping the storeOp. Example usage: shovel_knight_pocket_dungeon
+TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
+       RenderPassWithClearAndDepthTestDisabledShouldNotStore)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    angle::VulkanPerfCounters expected;
+
+    // Expect rpCount+1, depth(Clears+1, Loads+0, LoadNones+0, Stores+0, StoreNones+0),
+    // stencil(Clears+1, Loads+0, LoadNones+1, Stores+0, StoreNones+0)
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 1, 0, 0, 0, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 1, 0, 0, 0, 0, &expected);
+
+    constexpr GLsizei kSize = 64;
+
+    // Create FBO with color, depth and stencil.  Leave depth/stencil uninitialized.
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kSize, kSize, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+
+    GLRenderbuffer renderbuffer;
+    glBindRenderbuffer(GL_RENDERBUFFER, renderbuffer);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, kSize, kSize);
+
+    GLFramebuffer framebuffer;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                              renderbuffer);
+    glViewport(0, 0, kSize, kSize);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    ASSERT_GL_NO_ERROR();
+
+    GLProgram drawRed;
+    GLProgram drawGreen;
+    GLProgram drawBlue;
+    drawRed.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    ASSERT_TRUE(drawRed.valid());
+    drawGreen.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    ASSERT_TRUE(drawGreen.valid());
+    drawBlue.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    ASSERT_TRUE(drawBlue.valid());
+
+    // Clear depth/stencil.
+    GLfloat depthValue      = 0.0f;
+    GLfloat kErrorTolerance = 0.01f;
+    glDepthMask(GL_TRUE);
+    glClearColor(0, 0, 0, 0);
+    glClearDepthf(depthValue * 0.5f + 0.5f);
+    glClearStencil(0);
+    glClear(GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT | GL_COLOR_BUFFER_BIT);
+
+    // Draw quad with depth mask true and depth test disabled
+    glDisable(GL_DEPTH_TEST);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+
+    // Break the render pass and ensure no depth/stencil load/store was done.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
+
+    // Verify depth buffer data is valid
+    // Expect rpCount+1, depth  (Clears+1, Loads+0, LoadNones+0, Stores+0, StoreNones+1),
+    //                   stencil(Clears+1, Loads+0, LoadNones+0, Stores+0, StoreNones+1)
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 1, 0, 0, 0, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 1, 0, 0, 0, 0, &expected);
+    glDepthMask(GL_FALSE);
+    glEnable(GL_DEPTH_TEST);
+    // This should pass
+    glDepthFunc(GL_LESS);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+    // This should fail
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue + kErrorTolerance);
+    glDepthFunc(GL_GREATER);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+
+    // Break the render pass and ensure no depth/stencil load/store was done.
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
+}
+
 // Ensures repeated clears of various kind (all attachments, some attachments, scissored, masked
 // etc) don't break the render pass.
 TEST_P(VulkanPerformanceCounterTest, ClearAfterClearDoesNotBreakRenderPass)
