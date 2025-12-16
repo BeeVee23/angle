@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da26065_2572d4a8",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-16T15:05:25Z",
+      "side": 1,
+      "message": "nit: There are a set of flags for this, it\u0027d be nice to move it next to them. You could put this after `enable_async_pipeline_cache_compression` for example.\n\nAlso a minor naming nit:\n\n```suggestion\n            \"name\": \"sync_pipeline_cache_to_blob_cache_every_frame\",\n```",
+      "revId": "4bff413c0ddbaee2229acb9a0b4b4c2586117314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
