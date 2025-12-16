@@ -787,6 +787,17 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
             }
         }
 
+        bool isSelfCopy = false;
+        if (readBuffer && readBuffer->type() == GL_TEXTURE)
+        {
+            TextureGL *sourceTexture = GetImplAs<TextureGL>(readBuffer->getTexture());
+            const bool isSameCubeFace =
+                readBuffer->cubeMapFace() == gl::TextureTarget::InvalidEnum ||
+                readBuffer->cubeMapFace() == target;
+            isSelfCopy = sourceTexture && sourceTexture->mTextureID == mTextureID &&
+                         readBuffer->mipLevel() == static_cast<GLint>(level) && isSameCubeFace;
+        }
+
         LevelInfoGL levelInfo =
             GetLevelInfo(features, originalInternalFormatInfo, copyTexImageFormat.internalFormat);
         gl::Offset destOffset(clippedArea.x - sourceArea.x, clippedArea.y - sourceArea.y, 0);
@@ -832,7 +843,63 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
             }
             else
             {
-                if (features.emulateCopyTexImage2D.enabled)
+                if (isSelfCopy)
+                {
+                    if (type == GL_HALF_FLOAT_OES && functions->standard == STANDARD_GL_DESKTOP)
+                    {
+                        type = GL_HALF_FLOAT;
+                    }
+
+                    const GLenum unsizedFormat =
+                        gl::GetUnsizedFormat(copyTexImageFormat.internalFormat);
+                    const GLuint pixelBytes =
+                        gl::GetInternalFormatInfo(copyTexImageFormat.internalFormat, type)
+                            .pixelBytes;
+                    const size_t bufferSize = static_cast<size_t>(sourceArea.width) *
+                                              static_cast<size_t>(sourceArea.height) *
+                                              static_cast<size_t>(pixelBytes);
+
+                    GLuint pbo = 0;
+                    ANGLE_GL_TRY(context, functions->genBuffers(1, &pbo));
+
+                    const GLuint prevPackBuffer =
+                        stateManager->getBufferID(gl::BufferBinding::PixelPack);
+                    const GLuint prevUnpackBuffer =
+                        stateManager->getBufferID(gl::BufferBinding::PixelUnpack);
+
+                    gl::PixelPackState pack;
+                    pack.alignment = 1;
+                    ANGLE_TRY(stateManager->setPixelPackState(context, pack));
+                    stateManager->bindBuffer(gl::BufferBinding::PixelPack, pbo);
+                    ANGLE_GL_TRY(context,
+                                 functions->bufferData(gl::ToGLenum(gl::BufferBinding::PixelPack),
+                                                       static_cast<GLsizeiptr>(bufferSize), nullptr,
+                                                       GL_STREAM_COPY));
+
+                    ANGLE_GL_TRY(context, functions->readPixels(sourceArea.x, sourceArea.y,
+                                                                sourceArea.width, sourceArea.height,
+                                                                unsizedFormat, type, nullptr));
+
+                    gl::PixelUnpackState unpack;
+                    unpack.alignment = 1;
+                    ANGLE_TRY(stateManager->setPixelUnpackState(context, unpack));
+                    stateManager->bindBuffer(gl::BufferBinding::PixelUnpack, pbo);
+
+                    ANGLE_GL_TRY_ALWAYS_CHECK(
+                        context,
+                        functions->texImage2D(ToGLenum(target), static_cast<GLint>(level),
+                                              copyTexImageFormat.internalFormat, sourceArea.width,
+                                              sourceArea.height, 0, unsizedFormat, type, nullptr));
+
+                    ANGLE_TRY(stateManager->setPixelPackState(context,
+                                                              context->getState().getPackState()));
+                    ANGLE_TRY(stateManager->setPixelUnpackState(
+                        context, context->getState().getUnpackState()));
+                    stateManager->bindBuffer(gl::BufferBinding::PixelPack, prevPackBuffer);
+                    stateManager->bindBuffer(gl::BufferBinding::PixelUnpack, prevUnpackBuffer);
+                    stateManager->deleteBuffer(pbo);
+                }
+                else if (features.emulateCopyTexImage2D.enabled)
                 {
                     if (type == GL_HALF_FLOAT_OES && functions->standard == STANDARD_GL_DESKTOP)
                     {
