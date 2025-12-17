@@ -28,8 +28,8 @@ TEST(WorkerPoolTest, SimpleTask)
     };
 
     std::array<std::shared_ptr<WorkerThreadPool>, 2> pools = {
-        {WorkerThreadPool::Create(1, ANGLEPlatformCurrent()),
-         WorkerThreadPool::Create(0, ANGLEPlatformCurrent())}};
+        {WorkerThreadPool::Create(ThreadPoolType::Synchronous, 0, ANGLEPlatformCurrent()),
+         WorkerThreadPool::Create(ThreadPoolType::Asynchronous, 0, ANGLEPlatformCurrent())}};
     for (auto &pool : pools)
     {
         std::array<std::shared_ptr<TestTask>, 4> tasks = {
@@ -66,7 +66,7 @@ TEST(WorkerPoolTest, AsyncPoolTest)
 
     {
         std::shared_ptr<WorkerThreadPool> pool =
-            WorkerThreadPool::Create(2, ANGLEPlatformCurrent());
+            WorkerThreadPool::Create(ThreadPoolType::Asynchronous, 2, ANGLEPlatformCurrent());
 
         waitables = {{pool->postWorkerTask(tasks[0]), pool->postWorkerTask(tasks[1]),
                       pool->postWorkerTask(tasks[2]), pool->postWorkerTask(tasks[3])}};
@@ -78,6 +78,42 @@ TEST(WorkerPoolTest, AsyncPoolTest)
     {
         EXPECT_TRUE(tasks[taskIndex]->fired || !waitables[taskIndex]->isReady());
     }
+}
+
+// Tests async worker pool with a single thread.
+TEST(WorkerPoolTest, AsyncPoolWithOneThreadTest)
+{
+    class TestTask : public Closure
+    {
+      public:
+        TestTask(size_t *taskCount) : mTaskCount(taskCount) { ASSERT(mTaskCount != nullptr); }
+        void operator()() override
+        {
+            ASSERT(mTaskCount);
+            *mTaskCount = *mTaskCount + 1;
+        }
+
+      private:
+        size_t *mTaskCount = nullptr;
+    };
+
+    std::shared_ptr<WorkerThreadPool> pool =
+        WorkerThreadPool::Create(ThreadPoolType::Asynchronous, 1, ANGLEPlatformCurrent());
+
+    size_t taskCounter                                      = 0;
+    constexpr size_t kTaskCount                             = 4;
+    std::array<std::shared_ptr<TestTask>, kTaskCount> tasks = {
+        {std::make_shared<TestTask>(&taskCounter), std::make_shared<TestTask>(&taskCounter),
+         std::make_shared<TestTask>(&taskCounter), std::make_shared<TestTask>(&taskCounter)}};
+
+    std::array<std::shared_ptr<WaitableEvent>, kTaskCount> waitables;
+    waitables = {{pool->postWorkerTask(tasks[0]), pool->postWorkerTask(tasks[1]),
+                  pool->postWorkerTask(tasks[2]), pool->postWorkerTask(tasks[3])}};
+
+    WaitableEvent::WaitMany(&waitables);
+
+    // Thread pool has 1 thread, all tasks should be serialized
+    EXPECT_TRUE(taskCounter == kTaskCount);
 }
 
 }  // anonymous namespace
