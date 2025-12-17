@@ -117,6 +117,30 @@
       },
       "revId": "0306c16afb9b999e5889c03fdf7ff0e7f29d4202",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e525079_73ebbd86",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-17T22:00:39Z",
+      "side": 1,
+      "message": "Maybe that is the root cause of the bug.",
+      "parentUuid": "0f9f342c_0eb2e31b",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 0
+      },
+      "revId": "0306c16afb9b999e5889c03fdf7ff0e7f29d4202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
