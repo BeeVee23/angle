@@ -16,6 +16,29 @@
       "message": "Thank you for your comments. I have updated the CL.",
       "revId": "12638f7ba05e212b6db69a4bce4c95d9b9fa1f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6afa9ef_0e02894a",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-12-17T14:25:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this say `\u0026\u0026`? As written, this condition would match all Huawei drivers.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 80
+      },
+      "revId": "12638f7ba05e212b6db69a4bce4c95d9b9fa1f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
