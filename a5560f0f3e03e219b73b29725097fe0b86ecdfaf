@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffc96a54_b967d837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-17T15:32:26Z",
+      "side": 1,
+      "message": "Thank you for your review and guidance. I currently plan to address only the `CopyTexImage2D` self-copy redefine issue. I think other matters can be addressed later.",
+      "parentUuid": "d869df39_65aec4b7",
+      "revId": "a5560f0f3e03e219b73b29725097fe0b86ecdfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00ab34bc_5ee00879",
         "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
         "patchSetId": 6
@@ -48,6 +66,30 @@
       "writtenOn": "2025-12-17T14:18:47Z",
       "side": 1,
       "message": "Consider moving this closer to the final `copyTexSubImage2D` call, i.e., after the temp framebuffer setup.",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 888,
+        "endChar": 0
+      },
+      "revId": "a5560f0f3e03e219b73b29725097fe0b86ecdfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4b451b_125ef07c",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-17T15:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ab34bc_5ee00879",
       "range": {
         "startLine": 882,
         "startChar": 0,
@@ -71,6 +113,24 @@
       "writtenOn": "2025-12-17T14:18:47Z",
       "side": 1,
       "message": "nit: `const GLenum`",
+      "revId": "a5560f0f3e03e219b73b29725097fe0b86ecdfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0057b4d_c229e321",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-17T15:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d117f3b_0f1b6edc",
       "revId": "a5560f0f3e03e219b73b29725097fe0b86ecdfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
