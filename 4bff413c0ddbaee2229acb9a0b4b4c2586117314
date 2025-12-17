@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b160942_ff7ff3f4",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 3885228
+      },
+      "writtenOn": "2025-12-17T05:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da26065_2572d4a8",
+      "revId": "4bff413c0ddbaee2229acb9a0b4b4c2586117314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "961546ba_9d913516",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-12-16T18:59:03Z",
       "side": 1,
       "message": "I am curious why you need add a new variable. Can\u0027t it simply do this:\n```\nmPipelineCacheVkUpdateTimeout \u003d mFeatures.pipelineCacheVkUpdateEveryFrame.enabled? 1 : kPipelineCacheVkUpdatePeriod;\n```",
+      "range": {
+        "startLine": 6766,
+        "startChar": 0,
+        "endLine": 6767,
+        "endChar": 42
+      },
+      "revId": "4bff413c0ddbaee2229acb9a0b4b4c2586117314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d045b1_7a86875e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6767,
+      "author": {
+        "id": 3885228
+      },
+      "writtenOn": "2025-12-17T05:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961546ba_9d913516",
       "range": {
         "startLine": 6766,
         "startChar": 0,
