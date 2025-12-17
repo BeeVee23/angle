@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "32386a619a6857d73362f754c705ebf8c8465f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a28af2f_d3fb7873",
+        "filename": "src/common/WorkerThread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-17T20:07:22Z",
+      "side": 1,
+      "message": "im planning to add a new method that returns the enqueued task count which will default return 0 but `AsyncWorkerPool` would return `mTaskQueue.size()`\n\nthis is so that we have an option to throttle when enqueuing new tasks",
+      "revId": "32386a619a6857d73362f754c705ebf8c8465f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
