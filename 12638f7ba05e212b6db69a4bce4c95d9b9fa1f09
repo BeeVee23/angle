@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e33ec2_29c1083d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160915
+      },
+      "writtenOn": "2025-12-17T13:15:25Z",
+      "side": 1,
+      "message": "Thank you for your comments. I have updated the CL.",
+      "revId": "12638f7ba05e212b6db69a4bce4c95d9b9fa1f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
