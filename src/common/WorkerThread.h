@@ -102,6 +102,12 @@ class AsyncWaitableEvent final : public WaitableEvent
     std::condition_variable mCondition;
 };
 
+enum class ThreadPoolType
+{
+    SingleThreaded = 0,
+    MultiThreaded  = 1,
+};
+
 // Request WorkerThreads from the WorkerThreadPool. Each pool can keep worker threads around so
 // we avoid the costly spin up and spin down time.
 class WorkerThreadPool : angle::NonCopyable
@@ -110,13 +116,20 @@ class WorkerThreadPool : angle::NonCopyable
     WorkerThreadPool();
     virtual ~WorkerThreadPool();
 
-    // Creates a new thread pool.
-    // If numThreads is 0, the pool will choose the best number of threads to run.
-    // If numThreads is 1, the pool will be single-threaded. Tasks will run on the calling thread.
-    // Other numbers indicate how many threads the pool should spawn.
+    // Creates a new thread pool
+    //
+    // If type is MultiThreaded <numThreads> count of threads are spawned. If numThreads is 0,
+    // the pool chooses the count based on the number of concurrent threads supported by the
+    // platform.
+    //
+    // If type is SingleThreaded the pool has no additional threads and tasks are executed
+    // inline on the calling thread.
+    //
     // Note that based on build options, this class may not actually run tasks in threads, or it may
     // hook into the provided PlatformMethods::postWorkerTask, in which case numThreads is ignored.
-    static std::shared_ptr<WorkerThreadPool> Create(size_t numThreads, PlatformMethods *platform);
+    static std::shared_ptr<WorkerThreadPool> Create(ThreadPoolType type,
+                                                    size_t numThreads,
+                                                    PlatformMethods *platform);
 
     // Returns an event to wait on for the task to finish.  If the pool fails to create the task,
     // returns null.  This function is thread-safe.

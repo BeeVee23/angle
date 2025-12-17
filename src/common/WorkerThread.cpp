@@ -122,7 +122,7 @@ class AsyncWorkerPool final : public WorkerThreadPool
 
 AsyncWorkerPool::AsyncWorkerPool(size_t numThreads) : mDesiredThreadCount(numThreads)
 {
-    ASSERT(numThreads != 0);
+    ASSERT(mDesiredThreadCount != 0);
 }
 
 AsyncWorkerPool::~AsyncWorkerPool()
@@ -292,10 +292,14 @@ bool DelegateWorkerPool::isAsync()
 #endif
 
 // static
-std::shared_ptr<WorkerThreadPool> WorkerThreadPool::Create(size_t numThreads,
+std::shared_ptr<WorkerThreadPool> WorkerThreadPool::Create(ThreadPoolType type,
+                                                           size_t numThreads,
                                                            PlatformMethods *platform)
 {
-    const bool multithreaded = numThreads != 1;
+    // A SingleThreaded pool must have zero threadcount
+    ASSERT(type != ThreadPoolType::SingleThreaded || numThreads == 0);
+
+    const bool multithreaded = type == ThreadPoolType::MultiThreaded;
     std::shared_ptr<WorkerThreadPool> pool(nullptr);
 
 #if ANGLE_DELEGATE_WORKERS
