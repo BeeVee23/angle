@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efa686e_85c93db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-17T01:13:44Z",
+      "side": 1,
+      "message": "Thank you Yuly for getting this up and running!\n\nCC\u0027ing Alexey as an FYI.",
+      "revId": "8b11dfa7792f98ccb1e5d780e77610667c89a3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
