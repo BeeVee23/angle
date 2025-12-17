@@ -13,6 +13,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include <iostream>
 
 #include "common/angleutils.h"
 #include "common/debug.h"
@@ -358,6 +359,9 @@ GPUTestExpectationsParser::GPUTestExpectationsParser()
           GPUTestExpectationsParser::kGpuTestFlaky | GPUTestExpectationsParser::kGpuTestTimeout |
           GPUTestExpectationsParser::kGpuTestSkip)
 {
+    std::cout << "========== mExpectationsAllowMask in constructor: " << mExpectationsAllowMask
+              << std::endl;
+
     // Some initial checks.
     ASSERT((static_cast<unsigned int>(kNumberOfTokens)) ==
            (sizeof(kTokenData) / sizeof(kTokenData[0])));
@@ -663,6 +667,9 @@ bool GPUTestExpectationsParser::parseLine(const GPUTestConfig *config,
                 }
                 if ((mExpectationsAllowMask & kTokenData[token].expectation) == 0)
                 {
+                    pushErrorMessage("========== mExpectationsAllowMask: " +
+                                         std::to_string(mExpectationsAllowMask),
+                                     lineNumber);
                     pushErrorMessage(kErrorMessage[kErrorEntryWithDisallowedExpectation],
                                      lineNumber);
                     return false;
