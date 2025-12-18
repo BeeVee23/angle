@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b516849c_1b553a90",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-18T03:14:03Z",
+      "side": 1,
+      "message": "Thank you for reviewing this. I\u0027ve encountered some difficulties here, and I have some ideas. Please take a look and let me know if they seem reasonable:\n\n1. Let `GetCopyTexImageImageFormat` (or a new function) receive `const gl::InternalFormat \u0026readAttachmentFormatInfo` (obtained from `source-\u003egetReadColorAttachment()-\u003egetFormat().info`), and use its `.type`, `.componentType`, and `.format` for lookup/decision.\n\n2. But still guarantee that the format/type used for `texImage2D` allocation comes from the \"target internalFormat\u0027s info\", not the readbuffer.",
+      "parentUuid": "98905794_10e6600d",
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0836adcb_5e61a4f8",
         "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-16T15:14:08Z",
       "side": 1,
       "message": "Should this be done first, in case `internalFormat` is already sized?",
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ebfb8a_86c194ae",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-18T03:14:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0836adcb_5e61a4f8",
       "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,30 @@
       "side": 1,
       "message": "Thanks for the fix!\n\nYou should be able to CQ+1 now. Please bear in mind that on ANGLE we don\u0027t have a terribly large bot capacity. In cases like this, you should be able to run the `mac-test` bot only first to confirm the fix before running the whole CQ.",
       "parentUuid": "0ff8c48e_fe070954",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 106
+      },
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80761f88_c8c1bce4",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-18T03:14:03Z",
+      "side": 1,
+      "message": "Thank you for granting me CQ+1 privileges, I will pay attention to these details.",
+      "parentUuid": "6e4617b0_91a06472",
       "range": {
         "startLine": 351,
         "startChar": 0,
