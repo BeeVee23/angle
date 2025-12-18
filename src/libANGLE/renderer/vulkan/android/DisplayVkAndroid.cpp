@@ -67,8 +67,8 @@ egl::ConfigSet DisplayVkAndroid::generateConfigs()
     // without having a VkSurfaceKHR.  The old path is still kept until this extension becomes
     // universally available.
 
-    // Assume GL_RGB8 and GL_RGBA8 is always available.
-    angle::FastVector<GLenum, 5> kColorFormats = {GL_RGBA8, GL_RGB8};
+    // Assume GL_RGBA8 is always available.
+    angle::FastVector<GLenum, 5> kColorFormats = {GL_RGBA8};
     std::vector<GLenum> kDesiredColorFormats = {GL_RGB565, GL_RGB10_A2, GL_RGBA16F};
     if (!getFeatures().supportsSurfacelessQueryExtension.enabled)
     {
