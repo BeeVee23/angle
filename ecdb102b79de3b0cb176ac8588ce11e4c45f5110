@@ -94,6 +94,30 @@
       },
       "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beeb1212_3b5545af",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1557704
+      },
+      "writtenOn": "2025-12-18T18:33:32Z",
+      "side": 0,
+      "message": "Correct, the breaking changes were only the use of `std::erase` in `IntermRebuild.cpp` line 84 and in `Context.cpp` lines 3536-3538. The rest compiles ok.",
+      "parentUuid": "61741f32_77421aa4",
+      "range": {
+        "startLine": 1954,
+        "startChar": 16,
+        "endLine": 1955,
+        "endChar": 100
+      },
+      "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
