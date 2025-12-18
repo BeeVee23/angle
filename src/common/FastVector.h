@@ -11,18 +11,16 @@
 #ifndef COMMON_FASTVECTOR_H_
 #define COMMON_FASTVECTOR_H_
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
-#include "bitset_utils.h"
-#include "common/debug.h"
-
 #include <algorithm>
 #include <array>
 #include <cstring>
 #include <initializer_list>
 #include <iterator>
+#include <type_traits>
+
+#include "bitset_utils.h"
+#include "common/debug.h"
+#include "common/unsafe_buffers.h"
 
 namespace angle
 {
@@ -51,30 +49,38 @@ class WrapIter
     bool operator>(const WrapIter &x) const { return mIter > x.mIter; }
     bool operator>=(const WrapIter &x) const { return mIter >= x.mIter; }
 
-    WrapIter &operator++()
+    // PRECONDITIONS: `this` must be a valid iterator before end().
+    ANGLE_UNSAFE_BUFFER_USAGE WrapIter &operator++()
     {
-        mIter++;
+        // SAFETY: required from caller, enforced by ANGLE_UNSAFE_BUFFER_USAGE.
+        ANGLE_UNSAFE_BUFFERS(mIter++);
         return *this;
     }
 
-    WrapIter operator++(int)
+    // PRECONDITIONS: `this` must be a valid iterator before end().
+    ANGLE_UNSAFE_BUFFER_USAGE WrapIter operator++(int)
     {
         WrapIter tmp(mIter);
-        mIter++;
+        // SAFETY: required from caller, enforced by ANGLE_UNSAFE_BUFFER_USAGE.
+        ANGLE_UNSAFE_BUFFERS(mIter++);
         return tmp;
     }
 
-    WrapIter operator+(difference_type n)
+    // PRECONDITIONS: `this` must be a valid iterator at least n before end().
+    ANGLE_UNSAFE_BUFFER_USAGE WrapIter operator+(difference_type n)
     {
         WrapIter tmp(mIter);
-        tmp.mIter += n;
+        // SAFETY: required from caller, enforced by ANGLE_UNSAFE_BUFFER_USAGE.
+        ANGLE_UNSAFE_BUFFERS(tmp.mIter += n);
         return tmp;
     }
 
-    WrapIter operator-(difference_type n)
+    // PRECONDITIONS: `this` must be a valid iterator at least n after start().
+    ANGLE_UNSAFE_BUFFER_USAGE WrapIter operator-(difference_type n)
     {
         WrapIter tmp(mIter);
-        tmp.mIter -= n;
+        // SAFETY: required from caller, enforced by ANGLE_UNSAFE_BUFFER_USAGE.
+        ANGLE_UNSAFE_BUFFERS(tmp.mIter -= n);
         return tmp;
     }
 
@@ -126,6 +132,9 @@ class FastVector final
 
     reference operator[](size_type pos);
     const_reference operator[](size_type pos) const;
+
+    // No span() method requred since the existence of data()/size() and/or
+    // begin()/end() methods ensures that FastVector is implicitly convertible to span.
 
     pointer data();
     const_pointer data() const;
@@ -291,32 +300,48 @@ FastVector<T, N, Storage>::~FastVector()
 template <class T, size_t N, class Storage>
 typename FastVector<T, N, Storage>::reference FastVector<T, N, Storage>::at(size_type pos)
 {
+    static_assert(std::is_unsigned_v<size_type>);
     ASSERT(pos < mSize);
-    return mData[pos];
+
+    // SAFETY: unsigned size_type and assert above means pos is in the [0..mSize),
+    // and mData is valid for that exact range.
+    return ANGLE_UNSAFE_BUFFERS(mData[pos]);
 }
 
 template <class T, size_t N, class Storage>
 typename FastVector<T, N, Storage>::const_reference FastVector<T, N, Storage>::at(
     size_type pos) const
 {
+    static_assert(std::is_unsigned_v<size_type>);
     ASSERT(pos < mSize);
-    return mData[pos];
+
+    // SAFETY: unsigned size_type and assert above means pos is in the [0..mSize),
+    // and mData is valid for that exact range.
+    return ANGLE_UNSAFE_BUFFERS(mData[pos]);
 }
 
 template <class T, size_t N, class Storage>
 ANGLE_INLINE typename FastVector<T, N, Storage>::reference FastVector<T, N, Storage>::operator[](
     size_type pos)
 {
+    static_assert(std::is_unsigned_v<size_type>);
     ASSERT(pos < mSize);
-    return mData[pos];
+
+    // SAFETY: unsigned size_type and assert above means pos is in the [0..mSize),
+    // and mData is valid for that exact range.
+    return ANGLE_UNSAFE_BUFFERS(mData[pos]);
 }
 
 template <class T, size_t N, class Storage>
 ANGLE_INLINE typename FastVector<T, N, Storage>::const_reference
 FastVector<T, N, Storage>::operator[](size_type pos) const
 {
+    static_assert(std::is_unsigned_v<size_type>);
     ASSERT(pos < mSize);
-    return mData[pos];
+
+    // SAFETY: unsigned size_type and assert above means pos is in the [0..mSize),
+    // and mData is valid for that exact range.
+    return ANGLE_UNSAFE_BUFFERS(mData[pos]);
 }
 
 template <class T, size_t N, class Storage>
@@ -348,14 +373,16 @@ ANGLE_INLINE typename FastVector<T, N, Storage>::const_iterator FastVector<T, N,
 template <class T, size_t N, class Storage>
 ANGLE_INLINE typename FastVector<T, N, Storage>::iterator FastVector<T, N, Storage>::end()
 {
-    return mData + mSize;
+    // SAFETY: `mData` is valid for `mSize` elements.
+    return ANGLE_UNSAFE_BUFFERS(mData + mSize);
 }
 
 template <class T, size_t N, class Storage>
 ANGLE_INLINE typename FastVector<T, N, Storage>::const_iterator FastVector<T, N, Storage>::end()
     const
 {
-    return mData + mSize;
+    // SAFETY: `mData` is valid for `mSize` elements.
+    return ANGLE_UNSAFE_BUFFERS(mData + mSize);
 }
 
 template <class T, size_t N, class Storage>
@@ -381,7 +408,9 @@ ANGLE_INLINE void FastVector<T, N, Storage>::push_back(const value_type &value)
 {
     if (mSize == mReservedSize)
         ensure_capacity(mSize + 1);
-    mData[mSize++] = value;
+
+    // SAFETY: ensure_capacity of `mSize + 1`.
+    ANGLE_UNSAFE_BUFFERS(mData[mSize++]) = value;
 }
 
 template <class T, size_t N, class Storage>
@@ -396,7 +425,9 @@ ANGLE_INLINE void FastVector<T, N, Storage>::emplace_back(Args &&...args)
 {
     if (mSize == mReservedSize)
         ensure_capacity(mSize + 1);
-    mData[mSize++] = std::move(T(std::forward<Args>(args)...));
+
+    // SAFETY: ensure capacity of `mSize + 1`
+    ANGLE_UNSAFE_BUFFERS(mData[mSize++]) = std::move(T(std::forward<Args>(args)...));
 }
 
 template <class T, size_t N, class Storage>
@@ -410,7 +441,8 @@ template <class T, size_t N, class Storage>
 ANGLE_INLINE typename FastVector<T, N, Storage>::reference FastVector<T, N, Storage>::front()
 {
     ASSERT(mSize > 0);
-    return mData[0];
+    // SAFTEY: zero-th element is valid when size is non-zero per above assert.
+    return ANGLE_UNSAFE_BUFFERS(mData[0]);
 }
 
 template <class T, size_t N, class Storage>
@@ -418,14 +450,16 @@ ANGLE_INLINE typename FastVector<T, N, Storage>::const_reference FastVector<T, N
     const
 {
     ASSERT(mSize > 0);
-    return mData[0];
+    // SAFTEY: zero-th element is valid when size is non-zero per above assert.
+    return ANGLE_UNSAFE_BUFFERS(mData[0]);
 }
 
 template <class T, size_t N, class Storage>
 ANGLE_INLINE typename FastVector<T, N, Storage>::reference FastVector<T, N, Storage>::back()
 {
     ASSERT(mSize > 0);
-    return mData[mSize - 1];
+    // SAFETY: non-zero size per assert above means last element is valid.
+    return ANGLE_UNSAFE_BUFFERS(mData[mSize - 1]);
 }
 
 template <class T, size_t N, class Storage>
@@ -433,7 +467,8 @@ ANGLE_INLINE typename FastVector<T, N, Storage>::const_reference FastVector<T, N
     const
 {
     ASSERT(mSize > 0);
-    return mData[mSize - 1];
+    // SAFETY: non-zero size per assert above means last element is valid.
+    return ANGLE_UNSAFE_BUFFERS(mData[mSize - 1]);
 }
 
 template <class T, size_t N, class Storage>
@@ -463,7 +498,7 @@ void FastVector<T, N, Storage>::resetWithRawData(size_type count, const uint8_t 
                   "This is a special method for trivially copyable types.");
     ASSERT(count > 0 && data != nullptr);
     resize_impl(count);
-    std::memcpy(mData, data, count * sizeof(value_type));
+    ANGLE_UNSAFE_TODO(std::memcpy(mData, data, count * sizeof(value_type)));
 }
 
 template <class T, size_t N, class Storage>
@@ -512,7 +547,10 @@ void FastVector<T, N, Storage>::resize(size_type count, const value_type &value)
     if (count > mSize)
     {
         ensure_capacity(count);
-        std::fill(mData + mSize, mData + count, value);
+
+        // SAFETY: ensure_capacity() above means mData is valid for [0..count), and
+        // mSize is less than count per if-statement above, so [0..mSize) is valid.
+        std::fill(ANGLE_UNSAFE_BUFFERS(mData + mSize), ANGLE_UNSAFE_BUFFERS(mData + count), value);
     }
     mSize = count;
 }
@@ -531,19 +569,23 @@ void FastVector<T, N, Storage>::assign_from_initializer_list(std::initializer_li
     size_t index = 0;
     for (auto &value : init)
     {
-        mData[index++] = value;
+        // SAFETY: ensure_capacity of init.size() and `init` size unchanged during loop.
+        ANGLE_UNSAFE_BUFFERS(mData[index++]) = value;
     }
 }
 
 template <class T, size_t N, class Storage>
 ANGLE_INLINE void FastVector<T, N, Storage>::remove_and_permute(const value_type &element)
 {
+    ASSERT(mSize > 0);
     size_t len = mSize - 1;
     for (size_t index = 0; index < len; ++index)
     {
-        if (mData[index] == element)
+        // SAFETY: mSize is non-zero per assert, thus mSize - 1 represents a bound less than
+        // mSize, and mData is valid for mSize elements.
+        if (ANGLE_UNSAFE_BUFFERS(mData[index]) == element)
         {
-            mData[index] = std::move(mData[len]);
+            ANGLE_UNSAFE_BUFFERS(mData[index] = std::move(mData[len]));
             break;
         }
     }
@@ -556,7 +598,9 @@ ANGLE_INLINE void FastVector<T, N, Storage>::remove_and_permute(iterator pos)
     ASSERT(pos >= begin());
     ASSERT(pos < end());
     size_t len = mSize - 1;
-    *pos       = std::move(mData[len]);
+
+    // SAFETY: pos < end() implies vector is not empty, so last element is valid.
+    *pos = ANGLE_UNSAFE_BUFFERS(std::move(mData[len]));
     pop_back();
 }
 
@@ -682,7 +726,8 @@ class FlatUnorderedMap final
 
     iterator find(const Key &key)
     {
-        for (auto it = mData.begin(); it != mData.end(); ++it)
+        // SAFETY: `it` is a valid iterator before end()
+        for (auto it = mData.begin(); it != mData.end(); ANGLE_UNSAFE_BUFFERS(++it))
         {
             if (it->first == key)
             {
@@ -694,7 +739,8 @@ class FlatUnorderedMap final
 
     const_iterator find(const Key &key) const
     {
-        for (auto it = mData.begin(); it != mData.end(); ++it)
+        // SAFETY: `it` is a valid iterator before end()
+        for (auto it = mData.begin(); it != mData.end(); ANGLE_UNSAFE_BUFFERS(++it))
         {
             if (it->first == key)
             {
@@ -766,7 +812,8 @@ class FlatUnorderedSet final
 
     iterator find(const T &value)
     {
-        for (auto it = mData.begin(); it != mData.end(); ++it)
+        // SAFETY: `it` is a valid iterator before end().
+        for (auto it = mData.begin(); it != mData.end(); ANGLE_UNSAFE_BUFFERS(++it))
         {
             if (*it == value)
             {
@@ -778,7 +825,8 @@ class FlatUnorderedSet final
 
     const_iterator find(const T &value) const
     {
-        for (auto it = mData.begin(); it != mData.end(); ++it)
+        // SAFETY: `it` is a valid iterator before end().
+        for (auto it = mData.begin(); it != mData.end(); ANGLE_UNSAFE_BUFFERS(++it))
         {
             if (*it == value)
             {
