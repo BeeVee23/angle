@@ -18,6 +18,7 @@
 #include <map>
 
 #include "common/angleutils.h"
+#include "common/span.h"
 #include "libANGLE/Constants.h"
 #include "libANGLE/Error.h"
 #include "libANGLE/SizedMRUCache.h"
