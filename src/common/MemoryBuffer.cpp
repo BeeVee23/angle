@@ -95,6 +95,39 @@ void MemoryBuffer::fill(uint8_t datum)
     }
 }
 
+bool MemoryBuffer::append(const MemoryBuffer &other)
+{
+    uint8_t *srcBuffer         = other.mData;
+    const size_t srcBufferSize = other.mSize;
+
+    // Handle the corner case where we are appending to self
+    if (this == &other)
+    {
+        if (!reserve(mSize * 2))
+        {
+            return false;
+        }
+        srcBuffer = other.mData;
+    }
+
+    return appendRaw(srcBuffer, srcBufferSize);
+}
+
+bool MemoryBuffer::appendRaw(const uint8_t *buffer, const size_t bufferSize)
+{
+    ASSERT(buffer && bufferSize > 0);
+
+    if (!reserve(mSize + bufferSize))
+    {
+        return false;
+    }
+
+    ANGLE_UNSAFE_BUFFERS(memcpy(mData + mSize, buffer, bufferSize));
+    mSize += bufferSize;
+
+    return true;
+}
+
 MemoryBuffer::MemoryBuffer(MemoryBuffer &&other)
 {
     *this = std::move(other);

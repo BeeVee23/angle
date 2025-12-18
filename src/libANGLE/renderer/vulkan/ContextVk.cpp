@@ -1570,6 +1570,8 @@ angle::Result ContextVk::finish(const gl::Context *context)
 
     ANGLE_TRY(finishImpl(QueueSubmitReason::GLFinish));
 
+    ANGLE_TRY(mRenderer->syncPipelineCacheIfNecessary());
+
     if (!mCurrentWindowSurface || singleBufferedFlush)
     {
         ANGLE_TRY(onFrameBoundary(context));
@@ -6297,6 +6299,9 @@ angle::Result ContextVk::onMakeCurrent(const gl::Context *context)
 angle::Result ContextVk::onUnMakeCurrent(const gl::Context *context)
 {
     ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::ContextChange));
+
+    ANGLE_TRY(mRenderer->syncPipelineCacheIfNecessary());
+
     mCurrentWindowSurface = nullptr;
 
     if (mCurrentQueueSerialIndex != kInvalidQueueSerialIndex)

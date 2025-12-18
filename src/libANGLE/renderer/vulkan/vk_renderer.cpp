@@ -29,6 +29,7 @@
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
 #include "libANGLE/renderer/driver_utils.h"
+#include "libANGLE/renderer/vulkan/BlobCacheIncremental.h"
 #include "libANGLE/renderer/vulkan/CompilerVk.h"
 #include "libANGLE/renderer/vulkan/ContextVk.h"
 #include "libANGLE/renderer/vulkan/DisplayVk.h"
@@ -2108,6 +2109,16 @@ void Renderer::onDestroy(vk::ErrorContext *context)
         oneOffCommandPool.destroy(mDevice);
     }
 
+    if (mPipelineCacheInitialized && getFeatures().pipelineCacheIncrementalMode.enabled)
+    {
+        BlobCacheIncremental *blobCacheIncremental =
+            GetAs<BlobCacheIncremental>(getGlobalOps()->getBlobCacheImpl());
+        if (blobCacheIncremental->valid())
+        {
+            blobCacheIncremental->onPipelineCacheDestroy(mDevice, mPipelineCache);
+        }
+    }
+
     mPipelineCacheInitialized = false;
     mPipelineCache.destroy(mDevice);
 
@@ -3105,6 +3116,11 @@ void Renderer::appendDeviceExtensionFeaturesNotPromoted(
         vk::AddToPNextChain(deviceFeatures, &mTileMemoryHeapFeatures);
         vk::AddToPNextChain(deviceProperties, &mTileMemoryHeapProperties);
     }
+
+    if (ExtensionFound(VK_SEC_PIPELINE_CACHE_INCREMENTAL_MODE_EXTENSION_NAME, deviceExtensionNames))
+    {
+        vk::AddToPNextChain(deviceFeatures, &mPipelineCacheIncrementalModeFeatures);
+    }
 }
 
 // The following features and properties used by ANGLE have been promoted to Vulkan 1.1:
@@ -3571,6 +3587,10 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mTileMemoryHeapProperties.sType =
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM;
 
+    mPipelineCacheIncrementalModeFeatures = {};
+    mPipelineCacheIncrementalModeFeatures.sType =
+        VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_CACHE_INCREMENTAL_MODE_FEATURES_SEC;
+
     // Query features and properties.
     VkPhysicalDeviceFeatures2KHR deviceFeatures = {};
     deviceFeatures.sType                        = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
@@ -3660,8 +3680,9 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mExternalFormatResolveFeatures.pNext   = nullptr;
     mExternalFormatResolveProperties.pNext = nullptr;
 #endif
-    mTileMemoryHeapFeatures.pNext   = nullptr;
-    mTileMemoryHeapProperties.pNext = nullptr;
+    mTileMemoryHeapFeatures.pNext               = nullptr;
+    mTileMemoryHeapProperties.pNext             = nullptr;
+    mPipelineCacheIncrementalModeFeatures.pNext = nullptr;
 }
 
 // See comment above appendDeviceExtensionFeaturesNotPromoted.  Additional extensions are enabled
@@ -4042,6 +4063,11 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
     {
         mEnabledDeviceExtensions.push_back(VK_QCOM_TILE_MEMORY_HEAP_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mTileMemoryHeapFeatures);
+    }
+
+    if (mFeatures.pipelineCacheIncrementalMode.enabled)
+    {
+        mEnabledDeviceExtensions.push_back(VK_SEC_PIPELINE_CACHE_INCREMENTAL_MODE_EXTENSION_NAME);
     }
 }
 
@@ -4615,6 +4641,11 @@ angle::Result Renderer::createDeviceAndQueue(vk::ErrorContext *context, uint32_t
         mMemoryReportCallback.pfnUserCallback = &MemoryReportCallback;
         mMemoryReportCallback.pUserData       = this;
         vk::AddToPNextChain(&createInfo, &mMemoryReportCallback);
+    }
+
+    if (mFeatures.pipelineCacheIncrementalMode.enabled)
+    {
+        vk::AddToPNextChain(&createInfo, &mPipelineCacheIncrementalModeFeatures);
     }
 
     // Create the list of expected VVL messages to suppress.  Done before creating the device, as it
@@ -5225,6 +5256,60 @@ bool Renderer::canPreferDeviceLocalMemoryHostVisible(VkPhysicalDeviceType device
                    static_cast<VkDeviceSize>(maxDeviceLocalHeapSize * 0.8);
     }
     return deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU;
+}
+
+void Renderer::configurePipelineCacheIncrementalMode()
+{
+#if defined(ANGLE_PLATFORM_ANDROID)
+    // Android properties related to EGL blobcache support
+    constexpr char kAndroidReleaseVersion[] = "ro.build.version.release";
+    constexpr char kMultifileBlobCache[]    = "ro.egl.blobcache.multifile";
+
+    // Get the property to know if the Android Framework's MultifileBlobCache is enabled
+    std::string multiFileBlobCacheValue =
+        angle::GetEnvironmentVarOrUnCachedAndroidProperty("", kMultifileBlobCache);
+    const bool isMultiFileBlobCacheSupported =
+        !multiFileBlobCacheValue.empty() && multiFileBlobCacheValue.compare("true") == 0;
+    if (!isMultiFileBlobCacheSupported)
+    {
+        INFO()
+            << "BlobCacheIncremental will be disabled due to lack of multifile blob cache support";
+        return;
+    }
+
+    // Enable support for pipeline cache incremental mode if:
+    // 1. VK_SEC_pipeline_cache_incremental_mode is supported
+    // 2. Android platforms - MultifileBlobCache feature is supported
+    // 3. preferGlobalPipelineCache is enabled
+    ASSERT(isMultiFileBlobCacheSupported);
+    ANGLE_FEATURE_CONDITION(&mFeatures, pipelineCacheIncrementalMode,
+                            mPipelineCacheIncrementalModeFeatures.pipelineCacheIncrementalMode &&
+                                mFeatures.preferGlobalPipelineCache.enabled);
+
+    // Utilize the global pipeline cache in vk_renderer to cache all vulkan
+    // pipelines and subsequently serializes it incrementally to blob cache. Do not
+    // serialize individual pipelines separately when incremental mode is enabled.
+    ANGLE_FEATURE_CONDITION(&mFeatures, skipPipelineCacheSerialization, true);
+
+    // Disable legacy pipeline cache features when incremental mode is enabled
+    ANGLE_FEATURE_CONDITION(&mFeatures, useDualPipelineBlobCacheSlots, false);
+    ANGLE_FEATURE_CONDITION(&mFeatures, hasBlobCacheThatEvictsOldItemsFirst, false);
+
+    // Always verify blobs
+    ANGLE_FEATURE_CONDITION(&mFeatures, verifyPipelineCacheInBlobCache, true);
+
+    // Consolidation feature is supported IFF Android supports blob cache file deletion, which
+    // was enabled on Android 16
+    const std::string androidVersionString =
+        angle::GetEnvironmentVarOrUnCachedAndroidProperty("", kAndroidReleaseVersion);
+    const int androidVersion = std::atoi(androidVersionString.c_str());
+    ANGLE_FEATURE_CONDITION(&mFeatures, consolidateMultifileBlobCacheFiles, androidVersion >= 16);
+
+    // Always utilize async thread to compress and store blob to disk
+    ANGLE_FEATURE_CONDITION(&mFeatures, enableAsyncPipelineCacheCompression, true);
+#else
+    ANGLE_FEATURE_CONDITION(&mFeatures, pipelineCacheIncrementalMode, false);
+#endif  // ANGLE_PLATFORM_ANDROID
 }
 
 void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
@@ -6767,6 +6852,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_QCOM_tile_memory_heap is available
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
                             /*mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE*/ false);
+
+    configurePipelineCacheIncrementalMode();
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
@@ -6803,19 +6890,37 @@ angle::Result Renderer::ensurePipelineCacheInitialized(vk::ErrorContext *context
 
     std::unique_lock<angle::SimpleMutex> lock(mPipelineCacheMutex);
 
+    BlobCacheIncremental *blobCacheIncremental = nullptr;
+    if (getFeatures().pipelineCacheIncrementalMode.enabled)
+    {
+        blobCacheIncremental = GetAs<BlobCacheIncremental>(getGlobalOps()->getBlobCacheImpl());
+        if (blobCacheIncremental->valid())
+        {
+            blobCacheIncremental->ensureBlobCacheDataIsLoadedFromDisk();
+        }
+    }
+
     // If another thread initialized it first don't redo it
     if (mPipelineCacheInitialized)
     {
         return angle::Result::Continue;
     }
 
-    // We should now create the pipeline cache with the blob cache pipeline data.
-    bool loadedFromBlobCache = false;
-    ANGLE_TRY(initPipelineCache(context, &mPipelineCache, &loadedFromBlobCache));
-    if (loadedFromBlobCache)
+    if (getFeatures().pipelineCacheIncrementalMode.enabled)
     {
-        ANGLE_TRY(getLockedPipelineCacheDataIfNew(context, &mPipelineCacheSizeAtLastSync,
-                                                  mPipelineCacheSizeAtLastSync, nullptr));
+        ASSERT(blobCacheIncremental);
+        ANGLE_TRY(blobCacheIncremental->initPipelineCache(context, &mPipelineCache));
+    }
+    else
+    {
+        // We should now create the pipeline cache with the blob cache pipeline data.
+        bool loadedFromBlobCache = false;
+        ANGLE_TRY(initPipelineCache(context, &mPipelineCache, &loadedFromBlobCache));
+        if (loadedFromBlobCache)
+        {
+            ANGLE_TRY(getLockedPipelineCacheDataIfNew(context, &mPipelineCacheSizeAtLastSync,
+                                                      mPipelineCacheSizeAtLastSync, nullptr));
+        }
     }
 
     mPipelineCacheInitialized = true;
@@ -6940,10 +7045,6 @@ angle::Result Renderer::getLockedPipelineCacheDataIfNew(vk::ErrorContext *contex
 
     ANGLE_VK_TRY(context, globalCache.getCacheData(context, pipelineCacheSizeOut, nullptr));
 
-    // If the cache data is unchanged since last sync, don't retrieve the data.  Also, make sure we
-    // will receive enough data to hold the pipeline cache header Table 7.  Layout for pipeline
-    // cache header version VK_PIPELINE_CACHE_HEADER_VERSION_ONE.
-    const size_t kPipelineCacheHeaderSize = 16 + VK_UUID_SIZE;
     if (*pipelineCacheSizeOut <= lastSyncSize || *pipelineCacheSizeOut < kPipelineCacheHeaderSize ||
         pipelineCacheDataOut == nullptr)
     {
@@ -7047,7 +7148,23 @@ angle::Result Renderer::syncPipelineCacheVk(const gl::Context *contextGL)
 angle::Result Renderer::onFrameBoundary(const gl::Context *contextGL)
 {
     ASSERT(contextGL);
-    return syncPipelineCacheVk(contextGL);
+    return mFeatures.pipelineCacheIncrementalMode.enabled ? syncPipelineCacheIfNecessary()
+                                                          : syncPipelineCacheVk(contextGL);
+}
+
+angle::Result Renderer::syncPipelineCacheIfNecessary()
+{
+    // Check if the pipeline cache has been initialized so that it can be sync'd
+    if (mPipelineCacheInitialized && getFeatures().pipelineCacheIncrementalMode.enabled)
+    {
+        BlobCacheIncremental *blobCacheIncremental =
+            GetAs<BlobCacheIncremental>(getGlobalOps()->getBlobCacheImpl());
+        if (blobCacheIncremental->valid())
+        {
+            ANGLE_TRY(blobCacheIncremental->syncPipelineCache(mDevice, mPipelineCache));
+        }
+    }
+    return angle::Result::Continue;
 }
 
 // These functions look at the mandatory format for support, and fallback to querying the device (if
