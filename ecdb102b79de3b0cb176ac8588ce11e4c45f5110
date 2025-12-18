@@ -22,6 +22,30 @@
       },
       "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1046eb90_448fe32d",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-18T02:59:12Z",
+      "side": 0,
+      "message": "The current `std::erase_if` overload is just a wrapper around `std::remove_if` + `resize`.",
+      "parentUuid": "54ee835c_0c601363",
+      "range": {
+        "startLine": 1954,
+        "startChar": 16,
+        "endLine": 1955,
+        "endChar": 100
+      },
+      "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
