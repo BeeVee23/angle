@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ee835c_0c601363",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-18T02:57:13Z",
+      "side": 0,
+      "message": "I apologize for breaking the Android build. Since I\u0027m not a Googler, I don\u0027t have access to more information about Google Chat.\n\nAlso, I\u0027d like to confirm if the `std::erase_if` overload and the modifications here are affected?",
+      "range": {
+        "startLine": 1954,
+        "startChar": 16,
+        "endLine": 1955,
+        "endChar": 100
+      },
+      "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
