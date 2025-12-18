@@ -12,15 +12,28 @@
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
 #include "libANGLE/histogram_macros.h"
+#include "libANGLE/renderer/BlobCacheImpl.h"
 #include "platform/PlatformMethods.h"
 
 namespace egl
 {
 BlobCache::BlobCache(size_t maxCacheSizeBytes)
-    : mBlobCache(maxCacheSizeBytes), mSetBlobFunc(nullptr), mGetBlobFunc(nullptr)
+    : mBlobCache(maxCacheSizeBytes),
+      mSetBlobFunc(nullptr),
+      mGetBlobFunc(nullptr),
+      mImplementation(nullptr)
 {}
 
 BlobCache::~BlobCache() {}
+
+void BlobCache::destroy()
+{
+    if (mImplementation)
+    {
+        mImplementation->destroy();
+    }
+    SafeDelete(mImplementation);
+}
 
 void BlobCache::put(const gl::Context *context,
                     const BlobCache::Key &key,

@@ -154,6 +154,46 @@ TEST(MemoryBuffer, ClearAndReserve)
     buffer.assertTotalCopiedBytes(200u);
 }
 
+// Test appending and destroying MemoryBuffer
+TEST(MemoryBufferTest, AppendAndDestroy)
+{
+    MemoryBuffer bufferSrc;
+    MemoryBuffer bufferDst;
+
+    ASSERT_TRUE(bufferSrc.clearAndReserve(100));
+    ASSERT_EQ(bufferSrc.size(), 0u);
+
+    ASSERT_TRUE(bufferSrc.resize(100));
+    ASSERT_EQ(bufferSrc.size(), 100u);
+    bufferSrc.assertTotalAllocatedBytes(100u);
+    bufferSrc.assertTotalCopiedBytes(0u);
+
+    ASSERT_TRUE(bufferDst.clearAndReserve(200));
+    ASSERT_EQ(bufferDst.size(), 0u);
+
+    ASSERT_TRUE(bufferDst.resize(100));
+    ASSERT_EQ(bufferDst.size(), 100u);
+    ASSERT_TRUE(bufferDst.append(bufferSrc.data(), bufferSrc.size()));
+    ASSERT_EQ(bufferDst.size(), 200u);
+    bufferDst.assertTotalAllocatedBytes(200u);
+    bufferDst.assertTotalCopiedBytes(0u);
+
+    ASSERT_TRUE(bufferDst.append(bufferSrc.data(), bufferSrc.size()));
+    ASSERT_EQ(bufferDst.size(), 300u);
+    bufferDst.assertTotalAllocatedBytes(500u);
+    bufferDst.assertTotalCopiedBytes(200u);
+
+    ASSERT_TRUE(bufferDst.append(bufferDst.data(), bufferDst.size()));
+    ASSERT_EQ(bufferDst.size(), 600u);
+    bufferDst.assertTotalAllocatedBytes(1100u);
+    bufferDst.assertTotalCopiedBytes(500u);
+
+    bufferDst.destroy();
+    ASSERT_EQ(bufferDst.size(), 0u);
+    bufferDst.assertTotalAllocatedBytes(0u);
+    bufferDst.assertTotalCopiedBytes(0u);
+}
+
 // Test that the span() method returns entire buffer.
 TEST(MemoryBuffer, Span)
 {

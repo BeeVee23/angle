@@ -1634,6 +1634,24 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo pipelineCacheIncrementalMode = {
+        "pipelineCacheIncrementalMode",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
+    FeatureInfo consolidateMultifileBlobCacheFiles = {
+        "consolidateMultifileBlobCacheFiles",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
+    FeatureInfo ignorePipelineCacheStepThreshold = {
+        "ignorePipelineCacheStepThreshold",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;

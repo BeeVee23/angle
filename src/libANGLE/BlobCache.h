@@ -23,6 +23,11 @@ namespace gl
 class Context;
 }  // namespace gl
 
+namespace rx
+{
+class BlobCacheImpl;
+}  // namespace rx
+
 namespace egl
 {
 
@@ -54,6 +59,9 @@ class BlobCache final : angle::NonCopyable
 
     explicit BlobCache(size_t maxCacheSizeBytes);
     ~BlobCache();
+
+    // Clean up and destroy
+    void destroy();
 
     // Store a key-blob pair in the cache.  If application callbacks are set, the application cache
     // will be used.  Otherwise the value is cached in this object.
@@ -134,6 +142,20 @@ class BlobCache final : angle::NonCopyable
 
     angle::SimpleMutex &getMutex() { return mBlobCacheMutex; }
 
+    bool hasImplementation() const { return mImplementation != nullptr; }
+
+    rx::BlobCacheImpl *getImplementation() const
+    {
+        ASSERT(mImplementation);
+        return mImplementation;
+    }
+
+    void setImplementation(rx::BlobCacheImpl *blobCacheImpl)
+    {
+        ASSERT(blobCacheImpl);
+        mImplementation = blobCacheImpl;
+    }
+
   private:
     size_t callBlobGetCallback(const gl::Context *context,
                                const void *key,
@@ -149,6 +171,8 @@ class BlobCache final : angle::NonCopyable
 
     EGLSetBlobFuncANDROID mSetBlobFunc;
     EGLGetBlobFuncANDROID mGetBlobFunc;
+
+    rx::BlobCacheImpl *mImplementation;
 };
 
 }  // namespace egl

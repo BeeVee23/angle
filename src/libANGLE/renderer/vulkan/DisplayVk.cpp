@@ -14,6 +14,7 @@
 #include "libANGLE/BlobCache.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
+#include "libANGLE/renderer/vulkan/BlobCacheIncremental.h"
 #include "libANGLE/renderer/vulkan/BufferVk.h"
 #include "libANGLE/renderer/vulkan/ContextVk.h"
 #include "libANGLE/renderer/vulkan/DeviceVk.h"
@@ -186,6 +187,15 @@ egl::Error DisplayVk::initialize(egl::Display *display)
         preferredDriverUuid, preferredDriverId, useDebugLayers, getWSIExtension(), getWSILayer(),
         getWindowSystem(), mState.featureOverrides);
     ANGLE_TRY(angle::ToEGL(result, EGL_NOT_INITIALIZED));
+
+    // With incremental mode, create a new BlobCacheIncremental if one does not exist
+    if (mRenderer->getFeatures().pipelineCacheIncrementalMode.enabled &&
+        !getBlobCache()->hasImplementation())
+    {
+        // BlobCache class is responsible for destroying the impl
+        vk::BlobCacheIncremental *blobCacheIncremental = new vk::BlobCacheIncremental();
+        getBlobCache()->setImplementation(blobCacheIncremental);
+    }
 
     mDeviceQueueIndex = mRenderer->getDeviceQueueIndex(egl::ContextPriority::Medium);
 
@@ -688,6 +698,11 @@ void DisplayVk::notifyDeviceLost()
     mState.notifyDeviceLost();
 }
 
+BlobCacheImpl *DisplayVk::getBlobCacheImpl()
+{
+    return getBlobCache()->getImplementation();
+}
+
 void DisplayVk::lockVulkanQueue()
 {
     mRenderer->lockVulkanQueueForExternalAccess();
@@ -761,6 +776,21 @@ egl::Error DisplayVk::querySupportedCompressionRates(const egl::Config *configur
     *num_rates = static_cast<EGLint>(eglFixedRates.size());
 
     return egl::NoError();
+}
+
+void DisplayVk::setBlobCacheFuncs(EGLSetBlobFuncANDROID set, EGLGetBlobFuncANDROID get)
+{
+    const angle::FeaturesVk &featuresVk = mRenderer->getFeatures();
+    if (featuresVk.disablePipelineCacheLoadForTesting.enabled ||
+        !featuresVk.pipelineCacheIncrementalMode.enabled)
+    {
+        return;
+    }
+
+    vk::BlobCacheIncremental *blobCacheIncremental =
+        GetAs<vk::BlobCacheIncremental>(getBlobCacheImpl());
+    blobCacheIncremental->initialize(set, get, featuresVk,
+                                     mRenderer->getPhysicalDeviceProperties());
 }
 
 }  // namespace rx
