@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ca65bd_d8015b01",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2025-12-18T15:40:40Z",
+      "side": 0,
+      "message": "Rather than remove it, can you move it to `kDesiredColorFormats`?\n\nNote that we expect to support RGB8 in the Vulkan loader in Android 17.  The format is supported by ARM and has shown power/bandwidth improvements..",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "cccce3804751924d7b5ee032568d58fc1dec3c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
