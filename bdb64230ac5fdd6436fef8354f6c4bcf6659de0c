@@ -16,6 +16,24 @@
       "message": "Since this is an OpenGL workaround, no need to mention the API name here. Please change the description to:\n\u003e Do not expose multisample sample count 1 to avoid driver bugs",
       "revId": "bdb64230ac5fdd6436fef8354f6c4bcf6659de0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ce7d85_1921e0a0",
+        "filename": "include/platform/gl_features.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1160915
+      },
+      "writtenOn": "2025-12-18T08:02:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350d1ef0_b0a2e4f4",
+      "revId": "bdb64230ac5fdd6436fef8354f6c4bcf6659de0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
