@@ -46,6 +46,30 @@
       },
       "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0afcfbc_dfcafa19",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-12-18T13:24:20Z",
+      "side": 0,
+      "message": "I need to resolve this comment for the CL to land.\nHopefully @gregschlom@google.com and @kaiyili@google.com can respond later.",
+      "parentUuid": "1046eb90_448fe32d",
+      "range": {
+        "startLine": 1954,
+        "startChar": 16,
+        "endLine": 1955,
+        "endChar": 100
+      },
+      "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

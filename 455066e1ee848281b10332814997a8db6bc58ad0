@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2d11bcfa_b1f926cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2025-12-18T13:24:20Z",
+      "side": 1,
+      "message": "I need to resolve this comment for the CL to land.",
+      "parentUuid": "ba90e993_8349acd9",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "455066e1ee848281b10332814997a8db6bc58ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69574ee9_2f95c36a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
