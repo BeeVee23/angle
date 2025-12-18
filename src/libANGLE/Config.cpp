@@ -244,10 +244,10 @@ std::vector<const Config *> ConfigSet::filter(const AttributeMap &attributeMap) 
         const Config &config = configIter->second;
         bool match           = true;
 
-        for (auto attribIter = attributeMap.begin(); attribIter != attributeMap.end(); attribIter++)
+        for (auto &attribIter : attributeMap)
         {
-            EGLAttrib attributeKey   = attribIter->first;
-            EGLAttrib attributeValue = attribIter->second;
+            EGLAttrib attributeKey   = attribIter.first;
+            EGLAttrib attributeValue = attribIter.second;
 
             if (attributeValue == EGL_DONT_CARE)
             {
