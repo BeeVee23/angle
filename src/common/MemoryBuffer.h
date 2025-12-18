@@ -45,6 +45,9 @@ class MemoryBuffer final : NonCopyable
     // a reallocation if newCapacity is greater than mCapacity prior to the clear.
     [[nodiscard]] bool clearAndReserve(size_t newCapacity);
 
+    // Appends content from "[buffer, buffer + bufferSize)"
+    [[nodiscard]] bool append(const uint8_t *buffer, const size_t bufferSize);
+
     // Sets size bound by capacity.
     void setSize(size_t size)
     {

@@ -2152,6 +2152,22 @@
                 "Simulate VK_QCOM_tile_memory_heap for images on GPUs that do not support VK_QCOM_tile_memory_heap extension for testing purpose."
             ],
             "issue": "https://issuetracker.google.com/447633563"
+        },
+{
+            "name": "pipeline_cache_incremental_mode",
+            "category": "Features",
+            "description": [
+                "Use incremental mode for pipeline cache via VK_SEC_pipeline_cache_incremental_mode"
+            ],
+            "issue": "https://anglebug.com/386749841"
+        },
+        {
+            "name": "always_sync_pipeline_cache_on_change",
+            "category": "Workarounds",
+            "description": [
+                "Ignore step threshold requirements and always sync pipeline cache to disk"
+            ],
+            "issue": "https://anglebug.com/386749841"
         }
     ]
 }

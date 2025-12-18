@@ -1007,6 +1007,8 @@ Display::~Display()
         }
     }
 
+    mBlobCache.destroy();
+
     SafeDelete(mDevice);
     SafeDelete(mImplementation);
 }

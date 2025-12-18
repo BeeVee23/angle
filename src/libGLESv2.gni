@@ -336,6 +336,7 @@ libangle_headers = [
   "src/libANGLE/queryconversions.h",
   "src/libANGLE/queryutils.h",
   "src/libANGLE/trace.h",
+  "src/libANGLE/renderer/BlobCacheImpl.h",
   "src/libANGLE/renderer/BufferImpl.h",
   "src/libANGLE/renderer/CompilerImpl.h",
   "src/libANGLE/renderer/ContextImpl.h",

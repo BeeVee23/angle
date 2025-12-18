@@ -1634,6 +1634,18 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo pipelineCacheIncrementalMode = {
+        "pipelineCacheIncrementalMode",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
+    FeatureInfo alwaysSyncPipelineCacheOnChange = {
+        "alwaysSyncPipelineCacheOnChange",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;

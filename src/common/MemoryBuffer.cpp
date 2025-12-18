@@ -95,6 +95,21 @@ void MemoryBuffer::fill(uint8_t datum)
     }
 }
 
+bool MemoryBuffer::append(const uint8_t *buffer, const size_t bufferSize)
+{
+    ASSERT(buffer && bufferSize > 0);
+
+    if (!reserve(mSize + bufferSize))
+    {
+        return false;
+    }
+
+    ANGLE_UNSAFE_BUFFERS(memcpy(mData + mSize, buffer, bufferSize));
+    mSize += bufferSize;
+
+    return true;
+}
+
 MemoryBuffer::MemoryBuffer(MemoryBuffer &&other)
 {
     *this = std::move(other);

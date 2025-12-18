@@ -79,6 +79,7 @@ ANGLE_GL_OBJECTS_X(ANGLE_PRE_DECLARE_OBJECT)
 
 namespace rx
 {
+class BlobCacheImpl;
 class DisplayVk;
 class ImageVk;
 class ProgramExecutableVk;
@@ -128,6 +129,10 @@ enum class BufferUsageType
 constexpr uint32_t kAttributeOffsetMaxBits = 16;
 constexpr uint32_t kInvalidMemoryTypeIndex = UINT32_MAX;
 constexpr uint32_t kInvalidMemoryHeapIndex = UINT32_MAX;
+
+// Pipeline cache header Table 7.  Layout for pipeline cache header version
+// VK_PIPELINE_CACHE_HEADER_VERSION_ONE.
+constexpr size_t kPipelineCacheHeaderSize = 16 + VK_UUID_SIZE;
 
 namespace vk
 {
@@ -390,6 +395,8 @@ class GlobalOps : angle::NonCopyable
         const std::shared_ptr<angle::Closure> &task) = 0;
 
     virtual void notifyDeviceLost() = 0;
+
+    virtual BlobCacheImpl *getBlobCacheImpl() { return nullptr; }
 };
 
 class RenderPassDesc;

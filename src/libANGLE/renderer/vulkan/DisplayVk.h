@@ -119,6 +119,8 @@ class DisplayVk : public DisplayImpl, public vk::ErrorContext, public vk::Global
                                               EGLint rate_size,
                                               EGLint *num_rates) const override;
 
+    void setBlobCacheFuncs(EGLSetBlobFuncANDROID set, EGLGetBlobFuncANDROID get) override;
+
   protected:
     void generateExtensions(egl::DisplayExtensions *outExtensions) const override;
 
@@ -138,6 +140,7 @@ class DisplayVk : public DisplayImpl, public vk::ErrorContext, public vk::Global
     std::shared_ptr<angle::WaitableEvent> postMultiThreadWorkerTask(
         const std::shared_ptr<angle::Closure> &task) override;
     void notifyDeviceLost() override;
+    BlobCacheImpl *getBlobCacheImpl() override;
 
     angle::ScratchBuffer mScratchBuffer;
 

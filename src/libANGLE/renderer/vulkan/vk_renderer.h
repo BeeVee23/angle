@@ -718,6 +718,7 @@ class Renderer : angle::NonCopyable
     }
 
     angle::Result onFrameBoundary(const gl::Context *contextGL);
+    angle::Result syncPipelineCacheIfNecessary();
 
     uint32_t getMinRenderPassWriteCommandCountToEarlySubmit() const
     {
@@ -801,6 +802,8 @@ class Renderer : angle::NonCopyable
     bool canSupportFoveatedRendering() const;
     // Prefer host visible device local via device local based on device type and heap size.
     bool canPreferDeviceLocalMemoryHostVisible(VkPhysicalDeviceType deviceType);
+    // Check for pipeline cache incremental mode support and enable if available
+    void configurePipelineCacheIncrementalMode();
 
     // Find the threshold for pending suballocation and image garbage sizes before the context
     // should be flushed.
@@ -935,6 +938,7 @@ class Renderer : angle::NonCopyable
     VkPhysicalDeviceShaderAtomicInt64Features mShaderAtomicInt64Features;
     VkPhysicalDeviceTileMemoryHeapFeaturesQCOM mTileMemoryHeapFeatures;
     VkPhysicalDeviceTileMemoryHeapPropertiesQCOM mTileMemoryHeapProperties;
+    VkPhysicalDevicePipelineCacheIncrementalModeFeaturesSEC mPipelineCacheIncrementalModeFeatures;
 
     uint32_t mLegacyDitheringVersion = 0;
 
