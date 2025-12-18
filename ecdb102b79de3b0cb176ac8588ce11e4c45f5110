@@ -70,6 +70,30 @@
       },
       "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61741f32_77421aa4",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1377582
+      },
+      "writtenOn": "2025-12-18T15:10:22Z",
+      "side": 0,
+      "message": "\u003e Also, I\u0027d like to confirm if the `std::erase_if` overload and the modifications here are affected?\n\nThis `std::earse_if` here doesn\u0027t break our build. The same for `std::erase` with `std::string` in `src/libANGLE/Shader.cpp`.",
+      "parentUuid": "c0afcfbc_dfcafa19",
+      "range": {
+        "startLine": 1954,
+        "startChar": 16,
+        "endLine": 1955,
+        "endChar": 100
+      },
+      "revId": "ecdb102b79de3b0cb176ac8588ce11e4c45f5110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
