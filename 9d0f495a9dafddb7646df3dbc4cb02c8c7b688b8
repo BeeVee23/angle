@@ -33,6 +33,23 @@
       "message": "LGTM per https://chromium-review.googlesource.com/c/angle/angle/+/7272465/2#message-4d691e4bf14036a8f6cce5555ceef3606f83781e.",
       "revId": "9d0f495a9dafddb7646df3dbc4cb02c8c7b688b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f219a8_985ce3b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-19T12:54:27Z",
+      "side": 1,
+      "message": "Hi Amirali.\n\nCould you please review this CL when you have some free time? I need two approvals, thank you!",
+      "revId": "9d0f495a9dafddb7646df3dbc4cb02c8c7b688b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
