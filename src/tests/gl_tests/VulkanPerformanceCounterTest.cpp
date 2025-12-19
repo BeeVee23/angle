@@ -8711,6 +8711,7 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
 
     void setupFBO(GLTexture &colorTexture,
                   GLRenderbuffer &depthStencil,
+                  GLenum depthStencilFormat,
                   GLFramebuffer &fbo,
                   GLsizei width,
                   GLsizei height)
@@ -8730,7 +8731,7 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
         glGetRenderbufferParameteriv(GL_RENDERBUFFER, GL_RENDERBUFFER_WIDTH, &renderBufferWidth);
         if (renderBufferWidth != width)
         {
-            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, width, height);
+            glRenderbufferStorage(GL_RENDERBUFFER, depthStencilFormat, width, height);
         }
 
         glBindFramebuffer(GL_FRAMEBUFFER, fbo);
@@ -8738,8 +8739,16 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
                                0);
         glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
                                   depthStencil);
-        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
-                                  depthStencil);
+        if (depthStencilFormat == GL_DEPTH24_STENCIL8)
+        {
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                                      depthStencil);
+        }
+        else
+        {
+            ASSERT(depthStencilFormat == GL_DEPTH_COMPONENT24 ||
+                   depthStencilFormat == GL_DEPTH_COMPONENT16);
+        }
         ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
         glViewport(0, 0, width, height);
     }
@@ -8759,6 +8768,48 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
         drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue + kErrorTolerance);
         glDepthFunc(GL_GREATER);
         drawQuad(drawBlue, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+    }
+
+    void oneDepthStencilBufferUsedInOneRenderPassAndThenInvalidate(GLenum depthStencilFormat)
+    {
+        setupPrograms();
+
+        constexpr GLsizei kWidth  = 4;
+        constexpr GLsizei kHeight = 4;
+
+        uint64_t tileMemoryImageCountBefore = getPerfCounters().tileMemoryImages;
+
+        GLTexture colorTexture;
+        GLRenderbuffer depthStencil;
+        GLFramebuffer fbo;
+
+        setupFBO(colorTexture, depthStencil, depthStencilFormat, fbo, kWidth, kHeight);
+
+        uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
+
+        GLfloat depthValue = 0.0f;
+        // Clear color to red and the depth/stencil
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClearDepthf(depthValue * 0.5f + 0.5f);
+        glClearStencil(0x55);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+        glEnable(GL_DEPTH_TEST);
+
+        drawQuadToVerifyDepthValue(depthValue);
+
+        std::array<GLenum, 2> attachments = {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
+        glInvalidateFramebuffer(GL_FRAMEBUFFER, attachments.size(), attachments.data());
+        EXPECT_GL_NO_ERROR();
+
+        // There should be only one render pass.
+        uint64_t actualRenderPassCount = getPerfCounters().renderPasses;
+        EXPECT_EQ(expectedRenderPassCount, actualRenderPassCount);
+        // For completeness, verify rendering results.
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+
+        // depthStencil should be using tile memory
+        EXPECT_EQ(1u, getPerfCounters().tileMemoryImages - tileMemoryImageCountBefore);
+        EXPECT_EQ(0u, getPerfCounters().fallbackFromTileMemory);
     }
 
     GLProgram drawRed;
@@ -8801,52 +8852,33 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, SurfaceDepthStencilBufferShouldU
 }
 
 // Test that depth buffer of FBO should use tile memory if invalidateFramebuffer is called.
-TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInOneRenderPassThenInvalidate)
+TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInOneRenderPassThenInvalidate_D24S8)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
     ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
                        !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
 
-    setupPrograms();
+    oneDepthStencilBufferUsedInOneRenderPassAndThenInvalidate(GL_DEPTH24_STENCIL8);
+}
 
-    // Surface's depth buffer should also using tile memory. There is a separate test cover that.
-    // Let this test focus on renderBuffer.
-    uint64_t expectedTileMemoryImageCount = getPerfCounters().tileMemoryImages + 1;
+// Test that depth buffer of FBO should use tile memory if invalidateFramebuffer is called.
+TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInOneRenderPassThenInvalidate_D24)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
 
-    constexpr GLsizei kWidth  = 4;
-    constexpr GLsizei kHeight = 4;
+    oneDepthStencilBufferUsedInOneRenderPassAndThenInvalidate(GL_DEPTH_COMPONENT24);
+}
 
-    GLTexture colorTexture;
-    GLRenderbuffer depthStencil;
-    GLFramebuffer fbo;
+// Test that depth buffer of FBO should use tile memory if invalidateFramebuffer is called.
+TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInOneRenderPassThenInvalidate_D16)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
 
-    setupFBO(colorTexture, depthStencil, fbo, kWidth, kHeight);
-
-    uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
-
-    GLfloat depthValue = 0.0f;
-    // Clear color to red and the depth/stencil
-    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-    glClearDepthf(depthValue * 0.5f + 0.5f);
-    glClearStencil(0x55);
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-    glEnable(GL_DEPTH_TEST);
-
-    drawQuadToVerifyDepthValue(depthValue);
-
-    std::array<GLenum, 2> attachments = {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
-    glInvalidateFramebuffer(GL_FRAMEBUFFER, attachments.size(), attachments.data());
-    EXPECT_GL_NO_ERROR();
-
-    // There should be only one render pass.
-    uint64_t actualRenderPassCount = getPerfCounters().renderPasses;
-    EXPECT_EQ(expectedRenderPassCount, actualRenderPassCount);
-    // For completeness, verify rendering results.
-    EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
-
-    // depthStencil should be using tile memory
-    EXPECT_EQ(expectedTileMemoryImageCount, getPerfCounters().tileMemoryImages);
-    EXPECT_EQ(0u, getPerfCounters().fallbackFromTileMemory);
+    oneDepthStencilBufferUsedInOneRenderPassAndThenInvalidate(GL_DEPTH_COMPONENT16);
 }
 
 // depth buffer of FBO should use tile memory if was valid in first render pass but invalidate in
@@ -8871,8 +8903,8 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInTwoRenderPasses
     GLFramebuffer fbo1, fbo2;
 
     // Setup two fbos share the same depth stencil buffer
-    setupFBO(colorTexture1, depthStencil, fbo1, kWidth, kHeight);
-    setupFBO(colorTexture2, depthStencil, fbo2, kWidth, kHeight);
+    setupFBO(colorTexture1, depthStencil, GL_DEPTH24_STENCIL8, fbo1, kWidth, kHeight);
+    setupFBO(colorTexture2, depthStencil, GL_DEPTH24_STENCIL8, fbo2, kWidth, kHeight);
 
     uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 2;
 
@@ -8937,8 +8969,10 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, ManyDSBufferUsedInOneSubmit)
     GLfloat depthValue                = 0.0f;
     for (size_t i = 0; i < kRepeatCount; i++)
     {
-        setupFBO(colorTextures1[i], depthStencils[i], fbos1[i], kWidth, kHeight);
-        setupFBO(colorTextures2[i], depthStencils[i], fbos2[i], kWidth, kHeight);
+        setupFBO(colorTextures1[i], depthStencils[i], GL_DEPTH24_STENCIL8, fbos1[i], kWidth,
+                 kHeight);
+        setupFBO(colorTextures2[i], depthStencils[i], GL_DEPTH24_STENCIL8, fbos2[i], kWidth,
+                 kHeight);
 
         // Clear color to red and the depth/stencil buffer to 1.0 and 0x55
         glBindFramebuffer(GL_FRAMEBUFFER, fbos1[i]);
@@ -8993,8 +9027,8 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInTwoRenderPasses
     GLFramebuffer fbo1, fbo2;
 
     // Setup two fbos share the same depth stencil buffer
-    setupFBO(colorTexture1, depthStencil, fbo1, kWidth, kHeight);
-    setupFBO(colorTexture2, depthStencil, fbo2, kWidth, kHeight);
+    setupFBO(colorTexture1, depthStencil, GL_DEPTH24_STENCIL8, fbo1, kWidth, kHeight);
+    setupFBO(colorTexture2, depthStencil, GL_DEPTH24_STENCIL8, fbo2, kWidth, kHeight);
 
     GLfloat depthValue = 0.0f;
     // draw to fbo1, keep depth buffer valid
