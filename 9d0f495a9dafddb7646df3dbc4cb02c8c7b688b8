@@ -67,6 +67,24 @@
       "message": "Please let me CP this change, and verify that it doesn\u0027t break our build before reland. Thanks.",
       "revId": "9d0f495a9dafddb7646df3dbc4cb02c8c7b688b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8af353_ddb1a6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377582
+      },
+      "writtenOn": "2025-12-19T16:42:33Z",
+      "side": 1,
+      "message": "Verified it won\u0027t break the downstream build.",
+      "parentUuid": "86214818_cd9a7a87",
+      "revId": "9d0f495a9dafddb7646df3dbc4cb02c8c7b688b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
