@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e881e0_2adfcf60",
+        "filename": "src/compiler/translator/ShaderLang.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-19T02:00:27Z",
+      "side": 1,
+      "message": "Question: why do we not want to remove this discrete size parameter `numStrings`?",
+      "revId": "aa56a6fcc2d56d5dc3ff24fa2e0e176bc8bd76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
