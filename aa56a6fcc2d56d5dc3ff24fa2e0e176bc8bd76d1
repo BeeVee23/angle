@@ -16,6 +16,24 @@
       "message": "Question: why do we not want to remove this discrete size parameter `numStrings`?",
       "revId": "aa56a6fcc2d56d5dc3ff24fa2e0e176bc8bd76d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7a6092_66abe7dc",
+        "filename": "src/compiler/translator/ShaderLang.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2025-12-19T19:36:04Z",
+      "side": 1,
+      "message": "This is prototyped in third_party/angle/include/GLSLANG/ShaderLang.h, I didn\u0027t think I could change the signature for functions exposed under /include ?",
+      "parentUuid": "f7e881e0_2adfcf60",
+      "revId": "aa56a6fcc2d56d5dc3ff24fa2e0e176bc8bd76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
