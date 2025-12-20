@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a765a61d_99eda832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-20T00:12:02Z",
+      "side": 1,
+      "message": "Also adding Geoff here so that other chromium folks could also keep an eye on it. \nI understand that Span is try to adding sanity check to raw pointer/range access, the downside I am seeing here is that it makes code quite harder to read compare to the old style  raw pointer.",
+      "revId": "68afde5bfdd302402fbce8c4eea0a4ac9935fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
