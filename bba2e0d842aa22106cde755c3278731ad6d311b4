@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a887c6a0_63693c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-20T00:16:37Z",
+      "side": 1,
+      "message": "LGTM. But adding Geoff. I think its better to have a general agreement from other folks of this Span migration. If people okay with the direction, then this series of CL looks okay to me.",
+      "revId": "bba2e0d842aa22106cde755c3278731ad6d311b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
