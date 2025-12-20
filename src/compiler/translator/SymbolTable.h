@@ -35,6 +35,7 @@
 #include <set>
 
 #include "common/angleutils.h"
+#include "common/span.h"
 #include "compiler/translator/ExtensionBehavior.h"
 #include "compiler/translator/ImmutableString.h"
 #include "compiler/translator/InfoSink.h"
@@ -156,7 +157,7 @@ const TSymbol *FindMangledBuiltIn(ShShaderSpec shaderSpec,
                                   sh::GLenum shaderType,
                                   const ShBuiltInResources &resources,
                                   const TSymbolTableBase &symbolTable,
-                                  const SymbolRule *rules,
+                                  angle::Span<const SymbolRule> rules,
                                   uint16_t startIndex,
                                   uint16_t endIndex);
 

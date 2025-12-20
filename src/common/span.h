@@ -459,6 +459,17 @@ constexpr Span<uint8_t> as_writable_byte_span(T &&arg)
     return as_writable_bytes(Span(arg));
 }
 
+// Convenience function for reinterpreting a span of one type as another.
+template <typename T, typename U, size_t M>
+inline Span<T> reinterpret_span(Span<U, M> s) noexcept
+{
+    static_assert(std::is_const_v<T> || !std::is_const_v<U>);
+    CHECK(reinterpret_cast<uintptr_t>(s.data()) % alignof(T) == 0u);
+
+    // SAFETY: relies on correct conversion of size_bytes() result.
+    return ANGLE_UNSAFE_BUFFERS(Span(reinterpret_cast<T *>(s.data()), s.size_bytes() / sizeof(T)));
+}
+
 }  // namespace angle
 
 #endif  // COMMON_SPAN_H_

@@ -7,10 +7,6 @@
 // the header file.
 //
 
-#ifdef UNSAFE_BUFFERS_BUILD
-#    pragma allow_unsafe_buffers
-#endif
-
 #if defined(_MSC_VER)
 #    pragma warning(disable : 4718)
 #endif
@@ -57,9 +53,11 @@ bool CheckShaderType(Shader expected, GLenum actual)
 
 bool CheckExtension(uint32_t extensionIndex, const ShBuiltInResources &resources)
 {
-    const int *resourcePtr = reinterpret_cast<const int *>(&resources);
-    return resourcePtr[extensionIndex] > 0;
+    angle::Span<const int> ints =
+        angle::reinterpret_span<const int>(angle::span_from_ref(resources));
+    return ints[extensionIndex] > 0;
 }
+
 }  // namespace
 
 class TSymbolTable::TSymbolTableLevel
@@ -516,7 +514,7 @@ const TSymbol *FindMangledBuiltIn(ShShaderSpec shaderSpec,
                                   sh::GLenum shaderType,
                                   const ShBuiltInResources &resources,
                                   const TSymbolTableBase &symbolTable,
-                                  const SymbolRule *rules,
+                                  angle::Span<const SymbolRule> rules,
                                   uint16_t startIndex,
                                   uint16_t endIndex)
 {

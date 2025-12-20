@@ -487,6 +487,18 @@ TEST(SpanTest, Helpers)
         EXPECT_EQ(byte_span.data(), reinterpret_cast<uint8_t *>(kMutArray));
         EXPECT_EQ(byte_span.size(), sizeof(kMutArray));
     }
+
+    // Test reinterpret_span
+    {
+        int kArray[] = {0, -1};
+        Span<int32_t> int_span(kArray);
+        Span<uint16_t> short_span = reinterpret_span<uint16_t>(int_span);
+        EXPECT_EQ(4u, short_span.size());
+        EXPECT_EQ(0u, short_span[0]);
+        EXPECT_EQ(0u, short_span[1]);
+        EXPECT_EQ(0xffffu, short_span[2]);
+        EXPECT_EQ(0xffffu, short_span[3]);
+    }
 }
 
 }  // anonymous namespace
