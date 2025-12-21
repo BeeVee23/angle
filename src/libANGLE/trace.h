@@ -9,39 +9,34 @@
 #ifndef LIBANGLE_TRACE_H_
 #define LIBANGLE_TRACE_H_
 
-#include <platform/PlatformMethods.h>
-#include "common/base/anglebase/trace_event/trace_event.h"
+#if defined(ANGLE_USE_PERFETTO)
 
-#if defined(ANGLE_ENABLE_PLATFORM_TRACE_EVENTS)
+// Enable legacy trace event macros (e.g., TRACE_EVENT{0,1,2}).
+#    define PERFETTO_ENABLE_LEGACY_TRACE_EVENTS 1
 
-// TODO: Pass platform directly to these methods. http://anglebug.com/42260698
-#    define ANGLE_TRACE_EVENT_BEGIN(CATEGORY, EVENT, ...) \
-        TRACE_EVENT_BEGIN(ANGLEPlatformCurrent(), CATEGORY, EVENT, ##__VA_ARGS__)
+#    include "common/base/anglebase/trace_event/trace_categories.h"
+#    include "perfetto/tracing/string_helpers.h"
+#    include "perfetto/tracing/track_event.h"
+#    include "perfetto/tracing/track_event_legacy.h"
 
-#    define ANGLE_TRACE_EVENT_END(CATEGORY, EVENT, ...) \
-        TRACE_EVENT_END(ANGLEPlatformCurrent(), CATEGORY, EVENT, ##__VA_ARGS__)
+#    define ANGLE_TRACE_EVENT_BEGIN(category, ...) TRACE_EVENT_BEGIN(category, ##__VA_ARGS__)
+#    define ANGLE_TRACE_EVENT_END(category, ...) TRACE_EVENT_END(category, ##__VA_ARGS__)
+#    define ANGLE_TRACE_EVENT_INSTANT(category, ...) TRACE_EVENT_INSTANT(category, ##__VA_ARGS__)
+#    define ANGLE_TRACE_EVENT(category, ...) TRACE_EVENT(category, ##__VA_ARGS__)
 
-#    define ANGLE_TRACE_EVENT_INSTANT(CATEGORY, EVENT, ...) \
-        TRACE_EVENT_INSTANT(ANGLEPlatformCurrent(), CATEGORY, EVENT, ##__VA_ARGS__)
-
-#    define ANGLE_TRACE_EVENT(CATEGORY, EVENT, ...) \
-        TRACE_EVENT(ANGLEPlatformCurrent(), CATEGORY, EVENT, ##__VA_ARGS__)
-
-#else  // !defined(ANGLE_ENABLE_PLATFORM_TRACE_EVENTS)
+#else  // !defined(V8_USE_PERFETTO)
 
 #    define ANGLE_TRACE_EVENT_BEGIN(CATEGORY, EVENT, ...) ((void)0)
-#    define ANGLE_TRACE_EVENT_END(CATEGORY, EVENT, ...) ((void)0)
+#    define ANGLE_TRACE_EVENT_END(CATEGORY, ...) ((void)0)
 #    define ANGLE_TRACE_EVENT_INSTANT(CATEGORY, EVENT, ...) ((void)0)
 #    define ANGLE_TRACE_EVENT(CATEGORY, EVENT, ...) ((void)0)
 
-#endif  // defined(ANGLE_ENABLE_PLATFORM_TRACE_EVENTS)
+#    define TRACE_EVENT_PHASE_BEGIN ('B')
+#    define TRACE_EVENT_PHASE_END ('E')
+#    define TRACE_EVENT_PHASE_INSTANT ('I')
 
-// Deprecated, use ANGLE_TRACE_EVENT_BEGIN
-#define ANGLE_TRACE_EVENT_BEGIN0(CATEGORY, EVENT) ANGLE_TRACE_EVENT_BEGIN(CATEGORY, EVENT)
-// Deprecated, use ANGLE_TRACE_EVENT_END
-#define ANGLE_TRACE_EVENT_END0(CATEGORY, EVENT) ANGLE_TRACE_EVENT_END(CATEGORY, EVENT)
-// Deprecated, use ANGLE_TRACE_EVENT_INSTANT
-#define ANGLE_TRACE_EVENT_INSTANT0(CATEGORY, EVENT) ANGLE_TRACE_EVENT_INSTANT(CATEGORY, EVENT)
+#endif  // !defined(V8_USE_PERFETTO)
+
 // Deprecated, use ANGLE_TRACE_EVENT
 #define ANGLE_TRACE_EVENT0(CATEGORY, EVENT) ANGLE_TRACE_EVENT(CATEGORY, EVENT)
 // Deprecated, use ANGLE_TRACE_EVENT

@@ -586,7 +586,8 @@ template("angle_perftests_common") {
       check_includes = false
     }
     sources = [
-      "../common/base/anglebase/trace_event/trace_event.h",
+      "../common/base/anglebase/trace_event/trace_categories.h",
+      "../libANGLE/trace.h",
       "perf_tests/ANGLEComputeTestCL.cpp",
       "perf_tests/ANGLEComputeTestCL.h",
       "perf_tests/ANGLEPerfTest.cpp",
@@ -604,6 +605,7 @@ template("angle_perftests_common") {
     ]
     public_deps = [
       "$angle_root:angle_gl_enum_utils",
+      "$angle_root:angle_perfetto",
       "$angle_root/src/tests:angle_test_expectations",
       "$angle_root/third_party/rapidjson",
       "${invoker.test_utils}",
