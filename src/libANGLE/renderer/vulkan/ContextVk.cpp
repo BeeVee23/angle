@@ -4143,7 +4143,7 @@ void ContextVk::flushGpuEvents(double nextSyncGpuTimestampS, double nextSyncCpuT
         // accounted for.
         static long long eventId = 1;
         static const unsigned char *categoryEnabled =
-            TRACE_EVENT_API_GET_CATEGORY_ENABLED(platform, "gpu.angle.gpu");
+            TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(platform, "gpu.angle.gpu");
         platform->addTraceEvent(platform, gpuEvent.phase, categoryEnabled, gpuEvent.name.data(),
                                 eventId++, gpuTimestampS, 0, nullptr, nullptr, nullptr,
                                 TRACE_EVENT_FLAG_NONE);

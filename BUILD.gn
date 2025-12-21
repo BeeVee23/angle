@@ -48,6 +48,8 @@ declare_args() {
   angle_build_all = !build_with_chromium && !angle_is_winuwp &&
                     !angle_is_msvc && angle_has_build && angle_build_tests
 
+  angle_enable_perfetto = build_with_chromium
+
   # Enable generating current commit information using git
   angle_enable_commit_id = true
 
@@ -545,6 +547,7 @@ template("angle_common_lib") {
 
     public_deps = [
       ":angle_abseil",
+      ":angle_perfetto",
       ":includes",
     ]
     public_configs += [ ":angle_common_config" ]
@@ -1230,6 +1233,34 @@ if (angle_use_wayland) {
         "$wayland_gn_dir:wayland_egl",
       ]
     }
+  }
+}
+
+if (!defined(angle_perfetto_cpp_dir)) {
+  angle_perfetto_cpp_dir = "//third_party/perfetto"
+}
+
+config("angle_perfetto_config") {
+  if (angle_enable_perfetto) {
+    defines = [ "ANGLE_USE_PERFETTO" ]
+
+    configs = [ "$angle_perfetto_cpp_dir/gn:public_config" ]
+  }
+}
+
+group("angle_perfetto") {
+  if (angle_enable_perfetto) {
+    # When build_with_chromium=true we need to include "//third_party/abseil-cpp:absl" while
+    # we can be more specific when building standalone non-component ANGLE.
+    # Also build the combined target when building Dawn to avoid multiply defined globals.
+    if (build_with_chromium) {
+      public_deps = [
+        "$angle_perfetto_cpp_dir:libperfetto",
+        "$angle_perfetto_cpp_dir/include/perfetto/tracing",
+      ]
+    }
+
+    public_configs = [ ":angle_perfetto_config" ]
   }
 }
 

@@ -2,6 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#if defined(ANGLE_USE_PERFETTO)
+#    include "perfetto/tracing/track_event.h"
+#else
+kjblnl
+#endif  // !defined(V8_USE_PERFETTO)
+
+#if !defined(ANGLE_USE_PERFETTO)
+
 // Trace events are for tracking application performance and resource usage.
 // Macros are provided to track:
 //    Begin and end of function calls
@@ -789,4 +797,5 @@ class TraceEndOnScopeClose
 
 }  // namespace gl
 
+#    endif  // defined(V8_USE_PERFETTO)
 #endif
