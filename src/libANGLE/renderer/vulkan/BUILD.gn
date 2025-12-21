@@ -119,6 +119,7 @@ template("angle_vulkan_backend_template") {
       "$angle_root:angle_compression",
       "$angle_root:angle_gpu_info_util",
       "$angle_root:angle_image_util",
+      "$angle_root:angle_perfetto",
       "$angle_root/src/common/spirv:angle_spirv_base",
       "$angle_root/src/common/spirv:angle_spirv_builder",
       "$angle_root/src/common/spirv:angle_spirv_headers",
