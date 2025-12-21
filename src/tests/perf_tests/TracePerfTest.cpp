@@ -1617,7 +1617,7 @@ void TracePerfTest::drawBenchmark()
 
     char frameName[32];
     snprintf(frameName, sizeof(frameName), "Frame %u", mCurrentFrame);
-    beginInternalTraceEvent(frameName);
+    ANGLE_TRACE_EVENT_BEGIN("gpu.angle", perfetto::DynamicString(frameName));
 
     startGpuTimer();
     atraceCounter("TraceFrameIndex", mCurrentFrame);
@@ -1774,7 +1774,7 @@ void TracePerfTest::drawBenchmark()
         glFlush();
     }
 
-    endInternalTraceEvent(frameName);
+    ANGLE_TRACE_EVENT_END("gpu.angle");
 
     mTotalFrameCount++;
 
@@ -1810,14 +1810,14 @@ void TracePerfTest::drawBenchmark()
             GLint64 beginTimestamp = 0;
             glGetQueryObjecti64vEXT(query.beginTimestampQuery, GL_QUERY_RESULT, &beginTimestamp);
             glDeleteQueriesEXT(1, &query.beginTimestampQuery);
-            double beginHostTime = getHostTimeFromGLTime(beginTimestamp);
-            beginGLTraceEvent(fboName, beginHostTime);
+            // double beginHostTime = getHostTimeFromGLTime(beginTimestamp);
+            ANGLE_TRACE_EVENT_BEGIN("gpu.angle.gpu", perfetto::DynamicString(fboName));
 
             GLint64 endTimestamp = 0;
             glGetQueryObjecti64vEXT(query.endTimestampQuery, GL_QUERY_RESULT, &endTimestamp);
             glDeleteQueriesEXT(1, &query.endTimestampQuery);
-            double endHostTime = getHostTimeFromGLTime(endTimestamp);
-            endGLTraceEvent(fboName, endHostTime);
+            // double endHostTime = getHostTimeFromGLTime(endTimestamp);
+            ANGLE_TRACE_EVENT_END("gpu.angle.gpu");
 
             mRunningQueries.erase(mRunningQueries.begin() + queryIndex);
         }
