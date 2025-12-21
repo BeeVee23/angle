@@ -1,0 +1,23 @@
+// Copyright 2020 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef ANGLE_TRACING_TRACE_CATEGORIES_H_
+#define ANGLE_TRACING_TRACE_CATEGORIES_H_
+
+#if defined(ANGLE_USE_PERFETTO)
+
+#    include "common/base/anglebase/base_export.h"
+#    include "perfetto/tracing/track_event.h"
+
+// List of categories used by built-in V8 trace events.
+PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE_WITH_ATTRS(angle,
+                                                   ANGLEBASE_EXPORT,
+                                                   perfetto::Category("gpu.angle"),
+                                                   perfetto::Category("gpu.angle.texture_metrics"));
+
+PERFETTO_USE_CATEGORIES_FROM_NAMESPACE(angle);
+
+#endif  // defined(ANGLE_USE_PERFETTO)
+
+#endif  // ANGLE_TRACING_TRACE_CATEGORIES_H_
