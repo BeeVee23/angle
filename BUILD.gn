@@ -225,11 +225,6 @@ config("internal_config") {
     defines += [ "ANGLE_ENABLE_TRACE_EVENTS=1" ]
   }
 
-  # Enables platform trace events (PlatformMethods::addTraceEvent) e.g. AGI/perfetto on Android
-  if (angle_enable_platform_trace_events) {
-    defines += [ "ANGLE_ENABLE_PLATFORM_TRACE_EVENTS=1" ]
-  }
-
   # Output `INFO`-level logs and up.
   if (angle_always_log_info) {
     defines += [ "ANGLE_ALWAYS_LOG_INFO" ]
@@ -541,7 +536,10 @@ template("angle_common_lib") {
       ":debug_annotations_config",
     ]
 
-    deps = [ ":xxhash" ]
+    deps = [
+      ":angle_perfetto",
+      ":xxhash",
+    ]
 
     public_deps = [
       ":angle_abseil",
@@ -1230,6 +1228,39 @@ if (angle_use_wayland) {
         "$wayland_gn_dir:wayland_egl",
       ]
     }
+  }
+}
+
+if (!defined(angle_perfetto_cpp_dir)) {
+  angle_perfetto_cpp_dir = "//third_party/perfetto"
+}
+
+config("angle_perfetto_config") {
+  if (angle_enable_perfetto) {
+    defines = [ "ANGLE_USE_PERFETTO" ]
+
+    configs = [ "$angle_perfetto_cpp_dir/gn:public_config" ]
+
+    include_dirs = [
+      "//third_party/perfetto/include",
+      "$root_gen_dir/third_party/perfetto",
+      "$root_gen_dir/third_party/perfetto/build_config",
+    ]
+  }
+}
+
+group("angle_perfetto") {
+  if (angle_enable_perfetto) {
+    if (build_with_chromium) {
+      public_deps = [
+        "$angle_perfetto_cpp_dir:libperfetto",
+        "$angle_perfetto_cpp_dir/include/perfetto/tracing",
+      ]
+    } else {
+      public_deps = [ "$angle_perfetto_cpp_dir/src/tracing:client_api" ]
+    }
+
+    public_configs = [ ":angle_perfetto_config" ]
   }
 }
 
