@@ -18,6 +18,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "libANGLE/trace.h"
 #include "platform/PlatformMethods.h"
 #include "test_utils/angle_test_configs.h"
 #include "test_utils/angle_test_instantiate.h"
@@ -38,27 +39,6 @@ class Event;
 #    define ASSERT_GLENUM_EQ(expected, actual) \
         ASSERT_EQ(static_cast<GLenum>(expected), static_cast<GLenum>(actual))
 #endif  // !defined(ASSERT_GLENUM_EQ)
-
-// These are trace events according to Google's "Trace Event Format".
-// See https://docs.google.com/document/d/1CvAClvFfyA5R-PhYUmn5OOQtYMH4h6I0nSsKchNAySU
-// Only a subset of the properties are implemented.
-struct TraceEvent final
-{
-    TraceEvent() {}
-    TraceEvent(char phaseIn,
-               const char *categoryNameIn,
-               const char *nameIn,
-               double timestampIn,
-               uint32_t tidIn);
-
-    static constexpr uint32_t kMaxNameLen = 64;
-
-    char phase               = 0;
-    const char *categoryName = nullptr;
-    char name[kMaxNameLen]   = {};
-    double timestamp         = 0;
-    uint32_t tid             = 0;
-};
 
 class ANGLEPerfTest : public testing::Test, angle::NonCopyable
 {
@@ -208,13 +188,10 @@ class ANGLERenderTest : public ANGLEPerfTest
     OSWindow *getWindow();
     GLWindowBase *getGLWindow();
 
-    std::vector<TraceEvent> &getTraceEventBuffer();
-
     virtual void overrideWorkaroundsD3D(angle::FeaturesD3D *featuresD3D) {}
     void onErrorMessage(const char *errorMessage);
 
     uint32_t getCurrentThreadSerial();
-    std::mutex &getTraceEventMutex() { return mTraceEventMutex; }
     bool isRenderTest() const override { return true; }
 
   protected:
@@ -225,11 +202,6 @@ class ANGLERenderTest : public ANGLEPerfTest
 
     void startGpuTimer();
     void stopGpuTimer(bool mayNeedFlush = true);
-
-    void beginInternalTraceEvent(const char *name);
-    void endInternalTraceEvent(const char *name);
-    void beginGLTraceEvent(const char *name, double hostTimeSec);
-    void endGLTraceEvent(const char *name, double hostTimeSec);
 
     void disableTestHarnessSwap() { mSwapEnabled = false; }
     void updatePerfCounters();
@@ -286,14 +258,10 @@ class ANGLERenderTest : public ANGLEPerfTest
     std::queue<TimestampSample> mTimestampQueries;
     EndQueryFlushPolicy mEndQueryFlushPolicy = EndQueryFlushPolicy::NoFlush;
 
-    // Trace event record that can be output.
-    std::vector<TraceEvent> mTraceEventBuffer;
-
     // Handle to the entry point binding library.
     std::unique_ptr<angle::Library> mEntryPointsLib;
 
     std::vector<uint64_t> mThreadIDs;
-    std::mutex mTraceEventMutex;
 };
 
 // Mixins.
