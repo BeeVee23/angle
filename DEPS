@@ -975,7 +975,7 @@ deps = {
   },
 
   'third_party/perfetto': {
-    'url': Var('android_git') + '/platform/external/perfetto.git@5c17fc6e089cecec6bd75073875f57c99dcd2f02',
+    'url': Var('chromium_git') + '/external/github.com/google/perfetto.git' + '@' + 'fd5496e443e0d4e30c11258d1e926171222bafb7',
     'condition': 'not build_with_chromium and checkout_angle_perfetto',
   },
 
