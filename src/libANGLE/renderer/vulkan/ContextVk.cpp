@@ -9157,4 +9157,13 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
 
     return angle::Result::Continue;
 }
+
+void ContextVk::restoreFromMidRenderPassBlit()
+{
+    // Recover states that may have been changed by UtilsVk::depthStencilBlitResolve. We dirty all
+    // states except DIRTY_BIT_RENDER_PASS so that render pass could still reused.
+    DirtyBits allDrawStateDirtyBits =
+        mNewGraphicsCommandBufferDirtyBits & ~DirtyBits{DIRTY_BIT_RENDER_PASS};
+    mGraphicsDirtyBits |= allDrawStateDirtyBits;
+}
 }  // namespace rx

@@ -395,6 +395,78 @@ class VulkanPerformanceCounterTest : public ANGLETest<>
                isFeatureEnabled(Feature::SimulateTileMemoryForTesting);
     }
 
+    // Setup color texture and depth/stencil render buffer
+    void setupColorTextureAndDepthBuffer(GLuint colorTexture,
+                                         GLuint depthStencil,
+                                         GLenum depthStencilFormat,
+                                         GLsizei width,
+                                         GLsizei height)
+    {
+        glBindTexture(GL_TEXTURE_2D, colorTexture);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, width, height);
+
+        glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
+        glRenderbufferStorage(GL_RENDERBUFFER, depthStencilFormat, width, height);
+    }
+
+    // Setup FBO with color/depth/stencil attachment
+    void setupFBO(GLuint colorTexture,
+                  GLuint depthBuffer,
+                  GLuint stencilBuffer,
+                  GLuint fbo,
+                  GLsizei width,
+                  GLsizei height)
+    {
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        if (colorTexture != 0)
+        {
+            glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                                   colorTexture, 0);
+        }
+        if (depthBuffer != 0)
+        {
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
+                                      depthBuffer);
+        }
+        if (stencilBuffer != 0)
+        {
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
+                                      stencilBuffer);
+        }
+        ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+        glViewport(0, 0, width, height);
+    }
+
+    // Draw a quad that would display green if depth buffer == depthValue, and display red
+    // otherwise.
+    void drawQuadToVerifyDepthValue(const GLProgram &drawGreen,
+                                    const GLProgram &drawRed,
+                                    GLfloat depthValue)
+    {
+        GLfloat kErrorTolerance = 0.01f;
+        glDisable(GL_STENCIL_TEST);
+        // Don't modify depth buffer
+        glDepthMask(GL_FALSE);
+        glEnable(GL_DEPTH_TEST);
+        // This should pass
+        glDepthFunc(GL_LESS);
+        drawQuad(drawGreen, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+        // This should fail
+        drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue + kErrorTolerance);
+        glDepthFunc(GL_GREATER);
+        drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+    }
+
+    // Draw a quad that would display green if stencil buffer == stencilValue.
+    void drawQuadToVerifyStencilValue(const GLProgram &drawGreen, GLint stencilValue)
+    {
+        glDisable(GL_DEPTH_TEST);
+        glStencilMask(0x00);
+        glEnable(GL_STENCIL_TEST);
+        glStencilFunc(GL_EQUAL, stencilValue, 0xFF);
+        drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
+    }
+
     GLuint monitor;
     CounterNameToIndexMap mIndexMap;
 };
@@ -8620,6 +8692,83 @@ TEST_P(VulkanPerformanceCounterTest_MSAA, SwapAfterClearOnMultisampledFBOShouldN
     EXPECT_EQ(getPerfCounters().swapchainResolveOutsideSubpass, expectedResolvesOutside);
 }
 
+// MSAA draw and the blit that uses sub-pass resolve and then followed by masked clear
+TEST_P(VulkanPerformanceCounterTest_MSAA, MultisampleDrawThenBlitThenMaskedClear)
+{
+    // http://anglebug.com/40096654
+    ANGLE_SKIP_TEST_IF(IsAndroid() && IsOpenGLES());
+
+    ANGLE_GL_PROGRAM(drawRed, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl3_shaders::vs::Simple(), essl3_shaders::fs::Green());
+    ANGLE_GL_PROGRAM(drawBlue, essl3_shaders::vs::Simple(), essl3_shaders::fs::Blue());
+
+    constexpr GLsizei kWidth  = 256;
+    constexpr GLsizei kHeight = 256;
+    // Setup framebufferResolved and draw blue
+    GLRenderbuffer colorResolved;
+    glBindRenderbuffer(GL_RENDERBUFFER, colorResolved);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, kWidth, kHeight);
+    GLFramebuffer framebufferResolved;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorResolved);
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_PIXEL_COLOR_EQ(255, 0, GLColor::black);
+
+    uint64_t renderPassesBefore = getPerfCounters().renderPasses;
+
+    // Setup framebufferMS and draw green
+    GLsizei kSamples = 2;
+    GLRenderbuffer depthMS;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthMS);
+    glRenderbufferStorageMultisample(GL_RENDERBUFFER, kSamples, GL_DEPTH_COMPONENT24,
+                                     kSamples * kWidth, kSamples * kHeight);
+    GLRenderbuffer colorMS;
+    glBindRenderbuffer(GL_RENDERBUFFER, colorMS);
+    glRenderbufferStorageMultisample(GL_RENDERBUFFER, kSamples, GL_RGBA8, kSamples * kWidth,
+                                     kSamples * kHeight);
+    GLFramebuffer framebufferMS;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferMS);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthMS);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorMS);
+    // Clear depth buffer to 0.5 and color to blue.
+    glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+    GLfloat depthValue = 0.0f;
+    glClearDepthf(depthValue * 0.5f + 0.5f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
+
+    // Resolve the color buffer to make sure the above draw worked correctly, which in turn implies
+    // that the multi-sampled depth clear worked.
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, framebufferMS);
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_COLOR_BUFFER_BIT,
+                      GL_NEAREST);
+
+    // Blit should reuse the render pass of draw.
+    EXPECT_EQ(1u, getPerfCounters().renderPasses - renderPassesBefore);
+
+    // Bind framebufferMS and do masked clear of blue channel
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferMS);
+    glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+    glColorMask(false, false, true, false);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Masked clear should not reuse the previous render pass.
+    EXPECT_EQ(2u, getPerfCounters().renderPasses - renderPassesBefore);
+
+    // Now verify the data
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, framebufferMS);
+    // This should use resolveColorWithCommand
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_COLOR_BUFFER_BIT,
+                      GL_NEAREST);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, framebufferResolved);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::cyan);
+    EXPECT_PIXEL_COLOR_EQ(255, 255, GLColor::blue);
+    EXPECT_EQ(2u, getPerfCounters().renderPasses - renderPassesBefore);
+}
+
 // Test that swapchain does not get necessary recreation with 90 or 270 emulated pre-rotation
 TEST_P(VulkanPerformanceCounterTest_Prerotation, swapchainCreateCounterTest)
 {
@@ -8671,6 +8820,140 @@ TEST_P(VulkanPerformanceCounterTest, TextureOverwriteDoesNotBreakRenderPass)
 
     // For completeness, verify rendering results.
     EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::red);
+}
+
+// Demonstrate usage pattern seeing in asphalt_9 and ensure we use one render pass for maximum
+// performance
+TEST_P(VulkanPerformanceCounterTest, ClearThenBlitThenDraw)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    GLProgram drawRed, drawGreen;
+    drawRed.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    drawGreen.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+
+    constexpr uint32_t kWidth  = 4;
+    constexpr uint32_t kHeight = 4;
+
+    // Initialize two FBOs with red color and depthValue
+    GLTexture colorTextures[2];
+    GLRenderbuffer depthStencils[2];
+    GLFramebuffer fbos[2];
+    GLfloat depthValue  = 0.0f;
+    GLuint stencilValue = 0x55;
+    for (size_t i = 0; i < 2; i++)
+    {
+        setupColorTextureAndDepthBuffer(colorTextures[i], depthStencils[i], GL_DEPTH24_STENCIL8,
+                                        kWidth, kHeight);
+        setupFBO(colorTextures[i], depthStencils[i], depthStencils[i], fbos[i], kWidth, kHeight);
+
+        glDepthMask(GL_TRUE);
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_ALWAYS);
+        glStencilMask(0xFF);
+        glEnable(GL_STENCIL_TEST);
+        glStencilFunc(GL_ALWAYS, stencilValue, 0xFF);
+        glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+        drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue);
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::red);
+    }
+
+    uint64_t renderPassesBefore = getPerfCounters().renderPasses;
+
+    // Clear
+    glBindFramebuffer(GL_FRAMEBUFFER, fbos[0]);
+    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glClearDepthf(1.0f);
+    glClearStencil(0x00);
+    glDepthMask(GL_TRUE);
+    glStencilMask(0xFF);
+    glDisable(GL_SCISSOR_TEST);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
+
+    // Blit depth buffer from fbo1 to fbo0
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fbos[1]);
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_DEPTH_BUFFER_BIT,
+                      GL_NEAREST);
+
+    // Verify depth value
+    glBindFramebuffer(GL_FRAMEBUFFER, fbos[0]);
+    drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
+
+    // There should be only one render pass.
+    EXPECT_EQ(1u, getPerfCounters().renderPasses - renderPassesBefore);
+
+    // verify stencil results.
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuadToVerifyStencilValue(drawGreen, 0x00);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
+}
+
+// Similar to ClearThenBlitThenDraw, but with scissor changes
+TEST_P(VulkanPerformanceCounterTest, ScissoredDrawThenBlitThenDraw)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    GLProgram drawRed, drawGreen, drawBlue;
+    drawRed.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    drawGreen.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    drawBlue.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+
+    constexpr uint32_t kWidth  = 4;
+    constexpr uint32_t kHeight = 4;
+
+    // Initialize two FBOs with red color and depth and stencil value
+    GLTexture colorTextures[2];
+    GLRenderbuffer depthStencils[2];
+    GLFramebuffer fbos[2];
+    GLfloat depthValue  = 0.0f;
+    GLuint stencilValue = 0x55;
+    for (size_t i = 0; i < 2; i++)
+    {
+        setupColorTextureAndDepthBuffer(colorTextures[i], depthStencils[i], GL_DEPTH24_STENCIL8,
+                                        kWidth, kHeight);
+        setupFBO(colorTextures[i], depthStencils[i], depthStencils[i], fbos[i], kWidth, kHeight);
+
+        glDepthMask(GL_TRUE);
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_ALWAYS);
+        glStencilMask(0xFF);
+        glEnable(GL_STENCIL_TEST);
+        glStencilFunc(GL_ALWAYS, stencilValue, 0xFF);
+        glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+        drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue);
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::red);
+    }
+
+    uint64_t renderPassesBefore = getPerfCounters().renderPasses;
+
+    // Draw blue with half scissored rect without modifying depth/stencil value
+    glBindFramebuffer(GL_FRAMEBUFFER, fbos[0]);
+    glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+    glClearDepthf(1.0f);
+    glClearStencil(0x00);
+    glDepthMask(GL_FALSE);
+    glStencilMask(0xFF);
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(0, 0, kWidth / 2, kHeight);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), depthValue);
+
+    // Blit depth/stencil buffer from fbo1 to fbo0 with scissor set to full scissor rect.
+    glScissor(0, 0, kWidth, kHeight);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fbos[1]);
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_DEPTH_BUFFER_BIT,
+                      GL_NEAREST);
+
+    // Verify depth value
+    glBindFramebuffer(GL_FRAMEBUFFER, fbos[0]);
+    drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
+
+    // There should be only one render pass.
+    EXPECT_EQ(1u, getPerfCounters().renderPasses - renderPassesBefore);
+
+    // verify stencil results.
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuadToVerifyStencilValue(drawGreen, stencilValue);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
 }
 
 // Verifies whether, when GL_RASTERIZER_DISCARD is enabled and no glClear is issued,
@@ -8730,19 +9013,6 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
         ASSERT_TRUE(drawBlue.valid());
     }
 
-    void setupColorTextureAndDepthBuffer(GLTexture &colorTexture,
-                                         GLRenderbuffer &depthStencil,
-                                         GLenum depthStencilFormat,
-                                         GLsizei width,
-                                         GLsizei height)
-    {
-        glBindTexture(GL_TEXTURE_2D, colorTexture);
-        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, width, height);
-
-        glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
-        glRenderbufferStorage(GL_RENDERBUFFER, depthStencilFormat, width, height);
-    }
-
     void setupColorTexturesAndDepthBuffer(GLTexture &colorTexture1,
                                           GLTexture &colorTexture2,
                                           GLRenderbuffer &depthStencil,
@@ -8758,59 +9028,6 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
 
         glBindRenderbuffer(GL_RENDERBUFFER, depthStencil);
         glRenderbufferStorage(GL_RENDERBUFFER, depthStencilFormat, width, height);
-    }
-
-    void setupFBO(const GLTexture &colorTexture,
-                  const GLRenderbuffer &depthStencil,
-                  GLenum depthStencilFormat,
-                  GLFramebuffer &fbo,
-                  GLsizei width,
-                  GLsizei height)
-    {
-        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, colorTexture,
-                               0);
-        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER,
-                                  depthStencil);
-        if (depthStencilFormat == GL_DEPTH24_STENCIL8)
-        {
-            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER,
-                                      depthStencil);
-        }
-        else
-        {
-            ASSERT(depthStencilFormat == GL_DEPTH_COMPONENT24 ||
-                   depthStencilFormat == GL_DEPTH_COMPONENT16);
-        }
-        ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
-        glViewport(0, 0, width, height);
-    }
-
-    // Draw a quad that would display green if depth buffer == depthValue, and display blue
-    // otherwise.
-    void drawQuadToVerifyDepthValue(GLfloat depthValue)
-    {
-        GLfloat kErrorTolerance = 0.01f;
-        glDisable(GL_STENCIL_TEST);
-        // Don't modify depth buffer
-        glDepthMask(GL_FALSE);
-        glEnable(GL_DEPTH_TEST);
-        // This should pass
-        glDepthFunc(GL_LESS);
-        drawQuad(drawGreen, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
-        // This should fail
-        drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue + kErrorTolerance);
-        glDepthFunc(GL_GREATER);
-        drawQuad(drawBlue, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
-    }
-
-    void drawQuadToVerifyStencilValue(GLint stencilValue)
-    {
-        glDisable(GL_DEPTH_TEST);
-        glStencilMask(0x00);
-        glEnable(GL_STENCIL_TEST);
-        glStencilFunc(GL_EQUAL, stencilValue, 0xFF);
-        drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.0f);
     }
 
     void drawQuadToVerifyDepthStencilValue(GLfloat depthValue, GLint stencilValue)
@@ -8838,6 +9055,7 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
 
         constexpr GLsizei kWidth  = 4;
         constexpr GLsizei kHeight = 4;
+        bool hasStencil           = depthStencilFormat == GL_DEPTH24_STENCIL8 ? true : false;
 
         uint64_t tileMemoryImageCountBefore = getPerfCounters().tileMemoryImages;
 
@@ -8845,9 +9063,15 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
         GLRenderbuffer depthStencil;
         setupColorTextureAndDepthBuffer(colorTexture, depthStencil, depthStencilFormat, kWidth,
                                         kHeight);
-
         GLFramebuffer fbo;
-        setupFBO(colorTexture, depthStencil, depthStencilFormat, fbo, kWidth, kHeight);
+        if (hasStencil)
+        {
+            setupFBO(colorTexture, depthStencil, depthStencil, fbo, kWidth, kHeight);
+        }
+        else
+        {
+            setupFBO(colorTexture, depthStencil, 0, fbo, kWidth, kHeight);
+        }
 
         uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
 
@@ -8859,13 +9083,13 @@ class VulkanPerformanceCounterTest_TileMemory : public VulkanPerformanceCounterT
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
         glEnable(GL_DEPTH_TEST);
 
-        if (depthStencilFormat == GL_DEPTH24_STENCIL8)
+        if (hasStencil)
         {
             drawQuadToVerifyDepthStencilValue(depthValue, 0x55);
         }
         else
         {
-            drawQuadToVerifyDepthValue(depthValue);
+            drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
         }
 
         std::array<GLenum, 2> attachments = {GL_DEPTH_ATTACHMENT, GL_STENCIL_ATTACHMENT};
@@ -8974,8 +9198,8 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInTwoRenderPasses
 
     // Setup two fbos share the same depth stencil buffer
     GLFramebuffer fbo1, fbo2;
-    setupFBO(colorTexture1, depthStencil, GL_DEPTH24_STENCIL8, fbo1, kWidth, kHeight);
-    setupFBO(colorTexture2, depthStencil, GL_DEPTH24_STENCIL8, fbo2, kWidth, kHeight);
+    setupFBO(colorTexture1, depthStencil, depthStencil, fbo1, kWidth, kHeight);
+    setupFBO(colorTexture2, depthStencil, depthStencil, fbo2, kWidth, kHeight);
 
     uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 2;
 
@@ -9041,10 +9265,8 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, ManyDSBufferUsedInOneSubmit)
     {
         setupColorTexturesAndDepthBuffer(colorTextures1[i], colorTextures2[i], depthStencils[i],
                                          GL_DEPTH24_STENCIL8, kWidth, kHeight);
-        setupFBO(colorTextures1[i], depthStencils[i], GL_DEPTH24_STENCIL8, fbos1[i], kWidth,
-                 kHeight);
-        setupFBO(colorTextures2[i], depthStencils[i], GL_DEPTH24_STENCIL8, fbos2[i], kWidth,
-                 kHeight);
+        setupFBO(colorTextures1[i], depthStencils[i], depthStencils[i], fbos1[i], kWidth, kHeight);
+        setupFBO(colorTextures2[i], depthStencils[i], depthStencils[i], fbos2[i], kWidth, kHeight);
 
         // Clear color/depth/stencil buffer
         glBindFramebuffer(GL_FRAMEBUFFER, fbos1[i]);
@@ -9102,8 +9324,8 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInTwoRenderPasses
 
     // Setup two fbos share the same depth stencil buffer
     GLFramebuffer fbo1, fbo2;
-    setupFBO(colorTexture1, depthStencil, GL_DEPTH24_STENCIL8, fbo1, kWidth, kHeight);
-    setupFBO(colorTexture2, depthStencil, GL_DEPTH24_STENCIL8, fbo2, kWidth, kHeight);
+    setupFBO(colorTexture1, depthStencil, depthStencil, fbo1, kWidth, kHeight);
+    setupFBO(colorTexture2, depthStencil, depthStencil, fbo2, kWidth, kHeight);
 
     GLfloat depthValue = 0.0f;
     // draw to fbo1, keep depth buffer valid
@@ -9128,11 +9350,11 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory, OneDSBufferUsedInTwoRenderPasses
     glBindFramebuffer(GL_FRAMEBUFFER, fbo2);
     glClear(GL_COLOR_BUFFER_BIT);
     // Verify depth has correct value
-    drawQuadToVerifyDepthValue(depthValue);
+    drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
     glClear(GL_COLOR_BUFFER_BIT);
     // Verify stencil has correct value
-    drawQuadToVerifyStencilValue(0x55);
+    drawQuadToVerifyStencilValue(drawGreen, 0x55);
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
 }
 
@@ -9157,7 +9379,7 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory,
     glClearStencil(0x55);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);
-    drawQuadToVerifyDepthValue(depthValue);
+    drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
     EXPECT_GL_NO_ERROR();
     // depthStencil should also be using tile memory
     EXPECT_EQ(1u, getPerfCounters().tileMemoryImages);
@@ -9171,7 +9393,7 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory,
     // draw again without modifying depth buffer
     glClear(GL_COLOR_BUFFER_BIT);
     // Verify depth buffer has correct value
-    drawQuadToVerifyDepthValue(depthValue);
+    drawQuadToVerifyDepthValue(drawGreen, drawRed, depthValue);
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
 }
 
