@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc8d35d_5c115660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390636
+      },
+      "writtenOn": "2025-12-22T19:08:31Z",
+      "side": 1,
+      "message": "Yuly,could you please take a look. The rest of the owners seem to be out of office till January.",
+      "revId": "efa3a761a5e56d2ad401895423f64c2dc0a9671a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
