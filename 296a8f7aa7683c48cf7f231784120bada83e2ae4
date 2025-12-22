@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff2cc53_fc10f152",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6762,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-22T17:39:52Z",
+      "side": 1,
+      "message": "No need (since you are going to override with environment while doing test trace playback). This can be removed.",
+      "range": {
+        "startLine": 6762,
+        "startChar": 0,
+        "endLine": 6762,
+        "endChar": 87
+      },
+      "revId": "296a8f7aa7683c48cf7f231784120bada83e2ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a827b4f_1d0176c7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-22T17:39:52Z",
+      "side": 1,
+      "message": "To be consistent, suggest move this to `Renderer::createDeviceAndQueue()` function.",
+      "range": {
+        "startLine": 6763,
+        "startChar": 0,
+        "endLine": 6766,
+        "endChar": 5
+      },
+      "revId": "296a8f7aa7683c48cf7f231784120bada83e2ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
