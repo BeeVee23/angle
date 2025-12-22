@@ -896,6 +896,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void addImageWithTileMemory(vk::ImageHelper *imageToAdd);
     void removeImageWithTileMemory(const vk::ImageHelper *imageToRemove);
 
+    void restoreStateFromMidRenderPassBlit();
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
