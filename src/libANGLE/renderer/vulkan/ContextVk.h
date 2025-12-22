@@ -894,6 +894,12 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
 
+    void onMidRenderPassBlit()
+    {
+        mGraphicsDirtyBits |=
+            mNewGraphicsCommandBufferDirtyBits & ~DirtyBits{DIRTY_BIT_RENDER_PASS};
+    }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
