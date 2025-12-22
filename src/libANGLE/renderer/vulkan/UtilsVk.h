@@ -35,6 +35,12 @@
 
 namespace rx
 {
+enum class MidRenderPassBlit
+{
+    NO,
+    YES,
+};
+
 class UtilsVk : angle::NonCopyable
 {
   public:
@@ -294,7 +300,8 @@ class UtilsVk : angle::NonCopyable
                                           vk::ImageHelper *srcImage,
                                           const vk::ImageView *srcDepthView,
                                           const vk::ImageView *srcStencilView,
-                                          const BlitResolveParameters &params);
+                                          const BlitResolveParameters &params,
+                                          MidRenderPassBlit midRenderPassBlit);
 
     angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
                                                    vk::ImageHelper *dstImage,
