@@ -1588,6 +1588,14 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         RenderTargetVk *readRenderTarget      = srcFramebufferVk->getDepthStencilRenderTarget();
         RenderTargetVk *drawRenderTarget      = mRenderTargetCache.getDepthStencil();
 
+        // glBlitFramebuffer requires that depth/stencil blits have matching formats.
+        ASSERT(AreSrcAndDstFormatsIdentical(readRenderTarget, drawRenderTarget));
+        // Multisampled images are not allowed to have mips.
+        ASSERT(!isDepthStencilResolve || readRenderTarget->getLevelIndex() == gl::LevelIndex(0));
+
+        vk::ImageHelper *srcImage = &readRenderTarget->getImageForCopy();
+        vk::ImageHelper *dstImage = &drawRenderTarget->getImageForWrite();
+
         AdjustBlitAreas(readRenderTarget, &sourceArea, &destArea, &srcFramebufferDimensions,
                         dstFramebufferDimensions, srcFramebufferRotation, &dstFramebufferRotation,
                         rotation, srcFramebufferFlippedY, dstFramebufferFlippedY, isResolve, &flipX,
@@ -1598,8 +1606,15 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         disableFlippingBlitWithCommand =
             renderer->getFeatures().disableFlippingBlitWithCommand.enabled;
 
-        // Multisampled images are not allowed to have mips.
-        ASSERT(!isDepthStencilResolve || readRenderTarget->getLevelIndex() == gl::LevelIndex(0));
+        // If shader stencil export is not possible, defer stencil blit/resolve to another pass.
+        const bool hasShaderStencilExport =
+            renderer->getFeatures().supportsShaderStencilExport.enabled;
+
+        // When possible try to use mid render pass blit to avoid breaking current renderPass.
+        bool canBlitWithMidRenderPassDraw =
+            !isDepthStencilResolve && dstImage != srcImage &&
+            contextVk->hasStartedRenderPassWithQueueSerial(mLastRenderPassQueueSerial) &&
+            (!blitStencilBuffer || hasShaderStencilExport);
 
         // Similarly, only blit if there's been no clipping or rotating.
         bool canBlitWithCommand =
@@ -1609,10 +1624,43 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         bool areChannelsBlitCompatible =
             AreSrcAndDstDepthStencilChannelsBlitCompatible(readRenderTarget, drawRenderTarget);
 
-        // glBlitFramebuffer requires that depth/stencil blits have matching formats.
-        ASSERT(AreSrcAndDstFormatsIdentical(readRenderTarget, drawRenderTarget));
+        const vk::ImageView *dstDepthStencilView = nullptr;
+        ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &dstDepthStencilView));
 
-        if (canBlitWithCommand && areChannelsBlitCompatible)
+        gl::LevelIndex dstLevelIndex = drawRenderTarget->getLevelIndex();
+        uint32_t dstLayerIndex       = drawRenderTarget->getLayerIndex();
+
+        // Get depth- and stencil-only views for reading.
+        const vk::ImageView *srcDepthView = nullptr;
+        if (blitDepthBuffer)
+        {
+            ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
+                contextVk, VK_IMAGE_ASPECT_DEPTH_BIT, &srcDepthView));
+        }
+
+        const vk::ImageView *srcStencilView = nullptr;
+        if (blitStencilBuffer)
+        {
+            ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
+                contextVk, VK_IMAGE_ASPECT_STENCIL_BIT, &srcStencilView));
+        }
+
+        if (canBlitWithMidRenderPassDraw)
+        {
+            // All deferred clear must have been flushed, otherwise it will conflict with
+            // params.blitArea.
+            ASSERT(!hasDeferredClears());
+            // If we have to use standalone renderPass for stencil, then no need for depth to use
+            // midRenderPass.
+            ASSERT(!blitStencilBuffer || hasShaderStencilExport);
+            ASSERT(blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport));
+
+            ANGLE_TRY(utilsVk.depthStencilBlitResolve(
+                contextVk, &contextVk->getStartedRenderPassCommands(), dstImage,
+                *dstDepthStencilView, dstLevelIndex, dstLayerIndex, srcImage, srcDepthView,
+                srcStencilView, params));
+        }
+        else if (canBlitWithCommand && areChannelsBlitCompatible)
         {
             ANGLE_TRY(blitWithCommand(contextVk, sourceArea, destArea, readRenderTarget,
                                       drawRenderTarget, filter, false, blitDepthBuffer,
@@ -1620,8 +1668,6 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         }
         else
         {
-            vk::ImageHelper *depthStencilImage = &readRenderTarget->getImageForCopy();
-
             VkImageAspectFlags resolveAspects = 0;
             if (blitDepthBuffer)
             {
@@ -1649,10 +1695,9 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                     contextVk->getStartedRenderPassCommands();
                 const vk::RenderPassDesc &renderPassDesc = renderPassCommands.getRenderPassDesc();
 
-                const VkImageAspectFlags depthStencilImageAspects =
-                    depthStencilImage->getAspectFlags();
+                const VkImageAspectFlags srcImageAspects = srcImage->getAspectFlags();
                 const bool resolvesAllAspects =
-                    (resolveAspects & depthStencilImageAspects) == depthStencilImageAspects;
+                    (resolveAspects & srcImageAspects) == srcImageAspects;
 
                 // Make sure that:
                 // - The blit and render areas are identical
@@ -1678,11 +1723,6 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             }
             else
             {
-                // See comment for the draw-based color blit.  The render pass must be flushed
-                // before creating the views.
-                ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
-                    RenderPassClosureReason::PrepareForBlit));
-
                 // Now that all flipping is done, adjust the offsets for resolve and prerotation
                 if (isDepthStencilResolve)
                 {
@@ -1691,32 +1731,6 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                 AdjustBlitResolveParametersForPreRotation(rotation, srcFramebufferRotation,
                                                           &params);
 
-                vk::ImageHelper *srcImage = &readRenderTarget->getImageForCopy();
-                // Get depth- and stencil-only views for reading.
-                const vk::ImageView *srcDepthView   = nullptr;
-                const vk::ImageView *srcStencilView = nullptr;
-
-                vk::ImageHelper *dstImage    = &drawRenderTarget->getImageForWrite();
-                gl::LevelIndex dstLevelIndex = drawRenderTarget->getLevelIndex();
-                uint32_t dstLayerIndex       = drawRenderTarget->getLayerIndex();
-
-                if (blitDepthBuffer)
-                {
-                    ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
-                        contextVk, VK_IMAGE_ASPECT_DEPTH_BIT, &srcDepthView));
-                }
-
-                if (blitStencilBuffer)
-                {
-                    ANGLE_TRY(readRenderTarget->getDepthOrStencilImageViewForCopy(
-                        contextVk, VK_IMAGE_ASPECT_STENCIL_BIT, &srcStencilView));
-                }
-
-                // If shader stencil export is not possible, defer stencil blit/resolve to another
-                // pass.
-                const bool hasShaderStencilExport =
-                    renderer->getFeatures().supportsShaderStencilExport.enabled;
-
                 // Blit depth. If shader stencil export is present, blit stencil as well.
                 if (blitDepthBuffer || (blitStencilBuffer && hasShaderStencilExport))
                 {
@@ -1724,13 +1738,10 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                     // params.blitArea.
                     ASSERT(!hasDeferredClears());
 
-                    const vk::ImageView *dstDepthStencilView = nullptr;
-                    ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &dstDepthStencilView));
-
                     ANGLE_TRY(utilsVk.depthStencilBlitResolve(
-                        contextVk, dstImage, *dstDepthStencilView, dstLevelIndex, dstLayerIndex,
-                        srcImage, srcDepthView, hasShaderStencilExport ? srcStencilView : nullptr,
-                        params));
+                        contextVk, nullptr, dstImage, *dstDepthStencilView, dstLevelIndex,
+                        dstLayerIndex, srcImage, srcDepthView,
+                        hasShaderStencilExport ? srcStencilView : nullptr, params));
                 }
 
                 // If shader stencil export is not present, blit stencil through a different path.
