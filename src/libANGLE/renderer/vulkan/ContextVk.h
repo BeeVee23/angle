@@ -894,6 +894,16 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     uint32_t getCurrentFrameCount() const { return mShareGroupVk->getCurrentFrameCount(); }
 
+    void onMidRenderPassBlit()
+    {
+        mGraphicsDirtyBits |= DirtyBits{
+            DIRTY_BIT_DEPTH_STENCIL_ACCESS, DIRTY_BIT_TEXTURES,        DIRTY_BIT_VERTEX_BUFFERS,
+            DIRTY_BIT_INDEX_BUFFER,         DIRTY_BIT_UNIFORM_BUFFERS, DIRTY_BIT_SHADER_RESOURCES,
+            DIRTY_BIT_DESCRIPTOR_SETS,      DIRTY_BIT_DRIVER_UNIFORMS,
+        };
+        mGraphicsDirtyBits |= mDynamicStateDirtyBits;
+    }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t

@@ -287,6 +287,8 @@ class UtilsVk : angle::NonCopyable
                                    const BlitResolveParameters &params);
 
     angle::Result depthStencilBlitResolve(ContextVk *contextVk,
+                                          const vk::RenderPassDesc *renderPassDesc,
+                                          vk::RenderPassCommandBuffer *commandBuffer,
                                           vk::ImageHelper *dstImage,
                                           const vk::ImageView &dstImageView,
                                           gl::LevelIndex dstImageLevel,
