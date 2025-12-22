@@ -1678,11 +1678,6 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             }
             else
             {
-                // See comment for the draw-based color blit.  The render pass must be flushed
-                // before creating the views.
-                ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
-                    RenderPassClosureReason::PrepareForBlit));
-
                 // Now that all flipping is done, adjust the offsets for resolve and prerotation
                 if (isDepthStencilResolve)
                 {
@@ -1727,10 +1722,20 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                     const vk::ImageView *dstDepthStencilView = nullptr;
                     ANGLE_TRY(drawRenderTarget->getImageView(contextVk, &dstDepthStencilView));
 
+                    vk::RenderPassCommandBuffer *commandBuffer = nullptr;
+
+                    const bool isMidRenderPassBlit =
+                        contextVk->hasStartedRenderPassWithQueueSerial(mLastRenderPassQueueSerial);
+                    if (isMidRenderPassBlit)
+                    {
+                        commandBuffer =
+                            &contextVk->getStartedRenderPassCommands().getCommandBuffer();
+                    }
+
                     ANGLE_TRY(utilsVk.depthStencilBlitResolve(
-                        contextVk, dstImage, *dstDepthStencilView, dstLevelIndex, dstLayerIndex,
-                        srcImage, srcDepthView, hasShaderStencilExport ? srcStencilView : nullptr,
-                        params));
+                        contextVk, mRenderPassDesc, commandBuffer, dstImage, *dstDepthStencilView,
+                        dstLevelIndex, dstLayerIndex, srcImage, srcDepthView,
+                        hasShaderStencilExport ? srcStencilView : nullptr, params));
                 }
 
                 // If shader stencil export is not present, blit stencil through a different path.
