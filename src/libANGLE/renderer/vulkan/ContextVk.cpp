@@ -9157,4 +9157,15 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
 
     return angle::Result::Continue;
 }
+
+void ContextVk::restoreFromMidRenderPassBlit()
+{
+    // Recover states that may have been changed by UtilsVk::depthStencilBlitResolve
+    mGraphicsDirtyBits |= DirtyBits{
+        DIRTY_BIT_DEPTH_STENCIL_ACCESS, DIRTY_BIT_TEXTURES,        DIRTY_BIT_VERTEX_BUFFERS,
+        DIRTY_BIT_INDEX_BUFFER,         DIRTY_BIT_UNIFORM_BUFFERS, DIRTY_BIT_SHADER_RESOURCES,
+        DIRTY_BIT_DESCRIPTOR_SETS,      DIRTY_BIT_DRIVER_UNIFORMS,
+    };
+    mGraphicsDirtyBits |= mDynamicStateDirtyBits;
+}
 }  // namespace rx
