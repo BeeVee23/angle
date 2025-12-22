@@ -16,6 +16,23 @@
       "message": "lgtm+2\n\nThanks for tracking down and fixing this.",
       "revId": "aa8baa7dd80136729f627848d926cb7a1053f2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95bc51d_e7668fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2025-12-22T17:47:42Z",
+      "side": 1,
+      "message": "Also verified the original CL (https://chromium-review.googlesource.com/c/angle/angle/+/6923300), it does appears to be unintended change when it added doR32Test and doRGBA8Test but forgot to change this to doRGBA8Test.",
+      "revId": "aa8baa7dd80136729f627848d926cb7a1053f2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
