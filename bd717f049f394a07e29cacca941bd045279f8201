@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "433cf224_83a35777",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-12-23T18:29:56Z",
+      "side": 1,
+      "message": "The PLS extension spec requires `GL_MAX_PIXEL_LOCAL_STORAGE_PLANES_ANGLE` to be at least 4.\n\nThe 128 bits limit applies only to the obsolete `Apple1` GPU family that\u0027s not used in any supported product. Newer Apple GPUs have higher limits.",
+      "parentUuid": "cdb1b06b_ac29b8f5",
+      "revId": "bd717f049f394a07e29cacca941bd045279f8201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aab63fa_cde754fb",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-23T17:48:28Z",
       "side": 1,
       "message": "Similar question about whether it\u0027s risky to assume implementations will support 3 simultaneous PLS planes of 32 bits each.",
+      "revId": "bd717f049f394a07e29cacca941bd045279f8201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df406b23_a7c786ed",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-12-23T18:29:56Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "9aab63fa_cde754fb",
       "revId": "bd717f049f394a07e29cacca941bd045279f8201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
