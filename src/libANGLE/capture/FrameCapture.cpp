@@ -4506,6 +4506,35 @@ void CaptureShareGroupMidExecutionSetup(
     }
 }
 
+// Detect when a texture has been bound to a texture on multiple contexts but
+// was deleted and replaced by a new object having the same ID on one of those contexts.
+// An orphaned binding may still exist on the other context(s) but the orphaned texture
+// should not be added to capture Setup(). This may eventually be needed for buffers
+// and/or framebuffers. See http://issuetracker.google.com/471189378.
+bool IsOrphanedTextureBinding(const gl::State &state,
+                              gl::TextureType type,
+                              size_t unit,
+                              gl::TextureID textureID)
+{
+    // Texture held by the context's specific hardware sampler unit
+    const gl::Texture *boundTexture = state.getSamplerTexture(static_cast<GLuint>(unit), type);
+
+    if (boundTexture)
+    {
+        uint64_t boundSerial = boundTexture->serial().getValue();
+
+        // Texture from the current Resource Manager state
+        const gl::TextureManager &textureManager = state.getTextureManagerForCapture();
+        const gl::Texture *currentTexture        = textureManager.getTexture(textureID);
+        uint64_t currentSerial                   = currentTexture->serial().getValue();
+
+        // Though the IDs for these textures are the same, each created object in ANGLE is
+        // assigned a unique identifier -- see if these are actually the same object.
+        return (boundSerial != currentSerial);
+    }
+    return false;
+}
+
 void CaptureMidExecutionSetup(const gl::Context *context,
                               std::vector<CallCapture> *setupCalls,
                               StateResetHelper &resetHelper,
@@ -4672,6 +4701,12 @@ void CaptureMidExecutionSetup(const gl::Context *context,
 
             if (apiTextureID != replayTextureID)
             {
+                if (apiTextureID.value &&
+                    IsOrphanedTextureBinding(apiState, textureType, bindingIndex, apiTextureID))
+                {
+                    continue;
+                }
+
                 if (replayState.getActiveSampler() != bindingIndex)
                 {
                     cap(CaptureActiveTexture(replayState, true,
