@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c151f1_bd3636d6",
+        "filename": "src/libANGLE/renderer/metal/mtl_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2025-12-25T06:43:09Z",
+      "side": 1,
+      "message": "UBOs are currently implemented using argument buffers.\nAFAIK Apple2 \u0026 Apple3 GPU family only supports tier1 argument buffers and max combined number of buffers is 31 (both separate slots and argument buffers\u0027 buffer entries are counted). Given that vertex attributes already occupy 16 buffer slots, there are not enough slots for UBOs here.\n\nSolutions we could do are:\n- Disabling GLES3 on Apple2 \u0026 Apple3 [[1]](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/metal/DisplayMtl.mm;drc\u003d46c1a6ef75cc6ea1367e43d14c9529aadb07c683;l\u003d434). They are pretty old anw.\n- Or reducing max number of UBOs on Apple2 \u0026 Apple3 [[2]](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/metal/DisplayMtl.mm;drc\u003d46c1a6ef75cc6ea1367e43d14c9529aadb07c683;l\u003d839).",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "dfc7e96c0466a99aa5d6715c228044ea5f22b057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
