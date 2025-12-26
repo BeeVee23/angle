@@ -21962,6 +21962,30 @@ void main()
     testFloat(program, 47.03125, -20.6875, 0, 0);
 }
 
+class GLSLTest_ES3_ReOrderDefaultUniforms : public GLSLTest_ES3
+{};
+
+// Test that if the uniform struct specifier is referenced by non-uniform variables, the
+// sortUniforms() step does not reorder the uniform struct specifier and place it after where it is
+// referenced.
+TEST_P(GLSLTest_ES3_ReOrderDefaultUniforms, UniformStructSpecifierIsReferencedByNonUniforms)
+{
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+uniform struct b{vec2 S;}t;
+struct{b x;};
+out vec4 color;
+void main()
+{
+    color = vec4(1.0, 0.0, 0.0, 1.0);
+})";
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    glUseProgram(program);
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.0);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Regression test for a bug where the translator assumed the last case can be simply pruned because
 // it is no-op.
 TEST_P(GLSLTest_ES3, EmptyLastCaseInSwitch)
@@ -22063,3 +22087,13 @@ ANGLE_INSTANTIATE_TEST(GLSLTest_ES3_PackUnpackEmulation,
                        ES3_OPENGLES(),
                        ES3_METAL(),
                        ES3_VULKAN());
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(GLSLTest_ES3_ReOrderDefaultUniforms);
+ANGLE_INSTANTIATE_TEST_ES3_AND(GLSLTest_ES3_ReOrderDefaultUniforms,
+                               ES3_D3D11().disable(Feature::UseIr),
+                               ES3_OPENGL().disable(Feature::UseIr),
+                               ES3_OPENGLES().disable(Feature::UseIr),
+                               ES3_METAL().disable(Feature::UseIr),
+                               ES3_WGL().disable(Feature::UseIr),
+                               ES3_WEBGPU().disable(Feature::UseIr),
+                               ES3_VULKAN().disable(Feature::UseIr));
