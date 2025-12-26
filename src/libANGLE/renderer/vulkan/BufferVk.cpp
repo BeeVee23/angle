@@ -197,6 +197,27 @@ bool ShouldUseCPUToCopyData(ContextVk *contextVk,
             copySize < renderer->getMaxCopyBytesUsingCPUWhenPreservingBufferData());
 }
 
+bool ShouldUseCPUToCopyBufferSubData(ContextVk *contextVk,
+                                     const vk::BufferHelper &buffer,
+                                     size_t copySize,
+                                     size_t bufferSize)
+{
+    vk::Renderer *renderer = contextVk->getRenderer();
+
+    // If the buffer is not host-visible, or if it's busy on the GPU, can't read from it from the
+    // CPU
+    if (!buffer.isHostVisible() || !renderer->hasResourceUseFinished(buffer.getWriteResourceUse()))
+    {
+        return false;
+    }
+
+    // When GPU copy doesn't interferes with other GPU rendering work, GPU copy is a better choice
+    // for buffer-to-buffer data transfers within the GPU.
+    return !renderer->getFeatures().preferGPUForCopyBufferSubData.enabled &&
+           (renderer->isCommandQueueBusy() &&
+            copySize < renderer->getMaxCopyBytesUsingCPUWhenPreservingBufferData());
+}
+
 bool RenderPassUsesBufferForReadOnly(ContextVk *contextVk, const vk::BufferHelper &buffer)
 {
     if (!contextVk->hasActiveRenderPass())
@@ -989,10 +1010,14 @@ angle::Result BufferVk::updateBuffer(ContextVk *contextVk,
 {
     // To copy on the CPU, destination must be host-visible.  The source should also be either a CPU
     // pointer or other a host-visible buffer that is not being written to by the GPU.
+    // 1. For glBufferData and glBufferSubData, the source is a CPU pointer.
+    // 2. For glCopyBufferSubData, the source is not a CPU pointer. shouldCopyOnCPU depends on
+    //    whether the source buffer is host-visible and not being written by the GPU, together with
+    //    the value of preferGPUForCopyBufferSubData.
     const bool shouldCopyOnCPU =
         mBuffer.isHostVisible() &&
         (dataSource.data != nullptr ||
-         ShouldUseCPUToCopyData(contextVk, *dataSource.buffer, updateSize, bufferSize));
+         ShouldUseCPUToCopyBufferSubData(contextVk, *dataSource.buffer, updateSize, bufferSize));
 
     if (shouldCopyOnCPU)
     {
