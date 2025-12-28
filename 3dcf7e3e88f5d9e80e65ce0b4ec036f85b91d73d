@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fa53eb_49a7ff14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-12-28T11:09:32Z",
+      "side": 1,
+      "message": "Please consider making an end2end test instead because compiler tests are being removed.",
+      "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
