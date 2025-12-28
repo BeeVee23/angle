@@ -16,6 +16,41 @@
       "message": "Please consider making an end2end test instead because compiler tests are being removed.",
       "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8df8b8_8572de40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-28T17:56:04Z",
+      "side": 1,
+      "message": "+1, also it\u0027s best for the end2end test to draw and verify results, most backends don\u0027t really compile the translator\u0027s output until link or draw time.",
+      "parentUuid": "09fa53eb_49a7ff14",
+      "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283bcac0_769069ff",
+        "filename": "src/tests/compiler_tests/ReorderUniform_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-28T17:56:04Z",
+      "side": 1,
+      "message": "You might as well clean up the formatting / naming style!",
+      "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
