@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4a578a_b4957576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-29T19:57:28Z",
+      "side": 1,
+      "message": "Done. Thank you both Alexey and Shabi for the reminder.",
+      "parentUuid": "9f8df8b8_8572de40",
+      "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "283bcac0_769069ff",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-12-28T17:56:04Z",
       "side": 1,
       "message": "You might as well clean up the formatting / naming style!",
+      "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1921df_4180b58f",
+        "filename": "src/tests/compiler_tests/ReorderUniform_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-29T19:57:28Z",
+      "side": 1,
+      "message": "This is the shader code used by the fuzz test, but I figured that this untidy format has nothing to do with the bug. I cleaned the format in the latest patch.",
+      "parentUuid": "283bcac0_769069ff",
       "revId": "3dcf7e3e88f5d9e80e65ce0b4ec036f85b91d73d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
