@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9564ce_2b0f8605",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-30T18:41:09Z",
+      "side": 1,
+      "message": "Could you please add another paragraph describing why this change is being made, so that the discussions around it are archived in the commit message? And can you mention any issues around availability of the floating-point renderability extensions, for example on iOS?",
+      "revId": "08ba071e035a139542e651025dcd5dce4041ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87af137_53a04096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2025-12-30T18:41:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "08ba071e035a139542e651025dcd5dce4041ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
