@@ -16,6 +16,24 @@
       "message": "This is ensuring there are no race conditions right? Chances are, posting the work is slower than the `++`, such that if there were multiple threads, the tasks don\u0027t actually run in parallel so a multi-thread thread pool would still pass the test.\n\nYou could enhance the test by making `operator()` call a callback 1,000,000 times, and the callback does the `++` (so the compiler doesn\u0027t optimize it to `+\u003d 1000000`), then there\u0027s a good chance the test would fail if the pool has multiple threads.",
       "revId": "b51244533277af7fb56bf48f554a319e5338d49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330aa06b_05d7c89c",
+        "filename": "src/common/WorkerThread_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-30T23:11:46Z",
+      "side": 1,
+      "message": "\u003e This is ensuring there are no race conditions right?\n\nyes\n\n\u003e You could enhance the test by making operator() call a callback 1,000,000 times\n\nare you opposed to something simpler like -\n```\nsleep(num % 2 \u003d\u003d 0 ? 1ms : 0.5ms);\nnum++;\nsleep(num % 2 \u003d\u003d 0 ? 0.5ms : 1ms);\nnum--;\n```\nand then assert that `num \u003d\u003d 0` at the end of the test?",
+      "parentUuid": "80c7d659_d6fe62bb",
+      "revId": "b51244533277af7fb56bf48f554a319e5338d49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
