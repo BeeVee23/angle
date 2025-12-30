@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f239ddd7_6c373d1a",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-30T20:49:19Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org since this is the GL backend.\n\nThis is already an improvement though, right? Is the difficulty in implementing `DeriveCanonicalTypeFromFramebufferType`? We could maybe a leave a TODO there with a link to `http://anglebug.com/NNNN` where the issue is described.",
+      "parentUuid": "b516849c_1b553a90",
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0836adcb_5e61a4f8",
         "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
         "patchSetId": 2
