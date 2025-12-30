@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "04944744_2ee405b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2025-12-30T21:29:15Z",
+      "side": 1,
+      "message": "Added the rationale. There\u0027s nothing special about iOS Metal wrt floating-point renderability.",
+      "parentUuid": "8c9564ce_2b0f8605",
+      "revId": "08ba071e035a139542e651025dcd5dce4041ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a87af137_53a04096",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
