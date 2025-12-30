@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a685f639_8a628e64",
+        "filename": "src/common/WorkerThread.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-30T18:06:47Z",
+      "side": 0,
+      "message": "Ref other comment; `multithreaded` means async, and the choice of delegate vs async pool is based on the other stuff.",
+      "revId": "cccce3804751924d7b5ee032568d58fc1dec3c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
