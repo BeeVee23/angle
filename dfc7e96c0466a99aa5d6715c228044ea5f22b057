@@ -22,6 +22,30 @@
       },
       "revId": "dfc7e96c0466a99aa5d6715c228044ea5f22b057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec122c11_92e4dc19",
+        "filename": "src/libANGLE/renderer/metal/mtl_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-30T21:48:58Z",
+      "side": 1,
+      "message": "If anyone\u0027s taking votes, the second option sounds better to me",
+      "parentUuid": "16c151f1_bd3636d6",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "dfc7e96c0466a99aa5d6715c228044ea5f22b057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
