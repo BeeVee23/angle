@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa71208_3344192a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-30T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75c3d90_58b2b1f3",
+      "revId": "de6cf8a29f7f982510a0d1d40ab7f75d2e9bd9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ee116d_14e69b45",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-12-30T18:06:47Z",
       "side": 1,
       "message": "This will cause trouble in Chrome. The \"delegate\" and \"async\" thread pools are the same thing, it\u0027s just that the delegate pool delegates the tasks to an external async pool (chrome\u0027s). This change accidentally changes the behavior in Display.cpp, where the previously-delegate pool is being replaced with the async pool.\n\nIn principle adding the type is great, but you really just want sync and async types.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "de6cf8a29f7f982510a0d1d40ab7f75d2e9bd9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05246187_07fe40b0",
+        "filename": "src/common/WorkerThread.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-30T19:27:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60ee116d_14e69b45",
       "range": {
         "startLine": 108,
         "startChar": 0,
