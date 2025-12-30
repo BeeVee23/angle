@@ -16,6 +16,24 @@
       "message": "Adding these classes is useful for specific feature overrides (like you\u0027ve done), but in this case I\u0027d say there\u0027s little point in it. The test must work, regardless of sort or not, IR or not, or whatever other change we make to the compiler.\n\nSo I\u0027d say just run it with `GLSLTest_ES3`, and then it can be used to make sure the IR change doesn\u0027t break it either.",
       "revId": "e2b736f4c577a33bf28ee5b5d0949861d992453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82787f47_ce8e8129",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21965,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2025-12-30T18:26:01Z",
+      "side": 1,
+      "message": "Thank you. Surprisingly the test passes if `UseIR\u003d\u003dtrue`, so I thought it is more useful to make sure the test runs with `useIR\u003d\u003dfalse` to reproduce the bug and also test the fix. But you are right, we shouldn\u0027t just limit the test coverage to `useIR\u003d\u003dfalse`.",
+      "parentUuid": "b5593c58_1f9aa2b0",
+      "revId": "e2b736f4c577a33bf28ee5b5d0949861d992453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
