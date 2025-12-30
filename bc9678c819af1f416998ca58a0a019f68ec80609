@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fde23f5_2ef76446",
+        "filename": "src/libANGLE/angletypes.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-30T20:58:50Z",
+      "side": 1,
+      "message": "I think this was just a bad usage of `reserve`. Instead of returning a span pointing to the reserved area, why not simply `resize`, and then `span()`? Then we don\u0027t need to make special semantics for reserve.",
+      "revId": "bc9678c819af1f416998ca58a0a019f68ec80609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
