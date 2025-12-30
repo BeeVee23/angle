@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5593c58_1f9aa2b0",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21965,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-30T17:53:13Z",
+      "side": 1,
+      "message": "Adding these classes is useful for specific feature overrides (like you\u0027ve done), but in this case I\u0027d say there\u0027s little point in it. The test must work, regardless of sort or not, IR or not, or whatever other change we make to the compiler.\n\nSo I\u0027d say just run it with `GLSLTest_ES3`, and then it can be used to make sure the IR change doesn\u0027t break it either.",
+      "revId": "e2b736f4c577a33bf28ee5b5d0949861d992453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
