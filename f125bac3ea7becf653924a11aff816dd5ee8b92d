@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2764c92_42c28a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2025-12-30T18:08:06Z",
+      "side": 1,
+      "message": "LGTM, I\u0027m not aware of any non-Chrome users of ANGLE that might want to run ANGLE on Android 11-",
+      "revId": "f125bac3ea7becf653924a11aff816dd5ee8b92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
