@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd572dd4_c71a1148",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2025-12-31T02:56:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f239ddd7_6c373d1a",
+      "revId": "a0ac620182fd3cd4d3c8cb93806b4b0bf97f97fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0836adcb_5e61a4f8",
