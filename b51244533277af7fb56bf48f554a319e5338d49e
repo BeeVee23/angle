@@ -34,6 +34,24 @@
       "parentUuid": "80c7d659_d6fe62bb",
       "revId": "b51244533277af7fb56bf48f554a319e5338d49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b646ee_d1ab0bb5",
+        "filename": "src/common/WorkerThread_unittest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2025-12-31T13:27:05Z",
+      "side": 1,
+      "message": "nvm, i was able to make the test fail with 1000 iterations itself",
+      "parentUuid": "330aa06b_05d7c89c",
+      "revId": "b51244533277af7fb56bf48f554a319e5338d49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
