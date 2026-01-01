@@ -46,6 +46,30 @@
       },
       "revId": "dfc7e96c0466a99aa5d6715c228044ea5f22b057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c45e72c_5368f7db",
+        "filename": "src/libANGLE/renderer/metal/mtl_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1560343
+      },
+      "writtenOn": "2026-01-01T11:36:04Z",
+      "side": 1,
+      "message": "I implemented the first option with: https://chromium-review.googlesource.com/c/angle/angle/+/7373674\n\nThe second option looked better at first glance, but, re-checking the number of available slots, I found that there are only 7 available slots while ES3 requires 12 at minimum. The details of the calculation is described with the commit message so please review and see if it is correct.",
+      "parentUuid": "ec122c11_92e4dc19",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "dfc7e96c0466a99aa5d6715c228044ea5f22b057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
