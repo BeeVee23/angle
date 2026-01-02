@@ -77,7 +77,7 @@ enum
     IMPLEMENTATION_MAX_ES31_ACTIVE_TEXTURES = 64,
 
     // In ES 3.2 we need to support a minimum of 96 maximum textures.
-    IMPLEMENTATION_MAX_ACTIVE_TEXTURES = 96,
+    IMPLEMENTATION_MAX_ACTIVE_TEXTURES = 256,
     IMPLEMENTATION_MAX_IMAGE_UNITS     = IMPLEMENTATION_MAX_ACTIVE_TEXTURES,
 
     // Maximum framebuffer and renderbuffer size supported.
