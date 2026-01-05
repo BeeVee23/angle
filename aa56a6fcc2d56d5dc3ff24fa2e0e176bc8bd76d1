@@ -52,6 +52,24 @@
       "parentUuid": "8b7a6092_66abe7dc",
       "revId": "aa56a6fcc2d56d5dc3ff24fa2e0e176bc8bd76d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2419e56_725b85d6",
+        "filename": "src/compiler/translator/ShaderLang.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-05T18:47:33Z",
+      "side": 1,
+      "message": "For future reference, you _can_ change `ShaderLang.h`, there\u0027s a version for that header defined that downstream projects can use to adapt to the new APIs.\n\nIn this case nevertheless, this was the right choice. We don\u0027t want to expose ANGLE\u0027s Span in the public header.",
+      "parentUuid": "f0e0bcc4_e75e97df",
+      "revId": "aa56a6fcc2d56d5dc3ff24fa2e0e176bc8bd76d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
