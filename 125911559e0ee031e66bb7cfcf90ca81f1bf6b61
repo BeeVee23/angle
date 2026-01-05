@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3ba795_5c7e56db",
+        "filename": "src/libANGLE/Shader.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-05T17:04:40Z",
+      "side": 0,
+      "message": "Could we keep the assert?",
+      "revId": "125911559e0ee031e66bb7cfcf90ca81f1bf6b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

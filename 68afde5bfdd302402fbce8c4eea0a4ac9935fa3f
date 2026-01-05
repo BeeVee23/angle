@@ -16,6 +16,23 @@
       "message": "Also adding Geoff here so that other chromium folks could also keep an eye on it. \nI understand that Span is try to adding sanity check to raw pointer/range access, the downside I am seeing here is that it makes code quite harder to read compare to the old style  raw pointer.",
       "revId": "68afde5bfdd302402fbce8c4eea0a4ac9935fa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699c660f_f2e6d5c6",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-05T17:04:40Z",
+      "side": 1,
+      "message": "Don\u0027t `mBinary` and `stream` automatically turn into spans?",
+      "revId": "68afde5bfdd302402fbce8c4eea0a4ac9935fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
