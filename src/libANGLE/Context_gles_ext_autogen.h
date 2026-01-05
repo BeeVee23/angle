@@ -126,6 +126,7 @@
     void insertEventMarker(GLsizei length, const GLchar *marker);                                  \
     void popGroupMarker();                                                                         \
     void pushGroupMarker(GLsizei length, const GLchar *marker);                                    \
+    /* GL_EXT_debug_printf */                                                                      \
     /* GL_EXT_depth_clamp */                                                                       \
     /* GL_EXT_discard_framebuffer */                                                               \
     void discardFramebuffer(GLenum target, GLsizei numAttachments, const GLenum *attachments);     \

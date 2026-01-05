@@ -70,6 +70,7 @@ const ExtensionInfoMap &GetExtensionInfoMap()
         map["GL_KHR_debug"] = esOnlyExtension(&Extensions::debugKHR);
         map["GL_EXT_debug_label"] = esOnlyExtension(&Extensions::debugLabelEXT);
         map["GL_EXT_debug_marker"] = esOnlyExtension(&Extensions::debugMarkerEXT);
+        map["GL_EXT_debug_printf"] = enableableExtension(&Extensions::debugPrintfEXT);
         map["GL_OES_depth24"] = esOnlyExtension(&Extensions::depth24OES);
         map["GL_OES_depth32"] = esOnlyExtension(&Extensions::depth32OES);
         map["GL_NV_depth_buffer_float2"] = enableableExtension(&Extensions::depthBufferFloat2NV);

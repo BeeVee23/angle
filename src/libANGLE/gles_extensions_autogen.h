@@ -176,6 +176,9 @@ struct Extensions
     // GL_EXT_debug_marker
     bool debugMarkerEXT = false;
 
+    // GL_EXT_debug_printf
+    bool debugPrintfEXT = false;
+
     // GL_OES_depth24
     bool depth24OES = false;
 

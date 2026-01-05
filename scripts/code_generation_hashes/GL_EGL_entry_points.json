@@ -10,7 +10,7 @@
   "scripts/gl_angle_ext.xml":
     "da4ecccdd77635f1b0e9d4664f856706",
   "scripts/registry_xml.py":
-    "fd47bbee1fd821ad30dea26d3b38066f",
+    "db832d1656588143ad899cf1595d060c",
   "src/common/entry_points_enum_autogen.cpp":
     "000b2f35a2be985a3fd3674cb615a370",
   "src/common/entry_points_enum_autogen.h":
@@ -30,7 +30,7 @@
   "src/libANGLE/Context_gles_3_2_autogen.h":
     "cf9900e0067812fc6773e8ae4664da33",
   "src/libANGLE/Context_gles_ext_autogen.h":
-    "cdba2a6f1da9d6faf4a2ddddcf9b0659",
+    "9d5aecc7017a1733c0a6e3395c87e7d0",
   "src/libANGLE/capture/capture_cl_autogen.cpp":
     "d15c2a1542e166b6f98e1f4b68d35057",
   "src/libANGLE/capture/capture_cl_autogen.h":

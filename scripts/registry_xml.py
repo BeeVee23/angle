@@ -103,6 +103,7 @@ gles_requestable_extensions = [
     "GL_EXT_compressed_ETC1_RGB8_sub_texture",
     "GL_EXT_conservative_depth",
     "GL_EXT_copy_image",
+    "GL_EXT_debug_printf",
     "GL_EXT_depth_clamp",
     "GL_EXT_disjoint_timer_query",
     "GL_EXT_draw_buffers",
