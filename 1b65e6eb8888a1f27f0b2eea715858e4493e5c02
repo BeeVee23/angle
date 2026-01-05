@@ -33,6 +33,23 @@
       "message": "friendly ping",
       "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab9405e_a609ad80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-05T23:56:51Z",
+      "side": 1,
+      "message": "@Alexey and @Geoff  friendly ping",
+      "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
