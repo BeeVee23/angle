@@ -815,6 +815,62 @@ TEST_P(FramebufferTest_ES3, RGB565DisableDitheringGradientWhiteTest)
     testDitherDisabledProperlyOnRGB565(GLColor::white, DisableDitherVsClear::After);
 }
 
+TEST_P(FramebufferTest_ES3, FramebufferTextureDeleted)
+{
+    GLuint texture1 = 0;
+    glGenTextures(1, &texture1);
+    glBindTexture(GL_TEXTURE_2D, texture1);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 2, 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+    GLFramebuffer fbo1;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+    glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture1, 0);
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+
+    // bind to a different fbo and delete texture1.
+    // GLES 3.2 Spec says:
+    // "Note that the texture image is specifically not detached from any non-bound
+    // framebuffer objects. Detaching the texture image from any non-bound framebuffer objects is
+    // the responsibility of the application."
+    // So texture1 image data is still attached to fbo1
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glDeleteTextures(1, &texture1);
+
+    // Generate a new texture.
+    GLuint texture2 = 0;
+    glGenTextures(1, &texture2);
+
+    // Since ANGLE allows reusing the texture ID, texture2 and texture1 will have the same value
+    ASSERT(texture2 == texture1);
+
+    // Fill texture2 with red color
+    const std::array<GLColor, 2 * 2> texture2Data = {GLColor::red, GLColor::red, GLColor::red,
+                                                     GLColor::red};
+    glBindTexture(GL_TEXTURE_2D, texture2);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 2, 2, 0, GL_RGBA, GL_UNSIGNED_BYTE, &texture2Data[0]);
+
+    // Bind to fbo1, and check its color attachment type is still GL_TEXTURE, because texture1 is
+    // still bind to fbo1
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo1);
+    GLint fboAttachmentType = 0;
+    glGetFramebufferAttachmentParameteriv(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+                                          GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE,
+                                          &fboAttachmentType);
+    ASSERT(fboAttachmentType == GL_TEXTURE);
+
+    // Draw a green quad to fbo1
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), essl3_shaders::fs::Green());
+    drawQuad(program, essl3_shaders::PositionAttrib(), 0.5f);
+
+    // Verify texture2 still contains the red data.
+    // Even both texture2 and texture1 holds same ID, they point to different memory.
+    // Drawing to fbo1 only draws to the memory pointed by texture1, which is orphaned memory that
+    // is no longer accessible by apps.
+    GLFramebuffer verifyTexture2FBO;
+    glBindFramebuffer(GL_FRAMEBUFFER, verifyTexture2FBO);
+    glFramebufferTexture2D(GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture2, 0);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+}
+
 // Test that subinvalidate with no prior command works.  Regression test for the Vulkan backend that
 // assumed a render pass is started when sub invalidate is called.
 TEST_P(FramebufferTest_ES3, SubInvalidateFirst)
