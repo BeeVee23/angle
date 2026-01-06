@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e8b817_fe5d5947",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-06T21:19:03Z",
+      "side": 1,
+      "message": "This confuses me - maybe we shouldn\u0027t be using these minimum values to determine anything non-flexible.  Aren\u0027t they supposed to be placeholders until we know real limits?  Shabi do you know the history here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb434bc_925eca73",
@@ -91,6 +114,53 @@
         "startChar": 74,
         "endLine": 80,
         "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d2606f_1c0b0e32",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-06T21:19:03Z",
+      "side": 1,
+      "message": "\u003e This sounds like something that should ultimately be fixed on the app side.\n\nNote that this is only a problem because the app disables GL validation with `GL_KHR_no_error`.  Otherwise the bad call is rejected.",
+      "parentUuid": "4fde1f36_1b62efe7",
+      "range": {
+        "startLine": 79,
+        "startChar": 74,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3de575d_de424435",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-06T21:19:03Z",
+      "side": 1,
+      "message": "This is where the constant gets used to define a type, which we overflow later, triggering an assert.",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 76
       },
       "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
