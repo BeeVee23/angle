@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "827c8751_0354fe42",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 11435,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-06T19:17:04Z",
+      "side": 1,
+      "message": "If current command buffer is using this image, we need to submit before change its allocation.",
+      "parentUuid": "411e48de_b1a31cc6",
+      "revId": "2908970618ec657db3231ed979c4fa18ccfc41e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c4ee0ec_d0e35e9e",
         "filename": "src/tests/test_utils/angle_test_instantiate.h",
         "patchSetId": 13
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-06T18:44:48Z",
       "side": 1,
       "message": "Should we also enable `Feature::SimulateTileMemoryForTesting` on `ES3_VULKAN()` configuration?",
+      "revId": "2908970618ec657db3231ed979c4fa18ccfc41e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8025cf09_6c2df40c",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-06T19:17:04Z",
+      "side": 1,
+      "message": "We could, but will increase the bot test time. Its really about balancing between test time versus more test coverage. I can try with separate CL to enable the test on all vulkan backend (instead of swiftshader only) to see how it goes.",
+      "parentUuid": "8c4ee0ec_d0e35e9e",
       "revId": "2908970618ec657db3231ed979c4fa18ccfc41e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
