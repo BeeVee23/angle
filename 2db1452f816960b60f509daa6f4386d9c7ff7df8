@@ -124,6 +124,24 @@
       "parentUuid": "ed9be513_f8871275",
       "revId": "2db1452f816960b60f509daa6f4386d9c7ff7df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6209657_7a8bdccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2026-01-06T21:39:46Z",
+      "side": 1,
+      "message": "ping\u0027d, no response.  Do we go as-is?",
+      "parentUuid": "82ffe513_f27e9583",
+      "revId": "2db1452f816960b60f509daa6f4386d9c7ff7df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
