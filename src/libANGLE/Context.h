@@ -1062,6 +1062,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     EGLLabelKHR mLabel;
 
+    // Keeps track of debug group marker count. Pop calls are ignored if there is no marker to pop.
+    uint32_t mGroupMarkerCount;
+
     // Extensions supported by the implementation plus extensions that are implemented entirely
     // within the frontend.
     Extensions mSupportedExtensions;
