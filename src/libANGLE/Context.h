@@ -707,6 +707,8 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
 
     bool isResetNotificationEnabled() const;
 
+    uint32_t getGroupMarkerCount() const { return mGroupMarkerCount; }
+
     bool isRobustnessEnabled() const { return mState.hasRobustAccess(); }
 
     const egl::Config *getConfig() const { return mConfig; }
@@ -1061,6 +1063,9 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     std::unique_ptr<rx::ContextImpl> mImplementation;
 
     EGLLabelKHR mLabel;
+
+    // Keeps track of debug group marker count. Pop calls are ignored if there is no marker to pop.
+    uint32_t mGroupMarkerCount;
 
     // Extensions supported by the implementation plus extensions that are implemented entirely
     // within the frontend.
