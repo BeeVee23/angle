@@ -699,6 +699,7 @@ Context::Context(egl::Display *display,
       mImplementation(display->getImplementation()
                           ->createContext(mState, &mErrors, config, shareContext, attribs)),
       mLabel(nullptr),
+      mGroupMarkerCount(0),
       mCompiler(),
       mConfig(config),
       mFenceNVHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES),
@@ -3082,6 +3083,13 @@ void Context::pushGroupMarker(GLsizei length, const char *marker)
         return;  // no-op, not an error
     }
 
+    // This is to prevent the stack from getting too large. The limit used here is also used for
+    // pushing debug groups.
+    if (mGroupMarkerCount == getCaps().maxDebugGroupStackDepth)
+    {
+        return;
+    }
+
     if (marker == nullptr)
     {
         // If <marker> is null then an empty string is pushed on the stack.
@@ -3093,11 +3101,18 @@ void Context::pushGroupMarker(GLsizei length, const char *marker)
         ANGLE_CONTEXT_TRY(
             mImplementation->pushGroupMarker(GetMarkerLength(length, marker), marker));
     }
+    mGroupMarkerCount++;
 }
 
 void Context::popGroupMarker()
 {
+    // According to the spec, if there is no group marker to pop, the pop command should be ignored.
+    if (mGroupMarkerCount == 0)
+    {
+        return;
+    }
     ANGLE_CONTEXT_TRY(mImplementation->popGroupMarker());
+    mGroupMarkerCount--;
 }
 
 void Context::bindUniformLocation(ShaderProgramID program,
