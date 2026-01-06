@@ -51,6 +51,24 @@
       "parentUuid": "15e0779f_e05f4e0e",
       "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d661122_b0676328",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-06T22:22:54Z",
+      "side": 1,
+      "message": "The WG decided to change the spec to generate an error when reaching an implementation-defined stack size here.",
+      "parentUuid": "bb16b412_c9a2491f",
+      "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
