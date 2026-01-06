@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6d2ddb_b2bac874",
+        "filename": "src/libANGLE/renderer/vulkan/RenderbufferVk.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "Should we add a const keyword here?\n\n`const vk::TileMemory tileMemoryPreference \u003d isDepthStencilFormat ? vk::TileMemory::Preferred : vk::TileMemory::Prohibited;`",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f7e0d3_ed8b6e28",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "typo: `timeMemoyrPreference` --\u003e `tileMemoryPreference`\n\nShould we add const keyword here:\n```\nconst vk::TileMemory tileMemoryPreference \u003d isSharedPresentMode() ? vk::TileMemory::Prohibited : vk::TileMemory::Preferred;\n```",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e52b98_ab8c039e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 5858,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "It seems that the usage bit has transfer bits removed if it is tile memory compatible, is that intentional? If yes, can we add a comment here explaining why we are dropping the transfer bits if it is tile memory compatible?",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d959ae41_e47cdd6a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2371,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "Suggests adding a comment here to help with code reading:\n\n```\nIf mRequestedUsage and mVkImageCreateInfo.usage are different, the different bits should be VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM or kImageUsageTransferBits\n```",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7574a073_5bcc0bfa",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "Suggest moving this line right above the ASSERT at line 709 for ease of code reading.",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf80958_dd8cfc19",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 8783,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem we are setting any clear value for stencil buffer here, so maybe we should remove the `0x55` from the comment.",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ad9260_f0fcfba1",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 8811,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "suggest mention the \"separate test name\" here.",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1905d3a5_fa167e5d",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 8860,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "suggest mention the \"separate test name\" here.",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e647e863_acd3013e",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 8927,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "suggest mention the \"separate test name\" here.",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147b1935_6cd378bb",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 8956,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T01:45:46Z",
+      "side": 1,
+      "message": "Do you mean 2 * kRepeatCount render pass?",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
