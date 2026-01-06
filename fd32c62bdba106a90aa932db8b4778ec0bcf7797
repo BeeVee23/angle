@@ -16,6 +16,24 @@
       "message": "It seems the replacement functions `onDepthStencilDraw()` and `onColorDraw()` do not call `setCurrentRefCountedEvent()`, is that intentional?",
       "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b170526a_1d86aadd",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 2262,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-06T19:10:04Z",
+      "side": 0,
+      "message": "It shouldn\u0027t. The VkEvent tracking is optional (based on heuristic of certain usage pattern), and should still work even if you don\u0027t set event (it will end up using pipelineBarrier). The clearTexture was not one of the usage pattern that we intended to use VkEvent, so I don\u0027t think this is an issue. If in future we found a case that use VkEvent for clearTexture is beneficial, we can always add VkEvent tracking.",
+      "parentUuid": "5eca6ada_db44e6f8",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

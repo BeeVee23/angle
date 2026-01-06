@@ -33,6 +33,24 @@
       "message": "We only reserve slot for `mImagesWithTileMemory` when `supportsTileMemoryHeap` feature is enabled, but in function `ContextVk::addImageWithTileMemory()`, we are adding items to `mImagesWithTileMemory` regardless of whether `supportsTileMemoryHeap` feature is enabled. Is that expected?",
       "revId": "7491443264453440291a3cd0dc62e1bb7c11e0b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a514a6_bae1a096",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-06T19:10:04Z",
+      "side": 1,
+      "message": "It has `ASSERT(imageToAdd-\u003euseTileMemory())`, so for sure only when tile memory is used. I can also reserve when `simulateTileMemoryForTesting` is enabled, but since simulateTileMemoryForTesting is for testing only and this reserve call is only for performance, it\u0027s not really needed.",
+      "parentUuid": "663dea59_2546fa55",
+      "revId": "7491443264453440291a3cd0dc62e1bb7c11e0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
