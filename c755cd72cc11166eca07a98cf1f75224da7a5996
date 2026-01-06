@@ -33,6 +33,24 @@
       "message": "This may overflow.",
       "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb16b412_c9a2491f",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-06T22:08:45Z",
+      "side": 1,
+      "message": "Do you mean that `mGroupMarkerCount` should be larger, e.g., 64-bit?",
+      "parentUuid": "15e0779f_e05f4e0e",
+      "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
