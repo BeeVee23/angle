@@ -33,6 +33,24 @@
       "message": "Don\u0027t `mBinary` and `stream` automatically turn into spans?",
       "revId": "68afde5bfdd302402fbce8c4eea0a4ac9935fa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0c7ccc_170ab4c6",
+        "filename": "src/libANGLE/Program.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2263,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2026-01-06T18:28:45Z",
+      "side": 1,
+      "message": "Problem is type deduction for SpanMemcpy(). Could write `angle::SpanMemcpy\u003cuint8_t\u003e(mBinary, stream);`, but that is having trouble deducing the lengths.  \n\nWill follow-up by trying to knock some rough edges off of SpanMemcpy.",
+      "parentUuid": "699c660f_f2e6d5c6",
+      "revId": "68afde5bfdd302402fbce8c4eea0a4ac9935fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

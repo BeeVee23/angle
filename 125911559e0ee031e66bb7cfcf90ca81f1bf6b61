@@ -16,6 +16,24 @@
       "message": "Could we keep the assert?",
       "revId": "125911559e0ee031e66bb7cfcf90ca81f1bf6b61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17391a08_8d553137",
+        "filename": "src/libANGLE/Shader.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1116053
+      },
+      "writtenOn": "2026-01-06T18:28:45Z",
+      "side": 0,
+      "message": "mShaderHash is a std::array\u003cuint8_t, kBlobCacheKeyLength\u003e, and empty() is always true for this type (since kBlobCacheKeyLength !\u003d 0).  We could assert the streamOut by itself, but segv for \u0027free\u0027 on next line if null. Since this is in a header, this means that the function is likely inlined in a number of places, so save the bytes for the assert.",
+      "parentUuid": "3a3ba795_5c7e56db",
+      "revId": "125911559e0ee031e66bb7cfcf90ca81f1bf6b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
