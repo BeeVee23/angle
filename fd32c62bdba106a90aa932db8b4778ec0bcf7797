@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aeffa515_3fabbd66",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T20:17:37Z",
+      "side": 1,
+      "message": "Thanks! But the latest patch still has a minor typo: `tileMemoyrPreference` --\u003e `tileMemoryPreference`",
+      "parentUuid": "fb3206a6_980bdc7e",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6e52b98_ab8c039e",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 25
