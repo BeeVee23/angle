@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aabd63a_37bc2ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-06T19:28:52Z",
+      "side": 1,
+      "message": "LGTM. The discussion covers any questions I had.",
+      "revId": "a2830faa1d5d60ee5e12260809ecd06db5c39c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
