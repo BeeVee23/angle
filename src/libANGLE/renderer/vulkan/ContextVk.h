@@ -1575,6 +1575,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // command buffer to call endDebugUtilsLabelEXT() for.
     GraphicsEventCmdBuf mQueryEventType;
 
+    // Keeps track of debug group marker count. Pop calls are ignored if there is no marker to pop.
+    uint32_t mGroupMarkerCount;
+
     // Internal shader library.
     vk::ShaderLibrary mShaderLibrary;
     UtilsVk mUtils;

@@ -858,6 +858,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mOutsideRenderPassCommands(nullptr),
       mRenderPassCommands(nullptr),
       mQueryEventType(GraphicsEventCmdBuf::NotInQueryCmd),
+      mGroupMarkerCount(0),
       mPrimaryBufferEventCounter(0),
       mHasDeferredFlush(false),
       mHasAnyCommandsPendingSubmission(false),
@@ -4417,13 +4418,34 @@ void ContextVk::insertEventMarkerImpl(GLenum source, const char *marker)
 
 angle::Result ContextVk::pushGroupMarker(GLsizei length, const char *marker)
 {
+    if (!isDebugEnabled())
+    {
+        return angle::Result::Continue;
+    }
+
     // Use length because marker does not have to be null-terminated.
-    return pushDebugGroupImpl(GL_DEBUG_SOURCE_APPLICATION, 0, std::string(marker, length).c_str());
+    ANGLE_TRY(
+        pushDebugGroupImpl(GL_DEBUG_SOURCE_APPLICATION, 0, std::string(marker, length).c_str()));
+    mGroupMarkerCount++;
+    return angle::Result::Continue;
 }
 
 angle::Result ContextVk::popGroupMarker()
 {
-    return popDebugGroupImpl();
+    if (!isDebugEnabled())
+    {
+        return angle::Result::Continue;
+    }
+
+    // According to the spec, if there is no group marker to pop, the pop command should be ignored.
+    if (mGroupMarkerCount == 0)
+    {
+        return angle::Result::Continue;
+    }
+
+    ANGLE_TRY(popDebugGroupImpl());
+    mGroupMarkerCount--;
+    return angle::Result::Continue;
 }
 
 angle::Result ContextVk::pushDebugGroup(const gl::Context *context,
