@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a59b4a_522fc012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-06T21:46:23Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "3f7b915e85a171bdbcaa51d765d0a2bea5c032af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf1a0ce_de6bfd76",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4440,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-06T21:46:23Z",
+      "side": 1,
+      "message": "Suggest moving this counter to the front-end, as the logic applies to all backends, then all backends can assume there\u0027s something to pop when they get here.",
+      "revId": "3f7b915e85a171bdbcaa51d765d0a2bea5c032af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
