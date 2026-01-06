@@ -34,6 +34,24 @@
       "parentUuid": "88c06c39_57e47356",
       "revId": "424fe361c490d0d00fa25f47e964bfb7e7e53d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a9ebc6_c7e6b0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-01-06T18:43:12Z",
+      "side": 1,
+      "message": "Alexey and I discussed that this would affect only Android devices supporting only OpenGL ES 2.0. These are a vanishingly small fraction of Google\u0027s supported Android ecosystem at this point: https://developer.android.com/about/dashboards . 0.49% of handheld devices, 1.91% of all devices. Given that fact, I\u0027d be comfortable moving forward with this change.",
+      "parentUuid": "a52ef108_7c111ce8",
+      "revId": "424fe361c490d0d00fa25f47e964bfb7e7e53d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
