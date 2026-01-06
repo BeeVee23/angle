@@ -70,6 +70,30 @@
       },
       "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fde1f36_1b62efe7",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-06T20:57:08Z",
+      "side": 1,
+      "message": "I see. Makes sense. Thanks for the clarification.",
+      "parentUuid": "d056b374_2b10f4bd",
+      "range": {
+        "startLine": 79,
+        "startChar": 74,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
