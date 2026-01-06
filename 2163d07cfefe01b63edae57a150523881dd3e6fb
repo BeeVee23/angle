@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f1a368_43b04ff0",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-06T22:15:49Z",
+      "side": 1,
+      "message": "Okay, so these maximums probably shouldn\u0027t be set to the minimum required.  Thanks!",
+      "parentUuid": "978760a8_11aecc07",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb434bc_925eca73",
@@ -186,6 +210,53 @@
         "startChar": 74,
         "endLine": 80,
         "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee7ed2d_e480ddbb",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-06T22:15:49Z",
+      "side": 1,
+      "message": "\u003e We wouldn\u0027t be at a disadvantage anyway, right?\n\nI think there would be pressure from other partners to get it turned back on.",
+      "parentUuid": "437318c3_8b270b7d",
+      "range": {
+        "startLine": 79,
+        "startChar": 74,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515231ef_18d55b72",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-06T22:15:49Z",
+      "side": 1,
+      "message": "Note, I might have pulled 256 out of a hat.  I think it is fine for the limit, but the most common values higher than 96 are 128 and 192:\n* 128 for ES 2.0 - https://opengles.gpuinfo.org/displaycapability.php?name\u003dGL_MAX_TEXTURE_IMAGE_UNITS\u0026esversion\u003d2\n* 128 for ES 3.0 - https://opengles.gpuinfo.org/displaycapability.php?name\u003dGL_MAX_TEXTURE_IMAGE_UNITS\u0026esversion\u003d3\n* 192 for ES 3.1 - https://opengles.gpuinfo.org/displaycapability.php?name\u003dGL_MAX_IMAGE_UNITS\u0026esversion\u003d31",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 44
       },
       "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
