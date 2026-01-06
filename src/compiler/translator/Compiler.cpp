@@ -948,7 +948,8 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     // We need to generate globals early if we have non constant initializers enabled
     bool initializeLocalsAndGlobals =
         compileOptions.initializeUninitializedLocals && !IsOutputHLSL(getOutputType());
-    bool canUseLoopsToInitialize       = !compileOptions.dontUseLoopsToInitializeVariables;
+    bool canUseLoopsToInitialize =
+        !compileOptions.dontUseLoopsToInitializeVariables && isHighPrecisionSupported();
     bool enableNonConstantInitializers = IsExtensionEnabled(
         mExtensionBehavior, TExtension::EXT_shader_non_constant_global_initializers);
     if (enableNonConstantInitializers &&
@@ -1230,6 +1231,16 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     }
 
     collectVariables(root);
+    const bool hlslFragmentOutputsNeedInit =
+        IsOutputHLSL(mOutputType) && mShaderType == GL_FRAGMENT_SHADER &&
+        (compileOptions.initOutputVariables || compileOptions.initFragmentOutputVariables);
+    if (hlslFragmentOutputsNeedInit)
+    {
+        for (sh::ShaderVariable &outputVariable : mOutputVariables)
+        {
+            outputVariable.active = true;
+        }
+    }
 
     if (compileOptions.useUnusedStandardSharedBlocks)
     {
@@ -1262,10 +1273,13 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
     // For the MSL output, keep the inactive fragment outputs, but remove them otherwise.
     if (compileOptions.removeInactiveVariables)
     {
-        if (!RemoveInactiveInterfaceVariables(this, root, &getSymbolTable(), getAttributes(),
-                                              getInputVaryings(), getOutputVariables(),
-                                              getUniforms(), getInterfaceBlocks(),
-                                              mOutputType != SH_MSL_METAL_OUTPUT))
+        const bool keepInactiveFragmentOutputsForInit = hlslFragmentOutputsNeedInit;
+        const bool removeFragmentOutputs =
+            mOutputType != SH_MSL_METAL_OUTPUT && !keepInactiveFragmentOutputsForInit;
+
+        if (!RemoveInactiveInterfaceVariables(
+                this, root, &getSymbolTable(), getAttributes(), getInputVaryings(),
+                getOutputVariables(), getUniforms(), getInterfaceBlocks(), removeFragmentOutputs))
         {
             return false;
         }
