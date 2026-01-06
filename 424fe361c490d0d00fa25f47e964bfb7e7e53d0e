@@ -16,6 +16,24 @@
       "message": "Is this change truly safe? The only devices which would not advertise highp support in fragment shaders are mobile devices, and ANGLE has had minimal usage on Android to date because of the difficulties shipping the passthrough command decoder. It might be the case that the validating command decoder was querying this support and setting it to false in the shader translator on a significant fraction of Android devices running Chrome.",
       "revId": "424fe361c490d0d00fa25f47e964bfb7e7e53d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52ef108_7c111ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-06T18:34:07Z",
+      "side": 1,
+      "message": "Looks like the validating decoder is querying the support before setting that flag: https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/service/gles2_cmd_decoder.cc;l\u003d3150",
+      "parentUuid": "88c06c39_57e47356",
+      "revId": "424fe361c490d0d00fa25f47e964bfb7e7e53d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
