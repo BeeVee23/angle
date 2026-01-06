@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f704fb8_9f5890cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T18:11:15Z",
+      "side": 1,
+      "message": "typo: `stars` --\u003e `starts`",
+      "revId": "7491443264453440291a3cd0dc62e1bb7c11e0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663dea59_2546fa55",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T18:11:15Z",
+      "side": 1,
+      "message": "We only reserve slot for `mImagesWithTileMemory` when `supportsTileMemoryHeap` feature is enabled, but in function `ContextVk::addImageWithTileMemory()`, we are adding items to `mImagesWithTileMemory` regardless of whether `supportsTileMemoryHeap` feature is enabled. Is that expected?",
+      "revId": "7491443264453440291a3cd0dc62e1bb7c11e0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
