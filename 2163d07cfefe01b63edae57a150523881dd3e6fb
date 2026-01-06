@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb434bc_925eca73",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-06T19:13:31Z",
+      "side": 1,
+      "message": "This sounds like something that should ultimately be fixed on the app side.\nShould there be a TODO here for when the underlying issue is fixed?",
+      "range": {
+        "startLine": 79,
+        "startChar": 74,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
