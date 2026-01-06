@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "978760a8_11aecc07",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-06T21:43:22Z",
+      "side": 1,
+      "message": "Yeah the wording is not great. What it\u0027s trying to say is:\n\n* Real maximum for foo (like textures) depends on hardware\n* ANGLE\u0027s maximum (ANGLE \u003d \"implementation\") is capped at whatever\u0027s here\n\nSo when it says \"real maximum\", it\u0027s talking about the real maximum the device support, not the real maximum that ANGLE exposes.\n\nWe add this cap because we rely on it elsewhere, like something is limited to 16 because we have a bitmask stored in a `uint16_t`, that sort of thing, so even if the device supports more, we don\u0027t expose it to apps.",
+      "parentUuid": "94e8b817_fe5d5947",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb434bc_925eca73",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "\u003e This sounds like something that should ultimately be fixed on the app side.\n\nNote that this is only a problem because the app disables GL validation with `GL_KHR_no_error`.  Otherwise the bad call is rejected.",
       "parentUuid": "4fde1f36_1b62efe7",
+      "range": {
+        "startLine": 79,
+        "startChar": 74,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437318c3_8b270b7d",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-06T21:43:22Z",
+      "side": 1,
+      "message": "ARM doesn\u0027t expose GL_KHR_no_error. I wonder if should just do that, maybe expose it only for chromium, and let the apps get validation unconditionally given how frequently we hit apps that disable it and then do incorrect things. We wouldn\u0027t be at a disadvantage anyway, right?",
+      "parentUuid": "84d2606f_1c0b0e32",
       "range": {
         "startLine": 79,
         "startChar": 74,
