@@ -69,6 +69,24 @@
       "parentUuid": "bb16b412_c9a2491f",
       "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06170cfb_3416910f",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-06T23:04:52Z",
+      "side": 1,
+      "message": "Thanks. Has the change been applied to `GL_EXT_debug_marker` spec? Should we add the same limit as the stack overflow limit for `glPushDebugGroup()` (i.e., `maxDebugGroupStackDepth \u003d 1024`) for `glPushGroupMarker()` validation?",
+      "parentUuid": "7d661122_b0676328",
+      "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
