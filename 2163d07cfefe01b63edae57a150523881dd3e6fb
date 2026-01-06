@@ -22,6 +22,30 @@
       },
       "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d056b374_2b10f4bd",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-06T19:45:00Z",
+      "side": 1,
+      "message": "\u003e This sounds like something that should ultimately be fixed on the app side.\n\nSure, apps should always do the right thing. Unfortunately, they don\u0027t.\n\n\u003e Should there be a TODO here for when the underlying issue is fixed?\n\nDo we want/need to revert this? Should ANGLE only support the bare minimum?\n\nNote that Vulkan drivers support orders of magnitude more. ANGLE would likely need to change it\u0027s dirty bit `angle::BitSet` implementation handle \"huge\" values, but this 256 value doesn\u0027t seem too much of a burden.\n\n#### Mali\n\n```\n\"maxDescriptorSetSampledImages\" : 8388608.0,\n\"maxDescriptorSetSamplers\" : 8388608.0,\n\"maxPerStageDescriptorSamplers\" : 8388608.0,\n\"maxPerStageDescriptorSampledImages\" : 8388608.0,\n```\n\n#### Intel\n\n```\n\"maxDescriptorSetSampledImages\" : 201326592.0,\n\"maxDescriptorSetSamplers\" : 402653184.0,\n\"maxPerStageDescriptorSamplers\" : 402653184.0,\n\"maxPerStageDescriptorSampledImages\" : 201326592.0,\n```",
+      "parentUuid": "cdb434bc_925eca73",
+      "range": {
+        "startLine": 79,
+        "startChar": 74,
+        "endLine": 80,
+        "endChar": 68
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
