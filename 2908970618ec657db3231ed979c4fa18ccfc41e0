@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411e48de_b1a31cc6",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 11435,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T18:44:48Z",
+      "side": 1,
+      "message": "Why we need to call `flushCommandsAndEndRenderPass()` here, and not just call `fallbackFromTileMemory()`?",
+      "revId": "2908970618ec657db3231ed979c4fa18ccfc41e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4ee0ec_d0e35e9e",
+        "filename": "src/tests/test_utils/angle_test_instantiate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-06T18:44:48Z",
+      "side": 1,
+      "message": "Should we also enable `Feature::SimulateTileMemoryForTesting` on `ES3_VULKAN()` configuration?",
+      "revId": "2908970618ec657db3231ed979c4fa18ccfc41e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
