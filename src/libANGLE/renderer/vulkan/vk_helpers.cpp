@@ -11453,8 +11453,6 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
     if (!canTransferFrom())
     {
         ASSERT(useTileMemory());
-        ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
         if (useTileMemory())
         {
             ANGLE_TRY(fallbackFromTileMemory(contextVk));
