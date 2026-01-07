@@ -123,6 +123,24 @@
       "parentUuid": "72d2c4a5_3868e90c",
       "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e535029_d2a0b3c7",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T19:25:35Z",
+      "side": 1,
+      "message": "That makes it a no-op but the working group decision was the make it an error.\n\nPlease change this check to an assertion and update `ValidatePushGroupMarkerEXT` to generate `GL_STACK_OVERFLOW.",
+      "parentUuid": "75e81601_b52a27b7",
+      "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
