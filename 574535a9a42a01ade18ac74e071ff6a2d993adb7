@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d7325cb_e4b647cd",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-07T21:15:28Z",
+      "side": 1,
+      "message": "It was added to `ContextVk` first and then moved up to `Context`. However, I think it could also be in `State`, especially since the debug group object and stack depth are there.",
+      "parentUuid": "9a0f3b06_5126de99",
+      "revId": "574535a9a42a01ade18ac74e071ff6a2d993adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d846382_d047cde5",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2026-01-07T19:51:15Z",
       "side": 1,
       "message": "This error message refers to debug groups. Please either update it to cover both cases or make a new one.",
+      "range": {
+        "startLine": 5026,
+        "startChar": 50,
+        "endLine": 5026,
+        "endChar": 81
+      },
+      "revId": "574535a9a42a01ade18ac74e071ff6a2d993adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac02be9_edba5530",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-07T21:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d846382_d047cde5",
       "range": {
         "startLine": 5026,
         "startChar": 50,
