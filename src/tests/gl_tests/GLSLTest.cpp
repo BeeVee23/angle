@@ -21802,6 +21802,42 @@ void main()
     ASSERT_GL_NO_ERROR();
 }
 
+// Test that inactive fragment inout variable compiles fine, with inout locations start from
+// non-zero
+TEST_P(GLSLTest_ES31, InactiveFragmentInout)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_shader_framebuffer_fetch"));
+    const char *const kVS[] = {
+        "#version 310 es\n"
+        "\n"
+        "in vec3 POSITION;\n"
+        "\n"
+        "void main()\n"
+        "{\n"
+        "    gl_Position = vec4(POSITION, 1.0);\n"
+        "}\n"
+        "\n"
+        "",
+    };
+    const char *const kFS[] = {
+        "#version 310 es\n"
+        "#extension GL_EXT_shader_framebuffer_fetch : require\n"
+        "precision mediump float;\n"
+        "precision highp int;\n"
+        "\n"
+        "layout(location = 1) inout highp vec4 activeVar;\n"
+        "layout(location = 2) inout highp vec4 inactiveVar;\n"
+        "\n"
+        "void main()\n"
+        "{\n"
+        "    activeVar = vec4(0.0, 0.0, 0.0, 1.0);\n"
+        "}\n"
+        "\n"
+        "",
+    };
+    ANGLE_GL_PROGRAM(program, kVS[0], kFS[0]);
+}
+
 // Tests pack/unpack emulation in the shader translator.
 class GLSLTest_ES3_PackUnpackEmulation : public GLSLTest_ES3
 {
