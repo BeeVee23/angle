@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "305aff63_09b6b160",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-07T21:35:23Z",
+      "side": 1,
+      "message": "Moved `mGroupMarkerCount` to `PrivateState`",
+      "parentUuid": "3d7325cb_e4b647cd",
+      "revId": "574535a9a42a01ade18ac74e071ff6a2d993adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d846382_d047cde5",
         "filename": "src/libANGLE/validationES.cpp",
         "patchSetId": 7
