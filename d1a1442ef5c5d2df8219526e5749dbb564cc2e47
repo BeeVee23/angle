@@ -70,6 +70,24 @@
       "parentUuid": "f914ebde_c937bda2",
       "revId": "d1a1442ef5c5d2df8219526e5749dbb564cc2e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872de9ab_f894621b",
+        "filename": "util/shader_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-07T21:14:43Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "0350f448_9c622c42",
+      "revId": "d1a1442ef5c5d2df8219526e5749dbb564cc2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
