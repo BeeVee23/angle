@@ -33,6 +33,24 @@
       "message": "nit: If the stack is empty, its maximum depth does not make any difference.",
       "revId": "991fd51b05b2d03e11fdb69e354f0d76aecfce31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d606ca65_a6e74284",
+        "filename": "src/tests/gl_tests/DebugTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-07T23:42:33Z",
+      "side": 1,
+      "message": "True. Updated.\n(Also removed the `mDebugExtensionAvailable` skip from this test, since it is no longer used.)",
+      "parentUuid": "7b3077ba_585bcc12",
+      "revId": "991fd51b05b2d03e11fdb69e354f0d76aecfce31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
