@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0f3b06_5126de99",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T19:51:15Z",
+      "side": 1,
+      "message": "Just asking: why is this property in `Context` instead of `State`?",
+      "revId": "574535a9a42a01ade18ac74e071ff6a2d993adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d846382_d047cde5",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5026,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T19:51:15Z",
+      "side": 1,
+      "message": "This error message refers to debug groups. Please either update it to cover both cases or make a new one.",
+      "range": {
+        "startLine": 5026,
+        "startChar": 50,
+        "endLine": 5026,
+        "endChar": 81
+      },
+      "revId": "574535a9a42a01ade18ac74e071ff6a2d993adb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

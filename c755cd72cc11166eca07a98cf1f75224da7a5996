@@ -159,6 +159,24 @@
       "parentUuid": "3e535029_d2a0b3c7",
       "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e9c7c7_0a2aa553",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T19:51:15Z",
+      "side": 1,
+      "message": "Please add a test to cover the new validation.",
+      "parentUuid": "6342e6cf_12b5671a",
+      "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
