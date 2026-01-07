@@ -2,11 +2,11 @@
   "src/libANGLE/renderer/angle_format.py":
     "45ffbde9a8edc7cec1c6c3afc5517b30",
   "src/libANGLE/renderer/angle_format_map.json":
-    "abad08e462a0839d1600d83f83bcad8b",
+    "507be80b46765cebf80092d86c8b5714",
   "src/libANGLE/renderer/vulkan/gen_vk_format_table.py":
     "ac08a2e90e9b332c3264d18fcf2fbeb8",
   "src/libANGLE/renderer/vulkan/vk_format_map.json":
-    "a2b23e55e01f2cd8201e8f2271a7e783",
+    "6d8d262bc6196c35ed94b5fefb183b8a",
   "src/libANGLE/renderer/vulkan/vk_format_table_autogen.cpp":
-    "ca9c4e366483974715300c97ec77bb0e"
+    "8885e7263fba28c6df3028796df9d76f"
 }

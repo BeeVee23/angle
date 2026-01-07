@@ -2893,6 +2893,7 @@ angle::Result Renderer::initializeMemoryAllocator(vk::ErrorContext *context)
 // - VK_EXT_external_memory_host                       minImportedHostPointerAlignment (property)
 // - VK_QCOM_tile_memory_heap                          tileMemoryHeapFeatures (feature)
 //                                                     tileMemoryHeapProperties (property)
+// - VK_EXT_texture_compression_astc_3d                textureCompressionASTC_3D (feature)
 //
 
 void Renderer::appendDeviceExtensionFeaturesNotPromoted(
@@ -3098,6 +3099,10 @@ void Renderer::appendDeviceExtensionFeaturesNotPromoted(
     if (ExtensionFound(VK_EXT_EXTERNAL_MEMORY_HOST_EXTENSION_NAME, deviceExtensionNames))
     {
         vk::AddToPNextChain(deviceProperties, &mExternalMemoryHostProperties);
+        if (ExtensionFound(VK_EXT_TEXTURE_COMPRESSION_ASTC_3D_EXTENSION_NAME, deviceExtensionNames))
+        {
+            vk::AddToPNextChain(deviceFeatures, &mPhysicalDeviceTextureCompressionASTC3DFeatures);
+        }
     }
 
     if (ExtensionFound(VK_QCOM_TILE_MEMORY_HEAP_EXTENSION_NAME, deviceExtensionNames))
@@ -3553,6 +3558,9 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mShaderAtomicInt64Features = {};
     mShaderAtomicInt64Features.sType =
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES;
+    mPhysicalDeviceTextureCompressionASTC3DFeatures = {};
+    mPhysicalDeviceTextureCompressionASTC3DFeatures.sType =
+        VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_3D_FEATURES_EXT;
 
 #if defined(ANGLE_PLATFORM_ANDROID)
     mExternalFormatResolveFeatures = {};
@@ -3591,71 +3599,72 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     vkGetPhysicalDeviceProperties2(mPhysicalDevice, &deviceProperties);
 
     // Clean up pNext chains
-    mLineRasterizationFeatures.pNext                  = nullptr;
-    mMemoryReportFeatures.pNext                       = nullptr;
-    mProvokingVertexFeatures.pNext                    = nullptr;
-    mVertexAttributeDivisorFeatures.pNext             = nullptr;
-    mVertexAttributeDivisorProperties.pNext           = nullptr;
-    mTransformFeedbackFeatures.pNext                  = nullptr;
-    mIndexTypeUint8Features.pNext                     = nullptr;
-    mSubgroupProperties.pNext                         = nullptr;
-    mSubgroupExtendedTypesFeatures.pNext              = nullptr;
-    mCustomBorderColorFeatures.pNext                  = nullptr;
-    mShaderFloat16Int8Features.pNext                  = nullptr;
-    mDepthStencilResolveProperties.pNext              = nullptr;
-    mMultisampledRenderToSingleSampledFeatures.pNext  = nullptr;
-    mImage2dViewOf3dFeatures.pNext                    = nullptr;
-    mMultiviewFeatures.pNext                          = nullptr;
-    mMultiviewProperties.pNext                        = nullptr;
-    mDriverProperties.pNext                           = nullptr;
-    mSamplerYcbcrConversionFeatures.pNext             = nullptr;
-    mProtectedMemoryFeatures.pNext                    = nullptr;
-    mHostQueryResetFeatures.pNext                     = nullptr;
-    mDepthClampZeroOneFeatures.pNext                  = nullptr;
-    mDepthClipControlFeatures.pNext                   = nullptr;
-    mPrimitivesGeneratedQueryFeatures.pNext           = nullptr;
-    mPrimitiveTopologyListRestartFeatures.pNext       = nullptr;
-    mExtendedDynamicStateFeatures.pNext               = nullptr;
-    mExtendedDynamicState2Features.pNext              = nullptr;
-    mGraphicsPipelineLibraryFeatures.pNext            = nullptr;
-    mGraphicsPipelineLibraryProperties.pNext          = nullptr;
-    mVertexInputDynamicStateFeatures.pNext            = nullptr;
-    mDynamicRenderingFeatures.pNext                   = nullptr;
-    mDynamicRenderingLocalReadFeatures.pNext          = nullptr;
-    mFragmentShadingRateFeatures.pNext                = nullptr;
-    mFragmentShaderInterlockFeatures.pNext            = nullptr;
-    mImagelessFramebufferFeatures.pNext               = nullptr;
-    mPipelineRobustnessFeatures.pNext                 = nullptr;
-    mPipelineProtectedAccessFeatures.pNext            = nullptr;
-    mRasterizationOrderAttachmentAccessFeatures.pNext = nullptr;
-    mShaderAtomicFloatFeatures.pNext                  = nullptr;
-    mMaintenance5Features.pNext                       = nullptr;
-    mSwapchainMaintenance1Features.pNext              = nullptr;
-    mDitheringFeatures.pNext                          = nullptr;
-    mDrmProperties.pNext                              = nullptr;
-    mTimelineSemaphoreFeatures.pNext                  = nullptr;
-    mHostImageCopyFeatures.pNext                      = nullptr;
-    mHostImageCopyProperties.pNext                    = nullptr;
-    m8BitStorageFeatures.pNext                        = nullptr;
-    m16BitStorageFeatures.pNext                       = nullptr;
-    mSynchronization2Features.pNext                   = nullptr;
-    mBlendOperationAdvancedFeatures.pNext             = nullptr;
-    mVariablePointersFeatures.pNext                   = nullptr;
-    mFloatControlProperties.pNext                     = nullptr;
-    mImageCompressionControlFeatures.pNext            = nullptr;
-    mImageCompressionControlSwapchainFeatures.pNext   = nullptr;
-    mTextureCompressionASTCHDRFeatures.pNext          = nullptr;
-    mUniformBufferStandardLayoutFeatures.pNext        = nullptr;
-    mMaintenance3Properties.pNext                     = nullptr;
-    mFaultFeatures.pNext                              = nullptr;
-    mPhysicalDeviceAstcDecodeFeatures.pNext           = nullptr;
-    mUnifiedImageLayoutsFeatures.pNext                = nullptr;
-    mShaderIntegerDotProductFeatures.pNext            = nullptr;
-    mShaderIntegerDotProductProperties.pNext          = nullptr;
-    mPhysicalDeviceGlobalPriorityQueryFeatures.pNext  = nullptr;
-    mExternalMemoryHostProperties.pNext               = nullptr;
-    mBufferDeviceAddressFeatures.pNext                = nullptr;
-    mShaderAtomicInt64Features.pNext                  = nullptr;
+    mLineRasterizationFeatures.pNext                      = nullptr;
+    mMemoryReportFeatures.pNext                           = nullptr;
+    mProvokingVertexFeatures.pNext                        = nullptr;
+    mVertexAttributeDivisorFeatures.pNext                 = nullptr;
+    mVertexAttributeDivisorProperties.pNext               = nullptr;
+    mTransformFeedbackFeatures.pNext                      = nullptr;
+    mIndexTypeUint8Features.pNext                         = nullptr;
+    mSubgroupProperties.pNext                             = nullptr;
+    mSubgroupExtendedTypesFeatures.pNext                  = nullptr;
+    mCustomBorderColorFeatures.pNext                      = nullptr;
+    mShaderFloat16Int8Features.pNext                      = nullptr;
+    mDepthStencilResolveProperties.pNext                  = nullptr;
+    mMultisampledRenderToSingleSampledFeatures.pNext      = nullptr;
+    mImage2dViewOf3dFeatures.pNext                        = nullptr;
+    mMultiviewFeatures.pNext                              = nullptr;
+    mMultiviewProperties.pNext                            = nullptr;
+    mDriverProperties.pNext                               = nullptr;
+    mSamplerYcbcrConversionFeatures.pNext                 = nullptr;
+    mProtectedMemoryFeatures.pNext                        = nullptr;
+    mHostQueryResetFeatures.pNext                         = nullptr;
+    mDepthClampZeroOneFeatures.pNext                      = nullptr;
+    mDepthClipControlFeatures.pNext                       = nullptr;
+    mPrimitivesGeneratedQueryFeatures.pNext               = nullptr;
+    mPrimitiveTopologyListRestartFeatures.pNext           = nullptr;
+    mExtendedDynamicStateFeatures.pNext                   = nullptr;
+    mExtendedDynamicState2Features.pNext                  = nullptr;
+    mGraphicsPipelineLibraryFeatures.pNext                = nullptr;
+    mGraphicsPipelineLibraryProperties.pNext              = nullptr;
+    mVertexInputDynamicStateFeatures.pNext                = nullptr;
+    mDynamicRenderingFeatures.pNext                       = nullptr;
+    mDynamicRenderingLocalReadFeatures.pNext              = nullptr;
+    mFragmentShadingRateFeatures.pNext                    = nullptr;
+    mFragmentShaderInterlockFeatures.pNext                = nullptr;
+    mImagelessFramebufferFeatures.pNext                   = nullptr;
+    mPipelineRobustnessFeatures.pNext                     = nullptr;
+    mPipelineProtectedAccessFeatures.pNext                = nullptr;
+    mRasterizationOrderAttachmentAccessFeatures.pNext     = nullptr;
+    mShaderAtomicFloatFeatures.pNext                      = nullptr;
+    mMaintenance5Features.pNext                           = nullptr;
+    mSwapchainMaintenance1Features.pNext                  = nullptr;
+    mDitheringFeatures.pNext                              = nullptr;
+    mDrmProperties.pNext                                  = nullptr;
+    mTimelineSemaphoreFeatures.pNext                      = nullptr;
+    mHostImageCopyFeatures.pNext                          = nullptr;
+    mHostImageCopyProperties.pNext                        = nullptr;
+    m8BitStorageFeatures.pNext                            = nullptr;
+    m16BitStorageFeatures.pNext                           = nullptr;
+    mSynchronization2Features.pNext                       = nullptr;
+    mBlendOperationAdvancedFeatures.pNext                 = nullptr;
+    mVariablePointersFeatures.pNext                       = nullptr;
+    mFloatControlProperties.pNext                         = nullptr;
+    mImageCompressionControlFeatures.pNext                = nullptr;
+    mImageCompressionControlSwapchainFeatures.pNext       = nullptr;
+    mTextureCompressionASTCHDRFeatures.pNext              = nullptr;
+    mUniformBufferStandardLayoutFeatures.pNext            = nullptr;
+    mMaintenance3Properties.pNext                         = nullptr;
+    mFaultFeatures.pNext                                  = nullptr;
+    mPhysicalDeviceAstcDecodeFeatures.pNext               = nullptr;
+    mUnifiedImageLayoutsFeatures.pNext                    = nullptr;
+    mShaderIntegerDotProductFeatures.pNext                = nullptr;
+    mShaderIntegerDotProductProperties.pNext              = nullptr;
+    mPhysicalDeviceGlobalPriorityQueryFeatures.pNext      = nullptr;
+    mExternalMemoryHostProperties.pNext                   = nullptr;
+    mBufferDeviceAddressFeatures.pNext                    = nullptr;
+    mShaderAtomicInt64Features.pNext                      = nullptr;
+    mPhysicalDeviceTextureCompressionASTC3DFeatures.pNext = nullptr;
 #if defined(ANGLE_PLATFORM_ANDROID)
     mExternalFormatResolveFeatures.pNext   = nullptr;
     mExternalFormatResolveProperties.pNext = nullptr;
@@ -4006,6 +4015,12 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
     {
         mEnabledDeviceExtensions.push_back(VK_EXT_ASTC_DECODE_MODE_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mPhysicalDeviceAstcDecodeFeatures);
+    }
+
+    if (mFeatures.supportsAstc3d.enabled)
+    {
+        mEnabledDeviceExtensions.push_back(VK_EXT_TEXTURE_COMPRESSION_ASTC_3D_EXTENSION_NAME);
+        vk::AddToPNextChain(&mEnabledFeatures, &mPhysicalDeviceTextureCompressionASTC3DFeatures);
     }
 
 #if defined(ANGLE_PLATFORM_WINDOWS)
@@ -6763,6 +6778,11 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // VK_QCOM_tile_memory_heap is available
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsTileMemoryHeap,
                             /*mTileMemoryHeapFeatures.tileMemoryHeap == VK_TRUE*/ false);
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsAstc3d,
+        ExtensionFound(VK_EXT_TEXTURE_COMPRESSION_ASTC_3D_EXTENSION_NAME,
+                       mEnabledInstanceExtensions) &&
+            mPhysicalDeviceTextureCompressionASTC3DFeatures.textureCompressionASTC_3D == VK_TRUE);
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
