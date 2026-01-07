@@ -16,6 +16,24 @@
       "message": "We may also remove `FragmentPrecisionHigh` here but that would require removing its assignment from Chromium.",
       "revId": "9c75db09e2d3a2c2e62cfb3a4bf85eb992bf18b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d66fd42_337fe7a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-07T14:33:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e3c014d6_b3f9a06d",
+      "revId": "9c75db09e2d3a2c2e62cfb3a4bf85eb992bf18b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
