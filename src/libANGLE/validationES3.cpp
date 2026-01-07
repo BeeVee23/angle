@@ -1521,6 +1521,12 @@ bool ValidateES3TexStorageParametersFormat(const Context *context,
         return false;
     }
 
+    if (gl::IsASTC3DFormat(internalformat) && target != TextureType::_3D)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureTarget);
+        return false;
+    }
+
     return true;
 }
 
