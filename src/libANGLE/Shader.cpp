@@ -647,7 +647,7 @@ void Shader::compile(const Context *context, angle::JobResultExpectancy resultEx
         options.limitExpressionComplexity  = true;
         options.enforcePackingRestrictions = true;
         options.initSharedVariables        = true;
-        options.rejectWebglShadersWithLargeVariables = true;
+        options.rejectWebglShadersWithLargeVariables    = true;
         options.rejectWebglShadersWithUndefinedBehavior = true;
     }
     else
