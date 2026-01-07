@@ -737,7 +737,7 @@ bool ValidateES3TexImageParametersBase(const Context *context,
             static_cast<size_t>(yoffset + height) > texture->getHeight(target, level) ||
             static_cast<size_t>(zoffset + depth) > texture->getDepth(target, level))
         {
-            ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kOffsetOverflow);
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kOffsetOverflow);
             return false;
         }
 
@@ -823,6 +823,15 @@ bool ValidateES3TexImageParametersBase(const Context *context,
                     return false;
                 }
             }
+        }
+    }
+
+    if (gl::IsASTC3DFormat(format))
+    {
+        if (target != TextureTarget::_3D)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureTarget);
+            return false;
         }
     }
 
@@ -1519,6 +1528,15 @@ bool ValidateES3TexStorageParametersFormat(const Context *context,
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, k3DDepthStencil);
         return false;
+    }
+
+    if (gl::IsASTC3DFormat(internalformat))
+    {
+        if (target != TextureType::_3D)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureTarget);
+            return false;
+        }
     }
 
     return true;

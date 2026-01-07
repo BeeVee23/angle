@@ -243,7 +243,7 @@ void Format::initialize(const angle::Format &angleFormat)
 
             break;
 
-        case angle::FormatID::ASTC_3x3x3_UNORM_BLOCK:
+        case angle::FormatID::ASTC_3x3x3_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -251,7 +251,7 @@ void Format::initialize(const angle::Format &angleFormat)
             // This format is not implemented in WebGPU.
             break;
 
-        case angle::FormatID::ASTC_4x3x3_UNORM_BLOCK:
+        case angle::FormatID::ASTC_4x3x3_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -281,7 +281,7 @@ void Format::initialize(const angle::Format &angleFormat)
 
             break;
 
-        case angle::FormatID::ASTC_4x4x3_UNORM_BLOCK:
+        case angle::FormatID::ASTC_4x4x3_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -289,7 +289,7 @@ void Format::initialize(const angle::Format &angleFormat)
             // This format is not implemented in WebGPU.
             break;
 
-        case angle::FormatID::ASTC_4x4x4_UNORM_BLOCK:
+        case angle::FormatID::ASTC_4x4x4_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -319,7 +319,7 @@ void Format::initialize(const angle::Format &angleFormat)
 
             break;
 
-        case angle::FormatID::ASTC_5x4x4_UNORM_BLOCK:
+        case angle::FormatID::ASTC_5x4x4_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -349,7 +349,7 @@ void Format::initialize(const angle::Format &angleFormat)
 
             break;
 
-        case angle::FormatID::ASTC_5x5x4_UNORM_BLOCK:
+        case angle::FormatID::ASTC_5x5x4_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -357,7 +357,7 @@ void Format::initialize(const angle::Format &angleFormat)
             // This format is not implemented in WebGPU.
             break;
 
-        case angle::FormatID::ASTC_5x5x5_UNORM_BLOCK:
+        case angle::FormatID::ASTC_5x5x5_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -387,7 +387,7 @@ void Format::initialize(const angle::Format &angleFormat)
 
             break;
 
-        case angle::FormatID::ASTC_6x5x5_UNORM_BLOCK:
+        case angle::FormatID::ASTC_6x5x5_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -417,7 +417,7 @@ void Format::initialize(const angle::Format &angleFormat)
 
             break;
 
-        case angle::FormatID::ASTC_6x6x5_UNORM_BLOCK:
+        case angle::FormatID::ASTC_6x6x5_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
@@ -425,7 +425,7 @@ void Format::initialize(const angle::Format &angleFormat)
             // This format is not implemented in WebGPU.
             break;
 
-        case angle::FormatID::ASTC_6x6x6_UNORM_BLOCK:
+        case angle::FormatID::ASTC_6x6x6_SFLOAT_BLOCK:
             // This format is not implemented in WebGPU.
             break;
 
