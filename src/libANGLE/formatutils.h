@@ -630,6 +630,7 @@ struct YuvFormatInfo
 };
 
 bool IsYuvFormat(GLenum format);
+bool IsASTC3DFormat(GLenum format);
 uint32_t GetPlaneCount(GLenum format);
 uint32_t GetYPlaneBpp(GLenum format);
 uint32_t GetChromaPlaneBpp(GLenum format);
