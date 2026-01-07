@@ -31,10 +31,12 @@ class FindUnusedInoutVariablesTraverser : public TIntermTraverser
 
     void markWrite(const TVariable *var, uint8_t channels);
     void markRead(const TVariable *var);
+    void markActive(const TVariable *var);
     bool isDirectlyInMain(uint32_t expectedBlockLevel);
 
     angle::HashMap<const TVariable *, uint8_t> mAssignedChannels;
     angle::HashSet<const TVariable *> mVariablesWithLoadAccess;
+    angle::HashSet<const TVariable *> mInactiveInoutVariables;
     bool mMainHasReturn    = false;
     bool mShaderHasDiscard = false;
     bool mIsInMain         = false;
@@ -44,11 +46,22 @@ void FindUnusedInoutVariablesTraverser::markWrite(const TVariable *var, uint8_t 
 {
     auto iter = mAssignedChannels.insert(std::make_pair(var, static_cast<uint8_t>(0)));
     iter.first->second |= channels;
+    markActive(var);
 }
 
 void FindUnusedInoutVariablesTraverser::markRead(const TVariable *var)
 {
     mVariablesWithLoadAccess.insert(var);
+    markActive(var);
+}
+
+void FindUnusedInoutVariablesTraverser::markActive(const TVariable *var)
+{
+    auto iter = mInactiveInoutVariables.find(var);
+    if (iter != mInactiveInoutVariables.end())
+    {
+        mInactiveInoutVariables.erase(iter);
+    }
 }
 
 bool FindUnusedInoutVariablesTraverser::isDirectlyInMain(uint32_t expectedBlockLevel)
@@ -99,6 +112,8 @@ void FindUnusedInoutVariablesTraverser::visitSymbol(TIntermSymbol *node)
     }
     if (getParentNode()->getAsDeclarationNode())
     {
+        // Mark all inout variable declarations as inactive
+        mInactiveInoutVariables.insert(var);
         return;
     }
 
@@ -182,6 +197,21 @@ VariableReplacementMap FindUnusedInoutVariablesTraverser::getReplacementMap() co
         const TVariable *replacement =
             new TVariable(mSymbolTable, var->name(), newType, var->symbolType());
 
+        replacementMap[var->uniqueId()] = new TIntermSymbol(replacement);
+    }
+
+    // If the inout variable is inactive, change the qualifier from EvqFragmentInOut to
+    // EvqFragmentOut This makes sure the subsequent RemoveInactiveInterfaceVariables() pass will
+    // eliminate this inactive inout variable.
+    for (auto iter : mInactiveInoutVariables)
+    {
+        // Create an identical variable, only with EvqFragmentOut instead of EvqFragmentInOut.
+        const TVariable *var = iter;
+        const TType &type    = var->getType();
+        TType *newType       = new TType(type);
+        newType->setQualifier(EvqFragmentOut);
+        const TVariable *replacement =
+            new TVariable(mSymbolTable, var->name(), newType, var->symbolType());
         replacementMap[var->uniqueId()] = new TIntermSymbol(replacement);
     }
 
