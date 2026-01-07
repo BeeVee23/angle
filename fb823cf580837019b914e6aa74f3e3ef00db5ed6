@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47862d23_79fc1b89",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18252,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-07T16:47:09Z",
+      "side": 1,
+      "message": "This does a div-by-zero, likely not intended.",
+      "range": {
+        "startLine": 18252,
+        "startChar": 25,
+        "endLine": 18252,
+        "endChar": 35
+      },
+      "revId": "fb823cf580837019b914e6aa74f3e3ef00db5ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
