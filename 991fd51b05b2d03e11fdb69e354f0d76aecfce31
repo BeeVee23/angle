@@ -16,6 +16,23 @@
       "message": "Thanks",
       "revId": "991fd51b05b2d03e11fdb69e354f0d76aecfce31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3077ba_585bcc12",
+        "filename": "src/tests/gl_tests/DebugTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T23:36:23Z",
+      "side": 1,
+      "message": "nit: If the stack is empty, its maximum depth does not make any difference.",
+      "revId": "991fd51b05b2d03e11fdb69e354f0d76aecfce31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
