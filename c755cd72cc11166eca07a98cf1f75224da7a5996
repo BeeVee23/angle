@@ -105,6 +105,24 @@
       "parentUuid": "06170cfb_3416910f",
       "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e81601_b52a27b7",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-07T19:22:04Z",
+      "side": 1,
+      "message": "Updated the code so `pushGroupMarker()` returns early if the count is `maxDebugGroupStackDepth`.",
+      "parentUuid": "72d2c4a5_3868e90c",
+      "revId": "c755cd72cc11166eca07a98cf1f75224da7a5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
