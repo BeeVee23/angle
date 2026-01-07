@@ -16,6 +16,57 @@
       "message": "Thanks",
       "revId": "11c44d44e317b22d40218bdba4d1755f7d308c36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6502472_9da597e5",
+        "filename": "src/tests/gl_tests/DebugTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T23:00:41Z",
+      "side": 1,
+      "message": "This query is valid only if the `GL_KHR_debug` extension is enabled.\n\nPlease add `ANGLE_SKIP_TEST_IF(!mDebugExtensionAvailable)` to the new tests to align them with the rest of the file.",
+      "revId": "11c44d44e317b22d40218bdba4d1755f7d308c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd5f451_45f384e8",
+        "filename": "src/tests/gl_tests/DebugTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T23:00:41Z",
+      "side": 1,
+      "message": "This command requires `GL_EXT_debug_marker`; please skip the test if that extension is not enabled.",
+      "revId": "11c44d44e317b22d40218bdba4d1755f7d308c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c1aff5_2e026d77",
+        "filename": "src/tests/gl_tests/DebugTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T23:00:41Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "11c44d44e317b22d40218bdba4d1755f7d308c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
