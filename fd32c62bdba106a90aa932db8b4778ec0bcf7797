@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3863b67_e67c51f6",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 25
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-07T01:20:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeffa515_3fabbd66",
+      "revId": "fd32c62bdba106a90aa932db8b4778ec0bcf7797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e52b98_ab8c039e",
