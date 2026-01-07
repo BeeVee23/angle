@@ -826,6 +826,15 @@ bool ValidateES3TexImageParametersBase(const Context *context,
         }
     }
 
+    if (gl::IsASTC3DFormat(format))
+    {
+        if (target != TextureTarget::_3D)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_ENUM, kInvalidTextureTarget);
+            return false;
+        }
+    }
+
     return true;
 }
 
@@ -1519,6 +1528,15 @@ bool ValidateES3TexStorageParametersFormat(const Context *context,
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, k3DDepthStencil);
         return false;
+    }
+
+    if (gl::IsASTC3DFormat(internalformat))
+    {
+        if (target != TextureType::_3D)
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInvalidTextureTarget);
+            return false;
+        }
     }
 
     return true;
