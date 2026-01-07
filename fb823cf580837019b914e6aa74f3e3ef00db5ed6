@@ -70,6 +70,30 @@
       },
       "revId": "fb823cf580837019b914e6aa74f3e3ef00db5ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7710108e_03e646dd",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18252,
+      "author": {
+        "id": 1560343
+      },
+      "writtenOn": "2026-01-07T17:28:34Z",
+      "side": 1,
+      "message": "I added the separate test case with a comment mentioning an \"invalid\" value to align with the specification statement quoted in the commit message.",
+      "parentUuid": "ba183afc_f3a27f07",
+      "range": {
+        "startLine": 18252,
+        "startChar": 25,
+        "endLine": 18252,
+        "endChar": 35
+      },
+      "revId": "fb823cf580837019b914e6aa74f3e3ef00db5ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
