@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ce7aac_9522da54",
+        "filename": "util/shader_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-07T20:23:54Z",
+      "side": 1,
+      "message": "There are only 6 stages, so `count` is always going to be less than 16. But also `glGetAttachedShaders` requires that the returned `count` is less than the input size. So my suggestion is to fail in case of error:\n\n```suggestion\n    ASSERT(count \u003c attachedShaders.size());\n    for (GLuint shader : attachedShaders)\n```",
+      "revId": "d1a1442ef5c5d2df8219526e5749dbb564cc2e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
