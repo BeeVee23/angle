@@ -46,6 +46,30 @@
       },
       "revId": "fb823cf580837019b914e6aa74f3e3ef00db5ed6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba183afc_f3a27f07",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18252,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-07T16:58:56Z",
+      "side": 1,
+      "message": "Ok, please make this clear in the commit message that the inf case is the reason for the change too, I missed it in this comment.\n\nCould you also add this as a separate test case?",
+      "parentUuid": "888a6666_bd199924",
+      "range": {
+        "startLine": 18252,
+        "startChar": 25,
+        "endLine": 18252,
+        "endChar": 35
+      },
+      "revId": "fb823cf580837019b914e6aa74f3e3ef00db5ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
