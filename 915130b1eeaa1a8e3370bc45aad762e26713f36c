@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e736e37_b2e8a11a",
+        "filename": "src/libANGLE/renderer/angle_format_data.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T10:56:15Z",
+      "side": 1,
+      "message": "This change is inconsistent with the rest of ASTC formats in this file. Please revert it for now so that the CL is focused on 3D support.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a98c20_414bf278",
+        "filename": "src/libANGLE/renderer/vulkan/vk_mandatory_format_support_data.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T10:56:15Z",
+      "side": 1,
+      "message": "ASTC 3D formats are not mandatory in Vulkan so this file should be left intact.",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993cf5f6_cfdcf906",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T10:56:15Z",
+      "side": 1,
+      "message": "This should not be nested.",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4176d3a_dabaf974",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T10:56:15Z",
+      "side": 1,
+      "message": "Please don\u0027t include `PhysicalDevice` in the member name.",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24a5d6d_675cbb0f",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-07T10:56:15Z",
+      "side": 1,
+      "message": "This code is likely unreachable. The validation above already disallows 3D blocks being used with non-3D targets.",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
