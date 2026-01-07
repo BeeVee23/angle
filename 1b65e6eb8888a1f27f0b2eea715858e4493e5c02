@@ -50,6 +50,52 @@
       "message": "@Alexey and @Geoff  friendly ping",
       "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ba4a71_47f0df00",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-07T16:44:14Z",
+      "side": 1,
+      "message": "How does this logic change the result of `internalFormatInfo`? If `internalFormat` is sized `gl::GetInternalFormatInfo` will [early exit](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/formatutils.cpp;l\u003d1673;drc\u003d8e8245738b03e3bc23ef3b3e792d9ddb9db8524a) and return it without checking the provided type.",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 5
+      },
+      "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37d464e_28fe4bd5",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-07T16:44:14Z",
+      "side": 1,
+      "message": "What formats are failing this check? The fix could be to put them into the formatutils code instead of special-casing this function.",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 29
+      },
+      "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
