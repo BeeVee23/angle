@@ -844,6 +844,14 @@
                 "Some ES2 Mali drivers are unable to query enough information from a linked program to use passthrough shaders."
             ],
             "issue": "https://crbug.com/451796659"
+        },
+        {
+            "name": "avoid_clear_tex_image_with_packed_types",
+            "category": "Workarounds",
+            "description": [
+                "IMG drivers are unable to handle glClearTexImage with special interpretation packed types."
+            ],
+            "issue": "https://crbug.com/465918231"
         }
     ]
 }

@@ -650,6 +650,12 @@ struct FeaturesGL : FeatureSetBase
         &members,
     };
 
+    FeatureInfo avoidClearTexImageWithPackedTypes = {
+        "avoidClearTexImageWithPackedTypes",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesGL::FeaturesGL()  = default;
