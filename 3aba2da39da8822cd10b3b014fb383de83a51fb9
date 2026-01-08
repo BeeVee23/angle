@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeca5452_81d65a44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-08T22:33:14Z",
+      "side": 1,
+      "message": "best?\n```suggestion\none, which is too limiting as some transformations are best done after\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 55,
+        "endLine": 12,
+        "endChar": 60
+      },
+      "revId": "3aba2da39da8822cd10b3b014fb383de83a51fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c69d56c_dfb63bdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-08T22:33:14Z",
+      "side": 1,
+      "message": "Does it have to be? Is it more error prone if done after?",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "3aba2da39da8822cd10b3b014fb383de83a51fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990cc205_c41270fc",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2557,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-08T22:33:14Z",
+      "side": 1,
+      "message": "Do we want a MAX_PREDEFINED_CONSTANT_ID",
+      "range": {
+        "startLine": 2557,
+        "startChar": 20,
+        "endLine": 2557,
+        "endChar": 46
+      },
+      "revId": "3aba2da39da8822cd10b3b014fb383de83a51fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed9dfc5_594051b4",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2588,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-08T22:33:14Z",
+      "side": 1,
+      "message": "Same, LAST_PREDEFINED_TYPE_ID?",
+      "range": {
+        "startLine": 2588,
+        "startChar": 20,
+        "endLine": 2588,
+        "endChar": 32
+      },
+      "revId": "3aba2da39da8822cd10b3b014fb383de83a51fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
