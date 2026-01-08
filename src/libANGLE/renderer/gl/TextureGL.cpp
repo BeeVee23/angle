@@ -2371,6 +2371,68 @@ angle::Result TextureGL::initializeContents(const gl::Context *context,
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     const angle::FeaturesGL &features = GetFeaturesGL(context);
 
+    const gl::ImageDesc &desc                    = mState.getImageDesc(imageIndex);
+    const gl::InternalFormat &internalFormatInfo = *desc.format.info;
+
+    bool canUseClearTexImage = functions->clearTexImage && !internalFormatInfo.compressed;
+
+    // Clearing cube maps with EXT_clear_texture has inconsistent results. The drivers often clear
+    // the entire level when only one face is specified.
+    if (getType() == gl::TextureType::CubeMap)
+    {
+        canUseClearTexImage = false;
+    }
+
+    if (features.onlyClearTexImageOnSimpleFormats.enabled)
+    {
+        // IMG drivers crash on some formats. Limit them to standard RGBA textures.
+        const bool specialInterpretationType =
+            gl::GetTypeInfo(internalFormatInfo.type).specialInterpretation;
+        if (specialInterpretationType || IsLUMAFormat(internalFormatInfo.format) ||
+            gl::IsBGRAFormat(internalFormatInfo.sizedInternalFormat) ||
+
+            internalFormatInfo.isDepthOrStencil())
+        {
+            canUseClearTexImage = false;
+        }
+
+        // External textures also occasionally crash
+        if (getType() == gl::TextureType::External)
+        {
+            canUseClearTexImage = false;
+        }
+    }
+
+    if (canUseClearTexImage)
+    {
+        nativegl::TexSubImageFormat nativeSubImageFormat = nativegl::GetTexSubImageFormat(
+            functions, features, internalFormatInfo.format, internalFormatInfo.type);
+
+        // Some drivers may use color mask state when clearing textures.
+        contextGL->getStateManager()->setColorMask(true, true, true, true);
+
+        // The largest GL data format is 16 bytes (RGBA32F)
+        static constexpr std::array<uint8_t, 16> data = {0};
+        CHECK(internalFormatInfo.pixelBytes <= data.size());
+        if (imageIndex.hasLayer())
+        {
+            ANGLE_GL_TRY(context, functions->clearTexSubImage(
+                                      mTextureID, imageIndex.getLevelIndex(), 0, 0,
+                                      imageIndex.getLayerIndex(), desc.size.width, desc.size.height,
+                                      imageIndex.getLayerCount(), nativeSubImageFormat.format,
+                                      nativeSubImageFormat.type, data.data()));
+        }
+        else
+        {
+            ANGLE_GL_TRY(context, functions->clearTexImage(mTextureID, imageIndex.getLevelIndex(),
+                                                           nativeSubImageFormat.format,
+                                                           nativeSubImageFormat.type, data.data()));
+        }
+
+        contextGL->markWorkSubmitted();
+        return angle::Result::Continue;
+    }
+
     GLenum nativeInternalFormat =
         getLevelInfo(imageIndex.getTarget(), imageIndex.getLevelIndex()).nativeInternalFormat;
     if (features.allowClearForRobustResourceInit.enabled &&
@@ -2393,8 +2455,6 @@ angle::Result TextureGL::initializeContents(const gl::Context *context,
     // Either the texture is not renderable or was incomplete when clearing, fall back to a data
     // upload
     ASSERT(nativegl::SupportsTexImage(getType()));
-    const gl::ImageDesc &desc                    = mState.getImageDesc(imageIndex);
-    const gl::InternalFormat &internalFormatInfo = *desc.format.info;
 
     gl::PixelUnpackState unpackState;
     unpackState.alignment = 1;

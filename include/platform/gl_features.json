@@ -844,6 +844,14 @@
                 "Some ES2 Mali drivers are unable to query enough information from a linked program to use passthrough shaders."
             ],
             "issue": "https://crbug.com/451796659"
+        },
+        {
+            "name": "only_clear_tex_image_on_simple_formats",
+            "category": "Workarounds",
+            "description": [
+                "IMG drivers crash when calling glClearTexImage on formats with packed types, LUMA formats, depth formats, etc"
+            ],
+            "issue": "https://crbug.com/465918231"
         }
     ]
 }
