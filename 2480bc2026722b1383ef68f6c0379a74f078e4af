@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2caade_054cdc4b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 7994,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T19:04:57Z",
+      "side": 1,
+      "message": "I have a feeling this can become one of those hard-to-reason-about things... how do we end up with recursion? Maybe we could be using `flushCommandsAndEndRenderPassWithoutSubmit` in some places to avoid this instead?",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331ec1c9_76025242",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T19:04:57Z",
+      "side": 1,
+      "message": "Slightly confusing, as the condition is `canTransformFrom()`, nothing about shader stencil export. Is the comment wrong, or does it need clarification about what happens later when shader stencil export is not supported?\n\nAlso given the condition and assert, it sounds like QC GPUs always support TRANSFER on tile memory, is that actually correct?",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd68c49e_76609a95",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 11431,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T19:04:57Z",
+      "side": 1,
+      "message": "This should be above `if (packPixelsParams.packBuffer)`. Please add a test where the depth/stencil data is read into PBO (assuming that\u0027s even possible!)",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
