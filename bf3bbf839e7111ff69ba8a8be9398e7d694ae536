@@ -16,6 +16,23 @@
       "message": "@lexa.knyazev@gmail.com the win/nvidia failure turned out to be due to the \"gl null\" perf tests that could repro everywhere. I didn\u0027t include the chromium `abs(range)` hack, it might be too old to be applicable. If that is truly needed, we\u0027ll find out from Canary/Beta.",
       "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be434fe8_e5c27c42",
+        "filename": "src/libANGLE/renderer/gl/FunctionsGL.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-08T01:31:07Z",
+      "side": 1,
+      "message": "Not a strong opinion but the null-gl backend performs a few state query commands, see `FunctionsGL::initializeStubFunctionsForNULLDriver`.\n\nAdding `getShaderPrecisionFormat` there could be an alternative to adding a new flag here.",
+      "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
