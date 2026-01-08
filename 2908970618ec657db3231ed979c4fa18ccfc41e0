@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e050a5_fd82104a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 11435,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T00:09:27Z",
+      "side": 1,
+      "message": "Actually `flushCommandsAndEndRenderPass` is not needed here. When we fallback, we created new VkImage, all encoded command buffer uses old VkImage and they should not interfere with each other. Removed.",
+      "parentUuid": "fb631b9c_e4a5f4b6",
+      "revId": "2908970618ec657db3231ed979c4fa18ccfc41e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4ee0ec_d0e35e9e",
