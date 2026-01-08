@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89040ec_aa3ef462",
+        "filename": "src/libANGLE/Observer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T17:20:50Z",
+      "side": 1,
+      "message": "The `StorageReleased` notification is meant for exactly this scenario, I think you can just use that.",
+      "revId": "13de34ef5e937df9bdfbc5f56cfb5868d1a550d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed1d6a5_fa4981a7",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 9004,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T17:20:50Z",
+      "side": 1,
+      "message": "Stencil is always tricky, how about enhancing this helper to also verify stencil is correct?",
+      "revId": "13de34ef5e937df9bdfbc5f56cfb5868d1a550d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
