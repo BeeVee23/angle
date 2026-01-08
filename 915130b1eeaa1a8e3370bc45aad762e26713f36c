@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e65908d_eae35920",
+        "filename": "src/libANGLE/renderer/angle_format_data.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-08T16:18:30Z",
+      "side": 1,
+      "message": "Since ANGLE implements GLES, it can\u0027t distinguish between float and unorm enums on the client side. The same logic applies to the 2D ASTC enums that have float variants in Vulkan; the backend decides which Vulkan enums to use based on the hardware support.\n\nPlease keep this patch focused solely on 3D support without changing other components.",
+      "parentUuid": "74d0ab85_4d2bddbc",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31a98c20_414bf278",
         "filename": "src/libANGLE/renderer/vulkan/vk_mandatory_format_support_data.json",
         "patchSetId": 3

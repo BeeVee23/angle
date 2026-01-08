@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25f3f56_15408969",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-08T16:18:30Z",
+      "side": 1,
+      "message": "This loop does not have such skips for other optional formats. Why is this needed?",
+      "revId": "49e07d4fa86f2d7118919e07e85468b9ef2bbaea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6075ee_9afbe6ce",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-08T16:18:30Z",
+      "side": 1,
+      "message": "Please change this condition to `formatInfo.compressedBlockDepth \u003e 1` and move the whole block into the `if (formatInfo.compressed)` section above.",
+      "range": {
+        "startLine": 1524,
+        "startChar": 8,
+        "endLine": 1524,
+        "endChar": 42
+      },
+      "revId": "49e07d4fa86f2d7118919e07e85468b9ef2bbaea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
