@@ -16,6 +16,24 @@
       "message": "MSL compiler runs in fast-math mode by default. That implies that we don\u0027t really know the runtime value of `0.0/0.0`. Please make the \"invalid\" value and `a` dynamic to bypass the compiler\u0027s UB here and to ensure that the `mix` operation can\u0027t be optimized away entirely.",
       "revId": "79a7a475c245068d307da54b8905f8c089c06d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fee984_06f9e4ba",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 18272,
+      "author": {
+        "id": 1560343
+      },
+      "writtenOn": "2026-01-08T03:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a11a0295_475c1c90",
+      "revId": "79a7a475c245068d307da54b8905f8c089c06d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
