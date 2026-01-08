@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2219af_dc7d3d96",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d89dc934_7b5ae773",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7f462a4_833f2240",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa77391_ecffb6b1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7f462a4_833f2240",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "294739f9_78a210e9",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-01-08T16:08:13Z",
       "side": 1,
       "message": "nit: Either remove debug logs, or turn into `INFO()`",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1f6a34_0b70c518",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "Done. (This was intended for the debug CL).",
+      "parentUuid": "294739f9_78a210e9",
       "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "828c6be1_3d40795f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca0e39f_509b1457",
+      "range": {
+        "startLine": 676,
+        "startChar": 0,
+        "endLine": 677,
+        "endChar": 5
+      },
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "771bede9_1d3ed7d5",
@@ -139,6 +217,24 @@
       "writtenOn": "2026-01-08T16:08:13Z",
       "side": 1,
       "message": "```suggestion\n        VK_RESULT_TRY(deviceMemoryOut-\u003eallocate(device, allocInfo));\n```",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057a2e78_307c8be9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "771bede9_1d3ed7d5",
       "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +256,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e77fd5_f0ba740e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09215258_fc41f0a9",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4177417e_5955b76a",
@@ -173,6 +287,24 @@
       "writtenOn": "2026-01-08T16:08:13Z",
       "side": 1,
       "message": "Why not just pass a flag to the function to make it clear if the textures need to be redefined?",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b97ce95_e521d45c",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 8719,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-08T22:26:41Z",
+      "side": 1,
+      "message": "To avoid merge conflict, lets do this in later CL where I add more tests.",
+      "parentUuid": "4177417e_5955b76a",
       "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
