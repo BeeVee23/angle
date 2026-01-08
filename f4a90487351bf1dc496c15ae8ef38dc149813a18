@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8805c1b_e09b7dd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-08T18:56:12Z",
+      "side": 1,
+      "message": "Thanks Shabi for the detailed instruction!\n\n**RemoveUnusedFramebufferFetch()**\n`RemoveUnusedFramebufferFetch()` skips declaration nodes, see [code](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp;l\u003d102;drc\u003d4641a043d7914ce31515751c357158d46f4c937a). The comment also says it only checks variable assignments in `main()` function:\n\n```\n// Look for the following patterns:\n    //\n    //   var \u003d ...\n    //   var.xy \u003d ...\n    //\n    // And only directly in main()\u0027s body.  Otherwise it may be an assignment in a conditional that\n    // is not executed.  Additionally, main() shouldn\u0027t have |return| prior to this access, and the\n    // shader shouldn\u0027t have any |discard|s anywhere.\n    //\n```\nSince `inout inactiveVar` is only present in declarations before the main() function, `RemoveUnusedFramebufferFetch()` pass does not process it.\n\n**RemoveInactiveInterfaceVariables()**\n\nFor `RemoveInactiveInterfaceVariables()`, it does not remove inactive output whose type qualifier is `EvqFragmentInOut`, it only removes inactive output whose type qualifier is `EvqFragmentOut`, see [code](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/third_party/angle/src/compiler/translator/tree_ops/RemoveInactiveInterfaceVariables.cpp;l\u003d131;drc\u003d4641a043d7914ce31515751c357158d46f4c937a). Since the previous pass `RemoveUnusedFramebufferFetch()` did not change the `inactiveVar` qualifier from `EvqFragmentInOut` to `EvqFragmentOut`, this step skips processing `inactiveVar`.\n\n\n**Next step**\nMaybe we should make this change in `RemoveUnusedFramebufferFetch()`: if the inout var is neither written to / read from, change the qualifier from `EvqFragmentInOut` to `EvqFragmentOut`?",
+      "parentUuid": "a8b2bfec_083acf90",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5afe6bd8_90e1e491",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-08T15:18:24Z",
       "side": 1,
       "message": "nit: super long line",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09329430_cdb95de8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-08T18:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5afe6bd8_90e1e491",
       "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2026-01-08T15:18:24Z",
       "side": 1,
       "message": "nit: Please use the cleaner `constexpr char kVS[] \u003d R\"(...)\"` style.",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be48f91a_f6982595",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21811,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-08T18:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3078bc54_64d3bac6",
       "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
