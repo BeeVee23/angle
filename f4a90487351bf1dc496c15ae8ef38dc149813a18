@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b2bfec_083acf90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T15:18:24Z",
+      "side": 1,
+      "message": "Aaaaah, this was not supposed to happen! What\u0027s supposed to happen is:\n\n* The `RemoveUnusedFramebufferFetch()` pass turns the inactive `inout` into `out`\n* The `RemoveInactiveInterfaceVariables()` pass removes it\n* The `EmulateFramebufferFetch()` is not supposed to even see this output\n\nIt sounds like `RemoveUnusedFramebufferFetch()` is not doing its job right, could you please check that? Either that, or `RemoveInactiveInterfaceVariables()` is not removing it correctly.",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5afe6bd8_90e1e491",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T15:18:24Z",
+      "side": 1,
+      "message": "nit: super long line",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd05e5a_6653744c",
+        "filename": "src/common/CompiledShaderState.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T15:18:24Z",
+      "side": 1,
+      "message": "While I think the right fix is in `RemoveUnusedFramebufferFetch()` or something, for future reference, the right way to do this is in `CollectVariables()`, by marking the variable as active under whatever condition we want to consider it active.",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3078bc54_64d3bac6",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21811,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T15:18:24Z",
+      "side": 1,
+      "message": "nit: Please use the cleaner `constexpr char kVS[] \u003d R\"(...)\"` style.",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
