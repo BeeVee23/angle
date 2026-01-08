@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26567f94_bfe3535b",
+        "filename": "src/libANGLE/renderer/angle_format_data.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-08T08:03:54Z",
+      "side": 1,
+      "message": "GLES formats like GL_COMPRESSED_RGBA_ASTC_3x3x3_OES uses HDR indeed, so it should correspond to ASTC_3x3x3_SFLOAT_BLOCK instead of ASTC_3x3x3_UNORM_BLOCK, and ASTC_3x3x3_UNORM_BLOCK will not be reached. So I change that in the same patch so that ASTC_3x3x3_SFLOAT_BLOCK can be used.",
+      "parentUuid": "5e736e37_b2e8a11a",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31a98c20_414bf278",
         "filename": "src/libANGLE/renderer/vulkan/vk_mandatory_format_support_data.json",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2026-01-07T10:56:15Z",
       "side": 1,
       "message": "ASTC 3D formats are not mandatory in Vulkan so this file should be left intact.",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a372b8_98385648",
+        "filename": "src/libANGLE/renderer/vulkan/vk_mandatory_format_support_data.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-08T08:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a98c20_414bf278",
       "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31f8a29_efc39942",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-08T08:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993cf5f6_cfdcf906",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4176d3a_dabaf974",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1afc1af_6b85cc7c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-08T08:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4176d3a_dabaf974",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24a5d6d_675cbb0f",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-01-07T10:56:15Z",
       "side": 1,
       "message": "This code is likely unreachable. The validation above already disallows 3D blocks being used with non-3D targets.",
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a2a3ce_83cf0214",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-08T08:03:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24a5d6d_675cbb0f",
       "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
