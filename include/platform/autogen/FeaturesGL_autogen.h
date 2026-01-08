@@ -650,6 +650,12 @@ struct FeaturesGL : FeatureSetBase
         &members,
     };
 
+    FeatureInfo onlyClearTexImageOnSimpleFormats = {
+        "onlyClearTexImageOnSimpleFormats",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesGL::FeaturesGL()  = default;

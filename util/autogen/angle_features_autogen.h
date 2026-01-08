@@ -244,6 +244,7 @@ enum class Feature
     MultisampleColorFormatShaderReadWorkaround,
     MutableMipmapTextureUpload,
     NoperspectiveInterpolationBrokenWithPassthroughShaders,
+    OnlyClearTexImageOnSimpleFormats,
     OverrideSurfaceFormatRGB8ToRGBA8,
     PackLastRowSeparatelyForPaddingInclusion,
     PackOverlappingRowsSeparatelyPackBuffer,
