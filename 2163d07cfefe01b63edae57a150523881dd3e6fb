@@ -288,6 +288,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5992875_6dd05f1a",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:58:26Z",
+      "side": 1,
+      "message": "`GL_MAX_IMAGE_UNITS` is quite small though according to those reports. Maybe we could decouple textures and images, have textures go to 192 while keeping the image limit to 8 or 20 (common values)?",
+      "parentUuid": "0c096fa3_ba3ae60f",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c3de575d_de424435",
         "filename": "src/libANGLE/angletypes.h",
         "patchSetId": 2
