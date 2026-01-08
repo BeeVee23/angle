@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16eef693_6376cb25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4210690
+      },
+      "writtenOn": "2026-01-08T11:15:59Z",
+      "side": 1,
+      "message": "Is the patch still planed to be submitted?",
+      "revId": "744ea5c8f5b6ef30ab2502d25eaf66fca0a8ea51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
