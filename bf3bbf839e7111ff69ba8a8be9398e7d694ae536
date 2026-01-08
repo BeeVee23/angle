@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c5221b_eeed45d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T01:13:38Z",
+      "side": 1,
+      "message": "@lexa.knyazev@gmail.com the win/nvidia failure turned out to be due to the \"gl null\" perf tests that could repro everywhere. I didn\u0027t include the chromium `abs(range)` hack, it might be too old to be applicable. If that is truly needed, we\u0027ll find out from Canary/Beta.",
+      "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
