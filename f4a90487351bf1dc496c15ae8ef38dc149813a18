@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaa3a0ee_2bf1f6e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T19:08:43Z",
+      "side": 1,
+      "message": "\u003e Maybe we should make this change in RemoveUnusedFramebufferFetch(): if the inout var is neither written to / read from, change the qualifier from EvqFragmentInOut to EvqFragmentOut?\n\nYes, I think that would be best! While you\u0027re at it, please check if the IR build handles this or not, as I\u0027ve recently ported `RemoveUnusedFramebufferFetch()` to it and it may have the same missing functionality. You don\u0027t have to fix the IR port.",
+      "parentUuid": "e8805c1b_e09b7dd4",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5afe6bd8_90e1e491",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
