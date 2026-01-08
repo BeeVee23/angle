@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5710c4_1a53dd7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-08T21:18:29Z",
+      "side": 1,
+      "message": "Updated the CL per the comment from @cnorthrop@google.com, to make the change only effective when \"debug \u003d false\". The \"debug \u003d true\" build still gets DWARF symbols and is debug-able.",
+      "revId": "85d42e29bd5255acf81c895b094ac859d32b7bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
