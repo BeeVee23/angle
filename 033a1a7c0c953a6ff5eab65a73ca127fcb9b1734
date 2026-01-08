@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acdd565_e1ef814c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:35:21Z",
+      "side": 1,
+      "message": "Seems like an unnecessary micro optimization",
+      "range": {
+        "startLine": 1439,
+        "startChar": 0,
+        "endLine": 1442,
+        "endChar": 5
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c0a19c_70c5927d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9055,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:35:21Z",
+      "side": 1,
+      "message": "This can use `std::find()`",
+      "range": {
+        "startLine": 9048,
+        "startChar": 0,
+        "endLine": 9055,
+        "endChar": 5
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dfa8cab_175782f2",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9079,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:35:21Z",
+      "side": 1,
+      "message": "```suggestion\n    std::remove(mImagesWithTileMemory.begin(), mImagesWithTileMemory.end(), imageToRemove);\n```",
+      "range": {
+        "startLine": 9072,
+        "startChar": 0,
+        "endLine": 9079,
+        "endChar": 5
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7458bc17_03de13e3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9092,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:35:21Z",
+      "side": 1,
+      "message": "This loop is also `std::find()`",
+      "range": {
+        "startLine": 9085,
+        "startChar": 0,
+        "endLine": 9092,
+        "endChar": 16
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4735812f_72af51ac",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9110,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:35:21Z",
+      "side": 1,
+      "message": "To make debugging easier, you could consider giving this an exotic clear value. For color that\u0027s typically something bright-pinkish, but for depth/stencil, it\u0027s a little tricky. Maybe something like a depth of `0.4321` is distinct and also if accidentally used it excludes either the near-camera or far stuff (so corruption is easy to see). \"Exotic\" for stencil is a little harder to define though, maybe `0xEE` (error) or `0xDD` (delete) or `0xCC` (clear) just for fun?",
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9fb6d8_c8e090a2",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T16:35:21Z",
+      "side": 1,
+      "message": "While you\u0027re at it, please consider also fixing the other UtilsVk functions to call this (in a separate CL). `clearImage()`, `copyImage()` and `drawOverlay()` all use `onImageRenderPassWrite`.",
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
