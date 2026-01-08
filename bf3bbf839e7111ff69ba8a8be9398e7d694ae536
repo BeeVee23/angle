@@ -69,6 +69,24 @@
       "parentUuid": "16634326_933b1cd8",
       "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06626b11_00225b0b",
+        "filename": "src/libANGLE/renderer/gl/FunctionsGL.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T19:25:23Z",
+      "side": 1,
+      "message": "If this lands right away, I guess it doesn\u0027t really matter: https://chromium-review.googlesource.com/c/angle/angle/+/7412893",
+      "parentUuid": "83ca805d_a9f433b2",
+      "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
