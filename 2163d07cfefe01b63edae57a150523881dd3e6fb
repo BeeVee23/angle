@@ -264,6 +264,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0c096fa3_ba3ae60f",
+        "filename": "src/libANGLE/Constants.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-08T16:54:19Z",
+      "side": 1,
+      "message": "I\u0027ve tried Genshin with the following values:\n\n* 128: FAIL\n* 192: PASS\n* 256: PASS\n\nI\u0027ve dropped this to 192 to match the largest gpuinfo value.",
+      "parentUuid": "515231ef_18d55b72",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "2163d07cfefe01b63edae57a150523881dd3e6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c3de575d_de424435",
         "filename": "src/libANGLE/angletypes.h",
         "patchSetId": 2
