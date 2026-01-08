@@ -33,6 +33,24 @@
       "message": "Not a strong opinion but the null-gl backend performs a few state query commands, see `FunctionsGL::initializeStubFunctionsForNULLDriver`.\n\nAdding `getShaderPrecisionFormat` there could be an alternative to adding a new flag here.",
       "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16634326_933b1cd8",
+        "filename": "src/libANGLE/renderer/gl/FunctionsGL.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-08T15:09:22Z",
+      "side": 1,
+      "message": "Acknowledged, that was what I was originally hoping to do, but we settled on this.\n\nAt the same time, I question the benefits of the null-gl backend at this point. The backend is not in active development, and we\u0027re not really measuring its overhead with null-gl perf tests anymore, right? How about we delete it instead?",
+      "parentUuid": "be434fe8_e5c27c42",
+      "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
