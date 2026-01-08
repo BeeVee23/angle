@@ -51,6 +51,24 @@
       "parentUuid": "be434fe8_e5c27c42",
       "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ca805d_a9f433b2",
+        "filename": "src/libANGLE/renderer/gl/FunctionsGL.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-08T16:02:46Z",
+      "side": 1,
+      "message": "If the null-gl backend is going to be removed soon, then allowing `getShaderPrecisionFormat` seems to be a better option (unless removal happens before this CL).\n\nIf the null-gl backend remains for now, adding the flag would be more correct.",
+      "parentUuid": "16634326_933b1cd8",
+      "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
