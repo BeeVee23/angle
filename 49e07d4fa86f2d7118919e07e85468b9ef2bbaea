@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e5dfddb_67f12015",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-09T18:59:19Z",
+      "side": 1,
+      "message": "Okay then please update the comment to:\n\u003e Skip querying device caps for ASTC 3D formats if VK_EXT_texture_compression_astc_3d is not enabled",
+      "parentUuid": "9ec9cae1_4e99e929",
+      "revId": "49e07d4fa86f2d7118919e07e85468b9ef2bbaea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a6075ee_9afbe6ce",
         "filename": "src/libANGLE/validationES3.cpp",
         "patchSetId": 6
