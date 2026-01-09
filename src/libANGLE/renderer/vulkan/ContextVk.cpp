@@ -7994,11 +7994,6 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
-    if (mIsCurrentlySubmittingCommands)
-    {
-        return angle::Result::Continue;
-    }
-
     // In some cases, it is recommended to flush and submit the command buffer to boost performance
     // or avoid too much memory allocation.
     QueueSubmitReason submitReason;
@@ -8023,6 +8018,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
         return angle::Result::Continue;
     }
 
+    ASSERT(!mIsCurrentlySubmittingCommands);
     return flushAndSubmitCommands(nullptr, nullptr, submitReason);
 }
 
