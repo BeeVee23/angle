@@ -104,6 +104,24 @@
       "parentUuid": "fd68c49e_76609a95",
       "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6af82d7_9ea541d4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 11431,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-09T20:09:59Z",
+      "side": 1,
+      "message": "`glReadPixels` with depth/stencil comes from extensions we support:\n\n```\n    // GL_NV_read_depth, GL_NV_read_depth_stencil, GL_NV_read_stencil\n    mNativeExtensions.readDepthNV        \u003d true;\n    mNativeExtensions.readDepthStencilNV \u003d true;\n    mNativeExtensions.readStencilNV      \u003d true;\n```\n\nWe have some tests, search for `glReadPixels.*DEPTH` in `DepthStencilFormatsTest.cpp`.\n\nGranted, I\u0027m not sure if the interaction with PBOs is defined. Anyway, putting this before the PBO copy makes sense doesn\u0027t it? The image is being used as source of copy (PBO or not), so we fallback before any kind of copy is checked.",
+      "parentUuid": "4dc7fe9f_4f92cc4c",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
