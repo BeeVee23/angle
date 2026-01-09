@@ -87,6 +87,24 @@
       "parentUuid": "83ca805d_a9f433b2",
       "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054ba564_c7a48eaf",
+        "filename": "src/libANGLE/renderer/gl/FunctionsGL.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-09T20:18:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06626b11_00225b0b",
+      "revId": "bf3bbf839e7111ff69ba8a8be9398e7d694ae536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
