@@ -8013,6 +8013,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
         return angle::Result::Continue;
     }
 
+    ASSERT(!mIsCurrentlySubmittingCommands);
     return flushAndSubmitCommands(nullptr, nullptr, submitReason);
 }
 
