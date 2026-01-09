@@ -1213,7 +1213,6 @@ bool CollectVariablesTraverser::visitDeclaration(Visit, TIntermDeclaration *node
                     mAttribs->push_back(recordAttribute(variable));
                     break;
                 case EvqFragmentOut:
-                case EvqFragmentInOut:
                     mOutputVariables->push_back(recordOutputVariable(variable));
                     break;
                 case EvqUniform:
