@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f3eff0_1b6167b1",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4512,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-09T22:24:36Z",
+      "side": 1,
+      "message": "Per our chat, `Zombie` feels more approprate.  We already use `Orphan` to describe some image states.",
+      "range": {
+        "startLine": 4512,
+        "startChar": 5,
+        "endLine": 4512,
+        "endChar": 29
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59406894_fe0b21a4",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4526,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-09T22:24:36Z",
+      "side": 1,
+      "message": "Can this be null?",
+      "range": {
+        "startLine": 4526,
+        "startChar": 27,
+        "endLine": 4526,
+        "endChar": 41
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b233f2e_03ed3ce8",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4530,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-09T22:24:36Z",
+      "side": 1,
+      "message": "I\u0027m not thrilled with the tracer digging this far into ANGLE\u0027s internals, but I know it has been brought up in the past as a way to compare and reference objects.  If there was a way to move this into ANGLE itself, that would be ideal.  But I don\u0027t think this is a deal breaker.",
+      "range": {
+        "startLine": 4530,
+        "startChar": 0,
+        "endLine": 4530,
+        "endChar": 46
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599b07ac_d210952f",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4701,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-09T22:24:36Z",
+      "side": 1,
+      "message": "Do you recall why you needed the additional ID check here?",
+      "range": {
+        "startLine": 4701,
+        "startChar": 20,
+        "endLine": 4701,
+        "endChar": 39
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d42f20f_52a2e242",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4704,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-09T22:24:36Z",
+      "side": 1,
+      "message": "Can we add an INFO() message here to detect when this has happened?",
+      "range": {
+        "startLine": 4704,
+        "startChar": 0,
+        "endLine": 4704,
+        "endChar": 29
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
