@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3725a1c3_cd5a81cc",
+        "filename": "src/libANGLE/Observer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-09T01:21:02Z",
+      "side": 1,
+      "message": "Acknowledged. FWIW there won\u0027t be a (functional) mix up, since the new message is between ImageHelper and backend texture, while the d3d one is between backend texture and front-end texture.",
+      "parentUuid": "1dcdada3_fa2ddb06",
+      "revId": "13de34ef5e937df9bdfbc5f56cfb5868d1a550d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ed1d6a5_fa4981a7",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Right, I will need to add extra code to do that. But since most bugs in this area is going to either affect both depth and stencil or none, valiate depth should enough to catch most bugs. I can see how hard it is to add stencil verification in the follow up CL.",
       "parentUuid": "1ed1d6a5_fa4981a7",
+      "revId": "13de34ef5e937df9bdfbc5f56cfb5868d1a550d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b66016f_28dbe40c",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 9004,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-09T01:21:02Z",
+      "side": 1,
+      "message": "Thanks. It shouldn\u0027t be hard, it\u0027d be nice to verify the special blit paths and stuff with it.",
+      "parentUuid": "6506daf0_3b7feb3a",
       "revId": "13de34ef5e937df9bdfbc5f56cfb5868d1a550d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
