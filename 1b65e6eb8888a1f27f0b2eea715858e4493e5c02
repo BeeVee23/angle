@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "470d3a3e_2c952a92",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-09T15:30:54Z",
+      "side": 1,
+      "message": "Thank you for reviewing. I have removed the unreasonable parts.",
+      "parentUuid": "53ba4a71_47f0df00",
+      "range": {
+        "startLine": 911,
+        "startChar": 0,
+        "endLine": 916,
+        "endChar": 5
+      },
+      "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c37d464e_28fe4bd5",
@@ -88,6 +112,30 @@
       "writtenOn": "2026-01-07T16:44:14Z",
       "side": 1,
       "message": "What formats are failing this check? The fix could be to put them into the formatutils code instead of special-casing this function.",
+      "range": {
+        "startLine": 918,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 29
+      },
+      "revId": "1b65e6eb8888a1f27f0b2eea715858e4493e5c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24a5d71_04e64572",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-09T15:30:54Z",
+      "side": 1,
+      "message": "I think unsized formats fail this check.\n\nI modified the code to handle both the sized and unsized cases.",
+      "parentUuid": "c37d464e_28fe4bd5",
       "range": {
         "startLine": 918,
         "startChar": 0,
