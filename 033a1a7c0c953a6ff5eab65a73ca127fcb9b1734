@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a59fc5c_82ef3eba",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9055,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T00:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c0a19c_70c5927d",
+      "range": {
+        "startLine": 9048,
+        "startChar": 0,
+        "endLine": 9055,
+        "endChar": 5
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dfa8cab_175782f2",
@@ -60,6 +84,30 @@
       "writtenOn": "2026-01-08T16:35:21Z",
       "side": 1,
       "message": "```suggestion\n    std::remove(mImagesWithTileMemory.begin(), mImagesWithTileMemory.end(), imageToRemove);\n```",
+      "range": {
+        "startLine": 9072,
+        "startChar": 0,
+        "endLine": 9079,
+        "endChar": 5
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a589310b_013a6883",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9079,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T00:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dfa8cab_175782f2",
       "range": {
         "startLine": 9072,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9f2614_477faa4f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9092,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T00:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7458bc17_03de13e3",
+      "range": {
+        "startLine": 9085,
+        "startChar": 0,
+        "endLine": 9092,
+        "endChar": 16
+      },
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4735812f_72af51ac",
@@ -110,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55ae46b_f6cd1c01",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 9110,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T00:11:23Z",
+      "side": 1,
+      "message": "As you mentioned, depth/stencil are tricky. It is hard to say which value will expose more potential bugs. If depthFunc is \u003c\u003d, clear to 0 might expose more bugs since you will see black. Lets keep it as 0 and we can always change in future if find other values catches more bugs.",
+      "parentUuid": "4735812f_72af51ac",
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9fb6d8_c8e090a2",
@@ -123,6 +213,24 @@
       "writtenOn": "2026-01-08T16:35:21Z",
       "side": 1,
       "message": "While you\u0027re at it, please consider also fixing the other UtilsVk functions to call this (in a separate CL). `clearImage()`, `copyImage()` and `drawOverlay()` all use `onImageRenderPassWrite`.",
+      "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10c8edb_d288865e",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 32
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T00:11:23Z",
+      "side": 1,
+      "message": "Acknowledged. Lets do it in follow up CL.",
+      "parentUuid": "3d9fb6d8_c8e090a2",
       "revId": "033a1a7c0c953a6ff5eab65a73ca127fcb9b1734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
