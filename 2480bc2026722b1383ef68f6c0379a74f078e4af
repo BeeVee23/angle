@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "814744d1_a61efeb8",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 7994,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T17:27:53Z",
+      "side": 1,
+      "message": "This might be old. I already changed to flushCommandsAndEndRenderPassWithoutSubmit version in fallbackFromTileMemory and used `clearTextureNoFlush`. Let me double check on this.",
+      "parentUuid": "0d2caade_054cdc4b",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "331ec1c9_76025242",
         "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
         "patchSetId": 16
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14988b71_b9a9d0c6",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T17:27:53Z",
+      "side": 1,
+      "message": "Good catch. This comment and ASSERT actually was copied from old code, which I dont think still true. What this originally means is that depthStencil blit on qualcom GPU always go through `depthStencilBlitResolve()`, which does not needs any transfer capability. since it just draws a quad. `stencilBlitResolveNoShaderExport` does needs transfer, but we never goes into that code path on qualcomm GPU.\n\nLet me remove the assert and comment for now. This code will be updated later for other bug (b/470414028) and at that time I will optimize the unnecessary fallback.",
+      "parentUuid": "331ec1c9_76025242",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd68c49e_76609a95",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 16
@@ -48,6 +84,24 @@
       "writtenOn": "2026-01-08T19:04:57Z",
       "side": 1,
       "message": "This should be above `if (packPixelsParams.packBuffer)`. Please add a test where the depth/stencil data is read into PBO (assuming that\u0027s even possible!)",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc7fe9f_4f92cc4c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 11431,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T17:27:53Z",
+      "side": 1,
+      "message": "`glReadPixels` does not allow to read out depth/stencil values (See the GLES3.2 spec page 408 \"The second is an implementation-chosen format from among those defined in table 8.2, excluding formats DEPTH_COMPONENT, DEPTH_STENCIL, and\nSTENCIL_INDEX.\"), so this is not possible to write a test. You only hit this case when it is gets called from internal ode path.\n\nIf you run into this case in if (packPixelsParams.packBuffer) code path, you will hit ASSERT `copyAccess.onImageTransferRead()`.",
+      "parentUuid": "fd68c49e_76609a95",
       "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
