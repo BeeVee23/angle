@@ -307,6 +307,24 @@
       "parentUuid": "4177417e_5955b76a",
       "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4334b602_7eeffd89",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 8719,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T18:55:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7423111",
+      "parentUuid": "4b97ce95_e521d45c",
+      "revId": "370987b186f4a072310c5943a7334348ee7d64dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

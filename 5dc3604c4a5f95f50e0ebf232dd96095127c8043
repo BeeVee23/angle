@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "badc5934_751cb926",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T18:55:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7423111",
+      "parentUuid": "8d5cfeb5_a7f84e35",
+      "revId": "5dc3604c4a5f95f50e0ebf232dd96095127c8043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c32ada7_0583e3c4",
@@ -84,6 +102,24 @@
       "writtenOn": "2026-01-09T18:22:10Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "2c32ada7_0583e3c4",
+      "revId": "5dc3604c4a5f95f50e0ebf232dd96095127c8043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05135bed_3717527d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 31
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-09T18:55:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/angle/angle/+/7423111",
       "parentUuid": "2c32ada7_0583e3c4",
       "revId": "5dc3604c4a5f95f50e0ebf232dd96095127c8043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
