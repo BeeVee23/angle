@@ -7993,6 +7993,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
+    ASSERT(!mIsCurrentlySubmittingCommands);
     if (mIsCurrentlySubmittingCommands)
     {
         return angle::Result::Continue;
