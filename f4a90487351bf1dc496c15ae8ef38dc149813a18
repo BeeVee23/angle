@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b329e25_4d47aa20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-09T05:16:46Z",
+      "side": 1,
+      "message": "\u003e While you\u0027re at it, please check if the IR build handles this or not.\n\nWith `angle_ir \u003d true`, test fails with the same SpirV validation error.\n\n\u003e Yes, I think that would be best! \n\nI am still working on the fix, I will update you when it is ready.",
+      "parentUuid": "eaa3a0ee_2bf1f6e7",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5afe6bd8_90e1e491",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -102,6 +120,24 @@
       "writtenOn": "2026-01-08T15:18:24Z",
       "side": 1,
       "message": "While I think the right fix is in `RemoveUnusedFramebufferFetch()` or something, for future reference, the right way to do this is in `CollectVariables()`, by marking the variable as active under whatever condition we want to consider it active.",
+      "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff6ec3a_457d8fb3",
+        "filename": "src/common/CompiledShaderState.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-09T05:16:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4cd05e5a_6653744c",
       "revId": "f4a90487351bf1dc496c15ae8ef38dc149813a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
