@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "388dabc8_ddb68935",
+        "filename": "src/libANGLE/renderer/angle_format_data.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-09T06:46:39Z",
+      "side": 1,
+      "message": "Make sense. Fixed.",
+      "parentUuid": "2e65908d_eae35920",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "915130b1eeaa1a8e3370bc45aad762e26713f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31a98c20_414bf278",
