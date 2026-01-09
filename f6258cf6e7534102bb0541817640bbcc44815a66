@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a5ff26_763079b3",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-09T23:42:59Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org, @kbr@chromium.org\n\nThe original change of Aaron\u0027s does raise a question. For WebGL, if there\u0027s a fragment output declaration, but that output is inactive, should it be removed, or kept and zero initialized? Right now, at least SPIR-V and HLSL remove the inactive variable.\n\nThe check here makes MSL not remove it, but it\u0027s unclear if it\u0027s because of something MSL-specific or WebGL-specific. It was added in https://chromium-review.googlesource.com/c/angle/angle/+/3248573.\n\nFor reference, only SPIR-V and MSL get into this path, HLSL must be eliminating the inactive variable somewhere else.",
+      "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
