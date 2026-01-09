@@ -166,6 +166,7 @@ class CollectVariablesTraverser : public TIntermTraverser
 
     ShaderVariable recordAttribute(const TIntermSymbol &variable) const;
     ShaderVariable recordOutputVariable(const TIntermSymbol &variable) const;
+    ShaderVariable recordInoutVariable(const TIntermSymbol &variable) const;
     ShaderVariable recordVarying(const TIntermSymbol &variable) const;
     void recordInterfaceBlock(const char *instanceName,
                               const TType &interfaceBlockType,
@@ -933,6 +934,26 @@ ShaderVariable CollectVariablesTraverser::recordOutputVariable(const TIntermSymb
     return outputVariable;
 }
 
+ShaderVariable CollectVariablesTraverser::recordInoutVariable(const TIntermSymbol &variable) const
+{
+    const TType &type = variable.getType();
+    ASSERT(!type.getStruct());
+
+    ShaderVariable outputVariable;
+    setCommonVariableProperties(type, variable.variable(), false, &outputVariable);
+
+    outputVariable.location = type.getLayoutQualifier().location;
+    outputVariable.index    = type.getLayoutQualifier().index;
+    outputVariable.yuv      = type.getLayoutQualifier().yuv;
+    // inout variables is marked as active by default.
+    // Even if the variable is not statically used by the shader code, on Vulkan backend we need to
+    // explicitly declare the output variable mapped to the attachment location, otherwise the draw
+    // command will write undefined color to the attachment. See Vulkan Validation Error
+    // UNASSIGNED-CoreValidation-Shader-InputNotProduced
+    outputVariable.active = true;
+    return outputVariable;
+}
+
 ShaderVariable CollectVariablesTraverser::recordVarying(const TIntermSymbol &variable) const
 {
     const TType &type = variable.getType();
@@ -1213,8 +1234,10 @@ bool CollectVariablesTraverser::visitDeclaration(Visit, TIntermDeclaration *node
                     mAttribs->push_back(recordAttribute(variable));
                     break;
                 case EvqFragmentOut:
-                case EvqFragmentInOut:
                     mOutputVariables->push_back(recordOutputVariable(variable));
+                    break;
+                case EvqFragmentInOut:
+                    mOutputVariables->push_back(recordInoutVariable(variable));
                     break;
                 case EvqUniform:
                     mUniforms->push_back(recordUniform(variable));
