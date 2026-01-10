@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71866eb5_115cab4e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 7994,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-10T01:18:40Z",
+      "side": 1,
+      "message": "As explained above, I actually already using the WithoutSubmit version. Let me convert this into ASSERT in the follow up CL, if this is okay with you.",
+      "parentUuid": "814744d1_a61efeb8",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "331ec1c9_76025242",
         "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
         "patchSetId": 16
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Good catch. This comment and ASSERT actually was copied from old code, which I dont think still true. What this originally means is that depthStencil blit on qualcom GPU always go through `depthStencilBlitResolve()`, which does not needs any transfer capability. since it just draws a quad. `stencilBlitResolveNoShaderExport` does needs transfer, but we never goes into that code path on qualcomm GPU.\n\nLet me remove the assert and comment for now. This code will be updated later for other bug (b/470414028) and at that time I will optimize the unnecessary fallback.",
       "parentUuid": "331ec1c9_76025242",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627758f0_cacb3b0b",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-10T01:18:40Z",
+      "side": 1,
+      "message": "Assert and comment removed.",
+      "parentUuid": "14988b71_b9a9d0c6",
       "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "`glReadPixels` with depth/stencil comes from extensions we support:\n\n```\n    // GL_NV_read_depth, GL_NV_read_depth_stencil, GL_NV_read_stencil\n    mNativeExtensions.readDepthNV        \u003d true;\n    mNativeExtensions.readDepthStencilNV \u003d true;\n    mNativeExtensions.readStencilNV      \u003d true;\n```\n\nWe have some tests, search for `glReadPixels.*DEPTH` in `DepthStencilFormatsTest.cpp`.\n\nGranted, I\u0027m not sure if the interaction with PBOs is defined. Anyway, putting this before the PBO copy makes sense doesn\u0027t it? The image is being used as source of copy (PBO or not), so we fallback before any kind of copy is checked.",
       "parentUuid": "4dc7fe9f_4f92cc4c",
+      "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0e6cca_6192ee1c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 11431,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-10T01:18:40Z",
+      "side": 1,
+      "message": "Sure. Moved to before MSAA in case we use tile memory for MSAA in future.",
+      "parentUuid": "d6af82d7_9ea541d4",
       "revId": "2480bc2026722b1383ef68f6c0379a74f078e4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
