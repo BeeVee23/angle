@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6e1675_05a60f5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-10T05:35:09Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like anything is removed",
+      "revId": "87371c72557b724412824e9f4c9f987d30a2cc12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c8e296b6_ac738bb2",
