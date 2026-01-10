@@ -34,6 +34,24 @@
       "parentUuid": "fa0e0b62_93e63e9d",
       "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4cbe3b_ed9784cb",
+        "filename": "src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-10T03:15:34Z",
+      "side": 1,
+      "message": "Oooh that\u0027s a very nice find, that happens to resolve this other question I had here: https://chromium-review.googlesource.com/c/angle/angle/+/7428290/comment/77a5ff26_763079b3/",
+      "parentUuid": "11731070_f505004a",
+      "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
