@@ -16,6 +16,24 @@
       "message": "I was wondering why I didn\u0027t want `RemoveInactiveInterfaceVariables()` to remove `inout` variables... is it possible this could be problematic? Like what happens if a shader has an `inout` variable that\u0027s not used, but it corresponds to a framebuffer attachment. If we don\u0027t remove the variable, the framebuffer attachment contents will remain untouched during the draw call (because even though we don\u0027t write to it, it by definition continues to have its input value). If we remove the variable, does that make the framebuffer attachment\u0027s content undefined?\n\nIf there\u0027s a Vulkan guarantee that attachments that the shader just doesn\u0027t reference at all retain their value, we could have `RemoveInactiveInterfaceVariables()` remove inactive `inout` variables too. I suspect that\u0027s not the case though, which makes this operation invalid too.\n\nPlease take a look, see what you can find in Vulkan about this. If my suspicion is right, then the correct thing to do after all would be to make `CollectVariables()` mark all `inout` variables as active unconditionally.",
       "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11731070_f505004a",
+        "filename": "src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-10T01:06:26Z",
+      "side": 1,
+      "message": "According to https://gitlab.khronos.org/vulkan/vulkan/-/issues/4206, it is not clear from the spec if \"vulkan guarantees that attachments that the shader just doesn\u0027t reference at all retain their value\". But I think ANGLE guards against this use case by only setting the `VkGraphicsPipelineCreateInfo.pColorBlendState.pAttachments[i].colorWriteMask` if the fragment shader has an output mapped to this attachment. So removing inactive `inout` variables should be fine, since the `colorWriteMask` will prevent drawcalls writing garbage data to the attachment. I will do some more testing to verify it.",
+      "parentUuid": "fa0e0b62_93e63e9d",
+      "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
