@@ -153,6 +153,14 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     {
         options.removeInactiveVariables = true;
     }
+    if (IsOutputGLSL(shaderOutput))
+    {
+        // Compatibility output requires setting gl_Position.
+        if (shaderOutput == SH_GLSL_COMPATIBILITY_OUTPUT)
+        {
+            options.initGLPosition = true;
+        }
+    }
     if (IsOutputMSL(shaderOutput))
     {
         options.removeInactiveVariables = true;
