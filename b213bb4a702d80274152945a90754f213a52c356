@@ -41,6 +41,91 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75db0be5_7a193f27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-12T19:12:38Z",
+      "side": 1,
+      "message": "Took a quick look, some early feedback!",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84f7ca6_ec1122b9",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-12T19:12:38Z",
+      "side": 1,
+      "message": "It\u0027s a tiny split, but how about landing this feature in a follow up change? In case something goes wrong, it\u0027d be easier to bisect.",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3449f58a_c018698f",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-12T19:12:38Z",
+      "side": 1,
+      "message": "```suggestion\n                \"Consolidate multifile blob cache files into a single entry, if necessary, when loading blob cache data\"\n```",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e47423_c89b5abf",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-12T19:12:38Z",
+      "side": 1,
+      "message": "Could use a better name, the existence of step threshold is an implementation detail. Maybe something like `always_sync_pipeline_cache_on_change` or something?",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10290ee3_0ac4a01d",
+        "filename": "src/libANGLE/renderer/BlobCacheImpl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-12T19:12:38Z",
+      "side": 1,
+      "message": "No need for this machinery just to clean up the backend object. You can put `BlobCacheIncremental` in `vk::Renderer`, and destroy it together with the renderer.",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f19abaf_c87eb8f7",
