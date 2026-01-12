@@ -38,7 +38,7 @@ namespace rx
 constexpr std::string_view kPrintfConversionSpecifiers = "diouxXfFeEgGaAcsp";
 constexpr std::string_view kPrintfFlagsSpecifiers      = "-+ #0";
 constexpr std::string_view kPrintfPrecisionSpecifiers  = "123456789.";
-constexpr std::string_view kPrintfVectorSizeSpecifiers = "23468";
+constexpr std::string_view kPrintfVectorSizeSpecifiers = "2346816";
 
 namespace
 {
@@ -178,11 +178,11 @@ std::string PrintVectorFormatIntoString(std::string formatString,
     formatString                = formatString.substr(0, conversionPos + 1);
 
     size_t vectorPos       = formatString.find_first_of('v');
-    size_t vectorLengthPos = ++vectorPos;
+    size_t vectorLengthPos = vectorPos + 1;
     size_t vectorLengthPosEnd =
         formatString.find_first_not_of(kPrintfVectorSizeSpecifiers, vectorLengthPos);
 
-    std::string preVectorString  = formatString.substr(0, vectorPos - 1);
+    std::string preVectorString  = formatString.substr(0, vectorPos);
     std::string postVectorString = formatString.substr(vectorLengthPosEnd, formatString.size());
     std::string vectorLengthStr  = formatString.substr(vectorLengthPos, vectorLengthPosEnd);
     int vectorLength             = std::atoi(vectorLengthStr.c_str());
@@ -237,33 +237,57 @@ void ProcessPrintfStatement(unsigned char *&data,
                             const unsigned char *dataEnd)
 {
     // printf storage buffer contents - | id | formatString | argSizes... |
-    uint32_t printfID               = ReadPtrAsAndIncrement<uint32_t>(data);
-    const std::string &formatString = descs->at(printfID).formatSpecifier;
+    uint32_t printfID = ReadPtrAsAndIncrement<uint32_t>(data);
+
+    const std::string &formatString       = descs->at(printfID).formatSpecifier;
+    const std::vector<uint32_t> &argSizes = descs->at(printfID).argSizes;
 
     std::string printfOutput = "";
 
     // formatString could be "<string literal> <% format specifiers ...> <string literal>"
     // print the literal part if any first
     size_t nextFormatSpecPos = formatString.find_first_of('%');
+    if (nextFormatSpecPos == std::string::npos)
+    {
+        data = const_cast<unsigned char *>(dataEnd);
+    }
     printfOutput += formatString.substr(0, nextFormatSpecPos);
 
     // print each <% format specifier> + any string literal separately using snprintf
     size_t idx = 0;
     while (nextFormatSpecPos < formatString.size() - 1)
     {
-        // Get the part of the format string before the next format specifier
-        size_t partStart             = nextFormatSpecPos;
-        size_t partEnd               = formatString.find_first_of('%', partStart + 1);
-        std::string partFormatString = formatString.substr(partStart, partEnd - partStart);
+        std::string partFormatString;
+        size_t partStart = nextFormatSpecPos;
+        size_t partEnd   = std::string::npos;
+        if (partStart == std::string::npos)
+        {
+            partFormatString = formatString.substr(partStart);
+        }
+        else
+        {
+            partEnd          = formatString.find_first_of('%', partStart + 1);
+            partFormatString = formatString.substr(partStart, partEnd - partStart);
+        }
 
         // Handle special cases
         if (partEnd == partStart + 1)
         {
-            printfOutput += "%";
-            nextFormatSpecPos = partEnd + 1;
+            printfOutput += "%";  // handles escaped format specifier case (%%)
+
+            nextFormatSpecPos = formatString.find_first_of('%', partEnd + 1);
+            if (nextFormatSpecPos == std::string::npos)
+            {  // special case where we end early, print the rest of the formatString
+                printfOutput += formatString.substr(partEnd + 1);
+            }
+            else if (nextFormatSpecPos - (partEnd + 1) > 0)
+            {  // special case where there are chars between current and next format specifier
+                printfOutput += formatString.substr(partEnd + 1, nextFormatSpecPos - (partEnd + 1));
+            }
+
             continue;
         }
-        else if (partEnd == std::string::npos && idx >= descs->at(printfID).argSizes.size())
+        else if (partEnd == std::string::npos && idx >= argSizes.size())
         {
             // If there are no remaining arguments, the rest of the format
             // should be printed verbatim
@@ -272,7 +296,7 @@ void ProcessPrintfStatement(unsigned char *&data,
         }
 
         // The size of the argument that this format part will consume
-        const uint32_t &size = descs->at(printfID).argSizes[idx];
+        const uint32_t &size = argSizes[idx];
 
         if (data + size > dataEnd)
         {
