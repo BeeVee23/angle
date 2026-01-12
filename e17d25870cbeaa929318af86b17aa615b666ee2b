@@ -22,6 +22,30 @@
       },
       "revId": "e17d25870cbeaa929318af86b17aa615b666ee2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881073d3_6c65138f",
+        "filename": "extensions/EGL_ANGLE_create_context_webgl_compatibility.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-12T17:19:04Z",
+      "side": 1,
+      "message": "Done-ish. I didn\u0027t mention that the context is still conformant, since technically things like rejecting a shader with a large array is not a conformant thing to do.",
+      "parentUuid": "51f21164_9ed3c713",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 72,
+        "endChar": 77
+      },
+      "revId": "e17d25870cbeaa929318af86b17aa615b666ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
