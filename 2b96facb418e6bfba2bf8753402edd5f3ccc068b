@@ -16,6 +16,24 @@
       "message": "This is unused now, please remove.",
       "revId": "2b96facb418e6bfba2bf8753402edd5f3ccc068b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1740ce3c_8734a129",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 3641729
+      },
+      "writtenOn": "2026-01-12T09:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71e5769_560afe1f",
+      "revId": "2b96facb418e6bfba2bf8753402edd5f3ccc068b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
