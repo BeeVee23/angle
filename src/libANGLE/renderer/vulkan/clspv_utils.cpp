@@ -38,7 +38,7 @@ namespace rx
 constexpr std::string_view kPrintfConversionSpecifiers = "diouxXfFeEgGaAcsp";
 constexpr std::string_view kPrintfFlagsSpecifiers      = "-+ #0";
 constexpr std::string_view kPrintfPrecisionSpecifiers  = "123456789.";
-constexpr std::string_view kPrintfVectorSizeSpecifiers = "23468";
+constexpr std::string_view kPrintfVectorSizeSpecifiers = "2346816";
 
 namespace
 {
@@ -178,11 +178,11 @@ std::string PrintVectorFormatIntoString(std::string formatString,
     formatString                = formatString.substr(0, conversionPos + 1);
 
     size_t vectorPos       = formatString.find_first_of('v');
-    size_t vectorLengthPos = ++vectorPos;
+    size_t vectorLengthPos = vectorPos + 1;
     size_t vectorLengthPosEnd =
         formatString.find_first_not_of(kPrintfVectorSizeSpecifiers, vectorLengthPos);
 
-    std::string preVectorString  = formatString.substr(0, vectorPos - 1);
+    std::string preVectorString  = formatString.substr(0, vectorPos);
     std::string postVectorString = formatString.substr(vectorLengthPosEnd, formatString.size());
     std::string vectorLengthStr  = formatString.substr(vectorLengthPos, vectorLengthPosEnd);
     int vectorLength             = std::atoi(vectorLengthStr.c_str());
@@ -259,8 +259,25 @@ void ProcessPrintfStatement(unsigned char *&data,
         // Handle special cases
         if (partEnd == partStart + 1)
         {
-            printfOutput += "%";
-            nextFormatSpecPos = partEnd + 1;
+            // handles escaped format specifier cases (%%) or (%%s%s). former just records "%",
+            // latter records "%" on first pass, then "s" (or whatever char was used) on the second
+            // pass. regardless, just record the format sub-string here and set next pos to "end"
+            printfOutput += partFormatString;
+            nextFormatSpecPos = partEnd;
+
+            if (partFormatString.find("%") != std::string::npos)
+            {
+                // this case is (%%) - we only record one "%", so increment past the
+                // second/redundant one
+                nextFormatSpecPos++;
+            }
+
+            if (nextFormatSpecPos == formatString.size() - 1)
+            {
+                // nextFormatSpecPos is 1 char away from the end, we also need to record that char
+                printfOutput += formatString[nextFormatSpecPos];
+            }
+
             continue;
         }
         else if (partEnd == std::string::npos && idx >= descs->at(printfID).argSizes.size())
@@ -269,6 +286,14 @@ void ProcessPrintfStatement(unsigned char *&data,
             // should be printed verbatim
             printfOutput += partFormatString;
             break;
+        }
+        else if (partFormatString.find("%") == std::string::npos)
+        {
+            // also need to check for an escaped format specifier (%%) in the middle of the format,
+            // if so, also just print the rest of the format and set next pos to "end" and continue
+            printfOutput += partFormatString;
+            nextFormatSpecPos = partEnd;
+            continue;
         }
 
         // The size of the argument that this format part will consume
@@ -409,6 +434,8 @@ angle::Result ClspvProcessPrintfBuffer(unsigned char *buffer,
                                        const size_t bufferSize,
                                        const angle::HashMap<uint32_t, ClspvPrintfInfo> *infoMap)
 {
+    ASSERT(infoMap->size() >= 1 && "we should always at least have a format string");
+
     // printf storage buffer contains a series of uint32_t values
     // the first integer is offset from second to next available free memory -- this is the amount
     // of data written by kernel.
@@ -416,10 +443,27 @@ angle::Result ClspvProcessPrintfBuffer(unsigned char *buffer,
     const size_t dataSize     = bufferSize - sizeof(uint32_t);
     const size_t limit        = std::min(bytesWritten, dataSize);
 
+    // if format string did not have any format specifiers (e.g. printf("foo", "bar", "baz")),
+    // ignore the rest of the variadic args (if any), compiler will treat this as a warning
+    // (i.e. -Wformat-extra-args)
+    const bool formatStringHasFormatSpecifier = [](std::string_view s) {
+        for (size_t i = s.find('%'); i != std::string_view::npos; i = s.find('%', i + 2))
+        {
+            if (i + 1 == s.size() || s[i + 1] != '%')
+            {
+                return true;  // had format specifier that was not escaped (%%)
+            }
+        }
+        return false;
+    }(infoMap->at(0).formatSpecifier);
+
     const unsigned char *dataEnd = buffer + limit;
-    while (buffer < dataEnd)
+    if (buffer < dataEnd)
     {
-        ProcessPrintfStatement(buffer, infoMap, dataEnd);
+        do
+        {
+            ProcessPrintfStatement(buffer, infoMap, dataEnd);
+        } while (formatStringHasFormatSpecifier && (buffer < dataEnd));
     }
 
     if (bufferSize < bytesWritten)
