@@ -818,6 +818,10 @@ angle_static_library("translator") {
     sources += angle_translator_glsl_and_vulkan_base_sources
   }
 
+  if (angle_hardened_shader_translation) {
+    defines += [ "ANGLE_HARDENED_SHADER_TRANSLATION" ]
+  }
+
   public_configs += [ ":external_config" ]
 
   deps = [

@@ -79,14 +79,7 @@ class WebGL2GLSLValidationTest : public GLSLValidationTest_ES3
     void testInfiniteLoop(const char *fs)
     {
         const CompiledShader &shader = compile(GL_FRAGMENT_SHADER, fs);
-        if (getEGLWindow()->isFeatureEnabled(Feature::RejectWebglShadersWithUndefinedBehavior))
-        {
-            EXPECT_FALSE(shader.success());
-        }
-        else
-        {
-            EXPECT_TRUE(shader.success());
-        }
+        EXPECT_FALSE(shader.success());
         reset();
     }
 };

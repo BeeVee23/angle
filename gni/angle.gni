@@ -217,6 +217,9 @@ declare_args() {
       !is_official_build && !(is_android || is_fuchsia || angle_is_winuwp) &&
       (!is_win || is_clang) && (!is_linux || angle_use_x11) &&
       defined(angle_dawn_dir)
+
+  # Whether shader translation should apply extra checks not required by the spec for security reasons.
+  angle_hardened_shader_translation = build_with_chromium
 }
 
 declare_args() {

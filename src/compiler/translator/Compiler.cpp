@@ -79,6 +79,15 @@ namespace sh
 
 namespace
 {
+// When hardened, certain webgl-centric features are unconditionally enabled.  This is done so that
+// even if another bug allows the attacker to create non-webgl contexts, the restrictions applied to
+// attacker-controlled shaders remain.
+#if defined(ANGLE_HARDENED_SHADER_TRANSLATION)
+static constexpr bool kHardenedShaderTranslation = true;
+#else
+static constexpr bool kHardenedShaderTranslation = false;
+#endif
+
 // Helper that returns if a top-level node is unused.  If it's a function, the function prototype is
 // returned as well.
 bool IsTopLevelNodeUnusedFunction(const CallDAG &callDag,
@@ -478,9 +487,8 @@ bool TCompiler::shouldLimitTypeSizes() const
     // around int-size limits (such as 2GB).  The limits are generously large enough that no real
     // shader should ever hit it.
     //
-    // The size check does not take std430 into account, so this is limited to WebGL and shaders
-    // up to ES3.
-    return mShaderVersion <= 300;
+    // The size check does not take std430 into account as it is intended for WebGL shaders.
+    return mCompileOptions.rejectWebglShadersWithLargeVariables;
 }
 
 bool TCompiler::Init(const ShBuiltInResources &resources)
@@ -1409,6 +1417,13 @@ ShCompileOptions TCompiler::adjustOptions(const ShCompileOptions &compileOptions
     if (mOutputType == SH_GLSL_COMPATIBILITY_OUTPUT && mShaderType == GL_VERTEX_SHADER)
     {
         compileOptions.initGLPosition = true;
+    }
+
+    // Make webgl-specific workarounds unconditional if translator is hardened.
+    if (kHardenedShaderTranslation)
+    {
+        compileOptions.rejectWebglShadersWithLargeVariables = true;
+        compileOptions.rejectWebglShadersWithUndefinedBehavior = true;
     }
 
     return compileOptions;
