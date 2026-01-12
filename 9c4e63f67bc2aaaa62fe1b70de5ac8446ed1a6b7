@@ -70,6 +70,24 @@
       "parentUuid": "dd4cbe3b_ed9784cb",
       "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409f16e3_215f52da",
+        "filename": "src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-12T23:40:18Z",
+      "side": 1,
+      "message": "Oh I realized if I remove inactive inout variable in RemoveInactiveInterfaceVariables(), it affects all backends, not just vulkan.. Do you happened to know if \"removing inactive inout variables\" will cause problems in other backends? If that is unknown, maybe we should approach it conservatively by marking all \"inout variable\" as \"active\".",
+      "parentUuid": "9a0a717a_56bd8c84",
+      "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
