@@ -1505,7 +1505,7 @@ template <typename T>
 constexpr T roundUpPow2(const T value, const T alignment)
 {
     ASSERT(gl::isPow2(alignment));
-    return (value + alignment - 1) & ~(alignment - 1);
+    return (value + (alignment - 1)) & ~(alignment - 1);
 }
 
 template <typename T>
@@ -1520,8 +1520,8 @@ angle::CheckedNumeric<T> CheckedRoundUpPow2(const T value, const T alignment)
 {
     ASSERT(gl::isPow2(alignment));
     angle::CheckedNumeric<T> checkedValue(value);
-    angle::CheckedNumeric<T> checkedAlignment(alignment);
-    return (checkedValue + checkedAlignment - 1) & ~(checkedAlignment - 1);
+    angle::CheckedNumeric<T> checkedAlignmentMinusOne(alignment - 1);
+    return (checkedValue + checkedAlignmentMinusOne) & ~checkedAlignmentMinusOne;
 }
 
 template <typename T>
