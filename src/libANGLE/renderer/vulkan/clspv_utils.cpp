@@ -6,13 +6,14 @@
 // Utilities to map clspv interface variables to OpenCL and Vulkan mappings.
 //
 
+#include <string_view>
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
 
-#include "libANGLE/renderer/vulkan/clspv_utils.h"
 #include "common/log_utils.h"
 #include "libANGLE/renderer/vulkan/CLDeviceVk.h"
+#include "libANGLE/renderer/vulkan/clspv_utils.h"
 
 #include "libANGLE/CLDevice.h"
 #include "libANGLE/renderer/driver_utils.h"
@@ -38,7 +39,7 @@ namespace rx
 constexpr std::string_view kPrintfConversionSpecifiers = "diouxXfFeEgGaAcsp";
 constexpr std::string_view kPrintfFlagsSpecifiers      = "-+ #0";
 constexpr std::string_view kPrintfPrecisionSpecifiers  = "123456789.";
-constexpr std::string_view kPrintfVectorSizeSpecifiers = "23468";
+constexpr std::string_view kPrintfVectorSizeSpecifiers = "2346816";
 
 namespace
 {
@@ -178,11 +179,11 @@ std::string PrintVectorFormatIntoString(std::string formatString,
     formatString                = formatString.substr(0, conversionPos + 1);
 
     size_t vectorPos       = formatString.find_first_of('v');
-    size_t vectorLengthPos = ++vectorPos;
+    size_t vectorLengthPos = vectorPos + 1;
     size_t vectorLengthPosEnd =
         formatString.find_first_not_of(kPrintfVectorSizeSpecifiers, vectorLengthPos);
 
-    std::string preVectorString  = formatString.substr(0, vectorPos - 1);
+    std::string preVectorString  = formatString.substr(0, vectorPos);
     std::string postVectorString = formatString.substr(vectorLengthPosEnd, formatString.size());
     std::string vectorLengthStr  = formatString.substr(vectorLengthPos, vectorLengthPosEnd);
     int vectorLength             = std::atoi(vectorLengthStr.c_str());
@@ -237,84 +238,86 @@ void ProcessPrintfStatement(unsigned char *&data,
                             const unsigned char *dataEnd)
 {
     // printf storage buffer contents - | id | formatString | argSizes... |
-    uint32_t printfID               = ReadPtrAsAndIncrement<uint32_t>(data);
-    const std::string &formatString = descs->at(printfID).formatSpecifier;
+    uint32_t printfID = ReadPtrAsAndIncrement<uint32_t>(data);
+
+    const std::string &formatString       = descs->at(printfID).formatSpecifier;
+    const std::vector<uint32_t> &argSizes = descs->at(printfID).argSizes;
 
     std::string printfOutput = "";
 
-    // formatString could be "<string literal> <% format specifiers ...> <string literal>"
-    // print the literal part if any first
-    size_t nextFormatSpecPos = formatString.find_first_of('%');
-    printfOutput += formatString.substr(0, nextFormatSpecPos);
-
-    // print each <% format specifier> + any string literal separately using snprintf
-    size_t idx = 0;
-    while (nextFormatSpecPos < formatString.size() - 1)
+    if (formatString.find_first_of('%') == std::string::npos)
     {
-        // Get the part of the format string before the next format specifier
-        size_t partStart             = nextFormatSpecPos;
-        size_t partEnd               = formatString.find_first_of('%', partStart + 1);
-        std::string partFormatString = formatString.substr(partStart, partEnd - partStart);
+        data = const_cast<unsigned char *>(dataEnd);
+    }
 
-        // Handle special cases
-        if (partEnd == partStart + 1)
+    // process each char from the format string
+    size_t argIdx    = 0;
+    size_t formatIdx = 0;
+    size_t length    = formatString.length();
+    while (formatIdx < length)
+    {
+        if (formatString[formatIdx] == '%' && (formatIdx + 1) < length)
         {
-            printfOutput += "%";
-            nextFormatSpecPos = partEnd + 1;
-            continue;
-        }
-        else if (partEnd == std::string::npos && idx >= descs->at(printfID).argSizes.size())
-        {
-            // If there are no remaining arguments, the rest of the format
-            // should be printed verbatim
-            printfOutput += partFormatString;
-            break;
-        }
+            size_t formatEndPos = formatString.find_first_of("%", formatIdx + 1);
 
-        // The size of the argument that this format part will consume
-        const uint32_t &size = descs->at(printfID).argSizes[idx];
+            std::string_view specifier =
+                formatEndPos == std::string::npos
+                    ? std::string_view(&formatString[formatIdx], (length - 1) - formatIdx)
+                    : std::string_view(&formatString[formatIdx], formatEndPos - formatIdx);
 
-        if (data + size > dataEnd)
-        {
-            data += size;
-            return;
-        }
+            if (specifier == "%")
+            {  // special case where "%%" specifier is treated as literal "%"
+                printfOutput += "%";
+                formatIdx += 2;
+                continue;
+            }
 
-        // vector format need special care for snprintf
-        if (!IsVectorFormat(partFormatString))
-        {
-            // not a vector format can be printed through snprintf
-            // except for %s
-            if (getPrintfConversionSpecifier(partFormatString) == 's')
+            // The size of the argument that this format part will consume
+            const uint32_t &size = argSizes[argIdx++];
+            if (data + size > dataEnd)
             {
-                uint32_t stringID = ReadPtrAs<uint32_t>(data);
-                printfOutput +=
-                    PrintFormattedString(partFormatString,
-                                         reinterpret_cast<const unsigned char *>(
-                                             descs->at(stringID).formatSpecifier.c_str()),
-                                         size);
+                data += size;
+                return;
+            }
+
+            // vector format need special care for snprintf
+            if (!IsVectorFormat(specifier))
+            {
+                // not a vector format can be printed through snprintf
+                // except for %s
+                if (getPrintfConversionSpecifier(specifier) == 's')
+                {
+                    uint32_t stringID = ReadPtrAs<uint32_t>(data);
+                    printfOutput +=
+                        PrintFormattedString(std::string{specifier},
+                                             reinterpret_cast<const unsigned char *>(
+                                                 descs->at(stringID).formatSpecifier.c_str()),
+                                             size);
+                }
+                else
+                {
+                    printfOutput += PrintFormattedString(std::string{specifier}, data, size);
+                }
+                data += size;
             }
             else
             {
-                printfOutput += PrintFormattedString(partFormatString, data, size);
+                printfOutput += PrintVectorFormatIntoString(std::string{specifier}, data, size);
+                data += size;
             }
-            data += size;
+            formatIdx += specifier.size();
         }
         else
         {
-            printfOutput += PrintVectorFormatIntoString(partFormatString, data, size);
-            data += size;
+            printfOutput += formatString[formatIdx];  // print the char verbatim
+            formatIdx++;
         }
-
-        // Move to the next format part and prepare to handle the next arg
-        nextFormatSpecPos = partEnd;
-        idx++;
     }
 
     std::printf("%s", printfOutput.c_str());
 
     if (kAngleDebug)
-    {
+    {  // note/fyi: this log will break conformance testing
         INFO() << "ANGLE-CL.Kernel: " << printfOutput.c_str();
     }
 }
