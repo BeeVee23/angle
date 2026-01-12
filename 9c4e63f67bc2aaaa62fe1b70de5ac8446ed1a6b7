@@ -52,6 +52,24 @@
       "parentUuid": "11731070_f505004a",
       "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0a717a_56bd8c84",
+        "filename": "src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-12T23:15:13Z",
+      "side": 1,
+      "message": "If my understanding is correct, this `PackedBlendMaskAndLogicOpState.missingOutputsMask` introduced in this change https://chromium-review.googlesource.com/c/angle/angle/+/3963652 will help set the `VkGraphicsPipelineCreateInfo.pColorBlendState.pAttachments[i].colorWriteMask` to 0  if the attachment does not have any shader output writing to it, see [code](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_cache_utils.cpp;l\u003d4227;drc\u003d0d753c1e209e0663fe6eae3844f3443e9f491687)",
+      "parentUuid": "dd4cbe3b_ed9784cb",
+      "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
