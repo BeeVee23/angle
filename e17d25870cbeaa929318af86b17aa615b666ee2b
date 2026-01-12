@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f21164_9ed3c713",
+        "filename": "extensions/EGL_ANGLE_create_context_webgl_compatibility.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-12T17:10:49Z",
+      "side": 1,
+      "message": "suggest:\n\n```\nIndicates whether the context should perform additional validation to avoid\nundefined behaviour but still conform to the OpenGL ES specification.\nThis has no effect if EGL_CONTEXT_WEBGL_COMPATIBILITY_ANGLE is EGL_TRUE.\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 72,
+        "endChar": 77
+      },
+      "revId": "e17d25870cbeaa929318af86b17aa615b666ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
