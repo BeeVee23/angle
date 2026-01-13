@@ -155,6 +155,24 @@
       "parentUuid": "7efdaffc_05a62561",
       "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b1e72b_4c5cf8ec",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6730,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T19:41:13Z",
+      "side": 1,
+      "message": "Oh right, sorry. I was looking at the diff of PS3 and PS4, and gerrit was showing me unrelated changes that happened in the mainline.",
+      "parentUuid": "b1e64a72_fd543339",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
