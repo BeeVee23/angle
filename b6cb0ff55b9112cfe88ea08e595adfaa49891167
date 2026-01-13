@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a4044d_275783f5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272f7281_2bb12584",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb4c96b_acf9c2d2",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d647fe25_8d21fca4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6696,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T18:59:37Z",
+      "side": 1,
+      "message": "Done -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7454859",
+      "parentUuid": "7bb4c96b_acf9c2d2",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7efdaffc_05a62561",
@@ -99,6 +135,24 @@
       "writtenOn": "2026-01-13T18:21:59Z",
       "side": 1,
       "message": "Suggest splitting this exclusion of samsung. So this change becomes purely a refactor and functional change is obvious in a separate CL.",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e64a72_fd543339",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6730,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T18:59:37Z",
+      "side": 1,
+      "message": "not sure i understand, there is no change being made to `supportFragmentShadingRateExtExtensions`",
+      "parentUuid": "7efdaffc_05a62561",
       "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
