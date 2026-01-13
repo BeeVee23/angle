@@ -4506,6 +4506,7 @@ void CaptureGetFramebufferPixelLocalStorageParameterivANGLE_params(
         case GL_PIXEL_LOCAL_TEXTURE_NAME_ANGLE:
         case GL_PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE:
         case GL_PIXEL_LOCAL_TEXTURE_LAYER_ANGLE:
+        case GL_PIXEL_LOCAL_USAGE_ANGLE:
             CaptureGetParameter(glState, pname, sizeof(GLint), paramCapture);
             break;
         case GL_PIXEL_LOCAL_CLEAR_VALUE_INT_ANGLE:

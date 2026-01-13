@@ -8,7 +8,7 @@
   "scripts/generate_entry_points.py":
     "832499e83915b39ba0d94c1b9dcd508e",
   "scripts/gl_angle_ext.xml":
-    "da4ecccdd77635f1b0e9d4664f856706",
+    "7ab2dcf8afd00ba986bf53d25ab8524b",
   "scripts/registry_xml.py":
     "7152cbb46781cdb13968901f47c2cc7d",
   "src/common/entry_points_enum_autogen.cpp":
@@ -98,7 +98,7 @@
   "src/libGLESv2/egl_stubs_autogen.h":
     "66ee6957861e78ae4090ef6dd735202a",
   "src/libGLESv2/entry_points_cl_autogen.cpp":
-    "1395d25923d4e8db4135cdf4caf6c13e",
+    "ce10912b5773a4d7bd2eb955a8c16c6a",
   "src/libGLESv2/entry_points_cl_autogen.h":
     "3c06c96bb2db676c01925b2e7ff355b0",
   "src/libGLESv2/entry_points_egl_autogen.cpp":
