@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8240384d_67cc91cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T18:21:37Z",
+      "side": 1,
+      "message": "there are 2 traces that are failing on bots that shouldn\u0027t have any 16bit related features enabled and i believe this is indicative of the possibility that unused but enabled vulkan extensions *does have* an impact on rendered content\n\nopen to hearing your thoughts",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
