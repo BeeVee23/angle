@@ -106,6 +106,24 @@
       "parentUuid": "409f16e3_215f52da",
       "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e2f7e7_6694402c",
+        "filename": "src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-13T19:52:18Z",
+      "side": 1,
+      "message": "Thank you Shabi for the explanations!",
+      "parentUuid": "a3294d71_1bcdab2a",
+      "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
