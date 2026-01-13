@@ -225,23 +225,23 @@ std::ostream &FmtHex(std::ostream &os, T value)
             {                                                                                \
                 if (gl::ShouldBeginScopedEvent(context))                                     \
                 {                                                                            \
-                    scopedPerfEventHelper##__LINE__.begin(                                   \
+                    ANGLE_UNSAFE_TODO(scopedPerfEventHelper##__LINE__.begin(                 \
                         "%s(" message ")", GetEntryPointName(angle::EntryPoint::entryPoint), \
-                        __VA_ARGS__);                                                        \
+                        __VA_ARGS__));                                                       \
                 }                                                                            \
             } while (0)
 #    else
-#        define EVENT(context, entryPoint, message, ...)                                          \
-            gl::ScopedPerfEventHelper scopedPerfEventHelper(context,                              \
-                                                            angle::EntryPoint::entryPoint);       \
-            do                                                                                    \
-            {                                                                                     \
-                if (gl::ShouldBeginScopedEvent(context))                                          \
-                {                                                                                 \
-                    scopedPerfEventHelper.begin("%s(" message ")",                                \
-                                                GetEntryPointName(angle::EntryPoint::entryPoint), \
-                                                ##__VA_ARGS__);                                   \
-                }                                                                                 \
+#        define EVENT(context, entryPoint, message, ...)                                     \
+            gl::ScopedPerfEventHelper scopedPerfEventHelper(context,                         \
+                                                            angle::EntryPoint::entryPoint);  \
+            do                                                                               \
+            {                                                                                \
+                if (gl::ShouldBeginScopedEvent(context))                                     \
+                {                                                                            \
+                    ANGLE_UNSAFE_TODO(scopedPerfEventHelper.begin(                           \
+                        "%s(" message ")", GetEntryPointName(angle::EntryPoint::entryPoint), \
+                        ##__VA_ARGS__));                                                     \
+                }                                                                            \
             } while (0)
 #    endif  // _MSC_VER
 #else
