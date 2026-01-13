@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f21738cf_39ab5850",
+        "filename": "src/libANGLE/renderer/BlobCacheImpl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-13T01:55:38Z",
+      "side": 1,
+      "message": "We found apps launch by doing multiple eglInit/eglTerminate sequences without any draws happening. The intention is to have the frontend hold the BlobCacheIncremental object so that it can persist across multiple eglInit/eglTerminate sequences. \n\nBy keeping this object in the frontend, the loaded blobcache from disk can be reusing without having to load from disk multiple times for a single app launch.",
+      "parentUuid": "10290ee3_0ac4a01d",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f19abaf_c87eb8f7",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 3
