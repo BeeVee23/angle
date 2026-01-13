@@ -235,7 +235,10 @@ std::string DynamicHLSL::GenerateVertexShaderForInputLayout(
 
             initStream << ";\n";
 
-            inputIndex += VariableRowCount(TransposeMatrixType(shaderAttribute.getType()));
+            if (shaderAttribute.name != "gl_InstanceID" && shaderAttribute.name != "gl_VertexID")
+            {
+                inputIndex += VariableRowCount(TransposeMatrixType(shaderAttribute.getType()));
+            }
         }
     }
 
