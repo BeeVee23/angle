@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10815b4f_f3e72a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T21:40:57Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org - this will need the reference image to be updated, right?",
+      "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
