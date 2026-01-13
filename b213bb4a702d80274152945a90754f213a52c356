@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d397e76_b7a116a0",
+        "filename": "src/libANGLE/renderer/BlobCacheImpl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:48:36Z",
+      "side": 1,
+      "message": "How about having `DisplayVk` own the incremental blob cache, and pass it to renderer during initialization?",
+      "parentUuid": "f21738cf_39ab5850",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f19abaf_c87eb8f7",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 3
