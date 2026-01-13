@@ -8,7 +8,7 @@
   "scripts/generate_entry_points.py":
     "7535d64bda2fa594bf9dbe2934edf76e",
   "scripts/gl_angle_ext.xml":
-    "da4ecccdd77635f1b0e9d4664f856706",
+    "a4f8878f7fb6ccfbe2fa728301e362a0",
   "scripts/registry_xml.py":
     "7152cbb46781cdb13968901f47c2cc7d",
   "src/common/entry_points_enum_autogen.cpp":
@@ -30,7 +30,7 @@
   "src/libANGLE/Context_gles_3_2_autogen.h":
     "cf9900e0067812fc6773e8ae4664da33",
   "src/libANGLE/Context_gles_ext_autogen.h":
-    "5ea5e2f858797e3400d4eb64ce10f5d2",
+    "1220a68a333edd749f43e58d0a990af7",
   "src/libANGLE/capture/capture_cl_autogen.cpp":
     "6478ba2801df6fa280522462bd8a0682",
   "src/libANGLE/capture/capture_cl_autogen.h":
@@ -60,9 +60,9 @@
   "src/libANGLE/capture/capture_gles_3_2_autogen.h":
     "2d0a452821504aac6c071f365282634d",
   "src/libANGLE/capture/capture_gles_ext_autogen.cpp":
-    "acda0e8856686f6dd7462c0cdef63f55",
+    "4eaca2ddb18dd54356eaab287b10bb53",
   "src/libANGLE/capture/capture_gles_ext_autogen.h":
-    "9aedc6498cec446617400afcacd0d63e",
+    "5598918154090ea9be97c9a42d2091c5",
   "src/libANGLE/context_private_call_autogen.h":
     "82434f431a5851ec2168f8517329de82",
   "src/libANGLE/validationCL_autogen.h":
@@ -80,7 +80,7 @@
   "src/libANGLE/validationES3_autogen.h":
     "127ed661a38f20de9ba13fa989ce05d8",
   "src/libANGLE/validationESEXT_autogen.h":
-    "662d53efaf8822310de32ac0b82a9fbf",
+    "eeeed89337ae44831b1f9ab33a4f7d13",
   "src/libEGL/libEGL_autogen.cpp":
     "77d82db4a45c2f08108929ef7fe8b698",
   "src/libEGL/libEGL_autogen.def":
@@ -98,7 +98,7 @@
   "src/libGLESv2/egl_stubs_autogen.h":
     "66ee6957861e78ae4090ef6dd735202a",
   "src/libGLESv2/entry_points_cl_autogen.cpp":
-    "1395d25923d4e8db4135cdf4caf6c13e",
+    "ce10912b5773a4d7bd2eb955a8c16c6a",
   "src/libGLESv2/entry_points_cl_autogen.h":
     "3c06c96bb2db676c01925b2e7ff355b0",
   "src/libGLESv2/entry_points_egl_autogen.cpp":
@@ -130,11 +130,11 @@
   "src/libGLESv2/entry_points_gles_3_2_autogen.h":
     "647f932a299cdb4726b60bbba059f0d2",
   "src/libGLESv2/entry_points_gles_ext_autogen.cpp":
-    "9f2f9623d6370963a740bd800ff6153a",
+    "85ab80710a81060426d3744dd7c337c0",
   "src/libGLESv2/entry_points_gles_ext_autogen.h":
-    "236fe730d73c76156216cc5257adfc36",
+    "269b88ea3ca82a34d5201fa690228fd3",
   "src/libGLESv2/libGLESv2_autogen.cpp":
-    "f805c210144d695ea49fb0c1214f2de8",
+    "9510bc19422b167295850a6418096cb9",
   "src/libGLESv2/libGLESv2_autogen.def":
     "ec8b6997e8592d3e9ab474e910e6ab84",
   "src/libGLESv2/libGLESv2_no_capture_autogen.def":
@@ -156,5 +156,5 @@
   "third_party/OpenGL-Registry/src/xml/wgl.xml":
     "da69debd6646f79119fcdaaf5969af2f",
   "util/capture/frame_capture_replay_autogen.cpp":
-    "066677ed9ef272c2525aa210d365b8c9"
+    "b95836b9e5e56312bbeba2858c3e9324"
 }
