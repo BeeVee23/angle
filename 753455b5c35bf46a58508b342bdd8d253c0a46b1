@@ -16,6 +16,24 @@
       "message": "Didn\u0027t PLS use storage images?",
       "revId": "753455b5c35bf46a58508b342bdd8d253c0a46b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9e424a_bfc7e3f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-13T19:59:55Z",
+      "side": 1,
+      "message": "It does but this struct is not needed anymore because it was used for a now-removed workaround and for 2D array images that use a different implementation now.",
+      "parentUuid": "db6129fc_23c56758",
+      "revId": "753455b5c35bf46a58508b342bdd8d253c0a46b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
