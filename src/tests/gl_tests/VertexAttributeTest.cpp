@@ -2583,6 +2583,55 @@ void main() {
     ASSERT_GL_NO_ERROR();
 }
 
+// Validate that we can support GL_MAX_ATTRIBS attribs with built-in attribs
+TEST_P(VertexAttributeTestES3, MaxAttribsWithBuiltInAttribs)
+{
+    // TODO(jmadill): Figure out why we get this error on AMD/OpenGL.
+    ANGLE_SKIP_TEST_IF(IsAMD() && IsOpenGL());
+
+    // The compiler in mac counts built-in attributes
+    ANGLE_SKIP_TEST_IF(IsMac());
+
+    GLint maxAttribs;
+    glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &maxAttribs);
+    ASSERT_GL_NO_ERROR();
+
+    std::stringstream shaderStream;
+    shaderStream << "#version 300 es" << std::endl << "precision highp float;" << std::endl;
+    for (GLint attribIndex = 0; attribIndex < maxAttribs; ++attribIndex)
+    {
+        shaderStream << "in float a" << attribIndex << ";" << std::endl;
+    }
+    shaderStream << "out float color;" << std::endl
+                 << "void main() {" << std::endl
+                 << "  color = 0.0;" << std::endl;
+    for (GLint attribIndex = 0; attribIndex < maxAttribs; ++attribIndex)
+    {
+        shaderStream << "  color += a" << attribIndex << ";" << std::endl;
+    }
+
+    // Built-In attributes
+    shaderStream << "  color += (float(gl_VertexID) + float(gl_InstanceID))/10.0f;" << std::endl;
+    shaderStream << "}" << std::endl;
+
+    constexpr char kFS[] =
+        "#version 300 es\n"
+        "precision highp float;\n"
+        "in float color;\n"
+        "out vec4 FragColor;\n"
+        "void main(void)\n"
+        "{\n"
+        "    FragColor = vec4(color, 0.0, 0.0, 1.0);\n"
+        "}\n";
+
+    GLuint program = CompileProgram(shaderStream.str().c_str(), kFS);
+    ASSERT_NE(0u, program);
+
+    GLint location = glGetAttribLocation(program, "gl_VertexID");
+    EXPECT_GL_NO_ERROR();
+    EXPECT_EQ(location, -1);
+}
+
 class VertexAttributeTestES31 : public VertexAttributeTestES3
 {
   protected:
