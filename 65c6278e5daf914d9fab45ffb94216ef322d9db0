@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b29dbc_8fadf0a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-13T15:15:43Z",
+      "side": 1,
+      "message": "The commit message isn\u0027t accurate now that this is behind the new hardening context bit.",
+      "revId": "65c6278e5daf914d9fab45ffb94216ef322d9db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
