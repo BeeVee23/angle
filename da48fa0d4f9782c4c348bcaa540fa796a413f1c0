@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445b13e6_0020128d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T20:00:02Z",
+      "side": 1,
+      "message": "@tsepez@chromium.org, FYI, looks like unsafe-buffer warning is applied to more places now, making the roll fail. Yuly found https://chromium-review.googlesource.com/c/chromium/src/+/7457289. If you\u0027re able to apply a quick fix to unblock the roll, it\u0027s appreciated.",
+      "revId": "da48fa0d4f9782c4c348bcaa540fa796a413f1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
