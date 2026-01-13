@@ -33,6 +33,24 @@
       "message": "I\u0027m a little confused, reading this, it sounds like if any image is using tile memory (which I imagine you\u0027re checking twice because other contexts might have made the image fallen back?), the function returns true, but then shouldn\u0027t the call sites do `\u0026\u0026 !has...`?\n\nTBH, since this is about optional RP breaks and optimizations, how about keeping it simple and simply check `mImagesWithTileMemory.empty()`? If other contexts make the image fallback, then worst case we don\u0027t do the RP break for one frame. Besides, multiple contexts sharing a D/S image has got to be extremely rare!",
       "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c246d34_8a201973",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 9167,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-13T17:33:42Z",
+      "side": 1,
+      "message": "I was a bit swaying between more detailed check versus just `mImagesWithTileMemory.empty()`. (See earlier PatchSet). What I care here is really is `isVkImageContentDefined`. Let me run through all traces again to survey the actual usage case.",
+      "parentUuid": "87c6ee16_1bbed042",
+      "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
