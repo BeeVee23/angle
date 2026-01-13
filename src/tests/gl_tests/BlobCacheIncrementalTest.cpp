@@ -577,6 +577,14 @@ class BlobCacheIncrementalTest : public ANGLETest<BlobCacheIncrementalTestParams
                 mEnabledFeatureOverrides.push_back("enableAsyncPipelineCacheCompression");
                 break;
         }
+        if (mUseConsolidation)
+        {
+            mEnabledFeatureOverrides.push_back("consolidateMultifileBlobCacheFiles");
+        }
+        else
+        {
+            mDisabledFeatureOverrides.push_back("consolidateMultifileBlobCacheFiles");
+        }
         mEnabledFeatureOverrides.push_back(nullptr);
         mDisabledFeatureOverrides.push_back(nullptr);
     }
@@ -771,7 +779,7 @@ ANGLE_INSTANTIATE_TEST_COMBINE_4(BlobCacheIncrementalTest,
                                  testing::Values(CompressionMode::Uncompressed,
                                                  CompressionMode::Compressed,
                                                  CompressionMode::AsyncCompressed),
-                                 testing::Values(false),
+                                 testing::Bool(),
                                  testing::Values(RepeatMode::NoRepeat,
                                                  RepeatMode::RepeatSteps,
                                                  RepeatMode::CorruptThenRepeatSteps),

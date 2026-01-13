@@ -441,6 +441,11 @@ void BlobCacheIncremental::loadBlobCacheDataFromDisk()
     ASSERT(success == true);
     INFO() << "Successfully loaded " << mSizeOfBlobCacheDataLoadedFromDisk / 1024.0 / 1024.0
            << " MB of blobcache data from disk.";
+
+    if (mOptions.consolidateMultifileBlobCacheFiles && mKeys.size() > 1)
+    {
+        consolidateBlobCache();
+    }
 }
 
 bool BlobCacheIncremental::getKeysData(angle::MemoryBuffer *scratchBuffer,
@@ -891,6 +896,50 @@ void BlobCacheIncremental::compressAndStoreBlob(const angle::MemoryBuffer &pipel
     }
 
     storeBlob(*blobCacheData, uncompressedCacheDataSize);
+}
+
+void BlobCacheIncremental::clearBlobCacheFiles()
+{
+    // Delete all the entry and chunk files in the multifile blobcache directory
+    for (uint32_t entryIndex = 0; entryIndex < mKeys.size(); entryIndex++)
+    {
+        angle::BlobCacheKey chunkKey;
+        uint32_t dataCRC;
+        size_t numChunks;
+        uint32_t expectedSize;
+
+        BlobCacheIncrementalHeader &header = mKeys[entryIndex].header;
+        header.getData(&dataCRC, &expectedSize, &numChunks);
+        for (uint32_t i = 0; i < numChunks; i++)
+        {
+            computeBlobCacheChunkKey({entryIndex, i}, &chunkKey);
+            // Delete file
+            mSetBlob(chunkKey.data(), chunkKey.size(), nullptr, 0);
+        }
+    }
+
+    // Delete list of keys file
+    ASSERT(mListOfKeysFileHash != kInvalidHash);
+    mSetBlob(mListOfKeysFileHash.data(), mListOfKeysFileHash.size(), nullptr, 0);
+
+    // Reset member variables affected by consolidation. These values will be
+    // set appropriately after the StoreBlob call below.
+    mKeys.clear();
+    mStoredBlobCacheSize       = 0;
+    mUncompressedBlobCacheSize = 0;
+    ASSERT(mSyncBlobCacheTaskCount == 0);
+}
+
+void BlobCacheIncremental::consolidateBlobCache()
+{
+    clearBlobCacheFiles();
+
+    ASSERT(!mBlobCacheData.empty());
+    compressAndStoreBlob(mBlobCacheData);
+
+    ASSERT(mKeys.size() == 1);
+    ASSERT(mStoredBlobCacheSize != 0);
+    ASSERT(mUncompressedBlobCacheSize != 0);
 }
 }  // namespace vk
 }  // namespace rx

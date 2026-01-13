@@ -5329,7 +5329,8 @@ void Renderer::configurePipelineCacheIncrementalMode()
 {
 #if defined(ANGLE_PLATFORM_ANDROID)
     // Android properties related to EGL blobcache support
-    constexpr char kMultifileBlobCache[] = "ro.egl.blobcache.multifile";
+    constexpr char kMultifileBlobCache[]    = "ro.egl.blobcache.multifile";
+    constexpr char kAndroidReleaseVersion[] = "ro.build.version.release";
 
     // Get the property to know if the Android Framework's MultifileBlobCache is enabled
     std::string multiFileBlobCacheValue =
@@ -5366,6 +5367,13 @@ void Renderer::configurePipelineCacheIncrementalMode()
 
     // Always utilize async thread to compress and store blob to disk
     ANGLE_FEATURE_CONDITION(&mFeatures, enableAsyncPipelineCacheCompression, true);
+
+    // Consolidation feature is supported IFF Android supports blob cache file deletion, which
+    // was enabled on Android 16
+    const std::string androidVersionString =
+        angle::GetEnvironmentVarOrUnCachedAndroidProperty("", kAndroidReleaseVersion);
+    const int androidVersion = std::atoi(androidVersionString.c_str());
+    ANGLE_FEATURE_CONDITION(&mFeatures, consolidateMultifileBlobCacheFiles, androidVersion >= 16);
 #else
     ANGLE_FEATURE_CONDITION(&mFeatures, pipelineCacheIncrementalMode, false);
 #endif  // ANGLE_PLATFORM_ANDROID

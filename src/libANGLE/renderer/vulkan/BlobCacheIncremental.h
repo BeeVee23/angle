@@ -89,6 +89,7 @@ struct BlobCacheIncrementalOptions
         alwaysSyncPipelineCacheOnChange = featuresVk.alwaysSyncPipelineCacheOnChange.enabled;
         enableAsyncPipelineCacheCompression =
             featuresVk.enableAsyncPipelineCacheCompression.enabled;
+        consolidateMultifileBlobCacheFiles = featuresVk.consolidateMultifileBlobCacheFiles.enabled;
     }
 
     union
@@ -98,7 +99,8 @@ struct BlobCacheIncrementalOptions
             uint8_t performBlobCacheDataCompression : 1;
             uint8_t alwaysSyncPipelineCacheOnChange : 1;
             uint8_t enableAsyncPipelineCacheCompression : 1;
-            uint8_t padding : 5;
+            uint8_t consolidateMultifileBlobCacheFiles : 1;
+            uint8_t padding : 4;
         };
         uint8_t value;
     };
@@ -146,6 +148,9 @@ class BlobCacheIncremental : public BlobCacheImpl
 
     void compressAndStoreBlob(const angle::MemoryBuffer &pipelineCacheData);
     void storeBlob(const angle::MemoryBuffer &cacheData, const size_t uncompressedSize);
+
+    void clearBlobCacheFiles();
+    void consolidateBlobCache();
 
     void reset()
     {

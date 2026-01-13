@@ -1646,6 +1646,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo consolidateMultifileBlobCacheFiles = {
+        "consolidateMultifileBlobCacheFiles",
+        FeatureCategory::VulkanFeatures,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;

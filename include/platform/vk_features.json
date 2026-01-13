@@ -2168,6 +2168,14 @@
                 "Ignore step threshold requirements and always sync pipeline cache to disk"
             ],
             "issue": "https://anglebug.com/386749841"
+        },
+        {
+            "name": "consolidate_multifile_blob_cache_files",
+            "category": "Features",
+            "description": [
+                "Consolidate multifile blob cache files into a single entry, if necessary, when loading blob cache data"
+            ],
+            "issue": "https://anglebug.com/386749841"
         }
     ]
 }
