@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7fadc4_904da50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:45:51Z",
+      "side": 1,
+      "message": "Thank you so much Alexey for the earlier reviews",
+      "revId": "a61a9fc58d3435f613216bdd5bee336ce37acc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d9713a_ca427d08",
+        "filename": "src/libANGLE/renderer/vulkan/vk_format_utils.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:45:51Z",
+      "side": 1,
+      "message": "Is this necessary? We aren\u0027t checking for any other format that comes from an extension.",
+      "revId": "a61a9fc58d3435f613216bdd5bee336ce37acc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab3930d_43a38cc3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 3615,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:45:51Z",
+      "side": 1,
+      "message": "Minor nit, matching the style around the code:\n\n```suggestion\n\n    mTextureCompressionASTC3DFeatures \u003d {};\n```",
+      "revId": "a61a9fc58d3435f613216bdd5bee336ce37acc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c401d96_4157051d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 6847,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:45:51Z",
+      "side": 1,
+      "message": "No need for extension check; if the extension is missing the feature is false because the struct is zero initialized (line 3615)\n\n```suggestion\n        mTextureCompressionASTC3DFeatures.textureCompressionASTC_3D \u003d\u003d VK_TRUE);\n```",
+      "range": {
+        "startLine": 6845,
+        "startChar": 0,
+        "endLine": 6847,
+        "endChar": 84
+      },
+      "revId": "a61a9fc58d3435f613216bdd5bee336ce37acc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
