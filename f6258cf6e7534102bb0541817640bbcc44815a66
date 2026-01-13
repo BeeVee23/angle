@@ -34,6 +34,24 @@
       "parentUuid": "77a5ff26_763079b3",
       "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7286b5_043c1589",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-13T15:12:49Z",
+      "side": 1,
+      "message": "WebGL says that inactive outputs are untouched https://registry.khronos.org/webgl/specs/latest/2.0/#5.4 . I\u0027m not sure on the details of the combinations of compiler features used but the D3D11 backend used to unbind these attachments to ensure this.\n\nSo I think the answer is in the combination of how the backend uses the information about inactive outputs. There are a bunch of WebGL tests for this so we should have good coverage if you decide to just remove everything in the translator.",
+      "parentUuid": "ea11bc1e_4ff54518",
+      "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
