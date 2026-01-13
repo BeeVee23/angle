@@ -33,6 +33,23 @@
       "message": "@syoussefi@chromium.org - this will need the reference image to be updated, right?",
       "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2dbfbaa_b1b92e11",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-13T22:50:48Z",
+      "side": 1,
+      "message": "The usage of both `supports16BitUniformAndStorageBuffer` and  `supportsShaderFloat16` feature have been there for all devices for some time:\n\n**supports16BitUniformAndStorageBuffer**:\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/clspv_utils.cpp;l\u003d523;drc\u003d2027314b341f1f8384384516ee6b64657cd1fcfc. Landed on 2024.Aug 13th: https://chromium-review.googlesource.com/c/angle/angle/+/5810696\n\n\n**supportsShaderFloat16**:\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6800;drc\u003d1634caea2d2094130893a71bb3cb6bf7de5c6950. Landed on 2025 Aug 27th: https://chromium-review.googlesource.com/c/angle/angle/+/6386421\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/UtilsVk.cpp;l\u003d290;drc\u003dd1d446b99526ad0cdf6b3759e9cc57080f1c57cc. Landed on 2020 July 26th: https://chromium-review.googlesource.com/c/angle/angle/+/2278713\n\n[3] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/CLDeviceVk.cpp;l\u003d235;drc\u003df5e68526baa0685036e7203daf1ca6748951c531. Landed on 2025 Aug 16th: https://chromium-review.googlesource.com/c/angle/angle/+/6785092\n\n[4] https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/clspv_utils.cpp;l\u003d546;drc\u003d2027314b341f1f8384384516ee6b64657cd1fcfc. Landed on 2024 Dec 11th: https://chromium-review.googlesource.com/c/angle/angle/+/6089949\n\nAnd some of these changes are landed for OpenCL and were requested by non-ARM devices. \n\nIs there a reason why we want to disable both features on non-ARM devices now?",
+      "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
