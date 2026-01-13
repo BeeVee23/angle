@@ -16,6 +16,23 @@
       "message": "@Geoff\n\nfriendly ping",
       "revId": "d40b2de4178b9e02dc61353037795e6617a777aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30357d14_4c61089e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-13T14:44:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d40b2de4178b9e02dc61353037795e6617a777aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
