@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11560916_180204a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-13T14:41:47Z",
+      "side": 1,
+      "message": "This still needs to land, right? Now that we disabled ES3 on apple3, it\u0027s safe to raise this limit?",
+      "revId": "65ccee38dabd8fcad541a3577071b50852be455b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
