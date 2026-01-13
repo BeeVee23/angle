@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c3e74a_c226d301",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5578,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T17:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79eff06_06870e1e",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "286f0c38_5dbe9c9b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-17T22:34:21Z",
       "side": 1,
       "message": "The non-OpenCL feature `convertLowpAndMediumpFloatUniformsTo16Bits` also relies on `mShaderFloat16Int8Features.shaderFloat16 \u003d\u003d VK_TRUE`. Maybe we should move this statement outside if `if (isOpenCL)` condition?\n\n```\nANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsShaderFloat16, mShaderFloat16Int8Features.shaderFloat16 \u003d\u003d VK_TRUE)\n```",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e15a2b_57c8f2ad",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5617,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T17:40:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "286f0c38_5dbe9c9b",
       "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a68b30_0ef27668",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6399,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T17:40:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "522bc3d7_67ce2acc",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9df7a142_4b2286ea",
@@ -83,6 +137,24 @@
       "writtenOn": "2025-11-17T20:33:15Z",
       "side": 1,
       "message": "Probably better to remove the assumption from the class.\n\n```suggestion\n    virtual GlobalOps::Api getFrontendApi() const \u003d 0;\n```",
+      "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66207e15_f73e01d4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-13T17:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df7a142_4b2286ea",
       "revId": "547e638c0472cfd8558f86f5dbc98284494b236f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
