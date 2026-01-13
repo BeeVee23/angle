@@ -168,12 +168,14 @@ IP Status
 New Procedures and Functions
 
     void FramebufferMemorylessPixelLocalStorageANGLE(int plane,
-                                                     enum internalformat)
+                                                     enum internalformat,
+                                                     bitfield usage)
 
     void FramebufferTexturePixelLocalStorageANGLE(int plane,
                                                   uint backingtexture,
                                                   int level,
-                                                  int layer)
+                                                  int layer,
+                                                  bitfield usage)
 
     void FramebufferPixelLocalClearValue{f,i,ui}vANGLE(int plane,
                                                        const T value[])
@@ -232,6 +234,12 @@ New Tokens
         PIXEL_LOCAL_CLEAR_VALUE_FLOAT_ANGLE                               0x96EB
         PIXEL_LOCAL_CLEAR_VALUE_INT_ANGLE                                 0x96EC
         PIXEL_LOCAL_CLEAR_VALUE_UNSIGNED_INT_ANGLE                        0x96ED
+
+    Accepted by the <usage> parameter of
+    FramebufferMemorylessPixelLocalStorageANGLE() and
+    FramebufferTexturePixelLocalStorageANGLE():
+
+        PIXEL_LOCAL_STORAGE_USAGE_ALWAYS_NONCOHERENT_BIT_ANGLE            0x0001
 
 New GLSL Opaque Types
 
@@ -520,6 +528,11 @@ Additions to the OpenGL ES Specification, Version 3.0.6
         associated pixel local storage plane on the current draw framebuffer, as
         enumerated in Table X.3.
 
+      * INVALID_OPERATION is generated if a draw is issued with active pixel
+        local storage plane(s) that specify
+        PIXEL_LOCAL_STORAGE_USAGE_ALWAYS_NONCOHERENT_BIT_ANGLE, but whose
+        corresponding shader uniforms lack the "noncoherent" layout qualifier.
+
       * INVALID_OPERATION is generated if a draw is issued while either of the
         following two constraints are violated:
 
@@ -680,6 +693,10 @@ Additions to the OpenGL ES Specification, Version 3.0.6
         Note that all pixel local storage formats consume exactly 4 bytes of
         storage.
 
+      * <usage> specifies the required and enforced usage pattern of the pixel
+                local storage plane, with more restrictive patterns permitting
+                more aggressive driver optimizations.
+
     Errors:
 
       * INVALID_FRAMEBUFFER_OPERATION is generated if the default framebuffer
@@ -754,6 +771,10 @@ Additions to the OpenGL ES Specification, Version 3.0.6
         - The cube map array layer-face index to bind if <backingtexture> is a
           TEXTURE_CUBE_MAP_ARRAY_EXT, TEXTURE_CUBE_MAP_ARRAY_OES, or
           TEXTURE_CUBE_MAP_ARRAY
+
+      * <usage> specifies the required and enforced usage pattern of the pixel
+                local storage plane, with more restrictive patterns permitting
+                more aggressive driver optimizations.
 
     Errors:
 
@@ -905,6 +926,8 @@ Additions to the OpenGL ES Specification, Version 3.0.6
         PIXEL_LOCAL_CLEAR_VALUE_INT_ANGLE, or
         PIXEL_LOCAL_CLEAR_VALUE_UNSIGNED_INT_ANGLE, <params> will contain 4
         values: the 4 color components of the clear value of corresponding type.
+
+      * TODO!! Query usage?
 
     Errors:
 
