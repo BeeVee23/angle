@@ -51,6 +51,42 @@
       "parentUuid": "87c6ee16_1bbed042",
       "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45160b68_5dfe6700",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 9167,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-13T22:59:30Z",
+      "side": 1,
+      "message": "This function is removed. `mImagesWithTileMemory.empty()` is used.",
+      "parentUuid": "f16c9325_2df63050",
+      "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880a6c01_e48a202d",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 9167,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-13T22:59:30Z",
+      "side": 1,
+      "message": "Switched back to mImagesWithTileMemory.empty(). The big problem with checking isVkImageContentDefined() is that when hasImageWithTileMemoryNeedsFallback() is called, render pass has not ended yet, so contentDefined bits has not set.",
+      "parentUuid": "5c246d34_8a201973",
+      "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
