@@ -52,6 +52,24 @@
       "parentUuid": "ea11bc1e_4ff54518",
       "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22626ee6_bed909f5",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T15:50:38Z",
+      "side": 1,
+      "message": "Ack, so the test was wrong to assume it should be zero-initialized.\n\nThe change is good for review FYI. It mostly reverts https://chromium-review.googlesource.com/c/angle/angle/+/7393728, except it keeps the part where init-variables is run for HLSL.",
+      "parentUuid": "5f7286b5_043c1589",
+      "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
