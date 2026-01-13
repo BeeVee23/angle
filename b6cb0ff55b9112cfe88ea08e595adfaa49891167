@@ -33,6 +33,74 @@
       "message": "there are 2 traces that are failing on bots that shouldn\u0027t have any 16bit related features enabled and i believe this is indicative of the possibility that unused but enabled vulkan extensions *does have* an impact on rendered content\n\nopen to hearing your thoughts",
       "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0927f97b_f52c8472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T18:21:59Z",
+      "side": 1,
+      "message": "LGTM in general, I only rather have the CL organization separate from changing the vendor restrictions on which features are enabled.",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272f7281_2bb12584",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6689,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T18:21:59Z",
+      "side": 1,
+      "message": "nit: For consistency, please continue using `\u0026\u0026 isARMProprietary` in the conditions, so each ANGLE_FEATURE_CONDITION\u0027s condition is local.",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb4c96b_acf9c2d2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6696,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T18:21:59Z",
+      "side": 1,
+      "message": "Suggest changing the condition of this flag and supports16BitUniformAndStorageBuffer in a separate CL.",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efdaffc_05a62561",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6730,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T18:21:59Z",
+      "side": 1,
+      "message": "Suggest splitting this exclusion of samsung. So this change becomes purely a refactor and functional change is obvious in a separate CL.",
+      "revId": "b6cb0ff55b9112cfe88ea08e595adfaa49891167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
