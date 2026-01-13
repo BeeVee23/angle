@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb38cc8f_8e2fb7b7",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8824,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-13T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe727aa6_78b998eb",
+      "revId": "a714d420df03a0df59649336bd4b3e56d1f5941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6a348a_95243bb0",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-13T01:31:14Z",
       "side": 1,
       "message": "Comment mismatches with code: actual clear color is black and clear depth value is 0.5f.",
+      "revId": "a714d420df03a0df59649336bd4b3e56d1f5941f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7a6e52_ac4e676d",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 9027,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-13T03:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c6a348a_95243bb0",
       "revId": "a714d420df03a0df59649336bd4b3e56d1f5941f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
