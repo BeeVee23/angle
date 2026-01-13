@@ -8982,7 +8982,9 @@ void Context::importSemaphoreZirconHandle(SemaphoreID semaphore,
     ANGLE_CONTEXT_TRY(semaphoreObject->importZirconHandle(this, handleType, handle));
 }
 
-void Context::framebufferMemorylessPixelLocalStorage(GLint plane, GLenum internalformat)
+void Context::framebufferMemorylessPixelLocalStorage(GLint plane,
+                                                     GLenum internalformat,
+                                                     GLbitfield usage)
 {
     Framebuffer *framebuffer = mState.getDrawFramebuffer();
     ASSERT(framebuffer);
@@ -9002,7 +9004,8 @@ void Context::framebufferMemorylessPixelLocalStorage(GLint plane, GLenum interna
 void Context::framebufferTexturePixelLocalStorage(GLint plane,
                                                   TextureID backingtexture,
                                                   GLint level,
-                                                  GLint layer)
+                                                  GLint layer,
+                                                  GLbitfield usage)
 {
     Framebuffer *framebuffer = mState.getDrawFramebuffer();
     ASSERT(framebuffer);

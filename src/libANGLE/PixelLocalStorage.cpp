@@ -296,6 +296,8 @@ GLint PixelLocalStoragePlane::getIntegeri(GLenum target) const
                 return isMemoryless() ? 0 : mTextureImageIndex.getLevelIndex();
             case GL_PIXEL_LOCAL_TEXTURE_LAYER_ANGLE:
                 return isMemoryless() ? 0 : mTextureImageIndex.getLayerIndex();
+            case GL_PIXEL_LOCAL_USAGE_ANGLE:
+                return 0xbaaaaad;
         }
     }
     // Since GL_NONE == 0, PLS queries all return 0 when the plane is deinitialized.
