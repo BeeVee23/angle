@@ -56,8 +56,8 @@ class PixelLocalStoragePlane : angle::NonCopyable, public angle::ObserverInterfa
     TextureID getTextureID() const { return mTextureID; }
 
     // Implements glGetIntegeri_v() for GL_PIXEL_LOCAL_FORMAT_ANGLE,
-    // GL_PIXEL_LOCAL_TEXTURE_NAME_ANGLE, GL_PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE, and
-    // GL_PIXEL_LOCAL_TEXTURE_LAYER_ANGLE
+    // GL_PIXEL_LOCAL_TEXTURE_NAME_ANGLE, GL_PIXEL_LOCAL_TEXTURE_LEVEL_ANGLE,
+    // GL_PIXEL_LOCAL_TEXTURE_LAYER_ANGLE, GL_PIXEL_LOCAL_USAGE_ANGLE
     GLint getIntegeri(GLenum target) const;
 
     // If this plane is texture backed, stores the bound texture image's {width, height, 0} to
