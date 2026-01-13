@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f44fa0a_8f69dbe1",
+        "filename": "src/libANGLE/renderer/BlobCacheImpl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-13T19:06:56Z",
+      "side": 1,
+      "message": "In the eglInitialize/eglTerminate sequence, the `DisplayVk` will be constructed/destructed multiple times. So the `BlobCacheIncremetnal` object wouldn\u0027t persist in that case.\n\nhttps://cs.android.com/android/platform/superproject/+/android-latest-release:external/angle/src/libANGLE/Display.cpp;l\u003d1036?q\u003ddisplay.cpp",
+      "parentUuid": "5d397e76_b7a116a0",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f19abaf_c87eb8f7",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 3
