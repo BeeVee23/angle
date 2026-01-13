@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52858a99_964b8d33",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-13T01:37:47Z",
+      "side": 1,
+      "message": "Do you mean to use `unused` here?",
+      "revId": "d5a5522b9b4b55cf674782b2ed67ac5bbcb6b72d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
