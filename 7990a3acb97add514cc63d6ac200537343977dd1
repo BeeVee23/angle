@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da429568_285b4a79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:55:33Z",
+      "side": 1,
+      "message": "It\u0027s a great day when one line fixes everything 😊",
+      "revId": "7990a3acb97add514cc63d6ac200537343977dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b583cbcb_f3a612c4",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 21899,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:55:33Z",
+      "side": 1,
+      "message": "Comment is wrong now (and unnecessary IMO)\n\n```suggestion\n    glDrawBuffers(3, drawBuffers);\n```",
+      "revId": "7990a3acb97add514cc63d6ac200537343977dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -88,6 +88,24 @@
       "parentUuid": "9a0a717a_56bd8c84",
       "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3294d71_1bcdab2a",
+        "filename": "src/compiler/translator/tree_ops/RemoveUnusedFramebufferFetch.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-13T03:55:33Z",
+      "side": 1,
+      "message": "`RemoveInactiveInterfaceVariables()` is only called if the `removeInactiveVariables` compile option is set, which is true only for SPIR-V and MSL generators. For MSL, there\u0027s already a flag that says fragment output variables should be kept (`mRemoveFragmentOutputs`), so your change is only affecting SPIR-V effectively.",
+      "parentUuid": "409f16e3_215f52da",
+      "revId": "9c4e63f67bc2aaaa62fe1b70de5ac8446ed1a6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
