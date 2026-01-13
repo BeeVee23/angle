@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492ad97b_621323a2",
+        "filename": "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-13T17:09:28Z",
+      "side": 1,
+      "message": "Some sorting options in the future:\n- Keep NATIVE and VULKAN entries in the same block (now they are mixed)\n- Sorting by trace name",
+      "range": {
+        "startLine": 156,
+        "startChar": 25,
+        "endLine": 156,
+        "endChar": 48
+      },
+      "revId": "1005ea79592ba6f764f69b19518b72cb34c41957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
