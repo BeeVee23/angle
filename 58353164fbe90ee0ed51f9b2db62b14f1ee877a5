@@ -87,6 +87,24 @@
       "parentUuid": "5c246d34_8a201973",
       "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db44c2e_1fc39be5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 9167,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T18:36:46Z",
+      "side": 1,
+      "message": "Ack. It was still nice to have a named function for it though, so the conditions everywhere become `if (optim_conditions \u0026\u0026 rp_break_is_allowed())` instead of `if (optim_conditions \u0026\u0026 something_with_an_unclear_relationship)`",
+      "parentUuid": "45160b68_5dfe6700",
+      "revId": "58353164fbe90ee0ed51f9b2db62b14f1ee877a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
