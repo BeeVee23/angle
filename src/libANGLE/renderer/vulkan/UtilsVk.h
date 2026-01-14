@@ -299,6 +299,7 @@ class UtilsVk : angle::NonCopyable
                                           vk::ImageHelper *srcImage,
                                           const vk::ImageView *srcDepthView,
                                           const vk::ImageView *srcStencilView,
+                                          const vk::RenderPassSource renderPassSource,
                                           const BlitResolveParameters &params);
 
     angle::Result stencilBlitResolveNoShaderExport(ContextVk *contextVk,
@@ -307,6 +308,7 @@ class UtilsVk : angle::NonCopyable
                                                    uint32_t dstLayerIndex,
                                                    vk::ImageHelper *srcImage,
                                                    const vk::ImageView *srcStencilView,
+                                                   const vk::RenderPassSource renderPassSource,
                                                    const BlitResolveParameters &params);
 
     angle::Result clearImage(ContextVk *contextVk,
@@ -684,7 +686,7 @@ class UtilsVk : angle::NonCopyable
                                   const gl::Rectangle &renderArea,
                                   const VkImageAspectFlags aspectFlags,
                                   const VkClearValue *clearValue,
-                                  vk::RenderPassSource renderPassSource,
+                                  const vk::RenderPassSource renderPassSource,
                                   vk::RenderPassCommandBuffer **commandBufferOut);
 
     // Set up descriptor set and call dispatch.

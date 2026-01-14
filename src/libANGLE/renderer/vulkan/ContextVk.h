@@ -634,6 +634,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                      const vk::PackedAttachmentCount colorAttachmentCount,
                                      const vk::PackedAttachmentIndex depthStencilAttachmentIndex,
                                      const vk::PackedClearValuesArray &clearValues,
+                                     const vk::RenderPassSource renderPassSource,
                                      vk::RenderPassCommandBuffer **commandBufferOut);
 
     void disableRenderPassReactivation() { mAllowRenderPassToReactivate = false; }

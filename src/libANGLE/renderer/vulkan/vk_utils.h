@@ -1701,6 +1701,7 @@ enum class RenderPassClosureReason
 
     // VK_QCOM_tile_memory_heap
     TileMemorySimulatedClear,
+    FallbackFromTileMemory,
 
     // UtilsVk
     GenerateMipmapWithDraw,
