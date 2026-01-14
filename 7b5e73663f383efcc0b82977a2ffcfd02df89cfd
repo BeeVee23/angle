@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdaf2a2e_4fe6b73d",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-14T15:38:24Z",
+      "side": 1,
+      "message": "I think this would be more readable as a match statement but my rust readability is new 😊:\n\neg:\n```\nmatch built_in\n{\n    Some(BuiltIn::FragColor)\n        | Some(BuiltIn::FragData)\n        | ... \u003d\u003e true,\n    Some(BuiltIn::PrimitiveID)\n        | Some(BuiltIn::LayerOut) \u003d\u003e self.ir.meta.get_shader_type() \u003d\u003d ShaderType::Geometry,\n    _ \u003d\u003e false,\n}\n```",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 863,
+        "endChar": 18
+      },
+      "revId": "7b5e73663f383efcc0b82977a2ffcfd02df89cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
