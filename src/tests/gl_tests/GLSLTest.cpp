@@ -885,6 +885,114 @@ void main() {
     ASSERT_GL_NO_ERROR();
 }
 
+// Tests that a positive value times infinity produces infinity.
+TEST_P(GLSLTest_ES3, TestInfinityTimesPositive)
+{
+    constexpr char kVS[] = R"(#version 300 es
+precision highp float;
+uniform float u_posval;
+
+out float tempval;
+
+void main() {
+    // Full screen quad vertices
+    float x = -1.0 + float((gl_VertexID & 1) << 2);
+    float y = -1.0 + float((gl_VertexID & 2) << 1);
+
+    gl_Position = vec4(x, y, 0.0, 1.0);
+    tempval = u_posval;
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision highp float;
+uniform float u_infval; // Will be INF
+
+in float tempval;
+out vec4 fragColor;
+
+void main() {
+  float result = tempval;
+  result = result * u_infval;
+  if (isnan(result)) {
+    fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+  } else {
+    result = clamp(result, 0.0, 1.0);  // clamp(inf) -> 1.0
+    fragColor = vec4(0.0, result, 0.0, 1.0);
+  }
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    GLint infValLoc = glGetUniformLocation(program, "u_infval");
+    EXPECT_NE(infValLoc, -1);
+    glUniform1f(infValLoc, std::numeric_limits<float>::infinity());
+
+    GLint posValLoc = glGetUniformLocation(program, "u_posval");
+    EXPECT_NE(posValLoc, -1);
+    glUniform1f(posValLoc, 1.0);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
+}
+
+// Tests that a uniform set to 0 added to a positive value times infinity produces infinity.
+TEST_P(GLSLTest_ES3, TestInfinityTimesPositivePlusZeroUniform)
+{
+    constexpr char kVS[] = R"(#version 300 es
+precision highp float;
+uniform float u_posval;
+
+out float tempval;
+
+void main() {
+    // Full screen quad vertices
+    float x = -1.0 + float((gl_VertexID & 1) << 2);
+    float y = -1.0 + float((gl_VertexID & 2) << 1);
+
+    gl_Position = vec4(x, y, 0.0, 1.0);
+    tempval = u_posval;
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision highp float;
+uniform float u_infval; // Will be INF
+uniform float u_zeroval; // Will be 0
+
+in float tempval;
+out vec4 fragColor;
+
+void main() {
+  float result = tempval + u_zeroval;
+  result = result * u_infval;  // result may become NaN
+  if (isnan(result)) {
+    fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+  } else {
+    result = clamp(result, 0.0, 1.0);  // clamp(inf) -> 1.0
+    fragColor = vec4(0.0, result, 0.0, 1.0);
+  }
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    GLint infValLoc = glGetUniformLocation(program, "u_infval");
+    EXPECT_NE(infValLoc, -1);
+    glUniform1f(infValLoc, std::numeric_limits<float>::infinity());
+
+    GLint zeroValLoc = glGetUniformLocation(program, "u_zeroval");
+    EXPECT_NE(zeroValLoc, -1);
+    glUniform1f(zeroValLoc, 0.0);
+
+    GLint posValLoc = glGetUniformLocation(program, "u_posval");
+    EXPECT_NE(posValLoc, -1);
+    glUniform1f(posValLoc, 1.0);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
+    // Output may be red or green depending on the GPU.
+}
+
 TEST_P(GLSLTest_ES3, CompareEqualityOfArrayOfMatrices)
 {
     constexpr char kFS[] = R"(#version 300 es
