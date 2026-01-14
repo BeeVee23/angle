@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee34ae9_a3889efd",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T03:26:39Z",
+      "side": 1,
+      "message": "Ended up just reverting it; I didn\u0027t use the function in the end, and it was a minor unnecessary micro-optimization.",
+      "parentUuid": "d999face_bad9ed26",
+      "range": {
+        "startLine": 1523,
+        "startChar": 54,
+        "endLine": 1523,
+        "endChar": 67
+      },
+      "revId": "f716548c02e3fdedb7a488e538e33c020d469249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddfb6687_88560f39",
