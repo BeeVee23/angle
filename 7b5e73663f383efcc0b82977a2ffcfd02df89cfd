@@ -22,6 +22,30 @@
       },
       "revId": "7b5e73663f383efcc0b82977a2ffcfd02df89cfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a70c90_ab0cec02",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T18:38:18Z",
+      "side": 1,
+      "message": "Yes indeed, good suggestion! Done.",
+      "parentUuid": "cdaf2a2e_4fe6b73d",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 863,
+        "endChar": 18
+      },
+      "revId": "7b5e73663f383efcc0b82977a2ffcfd02df89cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
