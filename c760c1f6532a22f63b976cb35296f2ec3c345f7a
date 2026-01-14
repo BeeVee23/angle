@@ -63,6 +63,30 @@
       },
       "revId": "c760c1f6532a22f63b976cb35296f2ec3c345f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd98d4f_314145b0",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-14T15:08:36Z",
+      "side": 1,
+      "message": "Ok! Thanks for checking that. The issue we\u0027re having here is glCopyTexImage2D is trying to copy from a RGBA4 texture to an RGB texture and RGB4 is not a real format.\n\nReading the spec, the resulting texture should be RGB8 (read from the framebuffer to RGBA8 then remove alpha channel for the destination).\n\nThe fronted [simply uses GL_UNSIGNED_BYTE](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Texture.cpp;l\u003d1521-1522;drc\u003d3f32960eb27dc40ffda53a52424eb126acac0cb6) as the type when converting dealing with unsized formats. I think we should try doing the same here. Don\u0027t even pass the framebuffer type `GetCopyTexImageImageFormat`.",
+      "parentUuid": "da296ef3_819701dd",
+      "range": {
+        "startLine": 903,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 5
+      },
+      "revId": "c760c1f6532a22f63b976cb35296f2ec3c345f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
