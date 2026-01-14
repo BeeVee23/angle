@@ -68,6 +68,24 @@
       "parentUuid": "d2dbfbaa_b1b92e11",
       "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d9bdd0_7df60d68",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-14T05:43:40Z",
+      "side": 1,
+      "message": "Acknowledged. I will leave the decision to Shabi on whether we should change the code https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/UtilsVk.cpp;l\u003d290;drc\u003dd1d446b99526ad0cdf6b3759e9cc57080f1c57cc to not rely on supportsShaderFloat16 feature.",
+      "parentUuid": "982034a7_6513e3e2",
+      "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
