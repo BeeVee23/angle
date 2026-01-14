@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d999face_bad9ed26",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1523,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T03:21:19Z",
+      "side": 1,
+      "message": "How about I add an assert that alignment \u003e 0?\n\nOn the flip side, if `checkedValue` is 0xFFFFFFF8 and alignment is 8, there is no overflow where previously there was.",
+      "parentUuid": "e3cae105_d7773aff",
+      "range": {
+        "startLine": 1523,
+        "startChar": 54,
+        "endLine": 1523,
+        "endChar": 67
+      },
+      "revId": "f716548c02e3fdedb7a488e538e33c020d469249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddfb6687_88560f39",
         "filename": "src/compiler/translator/ParseContext.cpp",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2026-01-13T20:24:05Z",
       "side": 1,
       "message": "These are validated to be reasonable sizes elsewhere?",
+      "range": {
+        "startLine": 424,
+        "startChar": 19,
+        "endLine": 424,
+        "endChar": 52
+      },
+      "revId": "f716548c02e3fdedb7a488e538e33c020d469249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b1e213_978d10d0",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T03:21:19Z",
+      "side": 1,
+      "message": "Yes. The lexer will not match a token like `mat123456x7891011` as a matrix, so it\u0027s impossible to create a bad one. There\u0027s an ASSERT for it too:\n\n```\nTType::TType(const TPublicType \u0026p)\n    : ...\n{\n    ASSERT(primarySize \u003c\u003d 4);\n    ASSERT(secondarySize \u003c\u003d 4);\n```",
+      "parentUuid": "ddfb6687_88560f39",
       "range": {
         "startLine": 424,
         "startChar": 19,
