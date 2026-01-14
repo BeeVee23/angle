@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf41e6c_f843e6ed",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-14T19:29:05Z",
+      "side": 1,
+      "message": "nit: can we update the comment here?\n\n// If the copy size exceeds the specified threshold, submit the outside command buffer. However, if tile memory is used, do not submit as it may trigger image data copy due to tile memory fallback.",
+      "revId": "67b4bcafb850e7d1bcd17a36a5fe1f2fd91affcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
