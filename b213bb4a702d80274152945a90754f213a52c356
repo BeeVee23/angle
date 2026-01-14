@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "789be666_f92e909b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-14T15:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4634d99d_2331a51f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 68
+      },
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "abee0797_d0983db0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abcbb79_da617487",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-14T15:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84f7ca6_ec1122b9",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3449f58a_c018698f",
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad7d95b_3eeb3b62",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-14T15:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3449f58a_c018698f",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e47423_c89b5abf",
@@ -105,6 +165,24 @@
       "writtenOn": "2026-01-12T19:12:38Z",
       "side": 1,
       "message": "Could use a better name, the existence of step threshold is an implementation detail. Maybe something like `always_sync_pipeline_cache_on_change` or something?",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2480a716_6d478934",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-14T15:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e47423_c89b5abf",
       "revId": "b213bb4a702d80274152945a90754f213a52c356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -193,6 +271,24 @@
       "writtenOn": "2026-01-12T18:59:49Z",
       "side": 1,
       "message": "revert",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db0b692_c5a658d6",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5957,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-14T15:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f19abaf_c87eb8f7",
       "revId": "b213bb4a702d80274152945a90754f213a52c356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
