@@ -16,6 +16,24 @@
       "message": "The comment says \"vertex / fragment shaders are ignored\", but the if condition below are ignoring the non-vertex / non-fragment shaders.",
       "revId": "c8895e15db29a686fda4694dcaccff955144b7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65cce30_6d097439",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T14:23:39Z",
+      "side": 1,
+      "message": "Oops, meant to say \"other _than_ vertex/fragment\". Fixed",
+      "parentUuid": "08b6c6a3_e0798a10",
+      "revId": "c8895e15db29a686fda4694dcaccff955144b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
