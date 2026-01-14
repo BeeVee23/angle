@@ -70,6 +70,24 @@
       "parentUuid": "5f7286b5_043c1589",
       "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6c041d_d81871fa",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-01-14T04:11:33Z",
+      "side": 1,
+      "message": "Sorry, I wrote a draft for this a couple of days ago and forgot to send it. Geoff already pointed out what I was going to. FYI the relevant part of the WebGL 1.0 spec is https://registry.khronos.org/webgl/specs/latest/1.0/#6.38 .",
+      "parentUuid": "ea11bc1e_4ff54518",
+      "revId": "f6258cf6e7534102bb0541817640bbcc44815a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
