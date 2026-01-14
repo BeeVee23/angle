@@ -885,6 +885,61 @@ void main() {
     ASSERT_GL_NO_ERROR();
 }
 
+// Tests that infinity in one element does not affect other elements.
+TEST_P(GLSLTest_ES3, TestInfinityInOneElement)
+{
+    constexpr char kVS[] = R"(#version 300 es
+precision highp float;
+uniform vec4 u_othervec;
+
+out vec4 intervec;
+
+void main() {
+    // Full screen quad vertices
+    float x = -1.0 + float((gl_VertexID & 1) << 2);
+    float y = -1.0 + float((gl_VertexID & 2) << 1);
+
+    gl_Position = vec4(x, y, 0.0, 1.0);
+    intervec = u_othervec;
+})";
+
+    constexpr char kFS[] = R"(#version 300 es
+precision highp float;
+uniform vec4 u_vec_y_inf; // Will be x=0.0, y=INF, z=0.0, w=0.0
+
+in vec4 intervec;
+out vec4 fragColor;
+
+void main() {
+  float result = intervec.z + u_vec_y_inf.x; // 0.0 added; WITH DIFF ACROSS GPUs
+  //  float result = intervec.z;             // No 0.0 added; WITHOUT DIFF ACROSS GPUS
+  result = result * u_vec_y_inf.y;  // result may become NaN
+  if (isnan(result)) {
+    fragColor = vec4(1.0, 0.0, 0.0, 1.0);
+  } else {
+    result = clamp(result, 0.0, 1.0);
+    fragColor = vec4(0.0, result, 0.0, 1.0);
+  }
+})";
+
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    GLint vecInfLoc = glGetUniformLocation(program, "u_vec_y_inf");
+    EXPECT_NE(vecInfLoc, -1);
+    GLfloat vecInfData[4] = {0.0f, std::numeric_limits<float>::infinity(), 0.0f, 0.0f};
+    glUniform4fv(vecInfLoc, 1, vecInfData);
+
+    GLint otherVec = glGetUniformLocation(program, "u_othervec");
+    EXPECT_NE(otherVec, -1);
+    GLfloat otherData[4] = {1.0, 1.0, 1.0, 1.0};
+    glUniform4fv(otherVec, 1, otherData);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
+    // Output may be red or green depending on the GPU.
+}
+
 TEST_P(GLSLTest_ES3, CompareEqualityOfArrayOfMatrices)
 {
     constexpr char kFS[] = R"(#version 300 es
