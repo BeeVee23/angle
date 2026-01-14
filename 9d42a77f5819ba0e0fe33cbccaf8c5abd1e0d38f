@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6621e8_3edef6e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-14T18:29:50Z",
+      "side": 1,
+      "message": "Does this change include the \"skip submission if it comes from FallbackFromTileMemory\"?",
+      "revId": "9d42a77f5819ba0e0fe33cbccaf8c5abd1e0d38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
