@@ -2481,7 +2481,7 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
                                        const gl::Rectangle &renderArea,
                                        const VkImageAspectFlags aspectFlags,
                                        const VkClearValue *clearValue,
-                                       vk::RenderPassSource renderPassSource,
+                                       const vk::RenderPassSource renderPassSource,
                                        vk::RenderPassCommandBuffer **commandBufferOut)
 {
     ASSERT(aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT ||
@@ -2550,14 +2550,15 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
         ANGLE_TRY(contextVk->beginNewRenderPass(
             std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
             vk::PackedAttachmentCount(1), vk::kAttachmentIndexInvalid, clearValues,
-            commandBufferOut));
+            renderPassSource, commandBufferOut));
     }
     else
     {
         clearValues.storeDepthStencil(vk::kAttachmentIndexZero, attachmentClearValue);
         ANGLE_TRY(contextVk->beginNewRenderPass(
             std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
-            vk::PackedAttachmentCount(0), vk::kAttachmentIndexZero, clearValues, commandBufferOut));
+            vk::PackedAttachmentCount(0), vk::kAttachmentIndexZero, clearValues, renderPassSource,
+            commandBufferOut));
     }
 
     contextVk->addGarbage(&framebuffer);
@@ -3127,6 +3128,7 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
                                                vk::ImageHelper *srcImage,
                                                const vk::ImageView *srcDepthView,
                                                const vk::ImageView *srcStencilView,
+                                               vk::RenderPassSource renderPassSource,
                                                const BlitResolveParameters &params)
 {
     // Possible ways to resolve depth/stencil are:
@@ -3200,8 +3202,8 @@ angle::Result UtilsVk::depthStencilBlitResolve(ContextVk *contextVk,
     vk::RenderPassCommandBuffer *commandBuffer;
 
     ANGLE_TRY(startRenderPass(contextVk, &dstImageView, renderPassDesc, params.renderArea,
-                              dstImage->getAspectFlags(), nullptr,
-                              vk::RenderPassSource::InternalUtils, &commandBuffer));
+                              dstImage->getAspectFlags(), nullptr, renderPassSource,
+                              &commandBuffer));
 
     contextVk->onDepthStencilDraw(dstImageLevel, dstImageLayer, 1, dstImage, nullptr, {});
     // Pick layout consistent with GetImageReadAccess() to avoid unnecessary layout change.
@@ -3276,6 +3278,7 @@ angle::Result UtilsVk::stencilBlitResolveNoShaderExport(ContextVk *contextVk,
                                                         uint32_t dstLayerIndex,
                                                         vk::ImageHelper *srcImage,
                                                         const vk::ImageView *srcStencilView,
+                                                        const vk::RenderPassSource renderPassSource,
                                                         const BlitResolveParameters &params)
 {
     ASSERT((dstImage->getAspectFlags() & VK_IMAGE_ASPECT_STENCIL_BIT) != 0);
@@ -3529,7 +3532,7 @@ angle::Result UtilsVk::copyImageFromTileMemory(ContextVk *contextVk,
             contextVk, dstImage, dstDepthStencilImageView.get(), gl::LevelIndex(0), 0, srcImage,
             blitDepthBuffer ? &srcDepthView.get() : nullptr,
             (blitStencilBuffer && hasShaderStencilExport) ? &srcStencilView.get() : nullptr,
-            params));
+            vk::RenderPassSource::FallbackFromTileMemory, params));
 
         vk::ImageView dstDepthViewObject = dstDepthStencilImageView.release();
         contextVk->addGarbage(&dstDepthViewObject);
@@ -3538,8 +3541,9 @@ angle::Result UtilsVk::copyImageFromTileMemory(ContextVk *contextVk,
     // If shader stencil export is not present, blit stencil through a different path.
     if (blitStencilBuffer && !hasShaderStencilExport)
     {
-        ANGLE_TRY(stencilBlitResolveNoShaderExport(contextVk, dstImage, gl::LevelIndex(0), 0,
-                                                   srcImage, &srcStencilView.get(), params));
+        ANGLE_TRY(stencilBlitResolveNoShaderExport(
+            contextVk, dstImage, gl::LevelIndex(0), 0, srcImage, &srcStencilView.get(),
+            vk::RenderPassSource::FallbackFromTileMemory, params));
     }
 
     vk::ImageView srcDepthViewObject = srcDepthView.release();

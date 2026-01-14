@@ -1608,6 +1608,7 @@ enum class RenderPassSource
     DefaultFramebuffer,
     FramebufferObject,
     InternalUtils,
+    FallbackFromTileMemory,
 };
 
 class RenderPassFramebuffer : angle::NonCopyable

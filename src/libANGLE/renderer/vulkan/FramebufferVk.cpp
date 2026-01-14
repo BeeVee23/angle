@@ -1746,7 +1746,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                     ANGLE_TRY(utilsVk.depthStencilBlitResolve(
                         contextVk, dstImage, *dstDepthStencilView, dstLevelIndex, dstLayerIndex,
                         srcImage, srcDepthView, hasShaderStencilExport ? srcStencilView : nullptr,
-                        params));
+                        vk::RenderPassSource::InternalUtils, params));
                 }
 
                 // If shader stencil export is not present, blit stencil through a different path.
@@ -1758,7 +1758,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
                         "due to lack of shader stencil export support");
                     ANGLE_TRY(utilsVk.stencilBlitResolveNoShaderExport(
                         contextVk, dstImage, dstLevelIndex, dstLayerIndex, srcImage, srcStencilView,
-                        params));
+                        vk::RenderPassSource::InternalUtils, params));
                 }
             }
         }
@@ -3898,9 +3898,13 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
     // framebuffer.
     ASSERT(!hasDeferredClears || renderArea == getRotatedCompleteRenderArea(contextVk));
 
+    const vk::RenderPassSource renderPassSource = mBackbuffer == nullptr
+                                                      ? vk::RenderPassSource::FramebufferObject
+                                                      : vk::RenderPassSource::DefaultFramebuffer;
+
     ANGLE_TRY(contextVk->beginNewRenderPass(
         std::move(framebuffer), renderArea, mRenderPassDesc, renderPassAttachmentOps, colorIndexVk,
-        depthStencilAttachmentIndex, packedClearValues, commandBufferOut));
+        depthStencilAttachmentIndex, packedClearValues, renderPassSource, commandBufferOut));
     mLastRenderPassQueueSerial = contextVk->getStartedRenderPassCommands().getQueueSerial();
 
     // Add the images to the renderpass tracking list (through onColorDraw).
