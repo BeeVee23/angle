@@ -104,6 +104,24 @@
       "parentUuid": "b5d9bdd0_7df60d68",
       "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef971f7_95c33fef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-14T17:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f36ca032_e0daf114",
+      "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
