@@ -86,6 +86,24 @@
       "parentUuid": "982034a7_6513e3e2",
       "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36ca032_e0daf114",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T14:34:59Z",
+      "side": 1,
+      "message": "On many hardware, including likely Samsung\u0027s, the shader has more ALU throughput with 16-bit values. So disabling this will theoretically slow down mipgen. Thanks Yuxin for pointing that out, in my opinion:\n\n1. If this feature measurably hurts on Samsung, I\u0027d rather we disable the feature only for Samsung.\n2. Please ask the driver team to make this cost go away. Features costing something purely by getting enabled is a developer trap that should be avoided as much as possible in Vulkan.",
+      "parentUuid": "b5d9bdd0_7df60d68",
+      "revId": "545c0dfbfab1ff0e0d3b2950e96b343648ae0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
