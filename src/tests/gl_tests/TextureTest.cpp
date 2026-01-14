@@ -7432,6 +7432,356 @@ TEST_P(Texture2DTestES3, DrawWithLevelsOutsideRangeWithInconsistentDimensions)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::cyan);
 }
 
+// Tests sampler2D precision (mediump) on a texture containing a highp value + mix.
+TEST_P(Texture2DTestES3, SampledTextureMediumpRelaxedPrecisionTest)
+{
+    const char *kVS = R"(#version 300 es
+layout(location = 0) in vec2 a_position;
+uniform sampler2D u_texture;
+uniform float u_offset;
+out float v_sampledValue;
+
+void main() {
+    float coordX = u_offset;
+    float texSample = mix(0.0, -1.0, texelFetch(u_texture, ivec2(u_offset, 0), 0).x);
+    v_sampledValue = 5000.0 * (-texSample - 0.5);
+
+    gl_Position = vec4(a_position, 0.0, 1.0);
+})";
+    const char *kFS = R"(#version 300 es
+precision highp float;
+in float v_sampledValue;
+out vec4 fragColor;
+
+void main() {
+     fragColor = vec4(v_sampledValue, 0.0, 0.0, 1.0);
+})";
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+    GLint texLoc    = glGetUniformLocation(program, "u_texture");
+    GLint offsetLoc = glGetUniformLocation(program, "u_offset");
+    ASSERT_NE(program, 0u);
+    glUniform1i(texLoc, 0);
+
+    constexpr size_t kSampledTextureWidth = 2048;
+    std::vector<float> textureData(kSampledTextureWidth, 0);
+
+    // The float value should be something that only remains the same with highp.
+    constexpr float kFloatValue = 0.5002f;
+
+    // The sampled X is somewhere on the 1D texture which will be set. The rest of the texture is 0.
+    constexpr float kSampledX = 1543.0;
+    glUniform1f(offsetLoc, kSampledX);
+    textureData[static_cast<size_t>(kSampledX)] = kFloatValue;
+
+    GLTexture tex;
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, kSampledTextureWidth, 1, 0, GL_RED, GL_FLOAT,
+                 textureData.data());
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+    // Vertex data is for a quad.
+    GLVertexArray vao;
+    glBindVertexArray(vao);
+
+    constexpr float kVertices[] = {
+        -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f,
+    };
+
+    GLBuffer vbo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(kVertices), kVertices, GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), (void *)0);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    // Same value for highp sampler2D for all, Vulkan (with relaxed prec) vs OpenGLES
+    EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::red);
+    // Some platforms with relaxed precision show GLColor::black for non-highp sampler2D on Vulkan
+    // vs OpenGLES.
+}
+
+// Tests sampler2D precision (highp) on a texture containing a highp value + mix.
+TEST_P(Texture2DTestES3, SampledTextureHighpRelaxedPrecisionTest)
+{
+    const char *kVS = R"(#version 300 es
+layout(location = 0) in vec2 a_position;
+uniform highp sampler2D u_texture;
+uniform float u_offset;
+out float v_sampledValue;
+
+void main() {
+    float coordX = u_offset;
+    float texSample = mix(0.0, -1.0, texelFetch(u_texture, ivec2(u_offset, 0), 0).x);
+    v_sampledValue = 5000.0 * (-texSample - 0.5);
+
+    gl_Position = vec4(a_position, 0.0, 1.0);
+})";
+    const char *kFS = R"(#version 300 es
+precision highp float;
+in float v_sampledValue;
+out vec4 fragColor;
+
+void main() {
+     fragColor = vec4(v_sampledValue, 0.0, 0.0, 1.0);
+})";
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+    GLint texLoc    = glGetUniformLocation(program, "u_texture");
+    GLint offsetLoc = glGetUniformLocation(program, "u_offset");
+    ASSERT_NE(program, 0u);
+    glUniform1i(texLoc, 0);
+
+    constexpr size_t kSampledTextureWidth = 2048;
+    std::vector<float> textureData(kSampledTextureWidth, 0);
+
+    // The float value should be something that only remains the same with highp.
+    constexpr float kFloatValue = 0.5002f;
+
+    // The sampled X is somewhere on the 1D texture which will be set. The rest of the texture is 0.
+    constexpr float kSampledX = 1543.0;
+    glUniform1f(offsetLoc, kSampledX);
+    textureData[static_cast<size_t>(kSampledX)] = kFloatValue;
+
+    GLTexture tex;
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, tex);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_R32F, kSampledTextureWidth, 1, 0, GL_RED, GL_FLOAT,
+                 textureData.data());
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+    // Vertex data is for a quad.
+    GLVertexArray vao;
+    glBindVertexArray(vao);
+
+    constexpr float kVertices[] = {
+        -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, -1.0f, 1.0f, 1.0f,
+    };
+
+    GLBuffer vbo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(kVertices), kVertices, GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 2 * sizeof(float), (void *)0);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::red);
+}
+
+// Tests gradient lighting using large values and with mediump FS.
+TEST_P(Texture2DTestES3, GradientLightingMediumpRelaxedPrecisionTest)
+{
+    const char *kVS = R"(
+    attribute vec4 aPosition;
+    attribute vec3 aNormal;
+    uniform mat4 uModelViewProjectionMatrix;
+    uniform mat4 uModelMatrix;
+
+    varying vec3 vWorldPosition;
+    varying vec3 vWorldNormal;
+
+    void main() {
+        vWorldPosition = (uModelMatrix * aPosition).xyz;
+        vWorldNormal = normalize((uModelMatrix * vec4(aNormal, 0.0)).xyz);
+        gl_Position = uModelViewProjectionMatrix * aPosition;
+    }
+)";
+
+    const char *kFS = R"(
+    precision mediump float;
+
+    varying vec3 vWorldPosition;
+    varying vec3 vWorldNormal;
+
+    uniform vec3 uLightPosition;
+    uniform vec3 uViewPosition;
+
+    void main() {
+        vec3 normal = normalize(vWorldNormal);
+        vec3 lightDir = normalize(uLightPosition - vWorldPosition);
+        vec3 viewDir = normalize(uViewPosition - vWorldPosition);
+        vec3 halfwayDir = normalize(lightDir + viewDir);
+
+        float spec = pow(max(dot(normal, halfwayDir), 0.0), 16.0);
+
+        gl_FragColor = vec4(spec, spec, spec, 1.0);
+    }
+)";
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    float vertices[] = {
+        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f,  1.0f, -0.5f, -0.5f, 0.0f,
+        0.0f,  0.0f, 1.0f, 0.5f, -0.5f, 0.0f, 0.0f,  0.0f,  1.0f,
+
+        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f,  1.0f, 0.5f,  -0.5f, 0.0f,
+        0.0f,  0.0f, 1.0f, 0.5f, 0.5f,  0.0f, 0.0f,  0.0f,  1.0f,
+    };
+    GLVertexArray vao;
+    glBindVertexArray(vao);
+
+    GLBuffer vbo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
+
+    GLint modelLoc    = glGetUniformLocation(program, "uModelMatrix");
+    GLint mvpLoc      = glGetUniformLocation(program, "uModelViewProjectionMatrix");
+    GLint lightPosLoc = glGetUniformLocation(program, "uLightPosition");
+    GLint viewPosLoc  = glGetUniformLocation(program, "uViewPosition");
+
+    glClearColor(0.0, 0.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glUseProgram(program);
+    glBindVertexArray(vao);
+
+    float identityMat[16] = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                             0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+
+    // Stress test with large values
+    float lightPos[3] = {10000.0f, 10000.0f, 10000.0f};
+    float viewPos[3]  = {0.0f, 0.0f, 5.0f};
+
+    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, identityMat);
+    glUniformMatrix4fv(mvpLoc, 1, GL_FALSE, identityMat);
+    glUniform3fv(lightPosLoc, 1, lightPos);
+    glUniform3fv(viewPosLoc, 1, viewPos);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    // Observed drivers draw a gradient (different patterns seen). Some OpenGLES drivers draw this
+    // as completely black, however.
+    std::vector<GLColor> outputColors(getWindowWidth() * getWindowHeight());
+    glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
+                 outputColors.data());
+    bool allPixelsBlack = true;
+    for (GLColor &color : outputColors)
+    {
+        if (color != GLColor::black)
+        {
+            allPixelsBlack = false;
+            break;
+        }
+    }
+    EXPECT_EQ(allPixelsBlack, false);
+}
+
+// Tests gradient lighting using large values and with highp FS.
+TEST_P(Texture2DTestES3, GradientLightingHighpRelaxedPrecisionTest)
+{
+    const char *kVS = R"(
+    attribute vec4 aPosition;
+    attribute vec3 aNormal;
+    uniform mat4 uModelViewProjectionMatrix;
+    uniform mat4 uModelMatrix;
+
+    varying vec3 vWorldPosition;
+    varying vec3 vWorldNormal;
+
+    void main() {
+        vWorldPosition = (uModelMatrix * aPosition).xyz;
+        vWorldNormal = normalize((uModelMatrix * vec4(aNormal, 0.0)).xyz);
+        gl_Position = uModelViewProjectionMatrix * aPosition;
+    }
+)";
+
+    const char *kFS = R"(
+    precision highp float;
+
+    varying vec3 vWorldPosition;
+    varying vec3 vWorldNormal;
+
+    uniform vec3 uLightPosition;
+    uniform vec3 uViewPosition;
+
+    void main() {
+        vec3 normal = normalize(vWorldNormal);
+        vec3 lightDir = normalize(uLightPosition - vWorldPosition);
+        vec3 viewDir = normalize(uViewPosition - vWorldPosition);
+        vec3 halfwayDir = normalize(lightDir + viewDir);
+
+        float spec = pow(max(dot(normal, halfwayDir), 0.0), 16.0);
+
+        gl_FragColor = vec4(spec, spec, spec, 1.0);
+    }
+)";
+    ANGLE_GL_PROGRAM(program, kVS, kFS);
+    glUseProgram(program);
+
+    float vertices[] = {
+        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f,  1.0f, -0.5f, -0.5f, 0.0f,
+        0.0f,  0.0f, 1.0f, 0.5f, -0.5f, 0.0f, 0.0f,  0.0f,  1.0f,
+
+        -0.5f, 0.5f, 0.0f, 0.0f, 0.0f,  1.0f, 0.5f,  -0.5f, 0.0f,
+        0.0f,  0.0f, 1.0f, 0.5f, 0.5f,  0.0f, 0.0f,  0.0f,  1.0f,
+    };
+    GLVertexArray vao;
+    glBindVertexArray(vao);
+
+    GLBuffer vbo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)0);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void *)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
+
+    GLint modelLoc    = glGetUniformLocation(program, "uModelMatrix");
+    GLint mvpLoc      = glGetUniformLocation(program, "uModelViewProjectionMatrix");
+    GLint lightPosLoc = glGetUniformLocation(program, "uLightPosition");
+    GLint viewPosLoc  = glGetUniformLocation(program, "uViewPosition");
+
+    glClearColor(0.0, 0.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glUseProgram(program);
+    glBindVertexArray(vao);
+
+    float identityMat[16] = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+                             0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+
+    // Stress test with large values
+    float lightPos[3] = {10000.0f, 10000.0f, 10000.0f};
+    float viewPos[3]  = {0.0f, 0.0f, 5.0f};
+
+    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, identityMat);
+    glUniformMatrix4fv(mvpLoc, 1, GL_FALSE, identityMat);
+    glUniform3fv(lightPosLoc, 1, lightPos);
+    glUniform3fv(viewPosLoc, 1, viewPos);
+
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    // Observed drivers draw a gradient (different patterns seen).
+    std::vector<GLColor> outputColors(getWindowWidth() * getWindowHeight());
+    glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
+                 outputColors.data());
+    bool allPixelsBlack = true;
+    for (GLColor &color : outputColors)
+    {
+        if (color != GLColor::black)
+        {
+            allPixelsBlack = false;
+            break;
+        }
+    }
+    EXPECT_EQ(allPixelsBlack, false);
+}
+
 // Test glCopyImageSubDataEXT with GL_TEXTURE_2D_MULTISAMPLE,
 // RGBA8->RGBA8 copy
 // RGB8->RGB8 copy
@@ -18751,9 +19101,8 @@ ANGLE_INSTANTIATE_TEST_ES2(SamplerArrayAsFunctionParameterTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(Texture2DTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(Texture2DTestES3,
-                               ES3_VULKAN().enable(Feature::AllocateNonZeroMemory),
-                               ES3_VULKAN().enable(Feature::ForceFallbackFormat),
-                               ES3_VULKAN_SWIFTSHADER().enable(Feature::PreferBGR565ToRGB565));
+                               ES3_VULKAN().enable(Feature::EnablePrecisionQualifiers),
+                               ES3_VULKAN().disable(Feature::EnablePrecisionQualifiers));
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(Texture2DMemoryTestES3);
 ANGLE_INSTANTIATE_TEST_ES3(Texture2DMemoryTestES3);
