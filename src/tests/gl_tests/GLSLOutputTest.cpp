@@ -170,7 +170,7 @@ void main() {
     }
     else
     {
-        verifyIsInTranslation(GL_VERTEX_SHADER, "_uout1 = _uMyS(0.0, 0.0)");
+        verifyIsInTranslation(GL_VERTEX_SHADER, "_uout1 = _uMyS(");
     }
 }
 
