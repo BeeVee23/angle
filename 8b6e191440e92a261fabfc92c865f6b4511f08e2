@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46cc8c2_f118579c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T14:20:16Z",
+      "side": 1,
+      "message": "It\u0027s a new concept introduced in https://chromium-review.googlesource.com/c/angle/angle/+/7454239, it makes the context/compiler do extra webgl checks without being a webgl context.",
+      "parentUuid": "0cdbd004_d39187d4",
+      "revId": "8b6e191440e92a261fabfc92c865f6b4511f08e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb0c5366_a80adea2",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-14T06:03:26Z",
       "side": 1,
       "message": "When you say \"loops\", do you mean instead of:\n\n```\nfor (int i \u003d 0; i \u003c 524289; ++i) {\n  arr[i] \u003d 0;\n}\n```\n\nIt will do:\n\n```\narr[0] \u003d 0;\narr[1] \u003d 1\n...\narr[524288] \u003d 0;\n```",
+      "revId": "8b6e191440e92a261fabfc92c865f6b4511f08e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "434f4da8_efcfa5fd",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 5387,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-14T14:20:16Z",
+      "side": 1,
+      "message": "Yes. There\u0027s a compile flag on GL/mac that makes it avoid `for` loops: `dontUseLoopsToInitializeVariables`",
+      "parentUuid": "bb0c5366_a80adea2",
       "revId": "8b6e191440e92a261fabfc92c865f6b4511f08e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
