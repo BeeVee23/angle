@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "991ed793_bcac330b",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7506,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-15T23:24:35Z",
+      "side": 1,
+      "message": "I believe so. However, removing the relaxed precision changes the output here from black to red.\nIn addition, for the `mediump` sampler test with relaxed precision, there are two cases that should produce the same output in theory, but they produce different results on some platforms on Vulkan, including P4. (Added in this PS)\n\n* Case 1: Output becomes red.\n```\n    float texSample \u003d texelFetch(u_texture, ivec2(u_offset, 0), 0).x - 0.5;\n    v_sampledValue \u003d 5000.0 * texSample;\n```\n\n* Case 2: Output becomes black.\n```\n    float texSample \u003d texelFetch(u_texture, ivec2(u_offset, 0), 0).x;\n    v_sampledValue \u003d 5000.0 * (texSample - 0.5);\n```\n\nPlease note that the `OpenGLES` output for `mediump` also differs based on the device. (More details in the bug)",
+      "parentUuid": "892b853f_fef35c84",
+      "revId": "dcbe57835b43df15261d20258c2d59eb79deb80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5e78d59_979404c1",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-15T19:30:00Z",
       "side": 1,
       "message": "Looks like the other test configs are accidentally removed.\n\nAlso, I wouldn\u0027t bother with adding the `enable()` config, it\u0027s already enabled practically everywhere except Pixel4, which is using an outdated driver we can\u0027t care less about.",
+      "revId": "dcbe57835b43df15261d20258c2d59eb79deb80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ceb7637_fa4ba202",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 19104,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-15T23:24:35Z",
+      "side": 1,
+      "message": "Restored. I had removed the other settings temporarily for testing purposes, and to show the effect of relaxed precision more clearly.",
+      "parentUuid": "d5e78d59_979404c1",
       "revId": "dcbe57835b43df15261d20258c2d59eb79deb80c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
