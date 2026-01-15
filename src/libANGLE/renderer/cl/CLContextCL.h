@@ -81,6 +81,9 @@ class CLContextCL : public CLContextImpl
 
     angle::Result waitForEvents(const cl::EventPtrs &events) override;
 
+  public:
+    size_t getProgramBinaryAlignment() const override;
+
   private:
     struct Mutable
     {
