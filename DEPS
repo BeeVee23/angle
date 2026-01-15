@@ -10,9 +10,12 @@ gclient_gn_args_file = 'build/config/gclient_args.gni'
 git_dependencies = "SYNC"
 
 gclient_gn_args = [
+  'checkout_angle_cl_deps',
+  'checkout_angle_dawn_deps',
   'checkout_angle_internal',
   'checkout_angle_mesa',
   'checkout_angle_restricted_traces',
+  'checkout_angle_rust_deps',
   'generate_location_tags',
 ]
 
@@ -517,6 +520,15 @@ vars = {
   # === ANGLE Restricted Trace Generated Var End ===
 
   'checkout_angle_perfetto': 'checkout_angle_restricted_traces',
+
+  # Check out OpenCL related deps conditionally. This can be overridden with custom_vars.
+  'checkout_angle_cl_deps': True,
+
+  # Check out dawn related deps conditionally. This can be overridden with custom_vars.
+  'checkout_angle_dawn_deps': True,
+
+  # Check out rust related deps conditionally. This can be overridden with custom_vars.
+  'checkout_angle_rust_deps': True,
 }
 
 deps = {
@@ -781,7 +793,7 @@ deps = {
 
   'third_party/clspv/src': {
     'url': Var('chromium_git') + '/external/github.com/google/clspv@8f35aa835ae973e1c802421ba5a873f5e967278c',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_cl_deps and not build_with_chromium',
   },
 
   'third_party/cpu_features/src': {
@@ -792,7 +804,7 @@ deps = {
 
   'third_party/dawn': {
     'url': Var('dawn_git') + '/dawn.git' + '@' +  Var('dawn_revision'),
-    'condition': 'not build_with_chromium'
+    'condition': 'checkout_angle_dawn_deps and not build_with_chromium'
   },
 
   'third_party/depot_tools': {
@@ -878,7 +890,7 @@ deps = {
 
   'third_party/llvm/src': {
     'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project@67790d3fb06b184b7be9c4d3e36ab01f0ac4198e',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_cl_deps and not build_with_chromium',
   },
 
   'third_party/jdk/current': {
@@ -957,17 +969,17 @@ deps = {
 
   'third_party/OpenCL-CTS/src': {
     'url': Var('chromium_git') + '/external/github.com/KhronosGroup/OpenCL-CTS@9fc0d23b4cfccd84be8927363a77107dc554de30',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_cl_deps and not build_with_chromium',
   },
 
   'third_party/OpenCL-Docs/src': {
     'url': Var('chromium_git') + '/external/github.com/KhronosGroup/OpenCL-Docs@5b4ca15f0e5a5be87b56b99f652f728e05cab587',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_cl_deps and not build_with_chromium',
   },
 
   'third_party/OpenCL-ICD-Loader/src': {
     'url': Var('chromium_git') + '/external/github.com/KhronosGroup/OpenCL-ICD-Loader@ddf6c70230a79cdb8fcccfd3c775b09e6820f42e',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_cl_deps and not build_with_chromium',
   },
 
   'third_party/OpenGL-Registry/src': {
@@ -1042,7 +1054,7 @@ deps = {
 
   'third_party/rust': {
     'url': Var('chromium_git') + '/chromium/src/third_party/rust@a4f6c3eef78d964cd969e2d81582cce28dba2039',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_rust_deps and not build_with_chromium',
   },
 
   'third_party/siso/cipd': {
@@ -1212,7 +1224,7 @@ deps = {
 
   'tools/rust': {
     'url': Var('chromium_git') + '/chromium/src/tools/rust.git@ed066ed6de125b06565b348382d2ecf3676226bf',
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_rust_deps and not build_with_chromium',
   },
 
   'tools/skia_goldctl/linux': {
@@ -5268,7 +5280,7 @@ hooks = [
     'name': 'rust',
     'pattern': '.',
     'action': ['python3', 'tools/rust/update_rust.py'],
-    'condition': 'not build_with_chromium',
+    'condition': 'checkout_angle_rust_deps and not build_with_chromium',
   },
 
   {
