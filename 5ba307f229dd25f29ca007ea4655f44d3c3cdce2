@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131f38a1_e5c830c7",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2593,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-15T14:10:47Z",
+      "side": 1,
+      "message": "Use the expectations file with proper filters instead of this macro for test suppressions.\n\nI suggest removing this part first, noting which bots fail, and adding only them to the expectations file.",
+      "range": {
+        "startLine": 2589,
+        "startChar": 0,
+        "endLine": 2593,
+        "endChar": 32
+      },
+      "revId": "5ba307f229dd25f29ca007ea4655f44d3c3cdce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
