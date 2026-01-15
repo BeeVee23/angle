@@ -9455,10 +9455,6 @@ void Context::onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMess
             else if (index < kImageMaxSubjectIndex)
             {
                 mState.onImageStateChange(this, index - kImage0SubjectIndex);
-                if (message == angle::SubjectMessage::ContentsChanged)
-                {
-                    mState.mDirtyBits.set(state::DirtyBitType::DIRTY_BIT_IMAGE_BINDINGS);
-                }
             }
             else if (index < kUniformBufferMaxSubjectIndex)
             {
