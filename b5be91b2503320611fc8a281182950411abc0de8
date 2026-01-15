@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10271f48_e7189b4b",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-15T14:16:39Z",
+      "side": 1,
+      "message": "I\u0027ll have to look at the spec, not sure. It might be a bug that it\u0027s `currentLocation * count` instead of `however_many_locations_were_used_by_this_block * count`.\n\nI haven\u0027t changed the logic here though, so I\u0027m going to resolve the comment for this CL. If there\u0027s a bug, I\u0027ll address it separately.",
+      "parentUuid": "8a07564a_8945b2c0",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6e8eec_a1ab4ee6",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce363e0_e6a702fe",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-15T14:16:39Z",
+      "side": 1,
+      "message": "Yes, leftover from earlier iteration. Thanks for catching!",
+      "parentUuid": "8b6e8eec_a1ab4ee6",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81af7ece_eb0108dc",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-01-15T06:27:25Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 32,
+        "startChar": 89,
+        "endLine": 32,
+        "endChar": 98
+      },
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0bdc24_984aec39",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-15T14:16:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81af7ece_eb0108dc",
       "range": {
         "startLine": 32,
         "startChar": 89,
