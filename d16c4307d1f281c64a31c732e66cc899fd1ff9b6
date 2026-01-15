@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cb6538_c79b6ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-15T14:03:09Z",
+      "side": 1,
+      "message": "The change is ready for submission, but needs a rebase. Hopefully that wouldn\u0027t drop the votes :-S",
+      "revId": "d16c4307d1f281c64a31c732e66cc899fd1ff9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
