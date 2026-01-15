@@ -1131,6 +1131,9 @@ class Renderer : angle::NonCopyable
     // The number of minimum write commands in the command buffer to trigger one submission of
     // pending commands at draw call time
     uint32_t mMinRPWriteCommandCountToEarlySubmit;
+
+    // Enable additional float features via VK_KHR_shader_float_controls
+    bool mEnableShaderFloatControls;
 };
 
 ANGLE_INLINE Serial Renderer::generateQueueSerial(SerialIndex index)

@@ -2095,7 +2095,8 @@ Renderer::Renderer()
       mNativeVectorWidthHalf(0),
       mPreferredVectorWidthDouble(0),
       mPreferredVectorWidthHalf(0),
-      mMinRPWriteCommandCountToEarlySubmit(UINT32_MAX)
+      mMinRPWriteCommandCountToEarlySubmit(UINT32_MAX),
+      mEnableShaderFloatControls(false)
 {
     VkFormatProperties invalid = {0, 0, kInvalidFormatFeatureFlags};
     mFormatProperties.fill(invalid);
@@ -3558,7 +3559,7 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mVariablePointersFeatures.sType =
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES_KHR;
 
-    // Rounding and denormal caps from VK_KHR_float_controls_properties
+    // Rounding and denormal caps from VK_KHR_shader_float_controls
     mFloatControlProperties       = {};
     mFloatControlProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES;
 
@@ -4157,10 +4158,8 @@ void Renderer::enableDeviceExtensionsPromotedTo12(const vk::ExtensionNameList &d
         mEnabledDeviceExtensions.push_back(VK_KHR_IMAGE_FORMAT_LIST_EXTENSION_NAME);
     }
 
-    // There are several FP related modes defined as properties from
-    // VK_KHR_SHADER_FLOAT_CONTROLS_EXTENSION, and there could be a scenario where the extension is
-    // supported but none of the modes are supported. Here we enable the extension if it is found.
-    if (ExtensionFound(VK_KHR_SHADER_FLOAT_CONTROLS_EXTENSION_NAME, deviceExtensionNames))
+    // There are several FP related modes defined as properties in VK_KHR_shader_float_controls
+    if (mEnableShaderFloatControls)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_SHADER_FLOAT_CONTROLS_EXTENSION_NAME);
     }
@@ -6768,7 +6767,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                                 mShaderAtomicInt64Features.shaderBufferInt64Atomics == VK_TRUE &&
                                     mShaderAtomicInt64Features.shaderSharedInt64Atomics == VK_TRUE);
 
-        // Rounding features from VK_KHR_float_controls extension
+        // Shader float control features from VK_KHR_shader_float_controls extension
         ANGLE_FEATURE_CONDITION(&mFeatures, supportsDenormFtzFp16,
                                 mFloatControlProperties.shaderDenormFlushToZeroFloat16 == VK_TRUE);
         ANGLE_FEATURE_CONDITION(&mFeatures, supportsDenormFtzFp32,
@@ -6802,6 +6801,22 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
         ANGLE_FEATURE_CONDITION(
             &mFeatures, supportsSignedZeroInfNanPreserveFp64,
             mFloatControlProperties.shaderSignedZeroInfNanPreserveFloat64 == VK_TRUE);
+
+        mEnableShaderFloatControls |= mFeatures.supportsDenormFtzFp16.enabled ||
+                                      mFeatures.supportsDenormFtzFp32.enabled ||
+                                      mFeatures.supportsDenormFtzFp64.enabled ||
+                                      mFeatures.supportsDenormPreserveFp16.enabled ||
+                                      mFeatures.supportsDenormPreserveFp32.enabled ||
+                                      mFeatures.supportsDenormPreserveFp64.enabled ||
+                                      mFeatures.supportsRoundingModeRteFp16.enabled ||
+                                      mFeatures.supportsRoundingModeRteFp32.enabled ||
+                                      mFeatures.supportsRoundingModeRteFp64.enabled ||
+                                      mFeatures.supportsRoundingModeRtzFp16.enabled ||
+                                      mFeatures.supportsRoundingModeRtzFp32.enabled ||
+                                      mFeatures.supportsRoundingModeRtzFp64.enabled ||
+                                      mFeatures.supportsSignedZeroInfNanPreserveFp16.enabled ||
+                                      mFeatures.supportsSignedZeroInfNanPreserveFp32.enabled ||
+                                      mFeatures.supportsSignedZeroInfNanPreserveFp64.enabled;
 
         // 8bit storage features
         ANGLE_FEATURE_CONDITION(&mFeatures, supports8BitStorageBuffer,
