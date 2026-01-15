@@ -22,6 +22,30 @@
       },
       "revId": "977159b21959b44f799f80cb98fa175cdd85d13a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b550ee_8ea2f29d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-15T16:28:59Z",
+      "side": 1,
+      "message": "It _was_. This change suppresses it for windows Nvidia too, because I started to see flakes.",
+      "parentUuid": "9d3942b4_ea9c46d9",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "977159b21959b44f799f80cb98fa175cdd85d13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
