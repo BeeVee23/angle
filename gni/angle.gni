@@ -216,7 +216,7 @@ declare_args() {
   angle_enable_wgpu =
       !is_official_build && !(is_android || is_fuchsia || angle_is_winuwp) &&
       (!is_win || is_clang) && (!is_linux || angle_use_x11) &&
-      defined(angle_dawn_dir)
+      defined(angle_dawn_dir) && checkout_angle_dawn_deps
 }
 
 declare_args() {
