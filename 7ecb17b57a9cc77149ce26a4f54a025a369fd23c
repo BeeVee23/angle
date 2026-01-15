@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7ecb17b57a9cc77149ce26a4f54a025a369fd23c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445505bc_93546524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-15T18:43:10Z",
+      "side": 1,
+      "message": "going to abandon this change due to this dependency -\n```\n\u003e pCreateInfo-\u003eppEnabledExtensionNames[27] Missing extension required by the device\nextension VK_KHR_spirv_1_4: VK_KHR_shader_float_controls.\n```\nSPIRV 1.4 needs to have this extension",
+      "revId": "7ecb17b57a9cc77149ce26a4f54a025a369fd23c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
