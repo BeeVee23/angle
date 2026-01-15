@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e78d59_979404c1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 19104,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-15T19:30:00Z",
+      "side": 1,
+      "message": "Looks like the other test configs are accidentally removed.\n\nAlso, I wouldn\u0027t bother with adding the `enable()` config, it\u0027s already enabled practically everywhere except Pixel4, which is using an outdated driver we can\u0027t care less about.",
+      "revId": "dcbe57835b43df15261d20258c2d59eb79deb80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
