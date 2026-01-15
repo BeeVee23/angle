@@ -827,8 +827,14 @@ angle::Result TextureWgpu::redefineLevel(const gl::Context *context,
                                      mImage->getLevelCount(), layerIndex, index,
                                      mImage->getFirstAllocatedLevel(), &mRedefinedLevels))
             {
-                // TODO(anglebug.com/425449020): release any views or references to this
-                // image, including RenderTargets.
+                for (auto &renderTargets : mSingleLayerRenderTargets)
+                {
+                    for (auto &levelRenderTargets : renderTargets)
+                    {
+                        levelRenderTargets.clear();
+                    }
+                    renderTargets.clear();
+                }
                 mImage->resetImage();
             }
         }
