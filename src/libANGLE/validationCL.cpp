@@ -1288,6 +1288,13 @@ cl_int ValidateCreateProgramWithBinary(cl_context context,
             return CL_INVALID_DEVICE;
         }
 
+        // ensure binaries are properly aligned
+        size_t alignment = ctx.getImpl().getProgramBinaryAlignment();
+        if (*lengths % alignment != 0u)
+        {
+            return CL_INVALID_BINARY;
+        }
+
         // CL_INVALID_VALUE if any entry in lengths[i] is zero or binaries[i] is NULL.
         if (*lengths++ == 0u || *binaries++ == nullptr)
         {

@@ -90,6 +90,9 @@ class CLContextVk : public CLContextImpl, public vk::Context
 
     angle::Result createUserEvent(const cl::Event &event, CLEventImpl::Ptr *eventOut) override;
 
+  public:
+    size_t getProgramBinaryAlignment() const override;
+
     angle::Result waitForEvents(const cl::EventPtrs &events) override;
 
     CLPlatformVk *getPlatform() { return &mContext.getPlatform().getImpl<CLPlatformVk>(); }

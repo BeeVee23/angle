@@ -387,6 +387,12 @@ angle::Result CLContextVk::waitForEvents(const cl::EventPtrs &events)
     return angle::Result::Continue;
 }
 
+size_t CLContextVk::getProgramBinaryAlignment() const
+{
+    // currently we compile to SPIR-V via (clspv), and each SPIR-V word is 4-bytes
+    return sizeof(uint32_t);
+}
+
 angle::Result CLContextVk::allocateDescriptorSet(
     CLKernelVk *kernelVk,
     DescriptorSetIndex index,

@@ -398,4 +398,10 @@ angle::Result CLContextCL::waitForEvents(const cl::EventPtrs &events)
     return angle::Result::Continue;
 }
 
+size_t CLContextCL::getProgramBinaryAlignment() const
+{
+    // passthrough - native driver should have its own handling, so hand-wave this
+    return sizeof(char);
+}
+
 }  // namespace rx

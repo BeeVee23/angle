@@ -77,6 +77,9 @@ class CLContextImpl : angle::NonCopyable
 
     virtual angle::Result waitForEvents(const cl::EventPtrs &events) = 0;
 
+  public:
+    virtual size_t getProgramBinaryAlignment() const = 0;
+
   protected:
     const cl::Context &mContext;
 };
