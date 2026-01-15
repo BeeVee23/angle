@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a07564a_8945b2c0",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-15T06:27:25Z",
+      "side": 1,
+      "message": "Why do we need the `currentLocation` multiplier here?",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6e8eec_a1ab4ee6",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-15T06:27:25Z",
+      "side": 1,
+      "message": "Do you mean \"|newVariable|\"?",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81af7ece_eb0108dc",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-15T06:27:25Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 32,
+        "startChar": 89,
+        "endLine": 32,
+        "endChar": 98
+      },
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
