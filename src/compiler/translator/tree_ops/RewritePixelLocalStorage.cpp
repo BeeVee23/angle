@@ -238,7 +238,7 @@ class RewritePLSTraverser : public TIntermTraverser
             {
                 // Clamp r,g,b,a to their min/max 8-bit values:
                 //
-                //     plsVar = clamp(plsVar, -128, 127) & 0xff
+                //     plsVar = clamp(plsVar, -128, 127)
                 //
                 TIntermTyped *newPLSValue = CreateBuiltInFunctionCallNode(
                     "clamp",
