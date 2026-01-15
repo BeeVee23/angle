@@ -16,6 +16,24 @@
       "message": "`print`?",
       "revId": "87424627819ea4df5a43579af7217e4d123f7cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5519b06_40f3901a",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-01-15T22:36:45Z",
+      "side": 1,
+      "message": "haha, will change it to `report`. was thinking in `clinfo` stdout\u0027ing the support...",
+      "parentUuid": "803577f6_3d738d44",
+      "revId": "87424627819ea4df5a43579af7217e4d123f7cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
