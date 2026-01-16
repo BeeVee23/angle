@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02226534_a4d3b5eb",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-16T19:20:57Z",
+      "side": 1,
+      "message": "The validation rules are already present in the Errors section. I\u0027d just remove \"required and enforced\" from here as it does not add anything new but may imply something else beyond validation.",
+      "parentUuid": "34f0cec7_63646663",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 53
+      },
+      "revId": "114fcf08bff76449103e94f8a85d418fb28c0938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "106e4d8b_63007fb7",
         "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
         "patchSetId": 1
