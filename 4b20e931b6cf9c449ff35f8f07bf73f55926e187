@@ -34,6 +34,24 @@
       "parentUuid": "d30ec6c8_007853fb",
       "revId": "4b20e931b6cf9c449ff35f8f07bf73f55926e187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de9bb76_f257cec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T04:02:47Z",
+      "side": 1,
+      "message": "You might want to do the opposite, default to true and then use `\"checkout_angle_cl_deps\": False` in your custom_vars",
+      "parentUuid": "7a22506a_d8085d7e",
+      "revId": "4b20e931b6cf9c449ff35f8f07bf73f55926e187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
