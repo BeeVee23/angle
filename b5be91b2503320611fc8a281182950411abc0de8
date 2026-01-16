@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a96c3e28_f1cb4a9f",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T14:40:34Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like this is even valid. The spec says:\n\n\u003e Location qualifiers are not allowed for members of an arrayed block, except for per-vertex arrays (see “Interface Blocks”).\n\nBut the \"Interface Blocks\" section says nothing about it. Section 7.4 talking about gl_PerVertex says:\n\n\u003e Other layout qualifiers, like location, cannot be added to such a redeclaration, unless specifically stated.\n\nI\u0027m going to turn this into an `ASSERT` in a separate CL, see if anything fails.",
+      "parentUuid": "10271f48_e7189b4b",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6e8eec_a1ab4ee6",
