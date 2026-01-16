@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce627490_e26c2678",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 55
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T04:09:48Z",
+      "side": 1,
+      "message": "The bug is public:\n\n```suggestion\nBug: angleproject:447633563\n```",
+      "revId": "d24f6e10817924fafe0e6bbf104b6587187d9ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
