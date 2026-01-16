@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77826be9_7d8380c6",
+        "filename": "src/libANGLE/renderer/vulkan/BlobCacheIncremental.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T15:39:31Z",
+      "side": 1,
+      "message": "Looks like this class is duplicating some of the existing functionality in the frontend\u0027s BlobCache class. Why not have this one reference the front-end object and do caching through that? The purpose of the front-end class is to handle common operations so the backends don\u0027t need to replicate it.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 35
+      },
+      "revId": "5e588fa5e0fa67c5e048ebd30c3afc2175c08c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -260,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be4263aa_433d6601",
+        "filename": "src/libANGLE/renderer/BlobCacheImpl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T15:39:31Z",
+      "side": 1,
+      "message": "Is that actually true? I added this to a test (which screws up the test fixture at the end, but that\u0027s unrelated),, and adding logs to vk::Renderer constructor and destructor, the renderer constructor is only ever called once:\n\n```\ndiff --git a/src/tests/egl_tests/EGLPrintEGLinfoTest.cpp b/src/tests/egl_tests/EGLPrintEGLinfoTest.cpp\nindex d3359ba414..dcb78ef535 100644\n--- a/src/tests/egl_tests/EGLPrintEGLinfoTest.cpp\n+++ b/src/tests/egl_tests/EGLPrintEGLinfoTest.cpp\n@@ -81,6 +81,8 @@ const char *GetGLString(EGLint name)\n // Print the EGL strings and extensions\n TEST_P(EGLPrintEGLinfoTest, PrintEGLInfo)\n {\n+    EXPECT_EGL_TRUE(eglTerminate(mDisplay));\n+    EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));\n     std::cout \u003c\u003c \"    EGL Information:\" \u003c\u003c std::endl;\n     std::cout \u003c\u003c \"    Vendor: \" \u003c\u003c GetEGLString(mDisplay, EGL_VENDOR) \u003c\u003c std::endl;\n     std::cout \u003c\u003c \"    Version: \" \u003c\u003c GetEGLString(mDisplay, EGL_VERSION) \u003c\u003c std::endl;\n@@ -99,6 +101,12 @@ TEST_P(EGLPrintEGLinfoTest, PrintEGLInfo)\n     }\n \n     std::cout \u003c\u003c std::endl;\n+    EXPECT_EGL_TRUE(eglTerminate(mDisplay));\n+    EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));\n+    EXPECT_EGL_TRUE(eglTerminate(mDisplay));\n+    EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));\n+    EXPECT_EGL_TRUE(eglTerminate(mDisplay));\n+    EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));\n }\n```",
+      "parentUuid": "6f44fa0a_8f69dbe1",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f19abaf_c87eb8f7",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 3
