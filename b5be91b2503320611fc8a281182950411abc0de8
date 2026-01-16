@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ba472d_51f2bbd3",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T16:20:57Z",
+      "side": 1,
+      "message": "Thanks for catching this, this fixes it: https://chromium-review.googlesource.com/c/angle/angle/+/7485957",
+      "parentUuid": "c2cbac28_6120a110",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6e8eec_a1ab4ee6",
