@@ -16,6 +16,24 @@
       "message": "Is this a left over comment: \"It needs to be ported to IR first.\"?",
       "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c419ee4c_cd51748b",
+        "filename": "src/tests/gl_tests/GLSLOutputTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T04:36:31Z",
+      "side": 1,
+      "message": "No, it(\u003dthe transformation) needs to be ported to the IR before it can work correctly for these tests to pass.",
+      "parentUuid": "2dcd7886_da03fcd4",
+      "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
