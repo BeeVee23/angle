@@ -52,6 +52,24 @@
       "parentUuid": "c419ee4c_cd51748b",
       "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ba614e3_f70bfcd4",
+        "filename": "src/tests/gl_tests/GLSLOutputTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T14:16:46Z",
+      "side": 1,
+      "message": "The test only passes without the IR, because the corresponding transformation is not ported to IR yet. Maybe there\u0027s a confusion with port here, this change ports the _test_ from compiler-tests to end2end-tests, not the transformation. The compiler transformation needed to make this test pass is not yet ported to IR, so it\u0027s always done in AST (and it fails when the IR is used).\n\nExpanded the comment, hopefully clearer now.",
+      "parentUuid": "c6b20ab7_2bfb60d6",
+      "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
