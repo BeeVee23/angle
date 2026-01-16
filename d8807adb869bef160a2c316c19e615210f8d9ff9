@@ -34,6 +34,24 @@
       "parentUuid": "2dcd7886_da03fcd4",
       "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b20ab7_2bfb60d6",
+        "filename": "src/tests/gl_tests/GLSLOutputTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-16T05:38:28Z",
+      "side": 1,
+      "message": "But isn\u0027t the test calling `verify*()` when IR is not enabled? It reads to me the test only passes before ported to IR.",
+      "parentUuid": "c419ee4c_cd51748b",
+      "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
