@@ -278,6 +278,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5931148e_cc4e5425",
+        "filename": "src/libANGLE/renderer/BlobCacheImpl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-16T19:35:10Z",
+      "side": 1,
+      "message": "An end2end test might not be able to reproduce the things going on ie differences in the egl loader. We see this in real apps such as wuthering waves and gfxbench. So maybe try out running manhattan and you should see this behavior.",
+      "parentUuid": "be4263aa_433d6601",
+      "revId": "b213bb4a702d80274152945a90754f213a52c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f19abaf_c87eb8f7",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 3

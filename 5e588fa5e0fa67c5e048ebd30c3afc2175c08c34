@@ -22,6 +22,30 @@
       },
       "revId": "5e588fa5e0fa67c5e048ebd30c3afc2175c08c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4000a8f9_8d734822",
+        "filename": "src/libANGLE/renderer/vulkan/BlobCacheIncremental.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-01-16T19:35:10Z",
+      "side": 1,
+      "message": "The frontend BlobCache\u0027s get and set function pointes get reset during `eglTerminate`\n\nhttps://cs.android.com/android/platform/superproject/+/android-latest-release:external/angle/src/libANGLE/Display.cpp;l\u003d1334?q\u003ddisplay.cpp",
+      "parentUuid": "77826be9_7d8380c6",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 35
+      },
+      "revId": "5e588fa5e0fa67c5e048ebd30c3afc2175c08c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
