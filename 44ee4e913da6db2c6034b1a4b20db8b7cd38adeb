@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21ce7e8_5624646f",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8795,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-16T23:37:16Z",
+      "side": 1,
+      "message": "Do we still need this function, given that we want 2 separate functions above to pinpoint which value is incorrect?",
+      "revId": "44ee4e913da6db2c6034b1a4b20db8b7cd38adeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
