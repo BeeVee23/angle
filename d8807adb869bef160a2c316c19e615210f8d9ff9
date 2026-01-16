@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcd7886_da03fcd4",
+        "filename": "src/tests/gl_tests/GLSLOutputTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-16T04:23:21Z",
+      "side": 1,
+      "message": "Is this a left over comment: \"It needs to be ported to IR first.\"?",
+      "revId": "d8807adb869bef160a2c316c19e615210f8d9ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
