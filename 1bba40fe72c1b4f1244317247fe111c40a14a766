@@ -16,6 +16,24 @@
       "message": "Should this also reset the render targets other times we reset the ImageHelper in here, like in respecifyImageStorageIfNecessary() and other places?",
       "revId": "1bba40fe72c1b4f1244317247fe111c40a14a766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6331d989_ae58710d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2026-01-16T19:44:46Z",
+      "side": 1,
+      "message": "Oh good point, I added a helper to do both those and added it to wherever we\u0027re resetting the ImageHelper",
+      "parentUuid": "3383b430_e82ac48c",
+      "revId": "1bba40fe72c1b4f1244317247fe111c40a14a766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
