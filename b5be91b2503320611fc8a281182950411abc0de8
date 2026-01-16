@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cbac28_6120a110",
+        "filename": "src/compiler/translator/ValidateVaryingLocations.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T14:47:01Z",
+      "side": 1,
+      "message": "Oh wait, I misread, the code actually does ASSERT that. We\u0027re getting here only for the case when there\u0027s no qualifier on the members.\n\nAnyway, this is most likely a bug I\u0027ll fix in a follow up.",
+      "parentUuid": "a96c3e28_f1cb4a9f",
+      "revId": "b5be91b2503320611fc8a281182950411abc0de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6e8eec_a1ab4ee6",
