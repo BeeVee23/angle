@@ -16,6 +16,24 @@
       "message": "Should this error message be: \"when EXT_blend_func_extended extension is not enabled, must explicitly specify all locations when using multiple fragment outputs?\"",
       "revId": "65c877bcf31a21eba34c0c4002a2323855a58a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fe9436_56f122ec",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 10063,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-16T14:20:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b8411e_f91f4840",
+      "revId": "65c877bcf31a21eba34c0c4002a2323855a58a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
