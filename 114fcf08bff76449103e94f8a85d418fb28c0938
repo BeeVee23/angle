@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34f0cec7_63646663",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-16T18:24:23Z",
+      "side": 1,
+      "message": "Oh I see. By \"enforced\" I meant to say that it\u0027s enforced by validation. e.g., if you specify `PIXEL_LOCAL_USAGE_ALWAYS_NONCOHERENT_BIT_ANGLE`, validation will generate an error if you try to use it in a shader that does not specify `noncoherent`. Even if you\u0027re on Metal and it ignores `noncoherent` anyway, it will still fail validation if you don\u0027t specify it.\n\nCan you think of a more clear way to say this?",
+      "parentUuid": "c3108497_8f4cda9e",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 53
+      },
+      "revId": "114fcf08bff76449103e94f8a85d418fb28c0938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "106e4d8b_63007fb7",
         "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2026-01-13T20:58:18Z",
       "side": 1,
       "message": "This would require a new enum, like `PIXEL_LOCAL_USAGE_ANGLE`, for the `GetFramebufferPixelLocalStorageParameter*`.",
+      "revId": "114fcf08bff76449103e94f8a85d418fb28c0938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e42fbc8_288086c2",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-16T18:24:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106e4d8b_63007fb7",
       "revId": "114fcf08bff76449103e94f8a85d418fb28c0938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
