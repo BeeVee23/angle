@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff63c88b_cdc0ddce",
+        "filename": "scripts/gl_angle_ext.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1602,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-16T20:53:36Z",
+      "side": 1,
+      "message": "The `PIXEL_LOCAL_USAGE_ALWAYS_NONCOHERENT_BIT_ANGLE` enum should also be defined here and in the header.",
+      "revId": "f3e7c3ea4c289e83958024f5e1bc37157ca41a66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
