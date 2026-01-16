@@ -3,9 +3,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //
-// MonomorphizeUnsupportedFunctions: Monomorphize functions that are called with
-// parameters that are incompatible with both Vulkan GLSL and Metal.
-//
 
 #include "compiler/translator/tree_ops/MonomorphizeUnsupportedFunctions.h"
 
