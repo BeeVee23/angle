@@ -1,0 +1,5 @@
+{
+  "angle": {
+    "angle-linux-x64-builder-rel": "ci/angle-linux-x64-builder-rel/gn-args.json"
+  }
+}

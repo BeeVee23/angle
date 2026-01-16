@@ -1,0 +1,15 @@
+{
+  "gn_args": {
+    "angle_enable_cl": true,
+    "angle_enable_cl_testing": true,
+    "angle_with_capture_by_default": true,
+    "is_clang": true,
+    "is_component_build": true,
+    "symbol_level": 1,
+    "target_cpu": "x64",
+    "target_os": "linux",
+    "use_reclient": false,
+    "use_remoteexec": true,
+    "use_siso": true
+  }
+}
