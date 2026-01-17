@@ -16,6 +16,24 @@
       "message": "looks like i missed adding `checkout_angle_cl_deps` for some opencl repos\n\nis `.gitmodules` active / maintained? is it required to have parity between this and `DEPS`?",
       "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549e2857_af1af8a0",
+        "filename": ".gitmodules",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-17T00:29:36Z",
+      "side": 1,
+      "message": "Yes and yes!",
+      "parentUuid": "3aba0787_be089495",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
