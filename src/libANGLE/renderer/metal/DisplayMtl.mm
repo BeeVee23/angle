@@ -1315,6 +1315,14 @@ void DisplayMtl::initializeFeatures()
     bool shouldUseInjectAsmIntoLoopBodies = !mFeatures.ensureLoopForwardProgress.enabled;
     ANGLE_FEATURE_CONDITION((&mFeatures), injectAsmStatementIntoLoopBodies,
                             shouldUseInjectAsmIntoLoopBodies);
+
+    bool hasTier2ArgumentBuffers = false;
+    if (@available(macOS 10.13, iOS 11.0, *))
+    {
+        hasTier2ArgumentBuffers =
+            ([mMetalDevice argumentBuffersSupport] != MTLArgumentBuffersTier1);
+    }
+    ANGLE_FEATURE_CONDITION((&mFeatures), hasTier2ArgumentBuffers, hasTier2ArgumentBuffers);
 }
 
 angle::Result DisplayMtl::initializeShaderLibrary()

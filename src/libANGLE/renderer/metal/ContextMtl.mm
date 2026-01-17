@@ -1903,6 +1903,11 @@ bool ContextMtl::isCurrentRenderEncoderSerial(uint64_t serial)
     return serial == mRenderEncoder.getSerial();
 }
 
+bool ContextMtl::hasTier2ArgumentBuffers() const
+{
+    return getDisplay()->getFeatures().hasTier2ArgumentBuffers.enabled;
+}
+
 // Get current render encoder
 mtl::RenderCommandEncoder *ContextMtl::getRenderCommandEncoder()
 {

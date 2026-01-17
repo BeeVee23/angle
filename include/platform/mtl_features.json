@@ -411,6 +411,13 @@
                 "Inject statements into loop bodies when needed to ensure infinite loops are optimized out."
             ],
             "issue": "http://crbug.com/1513738"
+        },
+        {
+            "name": "has_tier2_argument_buffers",
+            "category": "Features",
+            "description": [
+                "Has support for Tier 2 argument buffers"
+            ]
         }
     ]
 }

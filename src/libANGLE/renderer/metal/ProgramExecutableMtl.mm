@@ -1391,64 +1391,127 @@ angle::Result ProgramExecutableMtl::encodeUniformBuffersInfoArgumentBuffer(
     const mtl::TranslatedShaderInfo &shaderInfo =
         *mCurrentShaderVariants[shaderType]->translatedSrcInfo;
 
-    // Encode all uniform buffers into an argument buffer.
-    ProgramArgumentBufferEncoderMtl &bufferEncoder =
-        mCurrentShaderVariants[shaderType]->uboArgBufferEncoder;
-
-    mtl::BufferRef argumentBuffer;
-    size_t argumentBufferOffset;
-    bufferEncoder.bufferPool.releaseInFlightBuffers(context);
-    ANGLE_TRY(bufferEncoder.bufferPool.allocate(
-        context, bufferEncoder.metalArgBufferEncoder.get().encodedLength, nullptr, &argumentBuffer,
-        &argumentBufferOffset));
-
-    // MTLArgumentEncoder is modifying the buffer indirectly on CPU. We need to call map()
-    // so that the buffer's data changes could be flushed to the GPU side later.
-    ANGLE_UNUSED_VARIABLE(argumentBuffer->mapWithOpt(context, /*readonly=*/false, /*noSync=*/true));
-
-    [bufferEncoder.metalArgBufferEncoder setArgumentBuffer:argumentBuffer->get()
-                                                    offset:argumentBufferOffset];
-
-    constexpr gl::ShaderMap<MTLRenderStages> kShaderStageMap = {
-        {gl::ShaderType::Vertex, MTLRenderStageVertex},
-        {gl::ShaderType::Fragment, MTLRenderStageFragment},
-    };
-
-    auto mtlRenderStage = kShaderStageMap[shaderType];
-
-    for (uint32_t bufferIndex = 0; bufferIndex < blocks.size(); ++bufferIndex)
+    if (!context->hasTier2ArgumentBuffers())
     {
-        const gl::InterfaceBlock &block = blocks[bufferIndex];
-        const GLuint binding            = mExecutable->getUniformBlockBinding(bufferIndex);
-        const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding =
-            glState.getIndexedUniformBuffer(binding);
+        // Encode all uniform buffers into an argument buffer.
+        ProgramArgumentBufferEncoderMtl &bufferEncoder =
+            mCurrentShaderVariants[shaderType]->uboArgBufferEncoder;
 
-        if (bufferBinding.get() == nullptr || !block.activeShaders().test(shaderType))
+        mtl::BufferRef argumentBuffer;
+        size_t argumentBufferOffset;
+        bufferEncoder.bufferPool.releaseInFlightBuffers(context);
+        ANGLE_TRY(bufferEncoder.bufferPool.allocate(
+            context, bufferEncoder.metalArgBufferEncoder.get().encodedLength, nullptr,
+            &argumentBuffer, &argumentBufferOffset));
+
+        // MTLArgumentEncoder is modifying the buffer indirectly on CPU. We need to call map()
+        // so that the buffer's data changes could be flushed to the GPU side later.
+        ANGLE_UNUSED_VARIABLE(
+            argumentBuffer->mapWithOpt(context, /*readonly=*/false, /*noSync=*/true));
+
+        [bufferEncoder.metalArgBufferEncoder setArgumentBuffer:argumentBuffer->get()
+                                                        offset:argumentBufferOffset];
+
+        constexpr gl::ShaderMap<MTLRenderStages> kShaderStageMap = {
+            {gl::ShaderType::Vertex, MTLRenderStageVertex},
+            {gl::ShaderType::Fragment, MTLRenderStageFragment},
+        };
+
+        auto mtlRenderStage = kShaderStageMap[shaderType];
+
+        for (uint32_t bufferIndex = 0; bufferIndex < blocks.size(); ++bufferIndex)
         {
-            continue;
+            const gl::InterfaceBlock &block = blocks[bufferIndex];
+            const GLuint binding            = mExecutable->getUniformBlockBinding(bufferIndex);
+            const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding =
+                glState.getIndexedUniformBuffer(binding);
+
+            if (bufferBinding.get() == nullptr || !block.activeShaders().test(shaderType))
+            {
+                continue;
+            }
+
+            mArgumentBufferRenderStageUsages[bufferIndex] |= mtlRenderStage;
+
+            uint32_t actualBufferIdx = shaderInfo.actualUBOBindings[bufferIndex];
+            if (actualBufferIdx >= mtl::kMaxShaderBuffers)
+            {
+                continue;
+            }
+
+            mtl::BufferRef mtlBuffer = mLegalizedOffsetedUniformBuffers[bufferIndex].first;
+            uint32_t offset          = mLegalizedOffsetedUniformBuffers[bufferIndex].second;
+            [bufferEncoder.metalArgBufferEncoder setBuffer:mtlBuffer->get()
+                                                    offset:offset
+                                                   atIndex:actualBufferIdx];
         }
 
-        mArgumentBufferRenderStageUsages[bufferIndex] |= mtlRenderStage;
+        // Flush changes made by MTLArgumentEncoder to GPU.
+        argumentBuffer->unmapAndFlushSubset(
+            context, argumentBufferOffset, bufferEncoder.metalArgBufferEncoder.get().encodedLength);
 
-        uint32_t actualBufferIdx = shaderInfo.actualUBOBindings[bufferIndex];
-        if (actualBufferIdx >= mtl::kMaxShaderBuffers)
+        cmdEncoder->setBuffer(shaderType, argumentBuffer,
+                              static_cast<uint32_t>(argumentBufferOffset),
+                              mtl::kUBOArgumentBufferBindingIndex);
+    }
+    else
+    {
+        static bool printed = false;
+        if (!printed)
         {
-            continue;
+            fprintf(stderr, "****** USING TIER 2 ARGUMENT BUFFER PATH *******\n");
+            printed = true;
         }
 
-        mtl::BufferRef mtlBuffer = mLegalizedOffsetedUniformBuffers[bufferIndex].first;
-        uint32_t offset          = mLegalizedOffsetedUniformBuffers[bufferIndex].second;
-        [bufferEncoder.metalArgBufferEncoder setBuffer:mtlBuffer->get()
-                                                offset:offset
-                                               atIndex:actualBufferIdx];
+        // Encode all uniform buffers into an argument buffer.
+        ProgramArgumentBufferEncoderMtl &bufferEncoder =
+            mCurrentShaderVariants[shaderType]->uboArgBufferEncoder;
+
+        mtl::BufferRef argumentBuffer;
+        size_t argumentBufferOffset;
+        bufferEncoder.bufferPool.releaseInFlightBuffers(context);
+        ANGLE_TRY(bufferEncoder.bufferPool.allocate(
+            context, bufferEncoder.metalArgBufferEncoder.get().encodedLength, nullptr,
+            &argumentBuffer, &argumentBufferOffset));
+
+        [bufferEncoder.metalArgBufferEncoder setArgumentBuffer:argumentBuffer->get()
+                                                        offset:argumentBufferOffset];
+
+        auto mtlRenderStage =
+            (shaderType == gl::ShaderType::Vertex) ? MTLRenderStageVertex : MTLRenderStageFragment;
+
+        for (uint32_t bufferIndex = 0; bufferIndex < blocks.size(); ++bufferIndex)
+        {
+            const gl::InterfaceBlock &block = blocks[bufferIndex];
+            const GLuint binding            = mExecutable->getUniformBlockBinding(bufferIndex);
+            const gl::OffsetBindingPointer<gl::Buffer> &bufferBinding =
+                glState.getIndexedUniformBuffer(binding);
+
+            if (bufferBinding.get() == nullptr || !block.activeShaders().test(shaderType))
+            {
+                continue;
+            }
+
+            mArgumentBufferRenderStageUsages[bufferIndex] |= mtlRenderStage;
+
+            uint32_t actualBufferIdx = shaderInfo.actualUBOBindings[bufferIndex];
+            if (actualBufferIdx >= mtl::kMaxShaderBuffers)
+            {
+                continue;
+            }
+
+            mtl::BufferRef mtlBuffer = mLegalizedOffsetedUniformBuffers[bufferIndex].first;
+            uint32_t offset          = mLegalizedOffsetedUniformBuffers[bufferIndex].second;
+            [bufferEncoder.metalArgBufferEncoder setBuffer:mtlBuffer->get()
+                                                    offset:offset
+                                                   atIndex:actualBufferIdx];
+        }
+
+        cmdEncoder->setBuffer(shaderType, argumentBuffer,
+                              static_cast<uint32_t>(argumentBufferOffset),
+                              mtl::kUBOArgumentBufferBindingIndex);
     }
 
-    // Flush changes made by MTLArgumentEncoder to GPU.
-    argumentBuffer->unmapAndFlushSubset(context, argumentBufferOffset,
-                                        bufferEncoder.metalArgBufferEncoder.get().encodedLength);
-
-    cmdEncoder->setBuffer(shaderType, argumentBuffer, static_cast<uint32_t>(argumentBufferOffset),
-                          mtl::kUBOArgumentBufferBindingIndex);
     return angle::Result::Continue;
 }
 

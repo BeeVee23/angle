@@ -411,6 +411,8 @@ class ContextMtl : public ContextImpl, public mtl::Context
     bool getForceResyncDrawFramebuffer() const { return mForceResyncDrawFramebuffer; }
     gl::DrawBufferMask getIncompatibleAttachments() const { return mIncompatibleAttachments; }
 
+    bool hasTier2ArgumentBuffers() const;
+
   private:
     void ensureCommandBufferReady();
     void endBlitAndComputeEncoding();
