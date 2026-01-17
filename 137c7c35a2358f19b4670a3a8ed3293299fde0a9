@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0ac873_2a4f78e0",
+        "filename": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-17T09:06:24Z",
+      "side": 1,
+      "message": "This is always true as of 2026.",
+      "revId": "137c7c35a2358f19b4670a3a8ed3293299fde0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
