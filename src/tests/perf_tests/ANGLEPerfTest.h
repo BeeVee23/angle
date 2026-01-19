@@ -197,6 +197,7 @@ class ANGLERenderTest : public ANGLEPerfTest
 
     void addExtensionPrerequisite(std::string extensionName);
     void addIntegerPrerequisite(GLenum target, int min);
+    void addRenderableFormatPrerequisite(GLenum target);
 
     virtual void initializeBenchmark() {}
     virtual void destroyBenchmark() {}
@@ -253,6 +254,7 @@ class ANGLERenderTest : public ANGLEPerfTest
 
     void skipTestIfMissingExtensionPrerequisites();
     void skipTestIfFailsIntegerPrerequisite();
+    void skipTestIfFailsRenderableFormatPrerequisite();
 
     void initPerfCounters();
 
@@ -265,6 +267,7 @@ class ANGLERenderTest : public ANGLEPerfTest
         int min;
     };
     std::vector<IntegerPrerequisite> mIntegerPrerequisites;
+    std::vector<GLenum> mRenderableFormatPrerequisites;
     angle::PlatformMethods mPlatformMethods;
     ConfigParameters mConfigParams;
     bool mSwapEnabled;

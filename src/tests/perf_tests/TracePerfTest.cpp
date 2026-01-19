@@ -1328,6 +1328,12 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         addIntegerPrerequisite(GL_MAX_VERTEX_SHADER_STORAGE_BLOCKS, 6);
     }
 
+    if (traceNameIs("dc_dark_legion"))
+    {
+        // http://anglebug.com/446064595
+        addRenderableFormatPrerequisite(GL_RGBA8_SNORM);
+    }
+
     // GL_KHR_debug does not work on Android for GLES1
     if (IsAndroid() && mParams->traceInfo.contextClientMajorVersion == 1)
     {

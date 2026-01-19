@@ -946,6 +946,11 @@ void ANGLERenderTest::addIntegerPrerequisite(GLenum target, int min)
     mIntegerPrerequisites.push_back({target, min});
 }
 
+void ANGLERenderTest::addRenderableFormatPrerequisite(GLenum format)
+{
+    mRenderableFormatPrerequisites.push_back(format);
+}
+
 void ANGLERenderTest::SetUp()
 {
     if (mSkipTest)
@@ -1096,6 +1101,7 @@ void ANGLERenderTest::SetUp()
 
     skipTestIfMissingExtensionPrerequisites();
     skipTestIfFailsIntegerPrerequisite();
+    skipTestIfFailsRenderableFormatPrerequisite();
 
     if (mSkipTest)
     {
@@ -1501,6 +1507,25 @@ void ANGLERenderTest::skipTestIfFailsIntegerPrerequisite()
             ss << "Test skipped due to value (" << std::to_string(static_cast<int>(driverValue))
                << ") being less than the prerequisite minimum (" << std::to_string(minRequired)
                << ") for GL constant " << gl::GLenumToString(gl::GLESEnum::AllEnums, target);
+            skipTest(ss.str());
+        }
+    }
+}
+
+void ANGLERenderTest::skipTestIfFailsRenderableFormatPrerequisite()
+{
+    for (GLenum format : mRenderableFormatPrerequisites)
+    {
+        // The check is ES 3.0+ specific, but sufficient for now
+        // If we need it for lower versions, bind a framebuffer, add a texture, and
+        // check glCheckFramebufferStatus
+        GLint renderable = 0;
+        glGetInternalformativ(GL_RENDERBUFFER, format, GL_NUM_SAMPLE_COUNTS, 1, &renderable);
+        if (renderable == 0)
+        {
+            std::stringstream ss;
+            ss << "Test requires 0x" << std::hex << std::uppercase << format
+               << " as a renderable format";
             skipTest(ss.str());
         }
     }
