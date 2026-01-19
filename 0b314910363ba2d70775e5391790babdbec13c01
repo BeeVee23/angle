@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5079bdec_ac327cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:23:24Z",
+      "side": 1,
+      "message": "Could you please add a series of tests inspired by `OcclusionQueriesTestES3.BlitNotCounted` but for mid-RP depth/stencil? I can think of different things that could go wrong, so a parameterized helper could be good:\n\n1. Draw A / QueryBegin\n2. Mid-RP Blit\n3. Draw B / QueryEnd\n\nThe parameters are:\n\n* Whether query starts before or after A\n* Whether query ends before or after B\n* Whether Draw A is not done at all, or is done and sets the query to true or not\n* Whether Draw B is not done at all, or is done and sets the query to true or not\n\nFor example, if query starts before A, A doesn\u0027t set the query to true (like everything is `discard`ed?), then blit forgets to disable the query, the test would fail (expecting no sample passes).\n\nIf query starts after A (or before it, but doesn\u0027t get set to true), then we disable it for blit, but forget to re-enable it after, then the test fails if B was supposed to set the query to true.\n\nIn total there should be 25 meaningful combinations.",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102aa11b_f495239e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9161,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:23:24Z",
+      "side": 1,
+      "message": "FWIW, we have the same problem in the GL backend. The solution there has been for \"UtilsGL\" (it\u0027s called BlitGL there) to ask context to set state, which compares if state needs setting at all, and if it does, it automatically dirties the state.\n\nThis is definitely simpler, even if it ends up generating a few more commands, so I\u0027m all for it. Just wanted to point that out in case anyone finds this is measurably hurting and wants to optimize it.",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e39fdc7_36b60561",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9169,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:23:24Z",
+      "side": 1,
+      "message": "It\u0027s probably safest to take `mNewGraphicsCommandBufferDirtyBits` and remove some bits from it. `DIRTY_BIT_PIPELINE_BINDING` is missing here for example which is a bug you could test with this:\n\n* Start render pass\n* Draw with pipeline A\n* Mid-render-pass blit\n  * UtilsVk changes to pipeline B\n* Draw with pipeline A again\n  * ContextVk doesn\u0027t bind pipeline A again\n\n`DIRTY_BIT_COLOR_ACCESS` is also missing, but I haven\u0027t thought about the ramifications. `DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS` too. For XFB, you could create another test where the application does this:\n\n* Start render pass\n* Start XFB\n* Draw with pipeline A\n* Mid-render-pass blit\n* Draw with pipeline A again\n* End XFB\n* Verify that blit VS output didn\u0027t end up captured in XFB / there are no validation errors\n\nProbably best to only remove the `DIRTY_BIT_RENDER_PASS` from `mNewGraphicsCommandBufferDirtyBits`.\n\n(The function is generic too, so the name / comment doesn\u0027t have to be specific to blit)",
+      "range": {
+        "startLine": 9163,
+        "startChar": 0,
+        "endLine": 9169,
+        "endChar": 49
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
