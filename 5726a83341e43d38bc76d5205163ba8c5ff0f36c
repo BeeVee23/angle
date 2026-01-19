@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7de8beb_0bc6bebe",
+        "filename": "src/libANGLE/capture/capture_gles_ext_params.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-19T15:56:35Z",
+      "side": 1,
+      "message": "Please rebase; this file won\u0027t need any changes.",
+      "revId": "5726a83341e43d38bc76d5205163ba8c5ff0f36c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
