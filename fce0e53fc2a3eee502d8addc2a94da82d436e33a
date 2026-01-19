@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44130a19_0056f2b0",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-19T13:32:28Z",
+      "side": 1,
+      "message": "As an alternative, might check for the `GL_EXT_render_snorm` extension.",
+      "revId": "fce0e53fc2a3eee502d8addc2a94da82d436e33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
