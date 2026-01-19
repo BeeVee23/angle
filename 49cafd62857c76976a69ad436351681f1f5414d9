@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00d3396c_891d737c",
+        "filename": ".gitmodules",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:54:40Z",
+      "side": 1,
+      "message": "We don\u0027t have that option, no. I\u0027m ambivalent about such a feature, but I won\u0027t say no if you add it. If that causes some files not to be generated, presubmit in gerrit would catch you.",
+      "parentUuid": "d3fe1142_8cf2fa54",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "writtenOn": "2026-01-17T01:42:25Z",
       "side": 1,
       "message": "i am seeing a new error that i hadn\u0027t seen before -\n```\nRunning presubmit upload checks on branch opencl_dependencies_issue ...\n** Presubmit ERRORS: 1 **\nUnable to run gn gen for export_targets.py: ERROR at //build/config/rust.gni:144:21: Could not read file.\n          read_file(\"//third_party/rust-toolchain/VERSION\", \"trim string\")\n                    ^-------------------------------------\nI resolved this to \"/workspace/angle/third_party/rust-toolchain/VERSION\".\nSee //build/rust/gni_impl/rust_target.gni:6:1: whence it was imported.\nimport(\"//build/config/rust.gni\")\n^-------------------------------\nSee //build/rust/rust_static_library.gni:5:1: whence it was imported.\nimport(\"//build/rust/gni_impl/rust_target.gni\")\n^---------------------------------------------\nSee //testing/test.gni:14:1: whence it was imported.\nimport(\"//build/rust/rust_static_library.gni\")\n^--------------------------------------------\nSee //gni/angle.gni:60:3: whence it was imported.\n  import(\"//testing/test.gni\")\n  ^--------------------------\nSee //BUILD.gn:6:1: whence it was imported.\nimport(\"gni/angle.gni\")\n^---------------------\n```\ni have `enable_rust \u003d false` in my args.gn, is there a reason why rust targets are still being evaluated?",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fdfc690_9078acf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:54:40Z",
+      "side": 1,
+      "message": "Not sure. But given the IR stuff is happening, you might have to enable rust in a few months anyway. You could perhaps live with that for a few months and remove the flag that\u0027s trying to disable rust in this CL?",
+      "parentUuid": "2d316299_81bf1a42",
       "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
