@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e88133_3888cecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T14:09:33Z",
+      "side": 1,
+      "message": "More clean up might be possible here. The path rendering ext is removed (https://chromium-review.googlesource.com/c/angle/angle/+/2112275), but chromium still has some related function prototypes for it: https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/service/gles2_cmd_decoder_passthrough_doer_prototypes.h;l\u003d917;drc\u003df4fa31402b800dc21cbce4a2625e9212247897ec and tries to enable the ext: https://source.chromium.org/search?q\u003dCHROMIUM_path_rendering\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nThe gl_angle_ext.xml file also still references some of these functions (at least `glMatrixLoadfCHROMIUM`).\n\nCC @geofflang@chromium.org who removed the ext",
+      "revId": "7cb2e9409c4f79bb7898d458145ee5da763ec8cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
