@@ -56,6 +56,109 @@
       },
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e580ab8_9c581228",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:45:44Z",
+      "side": 1,
+      "message": "These are just asserting what the if above (or the one above that) says. Redundant IMO, you could turn them into a comment above the `if` to explain why each condition is there instead.",
+      "range": {
+        "startLine": 1661,
+        "startChar": 0,
+        "endLine": 1665,
+        "endChar": 43
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ef52cc_92e96cff",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:45:44Z",
+      "side": 1,
+      "message": "One other thing to test, which while writing I realize is not an issue with blit but could be broken with `UtilsVk::clearFramebuffer` is that it doesn\u0027t account for `ContextVk::disableRenderPassReactivation()`.\n\nBasically, if the test does this:\n\n* Draw into MSAA framebuffer M with D/S\n* Bind M as read FBO\n* glBlitFramebuffer (color) into single-sampled framebuffer S, which ends up resolving with subpass resolve and calls `disableRenderPassReactivation`\n* Bind M as draw FBO\n* Do something\n\nThen at the last step UtilsVk shouldn\u0027t reuse the render pass. With blit, I think it doesn\u0027t because MSAA-\u003eMSAA blit doesn\u0027t exist and you\u0027ve disabled the path for resolve. For `UtilsVk::clearFramebuffer` though, it could be a bug, like if \"Do something\" is a masked clear (like, clears only the R channel).\n\nIt could be good to add some common logic wherever UtilsVk wants to reuse the render pass to account for these. Maybe one day we\u0027ll add more cases where `disableRenderPassReactivation` is called, and then \"Do something\" could be a mid-RP blit.",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d720072_b44e1b47",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:45:44Z",
+      "side": 1,
+      "message": "```suggestion\n            return blitWithCommand(contextVk, sourceArea, destArea, readRenderTarget,\n                                      drawRenderTarget, filter, false, blitDepthBuffer,\n                                      blitStencilBuffer, flipX, flipY);\n```",
+      "range": {
+        "startLine": 1687,
+        "startChar": 0,
+        "endLine": 1690,
+        "endChar": 43
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e05ab9e_4f945a2f",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:45:44Z",
+      "side": 1,
+      "message": "```suggestion\n            return resolveDepthStencilWithSubpass(contextVk, params, resolveAspects);\n```",
+      "range": {
+        "startLine": 1741,
+        "startChar": 0,
+        "endLine": 1742,
+        "endChar": 43
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362ba6a6_0cc83f67",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T16:45:44Z",
+      "side": 1,
+      "message": "When there is a scissor change, we grow the render pass area automatically (see `ContextVk::updateScissor`). This is not done in UtilsVk, so this test should fail:\n\n* Set scissor to right half of the framebuffer\n* Draw\n* Mid-RP blit to the full-framebuffer\n* Draw\n\nIn the above, the test fails because the blit result is missing from the left half of the framebuffer. Calling `growRenderArea()` here when reusing the render pass should fix it. See how `UtilsVk::clearFramebuffer` does exactly that.",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
