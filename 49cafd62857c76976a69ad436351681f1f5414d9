@@ -74,6 +74,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9368846_7e7a4c62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-19T18:31:31Z",
+      "side": 1,
+      "message": "Also:\n  \u0027third_party/OpenCL-CTS/src\u0027\n  \u0027third_party/OpenCL-Docs/src\u0027\n  \u0027third_party/OpenCL-ICD-Loader/src\u0027",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6fc90e_e869e0f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-19T18:31:31Z",
+      "side": 1,
+      "message": "Please make these automatically `false` if the checkout_* custom vars are `False`.\nE.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/gni/angle.gni;l\u003d107;drc\u003d62f474fe1815c0d683dfcfe82fc69db962308740\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/BUILD.gn;l\u003d10;drc\u003d9e39340711594a271473dc95cb717884d0f304a0",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -103,6 +149,24 @@
       "side": 1,
       "message": "Not sure. But given the IR stuff is happening, you might have to enable rust in a few months anyway. You could perhaps live with that for a few months and remove the flag that\u0027s trying to disable rust in this CL?",
       "parentUuid": "2d316299_81bf1a42",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a484670_09924e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-19T18:31:31Z",
+      "side": 1,
+      "message": "Because of this unconditional include\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/testing/test.gni;l\u003d14;drc\u003d7d8be92d10df25549400d2cbe47548e0ddc1c702",
+      "parentUuid": "9fdfc690_9078acf5",
       "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
