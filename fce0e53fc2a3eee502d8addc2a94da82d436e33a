@@ -16,6 +16,24 @@
       "message": "As an alternative, might check for the `GL_EXT_render_snorm` extension.",
       "revId": "fce0e53fc2a3eee502d8addc2a94da82d436e33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ca4a06_c8d16503",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-19T21:06:24Z",
+      "side": 1,
+      "message": "Interesting, that does seem to work as well.  I think our `get_min_reqs` script didn\u0027t pick this up because SwiftShader doesn\u0027t support the format at all.  You have to run it with `--no-swiftshader` so it uses the native Vulkan driver.  Then you come up with the real requirements:\n```\n-    \"RequiredExtensions\": [],\n+    \"RequiredExtensions\": [\n+        \"GL_EXT_color_buffer_float\",\n+        \"GL_EXT_render_snorm\",\n+        \"GL_EXT_texture_filter_anisotropic\",\n+        \"GL_KHR_texture_compression_astc_ldr\"\n+    ],\n\n```\nI\u0027ll uprev the trace with this rather than add another way to skip traces.\n\nThanks, Alexey!",
+      "parentUuid": "44130a19_0056f2b0",
+      "revId": "fce0e53fc2a3eee502d8addc2a94da82d436e33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
