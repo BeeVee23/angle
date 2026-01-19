@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c380bcc_7f646e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T17:04:15Z",
+      "side": 1,
+      "message": "Kimmo says they\u0027ve been using the feature without issues. I kept the old flag in case Chrome wants to emergency-override things back to the way they were. Eventually the old would be removed before the translator counter-part is ported to IR.",
+      "revId": "b5cdaa57452b8eb1adc6c32886169dc275ff0a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
