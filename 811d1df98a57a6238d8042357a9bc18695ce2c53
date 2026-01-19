@@ -33,6 +33,23 @@
       "message": "@geofflang@chromium.org, PTAL",
       "revId": "811d1df98a57a6238d8042357a9bc18695ce2c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86372e4_4c428ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-19T15:56:17Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "811d1df98a57a6238d8042357a9bc18695ce2c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
