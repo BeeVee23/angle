@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "998dd578_5ca90a37",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7506,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:50:47Z",
+      "side": 1,
+      "message": "Ack, so given RelaxedPrecision and mediump don\u0027t provide any guarantees (i.e. the compiler is allowed to threat mediump anywhere as highp), both black and red are valid outputs.",
+      "parentUuid": "991ed793_bcac330b",
+      "revId": "dcbe57835b43df15261d20258c2d59eb79deb80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5e78d59_979404c1",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1

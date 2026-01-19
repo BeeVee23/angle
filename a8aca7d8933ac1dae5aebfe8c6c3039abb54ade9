@@ -16,6 +16,46 @@
       "message": "Thanks",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049c2061_4b1a698a",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7451,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:50:47Z",
+      "side": 1,
+      "message": "The GLSL ES spec says that the default precisions for VS shaders are:\n\n```\nprecision highp float;\nprecision lowp sampler2D;\n```\n\nThis means that in case 1, `fetch - 0.5` is calculated as `lowp` (not mediump as the comment on the test says, even though for SPIR-V generation we threat them the same), but in case 2, `texSample - 0.5` is calculated as `highp`. It could be that in case 2, the compiler decides not to truncate the `texelFetch` results to `lowp` only to then need to go back to `highp`. In case 1, it probably decides that conversion to `lowp` is going to be worthwhile.\n\nIt\u0027d be clearer if the precisions are specifically specified in the shader instead of relying on the defaults.",
+      "range": {
+        "startLine": 7446,
+        "startChar": 0,
+        "endLine": 7451,
+        "endChar": 50
+      },
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371cdf4a_80b419cf",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:50:47Z",
+      "side": 1,
+      "message": "This test on the other hand needs to be simplified, it\u0027s unclear where in the math the precisions make any difference.\n\nThe matrices are identity, I suspect the VS stuff have nothing to do with the results, so the VS could be a simple passthrough of position/normal attributes to varyings. In the FS, likely what\u0027s making any difference is `uLightPosition` being far away, so maybe all this test is doing is observing `normalize(10000.0f, 10000.0f, 10000.0f)` in different precisions?",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
