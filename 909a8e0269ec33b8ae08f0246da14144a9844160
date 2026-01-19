@@ -16,6 +16,46 @@
       "message": "Swapping reviewers to Geoff as the onwer of the other backends.",
       "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207d5cb9_7b172bc8",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:16:08Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_GL_PROGRAM(program, shaderStream.str().c_str(), kFS);\n```",
+      "range": {
+        "startLine": 2621,
+        "startChar": 0,
+        "endLine": 2622,
+        "endChar": 27
+      },
+      "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4748ef_a0e4fdbc",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-19T15:16:08Z",
+      "side": 1,
+      "message": "This test is great, thanks, but often problems are discovered at draw time. Could you please issue a draw call (`using drawQuad(), see the test above this one), and make sure the test passes?",
+      "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
