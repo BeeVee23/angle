@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae7b1ffb_2f54fba6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-20T23:58:51Z",
+      "side": 1,
+      "message": "This is really only fixable by the OEMs, so in a perfect world there is a xTS test that enforces these values are set on devices that support ANGLE. Something like the tests that verify ANGLE can be enabled or traces can be run with ANGLE. That may be a tough sell, but probably at least worth trying.\n\nThis is good too, since it allows game developers to report the warning to the OEM. Unfortunately, it\u0027s already too late to help them.",
+      "parentUuid": "1f646b16_1b54aabd",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2493551d_2823eda2",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1

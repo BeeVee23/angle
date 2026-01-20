@@ -18,6 +18,75 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b086cde_d6c4410d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-20T23:58:51Z",
+      "side": 1,
+      "message": "nit: \"are\"",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6276901_d111f5d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-20T23:58:51Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38354fde_13b87913",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-20T23:58:51Z",
+      "side": 1,
+      "message": "It would probably be good to support the `debug` prefix also, similar to the Android framework:\n\nhttps://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:frameworks/native/opengl/libs/EGL/egl_cache.cpp;drc\u003ddacc53147893d1390d237d4e9bb9089290bc508e;l\u003d245\n\nThis will allow developers to test enabling/disabling without having to do a full OS build.",
+      "range": {
+        "startLine": 2400,
+        "startChar": 55,
+        "endLine": 2400,
+        "endChar": 81
+      },
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad239272_a43c7723",
@@ -48,6 +117,24 @@
       "writtenOn": "2026-01-20T21:57:21Z",
       "side": 1,
       "message": "Please move these to `DisplayVkAndroid::initialize` so it only runs on Android. There is already an INFO log there about ANGLE version FYI.",
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8252836a_5ce52b79",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-20T23:58:51Z",
+      "side": 1,
+      "message": "Adding on to this, should this mention Android specifically? Or point to some link or documentation to explain how to fix the issue?",
+      "parentUuid": "12916a4f_59a6c521",
       "revId": "d1f04c19733099bad8baed77099f84681c218e76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
