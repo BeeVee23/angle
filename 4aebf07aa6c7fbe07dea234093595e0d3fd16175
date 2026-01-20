@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "4aebf07aa6c7fbe07dea234093595e0d3fd16175",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7371d5e_cf01faaf",
+        "filename": "gni/angle.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T19:36:26Z",
+      "side": 1,
+      "message": "Looking at https://ci.chromium.org/ui/p/chromium/builders/try/fuchsia-angle-try/32925/overview, I now understand why these are needed.\nBecause they are not defined when we build ANGLE inside Chromium.\nSo, could you add something similar to your new vars?\nBut needs to be `true` by default.\n\nAlso, should go on top, before their usage.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "4aebf07aa6c7fbe07dea234093595e0d3fd16175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
