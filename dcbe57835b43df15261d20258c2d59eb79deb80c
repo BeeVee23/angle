@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9566f4_4543c2b1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7506,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-20T20:59:54Z",
+      "side": 1,
+      "message": "Thanks! Updated. Now both outputs are acceptable here.",
+      "parentUuid": "998dd578_5ca90a37",
+      "revId": "dcbe57835b43df15261d20258c2d59eb79deb80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5e78d59_979404c1",
