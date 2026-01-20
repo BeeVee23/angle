@@ -234,6 +234,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a75a5e18_a9255c7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:57:46Z",
+      "side": 1,
+      "message": "\u003e Maybe you need to upload from a checkout that doesn\u0027t set the \"disable\" args?\n\neven if i upload the change from a checkout that enables these checkout wouldn\u0027t i just run into the same error later since my local checkout will always disable wgpu?",
+      "parentUuid": "b8939dcb_619675ef",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
