@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f646b16_1b54aabd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-20T18:20:32Z",
+      "side": 1,
+      "message": "Need to update this.  Note to Tim, the perf warning infrastructure isn\u0027t available at this point, we figure a regular warning is enough - it isn\u0027t going to fire very often.",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2493551d_2823eda2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-20T18:20:32Z",
+      "side": 1,
+      "message": "This is going to trigger on lots of existing Android devices.  Let\u0027s make this dynamic based on Android version.  With 17, it will bump to 128MB, but before that, it is 32MB.",
+      "range": {
+        "startLine": 2405,
+        "startChar": 21,
+        "endLine": 2405,
+        "endChar": 46
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
