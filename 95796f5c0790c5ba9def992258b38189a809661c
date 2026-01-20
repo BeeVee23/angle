@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73496037_8b9e4180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109584
+      },
+      "writtenOn": "2026-01-20T19:21:06Z",
+      "side": 1,
+      "message": "Could you PTAL? This metric expired in 2020. I\u0027m proposing removing its calculation/emittance",
+      "revId": "95796f5c0790c5ba9def992258b38189a809661c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
