@@ -258,6 +258,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0bcb735_bef38e54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T17:03:35Z",
+      "side": 1,
+      "message": "Ah, yeah.\nThis include is conditional\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Display.cpp;l\u003d83;drc\u003df5c6ec1046783cdb8ec4bfe0b4fe27b3f4e3c987\nbut export_targets doesn\u0027t understand that.\nThis can be worked around by adding to this ignore list\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/scripts/export_targets.py;l\u003d184;drc\u003d2a42e887afc0aa4a863ff2fb67f9163ebceedb90",
+      "parentUuid": "a75a5e18_a9255c7f",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
