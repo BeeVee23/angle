@@ -39,6 +39,30 @@
       },
       "revId": "5312083e8f89f8eab96a042504438400b5120403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc6d87b_94c22965",
+        "filename": "gni/angle.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T18:17:40Z",
+      "side": 1,
+      "message": "getting a build error -\n```\nbuild start: Ready 1 Pending 1\nERROR at //gni/angle.gni:52:8: Undefined identifier\n  if (!checkout_angle_cl_deps) {\n       ^---------------------\nSee //BUILD.gn:6:1: whence it was imported.\nimport(\"gni/angle.gni\")\n^---------------------\n```",
+      "parentUuid": "10cc0afb_1299c79f",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "5312083e8f89f8eab96a042504438400b5120403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
