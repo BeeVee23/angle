@@ -282,6 +282,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9af44d4_07d8bc29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T17:11:06Z",
+      "side": 1,
+      "message": "\u003e This can be worked around by adding to this ignore list\n\nnice! thanks yuly\n\nlet me give this a try. this may allow me to bring back the other checkout vars i had earlier",
+      "parentUuid": "f0bcb735_bef38e54",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
