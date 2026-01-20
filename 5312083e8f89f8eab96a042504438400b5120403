@@ -87,6 +87,30 @@
       },
       "revId": "5312083e8f89f8eab96a042504438400b5120403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e299a7f_1ba1dabe",
+        "filename": "gni/angle.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T18:51:08Z",
+      "side": 1,
+      "message": "next error -\n```\nbuild start: Ready 1 Pending 1\nERROR at //gni/angle.gni:56:29: Reading a variable defined in the same declare_args() call.\n\nIf you need to set the value of one arg based on another, put\nthem in two separate declare_args() calls, one after the other.\n\n  angle_enable_cl_testing \u003d angle_enable_cl \u0026\u0026 (is_linux || is_android)\n                            ^--------------\nSee //BUILD.gn:6:1: whence it was imported.\nimport(\"gni/angle.gni\")\n^---------------------\n```\n\nmoved things around a bit but it looks a bit redundant since `angle_enable_cl` is set to false unconditionally, let me know if this needs more work",
+      "parentUuid": "53cef055_86be4a33",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "5312083e8f89f8eab96a042504438400b5120403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
