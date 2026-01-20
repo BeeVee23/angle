@@ -2396,6 +2396,23 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
 
     mGlobalOps = globalOps;
 
+    bool blobcacheMultifileEnabled =
+        angle::GetEnvironmentVarOrAndroidProperty("", "ro.egl.blobcache.multifile") == "true";
+    std::string BlobcacheMultifileLimitStr =
+        angle::GetEnvironmentVarOrAndroidProperty("", "ro.egl.blobcache.multifile_limit");
+    size_t blobcacheMultifileLimit =
+        BlobcacheMultifileLimitStr.empty() ? 0 : std::stoul(BlobcacheMultifileLimitStr);
+    constexpr size_t kRecommendedBlobcacheSize = 128 * 1024 * 1024;
+    if (!blobcacheMultifileEnabled)
+    {
+        WARN() << "GL performance: HIGH: EGL blobcache multifile is not enabled.";
+    }
+    else if (blobcacheMultifileLimit < kRecommendedBlobcacheSize)
+    {
+        WARN() << "GL performance: HIGH: EGL blobcache multifile size (" << blobcacheMultifileLimit
+               << ") is smaller than the recommended size (" << kRecommendedBlobcacheSize << ").";
+    }
+
     // While the validation layer is loaded by default whenever present, apidump layer
     // activation is controlled by an environment variable/android property allowing
     // the two layers to be controlled independently.
