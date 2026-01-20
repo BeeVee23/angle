@@ -80,6 +80,24 @@
       "message": "This test on the other hand needs to be simplified, it\u0027s unclear where in the math the precisions make any difference.\n\nThe matrices are identity, I suspect the VS stuff have nothing to do with the results, so the VS could be a simple passthrough of position/normal attributes to varyings. In the FS, likely what\u0027s making any difference is `uLightPosition` being far away, so maybe all this test is doing is observing `normalize(10000.0f, 10000.0f, 10000.0f)` in different precisions?",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844aa5b9_bf36a9b6",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-20T22:43:11Z",
+      "side": 1,
+      "message": "Added precisions to these tests as well, removed the matrices, and simplified the VS.\nIt looks like the calculation regarding `uLightPosition` is indeed involved. Changing `uLightPosition` to `mediump` still passes the test. However, subtracting a `mediump` value from it before `normalize()` seems to change the output to black screen for P4 `OpenGLES`.",
+      "parentUuid": "371cdf4a_80b419cf",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
