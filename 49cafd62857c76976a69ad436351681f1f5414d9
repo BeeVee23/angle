@@ -306,6 +306,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4af21c9_11e023a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T17:33:04Z",
+      "side": 1,
+      "message": "adding to ignore list worked\n\nre: \u003e Please make these automatically false if the checkout_* custom vars are False\n\nin which file do you suggest i add this code -\n```\nif (!checkout_angle_cl_deps) {\n  angle_enable_cl \u003d false\n}\n\nif (!checkout_angle_dawn_deps) {\n  angle_enable_wgpu \u003d false\n}\n```",
+      "parentUuid": "f9af44d4_07d8bc29",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
