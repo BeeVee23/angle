@@ -330,6 +330,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db1439ee_ef9fce39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T18:07:16Z",
+      "side": 1,
+      "message": "angle_enable_wgpu looks good already.\nSuggested a location for angle_enable_cl in the other comment.",
+      "parentUuid": "a4af21c9_11e023a9",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5312083e8f89f8eab96a042504438400b5120403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cc0afb_1299c79f",
+        "filename": "gni/angle.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T18:07:16Z",
+      "side": 1,
+      "message": "I think here will be good.\nSomething like\n```\nif (!checkout_angle_cl_deps) {\n  angle_enable_cl \u003d false\n}\n```",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "5312083e8f89f8eab96a042504438400b5120403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
