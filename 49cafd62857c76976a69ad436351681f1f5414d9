@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbc97a5_4621a7f3",
+        "filename": ".gitmodules",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:29:49Z",
+      "side": 1,
+      "message": "\u003e but I won\u0027t say no if you add it\n\nsorry, dont have the bandwidth for such large changes. going to exclude rust and opencl-docs for now",
+      "parentUuid": "00d3396c_891d737c",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9368846_7e7a4c62",
@@ -95,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1220aa29_6958c390",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:29:49Z",
+      "side": 1,
+      "message": "cant exclude docs due to python script unconditionally requiring it but yes for the rest of them",
+      "parentUuid": "a9368846_7e7a4c62",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b6fc90e_e869e0f2",
@@ -108,6 +150,30 @@
       "writtenOn": "2026-01-19T18:31:31Z",
       "side": 1,
       "message": "Please make these automatically `false` if the checkout_* custom vars are `False`.\nE.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/gni/angle.gni;l\u003d107;drc\u003d62f474fe1815c0d683dfcfe82fc69db962308740\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/BUILD.gn;l\u003d10;drc\u003d9e39340711594a271473dc95cb717884d0f304a0",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7060f6_ffb10845",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:29:49Z",
+      "side": 1,
+      "message": "as soon as i add in this -\n```\ndiff --git a/gni/angle.gni b/gni/angle.gni\nindex ad312860e2..f4780eb089 100644\n--- a/gni/angle.gni\n+++ b/gni/angle.gni\n@@ -216,7 +216,7 @@ declare_args() {\n   angle_enable_wgpu \u003d\n       !is_official_build \u0026\u0026 !(is_android || is_fuchsia || angle_is_winuwp) \u0026\u0026\n       (!is_win || is_clang) \u0026\u0026 (!is_linux || angle_use_x11) \u0026\u0026\n-      defined(angle_dawn_dir)\n+      defined(angle_dawn_dir) \u0026\u0026 checkout_angle_dawn_deps\n }\n```\ni get this presubmit error -\n```\nWarning in //:libANGLE_no_vulkan: src/libANGLE/Display.cpp: Included file must be listed in the GN target or its public dependency: b\u0027libANGLE/renderer/wgpu/DisplayWgpu_api.h\u0027\nTraceback (most recent call last):\n  File \"/workspace/angle/scripts/export_targets.py\", line 352, in \u003cmodule\u003e\n    libraries \u003d gather_libraries(ROOTS, descs)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/angle/scripts/export_targets.py\", line 347, in gather_libraries\n    dag_traverse(roots, fn)\n  File \"/workspace/angle/scripts/export_targets.py\", line 110, in dag_traverse\n    recurse(x)\n  File \"/workspace/angle/scripts/export_targets.py\", line 103, in recurse\n    recurse(x)\n  File \"/workspace/angle/scripts/export_targets.py\", line 103, in recurse\n    recurse(x)\n  File \"/workspace/angle/scripts/export_targets.py\", line 103, in recurse\n    recurse(x)\n  File \"/workspace/angle/scripts/export_targets.py\", line 95, in recurse\n    t \u003d pre_recurse_func(key)\n        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/angle/scripts/export_targets.py\", line 341, in fn\n    assert has_all_includes(target_name, descs), target_name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: //:libANGLE_no_vulkan\n```",
+      "parentUuid": "8b6fc90e_e869e0f2",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -167,6 +233,41 @@
       "side": 1,
       "message": "Because of this unconditional include\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/testing/test.gni;l\u003d14;drc\u003d7d8be92d10df25549400d2cbe47548e0ddc1c702",
       "parentUuid": "9fdfc690_9078acf5",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549ca35d_ec282629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:29:49Z",
+      "side": 1,
+      "message": "\u003e Because of this unconditional include\n\nyes, that is exactly right but if i make the include conditional to `enable_rust` i get \"undeclared variable\" error\n\n\u003e You could perhaps live with that for a few months and remove the flag that\u0027s trying to disable rust in this CL?\n\noptimizing for ROI, i think im going to confine the flags to opencl and dawn",
+      "parentUuid": "6a484670_09924e70",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2994d3a4_f008346c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:29:49Z",
+      "side": 1,
+      "message": "im now seeing presubmit errors related to wgpu -\n```\n** Presubmit Messages: 1 **\nrun_code_generation\nvpython3 /workspace/angle/scripts/run_code_generation.py --verify-no-dirty (1.05s)\n\n** Presubmit ERRORS: 1 **\nUnable to run gn gen for export_targets.py: ERROR at //src/libANGLE/renderer/wgpu/BUILD.gn:7:1: Unable to load \"/workspace/angle/third_party/dawn/scripts/dawn_features.gni\".\nimport(\"//third_party/dawn/scripts/dawn_features.gni\")\n^----------------------------------------------------\nSee //BUILD.gn:984:18: which caused the file to be included.\n    configs +\u003d [ \"src/libANGLE/renderer/wgpu:angle_wgpu_backend_config\" ]\n                 ^-----------------------------------------------------\n```\n\nfeels like presubmit needs to be reworked to account for gni overrides, otherwise it feels a bit half-baked, sigh",
       "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
