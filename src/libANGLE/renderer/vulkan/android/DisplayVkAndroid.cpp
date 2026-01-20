@@ -18,6 +18,7 @@
 #include <vulkan/vulkan.h>
 
 #include "common/angle_version_info.h"
+#include "common/system_utils.h"
 #include "libANGLE/renderer/driver_utils.h"
 #include "libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.h"
 #include "libANGLE/renderer/vulkan/android/WindowSurfaceVkAndroid.h"
@@ -37,6 +38,37 @@ egl::Error DisplayVkAndroid::initialize(egl::Display *display)
     strstr << "Version (" << angle::GetANGLEVersionString() << "), ";
     strstr << "Renderer (" << mRenderer->getRendererDescription() << ")";
     __android_log_print(ANDROID_LOG_INFO, "ANGLE", "%s", strstr.str().c_str());
+
+    // Check if Android blobcache multifile is enabled or not, and whether the recommended size is
+    // met. Android version < 17, 32MB, else 128MB. Ref:
+    // https://android.googlesource.com/platform/frameworks/native/+/master/opengl/libs/EGL/egl_cache.cpp#237
+    bool blobcacheMultifileEnabled =
+        angle::GetEnvironmentVarOrAndroidProperty("", "ro.egl.blobcache.multifile") == "true";
+    std::string BlobcacheMultifileLimitStr =
+        angle::GetEnvironmentVarOrAndroidProperty("", "ro.egl.blobcache.multifile_limit");
+    size_t blobcacheMultifileLimit =
+        BlobcacheMultifileLimitStr.empty() ? 0 : std::stoul(BlobcacheMultifileLimitStr);
+    std::string androidVersionReleaseStr =
+        angle::GetEnvironmentVarOrAndroidProperty("", "ro.build.version.release");
+    size_t androidVersionRelease =
+        androidVersionReleaseStr.empty() ? 0 : std::stoul(androidVersionReleaseStr);
+    size_t recommendedBlobcacheSize = 32 * 1024 * 1024;
+    if (androidVersionRelease >= 17)
+    {
+        recommendedBlobcacheSize = 128 * 1024 * 1024;
+    }
+    if (!blobcacheMultifileEnabled)
+    {
+        __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+                            "GL performance: HIGH: EGL blobcache multifile is not enabled.");
+    }
+    else if (blobcacheMultifileLimit < recommendedBlobcacheSize)
+    {
+        __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+                            "GL performance: HIGH: EGL blobcache multifile size (%zu) is smaller "
+                            "than the recommended size (%zu).",
+                            blobcacheMultifileLimit, recommendedBlobcacheSize);
+    }
 
     return egl::NoError();
 }
