@@ -184,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d341deb3_6a5f3eec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:42:20Z",
+      "side": 1,
+      "message": "no longer relevant",
+      "parentUuid": "9f7060f6_ffb10845",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d316299_81bf1a42",
@@ -268,6 +292,24 @@
       "writtenOn": "2026-01-20T16:29:49Z",
       "side": 1,
       "message": "im now seeing presubmit errors related to wgpu -\n```\n** Presubmit Messages: 1 **\nrun_code_generation\nvpython3 /workspace/angle/scripts/run_code_generation.py --verify-no-dirty (1.05s)\n\n** Presubmit ERRORS: 1 **\nUnable to run gn gen for export_targets.py: ERROR at //src/libANGLE/renderer/wgpu/BUILD.gn:7:1: Unable to load \"/workspace/angle/third_party/dawn/scripts/dawn_features.gni\".\nimport(\"//third_party/dawn/scripts/dawn_features.gni\")\n^----------------------------------------------------\nSee //BUILD.gn:984:18: which caused the file to be included.\n    configs +\u003d [ \"src/libANGLE/renderer/wgpu:angle_wgpu_backend_config\" ]\n                 ^-----------------------------------------------------\n```\n\nfeels like presubmit needs to be reworked to account for gni overrides, otherwise it feels a bit half-baked, sigh",
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12c548d_fd76e06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-20T16:42:20Z",
+      "side": 1,
+      "message": "no longer relevant",
+      "parentUuid": "2994d3a4_f008346c",
       "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
