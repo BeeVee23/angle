@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8939dcb_619675ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T16:52:59Z",
+      "side": 1,
+      "message": "I think still relevant for angle_enable_cl.\nI don\u0027t understand how you got the above error, because the default should be WebGPU enabled.\nMaybe you need to upload from a checkout that doesn\u0027t set the \"disable\" args?",
+      "parentUuid": "d341deb3_6a5f3eec",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "49cafd62857c76976a69ad436351681f1f5414d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d316299_81bf1a42",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
