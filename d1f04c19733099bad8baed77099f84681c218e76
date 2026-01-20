@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70502a4d_6a87f793",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-20T21:57:21Z",
+      "side": 1,
+      "message": "```suggestion\nVulkan: Log perf msg if blobcache isn\u0027t configured correctly\n```",
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad239272_a43c7723",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-20T21:57:21Z",
+      "side": 1,
+      "message": "FYI, we usually use INFO for these",
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12916a4f_59a6c521",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-20T21:57:21Z",
+      "side": 1,
+      "message": "Please move these to `DisplayVkAndroid::initialize` so it only runs on Android. There is already an INFO log there about ANGLE version FYI.",
+      "revId": "d1f04c19733099bad8baed77099f84681c218e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
