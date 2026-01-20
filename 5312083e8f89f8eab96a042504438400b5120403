@@ -63,6 +63,30 @@
       },
       "revId": "5312083e8f89f8eab96a042504438400b5120403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53cef055_86be4a33",
+        "filename": "gni/angle.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T18:29:10Z",
+      "side": 1,
+      "message": "I think you need to\nimport(\"//build/config/gclient_args.gni\")\non top.",
+      "parentUuid": "2fc6d87b_94c22965",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "5312083e8f89f8eab96a042504438400b5120403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
