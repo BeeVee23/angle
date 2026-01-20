@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c633f9fa_24fc3a31",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4512,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-01-20T19:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f3eff0_1b6167b1",
+      "range": {
+        "startLine": 4512,
+        "startChar": 5,
+        "endLine": 4512,
+        "endChar": 29
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59406894_fe0b21a4",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-01-09T22:24:36Z",
       "side": 1,
       "message": "Can this be null?",
+      "range": {
+        "startLine": 4526,
+        "startChar": 27,
+        "endLine": 4526,
+        "endChar": 41
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7385858d_ab870cf2",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4526,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-01-20T19:13:42Z",
+      "side": 1,
+      "message": "No, textureID comes from getBoundTexturesForCapture()` in the current `gl::State`.",
+      "parentUuid": "59406894_fe0b21a4",
       "range": {
         "startLine": 4526,
         "startChar": 27,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c75ccd0_d3cc29d3",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4530,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-01-20T19:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b233f2e_03ed3ce8",
+      "range": {
+        "startLine": 4530,
+        "startChar": 0,
+        "endLine": 4530,
+        "endChar": 46
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599b07ac_d210952f",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cfd9ae3_1ef79755",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4701,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-01-20T19:13:42Z",
+      "side": 1,
+      "message": "The normal case in the previous check is that apiTextureID is zero and replayTextureID is non-zero, and so this texture needs to be handled in `SetupReplayXxx()`. If this is true we know we cannot be zombied so we skip the check.",
+      "parentUuid": "599b07ac_d210952f",
+      "range": {
+        "startLine": 4701,
+        "startChar": 20,
+        "endLine": 4701,
+        "endChar": 39
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d42f20f_52a2e242",
@@ -106,6 +202,30 @@
       "writtenOn": "2026-01-09T22:24:36Z",
       "side": 1,
       "message": "Can we add an INFO() message here to detect when this has happened?",
+      "range": {
+        "startLine": 4704,
+        "startChar": 0,
+        "endLine": 4704,
+        "endChar": 29
+      },
+      "revId": "b7309cb97ef077d96227fb007420d29357fa8356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82153308_1769ee30",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4704,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-01-20T19:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d42f20f_52a2e242",
       "range": {
         "startLine": 4704,
         "startChar": 0,
