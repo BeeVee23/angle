@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea25300_d92ecc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-20T15:00:36Z",
+      "side": 1,
+      "message": "I added S24 and Pixel 6 exp trybots, PTAL if they are green before landing.",
+      "revId": "fea02d407232166243ed05684cfa70f0e6c55f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
