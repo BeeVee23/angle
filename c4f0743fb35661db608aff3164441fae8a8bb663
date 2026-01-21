@@ -80,6 +80,30 @@
       },
       "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c930a1b1_da85562f",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-21T01:52:57Z",
+      "side": 1,
+      "message": "I think that\u0027s okay actually, if it matches existing output of `ANGLE_PERF_WARNING` and is visible in Release builds.  I think ANGLE\u0027s `INFO()` macro will not print in Release builds without `angle_always_log_info \u003d true`.",
+      "parentUuid": "6c7835cc_97ac036b",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
