@@ -505,6 +505,8 @@ angle::Result FramebufferWgpu::flushDeferredClears(ContextWgpu *contextWgpu)
     ANGLE_TRY(contextWgpu->startRenderPass(mCurrentRenderPassDesc));
     ANGLE_TRY(contextWgpu->endRenderPass(webgpu::RenderPassClosureReason::NewRenderPass));
 
+    mDeferredClears.reset();
+
     return angle::Result::Continue;
 }
 

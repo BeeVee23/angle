@@ -81,6 +81,7 @@ ContextWgpu::ContextWgpu(const gl::State &state, gl::ErrorSet *errorSet, Display
         DIRTY_BIT_RENDER_PIPELINE_BINDING,  // The pipeline needs to be bound for each renderpass
         DIRTY_BIT_VIEWPORT,
         DIRTY_BIT_SCISSOR,
+        DIRTY_BIT_STENCIL_REF,
         DIRTY_BIT_BLEND_CONSTANT,
         DIRTY_BIT_VERTEX_BUFFERS,
         DIRTY_BIT_INDEX_BUFFER,
@@ -770,6 +771,29 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 {
                     invalidateCurrentRenderPipeline();
                 }
+
+                if (glState.getDepthStencilState().stencilMask !=
+                    glState.getDepthStencilState().stencilBackMask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
+
+                if (mRenderPipelineDesc.setStencilReadMask(
+                        glState.getDepthStencilState().stencilMask))
+                {
+                    invalidateCurrentRenderPipeline();
+                }
+
+                if (glState.getStencilRef() != glState.getStencilBackRef())
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil refs..
+                    UNIMPLEMENTED();
+                }
+
+                mDirtyBits.set(DIRTY_BIT_STENCIL_REF);
                 break;
             case gl::state::DIRTY_BIT_STENCIL_FUNCS_BACK:
                 if (mRenderPipelineDesc.setStencilBackFunc(
@@ -778,6 +802,23 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 {
                     invalidateCurrentRenderPipeline();
                 }
+
+                if (glState.getDepthStencilState().stencilMask !=
+                    glState.getDepthStencilState().stencilBackMask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
+
+                if (glState.getStencilRef() != glState.getStencilBackRef())
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil refs.
+                    UNIMPLEMENTED();
+                }
+
+                mDirtyBits.set(DIRTY_BIT_STENCIL_REF);
                 break;
             case gl::state::DIRTY_BIT_STENCIL_OPS_FRONT:
             {
@@ -808,6 +849,14 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             }
             break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_FRONT:
+                if (glState.getDepthStencilState().stencilWritemask !=
+                    glState.getDepthStencilState().stencilBackWritemask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
+
                 if (mRenderPipelineDesc.setStencilWriteMask(
                         glState.getDepthStencilState().stencilWritemask))
                 {
@@ -815,6 +864,13 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 }
                 break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_BACK:
+                if (glState.getDepthStencilState().stencilWritemask !=
+                    glState.getDepthStencilState().stencilBackWritemask)
+                {
+                    // This backend implements WebGL which doesn't support separate back and front
+                    // stencil masks.
+                    UNIMPLEMENTED();
+                }
                 break;
             case gl::state::DIRTY_BIT_CULL_FACE_ENABLED:
             case gl::state::DIRTY_BIT_CULL_FACE:
@@ -1245,6 +1301,16 @@ angle::Result ContextWgpu::setupDraw(const gl::Context *context,
 
                 case DIRTY_BIT_SCISSOR:
                     ANGLE_TRY(handleDirtyScissor(&dirtyBitIter));
+                    break;
+
+                case DIRTY_BIT_STENCIL_REF:
+                    mCommandBuffer.setStencilReference(mState.getStencilRef());
+                    if (mState.getStencilRef() != mState.getStencilBackRef())
+                    {
+                        // This backend implements WebGL which doesn't support separate back and
+                        // front stencil masks.
+                        UNIMPLEMENTED();
+                    }
                     break;
 
                 case DIRTY_BIT_BLEND_CONSTANT:
