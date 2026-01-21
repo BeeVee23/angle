@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c371e12_39a1dcdb",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2026-01-21T10:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a1b13e_67b83ba1",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 83
+      },
+      "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "207d5cb9_7b172bc8",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff81428_9d9817bd",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2026-01-21T10:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "207d5cb9_7b172bc8",
+      "range": {
+        "startLine": 2621,
+        "startChar": 0,
+        "endLine": 2622,
+        "endChar": 27
+      },
+      "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a4748ef_a0e4fdbc",
@@ -101,6 +149,24 @@
       "writtenOn": "2026-01-19T15:16:08Z",
       "side": 1,
       "message": "This test is great, thanks, but often problems are discovered at draw time. Could you please issue a draw call (`using drawQuad(), see the test above this one), and make sure the test passes?",
+      "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b4a733_c26dd835",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 3718805
+      },
+      "writtenOn": "2026-01-21T10:34:54Z",
+      "side": 1,
+      "message": "Draw call and pixel check are added now.",
+      "parentUuid": "0a4748ef_a0e4fdbc",
       "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
