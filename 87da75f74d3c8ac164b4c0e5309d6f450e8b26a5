@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cef47ab_1fea13a7",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-21T05:19:06Z",
+      "side": 1,
+      "message": "Drive by, typo with `so so` here and in `DisplayMtl.mm`",
+      "revId": "87da75f74d3c8ac164b4c0e5309d6f450e8b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
