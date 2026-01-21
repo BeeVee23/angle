@@ -535,6 +535,7 @@ ANGLETestBase::ANGLETestBase(const PlatformParameters &params)
       mCurrentParams(nullptr),
       mFixture(nullptr)
 {
+    mIsSetUp = false;
     // Override the default platform methods with the ANGLE test methods pointer.
     PlatformParameters withMethods            = params;
     withMethods.eglParameters.platformMethods = &gDefaultPlatformMethods;
@@ -945,6 +946,11 @@ void ANGLETestBase::ANGLETestTearDown()
 {
     mTearDownCalled              = true;
     gPlatformContext.currentTest = nullptr;
+
+    if (!mIsSetUp)
+    {
+        return;
+    }
 
     if (IsWindows())
     {

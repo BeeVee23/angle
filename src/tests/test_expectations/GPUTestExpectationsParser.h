@@ -52,6 +52,7 @@ class GPUTestExpectationsParser
     int32_t getTestExpectation(const std::string &testName);
     int32_t getTestExpectationWithConfig(const GPUTestConfig &config, const std::string &testName);
     void setTestExpectationsAllowMask(uint32_t mask) { mExpectationsAllowMask = mask; }
+    std::vector<std::string> getTestNamesWithExpectation(int32_t expectation) const;
 
   private:
     struct GPUTestExpectationEntry

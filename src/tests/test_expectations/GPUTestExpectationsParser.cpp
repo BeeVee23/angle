@@ -766,4 +766,18 @@ GPUTestExpectationsParser::GPUTestExpectationEntry::GPUTestExpectationEntry()
     : testExpectation(0), lineNumber(0)
 {}
 
+std::vector<std::string> GPUTestExpectationsParser::getTestNamesWithExpectation(
+    int32_t expectation) const
+{
+    std::vector<std::string> testNames;
+    for (const auto &entry : mEntries)
+    {
+        if (entry.testExpectation == expectation)
+        {
+            testNames.push_back(entry.testName);
+        }
+    }
+    return testNames;
+}
+
 }  // namespace angle

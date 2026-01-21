@@ -184,6 +184,11 @@ class TestSuite
         mTestExpectationsParser.setTestExpectationsAllowMask(mask);
     }
 
+    const GPUTestExpectationsParser &getTestExpectationsParser() const
+    {
+        return mTestExpectationsParser;
+    }
+
     const std::string &getTestExecutableName() const { return mTestExecutableName; }
 
   private:

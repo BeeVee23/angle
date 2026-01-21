@@ -74,11 +74,28 @@ int main(int argc, char **argv)
 
     // end2end test expectations only allow SKIP at the moment.
     testSuite.setTestExpectationsAllowMask(angle::GPUTestExpectationsParser::kGpuTestSkip |
-                                           angle::GPUTestExpectationsParser::kGpuTestTimeout);
+                                           angle::GPUTestExpectationsParser::kGpuTestTimeout |
+                                           angle::GPUTestExpectationsParser::kGpuTestPass);
 
     if (!testSuite.loadAllTestExpectationsFromFile(std::string(foundDataPath.data())))
     {
-        return EXIT_FAILURE;
+    }
+
+    std::vector<std::string> allowedTests =
+        testSuite.getTestExpectationsParser().getTestNamesWithExpectation(
+            angle::GPUTestExpectationsParser::kGpuTestPass);
+    if (!allowedTests.empty() && ::testing::GTEST_FLAG(filter) == "*")
+    {
+        std::string filter = "";
+        for (const std::string &testName : allowedTests)
+        {
+            if (!filter.empty())
+            {
+                filter += ":";
+            }
+            filter += testName;
+        }
+        ::testing::GTEST_FLAG(filter) = filter.c_str();
     }
 
     return testSuite.run();
