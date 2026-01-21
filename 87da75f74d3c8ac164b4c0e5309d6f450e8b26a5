@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febed484_47382fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-21T17:37:36Z",
+      "side": 1,
+      "message": "Good call!",
+      "parentUuid": "e7b7dfaa_45afb448",
+      "revId": "87da75f74d3c8ac164b4c0e5309d6f450e8b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cef47ab_1fea13a7",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-21T05:19:06Z",
       "side": 1,
       "message": "Drive by, typo with `so so` here and in `DisplayMtl.mm`",
+      "revId": "87da75f74d3c8ac164b4c0e5309d6f450e8b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d302b432_1eb2ca9c",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-21T17:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cef47ab_1fea13a7",
       "revId": "87da75f74d3c8ac164b4c0e5309d6f450e8b26a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
