@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45d1e8e_aa338cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-21T16:29:31Z",
+      "side": 1,
+      "message": "PTAL. The P10 failures are expected, this bot isn\u0027t stable yet. It doesn\u0027t crash in the glClearTexImage call anymore though.",
+      "revId": "09a446a8acc61560d342056cfba340ed92e9c0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
