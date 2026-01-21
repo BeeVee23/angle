@@ -4348,7 +4348,18 @@ angle::Result TextureVk::initImageViews(ContextVk *contextVk, uint32_t levelCoun
     const bool sized                   = baseLevelDesc.format.info->sized;
 
     const angle::Format &intendedFormat = mImage->getIntendedFormat();
+    const angle::FormatID &actualFormatID = mImage->getActualFormatID();
     gl::SwizzleState formatSwizzle      = GetFormatSwizzle(intendedFormat, sized);
+    // KHR_maintenance5 supports A8_UNORM on Vulkan. In case it is not supported, or for other
+    // alpha-only formats, the alpha of the image view is swizzled to the red component.
+    if ((intendedFormat.id == angle::FormatID::A8_UNORM &&
+         actualFormatID != angle::FormatID::A8_UNORM) ||
+        intendedFormat.id == angle::FormatID::A16_FLOAT ||
+        intendedFormat.id == angle::FormatID::A32_FLOAT)
+    {
+        formatSwizzle.swizzleAlpha = GL_RED;
+    }
+
     gl::SwizzleState readSwizzle        = ApplySwizzle(formatSwizzle, mState.getSwizzleState());
 
     // Use this as a proxy for the SRGB override & skip decode settings.

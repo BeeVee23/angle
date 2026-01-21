@@ -162,6 +162,13 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
                 ? 1
                 : 0;
 
+    // KHR_maintenance5 is required for A8_UNORM. Therefore, in case of fallback, A8_UNORM should
+    // not be picked if this feature is disabled.
+    if (info[0].format == angle::FormatID::A8_UNORM)
+    {
+        skip = renderer->getFeatures().supportsMaintenance5.enabled ? skip : 1;
+    }
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (!IsFilterableFormat(format))
@@ -230,6 +237,7 @@ bool HasEmulatedImageChannels(const angle::Format &intendedFormat,
     return (intendedFormat.alphaBits == 0 && actualFormat.alphaBits > 0) ||
            (intendedFormat.blueBits == 0 && actualFormat.blueBits > 0) ||
            (intendedFormat.greenBits == 0 && actualFormat.greenBits > 0) ||
+           (intendedFormat.redBits == 0 && actualFormat.redBits > 0) ||
            (intendedFormat.depthBits == 0 && actualFormat.depthBits > 0) ||
            (intendedFormat.stencilBits == 0 && actualFormat.stencilBits > 0);
 }
@@ -784,7 +792,7 @@ gl::SwizzleState GetFormatSwizzle(const angle::Format &angleFormat, const bool s
         else
         {
             swizzleRGB = GL_ZERO;
-            swizzleA   = GL_RED;
+            swizzleA   = GL_ALPHA;
         }
         internalSwizzle.swizzleRed   = swizzleRGB;
         internalSwizzle.swizzleGreen = swizzleRGB;
