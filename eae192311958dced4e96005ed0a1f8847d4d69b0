@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e220fb0d_c2432623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T02:04:40Z",
+      "side": 1,
+      "message": "Hi @cnorthrop@google.com, I\u0027ve updated the CL to address the latest comment. Please review again when able. Thanks.",
+      "revId": "eae192311958dced4e96005ed0a1f8847d4d69b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

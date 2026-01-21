@@ -104,6 +104,30 @@
       },
       "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b6ed0b_e1e3626a",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T02:04:40Z",
+      "side": 1,
+      "message": "I\u0027ve updated the CL to switch back to using WARM(), here is the example output.\n\n$ adb shell setprop debug.egl.blobcache.multifile_limit 1024\n```\n01-21 02:00:55.336 13180 13212 W ANGLE   : WARN: DisplayVkAndroid.cpp:84 (initialize): GL performance: HIGH: EGL blobcache multifile size (1024) is smaller than the recommended size (33554432).\n```",
+      "parentUuid": "c930a1b1_da85562f",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
