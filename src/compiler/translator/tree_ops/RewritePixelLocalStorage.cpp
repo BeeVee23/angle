@@ -399,10 +399,11 @@ class RewritePLSToImagesTraverser : public RewritePLSTraverser
         // variable. (noncoherent is not valid for images.)
         imageLayoutQualifier.noncoherent = false;
         imageLayoutQualifier.rasterOrdered =
-            !noncoherentPLS && (mCompileOptions->pls.fragmentSyncType ==
-                                    ShFragmentSynchronizationType::RasterizerOrderViews_D3D ||
-                                mCompileOptions->pls.fragmentSyncType ==
-                                    ShFragmentSynchronizationType::RasterOrderGroups_Metal);
+            (!noncoherentPLS && (mCompileOptions->pls.fragmentSyncType ==
+                                     ShFragmentSynchronizationType::RasterizerOrderViews_D3D ||
+                                 mCompileOptions->pls.fragmentSyncType ==
+                                     ShFragmentSynchronizationType::RasterOrderGroups_Metal)) ||
+            mCompileOptions->pls.coherencyAlwaysRequired;
         if (!noncoherentPLS)
         {
             mAllPLSVarsNoncoherent = false;
