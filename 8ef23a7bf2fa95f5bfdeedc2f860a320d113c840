@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad221740_5967ced0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T00:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f646b16_1b54aabd",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2493551d_2823eda2",
@@ -61,6 +85,30 @@
       "writtenOn": "2026-01-20T18:20:32Z",
       "side": 1,
       "message": "This is going to trigger on lots of existing Android devices.  Let\u0027s make this dynamic based on Android version.  With 17, it will bump to 128MB, but before that, it is 32MB.",
+      "range": {
+        "startLine": 2405,
+        "startChar": 21,
+        "endLine": 2405,
+        "endChar": 46
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e2be9f_ceac28d3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2405,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T00:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2493551d_2823eda2",
       "range": {
         "startLine": 2405,
         "startChar": 21,
