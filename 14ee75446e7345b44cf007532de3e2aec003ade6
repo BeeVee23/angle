@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf6b5ca_c07214d2",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-21T16:09:48Z",
+      "side": 1,
+      "message": "Unfortunate annoyance due to borrow checker: https://chat.google.com/room/AAAAouY3z6s/NV_Ng4jsq30\n\nThis transformation was the trickiest so far, but in the end wasn\u0027t that complicated once I wrote down all that needs to be done (see the big comment above). It\u0027s about the same LOC as the AST transformation, though it doesn\u0027t have its bugs (see the new test).",
+      "range": {
+        "startLine": 443,
+        "startChar": 73,
+        "endLine": 443,
+        "endChar": 78
+      },
+      "revId": "14ee75446e7345b44cf007532de3e2aec003ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb8492b_904238ce",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-21T16:09:48Z",
+      "side": 1,
+      "message": "Temp duplicate code from `MonomorphizeUnsupportedFunctions`, that you can delete as soon as `PullExpressionsIntoFunctions` (I suspect) is ported. I\u0027m not sure if there\u0027s much in `PullExpressionsIntoFunctions` you might even need.",
+      "revId": "14ee75446e7345b44cf007532de3e2aec003ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
