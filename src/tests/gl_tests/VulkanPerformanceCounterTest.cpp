@@ -8620,6 +8620,84 @@ TEST_P(VulkanPerformanceCounterTest_MSAA, SwapAfterClearOnMultisampledFBOShouldN
     EXPECT_EQ(getPerfCounters().swapchainResolveOutsideSubpass, expectedResolvesOutside);
 }
 
+TEST_P(VulkanPerformanceCounterTest_MSAA, MultisampleDepthClear)
+{
+    // http://anglebug.com/40096654
+    ANGLE_SKIP_TEST_IF(IsAndroid() && IsOpenGLES());
+
+    ANGLE_GL_PROGRAM(drawRed, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());
+    ANGLE_GL_PROGRAM(drawGreen, essl3_shaders::vs::Simple(), essl3_shaders::fs::Green());
+    ANGLE_GL_PROGRAM(drawBlue, essl3_shaders::vs::Simple(), essl3_shaders::fs::Blue());
+
+    constexpr GLsizei kWidth  = 256;
+    constexpr GLsizei kHeight = 256;
+    // Setup framebufferResolved and draw blue
+    GLRenderbuffer colorResolved;
+    glBindRenderbuffer(GL_RENDERBUFFER, colorResolved);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_RGBA8, kWidth, kHeight);
+    GLFramebuffer framebufferResolved;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorResolved);
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_PIXEL_COLOR_EQ(255, 0, GLColor::black);
+
+    // Setup framebufferMS and draw green
+    GLsizei kSamples = 2;
+    GLRenderbuffer depthMS;
+    glBindRenderbuffer(GL_RENDERBUFFER, depthMS);
+    glRenderbufferStorageMultisample(GL_RENDERBUFFER, kSamples, GL_DEPTH_COMPONENT24,
+                                     kSamples * kWidth, kSamples * kHeight);
+    GLRenderbuffer colorMS;
+    glBindRenderbuffer(GL_RENDERBUFFER, colorMS);
+    glRenderbufferStorageMultisample(GL_RENDERBUFFER, kSamples, GL_RGBA8, kSamples * kWidth,
+                                     kSamples * kHeight);
+    GLFramebuffer framebufferMS;
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferMS);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, depthMS);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorMS);
+    // Clear depth buffer to 0.5 and color to blue.
+    glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+    GLfloat depthValue = 0.0f;
+    glClearDepthf(depthValue * 0.5f + 0.5f);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    // glEnable(GL_DEPTH_TEST);
+    // glDepthFunc(GL_EQUAL);
+    // drawQuad(drawRed, essl3_shaders::PositionAttrib(), 0.0f);
+    //  drawQuadToVerifyDepthValue
+    GLfloat kErrorTolerance = 0.01f;
+    glDepthMask(GL_FALSE);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue + kErrorTolerance);
+    glDepthFunc(GL_GREATER);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue - kErrorTolerance);
+
+    // Resolve the color buffer to make sure the above draw worked correctly, which in turn implies
+    // that the multisampled depth clear worked.
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER, colorResolved);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, framebufferMS);
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_COLOR_BUFFER_BIT,
+                      GL_NEAREST);
+
+#if 1
+    // Bind framebufferMS and do masked clear of blue channel
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferMS);
+    glClearColor(0.0f, 0.0f, 1.0f, 1.0f);
+    glColorMask(false, false, true, false);
+    glClear(GL_COLOR_BUFFER_BIT);
+#endif
+
+    glBindFramebuffer(GL_FRAMEBUFFER, framebufferResolved);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+    EXPECT_PIXEL_COLOR_EQ(255, 0, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(0, 255, GLColor::blue);
+    EXPECT_PIXEL_COLOR_EQ(255, 255, GLColor::blue);
+    // EXPECT_PIXEL_COLOR_EQ(125, 125, GLColor::green);
+}
+
 // Test that swapchain does not get necessary recreation with 90 or 270 emulated pre-rotation
 TEST_P(VulkanPerformanceCounterTest_Prerotation, swapchainCreateCounterTest)
 {
