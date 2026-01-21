@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3ee3d2_c25a0a79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-21T18:17:06Z",
+      "side": 1,
+      "message": "Please update the commit message to mention the noncoherent refactoring and GL backend implications as it\u0027s not just about fixing image tests.",
+      "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
