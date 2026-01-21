@@ -87,6 +87,30 @@
       },
       "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1542e3a3_ce8beafb",
+        "filename": "src/libGLESv2/entry_points_gles_ext_autogen.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 10183,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T22:35:15Z",
+      "side": 1,
+      "message": "Done. Changed the code accordingly. Please review the code again. Thanks.",
+      "parentUuid": "e7a1d2cb_4019c598",
+      "range": {
+        "startLine": 10180,
+        "startChar": 0,
+        "endLine": 10183,
+        "endChar": 92
+      },
+      "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
