@@ -16,6 +16,23 @@
       "message": "Please update the commit message to mention the noncoherent refactoring and GL backend implications as it\u0027s not just about fixing image tests.",
       "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939b3ebb_f03b9f8e",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-21T18:17:28Z",
+      "side": 1,
+      "message": "Does it make sense to make this a value in the `ShFragmentSynchronizationType` enum instead of a separate bool? Like `ShFragmentSynchronizationType::AlwaysCoherent` or `ShFragmentSynchronizationType::ForciblyCoherent`",
+      "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
