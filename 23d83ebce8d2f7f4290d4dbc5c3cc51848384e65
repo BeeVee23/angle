@@ -63,6 +63,30 @@
       },
       "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a1d2cb_4019c598",
+        "filename": "src/libGLESv2/entry_points_gles_ext_autogen.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 10183,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-21T22:01:52Z",
+      "side": 1,
+      "message": "Looks like the parameters in both cases are `targetPacked, offset, length, access`. Unless we anticipate this mechanism being used for other entry points any time soon, my suggestion is not to overly generalize. The implementation (`maybeGetShadowMemoryPointer`) is very specific to the `map` API, so why not just have `TEMPLATE_RETURN_MODIFICATION` directly use `targetPacked, length, access` and not `internal_params`? It could be named specifically for that too `TEMPLATE_MAPBUFFERRANGE_RETURN_MODIFICATION`",
+      "parentUuid": "711825b2_7ab39610",
+      "range": {
+        "startLine": 10180,
+        "startChar": 0,
+        "endLine": 10183,
+        "endChar": 92
+      },
+      "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
