@@ -39,6 +39,30 @@
       },
       "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711825b2_7ab39610",
+        "filename": "src/libGLESv2/entry_points_gles_ext_autogen.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 10183,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-21T21:54:52Z",
+      "side": 1,
+      "message": "Discussed offline, the main reason it is using macros because of `internal_params` is `targetPacked, unused, length, access`, this bascially the side effect of trying to make scripts/generate_entry_points.py simpler. LGTM.",
+      "parentUuid": "ffe8224c_6e8883f0",
+      "range": {
+        "startLine": 10180,
+        "startChar": 0,
+        "endLine": 10183,
+        "endChar": 92
+      },
+      "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
