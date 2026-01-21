@@ -33,6 +33,29 @@
       "message": "Example output as follows,\n\n```\n01-20 23:56:47.733  9464  9495 I ANGLE   : GL performance: HIGH: EGL blobcache multifile is not enabled.\n01-20 23:58:39.278  9801  9832 I ANGLE   : GL performance: HIGH: EGL blobcache multifile size (33554432) is smaller than the recommended size (134217728).\n\n01-21 00:42:21.093 11700 11733 I ANGLE   : GL performance: HIGH: EGL blobcache multifile is not enabled.\n\n$ adb shell setprop debug.egl.blobcache.multifile_limit 1024\n\n01-21 00:47:40.662 12085 12117 I ANGLE   : GL performance: HIGH: EGL blobcache multifile size (1024) is smaller than the recommended size (33554432).\n```",
       "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0815034d_88459123",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-21T01:37:35Z",
+      "side": 1,
+      "message": "Why did you switch away from the `WARN` you were using?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
