@@ -56,6 +56,30 @@
       },
       "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7835cc_97ac036b",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T01:47:26Z",
+      "side": 1,
+      "message": "The WARN() macro shows the file \u0026 function names (where the log is printed in the source code), this version is similar to the example prints shown in the bug.\n\nWARN() version\n```\n01-20 17:56:48.658  5339  5404 W ANGLE   : WARN: vk_renderer.cpp:2406 (initialize): GL performance: HIGH: EGL blobcache multifile size (33554432) is smaller than the recommended size (134217728).\n```\n\nThe example output from the bug shows it\u0027s an INFO type msg.\n```\n12-16 16:38:55.950 22477 22506 I ANGLE   : INFO: GL performance: LOW: Clear called for non-existing buffers\n\n12-16 16:38:56.529 22477 22506 I ANGLE   : INFO: GL performance: HIGH: TexSubImage with unpack buffer copied on CPU due to store, format or offset restrictions\n```\n\nExample output of this CL (I\u0027m probably missing the \"INFO: \" prefix string here, I will fix it)\n```\n01-21 00:47:40.662 12085 12117 I ANGLE   : GL performance: HIGH: EGL blobcache multifile size (1024) is smaller than the recommended size (33554432).\n```\n\nLet me know if you want to switch to using WARN().",
+      "parentUuid": "0815034d_88459123",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
