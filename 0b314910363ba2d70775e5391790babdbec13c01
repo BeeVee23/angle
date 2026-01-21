@@ -100,6 +100,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f4bb6ba_7d1f18ba",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-21T18:01:24Z",
+      "side": 1,
+      "message": "My understanding based on the comment is that by the time you reach resolving with subpass, RenderPass is already ended, so by the time clearFRamebuffer is called, you will not able to reuse the render pass anyway.  \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/FramebufferVk.cpp;l\u003d2117;drc\u003df0f66c80e992e8d84dc43cfda8bf85adf1f10b7c;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "f0ef52cc_92e96cff",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d720072_b44e1b47",
         "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
         "patchSetId": 4
@@ -157,6 +175,24 @@
       "writtenOn": "2026-01-19T16:45:44Z",
       "side": 1,
       "message": "When there is a scissor change, we grow the render pass area automatically (see `ContextVk::updateScissor`). This is not done in UtilsVk, so this test should fail:\n\n* Set scissor to right half of the framebuffer\n* Draw\n* Mid-RP blit to the full-framebuffer\n* Draw\n\nIn the above, the test fails because the blit result is missing from the left half of the framebuffer. Calling `growRenderArea()` here when reusing the render pass should fix it. See how `UtilsVk::clearFramebuffer` does exactly that.",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94bb7bf8_9861afd0",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-21T18:01:24Z",
+      "side": 1,
+      "message": "`ContextVk::updateScissor` also applies to blit. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Context.cpp;l\u003d123;drc\u003df0f66c80e992e8d84dc43cfda8bf85adf1f10b7c?q\u003dContext::syncStateForBlit\u0026ss\u003dchromium\n\nAlso a test is added.",
+      "parentUuid": "362ba6a6_0cc83f67",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
