@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2b9a60_51d29d15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-21T22:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3ee3d2_c25a0a79",
+      "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "939b3ebb_f03b9f8e",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-21T18:17:28Z",
       "side": 1,
       "message": "Does it make sense to make this a value in the `ShFragmentSynchronizationType` enum instead of a separate bool? Like `ShFragmentSynchronizationType::AlwaysCoherent` or `ShFragmentSynchronizationType::ForciblyCoherent`",
+      "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8dc529_e1e61430",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-21T22:06:33Z",
+      "side": 1,
+      "message": "I actually did look into adding another `ShFragmentSynchronizationType`, but decided it would overly complicate most switch statements. Also, we would need different \"always coherent\" types depending on platform. e.g., `RasterOrderGroups_Metal_AlwaysNoncoherent`, `Automatic_AlwaysNoncoherent` (these are bad names, but I hope it makes the point)",
+      "parentUuid": "939b3ebb_f03b9f8e",
       "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
