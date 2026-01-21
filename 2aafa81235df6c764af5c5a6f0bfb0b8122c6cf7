@@ -16,6 +16,75 @@
       "message": "LGTM",
       "revId": "2aafa81235df6c764af5c5a6f0bfb0b8122c6cf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c8974a_091ba14d",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-21T01:57:19Z",
+      "side": 1,
+      "message": "Does this mean out variables are always 0-initialized?",
+      "range": {
+        "startLine": 1031,
+        "startChar": 25,
+        "endLine": 1031,
+        "endChar": 61
+      },
+      "revId": "2aafa81235df6c764af5c5a6f0bfb0b8122c6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8cc184_f63d8116",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-21T01:57:19Z",
+      "side": 1,
+      "message": "Do we have IR validation (IIRC we have a skeleton)? I think we want to assert that no future transformation accidentally leave uninit variables around. Fine to add in the future.",
+      "range": {
+        "startLine": 194,
+        "startChar": 97,
+        "endLine": 194,
+        "endChar": 98
+      },
+      "revId": "2aafa81235df6c764af5c5a6f0bfb0b8122c6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47fe7d0_de4288f4",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-21T01:57:19Z",
+      "side": 1,
+      "message": "should this assert there is not a branch instruction already? Assertion could be avoided if `op` is already the terminating branch instruction.",
+      "range": {
+        "startLine": 1113,
+        "startChar": 11,
+        "endLine": 1113,
+        "endChar": 20
+      },
+      "revId": "2aafa81235df6c764af5c5a6f0bfb0b8122c6cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
