@@ -16,6 +16,29 @@
       "message": "Hi @cnorthrop@google.com, I\u0027ve updated the CL to address the latest comment. Please review again when able. Thanks.",
       "revId": "eae192311958dced4e96005ed0a1f8847d4d69b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c283f7f9_0392b2cf",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-21T14:59:09Z",
+      "side": 1,
+      "message": "Might be better to point to a tagged release rather than main:\nhttps://android.googlesource.com/platform/frameworks/native/+/android16-release/opengl/libs/EGL/egl_cache.cpp#237",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 109
+      },
+      "revId": "eae192311958dced4e96005ed0a1f8847d4d69b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

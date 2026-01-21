@@ -128,6 +128,30 @@
       },
       "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467c2bf6_b67a9dfd",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-21T14:59:09Z",
+      "side": 1,
+      "message": "Sorry Merck - I meant to say I liked your `__android_log_print` approach since it mirrored `ANGLE_PERF_WARNING`.  It isn\u0027t subject to the limits of `INFO()`. Patchset #4 looked good to me.",
+      "parentUuid": "d0b6ed0b_e1e3626a",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
