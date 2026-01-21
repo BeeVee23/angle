@@ -172,6 +172,12 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
                 ? 1
                 : 0;
 
+    // KHR_maintenance5 is required for A8_UNORM.
+    skip += (info[0].format == angle::FormatID::A8_UNORM &&
+             !renderer->getFeatures().supportsMaintenance5.enabled)
+                ? 1
+                : 0;
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
