@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28e445a_8b29a1ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T03:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "293360e0_c53e84e3",
+      "revId": "b5070130a57b57298cfae248006d679fdd3cc6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e58efd78_ef3ec748",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-11T15:17:34Z",
       "side": 1,
       "message": "nit: `#define` style is SCREAMING_SNAKE_CASE\n\nAlso, you probably don\u0027t want to duplicate the whole code here, you can add a different `{something}` to the template you copied from and set it to empty everywhere except this.",
+      "revId": "b5070130a57b57298cfae248006d679fdd3cc6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5859d9_371e83c9",
+        "filename": "scripts/generate_entry_points.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T03:20:25Z",
+      "side": 1,
+      "message": "Done the change accordingly, thanks for the feedback. Indeed, implementing it this way is much clearer. Thanks a ton.",
+      "parentUuid": "e58efd78_ef3ec748",
       "revId": "b5070130a57b57298cfae248006d679fdd3cc6cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

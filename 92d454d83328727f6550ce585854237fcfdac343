@@ -16,6 +16,24 @@
       "message": "Couldn\u0027t we just `#ifdef` here and compile out everything until the `else` block? Why would we make the entry point special for this?",
       "revId": "92d454d83328727f6550ce585854237fcfdac343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd875fd_d9360a90",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6060,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-21T03:20:25Z",
+      "side": 0,
+      "message": "I discussed with Charlie a few weeks back (my apologies for the delayed update due to holidays). We think the new style (move the code, w/o adding `#if ANGLE_CAPTURE_ENABLED`) at the same time taking out the overhead in `Context.cpp` when the capture is not enabled, is consistent with the rest of other code\u0027s style.\n\nCurrently on ToT, the `#if ANGLE_CAPTURE_ENABLED` statements only appear in either GL entry utils header and capture-related source code. See below list of ANGLE_CAPTURE_ENABLED locations (w/ this CL). We\u0027re inclined to keep up this style, if you would agree. Feel free to advise further. Thank you.\n\n```\nmerckhung@merckhung0:~/Code/angle_chromium/src$ grep -R ANGLE_CAPTURE_ENABLED *\nlibANGLE/capture/FrameCapture_mock.cpp:#if ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/FrameCapture_mock.cpp:#endif  // ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/FrameCapture.h:constexpr char kEnabledVarName[]        \u003d \"ANGLE_CAPTURE_ENABLED\";\nlibANGLE/capture/serialize.cpp:#if !ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/serialize.cpp:#endif  // !ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/FrameCapture.cpp:#if !ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/FrameCapture.cpp:#endif  // !ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/FrameCaptureCL.cpp:#if !ANGLE_CAPTURE_ENABLED\nlibANGLE/capture/FrameCaptureCL.cpp:#endif  // !ANGLE_CAPTURE_ENABLED\nlibANGLE/entry_points_utils.h:#if ANGLE_CAPTURE_ENABLED\nlibANGLE/entry_points_utils.h:#endif  // ANGLE_CAPTURE_ENABLED\nlibANGLE/entry_points_utils.h:#if ANGLE_CAPTURE_ENABLED\nlibANGLE/entry_points_utils.h:#endif  // ANGLE_CAPTURE_ENABLED\nlibANGLE/entry_points_utils.h:#if ANGLE_CAPTURE_ENABLED\nlibANGLE/entry_points_utils.h:#endif  // ANGLE_CAPTURE_ENABLED\nlibGLESv2/entry_points_gles_ext_autogen.cpp:#if ANGLE_CAPTURE_ENABLED\nlibGLESv2/global_state.h:#if ANGLE_CAPTURE_ENABLED\nlibGLESv2/global_state.h:#if ANGLE_CAPTURE_ENABLED\nlibGLESv2/entry_points_gles_3_0_autogen.cpp:#if ANGLE_CAPTURE_ENABLED\n```",
+      "parentUuid": "8b347994_a9f0853a",
+      "revId": "92d454d83328727f6550ce585854237fcfdac343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
