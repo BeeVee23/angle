@@ -4345,7 +4345,14 @@ angle::Result TextureVk::initImageViews(ContextVk *contextVk, uint32_t levelCoun
     const bool sized                   = baseLevelDesc.format.info->sized;
 
     const angle::Format &intendedFormat = mImage->getIntendedFormat();
+    const angle::FormatID &actualFormatID = mImage->getActualFormatID();
     gl::SwizzleState formatSwizzle      = GetFormatSwizzle(intendedFormat, sized);
+    if (intendedFormat.id == angle::FormatID::A8_UNORM &&
+        actualFormatID != angle::FormatID::A8_UNORM)
+    {
+        formatSwizzle.swizzleAlpha = GL_RED;
+    }
+
     gl::SwizzleState readSwizzle        = ApplySwizzle(formatSwizzle, mState.getSwizzleState());
 
     // Use this as a proxy for the SRGB override & skip decode settings.
