@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b84a35_a6a43e69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2026-01-21T15:40:40Z",
+      "side": 1,
+      "message": "Ooops good callout, I did find a few to unsupress after all.",
+      "parentUuid": "11e29f32_f92aefd8",
+      "revId": "3e0760a13140d398987cbdd88a56363742b4abfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c28b8f_efbbfe14",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-01-16T16:58:18Z",
       "side": 1,
       "message": "Matt I added an assert here, but I can also remove it since you\u0027re going to be adding some logic to syncState to assert that mDeferredClears is empty to, whichever you prefer",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 36
+      },
+      "revId": "3e0760a13140d398987cbdd88a56363742b4abfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8d765b_51163450",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2026-01-21T15:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c28b8f_efbbfe14",
       "range": {
         "startLine": 342,
         "startChar": 4,
