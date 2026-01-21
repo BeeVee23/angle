@@ -16,6 +16,24 @@
       "message": "- Please wrap the condition with `ANGLE_UNLIKELY`\n- Consider adding `PixelLocalStoragePlane.isAlwaysNoncoherent()` to `PixelLocalStorage.h`",
       "revId": "75433911d53d24361125b7f97a00b4559f4c7a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363fefec_46f2ce80",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-01-21T17:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4681fc03_87e3bf4e",
+      "revId": "75433911d53d24361125b7f97a00b4559f4c7a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
