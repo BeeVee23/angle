@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a78ad692_23adbae5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-21T17:33:08Z",
+      "side": 1,
+      "message": "Unresolving. Please respond about how this performance warning will be surfaced to OEMs before a device ships.",
+      "parentUuid": "ad221740_5967ced0",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2493551d_2823eda2",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1

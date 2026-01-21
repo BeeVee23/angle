@@ -39,6 +39,52 @@
       },
       "revId": "eae192311958dced4e96005ed0a1f8847d4d69b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "291e9b88_a15fa756",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-21T17:33:08Z",
+      "side": 1,
+      "message": "This can be simplified:\n\n```\n        int recommendedBlobcacheSize \u003d 128 * 1024 * 1024;\n        if (androidVersionRelease \u003c 17)\n        {\n            recommendedBlobcacheSize \u003d 32 * 1024 * 1024;\n        }\n```\n\nThe majority of Android devices using ANGLE will be running at least Android 17, so it should be the default. The amount of devices running older than Android 17 will decline as time goes on also, making the Android 17 value the default for all devices eventually (although that\u0027ll obviously take a while).",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "eae192311958dced4e96005ed0a1f8847d4d69b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444386f8_4b53b3e6",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-21T17:33:08Z",
+      "side": 1,
+      "message": "This will log `-1` as the EGL blobcache multifile size if the property is empty, which is misleading since it\u0027s not actually configured at all.\n\nThis log message should distinguish between no (empty) limit and a limit that\u0027s too small. Otherwise, developers may search their code for where `-1` is being set in their build, when that\u0027s not actually the case.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "eae192311958dced4e96005ed0a1f8847d4d69b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
