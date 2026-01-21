@@ -13,6 +13,7 @@
 #include "test_utils/ANGLETest.h"
 
 #include "common/gl_enum_utils.h"
+#include "test_utils/angle_test_configs.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
 #include "util/shader_utils.h"
@@ -3320,6 +3321,33 @@ TEST_P(ClearTestES3, ClearDisabledNonZeroAttachmentNoAssert)
     EXPECT_GL_NO_ERROR();
 }
 
+// TODO(mpdenton): this fails due to
+// DisplayWgpu.cpp:457 (operator()): Error: 2 - message: Total color attachment bytes per sample
+// (64) exceeds maximum (32) with formats ([ TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm
+// TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm
+// TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm ]).
+//
+// This is because the "render target pixel byte cost" of RGBA8Unorm is 8 bytes
+// (https://www.w3.org/TR/webgpu/#plain-color-formats). So the number of render targets is limited
+// by the maximum render target pixel bytes cost of the supported formats. We could request higher
+// limits by
+//
+// const gpuAdapter = await navigator.gpu.requestAdapter();
+// if (gpuAdapter.limits.maxColorAttachmentBytesPerSample < 64) {
+//     // When the desired limit isn't supported, take action to either fall back to a code
+//     // path that does not require the higher limit or notify the user that their device
+//     // does not meet minimum requirements.
+// }
+// // Request higher limit of max color attachments bytes per sample.
+// const gpuDevice = await gpuAdapter.requestDevice({
+//     requiredLimits: { maxColorAttachmentBytesPerSample: 64 },
+// });
+//
+// And then we can correctly answer the query of GL_MAX_DRAW_BUFFERS, which must be at least 4 in
+// OpenGLES3.0. So we need requiredLimits.maxColorAttachmentBytesPerSample at least 4 * (maximum
+// renderTargetPixelByteCost of all the WebGPU formats used by ANGLE backend). That might just
+// be 32.
+
 // Test that having a framebuffer with maximum number of attachments and clearing color, depth and
 // stencil works.
 TEST_P(ClearTestES3, ClearMaxAttachments)
@@ -4020,6 +4048,58 @@ TEST_P(ClearTest, ClearThenScissoredMaskedClear)
     // Verify that the left half is yellow, and the right half is red.
     EXPECT_PIXEL_RECT_EQ(0, 0, kSize / 2, kSize, GLColor::yellow);
     EXPECT_PIXEL_RECT_EQ(kSize / 2, 0, kSize / 2, kSize, GLColor::red);
+}
+
+TEST_P(ClearTest, StencilScissoredClearThenFullClear)
+{
+    constexpr GLsizei kSize = 128;
+
+    GLint stencilBits = 0;
+    glGetIntegerv(GL_STENCIL_BITS, &stencilBits);
+    EXPECT_EQ(stencilBits, 8);
+
+    // Clear stencil value must be masked to 0x42
+    glClearStencil(0x142);
+    glClear(GL_STENCIL_BUFFER_BIT);
+    // glClearBufferfi(GL_DEPTH_STENCIL, 0, 0.5f, 0x142);
+
+    glClearColor(1, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
+
+    // Shrink the render area.
+    glScissor(kSize / 2, 0, kSize / 2, kSize);
+    glEnable(GL_SCISSOR_TEST);
+
+    // Clear stencil.
+    // glClearBufferfi(GL_DEPTH_STENCIL, 0, 0.5f, 0x64);
+    glClearStencil(0x64);
+    glClear(GL_STENCIL_BUFFER_BIT);
+
+    // Grow the render area.
+    glScissor(0, 0, kSize, kSize);
+    glEnable(GL_SCISSOR_TEST);
+
+    // Check that the stencil test works as expected
+    glEnable(GL_STENCIL_TEST);
+
+    // Scissored region is green, outside is red (clear color)
+    glStencilFunc(GL_EQUAL, 0x64, 0xFF);
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    glUseProgram(drawGreen);
+    drawQuad(drawGreen, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kSize / 2, kSize, GLColor::red);
+    EXPECT_PIXEL_RECT_EQ(kSize / 2, 0, kSize / 2, kSize, GLColor::green);
+
+    // Outside scissored region is blue.
+    glStencilFunc(GL_EQUAL, 0x42, 0xFF);
+    ANGLE_GL_PROGRAM(drawBlue, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    glUseProgram(drawBlue);
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_RECT_EQ(0, 0, kSize / 2, kSize, GLColor::blue);
+    EXPECT_PIXEL_RECT_EQ(kSize / 2, 0, kSize / 2, kSize, GLColor::green);
+
+    ASSERT_GL_NO_ERROR();
 }
 
 // Test that a scissored stencil clear followed by a full clear works.
@@ -6495,7 +6575,8 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ClearTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(
     ClearTestES3,
     ES3_VULKAN().enable(Feature::ForceFallbackFormat),
-    ES3_VULKAN().enable(Feature::PreferDrawClearOverVkCmdClearAttachments));
+    ES3_VULKAN().enable(Feature::PreferDrawClearOverVkCmdClearAttachments),
+    ES3_WEBGPU());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ClearTestES31);
 ANGLE_INSTANTIATE_TEST_ES31_AND(
