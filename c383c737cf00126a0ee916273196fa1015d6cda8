@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "daca0838_73917c2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-21T17:40:08Z",
+      "side": 1,
+      "message": "Maybe change the message to:\n`These args.gn will auto apply when the corresponding checkouts are disabled:`",
+      "parentUuid": "e72bb6c5_52a15af8",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "c383c737cf00126a0ee916273196fa1015d6cda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "024d1afc_e0bfecc4",
