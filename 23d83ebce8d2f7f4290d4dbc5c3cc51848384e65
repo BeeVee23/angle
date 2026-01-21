@@ -16,6 +16,29 @@
       "message": "Hi @syoussefi@chromium.org and @cclao@google.com and @abdolrashidi@google.com,\n\nThanks for the feedback. I\u0027m able to reduce the line of changes in the codegen Python script, and address other comments. Please review CL again when able, would appreciate it.\n\nBr,\nMerck",
       "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe8224c_6e8883f0",
+        "filename": "src/libGLESv2/entry_points_gles_ext_autogen.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 10183,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-21T20:31:26Z",
+      "side": 1,
+      "message": "Isn\u0027t this is dup of src/libGLESv2/entry_points_gles_3_0_autogen.cpp:3238, could you move this #define out to FrameCapture.h?",
+      "range": {
+        "startLine": 10180,
+        "startChar": 0,
+        "endLine": 10183,
+        "endChar": 92
+      },
+      "revId": "23d83ebce8d2f7f4290d4dbc5c3cc51848384e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
