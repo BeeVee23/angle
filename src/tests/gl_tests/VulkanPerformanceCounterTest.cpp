@@ -8956,6 +8956,115 @@ TEST_P(VulkanPerformanceCounterTest, ScissoredDrawThenBlitThenDraw)
     EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::green);
 }
 
+// Test interaction between transform feedback and mid render pass blit
+TEST_P(VulkanPerformanceCounterTest, DrawThenBlitThenDrawWithXFB)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+
+    GLProgram drawRed;
+    drawRed.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+
+    constexpr uint32_t kWidth  = 4;
+    constexpr uint32_t kHeight = 4;
+
+    // Initialize two FBOs with red color and depthValue
+    GLTexture colorTextures[2];
+    GLRenderbuffer depthStencils[2];
+    GLFramebuffer fbos[2];
+    GLfloat depthValue  = 0.0f;
+    GLuint stencilValue = 0x55;
+    for (size_t i = 0; i < 2; i++)
+    {
+        setupColorTextureAndDepthBuffer(colorTextures[i], depthStencils[i], GL_DEPTH24_STENCIL8,
+                                        kWidth, kHeight);
+        setupFBO(colorTextures[i], depthStencils[i], depthStencils[i], fbos[i], kWidth, kHeight);
+
+        glDepthMask(GL_TRUE);
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_ALWAYS);
+        glStencilMask(0xFF);
+        glEnable(GL_STENCIL_TEST);
+        glStencilFunc(GL_ALWAYS, stencilValue, 0xFF);
+        glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+        drawQuad(drawRed, essl1_shaders::PositionAttrib(), depthValue);
+        EXPECT_PIXEL_RECT_EQ(0, 0, kWidth, kHeight, GLColor::red);
+    }
+
+    uint64_t renderPassesBefore = getPerfCounters().renderPasses;
+
+    std::vector<std::string> tfVaryings = {"gl_Position"};
+    ANGLE_GL_PROGRAM_TRANSFORM_FEEDBACK(xfbProgram, essl1_shaders::vs::Simple(),
+                                        essl1_shaders::fs::Red(), tfVaryings,
+                                        GL_INTERLEAVED_ATTRIBS);
+    glUseProgram(xfbProgram);
+
+    GLBuffer xfbBuffer;
+    glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffer);
+    glBufferData(GL_TRANSFORM_FEEDBACK_BUFFER, 1024, nullptr, GL_STATIC_DRAW);
+    glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, xfbBuffer);
+    glBeginTransformFeedback(GL_TRIANGLES);
+
+    // Draw
+    glBindFramebuffer(GL_FRAMEBUFFER, fbos[0]);
+    drawQuad(xfbProgram, essl1_shaders::PositionAttrib(), depthValue);
+
+    // Blit depth buffer from fbo1 to fbo0
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, fbos[1]);
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_DEPTH_BUFFER_BIT,
+                      GL_NEAREST);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, fbos[0]);
+    drawQuad(xfbProgram, essl1_shaders::PositionAttrib(), depthValue);
+
+    glEndTransformFeedback();
+    glBindBufferBase(GL_TRANSFORM_FEEDBACK_BUFFER, 0, 0);
+    EXPECT_GL_NO_ERROR();
+
+    if (isSwiftshader())
+    {
+        // swiftShader uses XFB emulation path which will not need to break render pass
+        EXPECT_EQ(1u, getPerfCounters().renderPasses - renderPassesBefore);
+    }
+    else
+    {
+        // Blit within transform feedback should break render pass.
+        EXPECT_EQ(3u, getPerfCounters().renderPasses - renderPassesBefore);
+    }
+
+    // Ensure that triangles were actually captured correctly.
+    glBindBuffer(GL_TRANSFORM_FEEDBACK_BUFFER, xfbBuffer);
+    // We have two quads
+    GLuint quadCount = 2;
+    // Each quad have two triangles, each triangle have 3 vertices, each vertex have 4 floats.
+    GLuint vertexCount = 2 * 3 * 4;
+    void *mappedBuffer = glMapBufferRange(GL_TRANSFORM_FEEDBACK_BUFFER, 0,
+                                          quadCount * vertexCount * sizeof(float), GL_MAP_READ_BIT);
+    ASSERT_NE(nullptr, mappedBuffer);
+
+    const GLfloat expect[] = {
+        // clang-format off
+        -1.0f, 1.0f, depthValue, 1.0f,
+        -1.0f, -1.0f, depthValue, 1.0f,
+        1.0f, -1.0f, depthValue, 1.0f,
+
+        -1.0f, 1.0f, depthValue, 1.0f,
+        1.0f,  -1.0f, depthValue, 1.0f,
+        1.0f, 1.0f,  depthValue, 1.0f,
+        // clang-format on
+    };
+
+    float *mappedFloats = static_cast<float *>(mappedBuffer);
+    for (uint32_t quadIndex = 0; quadIndex < quadCount; quadIndex++)
+    {
+        for (uint32_t i = 0; i < vertexCount; ++i)
+        {
+            EXPECT_EQ(*mappedFloats, expect[i]);
+            mappedFloats++;
+        }
+    }
+    glUnmapBuffer(GL_TRANSFORM_FEEDBACK_BUFFER);
+}
+
 // Verifies whether, when GL_RASTERIZER_DISCARD is enabled and no glClear is issued,
 // the Vulkan color attachment uses VK_ATTACHMENT_LOAD_OP_NONE and VK_ATTACHMENT_STORE_OP_NONE,
 // as no actual rendering or clearing is expected.

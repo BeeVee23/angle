@@ -1652,7 +1652,8 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
         bool canBlitWithMidRenderPassDraw =
             !isDepthStencilResolve && dstImage != srcImage &&
             contextVk->hasStartedRenderPassWithQueueSerial(mLastRenderPassQueueSerial) &&
-            (!blitStencilBuffer || hasShaderStencilExport);
+            (!blitStencilBuffer || hasShaderStencilExport) &&
+            !contextVk->getStartedRenderPassCommands().isTransformFeedbackStarted();
         if (canBlitWithMidRenderPassDraw)
         {
             // All deferred clear must have been flushed, otherwise it will conflict with
