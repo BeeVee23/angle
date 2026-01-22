@@ -441,6 +441,24 @@
       "parentUuid": "e26d7248_5629e3eb",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90eb002e_8b339d31",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T23:47:35Z",
+      "side": 1,
+      "message": "I believe the reason renderArea is not affecting blit is that it is only used for clear loadOp and some other performance optimization in vulkan driver. None the less, I have added growRenderArea here to ensure we do proper thing.",
+      "parentUuid": "5f784c0b_cb209e39",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
