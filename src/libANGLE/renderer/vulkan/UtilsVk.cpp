@@ -2544,20 +2544,22 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
         renderPassAttachmentOps.setClearStencilOp(vk::kAttachmentIndexZero);
     }
 
+    gl::Rectangle renderArea1x1 = {0, 0, 1, 1};
     if (aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT)
     {
         clearValues.storeColor(vk::kAttachmentIndexZero, attachmentClearValue);
         ANGLE_TRY(contextVk->beginNewRenderPass(
-            std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
-            vk::PackedAttachmentCount(1), vk::kAttachmentIndexInvalid, clearValues,
-            commandBufferOut));
+            std::move(renderPassFramebuffer), renderArea1x1, renderPassDesc,
+            renderPassAttachmentOps, vk::PackedAttachmentCount(1), vk::kAttachmentIndexInvalid,
+            clearValues, commandBufferOut));
     }
     else
     {
         clearValues.storeDepthStencil(vk::kAttachmentIndexZero, attachmentClearValue);
         ANGLE_TRY(contextVk->beginNewRenderPass(
-            std::move(renderPassFramebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
-            vk::PackedAttachmentCount(0), vk::kAttachmentIndexZero, clearValues, commandBufferOut));
+            std::move(renderPassFramebuffer), renderArea1x1, renderPassDesc,
+            renderPassAttachmentOps, vk::PackedAttachmentCount(0), vk::kAttachmentIndexZero,
+            clearValues, commandBufferOut));
     }
 
     contextVk->addGarbage(&framebuffer);
