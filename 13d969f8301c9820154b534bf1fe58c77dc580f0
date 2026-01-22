@@ -87,6 +87,24 @@
       "parentUuid": "939b3ebb_f03b9f8e",
       "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e0043b_89b822df",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T03:14:47Z",
+      "side": 1,
+      "message": "Acknowledged, no problem!",
+      "parentUuid": "dd8dc529_e1e61430",
+      "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
