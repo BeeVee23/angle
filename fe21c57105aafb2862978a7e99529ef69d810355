@@ -22,6 +22,30 @@
       },
       "revId": "fe21c57105aafb2862978a7e99529ef69d810355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efea404f_6448e7b3",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-01-22T17:43:52Z",
+      "side": 1,
+      "message": "technically this example would be an overlapping ranges case right? prior range was size of 3.\n\ni think we just need to roundUp to next aligned region here. because our CPU side data for these kernel POD args are in a packed char vector. i agree with you though, this is a landmine waiting - clspv does a good job of properly aligning today, but need to fix this anyways.\n\ncan this be a follow-up TODO?",
+      "parentUuid": "03d0142a_e07eb4a7",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 98
+      },
+      "revId": "fe21c57105aafb2862978a7e99529ef69d810355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
