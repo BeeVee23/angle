@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f05c6879_35a574cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-22T00:34:00Z",
+      "side": 1,
+      "message": "nit: For better visibility, please update the first line to say something about enforcing coherence rather than fixing tests on Apple.",
+      "parentUuid": "4f2b9a60_51d29d15",
+      "revId": "13d969f8301c9820154b534bf1fe58c77dc580f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "939b3ebb_f03b9f8e",
         "filename": "include/GLSLANG/ShaderLang.h",
         "patchSetId": 3
