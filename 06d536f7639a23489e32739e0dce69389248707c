@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4826dc_1f0b9038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-22T04:38:01Z",
+      "side": 1,
+      "message": "Sorry for the delay, ran some errands in the afternoon.\n\nUpdated the CL per the comments.\nPlease review again when able. @timvp@google.com, @cnorthrop@google.com.",
+      "revId": "06d536f7639a23489e32739e0dce69389248707c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

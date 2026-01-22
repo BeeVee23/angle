@@ -152,6 +152,30 @@
       },
       "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617df384_8d646e7b",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-22T04:38:01Z",
+      "side": 1,
+      "message": "No, my bad. Please excuse me this time, sometimes I did not read it thoroughly enough. Got what you said now, and updated the CL accordingly.",
+      "parentUuid": "467c2bf6_b67a9dfd",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "c4f0743fb35661db608aff3164441fae8a8bb663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
