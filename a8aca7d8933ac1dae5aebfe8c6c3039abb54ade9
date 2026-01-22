@@ -98,6 +98,24 @@
       "parentUuid": "371cdf4a_80b419cf",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b7a0b1_dbb700a1",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T15:12:07Z",
+      "side": 1,
+      "message": "Thanks, the test is better now. Is there anything else that can be minimized in the FS? Could a single `normalize` reproduce the issue?",
+      "parentUuid": "844aa5b9_bf36a9b6",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
