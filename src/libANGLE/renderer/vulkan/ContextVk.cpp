@@ -4893,23 +4893,32 @@ void ContextVk::updateDepthRange(float nearPlane, float farPlane)
     mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_VIEWPORT);
 }
 
-void ContextVk::updateScissor(const gl::State &glState)
+void ContextVk::updateScissor(const gl::State &glState, gl::Command command)
 {
     FramebufferVk *framebufferVk = vk::GetImpl(glState.getDrawFramebuffer());
-    gl::Rectangle renderArea     = framebufferVk->getNonRotatedCompleteRenderArea();
+    gl::Rectangle rotatedScissoredArea;
 
-    // Clip the render area to the viewport.
-    gl::Rectangle viewportClippedRenderArea;
-    if (!gl::ClipRectangle(renderArea, getCorrectedViewport(glState.getViewport()),
-                           &viewportClippedRenderArea))
+    if (command == gl::Command::Draw)
     {
-        viewportClippedRenderArea = gl::Rectangle();
+        gl::Rectangle renderArea = framebufferVk->getNonRotatedCompleteRenderArea();
+        // Clip the render area to the viewport.
+        gl::Rectangle viewportClippedRenderArea;
+        if (!gl::ClipRectangle(renderArea, getCorrectedViewport(glState.getViewport()),
+                               &viewportClippedRenderArea))
+        {
+            viewportClippedRenderArea = gl::Rectangle();
+        }
+        gl::Rectangle scissoredArea =
+            ClipRectToScissor(getState(), viewportClippedRenderArea, false);
+        RotateRectangle(getRotationDrawFramebuffer(), isViewportFlipEnabledForDrawFBO(),
+                        renderArea.width, renderArea.height, scissoredArea, &rotatedScissoredArea);
+    }
+    else
+    {
+        // Things like clear does not limited by viewport
+        rotatedScissoredArea = framebufferVk->getRotatedScissoredRenderArea(this);
     }
 
-    gl::Rectangle scissoredArea = ClipRectToScissor(getState(), viewportClippedRenderArea, false);
-    gl::Rectangle rotatedScissoredArea;
-    RotateRectangle(getRotationDrawFramebuffer(), isViewportFlipEnabledForDrawFBO(),
-                    renderArea.width, renderArea.height, scissoredArea, &rotatedScissoredArea);
     mScissor = gl_vk::GetRect(rotatedScissoredArea);
     mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_SCISSOR);
 
@@ -5327,7 +5336,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
         {
             case gl::state::DIRTY_BIT_SCISSOR_TEST_ENABLED:
             case gl::state::DIRTY_BIT_SCISSOR:
-                updateScissor(glState);
+                updateScissor(glState, command);
                 break;
             case gl::state::DIRTY_BIT_VIEWPORT:
             {
@@ -5335,7 +5344,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 updateViewport(framebufferVk, glState.getViewport(), glState.getNearPlane(),
                                glState.getFarPlane());
                 // Update the scissor, which will be constrained to the viewport
-                updateScissor(glState);
+                updateScissor(glState, command);
                 break;
             }
             case gl::state::DIRTY_BIT_DEPTH_RANGE:
@@ -5612,7 +5621,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     mState.isQueryActive(gl::QueryType::PrimitivesGenerated));
 
                 updateFrontFace();
-                updateScissor(glState);
+                updateScissor(glState, command);
                 updateDepthStencil(glState);
                 updateDither();
 
@@ -5795,7 +5804,7 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                                            glState.getFarPlane());
                             // Since we are flipping the y coordinate, update front face state
                             updateFrontFace();
-                            updateScissor(glState);
+                            updateScissor(glState, command);
 
                             // If VK_EXT_depth_clip_control is not enabled, there's nothing needed
                             // for depth correction for EXT_clip_control.
@@ -6312,7 +6321,7 @@ angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::C
     }
 
     // Update scissor.
-    updateScissor(mState);
+    updateScissor(mState, command);
 
     // Update depth and stencil.
     updateDepthStencil(mState);
