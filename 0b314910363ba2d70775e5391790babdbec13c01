@@ -345,6 +345,24 @@
       "parentUuid": "94bb7bf8_9861afd0",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd71d38_dc87bcb8",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T19:58:29Z",
+      "side": 1,
+      "message": "\u003e From what I can tell, the RP will start with a small scissor, the blit won\u0027t grow it\n\nblit will grow it. blit and clear will both trigge ContextVk::syncState and scissor will be updated. growRenderArea() will be called in updateScissor. In fact the growRenderArea() is not needed in clear code path. I have a separate CL (https://chromium-review.googlesource.com/c/angle/angle/+/7511984) remove that.",
+      "parentUuid": "7d40c862_d766bc4e",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
