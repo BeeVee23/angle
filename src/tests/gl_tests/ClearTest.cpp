@@ -4241,6 +4241,52 @@ TEST_P(ClearTestES3, MaskedScissoredClearThenFullMaskedClear)
     EXPECT_PIXEL_RECT_EQ(w / 4, h / 4, w / 2, h / 2, GLColor::yellow);
 }
 
+TEST_P(ClearTestES3, MaskedScissoredClearThenFullMaskedClearThenDraw)
+{
+    const int w = getWindowWidth();
+    const int h = getWindowHeight();
+
+    GLProgram drawRed, drawBlue;
+    drawRed.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    drawBlue.makeRaster(essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+
+    drawQuad(drawBlue, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Make sure the framebuffer is initialized.
+    glClearColor(0, 0, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::black);
+
+    // Use viewport to imply a small scissor on (non-existing) draw calls  This is important to
+    // make sure render area that's derived from scissor+viewport for draw calls doesn't
+    // accidentally fix render area derived from scissor for clear calls.
+    glViewport(w / 2, h / 2, 1, 1);
+
+    glEnable(GL_SCISSOR_TEST);
+    glScissor(w / 4, h / 4, w / 2, h / 2);
+    glColorMask(GL_TRUE, GL_FALSE, GL_TRUE, GL_FALSE);
+    glClearColor(1, 1, 0, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Mid-render-pass clear without scissor, which covers the whole framebuffer.
+    glDisable(GL_SCISSOR_TEST);
+    glColorMask(GL_FALSE, GL_TRUE, GL_FALSE, GL_TRUE);
+    glClearColor(1, 1, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glDisable(GL_DEPTH_TEST);
+    drawQuad(drawRed, essl1_shaders::PositionAttrib(), 0.0f);
+    EXPECT_PIXEL_RECT_EQ(w / 2, h / 2, 1, 1, GLColor::red);
+
+    EXPECT_PIXEL_RECT_EQ(0, 0, w / 4, h, GLColor::green);
+    EXPECT_PIXEL_RECT_EQ(w / 4, 0, w / 2, h / 4, GLColor::green);
+    EXPECT_PIXEL_RECT_EQ(w / 4, 3 * h / 4, w / 2, h / 4, GLColor::green);
+    EXPECT_PIXEL_RECT_EQ(3 * w / 4, 0, w / 4, h, GLColor::green);
+
+    EXPECT_PIXEL_RECT_EQ(w / 4, h / 4, w / 4, h / 4, GLColor::yellow);
+}
+
 // Test that reclearing color to the same value works.
 TEST_P(ClearTestES3, RepeatedColorClear)
 {

@@ -3487,7 +3487,6 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
     // when not scissored.
     vk::RenderPassCommandBufferHelper *renderPassCommands =
         &contextVk->getStartedRenderPassCommands();
-    renderPassCommands->growRenderArea(contextVk, scissoredRenderArea);
 
     gl::AttachmentVector<VkClearAttachment> attachments;
 

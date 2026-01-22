@@ -1379,7 +1379,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result pushDebugGroupImpl(GLenum source, GLuint id, const char *message);
     angle::Result popDebugGroupImpl();
 
-    void updateScissor(const gl::State &glState);
+    void updateScissor(const gl::State &glState, gl::Command command);
 
     void updateDepthStencil(const gl::State &glState);
     void updateDepthTestEnabled(const gl::State &glState);

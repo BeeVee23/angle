@@ -2582,8 +2582,6 @@ angle::Result UtilsVk::clearFramebuffer(ContextVk *contextVk,
     {
         vk::RenderPassCommandBufferHelper *renderPassCommands =
             &contextVk->getStartedRenderPassCommands();
-        renderPassCommands->growRenderArea(contextVk, scissoredRenderArea);
-
         commandBuffer = &renderPassCommands->getCommandBuffer();
     }
     else
@@ -3173,7 +3171,6 @@ angle::Result UtilsVk::depthStencilBlitResolve(
     vk::RenderPassDesc standaloneRenderPassDesc;
     if (renderPassCommands != nullptr)
     {
-        renderPassCommands->growRenderArea(contextVk, params.renderArea);
         // If renderPassCommands is not null, use it instead of create a new one.
         renderPassDesc = &renderPassCommands->getRenderPassDesc();
     }
