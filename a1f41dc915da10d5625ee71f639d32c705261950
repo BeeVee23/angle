@@ -16,6 +16,23 @@
       "message": "Swapping to reviewers to Charlie who authored this.",
       "revId": "a1f41dc915da10d5625ee71f639d32c705261950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70bc8086_3f5a4f8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T17:37:21Z",
+      "side": 1,
+      "message": "@a.annestrand@samsung.com thanks for the fix, this could be fixing some crashes I\u0027ve been seeing coming from Chrome too.\n\nI won\u0027t expect you to write a GL test for this, but one is needed either way. If you have ideas on what the test should do to trigger this, we could write one ourselves.",
+      "revId": "a1f41dc915da10d5625ee71f639d32c705261950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
