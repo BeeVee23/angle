@@ -169,6 +169,24 @@
       "parentUuid": "0a4748ef_a0e4fdbc",
       "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d91f31_0cb8b952",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2626,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T17:34:47Z",
+      "side": 1,
+      "message": "Thanks (please mark as resolved)",
+      "parentUuid": "c4b4a733_c26dd835",
+      "revId": "909a8e0269ec33b8ae08f0246da14144a9844160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
