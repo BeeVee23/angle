@@ -33,6 +33,23 @@
       "message": "Looks better. Thanks!",
       "revId": "2e5e3b283cdb8d4be30c24254fdb585635c3548c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569c7c8d_12676b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-01-22T22:34:13Z",
+      "side": 1,
+      "message": "Hi @cclao@google.com, could you submit the CL for me (Commit Queue?)?\nI have not acquired the permission of submission yet.",
+      "revId": "2e5e3b283cdb8d4be30c24254fdb585635c3548c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
