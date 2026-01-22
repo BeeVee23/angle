@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ea19aa_846dc112",
+        "filename": "src/libANGLE/format_map_data.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-22T03:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d047e78_4a7e03bb",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "2672d31ff685c93415201f025857485f03a0f0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7958b5b9_990d2ae2",
@@ -71,6 +95,30 @@
       "writtenOn": "2026-01-21T21:44:00Z",
       "side": 1,
       "message": "These should be removed now.",
+      "range": {
+        "startLine": 1379,
+        "startChar": 0,
+        "endLine": 1380,
+        "endChar": 351
+      },
+      "revId": "2672d31ff685c93415201f025857485f03a0f0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d9cd43_ae58f9f5",
+        "filename": "src/libANGLE/formatutils.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-22T03:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7958b5b9_990d2ae2",
       "range": {
         "startLine": 1379,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e81a8c9_a5110b29",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-22T03:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c6f722_51954819",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 5
+      },
+      "revId": "2672d31ff685c93415201f025857485f03a0f0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6b25da_0a7ba38b",
@@ -117,6 +189,30 @@
       "writtenOn": "2026-01-21T21:44:00Z",
       "side": 1,
       "message": "This check should no longer be necessary. `formatInfo` should always be valid here.",
+      "range": {
+        "startLine": 904,
+        "startChar": 28,
+        "endLine": 904,
+        "endChar": 66
+      },
+      "revId": "2672d31ff685c93415201f025857485f03a0f0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d19157_0bdae507",
+        "filename": "src/libANGLE/renderer/gl/formatutilsgl.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-22T03:44:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6b25da_0a7ba38b",
       "range": {
         "startLine": 904,
         "startChar": 28,
