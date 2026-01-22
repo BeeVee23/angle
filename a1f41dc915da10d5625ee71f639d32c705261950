@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba7537a_5dca7681",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T17:56:57Z",
+      "side": 1,
+      "message": "You mean `DescriptorPoolHelper::cleanupPendingGarbage`? The code bellow you added lock to cleanupPendingGarbage, not recycleFromGarbage.",
+      "range": {
+        "startLine": 11,
+        "startChar": 45,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "a1f41dc915da10d5625ee71f639d32c705261950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a1e96a_7b1f1d11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T17:56:57Z",
+      "side": 1,
+      "message": "This probably is OpenCL only problem. In OpenGL, the `mMetaDescriptorPools` is owned by VkSharedGroup, which is protected by context lock. The DescriptorPoolHelper is part of mMetaDescriptorPools, so this should be thread safe.\n\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/ShareGroupVk.h;l\u003d135;drc\u003d796e6996a524533ef2af2ab09c8dd541368f491b;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "a1f41dc915da10d5625ee71f639d32c705261950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "981d48ab_d18e60bb",
