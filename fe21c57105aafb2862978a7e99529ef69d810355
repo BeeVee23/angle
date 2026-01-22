@@ -46,6 +46,30 @@
       },
       "revId": "fe21c57105aafb2862978a7e99529ef69d810355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99079aa8_210b507e",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T18:31:51Z",
+      "side": 1,
+      "message": "Yes, especially since this is an existing issue.\n\nNot sure what you mean by overlapping or size of 3 though.",
+      "parentUuid": "efea404f_6448e7b3",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 98
+      },
+      "revId": "fe21c57105aafb2862978a7e99529ef69d810355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
