@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f275cd3a_0d9d0a59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-22T16:35:10Z",
+      "side": 1,
+      "message": "\u003e I think it prints only once during the Android VK renderer initialization...\n\nWas this comment meant for another thread?",
+      "parentUuid": "cd06bd49_c2e7412d",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2493551d_2823eda2",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1

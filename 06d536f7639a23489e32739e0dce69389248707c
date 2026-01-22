@@ -16,6 +16,29 @@
       "message": "Sorry for the delay, ran some errands in the afternoon.\n\nUpdated the CL per the comments.\nPlease review again when able. @timvp@google.com, @cnorthrop@google.com.",
       "revId": "06d536f7639a23489e32739e0dce69389248707c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2da1c40_81cbf2a8",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-01-22T16:35:10Z",
+      "side": 1,
+      "message": "Why is this calling `__android_log_print()` directly, rather than using `INFO()`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 89
+      },
+      "revId": "06d536f7639a23489e32739e0dce69389248707c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
