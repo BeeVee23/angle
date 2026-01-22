@@ -381,6 +381,24 @@
       "parentUuid": "3bd71d38_dc87bcb8",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a51abc_7835f53b",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T20:03:22Z",
+      "side": 1,
+      "message": "That\u0027s a good point, I see `SCISSOR` is part of the dirty bits (in the front-end) that both clear and blit try to sync. So I\u0027m also interested to know why the grow in the clear path was necessary",
+      "parentUuid": "e26d7248_5629e3eb",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
