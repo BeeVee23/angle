@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "7512207b6eefae3d65b4dd238ece805ef8bd07a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cca9bf_f0e05be3",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-22T17:05:36Z",
+      "side": 1,
+      "message": "I understand that this file can be removed once the migration is done?\nCould you add a TODO so we won\u0027t forget it?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "7512207b6eefae3d65b4dd238ece805ef8bd07a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
