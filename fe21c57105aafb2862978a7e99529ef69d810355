@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d0142a_e07eb4a7",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T16:14:10Z",
+      "side": 1,
+      "message": "The offset/size rounding here seems incorrect. Say I have `offset\u003d3, size\u003d4`. I expect bytes 3, 4, 5 and 6 to be updated.\n\nThe rounding here produces `size\u003d4` and `offset\u003d0`, so bytes 4, 5 and 6 don\u0027t get updated. You can fix this by calculating:\n\n```\nend \u003d size - offset\nend \u003d roundup(end)\nstart \u003d rounddown(offset)\n\nupdate(start, end - start)\n```",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 98
+      },
+      "revId": "fe21c57105aafb2862978a7e99529ef69d810355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
