@@ -363,6 +363,24 @@
       "parentUuid": "7d40c862_d766bc4e",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26d7248_5629e3eb",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T20:01:04Z",
+      "side": 1,
+      "message": "mm, that CL is failing, maybe you are right. Let me look into it more.",
+      "parentUuid": "3bd71d38_dc87bcb8",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
