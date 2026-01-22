@@ -936,6 +936,8 @@ class Renderer : angle::NonCopyable
     VkPhysicalDeviceTileMemoryHeapFeaturesQCOM mTileMemoryHeapFeatures;
     VkPhysicalDeviceTileMemoryHeapPropertiesQCOM mTileMemoryHeapProperties;
     VkPhysicalDeviceTextureCompressionASTC3DFeaturesEXT mTextureCompressionASTC3DFeatures;
+    VkPhysicalDeviceShaderObjectFeaturesEXT mShaderObjectFeatures;
+    VkPhysicalDeviceShaderObjectPropertiesEXT mShaderObjectProperties;
 
     uint32_t mLegacyDitheringVersion = 0;
 
