@@ -425,6 +425,7 @@ enum class Feature
     SupportsShaderInt8,
     SupportsShaderIntegerDotProduct,
     SupportsShaderNonSemanticInfo,
+    SupportsShaderObject,
     SupportsShaderStencilExport,
     SupportsSharedPresentableImageExtension,
     SupportsSignedZeroInfNanPreserveFp16,

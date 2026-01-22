@@ -3310,8 +3310,9 @@ void Renderer::appendDeviceExtensionFeaturesPromotedTo12(
 // - VK_KHR_synchronization2:                synchronization2 (feature)
 // - VK_KHR_dynamic_rendering:               dynamicRendering (feature)
 // - VK_KHR_maintenance5:                    maintenance5 (feature)
-// - VK_EXT_texture_compression_astc_hdr:    textureCompressionASTC_HDR(feature)
+// - VK_EXT_texture_compression_astc_hdr:    textureCompressionASTC_HDR (feature)
 // - VK_KHR_shader_integer_dot_product:      shaderIntegerDotProduct (feature)
+// - VK_EXT_shader_object:                   shaderObject (feature)
 //
 // Note that VK_EXT_extended_dynamic_state2 is partially promoted to Vulkan 1.3.  If ANGLE creates a
 // Vulkan 1.3 device, it would still need to enable this extension separately for
@@ -3356,6 +3357,12 @@ void Renderer::appendDeviceExtensionFeaturesPromotedTo13(
     {
         vk::AddToPNextChain(deviceFeatures, &mShaderIntegerDotProductFeatures);
         vk::AddToPNextChain(deviceProperties, &mShaderIntegerDotProductProperties);
+    }
+
+    if (ExtensionFound(VK_EXT_SHADER_OBJECT_EXTENSION_NAME, deviceExtensionNames))
+    {
+        vk::AddToPNextChain(deviceFeatures, &mShaderObjectFeatures);
+        vk::AddToPNextChain(deviceProperties, &mShaderObjectProperties);
     }
 }
 
@@ -3424,6 +3431,12 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
 
     mMaintenance3Properties       = {};
     mMaintenance3Properties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
+
+    mShaderObjectFeatures       = {};
+    mShaderObjectFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OBJECT_FEATURES_EXT;
+
+    mShaderObjectProperties       = {};
+    mShaderObjectProperties.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OBJECT_PROPERTIES_EXT;
 
     mFaultFeatures       = {};
     mFaultFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT;
@@ -3717,6 +3730,8 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
     mBufferDeviceAddressFeatures.pNext                = nullptr;
     mShaderAtomicInt64Features.pNext                  = nullptr;
     mTextureCompressionASTC3DFeatures.pNext           = nullptr;
+    mShaderObjectFeatures.pNext                       = nullptr;
+    mShaderObjectProperties.pNext                     = nullptr;
 #if defined(ANGLE_PLATFORM_ANDROID)
     mExternalFormatResolveFeatures.pNext   = nullptr;
     mExternalFormatResolveProperties.pNext = nullptr;
@@ -4293,6 +4308,12 @@ void Renderer::enableDeviceExtensionsPromotedTo13(const vk::ExtensionNameList &d
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_SHADER_INTEGER_DOT_PRODUCT_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mShaderIntegerDotProductFeatures);
+    }
+
+    if (mFeatures.supportsShaderObject.enabled)
+    {
+        mEnabledDeviceExtensions.push_back(VK_EXT_SHADER_OBJECT_EXTENSION_NAME);
+        vk::AddToPNextChain(&mEnabledFeatures, &mShaderObjectFeatures);
     }
 }
 
@@ -6156,16 +6177,6 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, useStencilTestEnableDynamicState,
                             mFeatures.supportsExtendedDynamicState.enabled);
 
-    // vkCmdBindVertexBuffers2EXT() requires extended dynamic state.
-    ANGLE_FEATURE_CONDITION(&mFeatures, supportsBindVertexBuffers2,
-                            mFeatures.supportsExtendedDynamicState.enabled);
-
-    // Providing vkCmdBindVertexBuffers2() with a pointer to the sizes of the bound buffers can help
-    // with syncval issues and robustness.
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, forceSizePointerForBoundVertexBuffers,
-        mEnableValidationLayers && mFeatures.supportsBindVertexBuffers2.enabled);
-
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsExtendedDynamicState2,
                             mExtendedDynamicState2Features.extendedDynamicState2 == VK_TRUE &&
                                 !isARMExtendedDynamicStateBuggy);
@@ -6588,6 +6599,21 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             !(isARMProprietary && driverVersion < angle::VersionTriple(52, 0, 0)) &&
             !(isQualcommProprietary && driverVersion < angle::VersionTriple(512, 801, 0)) &&
             !isPowerVR);
+
+    ANGLE_FEATURE_CONDITION(&mFeatures, supportsShaderObject,
+                            mShaderObjectFeatures.shaderObject == VK_TRUE &&
+                                mFeatures.supportsDynamicRendering.enabled);
+
+    // vkCmdBindVertexBuffers2EXT() requires extended dynamic state or shader object extension.
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, supportsBindVertexBuffers2,
+        mFeatures.supportsExtendedDynamicState.enabled || mFeatures.supportsShaderObject.enabled);
+
+    // Providing vkCmdBindVertexBuffers2() with a pointer to the sizes of the bound buffers can help
+    // with syncval issues and robustness.
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, forceSizePointerForBoundVertexBuffers,
+        mEnableValidationLayers && mFeatures.supportsBindVertexBuffers2.enabled);
 
     // On tile-based renderers, breaking the render pass is costly.  Changing into and out of
     // framebuffer fetch causes the render pass to break so that the layout of the color attachments
