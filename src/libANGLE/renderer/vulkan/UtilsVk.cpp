@@ -2582,8 +2582,6 @@ angle::Result UtilsVk::clearFramebuffer(ContextVk *contextVk,
     {
         vk::RenderPassCommandBufferHelper *renderPassCommands =
             &contextVk->getStartedRenderPassCommands();
-        renderPassCommands->growRenderArea(contextVk, scissoredRenderArea);
-
         commandBuffer = &renderPassCommands->getCommandBuffer();
     }
     else
