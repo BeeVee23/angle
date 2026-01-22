@@ -1036,6 +1036,14 @@
             "issue": "http://anglebug.com/42262506"
         },
         {
+            "name": "supports_shader_object",
+            "category": "Features",
+            "description": [
+                "VkDevice supports VK_EXT_shader_object extension"
+            ],
+            "issue": "http://anglebug.com/474385503"
+        },
+        {
             "name": "supports_fragment_shading_rate",
             "category": "Features",
             "description": [
