@@ -16,6 +16,24 @@
       "message": "can one of you hit the submit button?",
       "revId": "2f7d414422e06a6fbb8f4cfe43fdacbbc819a7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081d206c_cf7817cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346886
+      },
+      "writtenOn": "2026-01-22T16:22:52Z",
+      "side": 1,
+      "message": "This CL broke Skia autoroll (see the error below).\nCould you please help us with it?\n\nERROR at //third_party/externals/angle2/gni/angle.gni:5:1: Unable to load \"/Volumes/Work/s/w/ir/skia/build/config/gclient_args.gni\".\nimport(\"//build/config/gclient_args.gni\")\n^---------------------------------------\nSee //third_party/externals/angle2/BUILD.gn:6:1: whence it was imported.\nimport(\"gni/angle.gni\")\n^---------------------\nSee //third_party/angle2/BUILD.gn:13:5: which caused the file to be included.\n    \"//third_party/externals/angle2:libGLESv2\",\n    ^-----------------------------------------",
+      "parentUuid": "2d51fec1_59bee122",
+      "revId": "2f7d414422e06a6fbb8f4cfe43fdacbbc819a7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
