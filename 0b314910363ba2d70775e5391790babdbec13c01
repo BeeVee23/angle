@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a67c50_7c2f2ac9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9169,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T19:40:45Z",
+      "side": 1,
+      "message": "Could you please add the first test too about the pipeline binding? It can be in the generic tests, not Vulkan-perf-counter-specific.",
+      "parentUuid": "3bd04598_65e3fac3",
+      "range": {
+        "startLine": 9163,
+        "startChar": 0,
+        "endLine": 9169,
+        "endChar": 49
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6e580ab8_9c581228",
@@ -301,6 +325,24 @@
       "side": 1,
       "message": "`ContextVk::updateScissor` also applies to blit. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Context.cpp;l\u003d123;drc\u003df0f66c80e992e8d84dc43cfda8bf85adf1f10b7c?q\u003dContext::syncStateForBlit\u0026ss\u003dchromium\n\nAlso a test is added.",
       "parentUuid": "362ba6a6_0cc83f67",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d40c862_d766bc4e",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-22T19:40:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure how the test is passing without `growRenderArea` here though, something else might accidentally be fixing it?\n\nI see the new test grows the render area before the blit, but it doesn\u0027t follow up with another draw. Could you please modify the test to do this?\n\n* Scissor to right half of the framebuffer\n* Draw\n* Scissor to full size\n* Mid-RP blit\n* Scissor to right half of the framebuffer again\n* Draw\n\nFrom what I can tell, the RP will start with a small scissor, the blit won\u0027t grow it, then the second draw reacts to scissor change but the scissor is small again, and it won\u0027t grow the RP to full size either.\n\nSo in the end the UtilsVk draw call used for mid-RP blit ends up going out of the render area bounds.",
+      "parentUuid": "94bb7bf8_9861afd0",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
