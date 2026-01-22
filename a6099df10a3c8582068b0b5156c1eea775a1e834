@@ -98,6 +98,30 @@
       },
       "revId": "a6099df10a3c8582068b0b5156c1eea775a1e834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4f8a9d_0711776c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-22T22:51:04Z",
+      "side": 1,
+      "message": "[Change to add the related feature flag and include in BindVertexBuffers2 condition](https://chromium-review.googlesource.com/c/angle/angle/+/7512328)",
+      "parentUuid": "7d976722_668c3c66",
+      "range": {
+        "startLine": 6159,
+        "startChar": 63,
+        "endLine": 6159,
+        "endChar": 89
+      },
+      "revId": "a6099df10a3c8582068b0b5156c1eea775a1e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
