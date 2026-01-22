@@ -116,6 +116,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b36411_e25bbd18",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T01:39:26Z",
+      "side": 1,
+      "message": "Tested added. \n\nAnd it confirms what I described above. The blit will endup with onRenderPassFinished() which will make clearFRamebuffer impossible to reuse render pass due to hasActiveRenderPass() returns false.",
+      "parentUuid": "6f4bb6ba_7d1f18ba",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d720072_b44e1b47",
@@ -139,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d16bdd_45c2ac7a",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T01:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d720072_b44e1b47",
+      "range": {
+        "startLine": 1687,
+        "startChar": 0,
+        "endLine": 1690,
+        "endChar": 43
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e05ab9e_4f945a2f",
@@ -152,6 +194,30 @@
       "writtenOn": "2026-01-19T16:45:44Z",
       "side": 1,
       "message": "```suggestion\n            return resolveDepthStencilWithSubpass(contextVk, params, resolveAspects);\n```",
+      "range": {
+        "startLine": 1741,
+        "startChar": 0,
+        "endLine": 1742,
+        "endChar": 43
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a858c4_4ee57394",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T01:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e05ab9e_4f945a2f",
       "range": {
         "startLine": 1741,
         "startChar": 0,
