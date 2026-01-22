@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdf31871_1ac813d5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6123,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-22T20:08:47Z",
+      "side": 1,
+      "message": "Thanks!\nRegarding `getBufferForVertexArray()`, it is only used in `VertexArrayVk` and only called when `BindVertexBuffers2` is disabled. Could it hit another assertion in that code?\n\nThe main remaining uses of this flag are in `vk_cache_utils` and `ContextVk::onVertexArrayChange()`.\n\nIIUC, since this flag is now disabled when `supportsVertexInputDynamicState` is enabled, in that case `getPipelineSubsetMemory()` would not go through the `useVertexInputBindingStrideDynamicState` (disabled during `GraphicsPipelineDesc::initDefaults()`) to exclude the strides, but will go through `useVertexInputDynamicState` to exclude all input attributes, including strides. Regarding `ContextVk::onVertexArrayChange()`, `staticStride` is set to 0 with this flag on (and only when dynamic vertex input is disabled).",
+      "parentUuid": "a62a047a_133caa21",
+      "revId": "a6099df10a3c8582068b0b5156c1eea775a1e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "141f2492_6b192eef",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2026-01-22T00:00:32Z",
       "side": 1,
       "message": "code isnt checking for this, is this intentional?",
+      "range": {
+        "startLine": 6159,
+        "startChar": 63,
+        "endLine": 6159,
+        "endChar": 89
+      },
+      "revId": "a6099df10a3c8582068b0b5156c1eea775a1e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d976722_668c3c66",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-22T20:08:47Z",
+      "side": 1,
+      "message": "There are currently no flags indicating `VK_EXT_shader_object` support. It can be added in a separate change.",
+      "parentUuid": "141f2492_6b192eef",
       "range": {
         "startLine": 6159,
         "startChar": 63,
