@@ -126,6 +126,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e089d40_03149739",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9169,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T22:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a67c50_7c2f2ac9",
+      "range": {
+        "startLine": 9163,
+        "startChar": 0,
+        "endLine": 9169,
+        "endChar": 49
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e580ab8_9c581228",
         "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
         "patchSetId": 4
@@ -396,6 +420,24 @@
       "writtenOn": "2026-01-22T20:03:22Z",
       "side": 1,
       "message": "That\u0027s a good point, I see `SCISSOR` is part of the dirty bits (in the front-end) that both clear and blit try to sync. So I\u0027m also interested to know why the grow in the clear path was necessary",
+      "parentUuid": "e26d7248_5629e3eb",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f784c0b_cb209e39",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T22:32:33Z",
+      "side": 1,
+      "message": "Its the viewport, not the scissor. `ContextVk::updateScissor` will factor in viewport information, but blit/clear does not use viewport information. Test is updated, and verified that renderPass\u0027s renderArea actually is smaller than the whole FB (with the missing growRenderArea call in midRenderPass blit). But interestingly the test result is still passing. Maybe renderArea is not really used by driver? The midRenderPass blit code does set scissor/viewport information properly.",
       "parentUuid": "e26d7248_5629e3eb",
       "revId": "0b314910363ba2d70775e5391790babdbec13c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
