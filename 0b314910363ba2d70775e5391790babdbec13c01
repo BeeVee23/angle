@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8ef9a829_3ff29025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T19:31:19Z",
+      "side": 1,
+      "message": "Mid render pass will be disabled if there is any active render pas query. A test is also added to ensure this.",
+      "parentUuid": "5079bdec_ac327cc3",
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "102aa11b_f495239e",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2026-01-19T16:23:24Z",
       "side": 1,
       "message": "It\u0027s probably safest to take `mNewGraphicsCommandBufferDirtyBits` and remove some bits from it. `DIRTY_BIT_PIPELINE_BINDING` is missing here for example which is a bug you could test with this:\n\n* Start render pass\n* Draw with pipeline A\n* Mid-render-pass blit\n  * UtilsVk changes to pipeline B\n* Draw with pipeline A again\n  * ContextVk doesn\u0027t bind pipeline A again\n\n`DIRTY_BIT_COLOR_ACCESS` is also missing, but I haven\u0027t thought about the ramifications. `DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS` too. For XFB, you could create another test where the application does this:\n\n* Start render pass\n* Start XFB\n* Draw with pipeline A\n* Mid-render-pass blit\n* Draw with pipeline A again\n* End XFB\n* Verify that blit VS output didn\u0027t end up captured in XFB / there are no validation errors\n\nProbably best to only remove the `DIRTY_BIT_RENDER_PASS` from `mNewGraphicsCommandBufferDirtyBits`.\n\n(The function is generic too, so the name / comment doesn\u0027t have to be specific to blit)",
+      "range": {
+        "startLine": 9163,
+        "startChar": 0,
+        "endLine": 9169,
+        "endChar": 49
+      },
+      "revId": "0b314910363ba2d70775e5391790babdbec13c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd04598_65e3fac3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9169,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-22T19:31:19Z",
+      "side": 1,
+      "message": "I was swings between use mNewGraphicsCommandBufferDirtyBits minus DIRTY_BIT_RENDER_PASS versus only dirty the bits I think needs to (See PS1 was using the minus). I have switched to mNewGraphicsCommandBufferDirtyBits minus DIRTY_BIT_RENDER_PASS in this PS. Robust is more important, I think.\n\nAdded a test for XFB interaction. Also disabled midRenderPassBlit when XFB is active.",
+      "parentUuid": "6e39fdc7_36b60561",
       "range": {
         "startLine": 9163,
         "startChar": 0,
