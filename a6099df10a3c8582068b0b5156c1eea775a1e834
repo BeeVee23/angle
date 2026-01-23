@@ -170,6 +170,30 @@
       },
       "revId": "a6099df10a3c8582068b0b5156c1eea775a1e834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5db17fb_4a65e835",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6159,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-23T02:44:02Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "6b4e49fb_f41054f5",
+      "range": {
+        "startLine": 6159,
+        "startChar": 63,
+        "endLine": 6159,
+        "endChar": 89
+      },
+      "revId": "a6099df10a3c8582068b0b5156c1eea775a1e834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
