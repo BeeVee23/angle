@@ -8,6 +8,7 @@
 
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
+#include "util/OSWindow.h"
 
 namespace
 {
@@ -358,6 +359,75 @@ TEST_P(SRGBFramebufferTest, DrawToSmallFBOClearLargeFBO)
 
         EXPECT_GL_NO_ERROR();
     }
+}
+
+// Test interaction between GL_EXT_sRGB_write_control and default framebuffer
+TEST_P(SRGBFramebufferTestES3, ToggleSrgbWriteControlForDefaultFramebuffer)
+{
+    ANGLE_SKIP_TEST_IF(!getEGLWindow()->isFeatureEnabled(Feature::SupportsSwapchainMutableFormat));
+    ASSERT(getClientMajorVersion() >= 3);
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_sRGB_write_control"));
+    ANGLE_SKIP_TEST_IF(
+        !IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(), "EGL_KHR_gl_colorspace"));
+
+    EGLWindow *window  = getEGLWindow();
+    EGLDisplay display = window->getDisplay();
+    EGLSurface srf     = window->getSurface();
+    EGLContext ctx     = window->getContext();
+
+    // Create a new window and then an EGLSurface with sRGB colorspace
+    OSWindow *osWindow = OSWindow::New();
+    osWindow->initialize("ToggleSrgbWriteControlForDefaultFramebuffer", getWindowWidth(),
+                         getWindowHeight());
+    const EGLint windowSurfaceSrgbAttributes[] = {EGL_GL_COLORSPACE, EGL_GL_COLORSPACE_SRGB,
+                                                  EGL_NONE};
+    EGLSurface windowSurface                   = eglCreateWindowSurface(
+        display, window->getConfig(), osWindow->getNativeWindow(), windowSurfaceSrgbAttributes);
+    EXPECT_EGL_SUCCESS();
+    EXPECT_NE(windowSurface, EGL_NO_SURFACE);
+
+    eglMakeCurrent(display, windowSurface, windowSurface, ctx);
+    EXPECT_EGL_SUCCESS();
+
+    constexpr angle::GLColor uniformColor(13, 54, 133, 255);
+    constexpr angle::GLColor linearColor = uniformColor;
+    constexpr angle::GLColor srgbColor(64, 127, 191, 255);
+
+    // Bind default framebuffer
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    EXPECT_GL_NO_ERROR();
+
+    // Clear and draw and expect values in sRGB colorspace
+    glClearColor(0.0, 0.0, 0.0, 0.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_GL_NO_ERROR();
+
+    glUseProgram(mProgram);
+    glUniform4fv(mColorLocation, 1, uniformColor.toNormalizedVector().data());
+
+    drawQuad(mProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, srgbColor, 1.0);
+    EXPECT_GL_NO_ERROR();
+
+    // Disable encoding to sRGB colorspace.
+    glDisable(GL_FRAMEBUFFER_SRGB_EXT);
+
+    // Clear and draw again but this time expect values in linear colorspace
+    glClearColor(0.0, 0.0, 0.0, 0.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_GL_NO_ERROR();
+
+    drawQuad(mProgram, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);
+    EXPECT_GL_NO_ERROR();
+
+    EXPECT_EGL_TRUE(eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+    EXPECT_EGL_TRUE(eglDestroySurface(display, windowSurface));
+    osWindow->destroy();
+    OSWindow::Delete(&osWindow);
+
+    eglMakeCurrent(display, srf, srf, ctx);
+    EXPECT_EGL_SUCCESS();
 }
 
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
