@@ -1747,6 +1747,33 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT;
     }
 
+    // Enable mutable swapchain if VK_KHR_swapchain_mutable_format is supported
+    // This enables us to fully support GL_EXT_sRGB_write_control for default framebuffers
+    VkImageFormatListCreateInfo imageFormatListInfo         = {};
+    static constexpr uint32_t kImageListFormatCount         = 2;
+    std::array<VkFormat, kImageListFormatCount> formatsList = {};
+    if (renderer->getFeatures().supportsSwapchainMutableFormat.enabled)
+    {
+        ASSERT(renderer->getFeatures().supportsImageFormatList.enabled);
+
+        const angle::Format &actualFormat = angle::Format::Get(actualFormatID);
+        angle::FormatID additionalFormat =
+            actualFormat.isSRGB ? ConvertToLinear(actualFormatID) : ConvertToSRGB(actualFormatID);
+        if (renderer->haveSameFormatFeatureBits(actualFormatID, additionalFormat))
+        {
+            formatsList[0] = vk::GetVkFormatFromFormatID(renderer, actualFormatID);
+            formatsList[1] = vk::GetVkFormatFromFormatID(renderer, additionalFormat);
+
+            swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR;
+
+            imageFormatListInfo.sType           = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO;
+            imageFormatListInfo.viewFormatCount = kImageListFormatCount;
+            imageFormatListInfo.pViewFormats    = formatsList.data();
+
+            vk::AddToPNextChain(&swapchainInfo, &imageFormatListInfo);
+        }
+    }
+
     ASSERT(!mCompatiblePresentModes.empty());
     VkSwapchainPresentModesCreateInfoEXT compatibleModesInfo = {};
     if (renderer->getFeatures().supportsSwapchainMaintenance1.enabled &&
