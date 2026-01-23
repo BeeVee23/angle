@@ -487,20 +487,6 @@ class RewritePLSToImagesTraverser : public RewritePLSTraverser
         TVariable *image2D       = mImages.find(plsSymbol);
         TIntermTyped *packedData = clampAndPackPLSDataIfNecessary(value, plsSymbol, image2D);
 
-        // Surround the store with memoryBarrierImage calls in order to ensure dependent stores and
-        // loads in a single shader invocation are coherent. From the ES 3.1 spec:
-        //
-        //   Using variables declared as "coherent" guarantees only that the results of stores will
-        //   be immediately visible to shader invocations using similarly-declared variables;
-        //   calling MemoryBarrier is required to ensure that the stores are visible to other
-        //   operations.
-        //
-        insertStatementsInParentBlock(
-            {CreateBuiltInFunctionCallNode("memoryBarrierImage", {}, *mSymbolTable,
-                                           310)},  // Before.
-            {CreateBuiltInFunctionCallNode("memoryBarrierImage", {}, *mSymbolTable,
-                                           310)});  // After.
-
         // Rewrite the pixelLocalStoreANGLE with imageStore.
         ASSERT(mGlobalPixelCoord);
         queueReplacement(
