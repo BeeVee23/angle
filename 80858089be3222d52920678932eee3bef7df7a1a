@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1396101_520991c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-23T15:10:14Z",
+      "side": 1,
+      "message": "LGTM without a careful review.\n\nReminder to either unsuppress existing tests, or add new regression tests. There are many features in graphics and with their combinatorial interactions, you\u0027ll find _lots_ of foo-then-bar scenarios are not tested. When you notice a bug in code, it\u0027s always a good idea to add a test for it.",
+      "revId": "80858089be3222d52920678932eee3bef7df7a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
