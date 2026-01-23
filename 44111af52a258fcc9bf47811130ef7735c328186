@@ -16,6 +16,305 @@
       "message": "PTAL",
       "revId": "44111af52a258fcc9bf47811130ef7735c328186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82eeaa67_dc1c497d",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "I\u0027d like us to move to a shared \"luci.chromium.gpu.ci\" pool with the new builders.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0443ab6_0fa4ecf2",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "Per my comments on gn_args.star, I think this should be:\nlinux_clang,\nrelease_with_dchecks,\nx64,\ncomponent,\nopencl, (or opencl_cts)\ncapture",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19917b4d_212ce8d0",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "Let\u0027s move to luci.chromium.gpu.try",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d32187f_e229ba63",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "ANGLE standalone builders historically had 4 parallel builds per http://crrev.com/i/620831.\nAlthough, now they use a big shared pool with no restrictions, and angle-chromium bots have 5 parallel builds (since they are slower).\nLet\u0027s start with 4 and observe.",
+      "range": {
+        "startLine": 34,
+        "startChar": 47,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe555fe_ae0e9517",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "Should we add 8 cores here and in angle_linux_manual_builder?\nThis seems to be the default, should we trust it not to change?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984ef858_940f2392",
+        "filename": "infra/config/generated/luci/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "We don\u0027t have this in linux-test.\nMaybe this is the reason we don\u0027t see test output in results UI?\nBut, telemetry_gpu_integration_test and blink_web_tests are surely irrelevant, let\u0027s remove this bloat.",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 7
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6ba81f_ab15492b",
+        "filename": "infra/config/generated/luci/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "linux-test also has these properties:\n```\n        \u0027  \"$recipe_engine/resultdb/test_presentation\": {\u0027\n        \u0027    \"column_keys\": [\u0027\n        \u0027      \"v.gpu\"\u0027\n        \u0027    ],\u0027\n        \u0027    \"grouping_keys\": [\u0027\n        \u0027      \"status\",\u0027\n        \u0027      \"v.test_suite\"\u0027\n        \u0027    ]\u0027\n        \u0027  },\u0027\n        \u0027  \"gardener_rotations\": [\u0027\n        \u0027    \"angle\"\u0027\n        \u0027  ],\u0027\n        \u0027  \"sheriff_rotations\": [\u0027\n        \u0027    \"angle\"\u0027\n        \u0027  ],\u0027\n```",
+      "range": {
+        "startLine": 3094,
+        "startChar": 6,
+        "endLine": 3094,
+        "endChar": 16
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26446c80_98675eef",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "I prefer this as a separate config.",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97afecac_0beeefa8",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "Doesn\u0027t make sense to group these.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f5baee_99402163",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "Seeing that `angle_enable_cl_testing \u003d angle_enable_cl \u0026\u0026 (is_linux || is_android)`, I don\u0027t think we need to make this explicit.\nAlternatively, we can include `opencl` config here.",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7874fb_664fda9a",
+        "filename": "infra/config/gn_args.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "minimal_symbols can/should go in here as well.",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6383a3e3_fef6b81e",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "Can we also define this in Starlark with bundles?",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3826be27_c47cd16e",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-23T17:26:11Z",
+      "side": 1,
+      "message": "I\u0027d prefer if we had a single mixin for the pool `gpu_linux_gce_stable`.\nThen use it here and the `timeout_15m`.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 19
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
