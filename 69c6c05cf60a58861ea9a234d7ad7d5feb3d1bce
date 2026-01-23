@@ -22,6 +22,23 @@
       },
       "revId": "69c6c05cf60a58861ea9a234d7ad7d5feb3d1bce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a0931d_82edfc4e",
+        "filename": "src/compiler/translator/tree_ops/RewritePixelLocalStorage.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-23T19:21:51Z",
+      "side": 1,
+      "message": "Another question is what happens to this, should it be set to `false` if all PLS planes are `non_coherent` but `coherencyAlwaysRequired` is set?",
+      "revId": "69c6c05cf60a58861ea9a234d7ad7d5feb3d1bce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
