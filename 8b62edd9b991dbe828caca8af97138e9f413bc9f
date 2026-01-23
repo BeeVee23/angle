@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12ec87e_fb6df5fb",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8707,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-23T02:03:47Z",
+      "side": 1,
+      "message": "Should the comment be updated to `Setup framebufferResolved and clear to black`?",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
