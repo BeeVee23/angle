@@ -16,6 +16,24 @@
       "message": "I highly doubt we\u0027d ever use VK_EXT_shader_object on mobile, and the burden of doing both pipelines and shaders is just a little too high. The future holds something nicer, but we\u0027re not there yet.",
       "revId": "43f6d4d4aa3da73cc7844f10d529fb611df0264a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b19cbc_bb354814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-23T22:09:05Z",
+      "side": 1,
+      "message": "Makes sense. Thanks.",
+      "parentUuid": "fca3e37e_a462c99b",
+      "revId": "43f6d4d4aa3da73cc7844f10d529fb611df0264a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
