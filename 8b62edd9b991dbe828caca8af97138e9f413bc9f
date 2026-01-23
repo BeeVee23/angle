@@ -107,6 +107,30 @@
       },
       "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9a5e47_65e25d2c",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 9172,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T16:45:39Z",
+      "side": 1,
+      "message": "front end will early out if the same program is rebind. See the `if (mProgram !\u003d newProgram)` here. It even wont set any state dirty bit.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/State.cpp;l\u003d3101;drc\u003dbf712ec1a13783224debb691ba88ad5c15b93194",
+      "parentUuid": "6b6155a7_7c2aab9e",
+      "range": {
+        "startLine": 9162,
+        "startChar": 0,
+        "endLine": 9172,
+        "endChar": 80
+      },
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
