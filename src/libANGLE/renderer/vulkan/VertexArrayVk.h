@@ -269,6 +269,8 @@ class VertexArrayVk : public VertexArrayImpl
     // Track client and/or emulated attribs that we have to stream their buffer contents
     gl::AttributesMask mStreamingVertexAttribsMask;
     gl::AttributesMask mNeedsConversionAttribsMask;
+    // Only set when enableMergeClientAttribBuffer is enabled
+    gl::AttributesMask mMergeClientAttribsMask;
 
     gl::ComponentTypeMask mCurrentVertexAttributesTypeMask;
 

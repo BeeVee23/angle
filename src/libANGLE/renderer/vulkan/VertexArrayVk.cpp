@@ -62,15 +62,10 @@ ANGLE_INLINE bool ClientBindingAligned(const gl::VertexAttribute &attrib,
     return reinterpret_cast<intptr_t>(attrib.pointer) % alignment == 0 && stride % alignment == 0;
 }
 
-bool ShouldCombineAttributes(vk::Renderer *renderer,
-                             const gl::VertexAttribute &attrib,
-                             const gl::VertexBinding &binding)
+bool ShouldMergeAttributes(const vk::Format &vertexFormat,
+                           const gl::VertexAttribute &attrib,
+                           const gl::VertexBinding &binding)
 {
-    if (!renderer->getFeatures().enableMergeClientAttribBuffer.enabled)
-    {
-        return false;
-    }
-    const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
     return !vertexFormat.getVertexLoadRequiresConversion() && binding.getDivisor() == 0 &&
            ClientBindingAligned(attrib, binding.getStride(),
                                 vertexFormat.getVertexInputAlignment());
@@ -892,6 +887,19 @@ angle::Result VertexArrayVk::syncState(const gl::Context *context,
     // Sync all enabled and streaming attributes that are dirty
     const gl::AttributesMask enabledStreamAttribDirtyBits =
         enabledAttribDirtyBits & mStreamingVertexAttribsMask;
+
+    if (renderer->getFeatures().enableMergeClientAttribBuffer.enabled)
+    {
+        for (size_t attribIndex : enabledStreamAttribDirtyBits)
+        {
+            mMergeClientAttribsMask.set(
+                attribIndex,
+                ShouldMergeAttributes(renderer->getFormat(attribs[attribIndex].format->id),
+                                      attribs[attribIndex],
+                                      bindings[attribs[attribIndex].bindingIndex]));
+        }
+    }
+
     for (size_t attribIndex : enabledStreamAttribDirtyBits)
     {
         // This will also update mNeedsConversionAttribMask
@@ -1084,9 +1092,9 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledStreamingAttrib(
     mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
     mCurrentArrayBufferSizes[attribIndex]   = emptyBuffer.getSize();
 
-    bool combined = ShouldCombineAttributes(renderer, attrib, binding);
     mVertexInputBindingDescs[attribIndex].stride =
-        combined ? binding.getStride() : vertexFormat.getActualBufferFormat().pixelBytes;
+        mMergeClientAttribsMask[attribIndex] ? binding.getStride()
+                                             : vertexFormat.getActualBufferFormat().pixelBytes;
     // Init attribute offset to the front-end value
     mVertexInputAttribDescs[attribIndex].offset = attrib.relativeOffset;
 
@@ -1243,48 +1251,50 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
     std::array<AttributeRange, gl::MAX_VERTEX_ATTRIBS> &mergeRangesOut,
     std::array<size_t, gl::MAX_VERTEX_ATTRIBS> &mergedIndexesOut) const
 {
+    gl::AttributesMask activeMergeClientAttribsMask =
+        mMergeClientAttribsMask & activeStreamedAttribs;
+    if (activeMergeClientAttribsMask.none())
+    {
+        return activeMergeClientAttribsMask;
+    }
+
+    angle::FixedVector<size_t, gl::MAX_VERTEX_ATTRIBS> mergedIndexes;
+    for (size_t attribIndex : activeMergeClientAttribsMask)
+    {
+        mergedIndexes.push_back(attribIndex);
+    }
+
     const std::vector<gl::VertexAttribute> &attribs = mState.getVertexAttributes();
     const std::vector<gl::VertexBinding> &bindings  = mState.getVertexBindings();
-    gl::AttributesMask attributeMaskCanCombine;
-    angle::FixedVector<size_t, gl::MAX_VERTEX_ATTRIBS> combinedIndexes;
     for (size_t attribIndex : activeStreamedAttribs)
     {
         const gl::VertexAttribute &attrib = attribs[attribIndex];
         ASSERT(attrib.enabled);
         const gl::VertexBinding &binding = bindings[attrib.bindingIndex];
         const vk::Format &vertexFormat   = renderer->getFormat(attrib.format->id);
-        bool combined                    = ShouldCombineAttributes(renderer, attrib, binding);
-        attributeMaskCanCombine.set(attribIndex, combined);
-        if (combined)
-        {
-            combinedIndexes.push_back(attribIndex);
-        }
         GLuint pixelBytes                     = vertexFormat.getActualBufferFormat().pixelBytes;
-        size_t destStride      = combined ? binding.getStride() : pixelBytes;
         uintptr_t startAddress = reinterpret_cast<uintptr_t>(attrib.pointer);
         mergeRangesOut[attribIndex].startAddr = startAddress;
         mergeRangesOut[attribIndex].endAddr =
-            startAddress + (endVertex - 1) * destStride + pixelBytes;
+            startAddress + (endVertex - 1) * mVertexInputBindingDescs[attribIndex].stride +
+            pixelBytes;
         mergeRangesOut[attribIndex].copyStartAddr =
             startAddress + startVertex * binding.getStride();
         mergedIndexesOut[attribIndex] = attribIndex;
     }
-    if (attributeMaskCanCombine.none())
-    {
-        return attributeMaskCanCombine;
-    }
+
     auto comp = [&mergeRangesOut](size_t a, size_t b) -> bool {
         return mergeRangesOut[a] < mergeRangesOut[b];
     };
     // Only sort combined range indexes.
-    std::sort(combinedIndexes.begin(), combinedIndexes.end(), comp);
+    std::sort(mergedIndexes.begin(), mergedIndexes.end(), comp);
     // Merge combined range span.
-    auto next = combinedIndexes.begin();
+    auto next = mergedIndexes.begin();
     auto cur  = next++;
-    while (next != combinedIndexes.end() || (cur != next))
+    while (next != mergedIndexes.end() || (cur != next))
     {
         // Cur and next overlaps: merge next into cur and move next.
-        if (next != combinedIndexes.end() &&
+        if (next != mergedIndexes.end() &&
             mergeRangesOut[*cur].endAddr >= mergeRangesOut[*next].startAddr)
         {
             mergeRangesOut[*cur].endAddr =
@@ -1301,13 +1311,13 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
             {
                 mergeRangesOut[*cur] = mergeRangesOut[*(cur - 1)];
             }
-            else if (next != combinedIndexes.end())
+            else if (next != mergedIndexes.end())
             {
                 ++next;
             }
         }
     }
-    return attributeMaskCanCombine;
+    return activeMergeClientAttribsMask;
 }
 
 // Handle copying client attribs and/or expanding attrib buffer in case where attribute
