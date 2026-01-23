@@ -13,6 +13,7 @@
 #include "test_utils/ANGLETest.h"
 
 #include "common/gl_enum_utils.h"
+#include "test_utils/angle_test_configs.h"
 #include "test_utils/gl_raii.h"
 #include "util/random_utils.h"
 #include "util/shader_utils.h"
@@ -3320,6 +3321,33 @@ TEST_P(ClearTestES3, ClearDisabledNonZeroAttachmentNoAssert)
     EXPECT_GL_NO_ERROR();
 }
 
+// TODO(mpdenton): this fails due to
+// DisplayWgpu.cpp:457 (operator()): Error: 2 - message: Total color attachment bytes per sample
+// (64) exceeds maximum (32) with formats ([ TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm
+// TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm
+// TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm TextureFormat::RGBA8Unorm ]).
+//
+// This is because the "render target pixel byte cost" of RGBA8Unorm is 8 bytes
+// (https://www.w3.org/TR/webgpu/#plain-color-formats). So the number of render targets is limited
+// by the maximum render target pixel bytes cost of the supported formats. We could request higher
+// limits by
+//
+// const gpuAdapter = await navigator.gpu.requestAdapter();
+// if (gpuAdapter.limits.maxColorAttachmentBytesPerSample < 64) {
+//     // When the desired limit isn't supported, take action to either fall back to a code
+//     // path that does not require the higher limit or notify the user that their device
+//     // does not meet minimum requirements.
+// }
+// // Request higher limit of max color attachments bytes per sample.
+// const gpuDevice = await gpuAdapter.requestDevice({
+//     requiredLimits: { maxColorAttachmentBytesPerSample: 64 },
+// });
+//
+// And then we can correctly answer the query of GL_MAX_DRAW_BUFFERS, which must be at least 4 in
+// OpenGLES3.0. So we need requiredLimits.maxColorAttachmentBytesPerSample at least 4 * (maximum
+// renderTargetPixelByteCost of all the WebGPU formats used by ANGLE backend). That might just
+// be 32.
+
 // Test that having a framebuffer with maximum number of attachments and clearing color, depth and
 // stencil works.
 TEST_P(ClearTestES3, ClearMaxAttachments)
@@ -6547,7 +6575,8 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ClearTestES3);
 ANGLE_INSTANTIATE_TEST_ES3_AND(
     ClearTestES3,
     ES3_VULKAN().enable(Feature::ForceFallbackFormat),
-    ES3_VULKAN().enable(Feature::PreferDrawClearOverVkCmdClearAttachments));
+    ES3_VULKAN().enable(Feature::PreferDrawClearOverVkCmdClearAttachments),
+    ES3_WEBGPU());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(ClearTestES31);
 ANGLE_INSTANTIATE_TEST_ES31_AND(
