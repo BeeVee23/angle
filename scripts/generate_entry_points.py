@@ -315,6 +315,7 @@ TEMPLATE_ENTRY_POINT_DECL = """{angle_export}{return_type} {export_def} {name}({
 TEMPLATE_GLES_ENTRY_POINT_NO_RETURN = """\
 void GL_APIENTRY GL_{name}({params})
 {{
+    ANGLE_TRACE_EVENT("gpu.angle", "GL{name}");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = {context_getter};
     {event_comment}ANGLE_UNSAFE_TODO(EVENT(context, GL{name}, "context = %d{comma_if_needed}{format_params}", CID(context){comma_if_needed}{pass_params}));
@@ -333,6 +334,7 @@ void GL_APIENTRY GL_{name}({params})
     {{
         {constext_lost_error_generator}
     }}
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GL{name}Exit");
     {epilog}
 }}
 """
@@ -340,6 +342,7 @@ void GL_APIENTRY GL_{name}({params})
 TEMPLATE_GLES_CONTEXT_PRIVATE_ENTRY_POINT_NO_RETURN = """\
 void GL_APIENTRY GL_{name}({params})
 {{
+    ANGLE_TRACE_EVENT("gpu.angle", "GL{name}");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = {context_getter};
     {event_comment}ANGLE_UNSAFE_TODO(EVENT(context, GL{name}, "context = %d{comma_if_needed}{format_params}", CID(context){comma_if_needed}{pass_params}));
@@ -357,6 +360,7 @@ void GL_APIENTRY GL_{name}({params})
     {{
         {constext_lost_error_generator}
     }}
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GL{name}Exit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }}
 """
@@ -364,6 +368,7 @@ void GL_APIENTRY GL_{name}({params})
 TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN = """\
 {return_type} GL_APIENTRY GL_{name}({params})
 {{
+    ANGLE_TRACE_EVENT("gpu.angle", "GL{name}");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = {context_getter};
     {event_comment}ANGLE_UNSAFE_TODO(EVENT(context, GL{name}, "context = %d{comma_if_needed}{format_params}", CID(context){comma_if_needed}{pass_params}));
@@ -390,6 +395,7 @@ TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN = """\
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GL{name}, {return_type}>();
     }}
     {epilog}
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GL{name}Exit");
     return returnValue;
 }}
 """
@@ -397,6 +403,7 @@ TEMPLATE_GLES_ENTRY_POINT_WITH_RETURN = """\
 TEMPLATE_GLES_CONTEXT_PRIVATE_ENTRY_POINT_WITH_RETURN = """\
 {return_type} GL_APIENTRY GL_{name}({params})
 {{
+    ANGLE_TRACE_EVENT("gpu.angle", "GL{name}");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = {context_getter};
     {event_comment}ANGLE_UNSAFE_TODO(EVENT(context, GL{name}, "context = %d{comma_if_needed}{format_params}", CID(context){comma_if_needed}{pass_params}));
@@ -420,6 +427,7 @@ TEMPLATE_GLES_CONTEXT_PRIVATE_ENTRY_POINT_WITH_RETURN = """\
         {constext_lost_error_generator}
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GL{name}, {return_type}>();
     }}
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GL{name}Exit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     return returnValue;
 }}
@@ -1139,6 +1147,7 @@ TEMPLATE_HEADER_INCLUDES = """\
 TEMPLATE_SOURCES_INCLUDES = """\
 #include "libGLESv2/entry_points_{header_version}_autogen.h"
 
+#include "libANGLE/trace.h"
 #include "common/entry_points_enum_autogen.h"
 #include "common/gl_enum_utils.h"
 #include "libANGLE/Context.h"

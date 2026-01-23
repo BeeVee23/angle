@@ -18,6 +18,7 @@
 #include "libANGLE/context_private_call.inl.h"
 #include "libANGLE/context_private_call_autogen.h"
 #include "libANGLE/entry_points_utils.h"
+#include "libANGLE/trace.h"
 #include "libANGLE/validationES2.h"
 #include "libGLESv2/global_state.h"
 
@@ -26,6 +27,7 @@ using namespace gl;
 extern "C" {
 void GL_APIENTRY GL_ActiveTexture(GLenum texture)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLActiveTexture");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLActiveTexture, "context = %d, texture = %s", CID(context),
@@ -60,11 +62,13 @@ void GL_APIENTRY GL_ActiveTexture(GLenum texture)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLActiveTexture);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLActiveTextureExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_AttachShader(GLuint program, GLuint shader)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLAttachShader");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLAttachShader, "context = %d, program = %u, shader = %u",
@@ -104,11 +108,13 @@ void GL_APIENTRY GL_AttachShader(GLuint program, GLuint shader)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLAttachShader);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLAttachShaderExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BindAttribLocation(GLuint program, GLuint index, const GLchar *name)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBindAttribLocation");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBindAttribLocation,
@@ -148,11 +154,13 @@ void GL_APIENTRY GL_BindAttribLocation(GLuint program, GLuint index, const GLcha
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBindAttribLocation);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBindAttribLocationExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BindBuffer(GLenum target, GLuint buffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBindBuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBindBuffer, "context = %d, target = %s, buffer = %u",
@@ -189,11 +197,13 @@ void GL_APIENTRY GL_BindBuffer(GLenum target, GLuint buffer)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBindBuffer);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBindBufferExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BindFramebuffer(GLenum target, GLuint framebuffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBindFramebuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBindFramebuffer,
@@ -237,11 +247,13 @@ void GL_APIENTRY GL_BindFramebuffer(GLenum target, GLuint framebuffer)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBindFramebuffer);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBindFramebufferExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BindRenderbuffer(GLenum target, GLuint renderbuffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBindRenderbuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBindRenderbuffer,
@@ -281,11 +293,13 @@ void GL_APIENTRY GL_BindRenderbuffer(GLenum target, GLuint renderbuffer)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBindRenderbuffer);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBindRenderbufferExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BindTexture(GLenum target, GLuint texture)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBindTexture");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBindTexture, "context = %d, target = %s, texture = %u",
@@ -322,11 +336,13 @@ void GL_APIENTRY GL_BindTexture(GLenum target, GLuint texture)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBindTexture);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBindTextureExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BlendColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBlendColor");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBlendColor,
@@ -367,11 +383,13 @@ void GL_APIENTRY GL_BlendColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBlendColor);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBlendColorExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BlendEquation(GLenum mode)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBlendEquation");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBlendEquation, "context = %d, mode = %s", CID(context),
@@ -410,11 +428,13 @@ void GL_APIENTRY GL_BlendEquation(GLenum mode)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBlendEquation);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBlendEquationExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BlendEquationSeparate(GLenum modeRGB, GLenum modeAlpha)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBlendEquationSeparate");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBlendEquationSeparate,
@@ -456,11 +476,13 @@ void GL_APIENTRY GL_BlendEquationSeparate(GLenum modeRGB, GLenum modeAlpha)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBlendEquationSeparate);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBlendEquationSeparateExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BlendFunc(GLenum sfactor, GLenum dfactor)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBlendFunc");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBlendFunc, "context = %d, sfactor = %s, dfactor = %s",
@@ -496,6 +518,7 @@ void GL_APIENTRY GL_BlendFunc(GLenum sfactor, GLenum dfactor)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBlendFunc);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBlendFuncExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -504,6 +527,7 @@ void GL_APIENTRY GL_BlendFuncSeparate(GLenum sfactorRGB,
                                       GLenum sfactorAlpha,
                                       GLenum dfactorAlpha)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBlendFuncSeparate");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(
@@ -550,11 +574,13 @@ void GL_APIENTRY GL_BlendFuncSeparate(GLenum sfactorRGB,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBlendFuncSeparate);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBlendFuncSeparateExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BufferData(GLenum target, GLsizeiptr size, const void *data, GLenum usage)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBufferData");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLBufferData,
@@ -594,11 +620,13 @@ void GL_APIENTRY GL_BufferData(GLenum target, GLsizeiptr size, const void *data,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBufferData);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBufferDataExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_BufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, const void *data)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLBufferSubData");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -637,11 +665,13 @@ void GL_APIENTRY GL_BufferSubData(GLenum target, GLintptr offset, GLsizeiptr siz
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLBufferSubData);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLBufferSubDataExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 GLenum GL_APIENTRY GL_CheckFramebufferStatus(GLenum target)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCheckFramebufferStatus");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCheckFramebufferStatus, "context = %d, target = %s",
@@ -687,11 +717,13 @@ GLenum GL_APIENTRY GL_CheckFramebufferStatus(GLenum target)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLCheckFramebufferStatus, GLenum>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCheckFramebufferStatusExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_Clear(GLbitfield mask)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLClear");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLClear, "context = %d, mask = %s", CID(context),
@@ -724,11 +756,13 @@ void GL_APIENTRY GL_Clear(GLbitfield mask)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLClear);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLClearExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_ClearColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLClearColor");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLClearColor,
@@ -765,11 +799,13 @@ void GL_APIENTRY GL_ClearColor(GLfloat red, GLfloat green, GLfloat blue, GLfloat
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLClearColor);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLClearColorExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_ClearDepthf(GLfloat d)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLClearDepthf");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLClearDepthf, "context = %d, d = %f", CID(context), d));
@@ -803,11 +839,13 @@ void GL_APIENTRY GL_ClearDepthf(GLfloat d)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLClearDepthf);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLClearDepthfExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_ClearStencil(GLint s)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLClearStencil");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLClearStencil, "context = %d, s = %d", CID(context), s));
@@ -841,11 +879,13 @@ void GL_APIENTRY GL_ClearStencil(GLint s)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLClearStencil);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLClearStencilExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_ColorMask(GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLColorMask");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLColorMask,
@@ -883,11 +923,13 @@ void GL_APIENTRY GL_ColorMask(GLboolean red, GLboolean green, GLboolean blue, GL
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLColorMask);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLColorMaskExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_CompileShader(GLuint shader)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCompileShader");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -926,6 +968,7 @@ void GL_APIENTRY GL_CompileShader(GLuint shader)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLCompileShader);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCompileShaderExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
@@ -938,6 +981,7 @@ void GL_APIENTRY GL_CompressedTexImage2D(GLenum target,
                                          GLsizei imageSize,
                                          const void *data)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCompressedTexImage2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCompressedTexImage2D,
@@ -980,6 +1024,7 @@ void GL_APIENTRY GL_CompressedTexImage2D(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLCompressedTexImage2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCompressedTexImage2DExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
@@ -993,6 +1038,7 @@ void GL_APIENTRY GL_CompressedTexSubImage2D(GLenum target,
                                             GLsizei imageSize,
                                             const void *data)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCompressedTexSubImage2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -1036,6 +1082,7 @@ void GL_APIENTRY GL_CompressedTexSubImage2D(GLenum target,
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLCompressedTexSubImage2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCompressedTexSubImage2DExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
@@ -1048,6 +1095,7 @@ void GL_APIENTRY GL_CopyTexImage2D(GLenum target,
                                    GLsizei height,
                                    GLint border)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCopyTexImage2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCopyTexImage2D,
@@ -1093,6 +1141,7 @@ void GL_APIENTRY GL_CopyTexImage2D(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLCopyTexImage2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCopyTexImage2DExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -1105,6 +1154,7 @@ void GL_APIENTRY GL_CopyTexSubImage2D(GLenum target,
                                       GLsizei width,
                                       GLsizei height)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCopyTexSubImage2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCopyTexSubImage2D,
@@ -1148,11 +1198,13 @@ void GL_APIENTRY GL_CopyTexSubImage2D(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLCopyTexSubImage2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCopyTexSubImage2DExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 GLuint GL_APIENTRY GL_CreateProgram()
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCreateProgram");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCreateProgram, "context = %d", CID(context)));
@@ -1195,11 +1247,13 @@ GLuint GL_APIENTRY GL_CreateProgram()
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLCreateProgram, GLuint>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCreateProgramExit");
     return returnValue;
 }
 
 GLuint GL_APIENTRY GL_CreateShader(GLenum type)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCreateShader");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCreateShader, "context = %d, type = %s", CID(context),
@@ -1245,11 +1299,13 @@ GLuint GL_APIENTRY GL_CreateShader(GLenum type)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLCreateShader, GLuint>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCreateShaderExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_CullFace(GLenum mode)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLCullFace");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLCullFace, "context = %d, mode = %s", CID(context),
@@ -1285,11 +1341,13 @@ void GL_APIENTRY GL_CullFace(GLenum mode)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLCullFace);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLCullFaceExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DeleteBuffers(GLsizei n, const GLuint *buffers)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDeleteBuffers");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDeleteBuffers,
@@ -1325,11 +1383,13 @@ void GL_APIENTRY GL_DeleteBuffers(GLsizei n, const GLuint *buffers)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDeleteBuffers);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDeleteBuffersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DeleteFramebuffers(GLsizei n, const GLuint *framebuffers)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDeleteFramebuffers");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDeleteFramebuffers,
@@ -1369,11 +1429,13 @@ void GL_APIENTRY GL_DeleteFramebuffers(GLsizei n, const GLuint *framebuffers)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDeleteFramebuffers);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDeleteFramebuffersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DeleteProgram(GLuint program)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDeleteProgram");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -1412,11 +1474,13 @@ void GL_APIENTRY GL_DeleteProgram(GLuint program)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDeleteProgram);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDeleteProgramExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DeleteRenderbuffers(GLsizei n, const GLuint *renderbuffers)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDeleteRenderbuffers");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDeleteRenderbuffers,
@@ -1457,11 +1521,13 @@ void GL_APIENTRY GL_DeleteRenderbuffers(GLsizei n, const GLuint *renderbuffers)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDeleteRenderbuffers);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDeleteRenderbuffersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DeleteShader(GLuint shader)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDeleteShader");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -1500,11 +1566,13 @@ void GL_APIENTRY GL_DeleteShader(GLuint shader)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDeleteShader);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDeleteShaderExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DeleteTextures(GLsizei n, const GLuint *textures)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDeleteTextures");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDeleteTextures,
@@ -1540,11 +1608,13 @@ void GL_APIENTRY GL_DeleteTextures(GLsizei n, const GLuint *textures)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDeleteTextures);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDeleteTexturesExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DepthFunc(GLenum func)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDepthFunc");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDepthFunc, "context = %d, func = %s", CID(context),
@@ -1579,11 +1649,13 @@ void GL_APIENTRY GL_DepthFunc(GLenum func)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDepthFunc);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDepthFuncExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DepthMask(GLboolean flag)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDepthMask");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDepthMask, "context = %d, flag = %s", CID(context),
@@ -1618,11 +1690,13 @@ void GL_APIENTRY GL_DepthMask(GLboolean flag)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDepthMask);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDepthMaskExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DepthRangef(GLfloat n, GLfloat f)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDepthRangef");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -1657,11 +1731,13 @@ void GL_APIENTRY GL_DepthRangef(GLfloat n, GLfloat f)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDepthRangef);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDepthRangefExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DetachShader(GLuint program, GLuint shader)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDetachShader");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDetachShader, "context = %d, program = %u, shader = %u",
@@ -1701,11 +1777,13 @@ void GL_APIENTRY GL_DetachShader(GLuint program, GLuint shader)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDetachShader);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDetachShaderExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Disable(GLenum cap)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDisable");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDisable, "context = %d, cap = %s", CID(context),
@@ -1740,11 +1818,13 @@ void GL_APIENTRY GL_Disable(GLenum cap)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDisable);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDisableExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DisableVertexAttribArray(GLuint index)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDisableVertexAttribArray");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDisableVertexAttribArray, "context = %d, index = %u",
@@ -1784,11 +1864,13 @@ void GL_APIENTRY GL_DisableVertexAttribArray(GLuint index)
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLDisableVertexAttribArray);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDisableVertexAttribArrayExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DrawArrays(GLenum mode, GLint first, GLsizei count)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDrawArrays");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLDrawArrays,
@@ -1824,11 +1906,13 @@ void GL_APIENTRY GL_DrawArrays(GLenum mode, GLint first, GLsizei count)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDrawArrays);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDrawArraysExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_DrawElements(GLenum mode, GLsizei count, GLenum type, const void *indices)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLDrawElements");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -1868,11 +1952,13 @@ void GL_APIENTRY GL_DrawElements(GLenum mode, GLsizei count, GLenum type, const 
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLDrawElements);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLDrawElementsExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Enable(GLenum cap)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLEnable");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLEnable, "context = %d, cap = %s", CID(context),
@@ -1907,11 +1993,13 @@ void GL_APIENTRY GL_Enable(GLenum cap)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLEnable);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLEnableExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_EnableVertexAttribArray(GLuint index)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLEnableVertexAttribArray");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -1951,11 +2039,13 @@ void GL_APIENTRY GL_EnableVertexAttribArray(GLuint index)
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLEnableVertexAttribArray);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLEnableVertexAttribArrayExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Finish()
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLFinish");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLFinish, "context = %d", CID(context)));
@@ -1987,11 +2077,13 @@ void GL_APIENTRY GL_Finish()
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLFinish);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLFinishExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
 void GL_APIENTRY GL_Flush()
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLFlush");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLFlush, "context = %d", CID(context)));
@@ -2023,6 +2115,7 @@ void GL_APIENTRY GL_Flush()
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLFlush);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLFlushExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
@@ -2031,6 +2124,7 @@ void GL_APIENTRY GL_FramebufferRenderbuffer(GLenum target,
                                             GLenum renderbuffertarget,
                                             GLuint renderbuffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLFramebufferRenderbuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(
@@ -2081,6 +2175,7 @@ void GL_APIENTRY GL_FramebufferRenderbuffer(GLenum target,
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLFramebufferRenderbuffer);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLFramebufferRenderbufferExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -2090,6 +2185,7 @@ void GL_APIENTRY GL_FramebufferTexture2D(GLenum target,
                                          GLuint texture,
                                          GLint level)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLFramebufferTexture2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(
@@ -2140,11 +2236,13 @@ void GL_APIENTRY GL_FramebufferTexture2D(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLFramebufferTexture2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLFramebufferTexture2DExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_FrontFace(GLenum mode)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLFrontFace");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLFrontFace, "context = %d, mode = %s", CID(context),
@@ -2179,11 +2277,13 @@ void GL_APIENTRY GL_FrontFace(GLenum mode)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLFrontFace);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLFrontFaceExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GenBuffers(GLsizei n, GLuint *buffers)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGenBuffers");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGenBuffers,
@@ -2219,11 +2319,13 @@ void GL_APIENTRY GL_GenBuffers(GLsizei n, GLuint *buffers)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGenBuffers);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGenBuffersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GenFramebuffers(GLsizei n, GLuint *framebuffers)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGenFramebuffers");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGenFramebuffers,
@@ -2263,11 +2365,13 @@ void GL_APIENTRY GL_GenFramebuffers(GLsizei n, GLuint *framebuffers)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGenFramebuffers);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGenFramebuffersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GenRenderbuffers(GLsizei n, GLuint *renderbuffers)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGenRenderbuffers");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGenRenderbuffers,
@@ -2307,11 +2411,13 @@ void GL_APIENTRY GL_GenRenderbuffers(GLsizei n, GLuint *renderbuffers)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGenRenderbuffers);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGenRenderbuffersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GenTextures(GLsizei n, GLuint *textures)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGenTextures");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGenTextures,
@@ -2347,11 +2453,13 @@ void GL_APIENTRY GL_GenTextures(GLsizei n, GLuint *textures)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGenTextures);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGenTexturesExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GenerateMipmap(GLenum target)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGenerateMipmap");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGenerateMipmap, "context = %d, target = %s", CID(context),
@@ -2390,6 +2498,7 @@ void GL_APIENTRY GL_GenerateMipmap(GLenum target)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGenerateMipmap);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGenerateMipmapExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -2401,6 +2510,7 @@ void GL_APIENTRY GL_GetActiveAttrib(GLuint program,
                                     GLenum *type,
                                     GLchar *name)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetActiveAttrib");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -2445,6 +2555,7 @@ void GL_APIENTRY GL_GetActiveAttrib(GLuint program,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetActiveAttrib);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetActiveAttribExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -2456,6 +2567,7 @@ void GL_APIENTRY GL_GetActiveUniform(GLuint program,
                                      GLenum *type,
                                      GLchar *name)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetActiveUniform");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -2500,6 +2612,7 @@ void GL_APIENTRY GL_GetActiveUniform(GLuint program,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetActiveUniform);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetActiveUniformExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -2508,6 +2621,7 @@ void GL_APIENTRY GL_GetAttachedShaders(GLuint program,
                                        GLsizei *count,
                                        GLuint *shaders)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetAttachedShaders");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetAttachedShaders,
@@ -2551,11 +2665,13 @@ void GL_APIENTRY GL_GetAttachedShaders(GLuint program,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetAttachedShaders);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetAttachedShadersExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 GLint GL_APIENTRY GL_GetAttribLocation(GLuint program, const GLchar *name)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetAttribLocation");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetAttribLocation,
@@ -2602,11 +2718,13 @@ GLint GL_APIENTRY GL_GetAttribLocation(GLuint program, const GLchar *name)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLGetAttribLocation, GLint>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetAttribLocationExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_GetBooleanv(GLenum pname, GLboolean *data)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetBooleanv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetBooleanv,
@@ -2641,11 +2759,13 @@ void GL_APIENTRY GL_GetBooleanv(GLenum pname, GLboolean *data)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetBooleanv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetBooleanvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetBufferParameteriv(GLenum target, GLenum pname, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetBufferParameteriv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetBufferParameteriv,
@@ -2683,11 +2803,13 @@ void GL_APIENTRY GL_GetBufferParameteriv(GLenum target, GLenum pname, GLint *par
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetBufferParameteriv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetBufferParameterivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 GLenum GL_APIENTRY GL_GetError()
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetError");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetError, "context = %d", CID(context)));
@@ -2726,11 +2848,13 @@ GLenum GL_APIENTRY GL_GetError()
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLGetError, GLenum>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetErrorExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_GetFloatv(GLenum pname, GLfloat *data)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetFloatv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetFloatv,
@@ -2765,6 +2889,7 @@ void GL_APIENTRY GL_GetFloatv(GLenum pname, GLfloat *data)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetFloatv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetFloatvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -2773,6 +2898,7 @@ void GL_APIENTRY GL_GetFramebufferAttachmentParameteriv(GLenum target,
                                                         GLenum pname,
                                                         GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetFramebufferAttachmentParameteriv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(
@@ -2818,11 +2944,13 @@ void GL_APIENTRY GL_GetFramebufferAttachmentParameteriv(GLenum target,
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLGetFramebufferAttachmentParameteriv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetFramebufferAttachmentParameterivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetIntegerv(GLenum pname, GLint *data)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetIntegerv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetIntegerv,
@@ -2857,6 +2985,7 @@ void GL_APIENTRY GL_GetIntegerv(GLenum pname, GLint *data)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetIntegerv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetIntegervExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -2865,6 +2994,7 @@ void GL_APIENTRY GL_GetProgramInfoLog(GLuint program,
                                       GLsizei *length,
                                       GLchar *infoLog)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetProgramInfoLog");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetProgramInfoLog,
@@ -2907,11 +3037,13 @@ void GL_APIENTRY GL_GetProgramInfoLog(GLuint program,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetProgramInfoLog);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetProgramInfoLogExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetProgramiv(GLuint program, GLenum pname, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetProgramiv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -2951,11 +3083,13 @@ void GL_APIENTRY GL_GetProgramiv(GLuint program, GLenum pname, GLint *params)
     else
     {
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetProgramivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetRenderbufferParameteriv(GLenum target, GLenum pname, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetRenderbufferParameteriv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetRenderbufferParameteriv,
@@ -2998,6 +3132,7 @@ void GL_APIENTRY GL_GetRenderbufferParameteriv(GLenum target, GLenum pname, GLin
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLGetRenderbufferParameteriv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetRenderbufferParameterivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -3006,6 +3141,7 @@ void GL_APIENTRY GL_GetShaderInfoLog(GLuint shader,
                                      GLsizei *length,
                                      GLchar *infoLog)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetShaderInfoLog");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetShaderInfoLog,
@@ -3048,6 +3184,7 @@ void GL_APIENTRY GL_GetShaderInfoLog(GLuint shader,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetShaderInfoLog);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetShaderInfoLogExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -3056,6 +3193,7 @@ void GL_APIENTRY GL_GetShaderPrecisionFormat(GLenum shadertype,
                                              GLint *range,
                                              GLint *precision)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetShaderPrecisionFormat");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -3101,11 +3239,13 @@ void GL_APIENTRY GL_GetShaderPrecisionFormat(GLenum shadertype,
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLGetShaderPrecisionFormat);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetShaderPrecisionFormatExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetShaderSource(GLuint shader, GLsizei bufSize, GLsizei *length, GLchar *source)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetShaderSource");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetShaderSource,
@@ -3147,11 +3287,13 @@ void GL_APIENTRY GL_GetShaderSource(GLuint shader, GLsizei bufSize, GLsizei *len
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetShaderSource);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetShaderSourceExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetShaderiv(GLuint shader, GLenum pname, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetShaderiv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -3191,11 +3333,13 @@ void GL_APIENTRY GL_GetShaderiv(GLuint shader, GLenum pname, GLint *params)
     else
     {
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetShaderivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 const GLubyte *GL_APIENTRY GL_GetString(GLenum name)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetString");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetString, "context = %d, name = %s", CID(context),
@@ -3235,11 +3379,13 @@ const GLubyte *GL_APIENTRY GL_GetString(GLenum name)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLGetString, const GLubyte *>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetStringExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_GetTexParameterfv(GLenum target, GLenum pname, GLfloat *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetTexParameterfv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetTexParameterfv,
@@ -3277,11 +3423,13 @@ void GL_APIENTRY GL_GetTexParameterfv(GLenum target, GLenum pname, GLfloat *para
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetTexParameterfv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetTexParameterfvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetTexParameteriv(GLenum target, GLenum pname, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetTexParameteriv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetTexParameteriv,
@@ -3319,11 +3467,13 @@ void GL_APIENTRY GL_GetTexParameteriv(GLenum target, GLenum pname, GLint *params
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetTexParameteriv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetTexParameterivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 GLint GL_APIENTRY GL_GetUniformLocation(GLuint program, const GLchar *name)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetUniformLocation");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetUniformLocation,
@@ -3371,11 +3521,13 @@ GLint GL_APIENTRY GL_GetUniformLocation(GLuint program, const GLchar *name)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLGetUniformLocation, GLint>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetUniformLocationExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_GetUniformfv(GLuint program, GLint location, GLfloat *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetUniformfv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetUniformfv,
@@ -3416,11 +3568,13 @@ void GL_APIENTRY GL_GetUniformfv(GLuint program, GLint location, GLfloat *params
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetUniformfv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetUniformfvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetUniformiv(GLuint program, GLint location, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetUniformiv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetUniformiv,
@@ -3461,11 +3615,13 @@ void GL_APIENTRY GL_GetUniformiv(GLuint program, GLint location, GLint *params)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetUniformiv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetUniformivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetVertexAttribPointerv(GLuint index, GLenum pname, void **pointer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetVertexAttribPointerv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetVertexAttribPointerv,
@@ -3506,11 +3662,13 @@ void GL_APIENTRY GL_GetVertexAttribPointerv(GLuint index, GLenum pname, void **p
         GenerateContextLostErrorOnCurrentGlobalContext(
             angle::EntryPoint::GLGetVertexAttribPointerv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetVertexAttribPointervExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetVertexAttribfv(GLuint index, GLenum pname, GLfloat *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetVertexAttribfv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetVertexAttribfv,
@@ -3550,11 +3708,13 @@ void GL_APIENTRY GL_GetVertexAttribfv(GLuint index, GLenum pname, GLfloat *param
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetVertexAttribfv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetVertexAttribfvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_GetVertexAttribiv(GLuint index, GLenum pname, GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLGetVertexAttribiv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLGetVertexAttribiv,
@@ -3594,11 +3754,13 @@ void GL_APIENTRY GL_GetVertexAttribiv(GLuint index, GLenum pname, GLint *params)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLGetVertexAttribiv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLGetVertexAttribivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Hint(GLenum target, GLenum mode)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLHint");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLHint, "context = %d, target = %s, mode = %s", CID(context),
@@ -3634,11 +3796,13 @@ void GL_APIENTRY GL_Hint(GLenum target, GLenum mode)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLHint);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLHintExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 GLboolean GL_APIENTRY GL_IsBuffer(GLuint buffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsBuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -3680,11 +3844,13 @@ GLboolean GL_APIENTRY GL_IsBuffer(GLuint buffer)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsBuffer, GLboolean>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsBufferExit");
     return returnValue;
 }
 
 GLboolean GL_APIENTRY GL_IsEnabled(GLenum cap)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsEnabled");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLIsEnabled, "context = %d, cap = %s", CID(context),
@@ -3725,12 +3891,14 @@ GLboolean GL_APIENTRY GL_IsEnabled(GLenum cap)
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLIsEnabled);
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsEnabled, GLboolean>();
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsEnabledExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     return returnValue;
 }
 
 GLboolean GL_APIENTRY GL_IsFramebuffer(GLuint framebuffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsFramebuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLIsFramebuffer, "context = %d, framebuffer = %u",
@@ -3776,11 +3944,13 @@ GLboolean GL_APIENTRY GL_IsFramebuffer(GLuint framebuffer)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsFramebuffer, GLboolean>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsFramebufferExit");
     return returnValue;
 }
 
 GLboolean GL_APIENTRY GL_IsProgram(GLuint program)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsProgram");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -3826,11 +3996,13 @@ GLboolean GL_APIENTRY GL_IsProgram(GLuint program)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsProgram, GLboolean>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsProgramExit");
     return returnValue;
 }
 
 GLboolean GL_APIENTRY GL_IsRenderbuffer(GLuint renderbuffer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsRenderbuffer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLIsRenderbuffer, "context = %d, renderbuffer = %u",
@@ -3876,11 +4048,13 @@ GLboolean GL_APIENTRY GL_IsRenderbuffer(GLuint renderbuffer)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsRenderbuffer, GLboolean>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsRenderbufferExit");
     return returnValue;
 }
 
 GLboolean GL_APIENTRY GL_IsShader(GLuint shader)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsShader");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -3926,11 +4100,13 @@ GLboolean GL_APIENTRY GL_IsShader(GLuint shader)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsShader, GLboolean>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsShaderExit");
     return returnValue;
 }
 
 GLboolean GL_APIENTRY GL_IsTexture(GLuint texture)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLIsTexture");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -3972,11 +4148,13 @@ GLboolean GL_APIENTRY GL_IsTexture(GLuint texture)
         returnValue = GetDefaultReturnValue<angle::EntryPoint::GLIsTexture, GLboolean>();
     }
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLIsTextureExit");
     return returnValue;
 }
 
 void GL_APIENTRY GL_LineWidth(GLfloat width)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLLineWidth");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLLineWidth, "context = %d, width = %f", CID(context), width));
@@ -4010,11 +4188,13 @@ void GL_APIENTRY GL_LineWidth(GLfloat width)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLLineWidth);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLLineWidthExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_LinkProgram(GLuint program)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLLinkProgram");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -4053,11 +4233,13 @@ void GL_APIENTRY GL_LinkProgram(GLuint program)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLLinkProgram);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLLinkProgramExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
 void GL_APIENTRY GL_PixelStorei(GLenum pname, GLint param)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLPixelStorei");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLPixelStorei, "context = %d, pname = %s, param = %d",
@@ -4093,11 +4275,13 @@ void GL_APIENTRY GL_PixelStorei(GLenum pname, GLint param)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLPixelStorei);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLPixelStoreiExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_PolygonOffset(GLfloat factor, GLfloat units)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLPolygonOffset");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLPolygonOffset, "context = %d, factor = %f, units = %f",
@@ -4132,6 +4316,7 @@ void GL_APIENTRY GL_PolygonOffset(GLfloat factor, GLfloat units)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLPolygonOffset);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLPolygonOffsetExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -4143,6 +4328,7 @@ void GL_APIENTRY GL_ReadPixels(GLint x,
                                GLenum type,
                                void *pixels)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLReadPixels");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLReadPixels,
@@ -4185,11 +4371,13 @@ void GL_APIENTRY GL_ReadPixels(GLint x,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLReadPixels);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLReadPixelsExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_ReleaseShaderCompiler()
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLReleaseShaderCompiler");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLReleaseShaderCompiler, "context = %d", CID(context)));
@@ -4226,6 +4414,7 @@ void GL_APIENTRY GL_ReleaseShaderCompiler()
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLReleaseShaderCompiler);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLReleaseShaderCompilerExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -4234,6 +4423,7 @@ void GL_APIENTRY GL_RenderbufferStorage(GLenum target,
                                         GLsizei width,
                                         GLsizei height)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLRenderbufferStorage");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -4276,11 +4466,13 @@ void GL_APIENTRY GL_RenderbufferStorage(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLRenderbufferStorage);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLRenderbufferStorageExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_SampleCoverage(GLfloat value, GLboolean invert)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLSampleCoverage");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLSampleCoverage, "context = %d, value = %f, invert = %s",
@@ -4315,11 +4507,13 @@ void GL_APIENTRY GL_SampleCoverage(GLfloat value, GLboolean invert)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLSampleCoverage);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLSampleCoverageExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Scissor(GLint x, GLint y, GLsizei width, GLsizei height)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLScissor");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLScissor,
@@ -4355,6 +4549,7 @@ void GL_APIENTRY GL_Scissor(GLint x, GLint y, GLsizei width, GLsizei height)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLScissor);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLScissorExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -4364,6 +4559,7 @@ void GL_APIENTRY GL_ShaderBinary(GLsizei count,
                                  const void *binary,
                                  GLsizei length)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLShaderBinary");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLShaderBinary,
@@ -4408,6 +4604,7 @@ void GL_APIENTRY GL_ShaderBinary(GLsizei count,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLShaderBinary);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLShaderBinaryExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
@@ -4416,6 +4613,7 @@ void GL_APIENTRY GL_ShaderSource(GLuint shader,
                                  const GLchar *const *string,
                                  const GLint *length)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLShaderSource");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLShaderSource,
@@ -4456,11 +4654,13 @@ void GL_APIENTRY GL_ShaderSource(GLuint shader,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLShaderSource);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLShaderSourceExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_StencilFunc(GLenum func, GLint ref, GLuint mask)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLStencilFunc");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLStencilFunc, "context = %d, func = %s, ref = %d, mask = %u",
@@ -4496,11 +4696,13 @@ void GL_APIENTRY GL_StencilFunc(GLenum func, GLint ref, GLuint mask)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLStencilFunc);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLStencilFuncExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_StencilFuncSeparate(GLenum face, GLenum func, GLint ref, GLuint mask)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLStencilFuncSeparate");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLStencilFuncSeparate,
@@ -4542,11 +4744,13 @@ void GL_APIENTRY GL_StencilFuncSeparate(GLenum face, GLenum func, GLint ref, GLu
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLStencilFuncSeparate);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLStencilFuncSeparateExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_StencilMask(GLuint mask)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLStencilMask");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLStencilMask, "context = %d, mask = %u", CID(context), mask));
@@ -4580,11 +4784,13 @@ void GL_APIENTRY GL_StencilMask(GLuint mask)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLStencilMask);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLStencilMaskExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_StencilMaskSeparate(GLenum face, GLuint mask)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLStencilMaskSeparate");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLStencilMaskSeparate, "context = %d, face = %s, mask = %u",
@@ -4623,11 +4829,13 @@ void GL_APIENTRY GL_StencilMaskSeparate(GLenum face, GLuint mask)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLStencilMaskSeparate);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLStencilMaskSeparateExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_StencilOp(GLenum fail, GLenum zfail, GLenum zpass)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLStencilOp");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLStencilOp, "context = %d, fail = %s, zfail = %s, zpass = %s",
@@ -4664,11 +4872,13 @@ void GL_APIENTRY GL_StencilOp(GLenum fail, GLenum zfail, GLenum zpass)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLStencilOp);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLStencilOpExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_StencilOpSeparate(GLenum face, GLenum sfail, GLenum dpfail, GLenum dppass)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLStencilOpSeparate");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(
@@ -4711,6 +4921,7 @@ void GL_APIENTRY GL_StencilOpSeparate(GLenum face, GLenum sfail, GLenum dpfail, 
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLStencilOpSeparate);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLStencilOpSeparateExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -4724,6 +4935,7 @@ void GL_APIENTRY GL_TexImage2D(GLenum target,
                                GLenum type,
                                const void *pixels)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLTexImage2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -4766,11 +4978,13 @@ void GL_APIENTRY GL_TexImage2D(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLTexImage2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLTexImage2DExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
 void GL_APIENTRY GL_TexParameterf(GLenum target, GLenum pname, GLfloat param)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLTexParameterf");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLTexParameterf,
@@ -4807,11 +5021,13 @@ void GL_APIENTRY GL_TexParameterf(GLenum target, GLenum pname, GLfloat param)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLTexParameterf);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLTexParameterfExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_TexParameterfv(GLenum target, GLenum pname, const GLfloat *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLTexParameterfv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLTexParameterfv,
@@ -4849,11 +5065,13 @@ void GL_APIENTRY GL_TexParameterfv(GLenum target, GLenum pname, const GLfloat *p
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLTexParameterfv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLTexParameterfvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_TexParameteri(GLenum target, GLenum pname, GLint param)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLTexParameteri");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLTexParameteri,
@@ -4890,11 +5108,13 @@ void GL_APIENTRY GL_TexParameteri(GLenum target, GLenum pname, GLint param)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLTexParameteri);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLTexParameteriExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_TexParameteriv(GLenum target, GLenum pname, const GLint *params)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLTexParameteriv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLTexParameteriv,
@@ -4932,6 +5152,7 @@ void GL_APIENTRY GL_TexParameteriv(GLenum target, GLenum pname, const GLint *par
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLTexParameteriv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLTexParameterivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -4945,6 +5166,7 @@ void GL_APIENTRY GL_TexSubImage2D(GLenum target,
                                   GLenum type,
                                   const void *pixels)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLTexSubImage2D");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -4987,11 +5209,13 @@ void GL_APIENTRY GL_TexSubImage2D(GLenum target,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLTexSubImage2D);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLTexSubImage2DExit");
     egl::Display::GetCurrentThreadUnlockedTailCall()->run(nullptr);
 }
 
 void GL_APIENTRY GL_Uniform1f(GLint location, GLfloat v0)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform1f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform1f, "context = %d, location = %d, v0 = %f",
@@ -5030,11 +5254,13 @@ void GL_APIENTRY GL_Uniform1f(GLint location, GLfloat v0)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform1f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform1fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform1fv(GLint location, GLsizei count, const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform1fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform1fv,
@@ -5074,11 +5300,13 @@ void GL_APIENTRY GL_Uniform1fv(GLint location, GLsizei count, const GLfloat *val
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform1fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform1fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform1i(GLint location, GLint v0)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform1i");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform1i, "context = %d, location = %d, v0 = %d",
@@ -5117,11 +5345,13 @@ void GL_APIENTRY GL_Uniform1i(GLint location, GLint v0)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform1i);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform1iExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform1iv(GLint location, GLsizei count, const GLint *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform1iv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform1iv,
@@ -5161,11 +5391,13 @@ void GL_APIENTRY GL_Uniform1iv(GLint location, GLsizei count, const GLint *value
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform1iv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform1ivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform2f(GLint location, GLfloat v0, GLfloat v1)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform2f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform2f, "context = %d, location = %d, v0 = %f, v1 = %f",
@@ -5204,11 +5436,13 @@ void GL_APIENTRY GL_Uniform2f(GLint location, GLfloat v0, GLfloat v1)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform2f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform2fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform2fv(GLint location, GLsizei count, const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform2fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform2fv,
@@ -5248,11 +5482,13 @@ void GL_APIENTRY GL_Uniform2fv(GLint location, GLsizei count, const GLfloat *val
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform2fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform2fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform2i(GLint location, GLint v0, GLint v1)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform2i");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform2i, "context = %d, location = %d, v0 = %d, v1 = %d",
@@ -5291,11 +5527,13 @@ void GL_APIENTRY GL_Uniform2i(GLint location, GLint v0, GLint v1)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform2i);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform2iExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform2iv(GLint location, GLsizei count, const GLint *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform2iv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform2iv,
@@ -5335,11 +5573,13 @@ void GL_APIENTRY GL_Uniform2iv(GLint location, GLsizei count, const GLint *value
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform2iv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform2ivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform3f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform3f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform3f,
@@ -5379,11 +5619,13 @@ void GL_APIENTRY GL_Uniform3f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform3f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform3fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform3fv(GLint location, GLsizei count, const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform3fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform3fv,
@@ -5423,11 +5665,13 @@ void GL_APIENTRY GL_Uniform3fv(GLint location, GLsizei count, const GLfloat *val
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform3fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform3fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform3i(GLint location, GLint v0, GLint v1, GLint v2)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform3i");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform3i,
@@ -5467,11 +5711,13 @@ void GL_APIENTRY GL_Uniform3i(GLint location, GLint v0, GLint v1, GLint v2)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform3i);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform3iExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform3iv(GLint location, GLsizei count, const GLint *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform3iv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform3iv,
@@ -5511,11 +5757,13 @@ void GL_APIENTRY GL_Uniform3iv(GLint location, GLsizei count, const GLint *value
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform3iv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform3ivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform4f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform4f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform4f,
@@ -5555,11 +5803,13 @@ void GL_APIENTRY GL_Uniform4f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform4f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform4fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform4fv(GLint location, GLsizei count, const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform4fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform4fv,
@@ -5599,11 +5849,13 @@ void GL_APIENTRY GL_Uniform4fv(GLint location, GLsizei count, const GLfloat *val
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform4fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform4fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform4i(GLint location, GLint v0, GLint v1, GLint v2, GLint v3)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform4i");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform4i,
@@ -5643,11 +5895,13 @@ void GL_APIENTRY GL_Uniform4i(GLint location, GLint v0, GLint v1, GLint v2, GLin
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform4i);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform4iExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Uniform4iv(GLint location, GLsizei count, const GLint *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniform4iv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLUniform4iv,
@@ -5687,6 +5941,7 @@ void GL_APIENTRY GL_Uniform4iv(GLint location, GLsizei count, const GLint *value
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniform4iv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniform4ivExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -5695,6 +5950,7 @@ void GL_APIENTRY GL_UniformMatrix2fv(GLint location,
                                      GLboolean transpose,
                                      const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniformMatrix2fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -5737,6 +5993,7 @@ void GL_APIENTRY GL_UniformMatrix2fv(GLint location,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniformMatrix2fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniformMatrix2fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -5745,6 +6002,7 @@ void GL_APIENTRY GL_UniformMatrix3fv(GLint location,
                                      GLboolean transpose,
                                      const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniformMatrix3fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -5787,6 +6045,7 @@ void GL_APIENTRY GL_UniformMatrix3fv(GLint location,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniformMatrix3fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniformMatrix3fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -5795,6 +6054,7 @@ void GL_APIENTRY GL_UniformMatrix4fv(GLint location,
                                      GLboolean transpose,
                                      const GLfloat *value)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUniformMatrix4fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -5837,11 +6097,13 @@ void GL_APIENTRY GL_UniformMatrix4fv(GLint location,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUniformMatrix4fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUniformMatrix4fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_UseProgram(GLuint program)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLUseProgram");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -5880,11 +6142,13 @@ void GL_APIENTRY GL_UseProgram(GLuint program)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLUseProgram);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLUseProgramExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_ValidateProgram(GLuint program)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLValidateProgram");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(
@@ -5923,11 +6187,13 @@ void GL_APIENTRY GL_ValidateProgram(GLuint program)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLValidateProgram);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLValidateProgramExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib1f(GLuint index, GLfloat x)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib1f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib1f, "context = %d, index = %u, x = %f",
@@ -5966,11 +6232,13 @@ void GL_APIENTRY GL_VertexAttrib1f(GLuint index, GLfloat x)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib1f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib1fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib1fv(GLuint index, const GLfloat *v)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib1fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib1fv,
@@ -6010,11 +6278,13 @@ void GL_APIENTRY GL_VertexAttrib1fv(GLuint index, const GLfloat *v)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib1fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib1fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib2f(GLuint index, GLfloat x, GLfloat y)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib2f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib2f, "context = %d, index = %u, x = %f, y = %f",
@@ -6053,11 +6323,13 @@ void GL_APIENTRY GL_VertexAttrib2f(GLuint index, GLfloat x, GLfloat y)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib2f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib2fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib2fv(GLuint index, const GLfloat *v)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib2fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib2fv,
@@ -6097,11 +6369,13 @@ void GL_APIENTRY GL_VertexAttrib2fv(GLuint index, const GLfloat *v)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib2fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib2fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib3f(GLuint index, GLfloat x, GLfloat y, GLfloat z)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib3f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib3f,
@@ -6141,11 +6415,13 @@ void GL_APIENTRY GL_VertexAttrib3f(GLuint index, GLfloat x, GLfloat y, GLfloat z
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib3f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib3fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib3fv(GLuint index, const GLfloat *v)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib3fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib3fv,
@@ -6185,11 +6461,13 @@ void GL_APIENTRY GL_VertexAttrib3fv(GLuint index, const GLfloat *v)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib3fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib3fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib4f(GLuint index, GLfloat x, GLfloat y, GLfloat z, GLfloat w)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib4f");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib4f,
@@ -6229,11 +6507,13 @@ void GL_APIENTRY GL_VertexAttrib4f(GLuint index, GLfloat x, GLfloat y, GLfloat z
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib4f);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib4fExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_VertexAttrib4fv(GLuint index, const GLfloat *v)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttrib4fv");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttrib4fv,
@@ -6273,6 +6553,7 @@ void GL_APIENTRY GL_VertexAttrib4fv(GLuint index, const GLfloat *v)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttrib4fv);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttrib4fvExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
@@ -6283,6 +6564,7 @@ void GL_APIENTRY GL_VertexAttribPointer(GLuint index,
                                         GLsizei stride,
                                         const void *pointer)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLVertexAttribPointer");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLVertexAttribPointer,
@@ -6327,11 +6609,13 @@ void GL_APIENTRY GL_VertexAttribPointer(GLuint index,
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLVertexAttribPointer);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLVertexAttribPointerExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 
 void GL_APIENTRY GL_Viewport(GLint x, GLint y, GLsizei width, GLsizei height)
 {
+    ANGLE_TRACE_EVENT("gpu.angle", "GLViewport");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
     Context *context = GetValidGlobalContext();
     ANGLE_UNSAFE_TODO(EVENT(context, GLViewport,
@@ -6367,6 +6651,7 @@ void GL_APIENTRY GL_Viewport(GLint x, GLint y, GLsizei width, GLsizei height)
     {
         GenerateContextLostErrorOnCurrentGlobalContext(angle::EntryPoint::GLViewport);
     }
+    ANGLE_TRACE_EVENT_INSTANT("gpu.angle", "GLViewportExit");
     ASSERT(!egl::Display::GetCurrentThreadUnlockedTailCall()->any());
 }
 

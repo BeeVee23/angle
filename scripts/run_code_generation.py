@@ -28,7 +28,7 @@ def get_child_script_dirname(script):
 
 
 def get_executable_name(script):
-    with open(script, 'r') as f:
+    with open(os.path.join(root_dir, script), 'r') as f:
         # Check shebang
         binary = os.path.basename(f.readline().strip().replace(' ', '/'))
         assert binary in ['python3', 'vpython3']
@@ -164,7 +164,7 @@ def any_hash_dirty(name, filenames, new_hashes, old_hashes):
             print('File not found: "%s". Code gen dirty for %s' % (fname, name))
             found_dirty_hash = True
         else:
-            new_hashes[fname] = md5(fname)
+            new_hashes[fname] = md5(os.path.join(root_dir, fname))
             if (not fname in old_hashes) or (old_hashes[fname] != new_hashes[fname]):
                 print('Hash for "%s" dirty for %s generator.' % (fname, name))
                 found_dirty_hash = True
@@ -187,10 +187,10 @@ def any_old_hash_missing(all_new_hashes, all_old_hashes):
 
 def update_output_hashes(script, outputs, new_hashes):
     for output in outputs:
-        if not os.path.isfile(output):
+        if not os.path.isfile(os.path.join(root_dir, output)):
             print('Output is missing from %s: %s' % (script, output))
             sys.exit(1)
-        new_hashes[output] = md5(output)
+        new_hashes[output] = md5(os.path.join(root_dir, output))
 
 
 def load_hashes():
