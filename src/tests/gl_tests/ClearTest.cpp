@@ -4033,7 +4033,6 @@ TEST_P(ClearTest, StencilScissoredClearThenFullClear)
     // Clear stencil value must be masked to 0x42
     glClearStencil(0x142);
     glClear(GL_STENCIL_BUFFER_BIT);
-    // glClearBufferfi(GL_DEPTH_STENCIL, 0, 0.5f, 0x142);
 
     glClearColor(1, 0, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
