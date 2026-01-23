@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f555d38_8c3b8562",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T17:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd42987_c7f614c7",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88a70af_534bcd83",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-23T15:50:53Z",
       "side": 1,
       "message": "nit: Not sure how this comment got here, but that\u0027s not a good reason to disable this everywhere 😄\n\nThe real reason is that the RP is started by UtilsVk, so it\u0027s not necessarily compatible with what the framebuffer would have started.",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581c11b8_abcb2c1c",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 3292,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T17:15:54Z",
+      "side": 1,
+      "message": "Agreed. Updated.",
+      "parentUuid": "a88a70af_534bcd83",
       "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf993fa_ba7ef2d5",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8707,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T17:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e12ec87e_fb6df5fb",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba591e70_d1619eea",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94207523_8f63a1b0",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8720,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T17:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba591e70_d1619eea",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4ee008d_1bcc3f5b",
@@ -82,6 +154,24 @@
       "writtenOn": "2026-01-23T05:56:53Z",
       "side": 1,
       "message": "The two FBOs are initialized with \"green color\" but comment says \"red color\".",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d4bd55_8b10ee11",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 9077,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T17:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ee008d_1bcc3f5b",
       "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +213,30 @@
       "side": 1,
       "message": "front end will early out if the same program is rebind. See the `if (mProgram !\u003d newProgram)` here. It even wont set any state dirty bit.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/State.cpp;l\u003d3101;drc\u003dbf712ec1a13783224debb691ba88ad5c15b93194",
       "parentUuid": "6b6155a7_7c2aab9e",
+      "range": {
+        "startLine": 9162,
+        "startChar": 0,
+        "endLine": 9172,
+        "endChar": 80
+      },
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be8dfd2_e6e963b3",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 9172,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-23T17:15:54Z",
+      "side": 1,
+      "message": "Changed to glDrawArrays.",
+      "parentUuid": "0c9a5e47_65e25d2c",
       "range": {
         "startLine": 9162,
         "startChar": 0,
