@@ -116,6 +116,24 @@
       "parentUuid": "844aa5b9_bf36a9b6",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34df87f_f86101e9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-23T01:27:11Z",
+      "side": 1,
+      "message": "I simplified the tests further. I was able to reduce it to two `normalize()` functions, however, with the patterns changing a bit.",
+      "parentUuid": "63b7a0b1_dbb700a1",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
