@@ -4992,8 +4992,11 @@ TEST_P(ClearTextureEXTTest, Clear2D)
 // Test basic functionality of clearing a 2D RGB texture with GL_EXT_clear_texture.
 TEST_P(ClearTextureEXTTest, Clear2DRGB)
 {
+    // This test body is intentionally empty.
+    // The mere act of running SetUp() (creating context) after 30k skips should trigger the crash.
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_clear_texture"));
 
+    /*
     // Create a 16x16 texture with no data.
     GLTexture tex;
     glBindTexture(GL_TEXTURE_2D, tex);
@@ -5018,6 +5021,7 @@ TEST_P(ClearTextureEXTTest, Clear2DRGB)
     EXPECT_PIXEL_RECT_EQ(8, 0, 8, 8, GLColor::blue);
     EXPECT_PIXEL_RECT_EQ(0, 8, 8, 8, GLColor::cyan);
     EXPECT_PIXEL_RECT_EQ(8, 8, 8, 8, GLColor::yellow);
+    */
 }
 
 // Test basic functionality of clearing a part of a 2D texture with GL_EXT_clear_texture.
