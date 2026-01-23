@@ -79,6 +79,23 @@
       "message": "@a.annestrand@samsung.com thanks for the fix, this could be fixing some crashes I\u0027ve been seeing coming from Chrome too.\n\nI won\u0027t expect you to write a GL test for this, but one is needed either way. If you have ideas on what the test should do to trigger this, we could write one ourselves.",
       "revId": "a1f41dc915da10d5625ee71f639d32c705261950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710ba77e_875d9ccc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-23T15:19:14Z",
+      "side": 1,
+      "message": "In light of what Charlie pointed out (that the threading issue is specific to OpenCL), we can try to support both without incurring a cost on the GL side.\n\nHow about leaving `DescriptorSetPointer` above as is, and add `AtomicDescriptorSetPointer` next to it to be used across the CL implementation? `DescriptorSetList` is actually only used inside the class, so you can just move the `using` to right above `mFinishedGarbageList`.\n\nThen you can templatize `DescriptorPoolHelper` to take the pointer type, the list type will be automatic since it\u0027s part of the class now, and another template parameter would take the mutex. We have `NoOpMutex` to use in the GL backend (with a little comment as to why mutex isn\u0027t needed).",
+      "revId": "a1f41dc915da10d5625ee71f639d32c705261950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
