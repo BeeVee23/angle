@@ -16,6 +16,40 @@
       "message": "Should the comment be updated to `Setup framebufferResolved and clear to black`?",
       "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba591e70_d1619eea",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8720,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-23T05:56:53Z",
+      "side": 1,
+      "message": "Suggest update the comment to:\n\n```\n// Setup framebufferMS, clear the 256 * 256 color attachment and depth attachment, and draw a 32 * 64 green quad.\n```",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ee008d_1bcc3f5b",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 9077,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-23T05:56:53Z",
+      "side": 1,
+      "message": "The two FBOs are initialized with \"green color\" but comment says \"red color\".",
+      "revId": "8b62edd9b991dbe828caca8af97138e9f413bc9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
