@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c69c357_4ddc27dd",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7594,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-23T15:27:14Z",
+      "side": 1,
+      "message": "nit: Leftover comment",
+      "revId": "0b5b465c5faf0fceff1ca8fc9c5d1bf4eaffeba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71ec373_c9192c39",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7626,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-23T15:27:14Z",
+      "side": 1,
+      "message": "Catching the particularly bad driver is fine, but the test wouldn\u0027t catch any other driver bugs. If there\u0027s a way to approximate the results and add per-pixel expectations (with a larger-than-one error margin), that\u0027d be best.\n\nIf not, it might be best to keep this particular test as a WIP CL just for reference when reporting the bug to the vendor. We could land it too, I wouldn\u0027t object if that\u0027s what you prefer.",
+      "range": {
+        "startLine": 7618,
+        "startChar": 0,
+        "endLine": 7626,
+        "endChar": 36
+      },
+      "revId": "0b5b465c5faf0fceff1ca8fc9c5d1bf4eaffeba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
