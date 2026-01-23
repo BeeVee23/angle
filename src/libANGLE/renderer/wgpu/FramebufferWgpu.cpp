@@ -132,7 +132,12 @@ angle::Result FramebufferWgpu::clearImpl(const gl::Context *context,
     const bool maskedClearColor =
         clearColor && (context->getState().getBlendStateExt().getColorMaskBits() !=
                        context->getState().getBlendStateExt().getAllColorMaskBits());
-    const bool clearWithDraw = scissoredClear || maskedClearColor;
+    GLuint allStencilBits =
+        angle::BitMask<GLuint>(context->getState().getDrawFramebuffer()->getStencilBitCount());
+    const bool maskedClearStencil =
+        clearStencil && ((context->getState().getDepthStencilState().stencilWritemask &
+                          allStencilBits) != allStencilBits);
+    const bool clearWithDraw = scissoredClear || maskedClearColor || maskedClearStencil;
 
     if (clearWithDraw)
     {
@@ -154,12 +159,18 @@ angle::Result FramebufferWgpu::clearImpl(const gl::Context *context,
             .clearColorBuffers = clearColor ? clearColorBuffers : gl::DrawBufferMask(),
             // RGB textures backed by the RGBA format will have their alpha cleared to 1.0 by the
             // draw.
-            .clearColorValue    = clearColor ? std::optional<gl::ColorF>(clearColorValue) : std::nullopt,
+            .clearColorValue =
+                clearColor ? std::optional<gl::ColorF>(clearColorValue) : std::nullopt,
             .clearDepthValue    = std::nullopt,
-            .clearStencilValue  = std::nullopt,
-            .stencilWriteMask   = std::nullopt,
-            .colorTargets       = clearColor ? &mRenderTargetCache.getColors() : nullptr,
-            .depthStencilTarget = nullptr,
+            .clearStencilValue =
+                clearStencil ? std::optional<uint32_t>(clearStencilValue) : std::nullopt,
+            .stencilWriteMask =
+                clearStencil ? std::optional<uint32_t>(
+                                   context->getState().getDepthStencilState().stencilWritemask)
+                             : std::nullopt,
+            .colorTargets = clearColor ? &mRenderTargetCache.getColors() : nullptr,
+            .depthStencilTarget =
+                clearStencil ? mRenderTargetCache.getDepthStencil() : nullptr,
         };
 
         return contextWgpu->getUtils()->clear(contextWgpu, std::move(clearParams));
