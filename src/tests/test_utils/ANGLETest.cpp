@@ -445,6 +445,11 @@ constexpr char kDelayTestStart[]                 = "--delay-test-start=";
 constexpr char kRenderDoc[]                      = "--renderdoc";
 constexpr char kNoRenderDoc[]                    = "--no-renderdoc";
 
+// Maximum number of test fixtures to keep resident before purging.
+// This prevents "Driver Fatigue" and resource exhaustion (OOM, gralloc) on sensitive devices
+// when running large suites with many skipped tests.
+constexpr size_t kMaxResidentFixtures = 10;
+
 void SetupEnvironmentVarsForCaptureReplay()
 {
     const ::testing::TestInfo *const testInfo =
@@ -955,17 +960,19 @@ void ANGLETestBase::ANGLETestTearDown()
         // and buffers might be held, leading to "acquire more than maxImages buffers" crashes.
         if (mFixture && mFixture->eglWindow && mFixture->eglWindow->isGLInitialized())
         {
-            // printf("ANGLE_DEBUG: Destroying GL for skipped test to release resources.\n");
             mFixture->eglWindow->destroyGL();
         }
 
-        // If we skip many tests, we accumulate TestFixture objects (and potentially EGLWindows/OSWindows).
-        // On sensitive devices, this accumulation leads to OOM or gralloc failures.
-        if (gFixtures.size() > 10)
+        // If we skip many tests, we accumulate TestFixture objects (and potentially
+        // EGLWindows/OSWindows). On sensitive devices, this accumulation leads to OOM or gralloc
+        // failures.
+        if (gFixtures.size() > kMaxResidentFixtures)
         {
-            printf("ANGLE_DEBUG: Purging fixtures to prevent resource exhaustion (size=%zu).\n", gFixtures.size());
+            WriteDebugMessage(
+                "Purging fixtures to prevent resource exhaustion (size=%zu, limit=%zu).\n",
+                gFixtures.size(), kMaxResidentFixtures);
             gFixtures.clear();
-            mFixture = nullptr; // Invalidate pointer
+            mFixture = nullptr;  // Invalidate pointer
         }
         return;
     }
