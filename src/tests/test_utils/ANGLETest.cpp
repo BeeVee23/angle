@@ -445,6 +445,11 @@ constexpr char kDelayTestStart[]                 = "--delay-test-start=";
 constexpr char kRenderDoc[]                      = "--renderdoc";
 constexpr char kNoRenderDoc[]                    = "--no-renderdoc";
 
+// Maximum number of test fixtures to keep resident before purging.
+// This prevents "Driver Fatigue" and resource exhaustion (OOM, gralloc) on sensitive devices
+// when running large suites with many skipped tests.
+constexpr size_t kMaxResidentFixtures = 10;
+
 void SetupEnvironmentVarsForCaptureReplay()
 {
     const ::testing::TestInfo *const testInfo =
@@ -945,6 +950,32 @@ void ANGLETestBase::ANGLETestTearDown()
 {
     mTearDownCalled              = true;
     gPlatformContext.currentTest = nullptr;
+
+    bool isSkipped = IsSkipped();
+    if (isSkipped)
+    {
+        // If the test was skipped AFTER EGL initialization (Late Skip), we must clean up
+        // to prevent resource Leaks (e.g. Gralloc buffers, EGL Contexts).
+        // If we skip TearDown completely without cleaning up, the context remains active
+        // and buffers might be held, leading to "acquire more than maxImages buffers" crashes.
+        if (mFixture && mFixture->eglWindow && mFixture->eglWindow->isGLInitialized())
+        {
+            mFixture->eglWindow->destroyGL();
+        }
+
+        // If we skip many tests, we accumulate TestFixture objects (and potentially
+        // EGLWindows/OSWindows). On sensitive devices, this accumulation leads to OOM or gralloc
+        // failures.
+        if (gFixtures.size() > kMaxResidentFixtures)
+        {
+            WriteDebugMessage(
+                "Purging fixtures to prevent resource exhaustion (size=%zu, limit=%zu).\n",
+                gFixtures.size(), kMaxResidentFixtures);
+            gFixtures.clear();
+            mFixture = nullptr;  // Invalidate pointer
+        }
+        return;
+    }
 
     if (IsWindows())
     {
