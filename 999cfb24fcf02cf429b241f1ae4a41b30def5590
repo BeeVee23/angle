@@ -16,6 +16,24 @@
       "message": "probably need to add one more condition -\n```\n\u0026\u0026 useVulkanSwapchain \u003d\u003d UseVulkanSwapchain::Yes\n```",
       "revId": "999cfb24fcf02cf429b241f1ae4a41b30def5590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72be29a_f3d1a21b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5831,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-24T00:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f54e3ec6_82aadb66",
+      "revId": "999cfb24fcf02cf429b241f1ae4a41b30def5590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
