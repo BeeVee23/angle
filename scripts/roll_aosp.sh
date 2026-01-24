@@ -78,6 +78,8 @@ function generate_Android_bp_file() {
             "angle_test_enable_system_egl = true"
             "build_angle_end2end_tests_library = true"
             "build_angle_trace_tests = false"
+
+            "angle_ir = true"
         )
 
         if [[ "$1" == "--enableApiTrace" ]]; then

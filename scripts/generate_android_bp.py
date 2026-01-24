@@ -42,6 +42,8 @@ ABI_X64 = 'x86_64'
 
 ABI_TARGETS = [ABI_ARM, ABI_ARM64, ABI_X86, ABI_X64]
 
+rust_ffi_gen_output_map = {}
+
 
 def gn_abi(abi):
     # gn uses x64, rather than x86_64
@@ -138,7 +140,7 @@ def write_blueprint(output, target_type, values):
 
 
 def gn_target_to_blueprint_target(target, target_info):
-    if 'output_name' in target_info:
+    if 'output_name' in target_info and target_info.get('type') != 'rust_library':
         return target_info['output_name']
 
     if target_info.get('type') == 'shared_library':
@@ -198,6 +200,23 @@ def gn_paths_to_blueprint_paths(paths):
     return rebased_paths
 
 
+def gn_generated_sources_blueprint_generated_sources(sources):
+    # Blueprints only list source files in the sources list. Headers are only referenced though
+    # include paths.
+    file_extension_allowlist = [
+        '.c',
+        '.cc',
+        '.cpp',
+    ]
+
+    generated_source_targets = []
+    for source in sources:
+        if source in rust_ffi_gen_output_map and os.path.splitext(
+                source)[1] in file_extension_allowlist:
+            generated_source_targets.append(rust_ffi_gen_output_map[source])
+    return generated_source_targets
+
+
 def gn_sources_to_blueprint_sources(sources):
     # Blueprints only list source files in the sources list. Headers are only referenced though
     # include paths.
@@ -209,6 +228,9 @@ def gn_sources_to_blueprint_sources(sources):
 
     rebased_sources = []
     for source in sources:
+        if source in rust_ffi_gen_output_map:
+            # these need to be placed under generated_sources entry in Android.bp
+            continue
         if os.path.splitext(source)[1] in file_extension_allowlist:
             rebased_sources.append(gn_path_to_blueprint_path(source))
     return rebased_sources
@@ -224,6 +246,14 @@ target_blockist = [
     '//testing/gmock:gmock',
     '//third_party/googletest:gtest',
     '//third_party/googletest:gmock',
+
+    # Do not add chromium rust dependencies, we will use Android rust dependencies instead
+    '//build/rust:cxx_cppdeps',
+    '//build/rust:cxx_rustdeps',
+    '//build/rust/allocator:allocator',
+    '//build/rust/std:std',
+    '//build/rust/gni_impl:rustc_print_cfg',
+    '//third_party/rust/cxxbridge_cmd/v1:cxxbridge(//build/toolchain/linux:clang_x64_for_rust_host_build_tools)',
 ]
 
 third_party_target_allowlist = [
@@ -250,6 +280,10 @@ include_blocklist = [
     '//third_party/googletest/custom/',
     '//third_party/googletest/src/googletest/include/',
     '//third_party/googletest/src/googlemock/include/',
+    # rust ffi gen directory
+    '//out/Android/gen/',
+    '//out/Android/gen/src/',
+    '//out/Android/gen/third_party/angle/src/'
 ]
 
 targets_using_jni = [
@@ -258,6 +292,19 @@ targets_using_jni = [
 ]
 
 
+def get_rust_ffi_header_file_gen_target_name(rust_source_full_path):
+    _, _, rust_source_without_full_path = rust_source_full_path.rpartition('/')
+    generated_rust_ffi_header_file = "libcxx_" + rust_source_without_full_path.removesuffix(
+        ".rs") + "_header"
+    return generated_rust_ffi_header_file
+
+
+def get_rust_ffi_source_file_gen_target_name(rust_source_full_path):
+    _, _, rust_source_without_full_path = rust_source_full_path.rpartition('/')
+    generated_rust_ffi_source_file = "libcxx_" + rust_source_without_full_path.removesuffix(
+        ".rs") + "_cpp"
+    return generated_rust_ffi_source_file
+
 @functools.lru_cache(maxsize=None)  # .cache() is py3.9 http://b/246559064#comment8
 def gn_deps_to_blueprint_deps(abi, target, build_info):
     target_info = build_info[abi][target]
@@ -265,6 +312,7 @@ def gn_deps_to_blueprint_deps(abi, target, build_info):
     shared_libs = []
     defaults = []
     generated_headers = []
+    #generated_sources = []
     header_libs = []
     if target in targets_using_jni:
         header_libs.append('jni_headers')
@@ -295,6 +343,11 @@ def gn_deps_to_blueprint_deps(abi, target, build_info):
                 if blueprint_dep_name == 'angle_commit_id':
                     continue
                 generated_headers.append(blueprint_dep_name)
+            elif gn_dep_type == 'action_foreach' and 'script' in dep_info and dep_info[
+                    'script'] == '//third_party/rust/cxx/chromium_integration/run_cxxbridge.py':
+                for rust_source in dep_info['sources']:
+                    generated_headers.append(get_rust_ffi_header_file_gen_target_name(rust_source))
+                    #generated_sources.append(get_rust_ffi_source_file_gen_target_name(rust_source))
 
             # Blueprints do not chain linking of static libraries.
             (child_static_libs, _, _, child_generated_headers,
@@ -307,6 +360,7 @@ def gn_deps_to_blueprint_deps(abi, target, build_info):
             # target depends on another's genrule, it wont find the outputs. Propogate generated
             # headers up the dependency stack.
             generated_headers += child_generated_headers
+
         elif dep == '//third_party/zlib/google:compression_utils_portable':
             # Replace zlib by Android's zlib, compression_utils_portable is the root dependency
             shared_libs.append('libz')
@@ -380,6 +434,10 @@ blueprint_library_target_types = {
     "group": "cc_defaults",
 }
 
+blueprint_rust_library_target_types = {
+    "rust_library": "rust_ffi_static",
+}
+
 
 def merge_bps(bps_for_abis):
     common_bp = {}
@@ -407,6 +465,44 @@ def merge_bps(bps_for_abis):
     return common_bp
 
 
+def rustlibrary_target_to_blueprint(target, build_info):
+    print(target)
+    bps_for_abis = {}
+    blueprint_type = ""
+    for abi in ABI_TARGETS:
+        if target not in build_info[abi].keys():
+            bps_for_abis[abi] = {}
+            continue
+
+        target_info = build_info[abi][target]
+
+        blueprint_type = blueprint_rust_library_target_types[target_info['type']]
+
+        #bp = {'name': 'lib'+target_info['crate_name']}
+        bp = {'name': gn_target_to_blueprint_target(target, target_info)}
+
+        bp['crate_name'] = target_info['crate_name']
+
+        bp['srcs'] = target_info['crate_root']
+
+        bp['rustlibs'] = {"libcxx"}
+
+        (bp['static_libs'], bp['shared_libs'], bp['defaults'], bp['generated_headers'],
+         bp['header_libs']) = gn_deps_to_blueprint_deps(abi, target, build_info)
+
+        bp['sdk_version'] = CURRENT_SDK_VERSION
+
+        rustEditionPrefix = "--edition="
+        if 'rustflags' in target_info:
+            for rustflag in target_info['rustflags']:
+                if rustflag.startswith(rustEditionPrefix):
+                    bp['edition'] = rustflag[len(rustEditionPrefix):]
+
+        bps_for_abis[abi] = bp
+    common_bp = merge_bps(bps_for_abis)
+    return blueprint_type, common_bp
+
+
 def library_target_to_blueprint(target, build_info):
     bps_for_abis = {}
     blueprint_type = ""
@@ -423,6 +519,8 @@ def library_target_to_blueprint(target, build_info):
 
         if 'sources' in target_info:
             bp['srcs'] = gn_sources_to_blueprint_sources(target_info['sources'])
+            bp['generated_sources'] = gn_generated_sources_blueprint_generated_sources(
+                target_info['sources'])
 
         (bp['static_libs'], bp['shared_libs'], bp['defaults'], bp['generated_headers'],
          bp['header_libs']) = gn_deps_to_blueprint_deps(abi, target, build_info)
@@ -506,6 +604,10 @@ blueprint_gen_types = {
     "action": "cc_genrule",
 }
 
+blueprint_gen_rust_ffi_types = {
+    "action_foreach": "cc_genrule",
+}
+
 
 inputs_blocklist = [
     '//.git/HEAD',
@@ -558,6 +660,42 @@ def handle_gn_build_arg_response_file_name(command_arg_list):
             new_temp_file_name = '$(genDir)/gn_response_file'
             updated_args[index] = new_temp_file_name
     return new_temp_file_name, updated_args
+
+
+def add_rust_ffi_to_map(gn_rust_ffi_output_list, android_bp_rust_ffi_output,
+                        android_bp_rust_ffi_gen_target):
+    for gn_rust_ffi_output in gn_rust_ffi_output_list:
+        if gn_rust_ffi_output.endswith(android_bp_rust_ffi_output):
+            rust_ffi_gen_output_map[gn_rust_ffi_output] = android_bp_rust_ffi_gen_target
+            return
+
+
+def action_foreach_target_to_blueprint(abi, target, build_info):
+    target_info = build_info[abi][target]
+    blueprint_type = blueprint_gen_rust_ffi_types[target_info['type']]
+    output_rust_ffi_list = target_info['outputs']
+
+    bp_list = []
+    for rust_source in target_info['sources']:
+        rust_ffi_header_bp = {'name': get_rust_ffi_header_file_gen_target_name(rust_source)}
+        rust_ffi_header_bp['tools'] = 'cxxbridge'
+        rust_ffi_header_bp['cmd'] = '$(location cxxbridge) $(in) > $(out)'
+        rust_ffi_header_bp['srcs'] = rust_source
+        rust_ffi_header_bp['out'] = rust_source[len("src/"):] + ".h"
+        bp_list.append((blueprint_type, rust_ffi_header_bp))
+        add_rust_ffi_to_map(output_rust_ffi_list, rust_ffi_header_bp['out'],
+                            rust_ffi_header_bp['name'])
+
+        rust_ffi_source_bp = {'name': get_rust_ffi_source_file_gen_target_name(rust_source)}
+        rust_ffi_source_bp['tools'] = 'cxxbridge'
+        rust_ffi_source_bp['cmd'] = '$(location cxxbridge) $(in) > $(out)'
+        rust_ffi_source_bp['srcs'] = rust_source
+        rust_ffi_source_bp['out'] = rust_source[len("src/"):].removesuffix(".rs") + ".cxxbridge.cc"
+        bp_list.append((blueprint_type, rust_ffi_source_bp))
+        add_rust_ffi_to_map(output_rust_ffi_list, rust_ffi_source_bp['out'],
+                            rust_ffi_source_bp['name'])
+    return bp_list
+
 
 
 def action_target_to_blueprint(abi, target, build_info):
@@ -643,6 +781,14 @@ def gn_target_to_blueprint(target, build_info):
             return library_target_to_blueprint(target, build_info)
         elif gn_type in blueprint_gen_types:
             return action_target_to_blueprint(abi, target, build_info)
+        elif gn_type in blueprint_rust_library_target_types:
+            return rustlibrary_target_to_blueprint(target, build_info)
+        elif gn_type in blueprint_gen_rust_ffi_types:
+            if 'script' in build_info[abi][target] and build_info[abi][target][
+                    'script'] == '//third_party/rust/cxx/chromium_integration/run_cxxbridge.py':
+                return action_foreach_target_to_blueprint(abi, target, build_info)
+            else:
+                print("unsupported action_foreach target")
         else:
             # Target is not used by this ABI
             continue
