@@ -959,13 +959,15 @@ void ANGLETestBase::ANGLETestTearDown()
             mFixture->eglWindow->destroyGL();
         }
 
-        // If we skip many tests, we accumulate TestFixture objects (and potentially EGLWindows/OSWindows).
-        // On sensitive devices, this accumulation leads to OOM or gralloc failures.
+        // If we skip many tests, we accumulate TestFixture objects (and potentially
+        // EGLWindows/OSWindows). On sensitive devices, this accumulation leads to OOM or gralloc
+        // failures.
         if (gFixtures.size() > 10)
         {
-            printf("ANGLE_DEBUG: Purging fixtures to prevent resource exhaustion (size=%zu).\n", gFixtures.size());
+            printf("ANGLE_DEBUG: Purging fixtures to prevent resource exhaustion (size=%zu).\n",
+                   gFixtures.size());
             gFixtures.clear();
-            mFixture = nullptr; // Invalidate pointer
+            mFixture = nullptr;  // Invalidate pointer
         }
         return;
     }
