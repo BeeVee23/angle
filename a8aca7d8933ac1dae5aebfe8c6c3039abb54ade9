@@ -134,6 +134,24 @@
       "parentUuid": "63b7a0b1_dbb700a1",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83595128_fd890e94",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-24T01:55:09Z",
+      "side": 1,
+      "message": "I changed the shader so it only has one `normalize()`. It looks like the issue is related to some underlying overflow in `normalize()` when the large values are passed to it (e.g., 10000.0).\nIn addition, it looks like there are two cases for the mediump tests on this device, as seen on RenderDoc.\n* OpenGLES: It looks like the `normalize()` result is overflowing (surpassing the maximum possible value for mediump) and it returns `(1, 1, 1)`. In this case, the shader returns red for the entire screen.\n* Vulkan: It seems that the `normalize()` is returning `(0, 0, 0)` instead. In this case, green is returned for the entire screen. Although, it still passes the test locally even though light gray is expected.",
+      "parentUuid": "b34df87f_f86101e9",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
