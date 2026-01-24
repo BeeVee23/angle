@@ -946,6 +946,30 @@ void ANGLETestBase::ANGLETestTearDown()
     mTearDownCalled              = true;
     gPlatformContext.currentTest = nullptr;
 
+    bool isSkipped = IsSkipped();
+    if (isSkipped)
+    {
+        // If the test was skipped AFTER EGL initialization (Late Skip), we must clean up
+        // to prevent resource Leaks (e.g. Gralloc buffers, EGL Contexts).
+        // If we skip TearDown completely without cleaning up, the context remains active
+        // and buffers might be held, leading to "acquire more than maxImages buffers" crashes.
+        if (mFixture && mFixture->eglWindow && mFixture->eglWindow->isGLInitialized())
+        {
+            // printf("ANGLE_DEBUG: Destroying GL for skipped test to release resources.\n");
+            mFixture->eglWindow->destroyGL();
+        }
+
+        // If we skip many tests, we accumulate TestFixture objects (and potentially EGLWindows/OSWindows).
+        // On sensitive devices, this accumulation leads to OOM or gralloc failures.
+        if (gFixtures.size() > 10)
+        {
+            printf("ANGLE_DEBUG: Purging fixtures to prevent resource exhaustion (size=%zu).\n", gFixtures.size());
+            gFixtures.clear();
+            mFixture = nullptr; // Invalidate pointer
+        }
+        return;
+    }
+
     if (IsWindows())
     {
         const testing::TestInfo *info = testing::UnitTest::GetInstance()->current_test_info();
