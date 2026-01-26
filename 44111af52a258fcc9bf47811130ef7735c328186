@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05f854e_aaa6b602",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-26T14:51:20Z",
+      "side": 1,
+      "message": "I think it should be OK to open RR for the migration and use spare capacity for it.",
+      "parentUuid": "0a2b7956_cc8f2fc7",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0443ab6_0fa4ecf2",
@@ -572,6 +596,30 @@
       "side": 1,
       "message": "Yes, but then we (currently) lose the ability to re-use Chromium\u0027s Swarming mixins since we\u0027re getting those from `//testing/buildbot/mixins.pyl`.\n\nLonger-term, we can look into syncing parts of mixins.star from Chromium into ANGLE/Dawn, which will allow us to stop using waterfalls.pyl. However, I think that\u0027ll require some more thought/design about how to do that properly.\n\nI\u0027ll continue to use waterfalls.pyl for now. It should be pretty simple to switch over to having everything in Starlark once syncing is in place.",
       "parentUuid": "6383a3e3_fef6b81e",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d082c3e2_530138d3",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-26T14:51:20Z",
+      "side": 1,
+      "message": "Not sure how Garrett was planning to implement this, I think mixins.star needs to be in PACKAGE.star.",
+      "parentUuid": "b3c60d83_34a620e6",
       "range": {
         "startLine": 116,
         "startChar": 7,
