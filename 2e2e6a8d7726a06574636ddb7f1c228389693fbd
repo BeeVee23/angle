@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f795fc_50023c2f",
+        "filename": "src/tests/gl_tests/OcclusionQueriesTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-26T19:56:11Z",
+      "side": 1,
+      "message": "Assuming that the test itself is correct, running it on all backends won\u0027t hurt. Non-Metal failures (if any) can be suppressed to get this landed.",
+      "revId": "2e2e6a8d7726a06574636ddb7f1c228389693fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
