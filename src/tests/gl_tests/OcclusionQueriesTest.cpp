@@ -1163,6 +1163,59 @@ TEST_P(OcclusionQueriesNoSurfaceTestES3, SwitchingContextsWithQuery)
     }
 }
 
+// This test provoked a bug in the Metal backend where a command buffer flush during query
+// preparation would recursively clear mAllocatedQueries, causing fillBuffer to be called with
+// size 0, resulting in a Metal validation error (when run with MTL_DEBUG_LAYER=1).
+TEST_P(OcclusionQueriesTestES3, TextureResizeWithQueryReuse)
+{
+    // This test is Metal-specific as it relies on the Metal backend's command buffer
+    // flush behavior and the specific interaction with the occlusion query pool.
+    ANGLE_SKIP_TEST_IF(!IsMetal());
+
+    // The Metal backend flushes command buffers after this many render passes
+    // (defined in src/libANGLE/renderer/metal/mtl_common.h)
+    constexpr int kMaxRenderPassesPerCommandBuffer = 16;
+
+    GLQueryEXT query;
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_LUMINANCE, 2, 2, 0, GL_LUMINANCE, GL_UNSIGNED_BYTE, nullptr);
+    EXPECT_GL_NO_ERROR();
+
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, query);
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+    EXPECT_GL_NO_ERROR();
+
+    // Call texImage2D enough times to accumulate render passes up to the flush limit.
+    const int numTexImageCalls = kMaxRenderPassesPerCommandBuffer - 1;
+    for (int i = 0; i < numTexImageCalls; i++)
+    {
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_LUMINANCE, 2, 2, 0, GL_LUMINANCE, GL_UNSIGNED_BYTE,
+                     nullptr);
+        EXPECT_GL_NO_ERROR();
+    }
+
+    // Begin query again with the SAME query object.
+    glBeginQuery(GL_ANY_SAMPLES_PASSED, query);
+    EXPECT_GL_NO_ERROR();
+
+    // This texImage2D is the 16th render pass, triggering a command buffer flush.
+    // Without a fix, prepareRenderPassVisibilityPoolBuffer would call fillBuffer with size 0
+    // because mAllocatedQueries gets cleared during the recursive flush.
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_LUMINANCE, 2, 2, 0, GL_LUMINANCE, GL_UNSIGNED_BYTE, nullptr);
+    EXPECT_GL_NO_ERROR();
+
+    glEndQuery(GL_ANY_SAMPLES_PASSED);
+    EXPECT_GL_NO_ERROR();
+
+    GLuint result = GL_TRUE;
+    glGetQueryObjectuiv(query, GL_QUERY_RESULT, &result);
+    EXPECT_GL_NO_ERROR();
+
+    // Result should be false since no draw calls were made.
+    EXPECT_GL_FALSE(result);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(OcclusionQueriesTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(OcclusionQueriesTestES3);
