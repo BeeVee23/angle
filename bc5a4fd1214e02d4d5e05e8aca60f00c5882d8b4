@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44303c2_841b409f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-01-26T23:00:42Z",
+      "side": 1,
+      "message": "PTAL\n\nWith this applied, builder is able to successfully compile instead of erroring out https://ci.chromium.org/ui/p/angle/builders/ci.shadow/angle-linux-x64-builder-rel/1/infra",
+      "revId": "bc5a4fd1214e02d4d5e05e8aca60f00c5882d8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
