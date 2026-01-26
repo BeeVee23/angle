@@ -16,6 +16,24 @@
       "message": "LGTM without a careful review.\n\nReminder to either unsuppress existing tests, or add new regression tests. There are many features in graphics and with their combinatorial interactions, you\u0027ll find _lots_ of foo-then-bar scenarios are not tested. When you notice a bug in code, it\u0027s always a good idea to add a test for it.",
       "revId": "80858089be3222d52920678932eee3bef7df7a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd43859_64ea3d2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-26T21:53:59Z",
+      "side": 1,
+      "message": "That\u0027s true--all the unsuppressions are in the future CLs. Hopefully those land quick 😊",
+      "parentUuid": "f1396101_520991c7",
+      "revId": "80858089be3222d52920678932eee3bef7df7a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
