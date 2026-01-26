@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199b9274_1cea4c80",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-26T21:21:58Z",
+      "side": 1,
+      "message": "The backend sets `Limitations::noSeparateStencilRefsAndMasks` so this should be validated, you could change it to an assert.",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 0
+      },
+      "revId": "a28145cd13a5a94d03f7da011a1dd34ba09622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668dbbb5_efd08544",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-26T21:21:58Z",
+      "side": 1,
+      "message": "I\u0027d recommend doing the small optimization (like with scissor and viewport) which skips setting the command if it is the default value of 0.\n\nGL has the same default value and since this state is dirtied every time we make a new render pass, we can avoid emitting this command most of the time.",
+      "range": {
+        "startLine": 1307,
+        "startChar": 20,
+        "endLine": 1307,
+        "endChar": 79
+      },
+      "revId": "a28145cd13a5a94d03f7da011a1dd34ba09622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
