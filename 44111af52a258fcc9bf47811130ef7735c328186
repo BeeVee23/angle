@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c9e904_f13ddc4f",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-01-26T19:43:45Z",
+      "side": 1,
+      "message": "I believe a large amount of our spare capacity was originally allocated for additional Android Desktop testing, so I don\u0027t think we actually have that much capacity which is *actually* spare. I can take a closer look later, though.",
+      "parentUuid": "d05f854e_aaa6b602",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "44111af52a258fcc9bf47811130ef7735c328186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0443ab6_0fa4ecf2",
