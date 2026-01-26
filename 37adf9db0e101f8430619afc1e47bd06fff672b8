@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d20fe6_a96f0695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-26T23:17:10Z",
+      "side": 1,
+      "message": "I had a moment of extreme panic thinking about how complicated supporting this correctly was going to be :-S",
+      "revId": "37adf9db0e101f8430619afc1e47bd06fff672b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
