@@ -4178,7 +4178,7 @@ void State::setImageUnit(const Context *context,
 
     if (texture)
     {
-        texture->onBindAsImageTexture();
+        texture->onBindAsImageTexture(level, format);
     }
     imageUnit.texture.set(context, texture);
     imageUnit.level   = level;
