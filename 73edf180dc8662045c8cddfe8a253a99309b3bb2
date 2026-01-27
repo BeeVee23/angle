@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4974fb81_f6e25399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-27T23:47:44Z",
+      "side": 1,
+      "message": "Would https://chromium-review.googlesource.com/c/angle/angle/+/7499584 affect this CL?",
+      "revId": "73edf180dc8662045c8cddfe8a253a99309b3bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
