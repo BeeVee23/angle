@@ -10244,6 +10244,11 @@ int PaParseStrings(angle::Span<const char *const> string,
         return 1;
 
     int error = glslang_scan(string.size(), string.data(), length, context);
+    fprintf(stderr, "=============================\n");
+    fprintf(stderr, "======== New Shader =========\n");
+    fprintf(stderr, "=============================\n");
+    fprintf(stderr, "%s\n", string[0]);
+
     if (!error)
         error = glslang_parse(context);
 
