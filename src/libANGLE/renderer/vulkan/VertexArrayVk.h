@@ -32,7 +32,10 @@ struct AttributeRange
     // Stream vertex attribute first used pointer address.
     // ie. startAddr + startVertex * stride.
     uintptr_t copyStartAddr;
-    AttributeRange() : startAddr(0), endAddr(0), copyStartAddr(0) {}
+
+    vk::BufferHelper *bufferHelper;
+
+    AttributeRange() : startAddr(0), endAddr(0), copyStartAddr(0), bufferHelper(nullptr) {}
 };
 
 class VertexArrayVk : public VertexArrayImpl
