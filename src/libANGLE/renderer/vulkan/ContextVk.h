@@ -900,6 +900,13 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void restoreAllGraphicsState();
     bool hasActiveRenderPassQuery() const { return mActiveRenderPassQueryBitmask.any(); }
 
+    void updateGraphicsPipelineDescWithStride(uint32_t attribIndex, GLuint stride)
+    {
+        mGraphicsPipelineDesc->updateVertexInputWithStride(this, &mGraphicsPipelineTransition,
+                                                           attribIndex, stride);
+        invalidateCurrentGraphicsPipeline();
+    }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
