@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2e517c_118d9c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T19:44:31Z",
+      "side": 1,
+      "message": "Thank you very much!",
+      "revId": "3388800e3283a7f61aaf516d3135d554c3c1c463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08c5933_59f2be61",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T19:44:31Z",
+      "side": 1,
+      "message": "nit: looks like `git cl format` doesn\u0027t run on this file (long line)",
+      "revId": "3388800e3283a7f61aaf516d3135d554c3c1c463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
