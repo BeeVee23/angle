@@ -2780,13 +2780,16 @@ angle::Result Texture::getCompressedTexImage(const Context *context,
     return mTexture->getCompressedTexImage(context, packState, packBuffer, target, level, pixels);
 }
 
-void Texture::onBindAsImageTexture()
+void Texture::onBindAsImageTexture(GLint level, GLenum imageFormat)
 {
     if (!mState.mHasBeenBoundAsImage)
     {
         mDirtyBits.set(DIRTY_BIT_BOUND_AS_IMAGE);
         mState.mHasBeenBoundAsImage = true;
     }
+
+    GLenum textureFormat = getFormat(mState.getBaseImageTarget(), level).info->internalFormat;
+    mDirtyBits.set(DIRTY_BIT_BOUND_AS_IMAGE_FORMAT_RESPECIFIED, textureFormat != imageFormat);
 }
 
 void Texture::onBindAsEglImageSource()
