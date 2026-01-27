@@ -558,6 +558,7 @@ TextureVk::TextureVk(const gl::TextureState &state, vk::Renderer *renderer)
     : TextureImpl(state),
       mOwnsImage(false),
       mRequiresMutableStorage(false),
+      mFormatCompatibility(vk::ImageFormatCompatibility::ColorspaceOverrides),
       mRequiredFormatSupport(vk::ImageFormatSupport::SampleOnly),
       mImmutableSamplerDirty(false),
       mEGLImageNativeType(gl::TextureType::InvalidEnum),
@@ -2461,6 +2462,7 @@ void TextureVk::releaseAndDeleteImageAndViews(ContextVk *contextVk)
         releaseImage(contextVk);
         mImageObserverBinding.bind(nullptr);
         mRequiresMutableStorage = false;
+        mFormatCompatibility    = vk::ImageFormatCompatibility::ColorspaceOverrides;
         mRequiredFormatSupport  = vk::ImageFormatSupport::SampleOnly;
         mImageCreateFlags       = 0;
         SafeDelete(mImage);
@@ -3602,14 +3604,16 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
 {
     ASSERT(mState.getBuffer().get() == nullptr);
 
-    VkImageUsageFlags oldUsageFlags   = mImageUsageFlags;
-    VkImageCreateFlags oldCreateFlags = mImageCreateFlags;
+    vk::ImageFormatCompatibility oldFormatCompatibility = mFormatCompatibility;
+    VkImageUsageFlags oldUsageFlags                     = mImageUsageFlags;
+    VkImageCreateFlags oldCreateFlags                   = mImageCreateFlags;
 
     // Create a new image if the storage state is enabled for the first time.
     if (mState.hasBeenBoundAsImage())
     {
         mImageUsageFlags |= VK_IMAGE_USAGE_STORAGE_BIT;
         mRequiresMutableStorage = true;
+        mFormatCompatibility    = vk::ImageFormatCompatibility::Full;
     }
 
     // If we're handling dirty srgb decode/override state, we may have to reallocate the image with
@@ -3665,12 +3669,15 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
     // better performance wise. Otherwise, we will try to preserve base level by calling
     // stageSelfAsSubresourceUpdates and then later on find out the mImageUsageFlags changed and the
     // whole thing has to be respecified.
+    // Also respecify the image if format compatibility has changed.
     if (mState.getImmutableFormat() &&
-        (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags))
+        (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
+         oldFormatCompatibility != mFormatCompatibility))
     {
         ANGLE_TRY(respecifyImageStorage(contextVk));
-        oldUsageFlags  = mImageUsageFlags;
-        oldCreateFlags = mImageCreateFlags;
+        oldUsageFlags          = mImageUsageFlags;
+        oldCreateFlags         = mImageCreateFlags;
+        oldFormatCompatibility = mFormatCompatibility;
     }
 
     // Set base and max level before initializing the image
@@ -3680,8 +3687,9 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
     // Updating levels could have respecified the storage, recapture mImageCreateFlags
     if (updateResult == TextureUpdateResult::ImageRespecified)
     {
-        oldUsageFlags  = mImageUsageFlags;
-        oldCreateFlags = mImageCreateFlags;
+        oldUsageFlags          = mImageUsageFlags;
+        oldCreateFlags         = mImageCreateFlags;
+        oldFormatCompatibility = mFormatCompatibility;
     }
 
     // It is possible for the image to have a single level (because it doesn't use mipmapping),
@@ -3708,7 +3716,9 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
     // already taken care of this).  Note that if both base/max and image usage are changed, the
     // image is recreated twice, which incurs unnecessary copies.  This is not expected to be
     // happening in real applications.
+    // Also respecify the image if format compatibility has changed.
     if (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
+        oldFormatCompatibility != mFormatCompatibility ||
         TextureHasAnyRedefinedLevels(mRedefinedLevels) || isMipmapEnabledByMinFilter ||
         isMipmapEnabledByGenerateMipmap)
     {
@@ -4154,6 +4164,9 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
                              VK_IMAGE_CREATE_EXTENDED_USAGE_BIT |
                              VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT;
         mImageUsageFlags |= VK_IMAGE_USAGE_STORAGE_BIT;
+        // UtilsVk has transcoding shaders that performs image stores with
+        // format respecification
+        mFormatCompatibility = vk::ImageFormatCompatibility::Full;
     }
 
     const VkFormat actualImageFormat =
@@ -4285,7 +4298,7 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
                                    mState.hasProtectedContent(), vk::TileMemory::Prohibited,
                                    vk::ImageHelper::deriveConversionDesc(
                                        contextVk, actualImageFormatID, intendedImageFormatID),
-                                   compressionInfo));
+                                   compressionInfo, mFormatCompatibility));
 
     ANGLE_TRY(updateTextureLabel(contextVk));
 
@@ -4330,7 +4343,9 @@ angle::Result TextureVk::initImageViews(ContextVk *contextVk, uint32_t levelCoun
     gl::SwizzleState readSwizzle        = ApplySwizzle(formatSwizzle, mState.getSwizzleState());
 
     // Use this as a proxy for the SRGB override & skip decode settings.
-    bool createExtraSRGBViews = mRequiresMutableStorage;
+    bool createExtraSRGBViews =
+        mRequiresMutableStorage &&
+        mFormatCompatibility == vk::ImageFormatCompatibility::ColorspaceOverrides;
 
     GLenum astcDecodePrecision = GL_NONE;
     vk::Renderer *renderer     = contextVk->getRenderer();

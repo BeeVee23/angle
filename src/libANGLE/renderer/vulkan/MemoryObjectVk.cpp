@@ -201,7 +201,7 @@ angle::Result MemoryObjectVk::createImage(ContextVk *contextVk,
         createFlags, vk::ImageAccess::ExternalPreInitialized, &externalMemoryImageCreateInfo,
         gl::LevelIndex(0), static_cast<uint32_t>(levels), layerCount,
         contextVk->isRobustResourceInitEnabled(), hasProtectedContent, vk::TileMemory::Prohibited,
-        vk::YcbcrConversionDesc{}, nullptr));
+        vk::YcbcrConversionDesc{}, nullptr, vk::ImageFormatCompatibility::ColorspaceOverrides));
 
     VkMemoryRequirements externalMemoryRequirements;
     image->getImage().getMemoryRequirements(renderer->getDevice(), &externalMemoryRequirements);
