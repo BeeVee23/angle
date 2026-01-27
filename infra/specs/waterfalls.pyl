@@ -116,11 +116,8 @@
       'angle-linux-x64-sws-rel': {
         'os_type': 'linux',
         'mixins': [
-          'gpu-swarming-pool',
-          'no_gpu',
-          'linux-jammy',
+          'gpu_linux_gce_stable',
           'timeout_15m',
-          'x86-64',
         ],
         'test_suites': {
           'gtest_tests': 'swangle_gtests',
