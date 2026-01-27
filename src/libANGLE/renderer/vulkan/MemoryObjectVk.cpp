@@ -196,12 +196,16 @@ angle::Result MemoryObjectVk::createImage(ContextVk *contextVk,
     // structs allowed to be chained to VkImageCreateInfo other than
     // VkExternalMemoryImageCreateInfo.
     bool hasProtectedContent = mProtectedMemory;
+    vk::ImageFormatReinterpretability formatReinterpretability =
+        ((usageFlags & VK_IMAGE_USAGE_STORAGE_BIT) == 0)
+            ? vk::ImageFormatReinterpretability::ColorspaceOverrides
+            : vk::ImageFormatReinterpretability::Full;
     ANGLE_TRY(image->initExternal(
         contextVk, type, vkExtents, vkFormat.getIntendedFormatID(), actualFormatID, 1, usageFlags,
         createFlags, vk::ImageAccess::ExternalPreInitialized, &externalMemoryImageCreateInfo,
         gl::LevelIndex(0), static_cast<uint32_t>(levels), layerCount,
         contextVk->isRobustResourceInitEnabled(), hasProtectedContent, vk::TileMemory::Prohibited,
-        vk::YcbcrConversionDesc{}, nullptr));
+        vk::YcbcrConversionDesc{}, nullptr, formatReinterpretability));
 
     VkMemoryRequirements externalMemoryRequirements;
     image->getImage().getMemoryRequirements(renderer->getDevice(), &externalMemoryRequirements);
