@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b54910_73acf3fb",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T14:28:28Z",
+      "side": 1,
+      "message": "This feels wrong. If an app wants to use this functionality, they won\u0027t be checking ANGLE features. What would an app check to see if the functionality exists?\n\nI suspect what we really want is to not expose `GL_EXT_sRGB_write_control` without `VK_KHR_swapchain_mutable_format` in the first place.",
+      "revId": "4bde6d30884042a8469508b801933e6288a6fe65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
