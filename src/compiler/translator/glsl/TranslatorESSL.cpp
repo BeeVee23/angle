@@ -4,6 +4,10 @@
 // found in the LICENSE file.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 #include "compiler/translator/glsl/TranslatorESSL.h"
 
 #include "angle_gl.h"
@@ -223,6 +227,8 @@ bool TranslatorESSL::translate(TIntermBlock *root,
     TOutputESSL outputESSL(this, sink, compileOptions);
 
     root->traverse(&outputESSL);
+
+    fprintf(stderr, "Generated ESSL:\n%s\n", sink.c_str());
 
     return true;
 }

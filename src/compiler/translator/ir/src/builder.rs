@@ -766,6 +766,10 @@ impl Builder {
             self.ir.prepend_to_main(global_init_block);
         }
 
+        println!("DUMP ON BUILDER FINISH");
+        println!("----------------------");
+        debug::dump(&self.ir);
+
         // Instantly dead-code-eliminate unreachable functions.
         let function_decl_order =
             util::calculate_function_decl_order(&self.ir.meta, &self.ir.function_entries);

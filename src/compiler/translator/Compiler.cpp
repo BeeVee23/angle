@@ -571,6 +571,10 @@ TIntermBlock *TCompiler::compileTreeImpl(angle::Span<const char *const> shaderSt
     }
 #endif
     ASSERT(root != nullptr);
+
+    // TInfoSinkBase sink;
+    // OutputTree(root, sink);
+    // fprintf(stderr, "AST:\n%s\n", sink.c_str());
     if (compileOptions.skipAllValidationAndTransforms)
     {
         collectVariables(root);
