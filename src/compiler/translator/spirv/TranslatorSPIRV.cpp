@@ -792,24 +792,58 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
         bool useCullDistance = false;
         for (const ShaderVariable &outputVarying : mOutputVaryings)
         {
-            if (outputVarying.name == "gl_ClipDistance")
+            if (outputVarying.getStructName() == "gl_PerVertex")
             {
-                useClipDistance = true;
+                for (ShaderVariable field : outputVarying.fields)
+                {
+                    if (field.name == "gl_ClipDistance")
+                    {
+                        useClipDistance = true;
+                    }
+                    else if (field.name == "gl_CullDistance")
+                    {
+                        useCullDistance = true;
+                    }
+                }
             }
-            else if (outputVarying.name == "gl_CullDistance")
+            else
             {
-                useCullDistance = true;
+                if (outputVarying.name == "gl_ClipDistance")
+                {
+                    useClipDistance = true;
+                }
+                else if (outputVarying.name == "gl_CullDistance")
+                {
+                    useCullDistance = true;
+                }
             }
         }
         for (const ShaderVariable &inputVarying : mInputVaryings)
         {
-            if (inputVarying.name == "gl_ClipDistance")
+            if (inputVarying.getStructName() == "gl_PerVertex")
             {
-                useClipDistance = true;
+                for (ShaderVariable field : inputVarying.fields)
+                {
+                    if (field.name == "gl_ClipDistance")
+                    {
+                        useClipDistance = true;
+                    }
+                    else if (field.name == "gl_CullDistance")
+                    {
+                        useCullDistance = true;
+                    }
+                }
             }
-            else if (inputVarying.name == "gl_CullDistance")
+            else
             {
-                useCullDistance = true;
+                if (inputVarying.name == "gl_ClipDistance")
+                {
+                    useClipDistance = true;
+                }
+                else if (inputVarying.name == "gl_CullDistance")
+                {
+                    useCullDistance = true;
+                }
             }
         }
 
@@ -1149,7 +1183,8 @@ bool TranslatorSPIRV::translateImpl(TIntermBlock *root,
     // generation treat them mostly like usual I/O blocks.
     const TVariable *inputPerVertex  = nullptr;
     const TVariable *outputPerVertex = nullptr;
-    if (!DeclarePerVertexBlocks(this, root, &getSymbolTable(), &inputPerVertex, &outputPerVertex))
+    if (!DeclarePerVertexBlocks(this, root, &getSymbolTable(), true, &inputPerVertex,
+                                &outputPerVertex))
     {
         return false;
     }
