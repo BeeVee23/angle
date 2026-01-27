@@ -66,10 +66,7 @@ bool ShouldCombineAttributes(vk::Renderer *renderer,
                              const gl::VertexAttribute &attrib,
                              const gl::VertexBinding &binding)
 {
-    if (!renderer->getFeatures().enableMergeClientAttribBuffer.enabled)
-    {
-        return false;
-    }
+    ASSERT(renderer->getFeatures().enableMergeClientAttribBuffer.enabled);
     const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
     return !vertexFormat.getVertexLoadRequiresConversion() && binding.getDivisor() == 0 &&
            ClientBindingAligned(attrib, binding.getStride(),
@@ -99,7 +96,9 @@ gl::AttributesMask MergeClientAttribsRange(
     std::array<AttributeRange, gl::MAX_VERTEX_ATTRIBS> &mergedRangesOut,
     std::array<size_t, gl::MAX_VERTEX_ATTRIBS> &mergedIndexesOut)
 {
+    ASSERT(renderer->getFeatures().enableMergeClientAttribBuffer.enabled);
     gl::AttributesMask attributeMaskCanCombine;
+    gl::AttributesMask mergedAttribMask;
     std::vector<size_t> combinableAttribIndices;
 
     combinableAttribIndices.reserve(activeStreamedAttribs.size());
@@ -132,7 +131,7 @@ gl::AttributesMask MergeClientAttribsRange(
 
     if (!attributeMaskCanCombine.any())
     {
-        return attributeMaskCanCombine;
+        return mergedAttribMask;
     }
 
     // Sort attributes eligible for merging based on their memory start address.
@@ -162,6 +161,8 @@ gl::AttributesMask MergeClientAttribsRange(
                     std::min(currentRange.copyStartAddr, nextRange.copyStartAddr);
                 // Map the next attribute to the current merged group
                 mergedIndexesOut[nextAttribIndex] = currentMergeIndex;
+                mergedAttribMask.set(currentMergeIndex);
+                mergedAttribMask.set(nextAttribIndex);
             }
             else
             {
@@ -171,7 +172,7 @@ gl::AttributesMask MergeClientAttribsRange(
         }
     }
 
-    return attributeMaskCanCombine;
+    return mergedAttribMask;
 }
 
 void WarnOnVertexFormatConversion(ContextVk *contextVk, const vk::Format &vertexFormat)
@@ -1182,9 +1183,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledStreamingAttrib(
     mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
     mCurrentArrayBufferSizes[attribIndex]   = emptyBuffer.getSize();
 
-    bool combined = ShouldCombineAttributes(renderer, attrib, binding);
-    mVertexInputBindingDescs[attribIndex].stride =
-        combined ? binding.getStride() : vertexFormat.getActualBufferFormat().pixelBytes;
+    mVertexInputBindingDescs[attribIndex].stride = vertexFormat.getActualBufferFormat().pixelBytes;
     // Init attribute offset to the front-end value
     mVertexInputAttribDescs[attribIndex].offset = attrib.relativeOffset;
 
@@ -1367,9 +1366,13 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
     std::array<size_t, gl::MAX_VERTEX_ATTRIBS> mergedIndexes;
     std::array<AttributeRange, gl::MAX_VERTEX_ATTRIBS> mergedRanges;
     std::array<vk::BufferHelper *, gl::MAX_VERTEX_ATTRIBS> attribBufferHelper = {};
-    gl::AttributesMask mergedAttribMask =
-        MergeClientAttribsRange(renderer, attribs, bindings, activeStreamedAttribs, startVertex,
-                                startVertex + vertexCount, mergedRanges, mergedIndexes);
+    gl::AttributesMask mergedAttribMask;
+    if (renderer->getFeatures().enableMergeClientAttribBuffer.enabled)
+    {
+        mergedAttribMask =
+            MergeClientAttribsRange(renderer, attribs, bindings, activeStreamedAttribs, startVertex,
+                                    startVertex + vertexCount, mergedRanges, mergedIndexes);
+    }
 
     for (size_t attribIndex : activeStreamedAttribs)
     {
@@ -1387,8 +1390,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         const uint8_t *src                 = static_cast<const uint8_t *>(attrib.pointer);
         uint32_t divisor                   = binding.getDivisor();
 
-        bool merged              = mergedAttribMask.test(attribIndex);
-        GLuint stride            = merged ? binding.getStride() : pixelBytes;
+        GLuint stride            = pixelBytes;
         VkDeviceSize startOffset = 0;
         if (divisor > 0)
         {
@@ -1471,26 +1473,44 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             setVertexInputBindingDescDivisor(renderer, attribIndex, 0);
             continue;
         }
-        else
+        else if (mergedAttribMask.test(attribIndex))
         {
             ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
             size_t mergedAttribIdx      = mergedIndexes[attribIndex];
             const AttributeRange &range = mergedRanges[mergedAttribIdx];
+            stride                      = binding.getStride();
             if (attribBufferHelper[mergedAttribIdx] == nullptr)
             {
-                size_t destOffset =
-                    merged ? range.copyStartAddr - range.startAddr : startVertex * stride;
+                size_t destOffset      = range.copyStartAddr - range.startAddr;
                 size_t bytesToAllocate = range.endAddr - range.startAddr;
                 ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(
                     mergedAttribIdx, bytesToAllocate, &attribBufferHelper[mergedAttribIdx]));
-                ANGLE_TRY(StreamVertexData(
-                    contextVk, attribBufferHelper[mergedAttribIdx],
-                    (const uint8_t *)range.copyStartAddr, bytesToAllocate - destOffset, destOffset,
-                    vertexCount, binding.getStride(),
-                    merged ? nullptr : vertexFormat.getVertexLoadFunction()));
+                ANGLE_TRY(StreamVertexData(contextVk, attribBufferHelper[mergedAttribIdx],
+                                           (const uint8_t *)range.copyStartAddr,
+                                           bytesToAllocate - destOffset, destOffset, vertexCount,
+                                           binding.getStride(), nullptr));
             }
             vertexDataBuffer = attribBufferHelper[mergedAttribIdx];
-            startOffset      = merged ? (uintptr_t)attrib.pointer - range.startAddr : 0;
+            startOffset      = (uintptr_t)attrib.pointer - range.startAddr;
+        }
+        else
+        {
+            ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
+            // Allocate space for startVertex + vertexCount so indexing will work.  If we don't
+            // start at zero all the indices will be off.
+            // Only vertexCount vertices will be used by the upcoming draw so that is all we copy.
+            src += startVertex * binding.getStride();
+            size_t destOffset      = startVertex * stride;
+            size_t bytesToAllocate = (startVertex + vertexCount) * stride;
+
+            // Allocate buffer for results
+            ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
+                                                              &vertexDataBuffer));
+
+            ANGLE_TRY(StreamVertexData(contextVk, vertexDataBuffer, src, bytesToAllocate,
+                                       destOffset, vertexCount, binding.getStride(),
+                                       vertexFormat.getVertexLoadFunction()));
+            startOffset = 0;
         }
         ASSERT(vertexDataBuffer != nullptr);
         mCurrentArrayBuffers[attribIndex]      = vertexDataBuffer;
