@@ -70,6 +70,24 @@
       "parentUuid": "08f2e4b2_f6df6ce3",
       "revId": "092c5450758bd03d277a3729e830d62099dffe3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8912918d_89db2d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2026-01-27T15:04:57Z",
+      "side": 1,
+      "message": "Upgrading to NVIDIA-SMI 580.126.09 (Driver Version: 580.126.09, CUDA Version: 13.0) can fix the issue.",
+      "parentUuid": "449bfd8f_1b0e99ba",
+      "revId": "092c5450758bd03d277a3729e830d62099dffe3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
