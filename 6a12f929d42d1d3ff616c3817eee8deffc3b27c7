@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938843b6_24fb27c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-27T23:08:16Z",
+      "side": 1,
+      "message": "need to root-cause test failure -\n```\n[ RUN      ] TextureUploadETC2TranscodingBenchmark.Run/vulkan\nGL_RENDERER: ANGLE (NVIDIA, Vulkan 1.3.260 (NVIDIA NVIDIA GeForce GTX 1660 (0x00002184)), NVIDIA-546.1.0.0)\nGL_VERSION: OpenGL ES 3.0 (ANGLE 2.1.26945 git hash: d2c5705d7f42)\nrunning test name: \"ETC2Transcoding\", backend: \"_vulkan\", story: \"baseline_story\"\nTest Trials: 1\n..\\..\\src\\tests\\perf_tests\\ANGLEPerfTest.h(131): error: Failed\nFailing test because of unexpected error:\nvk_renderer.cpp:1033 (rx::vk::(anonymous namespace)::DebugUtilsMessenger): [ VUID-VkImageViewCreateInfo-pNext-01585 ] vkCreateImageView(): pCreateInfo-\u003epNext\u003cVkImageFormatListCreateInfo\u003e.pViewFormats has no formats that match the VkImageViewCreateInfo::format (VK_FORMAT_R32G32_UINT).\nThe Vulkan spec states: If a VkImageFormatListCreateInfo structure was included in the pNext chain of the VkImageCreateInfo structure used when creating image and VkImageFormatListCreateInfo::viewFormatCount is not zero then format must be one of the formats in VkImageFormatListCreateInfo::pViewFormats (https://docs.vulkan.org/spec/latest/chapters/resources.html#VUID-VkImageViewCreateInfo-pNext-01585)\n                            Object: 0x200000000020 (type \u003d Image(10))\n```",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
