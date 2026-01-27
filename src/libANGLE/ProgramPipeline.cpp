@@ -724,7 +724,8 @@ bool ProgramPipeline::linkVaryings()
         vertexExecutable->getLinkedOutputVaryings(ShaderType::Vertex),
         fragmentExecutable->getLinkedInputVaryings(ShaderType::Fragment), ShaderType::Vertex,
         ShaderType::Fragment, vertexExecutable->getLinkedShaderVersion(ShaderType::Vertex),
-        fragmentExecutable->getLinkedShaderVersion(ShaderType::Fragment), mState.mInfoLog);
+        fragmentExecutable->getLinkedShaderVersion(ShaderType::Fragment), 0, 0, 0, 0,
+        mState.mInfoLog);
 }
 
 void ProgramPipeline::validate(const Context *context)

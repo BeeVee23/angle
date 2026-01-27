@@ -141,8 +141,58 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
           mPerVertexInVarRedeclared(false),
           mPerVertexOutVarRedeclared(false),
           mPerVertexOutInvariantFlags(invariantFlags),
-          mPerVertexOutPreciseFlags(preciseFlags)
+          mPerVertexOutPreciseFlags(preciseFlags),
+          mUserDeclaredPerVertexIn(false),
+          mUserDeclaredPerVertexOut(false),
+          mUserFieldIndexToAngleFieldIndex()
     {}
+
+    bool visitBinary(Visit visit, TIntermBinary *node) override
+    {
+        if (visit == PreVisit && node->getOp() == EOpIndexDirectInterfaceBlock)
+        {
+            // Check if this is accessing gl_in or gl_out
+            TIntermBinary *leftBinary = node->getLeft()->getAsBinaryNode();
+            if (leftBinary &&
+                (leftBinary->getOp() == EOpIndexIndirect || leftBinary->getOp() == EOpIndexDirect))
+            {
+                TIntermSymbol *symbol = leftBinary->getLeft()->getAsSymbolNode();
+                if (symbol)
+                {
+                    const ImmutableString &name = symbol->getName();
+                    if (name == "gl_in" || name == "gl_out")
+                    {
+                        // Get the field index from the right child
+                        TIntermConstantUnion *fieldIndexNode =
+                            node->getRight()->getAsConstantUnion();
+                        if (fieldIndexNode)
+                        {
+                            const bool userDeclared  = name == "gl_in" ? mUserDeclaredPerVertexIn
+                                                                       : mUserDeclaredPerVertexOut;
+                            const int userFieldIndex = fieldIndexNode->getIConst(0);
+                            const int angleFieldIndex =
+                                remapFieldIndex(userDeclared, userFieldIndex);
+
+                            if (angleFieldIndex != userFieldIndex)
+                            {
+                                // Create a new constant with the remapped field index
+                                TConstantUnion *newConstArray = new TConstantUnion[1];
+                                newConstArray[0].setIConst(angleFieldIndex);
+                                TIntermConstantUnion *newFieldIndexNode = new TIntermConstantUnion(
+                                    newConstArray, TType(EbtInt, EbpHigh, EvqConst));
+
+                                // Replace the right child with the new field index
+                                queueReplacementWithParent(node, node->getRight(),
+                                                           newFieldIndexNode,
+                                                           OriginalNode::IS_DROPPED);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
 
     void visitSymbol(TIntermSymbol *symbol) override
     {
@@ -249,12 +299,6 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
             return;
         }
 
-        // If gl_ClipDistance is not used, it will be skipped and gl_CullDistance will have index 2.
-        if (fieldIndex == 3 && mClipDistanceArraySize == 0)
-        {
-            fieldIndex = 2;
-        }
-
         // Declare the output gl_PerVertex if not already.
         if (mPerVertexOutVar == nullptr)
         {
@@ -304,17 +348,43 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
             return false;
         }
 
-        // If gl_in is redeclared by the shader, make sure it's not overridden.
-        if (symbol->getType().getQualifier() == EvqPerVertexIn)
+        // If gl_in or gl_out is redeclared by the shader, make sure it's not overridden.
+        if (symbol->getType().getQualifier() == EvqPerVertexIn ||
+            symbol->getType().getQualifier() == EvqPerVertexOut)
         {
-            mPerVertexInVar = &symbol->variable();
-            return false;
-        }
+            const TInterfaceBlock *block = symbol->getType().getInterfaceBlock();
+            if (block)
+            {
+                // Build mapping from user's field indices to ANGLE's field indices
+                int userFieldIndex = 0;
+                for (const TField *field : block->fields())
+                {
+                    const TQualifier qualifier = field->type()->getQualifier();
 
-        // If gl_out is redeclared by the shader, make sure it's not overridden.
-        if (symbol->getType().getQualifier() == EvqPerVertexOut)
-        {
-            mPerVertexOutVar = &symbol->variable();
+                    int angleIndex = GetPerVertexFieldIndex(qualifier, field->name());
+                    if (angleIndex < 0)
+                    {
+                        continue;
+                    }
+
+                    mUserFieldIndexToAngleFieldIndex[userFieldIndex] = angleIndex;
+                    userFieldIndex++;
+                }
+            }
+
+            if (symbol->getType().getQualifier() == EvqPerVertexIn)
+            {
+                mUserDeclaredPerVertexIn = true;
+            }
+            else
+            {
+                ASSERT(symbol->getType().getQualifier() == EvqPerVertexOut);
+                mUserDeclaredPerVertexOut = true;
+            }
+
+            // Drop the user declared gl_PerVertex as ANGLE will redeclare it
+            mMultiReplacements.emplace_back(getParentNode()->getAsBlock(), node,
+                                            std::move(emptyReplacement));
             return false;
         }
 
@@ -343,15 +413,13 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
 
         TType *positionType     = new TType(*vec4Type);
         TType *pointSizeType    = new TType(*floatType);
-        TType *clipDistanceType = mClipDistanceArraySize ? new TType(*floatType) : nullptr;
-        TType *cullDistanceType = mCullDistanceArraySize ? new TType(*floatType) : nullptr;
+        TType *clipDistanceType = new TType(*floatType);
+        TType *cullDistanceType = new TType(*floatType);
 
         positionType->setQualifier(EvqPosition);
         pointSizeType->setQualifier(EvqPointSize);
-        if (clipDistanceType)
-            clipDistanceType->setQualifier(EvqClipDistance);
-        if (cullDistanceType)
-            cullDistanceType->setQualifier(EvqCullDistance);
+        clipDistanceType->setQualifier(EvqClipDistance);
+        cullDistanceType->setQualifier(EvqCullDistance);
 
         TPrecision pointSizePrecision = EbpHigh;
         if (mShaderType == GL_VERTEX_SHADER)
@@ -365,41 +433,31 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
         }
         pointSizeType->setPrecision(pointSizePrecision);
 
-        // TODO: handle interaction with GS and T*S where the two can have different sizes.  These
-        // values are valid for EvqPerVertexOut only.  For EvqPerVertexIn, the size should come from
-        // the declaration of gl_in.  http://anglebug.com/42264006.
-        if (clipDistanceType)
-            clipDistanceType->makeArray(mClipDistanceArraySize);
-        if (cullDistanceType)
-            cullDistanceType->makeArray(mCullDistanceArraySize);
+        // Always create arrays
+        clipDistanceType->makeArray(mClipDistanceArraySize > 0 ? mClipDistanceArraySize : 1);
+        cullDistanceType->makeArray(mCullDistanceArraySize > 0 ? mCullDistanceArraySize : 1);
 
         if (qualifier == EvqPerVertexOut)
         {
             positionType->setInvariant(mPerVertexOutInvariantFlags[0]);
             pointSizeType->setInvariant(mPerVertexOutInvariantFlags[1]);
-            if (clipDistanceType)
-                clipDistanceType->setInvariant(mPerVertexOutInvariantFlags[2]);
-            if (cullDistanceType)
-                cullDistanceType->setInvariant(mPerVertexOutInvariantFlags[3]);
+            clipDistanceType->setInvariant(mPerVertexOutInvariantFlags[2]);
+            cullDistanceType->setInvariant(mPerVertexOutInvariantFlags[3]);
 
             positionType->setPrecise(mPerVertexOutPreciseFlags[0]);
             pointSizeType->setPrecise(mPerVertexOutPreciseFlags[1]);
-            if (clipDistanceType)
-                clipDistanceType->setPrecise(mPerVertexOutPreciseFlags[2]);
-            if (cullDistanceType)
-                cullDistanceType->setPrecise(mPerVertexOutPreciseFlags[3]);
+            clipDistanceType->setPrecise(mPerVertexOutPreciseFlags[2]);
+            cullDistanceType->setPrecise(mPerVertexOutPreciseFlags[3]);
         }
 
         fields->push_back(new TField(positionType, ImmutableString("gl_Position"), TSourceLoc(),
                                      SymbolType::AngleInternal));
         fields->push_back(new TField(pointSizeType, ImmutableString("gl_PointSize"), TSourceLoc(),
                                      SymbolType::AngleInternal));
-        if (clipDistanceType)
-            fields->push_back(new TField(clipDistanceType, ImmutableString("gl_ClipDistance"),
-                                         TSourceLoc(), SymbolType::AngleInternal));
-        if (cullDistanceType)
-            fields->push_back(new TField(cullDistanceType, ImmutableString("gl_CullDistance"),
-                                         TSourceLoc(), SymbolType::AngleInternal));
+        fields->push_back(new TField(clipDistanceType, ImmutableString("gl_ClipDistance"),
+                                     TSourceLoc(), SymbolType::AngleInternal));
+        fields->push_back(new TField(cullDistanceType, ImmutableString("gl_CullDistance"),
+                                     TSourceLoc(), SymbolType::AngleInternal));
 
         TInterfaceBlock *interfaceBlock =
             new TInterfaceBlock(mSymbolTable, ImmutableString("gl_PerVertex"), fields,
@@ -475,6 +533,33 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
     // Whether each field is invariant or precise.
     PerVertexMemberFlags mPerVertexOutInvariantFlags;
     PerVertexMemberFlags mPerVertexOutPreciseFlags;
+
+    bool mUserDeclaredPerVertexIn;
+    bool mUserDeclaredPerVertexOut;
+
+    // Mapping from user's field indices to ANGLE's field indices.
+    // Built when processing user's gl_PerVertex redeclaration.
+    TUnorderedMap<int, int> mUserFieldIndexToAngleFieldIndex;
+
+    // Remap field indices from user's gl_PerVertex to ANGLE's gl_PerVertex structure.
+    // Uses the pre-computed mapping based on field qualifiers.
+    int remapFieldIndex(bool userDeclared, int userFieldIndex) const
+    {
+        // Check and return proper index to the user declared struct
+        // Otherwise, user did not declare the gl_PerVertex struct
+        // Angle redeclares with 4 fields always present, no remapping needed
+        if (userDeclared)
+        {
+            auto it = mUserFieldIndexToAngleFieldIndex.find(userFieldIndex);
+            if (it != mUserFieldIndexToAngleFieldIndex.end())
+            {
+                return it->second;
+            }
+        }
+
+        // If no mapping exists, return the original index
+        return userFieldIndex;
+    }
 };
 
 void AddPerVertexDecl(TIntermBlock *root, const TVariable *variable)
