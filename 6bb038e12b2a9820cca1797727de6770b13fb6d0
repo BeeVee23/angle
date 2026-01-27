@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dc2e8a0_a0bba888",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-01-27T17:18:02Z",
+      "side": 1,
+      "message": "Tried adding/CC\u0027ing you, don\u0027t think I am able to for IssueTracker...",
+      "parentUuid": "651256e8_c6fd1d76",
+      "revId": "6bb038e12b2a9820cca1797727de6770b13fb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "981e8ae3_8369d3c5",
         "filename": "src/libANGLE/validationCL.cpp",
         "patchSetId": 2
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Yes, I think otherwise this is going to turn into whac-a-mole",
       "parentUuid": "09bf2b8f_702c6b55",
+      "revId": "6bb038e12b2a9820cca1797727de6770b13fb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2c16fe_99db0900",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-01-27T17:18:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5da94647_0c2ee28e",
       "revId": "6bb038e12b2a9820cca1797727de6770b13fb6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
