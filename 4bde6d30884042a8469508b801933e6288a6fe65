@@ -34,6 +34,24 @@
       "parentUuid": "c6b54910_73acf3fb",
       "revId": "4bde6d30884042a8469508b801933e6288a6fe65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9430d6ea_ea448699",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 4509,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T14:40:05Z",
+      "side": 1,
+      "message": "Ok then the test should accept either result (so it runs everywhere). It\u0027s good then to do the feature check to accept only one of the results when supported.",
+      "parentUuid": "69421215_d87ca893",
+      "revId": "4bde6d30884042a8469508b801933e6288a6fe65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
