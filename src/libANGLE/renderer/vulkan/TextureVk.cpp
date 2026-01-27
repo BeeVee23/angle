@@ -558,6 +558,7 @@ TextureVk::TextureVk(const gl::TextureState &state, vk::Renderer *renderer)
     : TextureImpl(state),
       mOwnsImage(false),
       mRequiresMutableStorage(false),
+      mRequiresFullFormatCompatibility(false),
       mRequiredFormatSupport(vk::ImageFormatSupport::SampleOnly),
       mImmutableSamplerDirty(false),
       mEGLImageNativeType(gl::TextureType::InvalidEnum),
@@ -2460,9 +2461,10 @@ void TextureVk::releaseAndDeleteImageAndViews(ContextVk *contextVk)
         }
         releaseImage(contextVk);
         mImageObserverBinding.bind(nullptr);
-        mRequiresMutableStorage = false;
-        mRequiredFormatSupport  = vk::ImageFormatSupport::SampleOnly;
-        mImageCreateFlags       = 0;
+        mRequiresMutableStorage          = false;
+        mRequiresFullFormatCompatibility = false;
+        mRequiredFormatSupport           = vk::ImageFormatSupport::SampleOnly;
+        mImageCreateFlags                = 0;
         SafeDelete(mImage);
     }
 
@@ -3821,6 +3823,16 @@ angle::Result TextureVk::syncState(const gl::Context *context,
         return angle::Result::Continue;
     }
 
+    if (dirtyBits.test(gl::Texture::DIRTY_BIT_BOUND_AS_IMAGE_FORMAT_RESPECIFIED))
+    {
+        mRequiresFullFormatCompatibility = true;
+        if (!mRequiresMutableStorage ||
+            mImage->getViewFormats().size() == vk::ImageHelper::kImageListFormatCount)
+        {
+            ANGLE_TRY(respecifyImageStorage(contextVk));
+        }
+    }
+
     ANGLE_TRY(respecifyImageStorageIfNecessary(contextVk, source));
 
     // Initialize the image storage and flush the pixel buffer.
@@ -4285,7 +4297,7 @@ angle::Result TextureVk::initImage(ContextVk *contextVk,
                                    mState.hasProtectedContent(), vk::TileMemory::Prohibited,
                                    vk::ImageHelper::deriveConversionDesc(
                                        contextVk, actualImageFormatID, intendedImageFormatID),
-                                   compressionInfo));
+                                   compressionInfo, mRequiresFullFormatCompatibility));
 
     ANGLE_TRY(updateTextureLabel(contextVk));
 

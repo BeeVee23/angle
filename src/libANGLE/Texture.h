@@ -624,7 +624,7 @@ class Texture final : public RefCountObject<TextureID>,
                                 GLenum type,
                                 const uint8_t *data);
 
-    void onBindAsImageTexture();
+    void onBindAsImageTexture(GLint level, GLenum imageFormat);
     void onBindAsEglImageSource();
 
     egl::Surface *getBoundSurface() const;
@@ -739,7 +739,7 @@ class Texture final : public RefCountObject<TextureID>,
         DIRTY_BIT_ASTC_DECODE_PRECISION,
 
         // Image state
-        DIRTY_BIT_BOUND_AS_IMAGE,
+        DIRTY_BIT_BOUND_AS_IMAGE_FORMAT_RESPECIFIED,
         DIRTY_BIT_BOUND_AS_ATTACHMENT,
 
         // Misc
