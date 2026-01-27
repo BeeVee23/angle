@@ -1083,10 +1083,7 @@ ANGLE_INLINE angle::Result VertexArrayVk::syncDirtyEnabledStreamingAttrib(
     mCurrentArrayBufferHandles[attribIndex] = emptyBuffer.getBuffer().getHandle();
     mCurrentArrayBufferOffsets[attribIndex] = emptyBuffer.getOffset();
     mCurrentArrayBufferSizes[attribIndex]   = emptyBuffer.getSize();
-
-    bool combined = ShouldCombineAttributes(renderer, attrib, binding);
-    mVertexInputBindingDescs[attribIndex].stride =
-        combined ? binding.getStride() : vertexFormat.getActualBufferFormat().pixelBytes;
+    mVertexInputBindingDescs[attribIndex].stride = vertexFormat.getActualBufferFormat().pixelBytes;
     // Init attribute offset to the front-end value
     mVertexInputAttribDescs[attribIndex].offset = attrib.relativeOffset;
 
@@ -1240,14 +1237,16 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
     const gl::AttributesMask activeStreamedAttribs,
     size_t startVertex,
     size_t endVertex,
-    std::array<AttributeRange, gl::MAX_VERTEX_ATTRIBS> &mergeRangesOut,
+    std::array<AttributeRange, gl::MAX_VERTEX_ATTRIBS> &mergedRangesOut,
     std::array<size_t, gl::MAX_VERTEX_ATTRIBS> &mergedIndexesOut) const
 {
     const std::vector<gl::VertexAttribute> &attribs = mState.getVertexAttributes();
     const std::vector<gl::VertexBinding> &bindings  = mState.getVertexBindings();
     gl::AttributesMask attributeMaskCanCombine;
-    angle::FixedVector<size_t, gl::MAX_VERTEX_ATTRIBS> combinableAttribIndices;
+    std::vector<size_t> combinableAttribIndices;
+    gl::AttributesMask mergedAttributeMask;
 
+    combinableAttribIndices.reserve(activeStreamedAttribs.size());
     for (size_t attribIndex : activeStreamedAttribs)
     {
         const gl::VertexAttribute &attrib = attribs[attribIndex];
@@ -1267,22 +1266,24 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
         const size_t destStride      = canCombine ? binding.getStride() : pixelBytes;
         const uintptr_t startAddress = reinterpret_cast<uintptr_t>(attrib.pointer);
 
-        mergeRangesOut[attribIndex].startAddr = startAddress;
-        mergeRangesOut[attribIndex].endAddr =
+        mergedRangesOut[attribIndex].startAddr = startAddress;
+        mergedRangesOut[attribIndex].endAddr =
             startAddress + (endVertex - 1) * destStride + pixelBytes;
-        mergeRangesOut[attribIndex].copyStartAddr =
+        mergedRangesOut[attribIndex].copyStartAddr =
             startAddress + startVertex * binding.getStride();
         mergedIndexesOut[attribIndex] = attribIndex;
     }
 
     if (!attributeMaskCanCombine.any())
     {
-        return attributeMaskCanCombine;
+        return mergedAttributeMask;
     }
 
     // Sort attributes eligible for merging based on their memory start address.
-    auto compareRanges = [&mergeRangesOut](size_t a, size_t b) -> bool {
-        return mergeRangesOut[a] < mergeRangesOut[b];
+    auto compareRanges = [&mergedRangesOut](size_t a, size_t b) -> bool {
+        return mergedRangesOut[a].startAddr == mergedRangesOut[b].startAddr
+                   ? mergedRangesOut[a].endAddr < mergedRangesOut[b].endAddr
+                   : mergedRangesOut[a].startAddr < mergedRangesOut[b].startAddr;
     };
     std::sort(combinableAttribIndices.begin(), combinableAttribIndices.end(), compareRanges);
 
@@ -1293,8 +1294,8 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
         for (size_t i = 1; i < combinableAttribIndices.size(); ++i)
         {
             size_t nextAttribIndex          = combinableAttribIndices[i];
-            AttributeRange &currentRange    = mergeRangesOut[currentMergeIndex];
-            const AttributeRange &nextRange = mergeRangesOut[nextAttribIndex];
+            AttributeRange &currentRange    = mergedRangesOut[currentMergeIndex];
+            const AttributeRange &nextRange = mergedRangesOut[nextAttribIndex];
 
             // If the next attribute's range overlaps or is adjacent to the current merged range
             if (currentRange.endAddr >= nextRange.startAddr)
@@ -1305,6 +1306,8 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
                     std::min(currentRange.copyStartAddr, nextRange.copyStartAddr);
                 // Map the next attribute to the current merged group
                 mergedIndexesOut[nextAttribIndex] = currentMergeIndex;
+                mergedAttributeMask.set(currentMergeIndex);
+                mergedAttributeMask.set(nextAttribIndex);
             }
             else
             {
@@ -1314,7 +1317,7 @@ gl::AttributesMask VertexArrayVk::mergeClientAttribsRange(
         }
     }
 
-    return attributeMaskCanCombine;
+    return mergedAttributeMask;
 }
 
 // Handle copying client attribs and/or expanding attrib buffer in case where attribute
@@ -1351,7 +1354,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
     std::array<size_t, gl::MAX_VERTEX_ATTRIBS> mergedIndexes;
     std::array<AttributeRange, gl::MAX_VERTEX_ATTRIBS> mergeRanges;
     std::array<vk::BufferHelper *, gl::MAX_VERTEX_ATTRIBS> attribBufferHelper = {};
-    auto mergeAttribMask =
+    gl::AttributesMask mergedAttribMask =
         mergeClientAttribsRange(renderer, activeStreamedAttribs, startVertex,
                                 startVertex + vertexCount, mergeRanges, mergedIndexes);
 
@@ -1371,7 +1374,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         const uint8_t *src                 = static_cast<const uint8_t *>(attrib.pointer);
         uint32_t divisor                   = binding.getDivisor();
 
-        bool combined            = mergeAttribMask.test(attribIndex);
+        bool combined            = mergedAttribMask.test(attribIndex);
         GLuint stride            = combined ? binding.getStride() : pixelBytes;
         VkDeviceSize startOffset = 0;
         if (divisor > 0)
@@ -1499,6 +1502,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         setVertexInputBindingDescDivisor(renderer, attribIndex, divisor);
         ASSERT(BindingIsAligned(dstFormat, mCurrentArrayBufferOffsets[attribIndex],
                                 mVertexInputBindingDescs[attribIndex].stride));
+        mVertexInputBindingDescs[attribIndex].stride = stride;
     }
 
     return angle::Result::Continue;

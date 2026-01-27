@@ -38,11 +38,6 @@ struct AttributeRange
     {}
 };
 
-ANGLE_INLINE bool operator<(const AttributeRange &a, const AttributeRange &b)
-{
-    return a.startAddr == b.startAddr ? a.endAddr < b.endAddr : a.startAddr < b.startAddr;
-}
-
 class VertexArrayVk : public VertexArrayImpl
 {
   public:
