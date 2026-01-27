@@ -1969,9 +1969,14 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(
             {
                 compatiblePresentModesOut->resize(compatibleModes.presentModeCount);
 
-                // Drop anything ANGLE can't handle.
-                std::erase_if(*compatiblePresentModesOut,
-                              [](VkPresentModeKHR mode) { return !IsKnownAnglePresentMode(mode); });
+                // Drop anything ANGLE can't handle or the surface doesn't support.
+                std::erase_if(*compatiblePresentModesOut, [this](VkPresentModeKHR mode) {
+                    if (!IsKnownAnglePresentMode(mode))
+                    {
+                        return true;
+                    }
+                    return !supportsPresentMode(vk::ConvertVkPresentModeToPresentMode(mode));
+                });
 
                 // Ensure at least one mode remains.
                 ASSERT(!compatiblePresentModesOut->empty());
