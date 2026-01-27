@@ -39,6 +39,30 @@
       },
       "revId": "06d536f7639a23489e32739e0dce69389248707c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a97520e_239c0ff1",
+        "filename": "src/libANGLE/renderer/vulkan/android/DisplayVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-27T22:26:47Z",
+      "side": 1,
+      "message": "`INFO doesn\u0027t show up in Release builds.",
+      "parentUuid": "b2da1c40_81cbf2a8",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 89
+      },
+      "revId": "06d536f7639a23489e32739e0dce69389248707c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

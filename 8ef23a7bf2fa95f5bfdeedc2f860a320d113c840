@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be039b6_ee7a3b8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-01-27T22:26:47Z",
+      "side": 1,
+      "message": "The current plan is to log this configuration problem and surface it in an OEM focused ANGLE document that hibrian@ owns.\n\nWe should discuss how we want to enforce this with tests.  It would likely make sense in GTS.  We can add tests to that suite quarterly.",
+      "parentUuid": "f275cd3a_0d9d0a59",
+      "range": {
+        "startLine": 12,
+        "startChar": 59,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "8ef23a7bf2fa95f5bfdeedc2f860a320d113c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2493551d_2823eda2",
