@@ -16,6 +16,24 @@
       "message": "I had a moment of extreme panic thinking about how complicated supporting this correctly was going to be :-S",
       "revId": "37adf9db0e101f8430619afc1e47bd06fff672b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccc1828_61f996f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-27T05:07:06Z",
+      "side": 1,
+      "message": "It\u0027s a good day when the actual solution is so much simpler than the one initially popped up in mind: D",
+      "parentUuid": "f7d20fe6_a96f0695",
+      "revId": "37adf9db0e101f8430619afc1e47bd06fff672b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
