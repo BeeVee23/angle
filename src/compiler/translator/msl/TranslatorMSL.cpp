@@ -4,6 +4,10 @@
 // found in the LICENSE file.
 //
 
+#ifdef UNSAFE_BUFFERS_BUILD
+#    pragma allow_unsafe_buffers
+#endif
+
 #include "compiler/translator/msl/TranslatorMSL.h"
 
 #include "angle_gl.h"
@@ -1429,6 +1433,10 @@ bool TranslatorMSL::translate(TIntermBlock *root,
     {
         return false;
     }
+
+    fprintf(stderr, "===================\n");
+    fprintf(stderr, "Generated MSL:\n%s\n", sink.c_str());
+    fprintf(stderr, "===================\n");
 
     return true;
 }

@@ -251,15 +251,27 @@ unsafe fn generate_ast(
 ) -> ffi::Output {
     unsafe { ffi::set_global_pool_allocator(allocator) };
 
+    //println!("DUMP ON COMPILE");
+    //println!("---------------");
+    //debug::dump(&ir);
+
     // Apply transforms shared by multiple generators:
     common_pre_variable_collection_transforms(&mut ir, options);
     // TODO(http://anglebug.com/349994211): Run variable collection (reflection info) in between
     // these two transforms.
     common_post_variable_collection_transforms(&mut ir, options);
 
+    //println!("DUMP AFTER transforms");
+    //println!("-----------------");
+    //debug::dump(&ir);
+
     // Passes required before AST can be generated:
     transform::dealias::run(&mut ir);
     transform::astify::run(&mut ir);
+
+    println!("DUMP AFTER ASTIFY");
+    println!("-----------------");
+    debug::dump(&ir);
 
     let mut ast_gen = output::legacy::Generator::new(compiler, options);
     let mut generator = ast::Generator::new(*ir);
