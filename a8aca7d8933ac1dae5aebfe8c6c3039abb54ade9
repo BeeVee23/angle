@@ -152,6 +152,24 @@
       "parentUuid": "b34df87f_f86101e9",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c84981b2_2dcf8800",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T04:08:39Z",
+      "side": 1,
+      "message": "The difference between GL and Vulkan is strange. I\u0027m not surprised calculation of normalize in fp16 is overflowing (after all, there\u0027s a 10000^2 term in there), so I don\u0027t think the driver is _wrong_ either way. There could be value in the vendor figuring out why there\u0027s a difference between GL and Vulkan though.\n\nAlso funny is how neither `(1, 1, 1)` nor `(0, 0, 0)` are actually normalized vectors!",
+      "parentUuid": "83595128_fd890e94",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
