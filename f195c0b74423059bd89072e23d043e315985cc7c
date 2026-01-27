@@ -33,6 +33,23 @@
       "message": "Either Shabi or Geoff please approve the changes in the test file.",
       "revId": "f195c0b74423059bd89072e23d043e315985cc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5befca3a_09521371",
+        "filename": "src/tests/gl_tests/OcclusionQueriesTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T18:36:46Z",
+      "side": 1,
+      "message": "If accumulating render passes is the goal, calling `glTexImage2D` alone is not going to do it for most backends. How about creating 16 textures and 16 FBOs, then bind the FBO and issue a draw call? It involves a draw call so it definitely creates a render pass, and it\u0027s a different FBO every time so there\u0027s little chance of the render passes merging.",
+      "revId": "f195c0b74423059bd89072e23d043e315985cc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
