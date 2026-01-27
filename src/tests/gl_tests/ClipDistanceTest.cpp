@@ -2622,8 +2622,9 @@ void main()
     }
 }
 
-// Verify that EXT_clip_cull_distance works with EXT_geometry_shader
-TEST_P(ClipCullDistanceTest, ClipDistanceInteractWithGeometryShader)
+// Write to 4 clip distances, using a simple geometry shader to verify interaction with
+// GL_EXT_geometry_shader
+TEST_P(ClipCullDistanceTest, FourClipDistancesWithGeometryShader)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
                        !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
@@ -2634,16 +2635,15 @@ TEST_P(ClipCullDistanceTest, ClipDistanceInteractWithGeometryShader)
 #extension GL_EXT_geometry_shader : require
 
 in vec2 a_position;
-uniform vec4 u_plane[4];
 
 void main()
 {
     gl_Position = vec4(a_position, 0.0, 1.0);
 
-    gl_ClipDistance[0] = dot(gl_Position, u_plane[0]);
-    gl_ClipDistance[1] = dot(gl_Position, u_plane[1]);
-    gl_ClipDistance[2] = dot(gl_Position, u_plane[2]);
-    gl_ClipDistance[3] = dot(gl_Position, u_plane[3]);
+    gl_ClipDistance[0] = 1.0;
+    gl_ClipDistance[1] = 1.0;
+    gl_ClipDistance[2] = 1.0;
+    gl_ClipDistance[3] = 1.0;
 })";
 
     std::string kGS = R"(#version 310 es
@@ -2656,26 +2656,23 @@ layout (triangle_strip, max_vertices = 3) out;
 
 in gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_ClipDistance[];
+    highp float gl_ClipDistance[4];
 } gl_in[];
 
 out gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_ClipDistance[];
+    highp float gl_ClipDistance[4];
 };
 
 uniform vec4 u_plane[4];
 
 void GetNewPosition(int i)
 {
-    gl_Position = 2.0f * gl_in[i].gl_Position;
+    gl_Position = vec4(2.0 * gl_in[i].gl_Position.xyz, 1.0);
 
     for (int index = 0 ; index < 4 ; index++)
     {
-        if (gl_in[i].gl_ClipDistance[index] < 0.0f)
-        {
-            gl_ClipDistance[index] = dot(gl_Position, u_plane[index]);
-        }
+        gl_ClipDistance[index] = dot(gl_Position, u_plane[index]);
     }
     EmitVertex();
 }
@@ -2774,8 +2771,9 @@ void main()
     }
 }
 
-// Verify that EXT_clip_cull_distance works with EXT_geometry_shader
-TEST_P(ClipCullDistanceTest, CullDistanceInteractWithGeometryShader)
+// Write to 4 cull distances, using a simple geometry shader to verify interaction with
+// GL_EXT_geometry_shader
+TEST_P(ClipCullDistanceTest, FourCullDistancesWithGeometryShader)
 {
     ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(kExtensionName) ||
                        !EnsureGLExtensionEnabled("GL_EXT_geometry_shader"));
@@ -2786,16 +2784,15 @@ TEST_P(ClipCullDistanceTest, CullDistanceInteractWithGeometryShader)
 #extension GL_EXT_geometry_shader : require
 
 in vec2 a_position;
-uniform vec4 u_plane[4];
 
 void main()
 {
     gl_Position = vec4(a_position, 0.0, 1.0);
 
-    gl_CullDistance[0] = dot(gl_Position, u_plane[0]);
-    gl_CullDistance[1] = dot(gl_Position, u_plane[1]);
-    gl_CullDistance[2] = dot(gl_Position, u_plane[2]);
-    gl_CullDistance[3] = dot(gl_Position, u_plane[3]);
+    gl_CullDistance[0] = 1.0;
+    gl_CullDistance[1] = 1.0;
+    gl_CullDistance[2] = 1.0;
+    gl_CullDistance[3] = 1.0;
 })";
 
     std::string kGS = R"(#version 310 es
@@ -2808,26 +2805,23 @@ layout (triangle_strip, max_vertices = 3) out;
 
 in gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_CullDistance[];
+    highp float gl_CullDistance[4];
 } gl_in[];
 
 out gl_PerVertex {
     highp vec4 gl_Position;
-    highp float gl_CullDistance[];
+    highp float gl_CullDistance[4];
 };
 
 uniform vec4 u_plane[4];
 
 void GetNewPosition(int i)
 {
-    gl_Position = 2.0f * gl_in[i].gl_Position;
+    gl_Position = vec4(2.0 * gl_in[i].gl_Position.xyz, 1.0);
 
     for (int index = 0 ; index < 4 ; index++)
     {
-        if (gl_in[i].gl_CullDistance[index] < 0.0f)
-        {
-            gl_CullDistance[index] = dot(gl_Position, u_plane[index]);
-        }
+        gl_CullDistance[index] = dot(gl_Position, u_plane[index]);
     }
     EmitVertex();
 }
@@ -2842,7 +2836,7 @@ void main()
 })";
 
     GLProgram programRed;
-    programRed.makeRaster(kVS.c_str(), kGS.c_str(), essl3_shaders::fs::Red());
+    programRed.makeRaster(kVS.c_str(), kGS.c_str(), essl31_shaders::fs::Red());
     if (!mCullDistanceSupportRequired)
     {
         GLint maxCullDistances;
@@ -2894,7 +2888,7 @@ void main()
     glDrawArrays(GL_TRIANGLES, 0, kNumVertices);
     EXPECT_GL_NO_ERROR();
 
-    // Only pixels in the triangle must be red
+    // Only the bottom triangle must be culled
     std::vector<GLColor> actualColors(getWindowWidth() * getWindowHeight());
     glReadPixels(0, 0, getWindowWidth(), getWindowHeight(), GL_RGBA, GL_UNSIGNED_BYTE,
                  actualColors.data());

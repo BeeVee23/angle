@@ -85,7 +85,28 @@ class GLClipCullDistanceReferenceTraverser : public TIntermTraverser
         }
 
         TIntermSymbol *variable = sequence.front()->getAsSymbolNode();
-        if (variable == nullptr || variable->getType().getQualifier() != mTargetQualifier)
+        if (variable == nullptr)
+        {
+            return true;
+        }
+
+        if (variable->isInterfaceBlock() && variable->getType().getQualifier() == EvqPerVertexOut)
+        {
+            bool found = false;
+            for (const TField *field : variable->getType().getInterfaceBlock()->fields())
+            {
+                if (field->type()->getQualifier() == mTargetQualifier)
+                {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+            {
+                return true;
+            }
+        }
+        else if (variable->getType().getQualifier() != mTargetQualifier)
         {
             return true;
         }
@@ -152,8 +173,9 @@ class GLClipCullDistanceReferenceTraverser : public TIntermTraverser
             mConstClipCullDistanceIndices->set(idx);
 
             *mMaxConstClipCullDistanceIndex = std::max(*mMaxConstClipCullDistanceIndex, idx);
-            *mVariable                      = &clipCullDistance->variable();
         }
+
+        *mVariable = &clipCullDistance->variable();
 
         return true;
     }
@@ -250,6 +272,31 @@ TIntermNode *assignFuncWithEnableFlags(const unsigned int index,
     return new TIntermIfElse(nonZero, trueBlock, falseBlock);
 }
 
+// This is only used for gl_ClipDistance
+TIntermNode *assignFuncZeroDisabledBits(const unsigned int index,
+                                        TIntermSymbol *leftSymbol,
+                                        TIntermSymbol *rightSymbol,
+                                        const TIntermTyped *enableFlags)
+{
+    //  if ((ANGLEUniforms.clipDistancesEnabled & (0x1 << index)) == 0)
+    //  {
+    //      gl_ClipDistance[index] = 0;
+    //  }
+    TIntermConstantUnion *bitMask = CreateUIntNode(0x1 << index);
+    TIntermBinary *bitwiseAnd = new TIntermBinary(EOpBitwiseAnd, enableFlags->deepCopy(), bitMask);
+    TIntermBinary *zero       = new TIntermBinary(EOpEqual, bitwiseAnd, CreateUIntNode(0));
+
+    TIntermBinary *left =
+        new TIntermBinary(EOpIndexDirect, leftSymbol->deepCopy(), CreateIndexNode(index));
+
+    TIntermBinary *zeroAssignment =
+        new TIntermBinary(EOpAssign, left->deepCopy(), CreateFloatNode(0, EbpMedium));
+    TIntermBlock *trueBlock = new TIntermBlock();
+    trueBlock->appendStatement(zeroAssignment);
+
+    return new TIntermIfElse(zero, trueBlock, nullptr);
+}
+
 class ReplaceClipCullDistanceAssignments : angle::NonCopyable
 {
   public:
@@ -258,13 +305,15 @@ class ReplaceClipCullDistanceAssignments : angle::NonCopyable
                                        TSymbolTable *symbolTable,
                                        const TVariable *glClipCullDistanceVar,
                                        const TIntermSymbol *redeclaredGlClipDistance,
-                                       const ImmutableString &angleVarName)
+                                       const ImmutableString &angleVarName,
+                                       TQualifier targetQualifier)
         : mCompiler(compiler),
           mRoot(root),
           mSymbolTable(symbolTable),
           mGlVar(glClipCullDistanceVar),
           mRedeclaredGLVar(redeclaredGlClipDistance),
-          mANGLEVarName(angleVarName)
+          mANGLEVarName(angleVarName),
+          mTargetQualifier(targetQualifier)
     {
         mEnabledDistances = 0;
     }
@@ -283,7 +332,8 @@ class ReplaceClipCullDistanceAssignments : angle::NonCopyable
     bool assignValueToOriginalVariableImpl(const bool isRedeclared,
                                            const TIntermTyped *enableFlags,
                                            const ClipCullDistanceIdxSet *constIndices,
-                                           AssignFunc assignFunc);
+                                           AssignFunc assignFunc,
+                                           const GLenum shaderType);
 
     // Common variables for replacing gl_Clip/CullDistances with ANGLEClip/CullDistances
     TCompiler *mCompiler;
@@ -293,6 +343,7 @@ class ReplaceClipCullDistanceAssignments : angle::NonCopyable
     const TVariable *mGlVar;
     const TIntermSymbol *mRedeclaredGLVar;
     const ImmutableString mANGLEVarName;
+    TQualifier mTargetQualifier;
 
     unsigned int mEnabledDistances;
     const TVariable *mANGLEVar = nullptr;
@@ -305,7 +356,20 @@ unsigned int ReplaceClipCullDistanceAssignments::getEnabledClipCullDistance(
     if (mRedeclaredGLVar)
     {
         // If array is redeclared by user, use that redeclared size.
-        mEnabledDistances = mRedeclaredGLVar->getType().getOutermostArraySize();
+        if (mRedeclaredGLVar->getType().isInterfaceBlock())
+        {
+            for (const TField *field : mRedeclaredGLVar->getType().getInterfaceBlock()->fields())
+            {
+                if (field->type()->getQualifier() == mTargetQualifier)
+                {
+                    mEnabledDistances = field->type()->getOutermostArraySize();
+                }
+            }
+        }
+        else
+        {
+            mEnabledDistances = mRedeclaredGLVar->getType().getOutermostArraySize();
+        }
     }
     else if (!useNonConstIndex)
     {
@@ -362,7 +426,8 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
     const bool isRedeclared,
     const TIntermTyped *enableFlags,
     const ClipCullDistanceIdxSet *constIndices,
-    AssignFunc assignFunc)
+    AssignFunc assignFunc,
+    const GLenum shaderType)
 {
     ASSERT(mEnabledDistances > 0);
 
@@ -374,7 +439,7 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
     // integral constant index. And this size is the count of the enabled value. So, if the index
     // which is greater than the array size, is used to access the variable, this access will be
     // ignored.
-    if (isRedeclared || !constIndices)
+    if ((isRedeclared && shaderType != GL_GEOMETRY_SHADER) || !constIndices)
     {
         for (unsigned int i = 0; i < mEnabledDistances; ++i)
         {
@@ -387,9 +452,10 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
         // Assign ANGLEClip/CullDistance[i]'s value to gl_Clip/CullDistance[i] if i is in the
         // constant indices list. Those elements whose index is not in the constant index list will
         // be zeroise for initialization.
+        ASSERT(shaderType != GL_GEOMETRY_SHADER || clipCullDistanceSymbol == nullptr);
         for (unsigned int i = 0; i < mEnabledDistances; ++i)
         {
-            if (constIndices->test(i))
+            if (constIndices->test(i) || shaderType == GL_GEOMETRY_SHADER)
             {
                 assignBlock->appendStatement(
                     assignFunc(i, glClipCullDistanceSymbol, clipCullDistanceSymbol, enableFlags));
@@ -406,7 +472,14 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
         }
     }
 
-    return RunAtTheEndOfShader(mCompiler, mRoot, assignBlock, mSymbolTable);
+    if (shaderType == GL_GEOMETRY_SHADER)
+    {
+        return RunBeforeEmitVertex(mCompiler, mRoot, assignBlock, mSymbolTable);
+    }
+    else
+    {
+        return RunAtTheEndOfShader(mCompiler, mRoot, assignBlock, mSymbolTable);
+    }
 }
 
 [[nodiscard]] bool ReplaceClipCullDistanceAssignments::assignOriginalValueToANGLEVariable(
@@ -457,7 +530,17 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
             // are undefined.
             if (!assignValueToOriginalVariableImpl(
                     isRedeclared, enableFlags, constIndices,
-                    enableFlags ? assignFuncWithEnableFlags : simpleAssignFunc))
+                    enableFlags ? assignFuncWithEnableFlags : simpleAssignFunc, shaderType))
+            {
+                return false;
+            }
+            break;
+        }
+        case GL_GEOMETRY_SHADER:
+        {
+            if (!assignValueToOriginalVariableImpl(
+                    isRedeclared, enableFlags, constIndices,
+                    enableFlags ? assignFuncZeroDisabledBits : simpleAssignFunc, shaderType))
             {
                 return false;
             }
@@ -488,6 +571,13 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
     const char *replacementName,
     TQualifier builtInQualifier)
 {
+    // Replacement logic will not yet handled for Tessellation shaders
+    if (shaderType != GL_VERTEX_SHADER && shaderType != GL_FRAGMENT_SHADER &&
+        shaderType != GL_GEOMETRY_SHADER)
+    {
+        return true;
+    }
+
     // Collect all constant index references of gl_ClipDistance
     ImmutableString name(builtInName);
     ClipCullDistanceIdxSet constIndices;
@@ -507,8 +597,10 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
 
     // Retrieve gl_ClipDistance variable reference
     // Search user redeclared gl_ClipDistance first
+    // Redeclaration in non-VS is done via gl_PerVertex structure,
+    // use the builtInVariable for this case.
     const TVariable *builtInVar = nullptr;
-    if (redeclaredBuiltIn)
+    if (redeclaredBuiltIn && shaderType == GL_VERTEX_SHADER)
     {
         builtInVar = &redeclaredBuiltIn->variable();
     }
@@ -523,9 +615,9 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
         return false;
     }
 
-    ReplaceClipCullDistanceAssignments replacementUtils(compiler, root, symbolTable, builtInVar,
-                                                        redeclaredBuiltIn,
-                                                        ImmutableString(replacementName));
+    ReplaceClipCullDistanceAssignments replacementUtils(
+        compiler, root, symbolTable, builtInVar, redeclaredBuiltIn,
+        ImmutableString(replacementName), builtInQualifier);
 
     unsigned int enabledClipDistances =
         replacementUtils.getEnabledClipCullDistance(useNonConstIndex, maxConstIndex);
@@ -538,7 +630,7 @@ bool ReplaceClipCullDistanceAssignments::assignValueToOriginalVariableImpl(
         return false;
     }
 
-    if (replacementName)
+    if (replacementName && shaderType != GL_GEOMETRY_SHADER)
     {
 
         // Declare a global variable substituting gl_ClipDistance

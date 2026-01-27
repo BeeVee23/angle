@@ -6293,7 +6293,7 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
 
     const bool isGLPerVertex = blockName == "gl_PerVertex";
     // gl_PerVertex is allowed to be redefined and therefore not reserved
-    if (!isGLPerVertex)
+    if (!isGLPerVertex || mShaderType == GL_COMPUTE_SHADER)
     {
         checkIsNotReserved(nameLine, blockName);
     }
@@ -6609,7 +6609,8 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
         fieldType->setLayoutQualifier(fieldLayoutQualifier);
 
         if (mShaderVersion < 310 || memberIndex != fieldList->size() - 1u ||
-            typeQualifier.qualifier != EvqBuffer)
+            (typeQualifier.qualifier != EvqBuffer && field->name() != "gl_ClipDistance" &&
+             field->name() != "gl_CullDistance"))
         {
             // ESSL 3.10 spec section 4.1.9 allows for runtime-sized arrays.
             checkIsNotUnsizedArray(field->line(),
@@ -6648,11 +6649,26 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
             }
             if (field->name() == "gl_ClipDistance")
             {
+
+                ASSERT(typeQualifier.qualifier == EvqPerVertexIn ||
+                       typeQualifier.qualifier == EvqPerVertexOut ||
+                       typeQualifier.qualifier == EvqVertexOut ||
+                       typeQualifier.qualifier == EvqGeometryIn ||
+                       typeQualifier.qualifier == EvqGeometryOut);
                 fieldType->setQualifier(EvqClipDistance);
+                MarkClipCullRedeclaredSize(field->line(), field->type()->getOutermostArraySize(),
+                                           &mClipDistanceInfo);
             }
             if (field->name() == "gl_CullDistance")
             {
+                ASSERT(typeQualifier.qualifier == EvqPerVertexIn ||
+                       typeQualifier.qualifier == EvqPerVertexOut ||
+                       typeQualifier.qualifier == EvqVertexOut ||
+                       typeQualifier.qualifier == EvqGeometryIn ||
+                       typeQualifier.qualifier == EvqGeometryOut);
                 fieldType->setQualifier(EvqCullDistance);
+                MarkClipCullRedeclaredSize(field->line(), field->type()->getOutermostArraySize(),
+                                           &mCullDistanceInfo);
             }
         }
     }
@@ -6764,8 +6780,6 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
             // set parent pointer of the field variable
             fieldType->setInterfaceBlockField(interfaceBlock, memberIndex);
 
-            fieldType->setQualifier(typeQualifier.qualifier);
-
             SymbolType symbolType = SymbolType::UserDefined;
             if (field->name() == "gl_Position" || field->name() == "gl_PointSize" ||
                 field->name() == "gl_ClipDistance" || field->name() == "gl_CullDistance")
@@ -6779,6 +6793,10 @@ TIntermDeclaration *TParseContext::addInterfaceBlock(
                           field->name());
                 }
                 symbolType = SymbolType::BuiltIn;
+            }
+            else
+            {
+                fieldType->setQualifier(typeQualifier.qualifier);
             }
             TVariable *fieldVariable =
                 new TVariable(&symbolTable, field->name(), fieldType, symbolType);
