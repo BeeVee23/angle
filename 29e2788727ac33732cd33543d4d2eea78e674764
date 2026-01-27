@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4a9aeb_67d6ea15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-27T02:12:59Z",
+      "side": 1,
+      "message": "`FramebufferTest_ES31.ResolveThenUseAsStorageImageThenResolveAgain`",
+      "parentUuid": "39a3e5cc_50d92923",
+      "revId": "29e2788727ac33732cd33543d4d2eea78e674764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e8c8122_e203825b",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-27T01:43:04Z",
       "side": 1,
       "message": "Shouldn\u0027t this be similarly changed?",
+      "revId": "29e2788727ac33732cd33543d4d2eea78e674764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f316dc6_69750d6a",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8824,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-27T02:12:59Z",
+      "side": 1,
+      "message": "not quite sure since this is handling the corner case of read layout transition so will need confirmation from you or @cclao@google.com",
+      "parentUuid": "0e8c8122_e203825b",
       "revId": "29e2788727ac33732cd33543d4d2eea78e674764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
