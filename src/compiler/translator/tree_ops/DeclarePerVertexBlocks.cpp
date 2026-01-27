@@ -141,8 +141,59 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
           mPerVertexInVarRedeclared(false),
           mPerVertexOutVarRedeclared(false),
           mPerVertexOutInvariantFlags(invariantFlags),
-          mPerVertexOutPreciseFlags(preciseFlags)
+          mPerVertexOutPreciseFlags(preciseFlags),
+          mOriginalHasPointSize(false),
+          mUserPerVertexInDropped(false)
     {}
+
+    bool visitBinary(Visit visit, TIntermBinary *node) override
+    {
+        if (visit == PreVisit && node->getOp() == EOpIndexDirectInterfaceBlock)
+        {
+            // Check if this is accessing gl_in or gl_out
+            TIntermBinary *leftBinary = node->getLeft()->getAsBinaryNode();
+            if (leftBinary &&
+                (leftBinary->getOp() == EOpIndexIndirect || leftBinary->getOp() == EOpIndexDirect))
+            {
+                TIntermSymbol *symbol = leftBinary->getLeft()->getAsSymbolNode();
+                if (symbol)
+                {
+                    const ImmutableString &name = symbol->getName();
+                    // Check if this is gl_in or gl_out that has been redeclared
+                    if ((name == "gl_in" && mPerVertexInVarRedeclared) ||
+                        (name == "gl_out" && mPerVertexOutVarRedeclared))
+                    {
+                        // Get the field index from the right child
+                        TIntermConstantUnion *fieldIndexNode =
+                            node->getRight()->getAsConstantUnion();
+                        if (fieldIndexNode)
+                        {
+                            int originalFieldIndex = fieldIndexNode->getIConst(0);
+                            int newFieldIndex      = remapFieldIndex(originalFieldIndex);
+                            // If gl_ClipDistance is not used, make sure to account for that
+                            newFieldIndex = (newFieldIndex == 3 && mClipDistanceArraySize == 0)
+                                                ? newFieldIndex - 1
+                                                : newFieldIndex;
+                            if (newFieldIndex != originalFieldIndex)
+                            {
+                                // Create a new constant with the remapped field index
+                                TConstantUnion *newConstArray = new TConstantUnion[1];
+                                newConstArray[0].setIConst(newFieldIndex);
+                                TIntermConstantUnion *newFieldIndexNode = new TIntermConstantUnion(
+                                    newConstArray, TType(EbtInt, EbpHigh, EvqConst));
+
+                                // Replace the right child with the new field index
+                                queueReplacementWithParent(node, node->getRight(),
+                                                           newFieldIndexNode,
+                                                           OriginalNode::IS_DROPPED);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
 
     void visitSymbol(TIntermSymbol *symbol) override
     {
@@ -307,7 +358,44 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
         // If gl_in is redeclared by the shader, make sure it's not overridden.
         if (symbol->getType().getQualifier() == EvqPerVertexIn)
         {
-            mPerVertexInVar = &symbol->variable();
+            // Check if the original gl_in declaration had gl_PointSize
+            const TInterfaceBlock *block = symbol->getType().getInterfaceBlock();
+            if (block)
+            {
+                for (const TField *field : block->fields())
+                {
+                    if (field->name() == "gl_PointSize")
+                    {
+                        mOriginalHasPointSize = true;
+                        break;
+                    }
+                }
+            }
+            // Drop the user declared input gl_PerVertex as ANGLE will redeclare it
+            mMultiReplacements.emplace_back(getParentNode()->getAsBlock(), node,
+                                            std::move(emptyReplacement));
+            mUserPerVertexInDropped = true;
+            return false;
+        }
+
+        if (symbol->getType().getQualifier() == EvqPerVertexOut)
+        {
+            // Check if the original gl_out declaration had gl_PointSize
+            const TInterfaceBlock *block = symbol->getType().getInterfaceBlock();
+            if (block)
+            {
+                for (const TField *field : block->fields())
+                {
+                    if (field->name() == "gl_PointSize")
+                    {
+                        mOriginalHasPointSize = true;
+                        break;
+                    }
+                }
+            }
+            // Drop the user declared output gl_PerVertex as ANGLE will redeclare it
+            mMultiReplacements.emplace_back(getParentNode()->getAsBlock(), node,
+                                            std::move(emptyReplacement));
             return false;
         }
 
@@ -348,10 +436,15 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
 
         positionType->setQualifier(EvqPosition);
         pointSizeType->setQualifier(EvqPointSize);
+
         if (clipDistanceType)
+        {
             clipDistanceType->setQualifier(EvqClipDistance);
+        }
         if (cullDistanceType)
+        {
             cullDistanceType->setQualifier(EvqCullDistance);
+        }
 
         TPrecision pointSizePrecision = EbpHigh;
         if (mShaderType == GL_VERTEX_SHADER)
@@ -395,11 +488,15 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
         fields->push_back(new TField(pointSizeType, ImmutableString("gl_PointSize"), TSourceLoc(),
                                      SymbolType::AngleInternal));
         if (clipDistanceType)
+        {
             fields->push_back(new TField(clipDistanceType, ImmutableString("gl_ClipDistance"),
                                          TSourceLoc(), SymbolType::AngleInternal));
+        }
         if (cullDistanceType)
+        {
             fields->push_back(new TField(cullDistanceType, ImmutableString("gl_CullDistance"),
                                          TSourceLoc(), SymbolType::AngleInternal));
+        }
 
         TInterfaceBlock *interfaceBlock =
             new TInterfaceBlock(mSymbolTable, ImmutableString("gl_PerVertex"), fields,
@@ -475,6 +572,48 @@ class DeclarePerVertexBlocksTraverser : public TIntermTraverser
     // Whether each field is invariant or precise.
     PerVertexMemberFlags mPerVertexOutInvariantFlags;
     PerVertexMemberFlags mPerVertexOutPreciseFlags;
+
+    // Whether the original gl_in/gl_out declaration had gl_PointSize.
+    bool mOriginalHasPointSize;
+
+    bool mUserPerVertexInDropped;
+
+    // Remap field indices from user's gl_PerVertex to ANGLE's gl_PerVertex structure.
+    // The ANGLE's structure always includes gl_PointSize, which shifts the indices of
+    // gl_ClipDistance and gl_CullDistance only if gl_PointSize was not in the original.
+    // Additionally, remap the indices in the case where gl_ClipDistance is not used
+    // but gl_CullDistance is used.
+    int remapFieldIndex(int originalIndex) const
+    {
+        // If the original structure already had gl_PointSize, no remapping is needed
+        if (mOriginalHasPointSize || !mUserPerVertexInDropped)
+        {
+            return originalIndex;
+        }
+
+        // Original structure (without gl_PointSize):
+        //   0: gl_Position
+        //   1: gl_ClipDistance (if present)
+        //   2: gl_CullDistance (if present)
+        //
+        // New structure (always includes gl_PointSize):
+        //   0: gl_Position
+        //   1: gl_PointSize
+        //   2: gl_ClipDistance (if present)
+        //   3: gl_CullDistance (if present, shift to index 2 if gl_ClipDistance is not present)
+
+        switch (originalIndex)
+        {
+            case 0:  // gl_Position - stays at index 0
+                return 0;
+            case 1:  // gl_ClipDistance - shifts from index 1 to index 2
+                return 2;
+            case 2:  // gl_CullDistance - shifts from index 2 to index 3
+                return 3;
+            default:
+                return originalIndex;
+        }
+    }
 };
 
 void AddPerVertexDecl(TIntermBlock *root, const TVariable *variable)

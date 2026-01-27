@@ -25,7 +25,7 @@ using TableBase = TSymbolTableBase;
 
 struct SymbolIdChecker
 {
-    static_assert(TSymbolTable::kFirstUserDefinedSymbolId > 2015);
+    static_assert(TSymbolTable::kFirstUserDefinedSymbolId > 2019);
 };
 
 namespace BuiltInName
@@ -19579,8 +19579,11 @@ constexpr SymbolRule kRules[] = {
         &BuiltInVariable::kgl_BaseVertex),
     Rule::Get<300, Shader::VERTEX, EXT_INDEX(ANGLE_base_vertex_base_instance_shader_builtin)>(
         &BuiltInVariable::kgl_BaseInstance),
+    Rule::Get<320, Shader::GEOMETRY_EXT, 0>(&TableBase::m_gl_ClipDistanceGSES3_2),
     Rule::Get<0, Shader::VERTEX, EXT_INDEX(APPLE_clip_distance)>(
         &TableBase::m_gl_ClipDistanceAPPLE),
+    Rule::Get<310, Shader::GEOMETRY_EXT, EXT_INDEX(EXT_clip_cull_distance)>(
+        &TableBase::m_gl_ClipDistanceGS),
     Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(EXT_clip_cull_distance)>(
         &TableBase::m_gl_ClipDistance),
     Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(ANGLE_clip_cull_distance)>(
@@ -19595,6 +19598,13 @@ constexpr SymbolRule kRules[] = {
     Rule::Get<310, Shader::COMPUTE, 0>(&BuiltInVariable::kgl_LocalInvocationID),
     Rule::Get<310, Shader::COMPUTE, 0>(&BuiltInVariable::kgl_GlobalInvocationID),
     Rule::Get<310, Shader::COMPUTE, 0>(&BuiltInVariable::kgl_LocalInvocationIndex),
+    Rule::Get<320, Shader::GEOMETRY_EXT, 0>(&TableBase::m_gl_CullDistanceGSES3_2),
+    Rule::Get<310, Shader::GEOMETRY_EXT, EXT_INDEX(EXT_clip_cull_distance)>(
+        &TableBase::m_gl_CullDistanceGS),
+    Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(EXT_clip_cull_distance)>(
+        &TableBase::m_gl_CullDistance),
+    Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(ANGLE_clip_cull_distance)>(
+        &TableBase::m_gl_CullDistance),
     Rule::Get<320, Shader::GEOMETRY_EXT, 0>(&BuiltInVariable::kgl_PrimitiveIDInES3_2),
     Rule::Get<310, Shader::GEOMETRY_EXT, EXT_INDEX(EXT_geometry_shader)>(
         &BuiltInVariable::kgl_PrimitiveIDIn),
@@ -19689,11 +19699,8 @@ constexpr SymbolRule kRules[] = {
     Rule::Get<310, Shader::TESS_CONTROL_EXT, EXT_INDEX(OES_tessellation_shader)>(
         &TableBase::m_gl_BoundingBoxOESTCS),
     Rule::Get<310, Shader::TESS_EVALUATION_EXT, 0>(&BuiltInVariable::kgl_TessCoord),
-    Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(OVR_multiview)>(&BuiltInVariable::kgl_ViewID_OVR),
-    Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(EXT_clip_cull_distance)>(
-        &TableBase::m_gl_CullDistance),
-    Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(ANGLE_clip_cull_distance)>(
-        &TableBase::m_gl_CullDistance)};
+    Rule::Get<300, Shader::NOT_COMPUTE, EXT_INDEX(OVR_multiview)>(
+        &BuiltInVariable::kgl_ViewID_OVR)};
 
 // Flat array of all mangled names.
 constexpr const char *kMangledNames[] = {"radians(00B",
@@ -21108,6 +21115,7 @@ constexpr const char *kMangledNames[] = {"radians(00B",
                                          "gl_LocalInvocationID",
                                          "gl_GlobalInvocationID",
                                          "gl_LocalInvocationIndex",
+                                         "gl_CullDistance",
                                          "gl_PrimitiveIDIn",
                                          "gl_InvocationID",
                                          "gl_PerVertex",
@@ -21120,8 +21128,7 @@ constexpr const char *kMangledNames[] = {"radians(00B",
                                          "gl_BoundingBoxEXT",
                                          "gl_BoundingBoxOES",
                                          "gl_TessCoord",
-                                         "gl_ViewID_OVR",
-                                         "gl_CullDistance"};
+                                         "gl_ViewID_OVR"};
 
 // Flat array of offsets from a symbol into the rules table.
 constexpr uint16_t kMangledOffsets[] = {
@@ -22530,27 +22537,27 @@ constexpr uint16_t kMangledOffsets[] = {
     1976,  // gl_BaseVertex
     1977,  // gl_BaseInstance
     1978,  // gl_ClipDistance
-    1981,  // gl_PrimitiveShadingRateEXT
-    1983,  // gl_NumWorkGroups
-    1984,  // gl_WorkGroupSize
-    1985,  // gl_WorkGroupID
-    1986,  // gl_LocalInvocationID
-    1987,  // gl_GlobalInvocationID
-    1988,  // gl_LocalInvocationIndex
-    1989,  // gl_PrimitiveIDIn
-    1992,  // gl_InvocationID
-    1998,  // gl_PerVertex
-    2007,  // gl_in
-    2016,  // gl_PatchVerticesIn
-    2022,  // gl_TessLevelOuter
-    2028,  // gl_TessLevelInner
-    2034,  // gl_out
-    2037,  // gl_BoundingBox
-    2040,  // gl_BoundingBoxEXT
-    2043,  // gl_BoundingBoxOES
-    2046,  // gl_TessCoord
-    2047,  // gl_ViewID_OVR
-    2048,  // gl_CullDistance
+    1983,  // gl_PrimitiveShadingRateEXT
+    1985,  // gl_NumWorkGroups
+    1986,  // gl_WorkGroupSize
+    1987,  // gl_WorkGroupID
+    1988,  // gl_LocalInvocationID
+    1989,  // gl_GlobalInvocationID
+    1990,  // gl_LocalInvocationIndex
+    1991,  // gl_CullDistance
+    1995,  // gl_PrimitiveIDIn
+    1998,  // gl_InvocationID
+    2004,  // gl_PerVertex
+    2013,  // gl_in
+    2022,  // gl_PatchVerticesIn
+    2028,  // gl_TessLevelOuter
+    2034,  // gl_TessLevelInner
+    2040,  // gl_out
+    2043,  // gl_BoundingBox
+    2046,  // gl_BoundingBoxEXT
+    2049,  // gl_BoundingBoxOES
+    2052,  // gl_TessCoord
+    2053,  // gl_ViewID_OVR
 };
 
 using Ext = TExtension;
@@ -22784,15 +22791,15 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
 {
     const TSourceLoc zeroSourceLoc             = {0, 0, 0, 0};
     TFieldList *fields_gl_DepthRangeParameters = new TFieldList();
-    fields_gl_DepthRangeParameters->push_back(
-        new TField(new TType(EbtFloat, EbpHigh, EvqGlobal, 1, 1), BuiltInName::near, zeroSourceLoc,
-                   SymbolType::BuiltIn));
-    fields_gl_DepthRangeParameters->push_back(
-        new TField(new TType(EbtFloat, EbpHigh, EvqGlobal, 1, 1), BuiltInName::far, zeroSourceLoc,
-                   SymbolType::BuiltIn));
-    fields_gl_DepthRangeParameters->push_back(
-        new TField(new TType(EbtFloat, EbpHigh, EvqGlobal, 1, 1), BuiltInName::diff, zeroSourceLoc,
-                   SymbolType::BuiltIn));
+    TType *near_gl_DepthRangeParameters        = new TType(EbtFloat, EbpHigh, EvqGlobal, 1, 1);
+    fields_gl_DepthRangeParameters->push_back(new TField(
+        near_gl_DepthRangeParameters, BuiltInName::near, zeroSourceLoc, SymbolType::BuiltIn));
+    TType *far_gl_DepthRangeParameters = new TType(EbtFloat, EbpHigh, EvqGlobal, 1, 1);
+    fields_gl_DepthRangeParameters->push_back(new TField(
+        far_gl_DepthRangeParameters, BuiltInName::far, zeroSourceLoc, SymbolType::BuiltIn));
+    TType *diff_gl_DepthRangeParameters = new TType(EbtFloat, EbpHigh, EvqGlobal, 1, 1);
+    fields_gl_DepthRangeParameters->push_back(new TField(
+        diff_gl_DepthRangeParameters, BuiltInName::diff, zeroSourceLoc, SymbolType::BuiltIn));
     TStructure *gl_DepthRangeParameters = new TStructure(
         BuiltInId::gl_DepthRangeParameters, BuiltInName::gl_DepthRangeParameters,
         std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, fields_gl_DepthRangeParameters);
@@ -23869,9 +23876,46 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
     m_gl_ClipDistanceAPPLE = new TVariable(
         BuiltInId::gl_ClipDistanceAPPLE, BuiltInName::gl_ClipDistance, SymbolType::BuiltIn,
         std::array<TExtension, 1u>{{TExtension::APPLE_clip_distance}}, type_gl_ClipDistanceAPPLE);
+    TType *type_gl_ClipDistanceGS = new TType(EbtFloat, EbpHigh, EvqClipDistance, 1);
+    type_gl_ClipDistanceGS->makeArray(resources.MaxClipDistances);
+    type_gl_ClipDistanceGS->realize();
+    m_gl_ClipDistanceGS = new TVariable(
+        BuiltInId::gl_ClipDistanceGS, BuiltInName::gl_ClipDistance, SymbolType::BuiltIn,
+        std::array<TExtension, 1u>{{TExtension::EXT_clip_cull_distance}}, type_gl_ClipDistanceGS);
+    TType *type_gl_ClipDistanceGSES3_2 = new TType(EbtFloat, EbpHigh, EvqClipDistance, 1);
+    type_gl_ClipDistanceGSES3_2->makeArray(resources.MaxClipDistances);
+    type_gl_ClipDistanceGSES3_2->realize();
+    m_gl_ClipDistanceGSES3_2 = new TVariable(
+        BuiltInId::gl_ClipDistanceGSES3_2, BuiltInName::gl_ClipDistance, SymbolType::BuiltIn,
+        std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, type_gl_ClipDistanceGSES3_2);
+    TType *type_gl_CullDistanceGS = new TType(EbtFloat, EbpHigh, EvqCullDistance, 1);
+    type_gl_CullDistanceGS->makeArray(resources.MaxCullDistances);
+    type_gl_CullDistanceGS->realize();
+    m_gl_CullDistanceGS = new TVariable(
+        BuiltInId::gl_CullDistanceGS, BuiltInName::gl_CullDistance, SymbolType::BuiltIn,
+        std::array<TExtension, 1u>{{TExtension::EXT_clip_cull_distance}}, type_gl_CullDistanceGS);
+    TType *type_gl_CullDistanceGSES3_2 = new TType(EbtFloat, EbpHigh, EvqCullDistance, 1);
+    type_gl_CullDistanceGSES3_2->makeArray(resources.MaxCullDistances);
+    type_gl_CullDistanceGSES3_2->realize();
+    m_gl_CullDistanceGSES3_2 = new TVariable(
+        BuiltInId::gl_CullDistanceGSES3_2, BuiltInName::gl_CullDistance, SymbolType::BuiltIn,
+        std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, type_gl_CullDistanceGSES3_2);
     TFieldList *fields_gl_PerVertex = new TFieldList();
-    fields_gl_PerVertex->push_back(new TField(new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1),
-                                              BuiltInName::gl_Position, zeroSourceLoc,
+    TType *gl_Position_gl_PerVertex = new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1);
+    fields_gl_PerVertex->push_back(new TField(gl_Position_gl_PerVertex, BuiltInName::gl_Position,
+                                              zeroSourceLoc, SymbolType::BuiltIn));
+    TType *gl_PointSize_gl_PerVertex = new TType(EbtFloat, EbpMedium, EvqPointSize, 1, 1);
+    fields_gl_PerVertex->push_back(new TField(gl_PointSize_gl_PerVertex, BuiltInName::gl_PointSize,
+                                              zeroSourceLoc, SymbolType::BuiltIn));
+    TType *gl_ClipDistance_gl_PerVertex = new TType(EbtFloat, EbpHigh, EvqClipDistance, 1, 1);
+    gl_ClipDistance_gl_PerVertex->makeArray(resources.MaxClipDistances);
+    fields_gl_PerVertex->push_back(new TField(gl_ClipDistance_gl_PerVertex,
+                                              BuiltInName::gl_ClipDistance, zeroSourceLoc,
+                                              SymbolType::BuiltIn));
+    TType *gl_CullDistance_gl_PerVertex = new TType(EbtFloat, EbpHigh, EvqCullDistance, 1, 1);
+    gl_CullDistance_gl_PerVertex->makeArray(resources.MaxCullDistances);
+    fields_gl_PerVertex->push_back(new TField(gl_CullDistance_gl_PerVertex,
+                                              BuiltInName::gl_CullDistance, zeroSourceLoc,
                                               SymbolType::BuiltIn));
     TInterfaceBlock *gl_PerVertex =
         new TInterfaceBlock(BuiltInId::gl_PerVertex, BuiltInName::gl_PerVertex,
@@ -23880,8 +23924,23 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
                             fields_gl_PerVertex);
     m_gl_PerVertex                       = gl_PerVertex;
     TFieldList *fields_gl_PerVertexES3_2 = new TFieldList();
-    fields_gl_PerVertexES3_2->push_back(new TField(new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1),
+    TType *gl_Position_gl_PerVertexES3_2 = new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1);
+    fields_gl_PerVertexES3_2->push_back(new TField(gl_Position_gl_PerVertexES3_2,
                                                    BuiltInName::gl_Position, zeroSourceLoc,
+                                                   SymbolType::BuiltIn));
+    TType *gl_PointSize_gl_PerVertexES3_2 = new TType(EbtFloat, EbpMedium, EvqPointSize, 1, 1);
+    fields_gl_PerVertexES3_2->push_back(new TField(gl_PointSize_gl_PerVertexES3_2,
+                                                   BuiltInName::gl_PointSize, zeroSourceLoc,
+                                                   SymbolType::BuiltIn));
+    TType *gl_ClipDistance_gl_PerVertexES3_2 = new TType(EbtFloat, EbpHigh, EvqClipDistance, 1, 1);
+    gl_ClipDistance_gl_PerVertexES3_2->makeArray(resources.MaxClipDistances);
+    fields_gl_PerVertexES3_2->push_back(new TField(gl_ClipDistance_gl_PerVertexES3_2,
+                                                   BuiltInName::gl_ClipDistance, zeroSourceLoc,
+                                                   SymbolType::BuiltIn));
+    TType *gl_CullDistance_gl_PerVertexES3_2 = new TType(EbtFloat, EbpHigh, EvqCullDistance, 1, 1);
+    gl_CullDistance_gl_PerVertexES3_2->makeArray(resources.MaxCullDistances);
+    fields_gl_PerVertexES3_2->push_back(new TField(gl_CullDistance_gl_PerVertexES3_2,
+                                                   BuiltInName::gl_CullDistance, zeroSourceLoc,
                                                    SymbolType::BuiltIn));
     TInterfaceBlock *gl_PerVertexES3_2 = new TInterfaceBlock(
         BuiltInId::gl_PerVertexES3_2, BuiltInName::gl_PerVertex,
@@ -23929,9 +23988,9 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
         BuiltInId::gl_TessLevelInnerTCSES3_2, BuiltInName::gl_TessLevelInner, SymbolType::BuiltIn,
         std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, type_gl_TessLevelInnerTCSES3_2);
     TFieldList *fields_gl_PerVertexTCS = new TFieldList();
-    fields_gl_PerVertexTCS->push_back(new TField(new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1),
-                                                 BuiltInName::gl_Position, zeroSourceLoc,
-                                                 SymbolType::BuiltIn));
+    TType *gl_Position_gl_PerVertexTCS = new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1);
+    fields_gl_PerVertexTCS->push_back(new TField(
+        gl_Position_gl_PerVertexTCS, BuiltInName::gl_Position, zeroSourceLoc, SymbolType::BuiltIn));
     TInterfaceBlock *gl_PerVertexTCS =
         new TInterfaceBlock(BuiltInId::gl_PerVertexTCS, BuiltInName::gl_PerVertex,
                             std::array<TExtension, 2u>{{TExtension::EXT_tessellation_shader,
@@ -23939,9 +23998,10 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
                             fields_gl_PerVertexTCS);
     m_gl_PerVertexTCS                       = gl_PerVertexTCS;
     TFieldList *fields_gl_PerVertexTCSES3_2 = new TFieldList();
-    fields_gl_PerVertexTCSES3_2->push_back(
-        new TField(new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1), BuiltInName::gl_Position,
-                   zeroSourceLoc, SymbolType::BuiltIn));
+    TType *gl_Position_gl_PerVertexTCSES3_2 = new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1);
+    fields_gl_PerVertexTCSES3_2->push_back(new TField(gl_Position_gl_PerVertexTCSES3_2,
+                                                      BuiltInName::gl_Position, zeroSourceLoc,
+                                                      SymbolType::BuiltIn));
     TInterfaceBlock *gl_PerVertexTCSES3_2 = new TInterfaceBlock(
         BuiltInId::gl_PerVertexTCSES3_2, BuiltInName::gl_PerVertex,
         std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, fields_gl_PerVertexTCSES3_2);
@@ -24044,9 +24104,9 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
         BuiltInId::gl_TessLevelInnerTESES3_2, BuiltInName::gl_TessLevelInner, SymbolType::BuiltIn,
         std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, type_gl_TessLevelInnerTESES3_2);
     TFieldList *fields_gl_PerVertexTES = new TFieldList();
-    fields_gl_PerVertexTES->push_back(new TField(new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1),
-                                                 BuiltInName::gl_Position, zeroSourceLoc,
-                                                 SymbolType::BuiltIn));
+    TType *gl_Position_gl_PerVertexTES = new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1);
+    fields_gl_PerVertexTES->push_back(new TField(
+        gl_Position_gl_PerVertexTES, BuiltInName::gl_Position, zeroSourceLoc, SymbolType::BuiltIn));
     TInterfaceBlock *gl_PerVertexTES =
         new TInterfaceBlock(BuiltInId::gl_PerVertexTES, BuiltInName::gl_PerVertex,
                             std::array<TExtension, 2u>{{TExtension::EXT_tessellation_shader,
@@ -24054,9 +24114,10 @@ void TSymbolTable::initializeBuiltInVariables(sh::GLenum shaderType,
                             fields_gl_PerVertexTES);
     m_gl_PerVertexTES                       = gl_PerVertexTES;
     TFieldList *fields_gl_PerVertexTESES3_2 = new TFieldList();
-    fields_gl_PerVertexTESES3_2->push_back(
-        new TField(new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1), BuiltInName::gl_Position,
-                   zeroSourceLoc, SymbolType::BuiltIn));
+    TType *gl_Position_gl_PerVertexTESES3_2 = new TType(EbtFloat, EbpHigh, EvqPosition, 4, 1);
+    fields_gl_PerVertexTESES3_2->push_back(new TField(gl_Position_gl_PerVertexTESES3_2,
+                                                      BuiltInName::gl_Position, zeroSourceLoc,
+                                                      SymbolType::BuiltIn));
     TInterfaceBlock *gl_PerVertexTESES3_2 = new TInterfaceBlock(
         BuiltInId::gl_PerVertexTESES3_2, BuiltInName::gl_PerVertex,
         std::array<TExtension, 1u>{{TExtension::UNDEFINED}}, fields_gl_PerVertexTESES3_2);
