@@ -1063,7 +1063,8 @@ TEST_F(CollectGeometryVariablesTest, CollectGLInFields)
     EXPECT_TRUE(glIn.active);
     EXPECT_TRUE(glIn.isBuiltIn());
 
-    ASSERT_EQ(1u, glIn.fields.size());
+    // gl_in has 4 fields but only 1 (gl_Position) is active
+    ASSERT_EQ(4u, glIn.fields.size());
 
     const ShaderVariable &glPositionField = glIn.fields[0];
     EXPECT_EQ("gl_Position", glPositionField.name);

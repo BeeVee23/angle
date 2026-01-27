@@ -72,7 +72,15 @@ void AddZeroInitSequence(const TIntermTyped *initializedNode,
         const TFieldList &fieldList           = interfaceBlock.fields();
         for (size_t fieldIndex = 0; fieldIndex < fieldList.size(); ++fieldIndex)
         {
-            const TField &field         = *fieldList[fieldIndex];
+            const TField &field = *fieldList[fieldIndex];
+
+            // todo: handle output initialization for fields that could potentially not be used
+            if (field.name() == "gl_PointSize" || field.name() == "gl_ClipDistance" ||
+                field.name() == "gl_CullDistance")
+            {
+                continue;
+            }
+
             TIntermTyped *fieldIndexRef = CreateIndexNode(static_cast<int>(fieldIndex));
             TIntermTyped *fieldReference =
                 new TIntermBinary(TOperator::EOpIndexDirectInterfaceBlock,

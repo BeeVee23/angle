@@ -126,6 +126,10 @@ class TSymbolTableBase
     TSymbol *m_gl_SampleMask                                 = nullptr;
     TSymbol *m_gl_SampleMaskES3_2                            = nullptr;
     TSymbol *m_gl_ClipDistanceAPPLE                          = nullptr;
+    TSymbol *m_gl_ClipDistanceGS                             = nullptr;
+    TSymbol *m_gl_ClipDistanceGSES3_2                        = nullptr;
+    TSymbol *m_gl_CullDistanceGS                             = nullptr;
+    TSymbol *m_gl_CullDistanceGSES3_2                        = nullptr;
     TSymbol *m_gl_PerVertex                                  = nullptr;
     TSymbol *m_gl_PerVertexES3_2                             = nullptr;
     TSymbol *m_gl_in                                         = nullptr;

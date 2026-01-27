@@ -334,7 +334,6 @@ enum class Feature
     SupportsBlendOperationAdvanced,
     SupportsBlendOperationAdvancedCoherent,
     SupportsBufferDeviceAddress,
-    SupportsClipCullDistanceInGSAndTS,
     SupportsClKhrSubgroups,
     SupportsColorWriteEnable,
     SupportsComputeTranscodeEtcToBc,
