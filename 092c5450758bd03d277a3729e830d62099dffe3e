@@ -34,6 +34,24 @@
       "parentUuid": "18297f00_e07aae19",
       "revId": "092c5450758bd03d277a3729e830d62099dffe3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f2e4b2_f6df6ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T14:42:21Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll bring this up with the workgroup. In the meantime, the change LGTM as a (probable) driver bug workaround.",
+      "parentUuid": "5b85ae88_e08ca05b",
+      "revId": "092c5450758bd03d277a3729e830d62099dffe3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
