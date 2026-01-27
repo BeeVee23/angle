@@ -69,6 +69,24 @@
       "parentUuid": "0e8c8122_e203825b",
       "revId": "29e2788727ac33732cd33543d4d2eea78e674764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b71087_ce601f12",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8824,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-27T02:15:06Z",
+      "side": 1,
+      "message": "I am not seeing any reasons that this should not match what line 8785 is doing.",
+      "parentUuid": "0f316dc6_69750d6a",
+      "revId": "29e2788727ac33732cd33543d4d2eea78e674764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
