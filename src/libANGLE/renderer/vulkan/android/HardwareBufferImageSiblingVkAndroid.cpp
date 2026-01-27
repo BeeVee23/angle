@@ -510,7 +510,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     vk::ImageHelper::ImageListFormats imageListFormatsStorage;
 
     const void *imageCreateInfoPNext = vk::ImageHelper::DeriveCreateInfoPNext(
-        displayVk, usage, actualRenderableFormatID, &externalMemoryImageCreateInfo,
+        displayVk, actualRenderableFormatID, &externalMemoryImageCreateInfo,
         &imageFormatListInfoStorage, &imageListFormatsStorage, &imageCreateFlags);
 
     ANGLE_TRY(mImage->initExternal(displayVk, textureType, vkExtents,
@@ -518,7 +518,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                                    usage, imageCreateFlags, vk::ImageAccess::ExternalPreInitialized,
                                    imageCreateInfoPNext, gl::LevelIndex(0), mLevelCount, layerCount,
                                    robustInitEnabled, hasProtectedContent(),
-                                   vk::TileMemory::Prohibited, conversionDesc, nullptr));
+                                   vk::TileMemory::Prohibited, conversionDesc, nullptr, false));
 
     VkImportAndroidHardwareBufferInfoANDROID importHardwareBufferInfo = {};
     importHardwareBufferInfo.sType  = VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
