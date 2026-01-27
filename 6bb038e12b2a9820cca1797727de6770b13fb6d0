@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "651256e8_c6fd1d76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T01:39:50Z",
+      "side": 1,
+      "message": "If you could CC me please, would be good to have the context for the fix.",
+      "parentUuid": "813bf6b1_1b2e56bc",
+      "revId": "6bb038e12b2a9820cca1797727de6770b13fb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "981e8ae3_8369d3c5",
         "filename": "src/libANGLE/validationCL.cpp",
         "patchSetId": 2
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "\u003e if ANGLE produces a header with the binary that can be used to validate it without asking for specifics from the backend.\n\nYeah, a frontend header sounds pretty good to me. I think most of the CL/VK binary checking was done in backend (not great).\n\nShall we just WIP this and I\u0027ll redo it with a frontend header approach?",
       "parentUuid": "981e8ae3_8369d3c5",
+      "revId": "6bb038e12b2a9820cca1797727de6770b13fb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da94647_0c2ee28e",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-27T01:39:50Z",
+      "side": 1,
+      "message": "Yes, I think otherwise this is going to turn into whac-a-mole",
+      "parentUuid": "09bf2b8f_702c6b55",
       "revId": "6bb038e12b2a9820cca1797727de6770b13fb6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
