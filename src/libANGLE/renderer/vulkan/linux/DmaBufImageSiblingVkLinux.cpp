@@ -480,8 +480,8 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     VkImageFormatListCreateInfoKHR imageFormatListCreateInfo;
     vk::ImageHelper::ImageListFormats imageListFormatsStorage;
     const void *imageCreateInfoPNext = vk::ImageHelper::DeriveCreateInfoPNext(
-        displayVk, usageFlags, actualImageFormatID, &externalMemoryImageCreateInfo,
-        &imageFormatListCreateInfo, &imageListFormatsStorage, &createFlags);
+        displayVk, actualImageFormatID, &externalMemoryImageCreateInfo, &imageFormatListCreateInfo,
+        &imageListFormatsStorage, &createFlags);
 
     if (mutableFormat == MutableFormat::NotAllowed)
     {
@@ -561,7 +561,7 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
         displayVk, gl::TextureType::_2D, vkExtents, intendedFormatID, actualImageFormatID, 1,
         usageFlags, createFlags, vk::ImageAccess::ExternalPreInitialized, imageCreateInfoPNext,
         gl::LevelIndex(0), 1, 1, kIsRobustInitEnabled, hasProtectedContent(),
-        vk::TileMemory::Prohibited, conversionDesc, nullptr));
+        vk::TileMemory::Prohibited, conversionDesc, nullptr, false));
 
     VkMemoryRequirements externalMemoryRequirements;
     mImage->getImage().getMemoryRequirements(renderer->getDevice(), &externalMemoryRequirements);
