@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22f8a9e2_3041cb96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T18:32:40Z",
+      "side": 1,
+      "message": "Ok I think I understand where things are going wrong. This is still simpler to fix though. First to summarize what we want (so we agree on the goal):\n\n* Without mipgen-with-compute:\n  * Initial state of vk image: MUTABLE + format_list\n  * After bind as storage image: STORAGE + MUTABLE\n* With mipgen-with-compute:\n  * Initial state of vk image: STORAGE + MUTABLE + format_list\n  * After bind as storage image: STORAGE + MUTABLE\n\nRight? So the bug is that `DeriveCreateInfoPNext` used `STORAGE` to distinguish between the two states. We just need something else to make this distinction. Otherwise the moment we decide to switch from using the format_list to not can remain the same, and we don\u0027t need to try and make the switch only when the formats mismatch.",
+      "parentUuid": "99afc9fc_1d448c4c",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57a26ae4_9b7c0f9a",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 6
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "\u003e bind the texture as an image, then bind it as FBO attachment and draw to it\n\ninteresting, wouldn\u0027t the RP be closed between these 2 usages?",
       "parentUuid": "57a26ae4_9b7c0f9a",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55918c0d_ee1f7773",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T18:32:40Z",
+      "side": 1,
+      "message": "There are no two usages, just a single render pass:\n\n* Create texture\n* Bind as image (unused by program)\n* Bind as framebuffer attachment\n* Draw",
+      "parentUuid": "66e62601_4eb4458c",
       "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
