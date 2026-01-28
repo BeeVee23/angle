@@ -22,6 +22,30 @@
       },
       "revId": "4ef0503ff5d815ca49e6a9fa2593b8096ac8812e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802dbb2f_2a145528",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T17:59:04Z",
+      "side": 1,
+      "message": "\u003e Is it really undefined?\n\nnot undefined, implementation defined. anyways, updated the test to accept either color",
+      "parentUuid": "091d1bd5_f2aaa78c",
+      "range": {
+        "startLine": 4566,
+        "startChar": 0,
+        "endLine": 4575,
+        "endChar": 5
+      },
+      "revId": "4ef0503ff5d815ca49e6a9fa2593b8096ac8812e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
