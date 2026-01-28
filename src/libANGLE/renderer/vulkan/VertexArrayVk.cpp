@@ -1531,7 +1531,16 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset + startOffset;
         mCurrentArrayBufferSizes[attribIndex]       = bufferSize - startOffset;
-        mVertexInputBindingDescs[attribIndex].stride = stride;
+        if (mVertexInputBindingDescs[attribIndex].stride != stride)
+        {
+            mVertexInputBindingDescs[attribIndex].stride = stride;
+            if (!renderer->getFeatures().supportsVertexInputDynamicState.enabled &&
+                !renderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled)
+            {
+                contextVk->updateraphicsPipelineDescWithStride(static_cast<uint32_t>(attribIndex),
+                                                               stride);
+            }
+        }
         setVertexInputBindingDescDivisor(renderer, attribIndex, divisor);
         ASSERT(BindingIsAligned(dstFormat, mCurrentArrayBufferOffsets[attribIndex],
                                 mVertexInputBindingDescs[attribIndex].stride));
