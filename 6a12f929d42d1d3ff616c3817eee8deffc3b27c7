@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf271aed_ab2a9bfc",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3614,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T14:42:47Z",
+      "side": 1,
+      "message": "\u003e Because GL lets the storage image be reinterpreted in any format\n\n```\nFor textures allocated by the GL, an image unit format\nis compatible with a texture internal format if they match by size\n```\nwhere\n```\nA pair of formats is considered to match in size if the corresponding\nentries in the Size column of table 8.27 are identical\n```\n\nso, not \"any format\" but \"size compatible\" formats only, right?",
+      "parentUuid": "e5ece7c3_6e7aafcc",
+      "range": {
+        "startLine": 3614,
+        "startChar": 8,
+        "endLine": 3614,
+        "endChar": 39
+      },
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a925c37a_a0844e4a",
         "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
         "patchSetId": 1
