@@ -6043,11 +6043,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // Use VMA for image suballocation.
     ANGLE_FEATURE_CONDITION(&mFeatures, useVmaForImageSuballocation, true);
 
-    // Some platforms perform better using BGR565 than RGB565.
-    bool isBGR565Renderable = hasImageFormatFeatureBits(angle::FormatID::B5G6R5_UNORM,
-                                                        VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT);
-    ANGLE_FEATURE_CONDITION(&mFeatures, preferBGR565ToRGB565,
-                            isBGR565Renderable && isQualcomm && !isPixel4);
+    // ANGLE_FEATURE_CONDITION(&mFeatures, fallbackFromDitherEmulateFormat, isQualcomm);
+    // // Some platforms perform better using BGR565 than RGB565.
+    // bool isBGR565Renderable = hasImageFormatFeatureBits(angle::FormatID::B5G6R5_UNORM,
+    //                                                     VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT);
+    // ANGLE_FEATURE_CONDITION(&mFeatures, preferBGR565ToRGB565,
+    //                         isBGR565Renderable && isQualcomm && !isPixel4);
 
     // Emit SPIR-V 1.4 when supported.  The following old drivers have various bugs with SPIR-V 1.4:
     //

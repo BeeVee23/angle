@@ -45,6 +45,13 @@
             ]
         },
         {
+            "name": "fallback_from_dither_emulate_format",
+            "category": "Workarounds",
+            "description": [
+                "Fall back from format that require dither emulation to RGBA8888"
+            ]
+        },
+        {
             "name": "clamp_point_size",
             "category": "Workarounds",
             "description": [

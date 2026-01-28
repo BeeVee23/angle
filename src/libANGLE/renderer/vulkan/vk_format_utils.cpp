@@ -172,6 +172,18 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
                 ? 1
                 : 0;
 
+    bool formatNeedsDitherEmulation = (info[0].format == angle::FormatID::R4G4B4A4_UNORM) ||
+                                      (info[0].format == angle::FormatID::B4G4R4A4_UNORM) ||
+                                      (info[0].format == angle::FormatID::R5G5B5A1_UNORM) ||
+                                      (info[0].format == angle::FormatID::B5G5R5A1_UNORM) ||
+                                      (info[0].format == angle::FormatID::A1R5G5B5_UNORM) ||
+                                      (info[0].format == angle::FormatID::R5G6B5_UNORM) ||
+                                      (info[0].format == angle::FormatID::B5G6R5_UNORM);
+    skip += (formatNeedsDitherEmulation &&
+             renderer->getFeatures().fallbackFromDitherEmulateFormat.enabled)
+                ? 1
+                : 0;
+
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
