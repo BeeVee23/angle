@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0481cb33_86c6746b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T02:58:50Z",
+      "side": 1,
+      "message": "Here\u0027s an unsolicited LGTM. @lexa.knyazev@gmail.com or @kbr@chromium.org would you please +2 and land the change?\n\nThis change is waiting for it: https://chromium-review.googlesource.com/c/angle/angle/+/7518127",
+      "revId": "0e35007843b456bfc5c9519000e7d67f7e7a10a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
