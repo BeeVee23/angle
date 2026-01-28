@@ -86,6 +86,60 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fcba6c_8654b869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T04:29:12Z",
+      "side": 1,
+      "message": "should be fixed by -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7524405/1..2/src/libANGLE/Texture.cpp#2788",
+      "parentUuid": "70f65046_81f10e65",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f15d5e_9f431871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T04:29:12Z",
+      "side": 1,
+      "message": "should be fixed by -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7524405/1..2/src/libANGLE/Texture.cpp#2788",
+      "parentUuid": "7eb2dc06_f8e72c8e",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b8b5e3_b2bb7956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T04:29:12Z",
+      "side": 1,
+      "message": "should be fixed by -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7524405/1..2/src/libANGLE/Texture.cpp#2788",
+      "parentUuid": "bc8f82bd_85347d7a",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e075fe23_765a666f",
