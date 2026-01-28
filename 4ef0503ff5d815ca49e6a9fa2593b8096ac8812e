@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091d1bd5_f2aaa78c",
+        "filename": "src/tests/egl_tests/EGLSurfaceTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T14:48:44Z",
+      "side": 1,
+      "message": "Is it really undefined? I thought it\u0027s implementation defined as in either works or doesn\u0027t. I was thinking of something like this:\n\n```\nif (IsEGLClientExtensionEnabled(\"EGL_ANGLE_feature_control\") \u0026\u0026 isFeatureEnabled(Feature::SupportsSwapchainMutableFormat))\n{\n    EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);\n    EXPECT_GL_NO_ERROR();\n}\nelse\n{\n    // Accept srgb encoding either done or not, because support for default swapchains is optional\n    glReadPixels(...);\n    EXPECT_TRUE(is_near(color, linearColor, 1.0) || is_near(color, srgbcolor, 1.0));\n}\n```",
+      "range": {
+        "startLine": 4566,
+        "startChar": 0,
+        "endLine": 4575,
+        "endChar": 5
+      },
+      "revId": "4ef0503ff5d815ca49e6a9fa2593b8096ac8812e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
