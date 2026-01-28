@@ -170,6 +170,24 @@
       "parentUuid": "83595128_fd890e94",
       "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11626de_5876bcf3",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7588,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-28T01:13:26Z",
+      "side": 1,
+      "message": "\u003e Also funny is how neither `(1, 1, 1)` nor `(0, 0, 0)` are actually normalized vectors!\n\nIndeed!\n\nWhen I run locally with Vulkan, the `EXPECT()` shows that the actual color is in fact the light gray we expect, but RenderDoc shows a green screen. Maybe the `(0, 0, 0)` is the output RenderDoc expects for such cases?\n\nBut I also agree that there is value in the vendor checking the difference between GL and Vulkan.",
+      "parentUuid": "c84981b2_2dcf8800",
+      "revId": "a8aca7d8933ac1dae5aebfe8c6c3039abb54ade9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
