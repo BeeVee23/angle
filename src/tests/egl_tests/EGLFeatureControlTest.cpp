@@ -226,7 +226,7 @@ TEST_P(EGLFeatureControlTest, OverrideFeaturesWildcard)
         // Note that we don't use the broader 'prefer_*' here because
         // prefer_monolithic_pipelines_over_libraries may affect other feature
         // flags.
-        std::vector<const char *> featuresToOverride = {"prefer_d*", nullptr};
+        std::vector<const char *> featuresToOverride = {"allow_host_image*", nullptr};
 
         std::vector<std::string> featureNameStorage;
         std::vector<bool> shouldBe;
@@ -240,7 +240,7 @@ TEST_P(EGLFeatureControlTest, OverrideFeaturesWildcard)
             std::transform(featureName.begin(), featureName.end(), featureName.begin(),
                            [](unsigned char c) { return std::tolower(c); });
 
-            const bool featureMatch = strncmp(featureName.c_str(), "preferd", 7) == 0;
+            const bool featureMatch = strncmp(featureName.c_str(), "allowhostimage", 14) == 0;
 
             std::optional<bool> overrideState;
             if (featureMatch)
@@ -300,13 +300,27 @@ TEST_P(EGLFeatureControlTest, OverrideFeaturesDependent)
         GetFeatureName(Feature::SupportsImage2dViewOf3d),
 
         // Features that must become disabled as a result of the above
-        GetFeatureName(Feature::SupportsDepthStencilResolve),
-        GetFeatureName(Feature::SupportsDepthStencilIndependentResolveNone),
-        GetFeatureName(Feature::SupportsSampler2dViewOf3d),
-        GetFeatureName(Feature::SupportsFragmentShadingRate),
+        GetFeatureName(Feature::SupportsDepthStencilResolve),  // depends on supportsRenderpass2
+        GetFeatureName(
+            Feature::SupportsMultisampledRenderToSingleSampled),  // depends on supportsRenderpass2
+        GetFeatureName(Feature::SupportsFragmentShadingRate),     // depends on supportsRenderpass2
+        GetFeatureName(Feature::SupportsSampler2dViewOf3d),  // depends on supportsImage2dViewOf3d
 
         // Features that must become disabled as a result of the above
-        GetFeatureName(Feature::SupportFragmentShadingRateExtExtensions),
+        GetFeatureName(Feature::PreferMSRTSSFlagByDefault),  // depends on
+        // SupportsMultisampledRenderToSingleSampled
+        GetFeatureName(
+            Feature::
+                SupportsMultiviewMultisampleRenderToTexture),  // depends on
+                                                               // SupportsMultisampledRenderToSingleSampled
+        GetFeatureName(
+            Feature::SupportFragmentShadingRateExtExtensions),  // depends on
+                                                                // supportsFragmentShadingRate
+        GetFeatureName(
+            Feature::SupportsFoveatedRendering),  // depends on supportsFragmentShadingRate
+        GetFeatureName(
+            Feature::SupportsDepthStencilIndependentResolveNone),  // depends on
+                                                                   // supportsDepthStencilResolve
     };
 
     // Features that could be different on some vendors
