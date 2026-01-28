@@ -124,6 +124,24 @@
       "message": "Nice test, but how come there\u0027s no reference to `glBindImageTexture`? What test is this change fixing?",
       "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28cbf044_b4f6c9f9",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T04:20:32Z",
+      "side": 1,
+      "message": "the intent was to trigger mipmap related code path that will show a difference due to vendors\u0027 support for `CanGenerateMipmapWithCompute`\n\ni could have either modified `SRGBOverrideTextureParameter` to have multiple levels and then called gen mipmap but using immutable texture with multiple levels does the same thing w.r.t mipmaps\n\nthis new test `SRGBOverrideTextureParameter` fails on our platform if i dont remove `(usage \u0026 VK_IMAGE_USAGE_STORAGE_BIT) \u003d\u003d 0)` check in `DeriveCreateInfoPNext`",
+      "parentUuid": "a925c37a_a0844e4a",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
