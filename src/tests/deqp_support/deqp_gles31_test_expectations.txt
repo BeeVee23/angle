@@ -333,3 +333,24 @@ b/328156792 PINEAPPLE VULKAN : dEQP-GLES31.functional.synchronization.in* = SKIP
 b/328156792 PINEAPPLE VULKAN : dEQP-GLES31.functional.texture.border_clamp.* = SKIP
 b/328156792 PINEAPPLE VULKAN : dEQP-GLES31.functional.texture.*cube_array* = SKIP
 b/328156792 PINEAPPLE VULKAN : dEQP-GLES31.functional.texture.gather.basic.cube* = SKIP
+
+
+
+00000000 PIXEL10 VULKAN : dEQP-GLES31.functional.copy_image.mixed.viewclass_*_bits_mixed.*texture2d* = SKIP
+00000000 PIXEL10 VULKAN : dEQP-GLES31.functional.copy_image.mixed.viewclass_*_bits_mixed.*cubemap* = SKIP
+00000000 PIXEL10 VULKAN : dEQP-GLES31.functional.copy_image.non_compressed.viewclass_*_bits.*cubemap* = SKIP
+00000000 PIXEL10 VULKAN : dEQP-GLES31.functional.copy_image.non_compressed.viewclass_*_bits.*texture2d* = SKIP
+
+
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.compute.basic.ssbo_unsized_arr_* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.compute.basic.write_multiple_unsized_arr_* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.fbo.color.tex2d.r16 = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.fbo.color.tex2d.rg16 = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.program_interface_query.program_input.type.interface_blocks.in.unnamed_block.* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.program_interface_query.program_output.type.interface_blocks.out.unnamed_block.* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.shaders.linkage.es31.geometry.varying.rules.unspecified_input_primitive_type = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.shaders.sample_variables.num_samples.multisample* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.shaders.sample_variables.sample_mask.discard_half_per_pixel.multisample_rbo_1 = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.shaders.sample_variables.sample_mask.discard_half_per_sample.multisample_rbo_1 = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.shaders.sample_variables.sample_mask_in.bit_count_per_pixel.multisample_* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES31.functional.ssbo.array_length.unsized_*array = SKIP

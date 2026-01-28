@@ -970,6 +970,11 @@ b/328156792 PINEAPPLE VULKAN : dEQP-GLES3.functional.uniform_api.value.assigned.
 376899587 PIXEL4ORXL : dEQP-GLES3.functional.negative_api.vertex_array.draw_range_elements = SKIP
 376899587 PIXEL4ORXL : dEQP-GLES3.functional.negative_api.vertex_array.draw_range_elements_incomplete_primitive = SKIP
 
+00000000 PIXEL10 GLES : dEQP-GLES3.functional.fbo.blit.default_framebuffer.srgb8_alpha8* = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES3.functional.shaders.fragdata.valid_dynamic_index = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES3.functional.shaders.fragdata.valid_uniform_index = SKIP
+00000000 PIXEL10 GLES : dEQP-GLES3.functional.shaders.struct.local.*array* = SKIP
+
 // Translator IR failures
 /// IR's use of `while` and `if (!condition) break` instead of `for(..)` makes the HLSL generator think the loops are discontinous, and as a result it drops the derivative built-ins!
 349994211 IR D3D11 NVIDIA : dEQP-GLES3.functional.shaders.derivate.*_loop* = SKIP

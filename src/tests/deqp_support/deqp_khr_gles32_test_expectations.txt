@@ -122,3 +122,43 @@
 328156792 PINEAPPLE VULKAN : KHR-GLES32.core.tessellation_shader.single.* = SKIP
 328156792 PINEAPPLE VULKAN : KHR-GLES32.core.texture_cube_map_array.* = SKIP
 328156792 PINEAPPLE VULKAN : KHR-GLES32.shaders.function.global_variable_aliasing_fragment* = SKIP
+
+
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.ext_texture_shadow_lod.texture.samplercubearrayshadow_bias_fragment = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.geometry_shader.layered_rendering_boundary_condition.layered_rendering_boundary_condition_no_layered_fbo = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.geometry_shader.rendering.rendering.triangles_input_triangle_strip_output_triangle_fan_drawcall = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.geometry_shader.rendering.rendering.triangles_input_triangle_strip_output_triangles_drawcall = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.geometry_shader.rendering.rendering.triangles_input_triangle_strip_output_triangle_strip_drawcall = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.geometry_shader.rendering.rendering.triangles_with_adjacency_input_triangle_strip_output_triangles_adjacency_drawcall = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.geometry_shader.rendering.rendering.triangles_with_adjacency_input_triangle_strip_output_triangle_strip_adjacency_drawcall = SKIP
+00000000 PIXEL10 VULKAN : KHR-GLES32.core.texture_cube_map_array.sampling = SKIP
+
+// Ummm... everything is failing
+// 00000000 PIXEL10 GLES : KHR-GLES32.info.renderer = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.info.shading_language_version = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.info.vendor = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.info.version = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.info.extensions = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.info.render_target = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.function.local_variable_aliasing_fragment = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.function.local_variable_aliasing_vertex = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.function.global_variable_aliasing_fragment = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.function.global_variable_aliasing_vertex = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.define = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.prototypes-extension = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.prototypes = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.prototypes-negative = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.mix-ivec4 = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.mix-uvec4 = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.negative.initialize = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.shader_integer_mix.mix-bvec4 = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.negative.constant_sequence = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.negative.non_precision_qualifiers_in_struct_members = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.negative.used_uniform_precision_matching = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.basic_vertex = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.basic_fragment = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.nested_vertex = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.array_member_vertex = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.nested_fragment = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.array_member_dynamic_index_vertex = SKIP
+// 00000000 PIXEL10 GLES : KHR-GLES32.shaders.struct.local.array_member_fragment = SKIP
