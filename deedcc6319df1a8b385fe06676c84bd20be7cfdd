@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f64a01_b1d2e912",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T03:23:20Z",
+      "side": 1,
+      "message": "Done. I was pleasantly surprised that the borrow checker didn\u0027t complain about `ir.meta` having been already borrowed in `state`. Lucky `state` is local in this function (and there\u0027s nothing after this), wouldn\u0027t have worked otherwise.",
+      "parentUuid": "d2df4bac_74be1ac6",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d025dbc_18018d94",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-01-28T02:08:12Z",
       "side": 1,
       "message": "```suggestion\n//     # Note: r1, ..., r5 can be left for dead-code elimination later, they are harmless\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 53,
+        "endLine": 290,
+        "endChar": 66
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd8496f_d4d9a5b8",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T03:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d025dbc_18018d94",
       "range": {
         "startLine": 290,
         "startChar": 53,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb591c0_a609c468",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T03:23:20Z",
+      "side": 1,
+      "message": "I gave this some thought, but quickly got bamboozled. It\u0027s a bit of an awkward code with some duplication, I don\u0027t really like it. But your suggestion is a little beyond my rust skills at this point.\n\nAny chance you could be self-nerd-sniped into producing better code here in a follow up? 😋",
+      "parentUuid": "609bcedd_625a42a0",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 454,
+        "endChar": 43
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "459d9ea2_f0e5d547",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-01-28T02:08:12Z",
       "side": 1,
       "message": "Works fine in TranslatorSPIRV?",
+      "range": {
+        "startLine": 2739,
+        "startChar": 11,
+        "endLine": 2739,
+        "endChar": 32
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836ae883_644d8686",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T03:23:20Z",
+      "side": 1,
+      "message": "It\u0027s multiple coincidences in one. In this case, one of the transformations above (like maybe `PullExpressionsIntoFunctions`) is adding a function in an unfortunate place in between the global declarations that\u0027s making `GatherDefaultUniforms`\u0027s own unfortunate placement of the final UBO blow up. I think it had something to do with uniform structs, where the struct definition has to be split into yet another AST node.\n\nIt works for SPIR-V and MSL, because the stars don\u0027t align as well",
+      "parentUuid": "459d9ea2_f0e5d547",
       "range": {
         "startLine": 2739,
         "startChar": 11,
