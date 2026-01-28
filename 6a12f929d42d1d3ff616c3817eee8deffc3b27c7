@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0f21e5_606000ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T14:27:44Z",
+      "side": 1,
+      "message": "should be fixed by -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7524405/5..6/src/libANGLE/renderer/vulkan/TextureVk.cpp#4171",
+      "parentUuid": "938843b6_24fb27c9",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e075fe23_765a666f",
