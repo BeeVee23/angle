@@ -286,6 +286,24 @@
       "parentUuid": "a925c37a_a0844e4a",
       "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47adb716_1181bde5",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T18:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28cbf044_b4f6c9f9",
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99afc9fc_1d448c4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T18:08:21Z",
+      "side": 1,
+      "message": "some context - Samsung supports mipmap generation via compute, which means storage bit will always be enabled for all common formats. So `DeriveCreateInfoPNext` should never have used storage usage as an indicator for disabling image format list\n\n\n\u003e we want to recreate the image with the storage bit as soon as it\u0027s bound to an image, regardless of whether the format is the same or not\n\nnot quite, the recreation should happen IFF the image format differs from the texture\u0027s format which is why we need the new dirty bit to indicate this. In the new test i added `SRGBOverrideWithImmutableTextureAndDispatch` we dont need to recreate the image for the 1st `glDispatchCompute` call on line 519. We only need to recreate the VkImage for the 2nd `glDispatchCompute` call on line 540\n\n`onBindAsImageTexture` sets `DIRTY_BIT_BOUND_AS_IMAGE` only on 1st `glBindImageTexture` call and never again",
+      "parentUuid": "5d630aa8_1306cd95",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57a26ae4_9b7c0f9a",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 6
