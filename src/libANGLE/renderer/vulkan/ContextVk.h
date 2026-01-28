@@ -64,6 +64,63 @@ enum class UpdateDepthFeedbackLoopReason
     Clear,
 };
 
+// For shader uniforms such as gl_DepthRange and the viewport size.
+struct GraphicsDriverUniforms
+{
+    // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
+    // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
+    // allowed in GL.
+    std::array<uint32_t, 2> acbBufferOffsets;
+
+    // .x is near, .y is far
+    std::array<float, 2> depthRange;
+
+    // Used to flip gl_FragCoord.  Packed uvec2
+    uint32_t renderArea;
+
+    // Packed vec4 of snorm8
+    uint32_t flipXY;
+
+    // Only the lower 16 bits used
+    uint32_t dither;
+
+    // Various bits of state:
+    // - Surface rotation
+    // - Advanced blend equation
+    // - Sample count
+    // - Enabled clip planes
+    // - Depth transformation
+    // - layered FBO
+    uint32_t misc;
+};
+static_assert(sizeof(GraphicsDriverUniforms) % (sizeof(uint32_t) * 4) == 0,
+              "GraphicsDriverUniforms should be 16bytes aligned");
+
+// Only used when transform feedback is emulated.
+struct GraphicsDriverUniformsExtended
+{
+    GraphicsDriverUniforms common;
+
+    // Only used with transform feedback emulation
+    std::array<int32_t, 4> xfbBufferOffsets;
+    int32_t xfbVerticesPerInstance;
+
+    int32_t padding[3];
+};
+static_assert(sizeof(GraphicsDriverUniformsExtended) % (sizeof(uint32_t) * 4) == 0,
+              "GraphicsDriverUniformsExtended should be 16bytes aligned");
+// Driver uniforms are updated using push constants and Vulkan spec guarantees universal support for
+// 128 bytes worth of push constants. For maximum compatibility ensure
+// GraphicsDriverUniformsExtended size is within that limit.
+static_assert(sizeof(GraphicsDriverUniformsExtended) <= 128,
+              "Only 128 bytes are guranteed for push constants");
+
+struct ComputeDriverUniforms
+{
+    // Atomic counter buffer offsets with the same layout as in GraphicsDriverUniforms.
+    std::array<uint32_t, 4> acbBufferOffsets;
+};
+
 static constexpr GLbitfield kBufferMemoryBarrierBits =
     GL_VERTEX_ATTRIB_ARRAY_BARRIER_BIT | GL_ELEMENT_ARRAY_BARRIER_BIT | GL_UNIFORM_BARRIER_BIT |
     GL_COMMAND_BARRIER_BIT | GL_PIXEL_BUFFER_BARRIER_BIT | GL_BUFFER_UPDATE_BARRIER_BIT |
@@ -1684,6 +1741,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     RangedSerialFactory mOutsideRenderPassSerialFactory;
 
     uint32_t mCommandsPendingSubmissionCount;
+
+    GraphicsDriverUniformsExtended mCurrentGraphicsDriverUniforms;
+    ComputeDriverUniforms mCurrentComputeDriverUniforms;
 };
 
 ANGLE_INLINE angle::Result ContextVk::endRenderPassIfTransformFeedbackBuffer(
