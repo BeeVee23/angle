@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc92f9b8_101c70b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-28T19:05:55Z",
+      "side": 1,
+      "message": "Since enableMergeClientAttribBuffer has other issues, I am going to enable it in separate CL. This CL has reduced to only disable supportsVertexInputDynamicState.",
+      "revId": "dd937ac4ee413aabb135a8e39ab37c5fc0fc1d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
