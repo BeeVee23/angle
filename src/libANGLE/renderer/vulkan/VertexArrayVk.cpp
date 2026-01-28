@@ -1373,6 +1373,9 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             MergeClientAttribsRange(renderer, attribs, bindings, activeStreamedAttribs, startVertex,
                                     startVertex + vertexCount, mergedRanges, mergedIndexes);
     }
+    bool graphicsPipelineDescHasNonStaticStride =
+        !renderer->getFeatures().supportsVertexInputDynamicState.enabled &&
+        !renderer->getFeatures().useVertexInputBindingStrideDynamicState.enabled;
 
     for (size_t attribIndex : activeStreamedAttribs)
     {
@@ -1531,7 +1534,18 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset + startOffset;
         mCurrentArrayBufferSizes[attribIndex]       = bufferSize - startOffset;
-        mVertexInputBindingDescs[attribIndex].stride = stride;
+        if (mVertexInputBindingDescs[attribIndex].stride != stride)
+        {
+            mVertexInputBindingDescs[attribIndex].stride = stride;
+            // We may switch between merged attrib and non-merged. If stride changed, and
+            // mGraphicsPipelineDesc is using it, we must update mGraphicsPipelineDesc and
+            // invalidate graphics pipeline.
+            if (graphicsPipelineDescHasNonStaticStride)
+            {
+                contextVk->updateraphicsPipelineDescWithStride(static_cast<uint32_t>(attribIndex),
+                                                               stride);
+            }
+        }
         setVertexInputBindingDescDivisor(renderer, attribIndex, divisor);
         ASSERT(BindingIsAligned(dstFormat, mCurrentArrayBufferOffsets[attribIndex],
                                 mVertexInputBindingDescs[attribIndex].stride));
