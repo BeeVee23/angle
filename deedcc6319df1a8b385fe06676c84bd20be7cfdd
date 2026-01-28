@@ -16,6 +16,98 @@
       "message": "Needed a test suppression, lost +1 with that. Matt, feel free to +2 directly.",
       "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2df4bac_74be1ac6",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-28T02:08:12Z",
+      "side": 1,
+      "message": "Can we make this a function on the IR, seems odd to be editing the fields of IR directly.",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d025dbc_18018d94",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-28T02:08:12Z",
+      "side": 1,
+      "message": "```suggestion\n//     # Note: r1, ..., r5 can be left for dead-code elimination later, they are harmless\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 53,
+        "endLine": 290,
+        "endChar": 66
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609bcedd_625a42a0",
+        "filename": "src/compiler/translator/ir/src/transform/monomorphize_unsupported_functions.rs",
+        "patchSetId": 10
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-28T02:08:12Z",
+      "side": 1,
+      "message": "I think you could use `flat_map()` on `args` and yield an iterator that produces one or more `(replacement_arg, replacement_param)` and then uses `unzip()` to produce the `replacement_args` and `replacement_params` vectors, if you\u0027re so inclined. Or you might consider the for loop more readable since there is the wrinkle of adding to `param_map` and trying to fix that might just be \"too clever\".",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 454,
+        "endChar": 43
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459d9ea2_f0e5d547",
+        "filename": "src/compiler/translator/wgsl/TranslatorWGSL.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-28T02:08:12Z",
+      "side": 1,
+      "message": "Works fine in TranslatorSPIRV?",
+      "range": {
+        "startLine": 2739,
+        "startChar": 11,
+        "endLine": 2739,
+        "endChar": 32
+      },
+      "revId": "deedcc6319df1a8b385fe06676c84bd20be7cfdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
