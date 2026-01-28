@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d630aa8_1306cd95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T14:45:05Z",
+      "side": 1,
+      "message": "This code is supposed to do exactly this already:\n\n```\nangle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, gl::Command source)\n{\n    ...\n    // Create a new image if the storage state is enabled for the first time.\n    if (mState.hasBeenBoundAsImage())\n    {\n        mImageUsageFlags |\u003d VK_IMAGE_USAGE_STORAGE_BIT;\n        mRequiresMutableStorage \u003d true;\n    }\n```\n\nYou shouldn\u0027t need a new dirty bit for this; we want to recreate the image with the storage bit as soon as it\u0027s bound to an image, regardless of whether the format is the same or not.\n\nLooks like a bug in `DeriveCreateInfoPNext` that\u0027s adding this list, it could be a simple fix to stop doing that if the `STORAGE` usage bit is set.",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a26ae4_9b7c0f9a",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T14:45:05Z",
+      "side": 1,
+      "message": "FYI, this is problematic. Every reason to recreate the image is checked in `respecifyImageStorageIfNecessary` because it can also get called from `TextureVk::getAttachmentRenderTarget`. You can test this not working as intended if you bind the texture as an image, then bind it as FBO attachment and draw to it. The framebuffer is synced first, which calls `TextureVk::getAttachmentRenderTarget` to recreate the image. Then once it caches the VkImage, the texture is synced which would recreate the image again because of this code. It blows up because the framebuffer is referencing the old image.",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
