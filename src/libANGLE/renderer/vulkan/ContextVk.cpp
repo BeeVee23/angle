@@ -78,63 +78,6 @@ static constexpr GLbitfield kWriteAfterAccessMemoryBarriers =
 // immediately submit when the device is idle after calling to flush.
 static constexpr size_t kMinCommandCountToSubmit = 1024;
 
-// For shader uniforms such as gl_DepthRange and the viewport size.
-struct GraphicsDriverUniforms
-{
-    // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
-    // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
-    // allowed in GL.
-    std::array<uint32_t, 2> acbBufferOffsets;
-
-    // .x is near, .y is far
-    std::array<float, 2> depthRange;
-
-    // Used to flip gl_FragCoord.  Packed uvec2
-    uint32_t renderArea;
-
-    // Packed vec4 of snorm8
-    uint32_t flipXY;
-
-    // Only the lower 16 bits used
-    uint32_t dither;
-
-    // Various bits of state:
-    // - Surface rotation
-    // - Advanced blend equation
-    // - Sample count
-    // - Enabled clip planes
-    // - Depth transformation
-    // - layered FBO
-    uint32_t misc;
-};
-static_assert(sizeof(GraphicsDriverUniforms) % (sizeof(uint32_t) * 4) == 0,
-              "GraphicsDriverUniforms should be 16bytes aligned");
-
-// Only used when transform feedback is emulated.
-struct GraphicsDriverUniformsExtended
-{
-    GraphicsDriverUniforms common;
-
-    // Only used with transform feedback emulation
-    std::array<int32_t, 4> xfbBufferOffsets;
-    int32_t xfbVerticesPerInstance;
-
-    int32_t padding[3];
-};
-static_assert(sizeof(GraphicsDriverUniformsExtended) % (sizeof(uint32_t) * 4) == 0,
-              "GraphicsDriverUniformsExtended should be 16bytes aligned");
-// Driver uniforms are updated using push constants and Vulkan spec guarantees universal support for
-// 128 bytes worth of push constants. For maximum compatibility ensure
-// GraphicsDriverUniformsExtended size is within that limit.
-static_assert(sizeof(GraphicsDriverUniformsExtended) <= 128,
-              "Only 128 bytes are guranteed for push constants");
-
-struct ComputeDriverUniforms
-{
-    // Atomic counter buffer offsets with the same layout as in GraphicsDriverUniforms.
-    std::array<uint32_t, 4> acbBufferOffsets;
-};
-
 uint32_t MakeFlipUniform(bool flipX, bool flipY, bool invertViewport)
 {
     // Create snorm values of either -1 or 1, based on whether flipping is enabled or not
@@ -877,6 +820,12 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
     memset(&mClearDepthStencilValue, 0, sizeof(mClearDepthStencilValue));
     memset(&mViewport, 0, sizeof(mViewport));
     memset(&mScissor, 0, sizeof(mScissor));
+
+    mCurrentPipelineLayout = nullptr;
+    memset(&mCurrentGraphicsDriverUniforms, 0, sizeof(mCurrentGraphicsDriverUniforms));
+    memset(&mCurrentComputeDriverUniforms, 0, sizeof(mCurrentComputeDriverUniforms));
+    mHandleDirtyGraphicsDriverUniformsCallsWithinOneCommandBuffer = 0;
+    mHandleDirtyGraphicsDriverUniformsCallsWithinOneRenderPass    = 0;
 
     // Ensure viewport is within Vulkan requirements
     vk::ClampViewport(&mViewport);
@@ -3792,6 +3741,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     {
         mShareGroupVk->pruneDefaultBufferPools();
     }
+
+    mHandleDirtyGraphicsDriverUniformsCallsWithinOneCommandBuffer = 0;
 
     return angle::Result::Continue;
 }
@@ -6834,6 +6785,8 @@ void ContextVk::pauseTransformFeedbackIfActiveUnpaused()
 angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *dirtyBitsIterator,
                                                            DirtyBits dirtyBitMask)
 {
+    mHandleDirtyGraphicsDriverUniformsCallsWithinOneCommandBuffer++;
+    mHandleDirtyGraphicsDriverUniformsCallsWithinOneRenderPass++;
     FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
 
     static_assert(gl::IMPLEMENTATION_MAX_FRAMEBUFFER_SIZE <= 0xFFFF,
@@ -6959,6 +6912,71 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
         driverUniformSize, driverUniforms);
     mPerfCounters.graphicsDriverUniformsUpdated++;
 
+    if (mCurrentPipelineLayout == &executableVk->getPipelineLayout())
+    {
+        std::ostringstream os;
+        if (mCurrentGraphicsDriverUniforms.common.acbBufferOffsets[0] ==
+                driverUniformsExt.common.acbBufferOffsets[0] &&
+            mCurrentGraphicsDriverUniforms.common.acbBufferOffsets[1] ==
+                driverUniformsExt.common.acbBufferOffsets[1])
+        {
+            os << " acbBufferOffsets";
+        }
+        if (mCurrentGraphicsDriverUniforms.common.depthRange[0] ==
+                driverUniformsExt.common.depthRange[0] &&
+            mCurrentGraphicsDriverUniforms.common.depthRange[1] ==
+                driverUniformsExt.common.depthRange[1])
+        {
+            os << " depthRange";
+        }
+        if (mCurrentGraphicsDriverUniforms.common.renderArea == driverUniformsExt.common.renderArea)
+        {
+            os << " renderArea";
+        }
+        if (mCurrentGraphicsDriverUniforms.common.flipXY == driverUniformsExt.common.flipXY)
+        {
+            os << " flipXY";
+        }
+        if (mCurrentGraphicsDriverUniforms.common.dither == driverUniformsExt.common.dither)
+        {
+            os << " dither";
+        }
+        if (mCurrentGraphicsDriverUniforms.common.misc == driverUniformsExt.common.misc)
+        {
+            os << " misc";
+        }
+        if (mCurrentGraphicsDriverUniforms.xfbBufferOffsets[0] ==
+                driverUniformsExt.xfbBufferOffsets[0] &&
+            mCurrentGraphicsDriverUniforms.xfbBufferOffsets[1] ==
+                driverUniformsExt.xfbBufferOffsets[1] &&
+            mCurrentGraphicsDriverUniforms.xfbBufferOffsets[2] ==
+                driverUniformsExt.xfbBufferOffsets[2] &&
+            mCurrentGraphicsDriverUniforms.xfbBufferOffsets[3] ==
+                driverUniformsExt.xfbBufferOffsets[3])
+        {
+            os << " xfbBufferOffsets";
+        }
+        if (mCurrentGraphicsDriverUniforms.xfbVerticesPerInstance ==
+            driverUniformsExt.xfbVerticesPerInstance)
+        {
+            os << " xfbVerticesPerInstance";
+        }
+        if (mCurrentGraphicsDriverUniforms.padding[0] == driverUniformsExt.padding[0] &&
+            mCurrentGraphicsDriverUniforms.padding[1] == driverUniformsExt.padding[1] &&
+            mCurrentGraphicsDriverUniforms.padding[2] == driverUniformsExt.padding[2])
+        {
+            os << " padding";
+        }
+        if (!os.str().empty())
+        {
+            WARN() << "[" << mHandleDirtyGraphicsDriverUniformsCallsWithinOneCommandBuffer << "]["
+                   << mHandleDirtyGraphicsDriverUniformsCallsWithinOneRenderPass
+                   << "]: redundant driver uniform update: " << os.str().c_str();
+        }
+    }
+    mCurrentPipelineLayout = &executableVk->getPipelineLayout();
+    memcpy(&mCurrentGraphicsDriverUniforms, &driverUniformsExt, driverUniformSize);
+
     return angle::Result::Continue;
 }
 
@@ -6980,6 +6998,8 @@ angle::Result ContextVk::handleDirtyComputeDriverUniforms(DirtyBits::Iterator *d
         executableVk->getPipelineLayout(), getRenderer()->getSupportedVulkanShaderStageMask(), 0,
         driverUniformSize, &driverUniforms);
     mPerfCounters.graphicsDriverUniformsUpdated++;
+
+    memcpy(&mCurrentComputeDriverUniforms, &driverUniforms, driverUniformSize);
 
     return angle::Result::Continue;
 }
@@ -7926,6 +7946,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
 
     // Set dirty bits if render pass was open (and thus will be closed).
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    mHandleDirtyGraphicsDriverUniformsCallsWithinOneRenderPass = 0;
 
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
