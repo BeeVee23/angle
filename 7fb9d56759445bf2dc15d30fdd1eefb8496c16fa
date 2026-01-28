@@ -34,6 +34,24 @@
       "parentUuid": "dd01107f_da1c5078",
       "revId": "7fb9d56759445bf2dc15d30fdd1eefb8496c16fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7549f373_5d31d320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-28T17:28:23Z",
+      "side": 1,
+      "message": "👍Thank you. I totally forget I created a ticket 😂 I assigned it to myself.",
+      "parentUuid": "7a3b172e_c0b454b1",
+      "revId": "7fb9d56759445bf2dc15d30fdd1eefb8496c16fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
