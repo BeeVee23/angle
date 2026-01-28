@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a883497_5bb594b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-28T19:53:33Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "096c55fe82b944fe3fa28173c89c916834970ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a93f89d_98966f4e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-01-28T19:53:33Z",
+      "side": 1,
+      "message": "`updateGraphics~()`",
+      "range": {
+        "startLine": 903,
+        "startChar": 9,
+        "endLine": 903,
+        "endChar": 44
+      },
+      "revId": "096c55fe82b944fe3fa28173c89c916834970ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
