@@ -31,13 +31,18 @@ void Format::initialize(Renderer *renderer, const angle::Format &angleFormat)
             break;
 
         case angle::FormatID::A1R5G5B5_UNORM:
-            mIntendedGLFormat              = GL_A1RGB5_ANGLEX;
-            mActualSampleOnlyImageFormatID = angle::FormatID::A1R5G5B5_UNORM;
-            mImageInitializerFunction      = nullptr;
-            mActualBufferFormatID          = angle::FormatID::A1R5G5B5_UNORM;
-            mVkBufferFormatIsPacked        = true;
-            mVertexLoadFunction            = CopyNativeVertexData<GLushort, 1, 1, 0>;
-            mVertexLoadRequiresConversion  = false;
+            mIntendedGLFormat = GL_A1RGB5_ANGLEX;
+            {
+                static constexpr ImageFormatInitInfo kInfo[] = {
+                    {angle::FormatID::A1R5G5B5_UNORM, nullptr},
+                    {angle::FormatID::R8G8B8A8_UNORM, nullptr},
+                };
+                initImageFallback(renderer, kInfo, ArraySize(kInfo));
+            }
+            mActualBufferFormatID         = angle::FormatID::A1R5G5B5_UNORM;
+            mVkBufferFormatIsPacked       = true;
+            mVertexLoadFunction           = CopyNativeVertexData<GLushort, 1, 1, 0>;
+            mVertexLoadRequiresConversion = false;
             break;
 
         case angle::FormatID::A2R10G10B10_SINT_VERTEX:
@@ -681,33 +686,48 @@ void Format::initialize(Renderer *renderer, const angle::Format &angleFormat)
             break;
 
         case angle::FormatID::B4G4R4A4_UNORM:
-            mIntendedGLFormat              = GL_BGRA4_ANGLEX;
-            mActualSampleOnlyImageFormatID = angle::FormatID::B4G4R4A4_UNORM;
-            mImageInitializerFunction      = nullptr;
-            mActualBufferFormatID          = angle::FormatID::B4G4R4A4_UNORM;
-            mVkBufferFormatIsPacked        = true;
-            mVertexLoadFunction            = CopyNativeVertexData<GLushort, 1, 1, 0>;
-            mVertexLoadRequiresConversion  = false;
+            mIntendedGLFormat = GL_BGRA4_ANGLEX;
+            {
+                static constexpr ImageFormatInitInfo kInfo[] = {
+                    {angle::FormatID::B4G4R4A4_UNORM, nullptr},
+                    {angle::FormatID::R8G8B8A8_UNORM, nullptr},
+                };
+                initImageFallback(renderer, kInfo, ArraySize(kInfo));
+            }
+            mActualBufferFormatID         = angle::FormatID::B4G4R4A4_UNORM;
+            mVkBufferFormatIsPacked       = true;
+            mVertexLoadFunction           = CopyNativeVertexData<GLushort, 1, 1, 0>;
+            mVertexLoadRequiresConversion = false;
             break;
 
         case angle::FormatID::B5G5R5A1_UNORM:
-            mIntendedGLFormat              = GL_BGR5_A1_ANGLEX;
-            mActualSampleOnlyImageFormatID = angle::FormatID::B5G5R5A1_UNORM;
-            mImageInitializerFunction      = nullptr;
-            mActualBufferFormatID          = angle::FormatID::B5G5R5A1_UNORM;
-            mVkBufferFormatIsPacked        = true;
-            mVertexLoadFunction            = CopyNativeVertexData<GLushort, 1, 1, 0>;
-            mVertexLoadRequiresConversion  = false;
+            mIntendedGLFormat = GL_BGR5_A1_ANGLEX;
+            {
+                static constexpr ImageFormatInitInfo kInfo[] = {
+                    {angle::FormatID::B5G5R5A1_UNORM, nullptr},
+                    {angle::FormatID::R8G8B8A8_UNORM, nullptr},
+                };
+                initImageFallback(renderer, kInfo, ArraySize(kInfo));
+            }
+            mActualBufferFormatID         = angle::FormatID::B5G5R5A1_UNORM;
+            mVkBufferFormatIsPacked       = true;
+            mVertexLoadFunction           = CopyNativeVertexData<GLushort, 1, 1, 0>;
+            mVertexLoadRequiresConversion = false;
             break;
 
         case angle::FormatID::B5G6R5_UNORM:
-            mIntendedGLFormat              = GL_BGR565_ANGLEX;
-            mActualSampleOnlyImageFormatID = angle::FormatID::B5G6R5_UNORM;
-            mImageInitializerFunction      = nullptr;
-            mActualBufferFormatID          = angle::FormatID::B5G6R5_UNORM;
-            mVkBufferFormatIsPacked        = true;
-            mVertexLoadFunction            = CopyNativeVertexData<GLushort, 1, 1, 0>;
-            mVertexLoadRequiresConversion  = false;
+            mIntendedGLFormat = GL_BGR565_ANGLEX;
+            {
+                static constexpr ImageFormatInitInfo kInfo[] = {
+                    {angle::FormatID::B5G6R5_UNORM, nullptr},
+                    {angle::FormatID::R8G8B8A8_UNORM, nullptr},
+                };
+                initImageFallback(renderer, kInfo, ArraySize(kInfo));
+            }
+            mActualBufferFormatID         = angle::FormatID::B5G6R5_UNORM;
+            mVkBufferFormatIsPacked       = true;
+            mVertexLoadFunction           = CopyNativeVertexData<GLushort, 1, 1, 0>;
+            mVertexLoadRequiresConversion = false;
             break;
 
         case angle::FormatID::B8G8R8A8_TYPELESS:
@@ -2340,7 +2360,7 @@ void Format::initialize(Renderer *renderer, const angle::Format &angleFormat)
             {
                 static constexpr ImageFormatInitInfo kInfo[] = {
                     {angle::FormatID::R5G5B5A1_UNORM, nullptr},
-                    {angle::FormatID::A1R5G5B5_UNORM, nullptr},
+                    {angle::FormatID::R8G8B8A8_UNORM, nullptr},
                 };
                 initImageFallback(renderer, kInfo, ArraySize(kInfo));
             }
@@ -2355,7 +2375,8 @@ void Format::initialize(Renderer *renderer, const angle::Format &angleFormat)
             {
                 static constexpr ImageFormatInitInfo kInfo[] = {
                     {angle::FormatID::R5G6B5_UNORM, nullptr},
-                    {angle::FormatID::B5G6R5_UNORM, nullptr},
+                    {angle::FormatID::R8G8B8A8_UNORM,
+                     Initialize4ComponentData<GLubyte, 0x00, 0x00, 0x00, 0xFF>},
                 };
                 initImageFallback(renderer, kInfo, ArraySize(kInfo));
             }
