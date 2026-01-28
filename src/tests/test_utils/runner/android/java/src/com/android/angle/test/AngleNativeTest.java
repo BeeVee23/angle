@@ -22,10 +22,15 @@ import android.view.View;
 import org.chromium.build.gtest_apk.NativeTestIntent;
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import android.content.res.AssetManager;
 
 public class AngleNativeTest
 {
-    private static final String TAG = "NativeTest";
+    private static final String TAG = "ANGLE_JAVA";
 
     private String mCommandLineFilePath;
     private final StringBuilder mCommandLineFlags = new StringBuilder();
@@ -54,8 +59,72 @@ public class AngleNativeTest
         }
     }
 
+    private void extractAssets(Context context)
+    {
+        String outDir = context.getFilesDir().getParent() + "/chromium_tests_root";
+        Log.i(TAG, "Extracting assets to " + outDir);
+        extractAssetDir(context, "gen", outDir);
+        extractAssetDir(context, "src", outDir);
+    }
+
+    private void extractAssetDir(Context context, String path, String outDir)
+    {
+        try
+        {
+            String[] assets = context.getAssets().list(path);
+            if (assets == null || assets.length == 0)
+            {
+                extractAssetFile(context, path, outDir);
+            }
+            else
+            {
+                File dir = new File(outDir, path);
+                if (!dir.exists() && !dir.mkdirs())
+                {
+                    Log.e(TAG, "Failed to create directory: " + dir.getAbsolutePath());
+                }
+                for (String asset : assets)
+                {
+                    extractAssetDir(context, path + "/" + asset, outDir);
+                }
+            }
+        }
+        catch (IOException e)
+        {
+            Log.e(TAG, "Failed to list assets at " + path, e);
+        }
+    }
+
+    private void extractAssetFile(Context context, String path, String outDir)
+    {
+        File outFile = new File(outDir, path);
+        File parent = outFile.getParentFile();
+        if (parent != null && !parent.exists())
+        {
+            parent.mkdirs();
+        }
+
+        try (InputStream in = context.getAssets().open(path);
+             OutputStream out = new FileOutputStream(outFile))
+        {
+            byte[] buffer = new byte[1024 * 16];
+            int read;
+            while ((read = in.read(buffer)) != -1)
+            {
+                out.write(buffer, 0, read);
+            }
+            Log.i(TAG, "Extracted: " + path);
+        }
+        catch (IOException e)
+        {
+            // Some "directories" might be reported as files but open() fails if they are empty
+            // or special. Just ignore those errors for now as we only care about our trace files.
+        }
+    }
+
     public void postCreate(Activity activity)
     {
+        extractAssets(activity);
         parseArgumentsFromIntent(activity, activity.getIntent());
         mReporter = new TestStatusReporter(activity);
         mReporter.testRunStarted(Process.myPid());
@@ -84,6 +153,21 @@ public class AngleNativeTest
             }
         }
 
+        String traceName = "";
+        try
+        {
+            Bundle metaData = activity.getPackageManager().getActivityInfo(
+                    activity.getComponentName(), android.content.pm.PackageManager.GET_META_DATA).metaData;
+            if (metaData != null)
+            {
+                traceName = metaData.getString("trace_name", "");
+            }
+        }
+        catch (android.content.pm.PackageManager.NameNotFoundException e)
+        {
+            Log.e(TAG, "Failed to load meta-data", e);
+        }
+
         mCommandLineFilePath = intent.getStringExtra(NativeTestIntent.EXTRA_COMMAND_LINE_FILE);
         if (mCommandLineFilePath == null)
         {
@@ -109,7 +193,33 @@ public class AngleNativeTest
             appendCommandLineFlags("--gtest_filter=" + gtestFilter);
         }
 
+        String renderer = intent.getStringExtra("renderer");
+        if (renderer == null)
+        {
+            renderer = "vulkan";
+        }
+
+        if (renderer.equalsIgnoreCase("native"))
+        {
+            appendCommandLineFlags("--use-gl=native");
+        }
+        else
+        {
+            appendCommandLineFlags("--use-gl=angle");
+            appendCommandLineFlags("--use-angle=vulkan");
+        }
+
         mStdoutFilePath = intent.getStringExtra(NativeTestIntent.EXTRA_STDOUT_FILE);
+        if (mStdoutFilePath == null)
+        {
+            String fileName = (traceName.isEmpty() ? "stdout" : traceName) + ".txt";
+            mStdoutFilePath = activity.getFilesDir().getAbsolutePath() + "/" + fileName;
+        }
+        File stdoutFile = new File(mStdoutFilePath);
+        if (stdoutFile.exists())
+        {
+            stdoutFile.delete();
+        }
     }
 
     private void appendCommandLineFlags(String flags)
@@ -160,6 +270,32 @@ public class AngleNativeTest
         Log.i(TAG, "runTests: " + mCommandLineFlags.toString());
         nativeRunTests(mCommandLineFlags.toString(), mCommandLineFilePath, mStdoutFilePath);
         Log.i(TAG, "runTests finished");
+
+        // Print benchmark results to logcat
+        File resultFile = new File(mStdoutFilePath);
+        if (resultFile.exists())
+        {
+            System.out.println("Benchmark Results:");
+            Log.i(TAG, "Benchmark Results:");
+            try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(resultFile)))
+            {
+                String line;
+                while ((line = reader.readLine()) != null)
+                {
+                    System.out.println(line);
+                    Log.i(TAG, line);
+                }
+            }
+            catch (java.io.IOException e)
+            {
+                Log.e(TAG, "Failed to read result file", e);
+            }
+        }
+        else
+        {
+            Log.e(TAG, "Result file not found: " + mStdoutFilePath);
+        }
+
         activity.finish();
         mReporter.testRunFinished(Process.myPid());
     }

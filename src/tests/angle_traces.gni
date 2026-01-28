@@ -64,6 +64,31 @@ template("angle_trace") {
   }
 }
 
+angle_trace_perf_tests_sources = [
+  "$angle_root/src/tests/angle_trace_tests_main.cpp",
+  "$angle_root/src/tests/perf_tests/TracePerfTest.cpp",
+  "$angle_root/src/tests/perf_tests/TracePerfTest.h",
+  "$angle_root/src/tests/perf_tests/TracePerfTestCL.cpp",
+]
+
+angle_trace_perf_tests_deps = [
+  "$angle_root:angle_compression",
+  "$angle_root:libEGL",
+  "$angle_root:libGLESv2",
+  "$angle_root/src/tests:angle_perftests_shared",
+  "$angle_root/src/tests:wrap_restricted_trace_gold_tests",
+  "$angle_root/src/tests:wrap_restricted_trace_perf",
+  "$angle_root/src/tests/restricted_traces:gen_trace_list_json",
+  "$angle_root/util:angle_frame_capture_test_utils",
+  "$angle_root/util:angle_png_utils",
+]
+
+angle_trace_perf_tests_data = [
+  "$angle_root/src/tests/py_utils/android_helper.py",
+  "$angle_root/src/tests/perf_tests/angle_trace_tests_expectations.txt",
+  "$angle_root/src/tests/angle_android_test_runner.py",
+]
+
 set_defaults("angle_trace_libs") {
   # Uses a short name to work around file path limits on Windows.
   short_names = false
@@ -135,6 +160,47 @@ template("angle_trace_libs") {
 
     _trace_targets += [ ":$_target" ]
     _trace_lib_files += [ "${root_out_dir}/lib${_target}.so" ]
+
+    if (is_android) {
+      _trace_assets_target = "${_trace}_assets"
+
+      # Create a per-trace trace_list.json
+      _trace_list_file = "$target_gen_dir/trace_list_${_trace}.json"
+      write_file(_trace_list_file, [ _trace ], "json")
+
+      android_assets(_trace_assets_target) {
+        renaming_sources = [
+          "$_trace_dir/$_trace.angledata.gz",
+          "$_trace_dir/$_trace.json",
+          "$angle_root/src/tests/perf_tests/angle_trace_tests_expectations.txt",
+          _trace_list_file,
+        ]
+        renaming_destinations = [
+          "src/tests/restricted_traces/$_trace/$_trace.json",
+          "src/tests/restricted_traces/$_trace/$_trace.angledata.gz",
+          "gen/trace_list.json",
+          "src/tests/perf_tests/angle_trace_tests_expectations.txt",
+        ]
+        disable_compression = true
+      }
+
+      angle_test("angle_trace_tests_${_trace}") {
+        testonly = true
+        sources = angle_trace_perf_tests_sources
+        jinja_variables = [
+          "package_name=com.android.angle.test.trace_${_trace}",
+          "trace_name=${_trace}",
+        ]
+        deps = filter_exclude(
+                   angle_trace_perf_tests_deps,
+                   [ "$angle_root/src/tests/restricted_traces:gen_trace_list_json" ]) + [
+                 ":${_target}",
+                 ":${_trace_assets_target}",
+                 "$angle_root/util:angle_trace_loader",
+               ]
+        data = angle_trace_perf_tests_data
+      }
+    }
   }
 
   angle_shared_library(target_name) {
