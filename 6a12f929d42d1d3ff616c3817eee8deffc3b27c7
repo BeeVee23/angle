@@ -183,6 +183,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4792b638_938191a2",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3614,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T14:33:45Z",
+      "side": 1,
+      "message": "It\u0027s not a Vulkan rule, but yes in ANGLE. Because GL lets the storage image be reinterpreted in any format.",
+      "parentUuid": "e075fe23_765a666f",
+      "range": {
+        "startLine": 3614,
+        "startChar": 8,
+        "endLine": 3614,
+        "endChar": 39
+      },
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a925c37a_a0844e4a",
         "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
         "patchSetId": 1
