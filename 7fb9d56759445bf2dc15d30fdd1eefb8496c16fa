@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd01107f_da1c5078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-28T01:32:14Z",
+      "side": 1,
+      "message": "@ynovikov@chromium.org, shall we add angle_white_box_tests to ANGLE CI to prevent regression on this test suite?",
+      "revId": "7fb9d56759445bf2dc15d30fdd1eefb8496c16fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
