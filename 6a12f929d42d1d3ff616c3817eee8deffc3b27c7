@@ -207,6 +207,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5ece7c3_6e7aafcc",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3614,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-28T14:39:04Z",
+      "side": 1,
+      "message": "`mRequiresMutableStorage` conflates multiple purposes -\n\n1. flag to conditionally add mutable image create flag here - which we can get rid of by explicitly adding the flag when needed\n2. as a proxy for requesting the creation of sRGB image views - for a usecase where an image has a format that doesn\u0027t support sRGB variants but has storage usage we will unnecessarily try to create imageviews for sRGB (and fail as expected). All of this can be avoided by using `mImage-\u003egetViewFormats().size() \u003d\u003d vk::ImageHelper::kImageListFormatCount` as the condition instead\n\nwith these 2 addressed we can get rid of `mRequiresMutableStorage` but going to defer this to a follow up change",
+      "parentUuid": "e075fe23_765a666f",
+      "range": {
+        "startLine": 3614,
+        "startChar": 8,
+        "endLine": 3614,
+        "endChar": 39
+      },
+      "revId": "6a12f929d42d1d3ff616c3817eee8deffc3b27c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a925c37a_a0844e4a",
         "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
         "patchSetId": 1
