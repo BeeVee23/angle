@@ -34,6 +34,24 @@
       "parentUuid": "4974fb81_f6e25399",
       "revId": "73edf180dc8662045c8cddfe8a253a99309b3bb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4bff78_76a1bffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-28T04:00:15Z",
+      "side": 1,
+      "message": "Done. The Android IR bot fails on P4/GLES because the \"supports_noncoherent\" flag is not hooked up (or even exist until Chris\u0027s CL lands) but the rewrite logic uses it. Should be all green after Chris\u0027s CL.",
+      "parentUuid": "b290b403_e2e92c23",
+      "revId": "73edf180dc8662045c8cddfe8a253a99309b3bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
