@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8498ba4f_7ae30853",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:03:12Z",
+      "side": 1,
+      "message": "(N/A with https://chromium-review.googlesource.com/c/angle/angle/+/7524414/comment/6d88ef8c_acc71c2a/)",
+      "parentUuid": "323f64d2_e7395d00",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d10fb2f_329b9c08",
         "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
         "patchSetId": 5
