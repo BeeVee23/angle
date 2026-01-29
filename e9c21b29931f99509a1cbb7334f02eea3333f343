@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b8c37e_943849b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-29T21:33:52Z",
+      "side": 1,
+      "message": "had a sync offline -\n1. intent was to delay the reinitialization of VkImage when a texture is bound as an image to only when the image format was respecified\n2. adding this optimization of delaying VkImage reinitialization will sufficient testing to make sure interaction between existing code paths and the optimizations don\u0027t regress\n3. there is not enough real world data to show there is perf hit due to early / proactive reinitialization VkImage as soon as a texture is bound as an image. The cost of going through a test plan and gathering data outweighs the perf benefits for now\n\nconclusion - defer the optimization to a follow up change when we have concrete data showing perf degradation",
+      "parentUuid": "55c5341b_5922cff2",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a26ae4_9b7c0f9a",
@@ -175,6 +193,24 @@
       "side": 1,
       "message": "The current CL will respecify the image and blow up.",
       "parentUuid": "4769e850_13428036",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b39e028_363cc1d3",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-29T21:33:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "397128a6_e65a4970",
       "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
