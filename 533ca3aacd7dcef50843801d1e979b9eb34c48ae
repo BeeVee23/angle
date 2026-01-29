@@ -39,6 +39,30 @@
       },
       "revId": "533ca3aacd7dcef50843801d1e979b9eb34c48ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2576d6_f79b744e",
+        "filename": "infra/config/generated/builders/gn_args_locations.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-01-29T19:26:17Z",
+      "side": 1,
+      "message": "\u003e I find it confusing that the trybots are still in \"angle\" group.\n\nThis was an oversight from me. It should have been \"try\". Updated.\n\n\u003e How about naming the new group \"angle_v2\"? Or the old group \"angle_legacy\"?\n\nUsing `angle_v2` for the new group wouldn\u0027t give us the primary benefit we\u0027re looking for (`builder_group` \u003d\u003d console name) unless we also rename the consoles. Using `angle_legacy` would work, but I\u0027d prefer to avoid touching the legacy builders if possible since they should be going away in the near future.\n\nI\u0027ll stick with \"ci\" and \"try\" for now. This should be relatively easy to change if we want in the future since there aren\u0027t any side effects from moving builder groups/consoles like there are with renaming builders.",
+      "parentUuid": "d14b8f02_348788ca",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "533ca3aacd7dcef50843801d1e979b9eb34c48ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
