@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8ef73d_7814d638",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-29T05:26:20Z",
+      "side": 1,
+      "message": "`mergeRanges[attribIndex]` is changed to` mergedRanges[mergedAttribIdx]`. Is this intentional?",
+      "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
