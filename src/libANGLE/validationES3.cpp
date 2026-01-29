@@ -3227,7 +3227,9 @@ bool ValidateGetIntegeri_vRobustANGLE(const Context *context,
         return false;
     }
 
-    GLsizei numParams;
+    // Initialize to max value to make sure the paramCount validation fails if
+    // the variable is not set to the actual number of returned parameters.
+    GLsizei numParams = std::numeric_limits<GLsizei>::max();
     if (!ValidateIndexedStateQuery(context, entryPoint, target, index, data, &numParams))
     {
         return false;
@@ -3264,7 +3266,9 @@ bool ValidateGetInteger64i_vRobustANGLE(const Context *context,
         return false;
     }
 
-    GLsizei numParams;
+    // Initialize to max value to make sure the paramCount validation fails if
+    // the variable is not set to the actual number of returned parameters.
+    GLsizei numParams = std::numeric_limits<GLsizei>::max();
     if (!ValidateIndexedStateQuery(context, entryPoint, target, index, data, &numParams))
     {
         return false;
@@ -4550,8 +4554,7 @@ bool ValidateGetInteger64v(const Context *context,
                            GLenum pname,
                            const GLint64 *data)
 {
-    unsigned int numParams;
-    return ValidateStateQuery(context, entryPoint, pname, data, &numParams);
+    return ValidateStateQuery(context, entryPoint, pname, data, nullptr);
 }
 
 bool ValidateIsSampler(const Context *context, angle::EntryPoint entryPoint, SamplerID sampler)
