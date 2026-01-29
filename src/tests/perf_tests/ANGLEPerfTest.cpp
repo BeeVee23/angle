@@ -370,6 +370,14 @@ void ANGLEPerfTest::run()
 
     for (uint32_t trial = 0; trial < numTrials; ++trial)
     {
+        // #if defined(ANGLE_PLATFORM_ANDROID)
+        //         __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+        //                             "running trial %d:", trial);
+        //         __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+        //                     "gTrialTimeSeconds %d:", gTrialTimeSeconds);
+        //         __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+        //             "mStepsToRun %d:", mStepsToRun);
+        // #endif
         runTrial(gTrialTimeSeconds, mStepsToRun, RunTrialPolicy::RunContinuously);
         processResults();
         if (gVerboseLogging)
@@ -466,6 +474,11 @@ void ANGLEPerfTest::runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolic
                 {
                     printf("Stopping test after %d total steps.\n", mTotalNumStepsPerformed);
                 }
+                // #if defined(ANGLE_PLATFORM_ANDROID)
+                //                 __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+                //                                     "Stopping test after %d total steps.",
+                //                                     mTotalNumStepsPerformed);
+                // #endif
                 mRunning = false;
                 break;
             }
@@ -476,6 +489,11 @@ void ANGLEPerfTest::runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolic
                     printf("Stopping test after %.2lf seconds.\n",
                            mTrialTimer.getElapsedWallClockTime());
                 }
+                // #if defined(ANGLE_PLATFORM_ANDROID)
+                //                 __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+                //                                     "Stopping test after %.2lf seconds.",
+                //                                     mTrialTimer.getElapsedWallClockTime());
+                // #endif
                 mRunning = false;
                 break;
             }
@@ -485,6 +503,11 @@ void ANGLEPerfTest::runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolic
                 {
                     printf("Stopping test after %d trial steps.\n", mTrialNumStepsPerformed);
                 }
+                // #if defined(ANGLE_PLATFORM_ANDROID)
+                //                 __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+                //                                     "Stopping test after %d trial steps.",
+                //                                     mTrialNumStepsPerformed);
+                // #endif
                 mRunning = false;
                 break;
             }
