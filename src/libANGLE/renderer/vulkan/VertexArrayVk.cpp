@@ -97,78 +97,99 @@ gl::AttributesMask MergeClientAttribsRange(
     std::array<size_t, gl::MAX_VERTEX_ATTRIBS> &mergedIndexesOut)
 {
     ASSERT(renderer->getFeatures().enableMergeClientAttribBuffer.enabled);
-    gl::AttributesMask attributeMaskCanCombine;
-    gl::AttributesMask mergedAttribMask;
-    std::vector<size_t> combinableAttribIndices;
 
-    combinableAttribIndices.reserve(activeStreamedAttribs.size());
+    gl::AttributesMask mergedAttribMask;
+
+    // Optimization: Use stack memory instead of heap (std::vector) to avoid malloc per draw call.
+    // gl::MAX_VERTEX_ATTRIBS is small (typically 16 or 32).
+    std::array<size_t, gl::MAX_VERTEX_ATTRIBS> sortedIndices;
+    size_t sortedCount = 0;
+
+    // 1. Analyze attributes and calculate individual ranges
     for (size_t attribIndex : activeStreamedAttribs)
     {
         const gl::VertexAttribute &attrib = attribs[attribIndex];
         ASSERT(attrib.enabled);
         const gl::VertexBinding &binding = bindings[attrib.bindingIndex];
-        const vk::Format &vertexFormat   = renderer->getFormat(attrib.format->id);
 
         bool canCombine = ShouldCombineAttributes(renderer, attrib, binding);
-        attributeMaskCanCombine.set(attribIndex, canCombine);
+
+        // Always initialize the output index to point to itself initially
+        mergedIndexesOut[attribIndex] = attribIndex;
+
+        const vk::Format &vertexFormat = renderer->getFormat(attrib.format->id);
+        const GLuint pixelBytes        = vertexFormat.getActualBufferFormat().pixelBytes;
+        const uintptr_t startAddress   = reinterpret_cast<uintptr_t>(attrib.pointer);
+        const size_t srcStride         = binding.getStride();
+
+        // If combining, we copy the full stride (padding included). If not, we might pack tightly.
+        const size_t destStride = canCombine ? srcStride : pixelBytes;
+
+        AttributeRange &range = mergedRangesOut[attribIndex];
+        range.startAddr       = startAddress;
+
+        // Calculate the end address.
+        // Note: usage is (endVertex - 1) because the last vertex only needs 'pixelBytes'
+        // amount of data, not the full stride padding.
+        range.endAddr       = startAddress + (endVertex - 1) * destStride + pixelBytes;
+        range.copyStartAddr = startAddress + startVertex * srcStride;
 
         if (canCombine)
         {
-            combinableAttribIndices.push_back(attribIndex);
+            sortedIndices[sortedCount++] = attribIndex;
         }
-
-        const GLuint pixelBytes      = vertexFormat.getActualBufferFormat().pixelBytes;
-        const size_t destStride      = canCombine ? binding.getStride() : pixelBytes;
-        const uintptr_t startAddress = reinterpret_cast<uintptr_t>(attrib.pointer);
-
-        mergedRangesOut[attribIndex].startAddr = startAddress;
-        mergedRangesOut[attribIndex].endAddr =
-            startAddress + (endVertex - 1) * destStride + pixelBytes;
-        mergedRangesOut[attribIndex].copyStartAddr =
-            startAddress + startVertex * binding.getStride();
-        mergedIndexesOut[attribIndex] = attribIndex;
     }
 
-    if (!attributeMaskCanCombine.any())
+    // Fast exit if we don't have enough attributes to merge
+    if (sortedCount <= 1)
     {
         return mergedAttribMask;
     }
 
-    // Sort attributes eligible for merging based on their memory start address.
-    auto compareRanges = [&mergedRangesOut](size_t a, size_t b) -> bool {
-        return mergedRangesOut[a].startAddr == mergedRangesOut[b].startAddr
-                   ? mergedRangesOut[a].endAddr < mergedRangesOut[b].endAddr
-                   : mergedRangesOut[a].startAddr < mergedRangesOut[b].startAddr;
-    };
-    std::sort(combinableAttribIndices.begin(), combinableAttribIndices.end(), compareRanges);
+    // 2. Sort combinable attributes by memory address (Start Address Ascending)
+    // We sort only the valid portion of the stack array.
+    std::sort(sortedIndices.begin(), sortedIndices.begin() + sortedCount,
+              [&mergedRangesOut](size_t a, size_t b) {
+                  return mergedRangesOut[a].startAddr < mergedRangesOut[b].startAddr;
+              });
 
-    // Merge overlapping or adjacent memory ranges.
-    if (combinableAttribIndices.size() > 1)
+    // 3. Merge Intervals (Linear Scan)
+    // We keep track of a "Group Leader" (currentMergeIndex).
+    // If the next attribute overlaps the Leader, we extend the Leader.
+
+    size_t currentMergeIndex = sortedIndices[0];
+
+    for (size_t i = 1; i < sortedCount; ++i)
     {
-        size_t currentMergeIndex = combinableAttribIndices[0];
-        for (size_t i = 1; i < combinableAttribIndices.size(); ++i)
-        {
-            size_t nextAttribIndex          = combinableAttribIndices[i];
-            AttributeRange &currentRange    = mergedRangesOut[currentMergeIndex];
-            const AttributeRange &nextRange = mergedRangesOut[nextAttribIndex];
+        size_t nextAttribIndex          = sortedIndices[i];
+        AttributeRange &leaderRange     = mergedRangesOut[currentMergeIndex];
+        const AttributeRange &nextRange = mergedRangesOut[nextAttribIndex];
 
-            // If the next attribute's range overlaps or is adjacent to the current merged range
-            if (currentRange.endAddr >= nextRange.startAddr)
-            {
-                // Extend the current merged range
-                currentRange.endAddr = std::max(currentRange.endAddr, nextRange.endAddr);
-                currentRange.copyStartAddr =
-                    std::min(currentRange.copyStartAddr, nextRange.copyStartAddr);
-                // Map the next attribute to the current merged group
-                mergedIndexesOut[nextAttribIndex] = currentMergeIndex;
-                mergedAttribMask.set(currentMergeIndex);
-                mergedAttribMask.set(nextAttribIndex);
-            }
-            else
-            {
-                // No overlap, start a new merged range
-                currentMergeIndex = nextAttribIndex;
-            }
+        // Check for overlap or adjacency:
+        // Leader: [Start ............ End]
+        // Next:              [Start ............ End]
+        if (leaderRange.endAddr >= nextRange.startAddr)
+        {
+            // MERGE:
+            // 1. Extend the leader's end address to cover the next attribute
+            leaderRange.endAddr = std::max(leaderRange.endAddr, nextRange.endAddr);
+
+            // 2. Extend the leader's copy start (min) to cover the next attribute
+            leaderRange.copyStartAddr =
+                std::min(leaderRange.copyStartAddr, nextRange.copyStartAddr);
+
+            // 3. Point the next attribute to the leader index
+            mergedIndexesOut[nextAttribIndex] = currentMergeIndex;
+
+            // 4. Mark both as merged
+            mergedAttribMask.set(currentMergeIndex);
+            mergedAttribMask.set(nextAttribIndex);
+        }
+        else
+        {
+            // NO OVERLAP:
+            // The next attribute becomes the new Leader for subsequent attributes.
+            currentMergeIndex = nextAttribIndex;
         }
     }
 
