@@ -763,6 +763,9 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 // Changing the state of stencil test affects both the front and back funcs.
                 iter.setLaterBit(gl::state::DIRTY_BIT_STENCIL_FUNCS_FRONT);
                 iter.setLaterBit(gl::state::DIRTY_BIT_STENCIL_FUNCS_BACK);
+                // Disabling the stencil test is partially done by setting the writemask to 0, so it
+                // must be marked as dirty as well.
+                iter.setLaterBit(gl::state::DIRTY_BIT_STENCIL_WRITEMASK_FRONT);
                 break;
             case gl::state::DIRTY_BIT_STENCIL_FUNCS_FRONT:
                 if (mRenderPipelineDesc.setStencilFrontFunc(
@@ -773,7 +776,9 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
                 }
 
                 if (mRenderPipelineDesc.setStencilReadMask(
-                        glState.getDepthStencilState().stencilMask))
+                        glState.getDepthStencilState().stencilTest
+                            ? glState.getDepthStencilState().stencilMask
+                            : 0))
                 {
                     invalidateCurrentRenderPipeline();
                 }
@@ -825,7 +830,9 @@ angle::Result ContextWgpu::syncState(const gl::Context *context,
             break;
             case gl::state::DIRTY_BIT_STENCIL_WRITEMASK_FRONT:
                 if (mRenderPipelineDesc.setStencilWriteMask(
-                        glState.getDepthStencilState().stencilWritemask))
+                        glState.getDepthStencilState().stencilTest
+                            ? glState.getDepthStencilState().stencilWritemask
+                            : 0))
                 {
                     invalidateCurrentRenderPipeline();
                 }
@@ -1431,7 +1438,8 @@ angle::Result ContextWgpu::handleDirtyScissor(DirtyBits::Iterator *dirtyBitsIter
 
 angle::Result ContextWgpu::handleDirtyStencilRef(DirtyBits::Iterator *dirtyBitsIterator)
 {
-    if (!mState.getDepthStencilState().stencilTest) {
+    if (!mState.getDepthStencilState().stencilTest)
+    {
         // The stencil ref doesn't matter when stencil testing is disabled.
         return angle::Result::Continue;
     }
