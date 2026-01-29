@@ -7389,34 +7389,48 @@ void Context::getShaderSource(ShaderProgramID shader,
 
 void Context::getUniformfv(ShaderProgramID program, UniformLocation location, GLfloat *params)
 {
-    Program *programObject = getProgramResolveLink(program);
-    ASSERT(programObject);
-    programObject->getExecutable().getUniformfv(this, location, params);
+    getUniformfvRobust(program, location, 0, nullptr, params);
 }
 
-void Context::getUniformfvRobust(ShaderProgramID program,
-                                 UniformLocation location,
+void Context::getUniformfvRobust(ShaderProgramID programPacked,
+                                 UniformLocation locationPacked,
                                  GLsizei bufSize,
                                  GLsizei *length,
                                  GLfloat *params)
 {
-    getUniformfv(program, location, params);
+    const Program *programObject = getProgramResolveLink(programPacked);
+    ASSERT(programObject != nullptr);
+    const ProgramExecutable &executable = programObject->getExecutable();
+
+    executable.getUniformfv(this, locationPacked, params);
+
+    if (length != nullptr)
+    {
+        *length = VariableComponentCount(executable.getUniformByLocation(locationPacked).getType());
+    }
 }
 
 void Context::getUniformiv(ShaderProgramID program, UniformLocation location, GLint *params)
 {
-    Program *programObject = getProgramResolveLink(program);
-    ASSERT(programObject);
-    programObject->getExecutable().getUniformiv(this, location, params);
+    getUniformivRobust(program, location, 0, nullptr, params);
 }
 
-void Context::getUniformivRobust(ShaderProgramID program,
-                                 UniformLocation location,
+void Context::getUniformivRobust(ShaderProgramID programPacked,
+                                 UniformLocation locationPacked,
                                  GLsizei bufSize,
                                  GLsizei *length,
                                  GLint *params)
 {
-    getUniformiv(program, location, params);
+    const Program *programObject = getProgramResolveLink(programPacked);
+    ASSERT(programObject != nullptr);
+    const ProgramExecutable &executable = programObject->getExecutable();
+
+    executable.getUniformiv(this, locationPacked, params);
+
+    if (length != nullptr)
+    {
+        *length = VariableComponentCount(executable.getUniformByLocation(locationPacked).getType());
+    }
 }
 
 GLint Context::getUniformLocation(ShaderProgramID program, const GLchar *name)
@@ -7819,17 +7833,25 @@ void Context::resumeTransformFeedback()
 
 void Context::getUniformuiv(ShaderProgramID program, UniformLocation location, GLuint *params)
 {
-    const Program *programObject = getProgramResolveLink(program);
-    programObject->getExecutable().getUniformuiv(this, location, params);
+    getUniformuivRobust(program, location, 0, nullptr, params);
 }
 
-void Context::getUniformuivRobust(ShaderProgramID program,
-                                  UniformLocation location,
+void Context::getUniformuivRobust(ShaderProgramID programPacked,
+                                  UniformLocation locationPacked,
                                   GLsizei bufSize,
                                   GLsizei *length,
                                   GLuint *params)
 {
-    getUniformuiv(program, location, params);
+    const Program *programObject = getProgramResolveLink(programPacked);
+    ASSERT(programObject != nullptr);
+    const ProgramExecutable &executable = programObject->getExecutable();
+
+    executable.getUniformuiv(this, locationPacked, params);
+
+    if (length != nullptr)
+    {
+        *length = VariableComponentCount(executable.getUniformByLocation(locationPacked).getType());
+    }
 }
 
 GLint Context::getFragDataLocation(ShaderProgramID program, const GLchar *name)
@@ -8488,10 +8510,7 @@ void Context::getnUniformfv(ShaderProgramID program,
                             GLsizei bufSize,
                             GLfloat *params)
 {
-    Program *programObject = getProgramResolveLink(program);
-    ASSERT(programObject);
-
-    programObject->getExecutable().getUniformfv(this, location, params);
+    getUniformfvRobust(program, location, bufSize, nullptr, params);
 }
 
 void Context::getnUniformiv(ShaderProgramID program,
@@ -8499,10 +8518,7 @@ void Context::getnUniformiv(ShaderProgramID program,
                             GLsizei bufSize,
                             GLint *params)
 {
-    Program *programObject = getProgramResolveLink(program);
-    ASSERT(programObject);
-
-    programObject->getExecutable().getUniformiv(this, location, params);
+    getUniformivRobust(program, location, bufSize, nullptr, params);
 }
 
 void Context::getnUniformuiv(ShaderProgramID program,
@@ -8510,10 +8526,7 @@ void Context::getnUniformuiv(ShaderProgramID program,
                              GLsizei bufSize,
                              GLuint *params)
 {
-    Program *programObject = getProgramResolveLink(program);
-    ASSERT(programObject);
-
-    programObject->getExecutable().getUniformuiv(this, location, params);
+    getUniformuivRobust(program, location, bufSize, nullptr, params);
 }
 
 GLboolean Context::isFenceNV(FenceNVID fence) const
