@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6249023_036d8b38",
+        "filename": "src/tests/compiler_tests/OVR_multiview_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T03:00:35Z",
+      "side": 0,
+      "message": "Most of the tests from here and below are bogus (also the duplicates in the multiview2 suite). It doesn\u0027t matter one bit how exactly ANGLE is emulating the extension as long as it works, and that\u0027s tested elsewhere already. I only noticed `ViewIDAndInstanceIDHaveCorrectValues` trying to verify that instanced draw splits the instances between `gl_InstanceID` and `gl_ViewID_OVR`, and I added a new functional test to make sure that\u0027s correct for good measure.",
+      "revId": "64d212900969844d8e7e26baae606bc63915a44b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
