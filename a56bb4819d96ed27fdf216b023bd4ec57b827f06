@@ -16,6 +16,23 @@
       "message": "anything else here?",
       "revId": "a56bb4819d96ed27fdf216b023bd4ec57b827f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bac0bc_138ada78",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:47:23Z",
+      "side": 1,
+      "message": "Future proof if `DeriveCreateInfoPNext` ever gets another struct to chain:\n\n```suggestion\n            vk::AddToPNextChain(\u0026swapchainInfo, pNext);\n```",
+      "revId": "a56bb4819d96ed27fdf216b023bd4ec57b827f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
