@@ -16,6 +16,24 @@
       "message": "nit: Suggest moving above the giant `if`, so the CL stuff doesn\u0027t end up in the middle of the function.",
       "revId": "8070e934497351f72989633e6047ae6a80f58517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcf282c_bfa56f43",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6864,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T21:55:17Z",
+      "side": 1,
+      "message": "How about move all CL specific features into its own function?\n  https://chromium-review.googlesource.com/c/angle/angle/+/7533678",
+      "parentUuid": "6e533817_7fb1160f",
+      "revId": "8070e934497351f72989633e6047ae6a80f58517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
