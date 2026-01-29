@@ -16,6 +16,24 @@
       "message": "`mergeRanges[attribIndex]` is changed to` mergedRanges[mergedAttribIdx]`. Is this intentional?",
       "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2232f029_da935afb",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T17:28:47Z",
+      "side": 1,
+      "message": "Right, it is intentional. In next CL, it will be attributes that actually \"merged\".",
+      "parentUuid": "fd8ef73d_7814d638",
+      "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
