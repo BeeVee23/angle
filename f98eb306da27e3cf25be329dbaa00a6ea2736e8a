@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323f64d2_e7395d00",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:02:36Z",
+      "side": 1,
+      "message": "Suggest asserting that the state is static. Alternatively, just do the feature check here and no-op the call automatically, so VertexArrayVk doesn\u0027t have to worry about static vs dynamic state.",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d10fb2f_329b9c08",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:02:36Z",
+      "side": 1,
+      "message": "One behavior change is that if there\u0027s only a single attribute, we used to return a single bit in `mergedAttribMask`, but now we return none. Is that intentional?\n\nIf that\u0027s on purpose, suggest `return {};` here, and move `mergedAttribMask` declaration to above the the for loop below.",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7124a05_e951de5d",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:02:36Z",
+      "side": 1,
+      "message": "```suggestion\n                                           stride, nullptr));\n```",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d88ef8c_acc71c2a",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:02:36Z",
+      "side": 1,
+      "message": "This is a little odd, I don\u0027t see anywhere else the VertexArray code trying to manage graphics state. It\u0027s _correct_ AFAICT, but I think it\u0027d be cleaner if a `bool *anyStridesChangedOut` function param was set here, and then `ContextVk::setupDraw` (caller of this function) would adjust the graphics state and set its dirty bits as needed.",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3994dbf8_c6a0a036",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4287,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:02:36Z",
+      "side": 1,
+      "message": "```suggestion\n        updateVertexInputWithStride(contextVk, transition, attribIndex, stride);\n```",
+      "range": {
+        "startLine": 4284,
+        "startChar": 0,
+        "endLine": 4287,
+        "endChar": 68
+      },
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
