@@ -52,6 +52,24 @@
       "parentUuid": "2232f029_da935afb",
       "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bd132b_c7a06dff",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-29T18:48:03Z",
+      "side": 1,
+      "message": "I see, thank you!",
+      "parentUuid": "8a08d582_15d375a9",
+      "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
