@@ -20,7 +20,7 @@
   "scripts/extension_data/swiftshader_win10_gles1.json":
     "bea8e2106d62e1ea0e8938f150865a37",
   "scripts/gl_angle_ext.xml":
-    "953d4fa474131c9c0b2d198649f154fe",
+    "8b3fb12352af89ea72e499d3ff37cce6",
   "scripts/registry_xml.py":
     "b51290658fa62298178113925375d125",
   "src/libANGLE/gen_extensions.py":
