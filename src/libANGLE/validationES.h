@@ -327,14 +327,14 @@ bool ValidateUniformMatrix(const Context *context,
 bool ValidateStateQuery(const Context *context,
                         angle::EntryPoint entryPoint,
                         GLenum pname,
-                        GLenum *nativeType,
-                        unsigned int *numParams);
+                        const void *data,
+                        GLenum *outNativeType,
+                        unsigned int *outNumParams);
 bool ValidateRobustStateQuery(const Context *context,
                               angle::EntryPoint entryPoint,
                               GLenum pname,
-                              GLsizei bufSize,
-                              GLenum *nativeType,
-                              unsigned int *numParams);
+                              GLsizei paramCount,
+                              const void *data);
 
 bool ValidateCopyImageSubDataBase(const Context *context,
                                   angle::EntryPoint entryPoint,
@@ -482,11 +482,13 @@ bool ValidateGenOrDelete(ErrorSet *errors, angle::EntryPoint entryPoint, GLint n
 
 bool ValidateRobustEntryPoint(const Context *context,
                               angle::EntryPoint entryPoint,
-                              GLsizei bufSize);
+                              GLsizei paramCountOrBufSize,
+                              bool usesBufSize = false);
 bool ValidateRobustBufferSize(const Context *context,
                               angle::EntryPoint entryPoint,
-                              GLsizei bufSize,
-                              GLsizei numParams);
+                              GLsizei paramCountOrBufSize,
+                              GLsizei numParamsOrDataSize,
+                              bool usesBufSize = false);
 
 bool ValidateGetFramebufferAttachmentParameterivBase(const Context *context,
                                                      angle::EntryPoint entryPoint,
