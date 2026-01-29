@@ -16,6 +16,24 @@
       "message": "Please rename it to `unusedN` instead. The fuzzer generates a random number for memory that\u0027s laid out over this struct, and uses it to map bugs found to buganizer issues. When the layout changes, there\u0027s some churn where some issues get closed as no-longer-reproducible, then other bugs get filed for the same root causes as if they are new findings.",
       "revId": "cd22b6ab03c323d1587e925100a58ae04629829d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17097e73_e03d508e",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-29T23:19:04Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "62a4ed42_8dc82ab3",
+      "revId": "cd22b6ab03c323d1587e925100a58ae04629829d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
