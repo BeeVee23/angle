@@ -105,6 +105,24 @@
       "parentUuid": "b94012c0_e96bccf5",
       "revId": "a56bb4819d96ed27fdf216b023bd4ec57b827f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8855d4_7a2be6b1",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T17:49:32Z",
+      "side": 1,
+      "message": "Ack, you can go back to what you had.",
+      "parentUuid": "fc4e2452_8159e615",
+      "revId": "a56bb4819d96ed27fdf216b023bd4ec57b827f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
