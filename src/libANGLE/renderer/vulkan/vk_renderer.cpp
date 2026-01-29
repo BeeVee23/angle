@@ -4364,6 +4364,7 @@ angle::Result Renderer::enableDeviceExtensions(vk::ErrorContext *context,
 
     // Initialize features and workarounds.
     initFeatures(deviceExtensionNames, featureOverrides, useVulkanSwapchain, nativeWindowSystem);
+    initOpenCLFeatures(deviceExtensionNames, featureOverrides);
 
     // App based feature overrides.
     appBasedFeatureOverrides(deviceExtensionNames);
@@ -6751,9 +6752,18 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsAstc3d,
                             mTextureCompressionASTC3DFeatures.textureCompressionASTC_3D == VK_TRUE);
 
-    // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    // Features specific to OpenCL backend
-    // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // This feature flag shows reduced CPU instruction.
+    ANGLE_FEATURE_CONDITION(&mFeatures, enableMergeClientAttribBuffer, true);
+}
+
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// Features specific to OpenCL backend
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+void Renderer::initOpenCLFeatures(const vk::ExtensionNameList &deviceExtensionNames,
+                                  const angle::FeatureOverrides &featureOverrides)
+{
+    const bool isSamsung = IsSamsung(mPhysicalDeviceProperties.vendorID);
+
     if (mGlobalOps->getFrontendApi() == GlobalOps::Api::OpenCL)
     {
         ANGLE_FEATURE_CONDITION(
@@ -6859,9 +6869,6 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             mPreferredVectorWidthHalf = 8;
         }
     }
-
-    // This feature flag shows reduced CPU instruction.
-    ANGLE_FEATURE_CONDITION(&mFeatures, enableMergeClientAttribBuffer, true);
 }
 
 void Renderer::appBasedFeatureOverrides(const vk::ExtensionNameList &extensions) {}
