@@ -2798,6 +2798,11 @@ void Context::getTexParameterfvRobust(TextureType target,
                                       GLfloat *params)
 {
     getTexParameterfv(target, pname, params);
+
+    if (length != nullptr)
+    {
+        *length = (pname == GL_TEXTURE_BORDER_COLOR) ? 4 : 1;
+    }
 }
 
 void Context::getTexParameteriv(TextureType target, GLenum pname, GLint *params)
@@ -2825,6 +2830,11 @@ void Context::getTexParameterivRobust(TextureType target,
                                       GLint *params)
 {
     getTexParameteriv(target, pname, params);
+
+    if (length != nullptr)
+    {
+        *length = (pname == GL_TEXTURE_BORDER_COLOR) ? 4 : 1;
+    }
 }
 
 void Context::getTexLevelParameteriv(TextureTarget target, GLint level, GLenum pname, GLint *params)

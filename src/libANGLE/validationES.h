@@ -531,7 +531,7 @@ bool ValidateGetTexParameterBase(const Context *context,
                                  angle::EntryPoint entryPoint,
                                  TextureType target,
                                  GLenum pname,
-                                 GLsizei *length);
+                                 GLsizei *outNumParams);
 
 template <typename ParamType>
 bool ValidateTexParameterBase(const Context *context,
