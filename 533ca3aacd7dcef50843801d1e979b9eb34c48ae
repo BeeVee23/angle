@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "533ca3aacd7dcef50843801d1e979b9eb34c48ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14b8f02_348788ca",
+        "filename": "infra/config/generated/builders/gn_args_locations.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-29T13:41:45Z",
+      "side": 1,
+      "message": "I find it confusing that the trybots are still in \"angle\" group.\nAlso, that we have \"ci\" group and \"ci\" and \"try\" buckets.\nSo, having \"try\" bucket builders in \"ci\" group looks wrong.\nHow about naming the new group \"angle_v2\"?\nOr the old group \"angle_legacy\"?\n\nOr, in Chromium we have \"chromium.angle\" and \"tryserver.chromium.angle\" groups.\nSo, we could have something like \"angle.ci\" and \"angle.try\" groups.\nBut, I think I like a single \"angle_v2\" or \"angle_legacy\" group better. Not sure why Chromium decided to split their CI and Try Starlark configs. Maybe a legacy from buildbot days?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "533ca3aacd7dcef50843801d1e979b9eb34c48ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
