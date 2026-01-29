@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa04cfb0_d49cad4e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T21:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8498ba4f_7ae30853",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d10fb2f_329b9c08",
@@ -49,6 +67,24 @@
       "writtenOn": "2026-01-29T15:02:36Z",
       "side": 1,
       "message": "One behavior change is that if there\u0027s only a single attribute, we used to return a single bit in `mergedAttribMask`, but now we return none. Is that intentional?\n\nIf that\u0027s on purpose, suggest `return {};` here, and move `mergedAttribMask` declaration to above the the for loop below.",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a456f2c7_a739c935",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T21:06:26Z",
+      "side": 1,
+      "message": "That is intentional - when there is only one attribute qualify for merge, there is no actual merge going to happen.\n\nMoved.",
+      "parentUuid": "5d10fb2f_329b9c08",
       "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168fde67_b403be9e",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T21:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7124a05_e951de5d",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d88ef8c_acc71c2a",
@@ -87,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca8ff21_f13cd04c",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T21:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d88ef8c_acc71c2a",
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3994dbf8_c6a0a036",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-01-29T15:02:36Z",
       "side": 1,
       "message": "```suggestion\n        updateVertexInputWithStride(contextVk, transition, attribIndex, stride);\n```",
+      "range": {
+        "startLine": 4284,
+        "startChar": 0,
+        "endLine": 4287,
+        "endChar": 68
+      },
+      "revId": "f98eb306da27e3cf25be329dbaa00a6ea2736e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fcc229_4c5efec5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4287,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T21:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3994dbf8_c6a0a036",
       "range": {
         "startLine": 4284,
         "startChar": 0,
