@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fddde3_2a12386f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-29T22:10:19Z",
+      "side": 1,
+      "message": "thanks for the cleanup",
+      "revId": "ea95643e7abf3f14274b3f5762fdd61e235349fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccec670e_68f62649",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6768,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-29T22:10:19Z",
+      "side": 1,
+      "message": "can move this to the place where you call `initOpenCLFeatures` so you can remove the indentation from the entire block below?",
+      "range": {
+        "startLine": 6767,
+        "startChar": 4,
+        "endLine": 6768,
+        "endChar": 5
+      },
+      "revId": "ea95643e7abf3f14274b3f5762fdd61e235349fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
