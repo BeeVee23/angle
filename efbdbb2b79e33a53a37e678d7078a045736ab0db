@@ -34,6 +34,24 @@
       "parentUuid": "fd8ef73d_7814d638",
       "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a08d582_15d375a9",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-01-29T17:34:54Z",
+      "side": 1,
+      "message": "Sorry, was replied to the wrong comment. This is the exact bug that gemini\u0027s change triggered. Basically before this CL, mergeClientAttribsRange will also copy mergedRangeseven if the specific attribIndex did not get merged. See line 1302 on left side. After this CL, that line gets removed, which means you have to use mergedAttribIdx which will point it to original index slot. Otherwise a lot of test will fail.",
+      "parentUuid": "2232f029_da935afb",
+      "revId": "efbdbb2b79e33a53a37e678d7078a045736ab0db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
