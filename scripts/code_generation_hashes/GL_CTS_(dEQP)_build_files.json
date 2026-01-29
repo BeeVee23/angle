@@ -120,7 +120,7 @@
   "third_party/VK-GL-CTS/src/external/vulkancts/modules/vulkan/ray_query/CMakeLists.txt":
     "e2e1ca16288794542a6da7d323bc2844",
   "third_party/VK-GL-CTS/src/external/vulkancts/modules/vulkan/ray_tracing/CMakeLists.txt":
-    "f12ad2a6e94d6d6e5d51d7c0db39019a",
+    "bf3b31fd6cd108d222a155e9e55de14d",
   "third_party/VK-GL-CTS/src/external/vulkancts/modules/vulkan/reconvergence/CMakeLists.txt":
     "c00ddc8833c41b98d0d70e2067f1c08b",
   "third_party/VK-GL-CTS/src/external/vulkancts/modules/vulkan/renderpass/CMakeLists.txt":
