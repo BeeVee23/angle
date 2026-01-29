@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55c5341b_5922cff2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:43:54Z",
+      "side": 1,
+      "message": "Simplicity. Right now, I can trust that taking the same path as the other vendors works because we have lots of tests that do \"use texture, then use as storage image\".\n\nMaking the situation with your hardware become a tri-state is a fine optimization, you could avoid respecification if the application uses the texture not as storage image once, then as a storage image with a matching format. Before adding an optimization path though, I\u0027d first check if any application actually does that. In most cases, I imagine we never actually recreate the image because the first usage of the texture would be storage image already.\n\nHowever, to gain confidence on the special path for this optimization, you\u0027d need a lot more tests that surely don\u0027t exist. Tests that any permutation of using the texture in a non-storage way, as storage image with the same format, and storage image with different format, doing some repeatedly or alternatingly. Even then, bugs like the one I mentioned in the other comment are hard to trigger with basic tests.\n\nIn conclusion, this needs more comprehensive testing and I question the benefits.",
+      "parentUuid": "72d640c6_8b975143",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57a26ae4_9b7c0f9a",
         "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
         "patchSetId": 6
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "\u003e Bind as image (unused by program)\n\nif it is unused, do we even need to respecify the image at all?",
       "parentUuid": "55918c0d_ee1f7773",
+      "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397128a6_e65a4970",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-29T15:43:54Z",
+      "side": 1,
+      "message": "The current CL will respecify the image and blow up.",
+      "parentUuid": "4769e850_13428036",
       "revId": "e9c21b29931f99509a1cbb7334f02eea3333f343",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
