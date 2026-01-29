@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5aa52a1_89a2783b",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-29T15:24:35Z",
+      "side": 1,
+      "message": "nit: I would also mention that the stencil ref needs to be dirtied too since `handleDirtyStencilRef` behaves differently based on it\u0027s value.",
+      "range": {
+        "startLine": 763,
+        "startChar": 16,
+        "endLine": 763,
+        "endChar": 92
+      },
+      "revId": "79a54f3c79fccb821d36aaa2791d6bc6d89b5bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730f7f8a_14cd1ff2",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-29T15:24:35Z",
+      "side": 1,
+      "message": "should be `!mCommandBuffer.hasSetStencilRefCommand()`",
+      "range": {
+        "startLine": 1445,
+        "startChar": 8,
+        "endLine": 1445,
+        "endChar": 48
+      },
+      "revId": "79a54f3c79fccb821d36aaa2791d6bc6d89b5bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

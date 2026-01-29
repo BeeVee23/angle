@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "473fbd88_e647d9f5",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-01-29T15:24:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a6626bda_69c8ac92",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 782,
+        "endChar": 0
+      },
+      "revId": "a28145cd13a5a94d03f7da011a1dd34ba09622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668dbbb5_efd08544",
