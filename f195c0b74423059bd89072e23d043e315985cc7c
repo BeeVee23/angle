@@ -68,6 +68,24 @@
       "parentUuid": "5befca3a_09521371",
       "revId": "f195c0b74423059bd89072e23d043e315985cc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad71f88_2de96fca",
+        "filename": "src/tests/gl_tests/OcclusionQueriesTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 4074619
+      },
+      "writtenOn": "2026-01-29T17:41:51Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org\nHi. Following up from the other day. Do you think keeping the existing test and adding a 2nd based on your comments is sensible?",
+      "parentUuid": "0dea3952_7782ebf2",
+      "revId": "f195c0b74423059bd89072e23d043e315985cc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
