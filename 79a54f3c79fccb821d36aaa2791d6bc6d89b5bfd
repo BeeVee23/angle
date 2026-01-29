@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ca3a26_062b531f",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-29T21:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5aa52a1_89a2783b",
+      "range": {
+        "startLine": 763,
+        "startChar": 16,
+        "endLine": 763,
+        "endChar": 92
+      },
+      "revId": "79a54f3c79fccb821d36aaa2791d6bc6d89b5bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "730f7f8a_14cd1ff2",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-01-29T15:24:35Z",
       "side": 1,
       "message": "should be `!mCommandBuffer.hasSetStencilRefCommand()`",
+      "range": {
+        "startLine": 1445,
+        "startChar": 8,
+        "endLine": 1445,
+        "endChar": 48
+      },
+      "revId": "79a54f3c79fccb821d36aaa2791d6bc6d89b5bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6d73e4_8a6123cb",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-01-29T21:36:09Z",
+      "side": 1,
+      "message": "😮",
+      "parentUuid": "730f7f8a_14cd1ff2",
       "range": {
         "startLine": 1445,
         "startChar": 8,
