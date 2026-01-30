@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bcac20_677169f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-01-30T17:42:04Z",
+      "side": 1,
+      "message": "This affects 29 goldens on Pixel 6 Android 14, PTAL\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-test/8943/overview",
+      "revId": "ad00a98e67db0038929c52199c040da2766c2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
