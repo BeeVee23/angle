@@ -3538,6 +3538,8 @@ fn builder_finish(mut builder: Box<BuilderWrapper>) -> Box<IR> {
     let mut ir = builder.builder.take_ir();
     transform::propagate_precision::run(&mut ir);
 
+    validator::validate_ir(&ir);
+
     Box::new(ir)
 }
 
