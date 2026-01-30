@@ -6062,7 +6062,6 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
         &mFeatures, supportsSPIRV14,
         ExtensionFound(VK_KHR_SPIRV_1_4_EXTENSION_NAME, deviceExtensionNames) &&
             !(isNvidia && driverVersion < angle::VersionTriple(525, 0, 0)) &&
-            !isQualcommProprietary &&
             !(isARMProprietary && driverVersion < angle::VersionTriple(47, 0, 0)));
 
     // Retain debug info in SPIR-V blob.
