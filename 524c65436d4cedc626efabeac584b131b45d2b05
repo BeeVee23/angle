@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea9346d_f8dbf475",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7014,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-30T01:28:27Z",
+      "side": 1,
+      "message": "Should this be `ANGLE_SKIP_TEST_IF(maxViews \u003e 50)`?",
+      "revId": "524c65436d4cedc626efabeac584b131b45d2b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2614ae_eef740b3",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7162,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-01-30T01:28:27Z",
+      "side": 1,
+      "message": "This seems to be duplicated with `InvalidShaderVersion` test at line 7030 above?",
+      "revId": "524c65436d4cedc626efabeac584b131b45d2b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
