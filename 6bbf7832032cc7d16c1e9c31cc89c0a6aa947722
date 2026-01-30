@@ -50,6 +50,23 @@
       "message": "can one of you hit the submit button?",
       "revId": "6bbf7832032cc7d16c1e9c31cc89c0a6aa947722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9ca7da_aee4c8b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-30T14:24:02Z",
+      "side": 1,
+      "message": "friendly ping!",
+      "revId": "6bbf7832032cc7d16c1e9c31cc89c0a6aa947722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
