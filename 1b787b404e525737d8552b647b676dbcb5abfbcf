@@ -16,6 +16,24 @@
       "message": "Which part of the extension spec does make default framebuffer\u0027s toggling implementation defined?",
       "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6de4a7_fecab739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-30T23:38:08Z",
+      "side": 1,
+      "message": "srgb write control spec requires FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING to be sRGB and gles spec says -\n```\nFor the default framebuffer, color encoding is determined by the implementation.\n```",
+      "parentUuid": "4d65eca2_c6ca6815",
+      "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
