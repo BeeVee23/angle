@@ -34,6 +34,24 @@
       "parentUuid": "4d65eca2_c6ca6815",
       "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd613631_7b247162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-01-30T23:44:07Z",
+      "side": 1,
+      "message": "That does not mean the toggling itself is implementation defined. The correct assertions are:\n- If `FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING` for the default framebuffer is `LINEAR`, then `FRAMEBUFFER_SRGB_EXT` must have no effect on it.\n- If `FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING` for the default framebuffer is `SRGB`, then `FRAMEBUFFER_SRGB_EXT` must toggle it as with framebuffer objects.\n\nWe don\u0027t know the encoding in advance but it can be queried at runtime.",
+      "parentUuid": "ca6de4a7_fecab739",
+      "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
