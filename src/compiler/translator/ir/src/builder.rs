@@ -3536,7 +3536,11 @@ fn builder_finish(mut builder: Box<BuilderWrapper>) -> Box<IR> {
 
     // Propagate precision to constant
     let mut ir = builder.builder.take_ir();
+
+    // debug::dump(&ir);
     transform::propagate_precision::run(&mut ir);
+
+    validator::validate_ir(&ir);
 
     Box::new(ir)
 }
