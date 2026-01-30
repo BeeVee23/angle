@@ -886,18 +886,20 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
 
     mIndexedDirtyBitsMask.set();
 
-    // Once a command buffer is ended, all bindings (through |vkCmdBind*| calls) are lost per Vulkan
-    // spec.  Once a new command buffer is allocated, we must make sure every previously bound
-    // resource is bound again.
-    //
     // Note that currently these dirty bits are set every time a new render pass command buffer is
     // begun.  However, using ANGLE's SecondaryCommandBuffer, the Vulkan command buffer (which is
     // the primary command buffer) is not ended, so technically we don't need to rebind these.
+    mNewRenderPassDirtyBits = DirtyBits{
+        DIRTY_BIT_RENDER_PASS,
+    };
+    // Once a command buffer is ended, all bindings (through |vkCmdBind*| calls) are lost per Vulkan
+    // spec.  Once a new command buffer is allocated, we must make sure every previously bound
+    // resource is bound again.
     mNewGraphicsCommandBufferDirtyBits = DirtyBits{
-        DIRTY_BIT_RENDER_PASS,      DIRTY_BIT_COLOR_ACCESS,    DIRTY_BIT_DEPTH_STENCIL_ACCESS,
-        DIRTY_BIT_PIPELINE_BINDING, DIRTY_BIT_TEXTURES,        DIRTY_BIT_VERTEX_BUFFERS,
-        DIRTY_BIT_INDEX_BUFFER,     DIRTY_BIT_UNIFORM_BUFFERS, DIRTY_BIT_SHADER_RESOURCES,
-        DIRTY_BIT_DESCRIPTOR_SETS,  DIRTY_BIT_DRIVER_UNIFORMS,
+        DIRTY_BIT_COLOR_ACCESS,    DIRTY_BIT_DEPTH_STENCIL_ACCESS, DIRTY_BIT_PIPELINE_BINDING,
+        DIRTY_BIT_TEXTURES,        DIRTY_BIT_VERTEX_BUFFERS,       DIRTY_BIT_INDEX_BUFFER,
+        DIRTY_BIT_UNIFORM_BUFFERS, DIRTY_BIT_SHADER_RESOURCES,     DIRTY_BIT_DESCRIPTOR_SETS,
+        DIRTY_BIT_DRIVER_UNIFORMS,
     };
     if (getFeatures().supportsTransformFeedbackExtension.enabled ||
         getFeatures().emulateTransformFeedback.enabled)
@@ -973,7 +975,9 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
         mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE);
     }
 
-    mNewGraphicsCommandBufferDirtyBits |= mDynamicStateDirtyBits;
+    mNewRenderPassDirtyBits |= mDynamicStateDirtyBits;
+
+    mNewGraphicsCommandBufferDirtyBits |= mNewRenderPassDirtyBits;
 
     mGraphicsDirtyBitHandlers[DIRTY_BIT_MEMORY_BARRIER] =
         &ContextVk::handleDirtyGraphicsMemoryBarrier;
@@ -3763,6 +3767,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     // amount of garbage, also trigger the cleanup.
     mShareGroupVk->cleanupExcessiveRefCountedEventGarbage();
 
+    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
     mComputeDirtyBits |= mNewComputeCommandBufferDirtyBits;
 
     mTotalBufferToImageCopySize       = 0;
@@ -7907,8 +7912,8 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
         return angle::Result::Continue;
     }
 
-    // Set dirty bits if render pass was open (and thus will be closed).
-    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    // We always need to update dynamic state with new render pass.
+    mGraphicsDirtyBits |= mNewRenderPassDirtyBits;
 
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
@@ -8027,12 +8032,12 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
 
     // Set dirty bits that need processing on new render pass on the dirty bits iterator that's
     // being processed right now.
-    dirtyBitsIterator->setLaterBits(mNewGraphicsCommandBufferDirtyBits & dirtyBitMask);
+    dirtyBitsIterator->setLaterBits(mNewRenderPassDirtyBits & dirtyBitMask);
 
     // Additionally, make sure any dirty bits not included in the mask are left for future
-    // processing.  Note that |dirtyBitMask| is removed from |mNewGraphicsCommandBufferDirtyBits|
+    // processing.  Note that |dirtyBitMask| is removed from |mGraphicsDirtyBits|
     // after dirty bits are iterated, so there's no need to mask them out.
-    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    mGraphicsDirtyBits |= mNewRenderPassDirtyBits;
 
     ASSERT(mGraphicsPipelineDesc->getSubpass() == 0);
 
