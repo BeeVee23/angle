@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889ab9de_4c703c9a",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-30T00:28:53Z",
+      "side": 1,
+      "message": "Not sure about this one. What happens if texture is used as storage image, then sRGB settings are changed? Shouldn\u0027t we create the sRGB views regardless of prior storage image usage?\n\nPlease add a test:\n\n* Use texture as storage image, write to it from shader\n* Override sRGB settings\n* Sample from texture \u003c-- should use the correct view",
+      "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9689ae_06b4fc2e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-30T00:28:53Z",
+      "side": 1,
+      "message": "Between doing this here and passing it to `DeriveCreateInfoPNext`, I think it\u0027ll end up safer doing the latter. Then there cannot be any accidental usages of `DeriveCreateInfoPNext` that passes the format list without realizing that full compat is needed.",
+      "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faf52aa_a50aaf7d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-30T00:28:53Z",
+      "side": 1,
+      "message": "Annoying naming nit: Since compatibility sounds like a positive thing, but it actually has an adverse effect on perf:\n\n```suggestion\nenum class ImageFormatReinterpretability\n{\n    Colorspace,\n    Full,\n};\n```",
+      "range": {
+        "startLine": 2113,
+        "startChar": 0,
+        "endLine": 2117,
+        "endChar": 2
+      },
+      "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
