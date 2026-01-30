@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d33414_6c587c86",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7014,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-30T02:36:32Z",
+      "side": 1,
+      "message": "No, it\u0027s correct. If max views is 50, then compilation won\u0027t fail.",
+      "parentUuid": "dea9346d_f8dbf475",
+      "revId": "524c65436d4cedc626efabeac584b131b45d2b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2614ae_eef740b3",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-30T01:28:27Z",
       "side": 1,
       "message": "This seems to be duplicated with `InvalidShaderVersion` test at line 7030 above?",
+      "revId": "524c65436d4cedc626efabeac584b131b45d2b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5c39c0_515897cd",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 7162,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-30T02:36:32Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not sure what the point of the original compiler tests were. The tests below it also say that they test ES3-level things (like `layout(std140)`, `in` etc) in ESSL100 shaders with multiview, which seem unrelated?\n\nMaybe regression test where somehow multiview checks circumvented ES3 checks? Anyway, I don\u0027t mind deleting them, but they are just a few harmless tests we might as well keep.",
+      "parentUuid": "bd2614ae_eef740b3",
       "revId": "524c65436d4cedc626efabeac584b131b45d2b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
