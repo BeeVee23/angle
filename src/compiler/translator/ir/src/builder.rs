@@ -6,6 +6,7 @@
 // to be used by transformations, as they can generate IR more efficiently.
 
 use crate::ir::*;
+use crate::validator::*;
 use crate::*;
 
 // Used when building the IR from GLSL, holds an intermediate block to be filled with instructions.
@@ -739,6 +740,8 @@ pub struct Builder {
     // with it.
     gl_clip_distance_length_var_id: Option<VariableId>,
     gl_cull_distance_length_var_id: Option<VariableId>,
+
+    ir_validator: Validator,
 }
 
 impl Builder {
@@ -752,6 +755,7 @@ impl Builder {
             interm_ids: Vec::new(),
             gl_clip_distance_length_var_id: None,
             gl_cull_distance_length_var_id: None,
+            ir_validator: Validator::new(),
         }
     }
 
@@ -3536,6 +3540,8 @@ fn builder_finish(mut builder: Box<BuilderWrapper>) -> Box<IR> {
 
     // Propagate precision to constant
     let mut ir = builder.builder.take_ir();
+
+    debug::dump(&ir);
     transform::propagate_precision::run(&mut ir);
 
     Box::new(ir)
