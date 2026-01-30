@@ -53,13 +53,300 @@
 //     block being merge and the other discard/return/break/continue, but no such code can be
 //     generated right now).
 use crate::ir::*;
-struct Validator {}
-
-impl Validator {
-    fn new() -> Validator {
-        Validator {}
+pub fn validate_ir(ir: &IR) {
+    let mut validator = Validator::new(ir);
+    validator.validate();
+    if validator.get_validation_errors().len() > 0 {
+        panic!("Internal error: IR validation errors!");
     }
-    fn validate(&mut self, _ir: &IR) -> bool {
-        true
+}
+
+// Validator takes a reference of IR object, and its' lifetime is the same as the lifetime of IR
+// object
+struct Validator<'a> {
+    errors: Vec<String>,
+    ir: &'a IR,
+}
+
+impl<'a> Validator<'a> {
+    pub fn new(ir: &'a IR) -> Validator<'a> {
+        Validator { errors: Vec::new(), ir }
+    }
+
+    // append validation error message
+    fn on_error(&mut self, error: String) {
+        self.errors.push(error);
+    }
+
+    // return a reference to all validation error messages
+    fn get_validation_errors(&mut self) -> &Vec<String> {
+        &self.errors
+    }
+
+    // validation entry point
+    fn validate(&mut self) {
+        self.validate_all_ids_are_present()
+    }
+
+    fn validate_all_ids_are_present(&mut self) {
+        self.validate_all_ids_are_present_in_ir_meta();
+        self.validate_all_ids_are_present_in_ir_function_entries();
+    }
+
+    fn validate_all_ids_are_present_in_ir_meta(&mut self) {
+        // validate constants type_id
+        let max_type_id = self.ir.meta.all_types().len() as u32;
+        for (constant_index, constant) in self.ir.meta.all_constants().iter().enumerate() {
+            if constant.type_id.id >= max_type_id {
+                self.on_error(format!(
+                    "constant {constant_index} uses invalid type {}",
+                    constant.type_id.id
+                ));
+            }
+        }
+        // validate variables type_id
+        for (variable_index, variable) in self.ir.meta.all_variables().iter().enumerate() {
+            if variable.type_id.id >= max_type_id {
+                self.on_error(format!(
+                    "variable {variable_index} uses invalid type {}",
+                    variable.type_id.id
+                ));
+            }
+        }
+        // validate function return type_id
+        for (function_index, function) in self.ir.meta.all_functions().iter().enumerate() {
+            if function.return_type_id.id >= max_type_id {
+                self.on_error(format!(
+                    "function {function_index} uses invalid return type {}",
+                    function.return_type_id.id
+                ));
+            }
+        }
+
+        // Validate global_variables have valid variable_id
+        let max_variable_id = self.ir.meta.all_variables().len() as u32;
+        for (global_variable_index, global_variable) in
+            self.ir.meta.all_global_variables().iter().enumerate()
+        {
+            if global_variable.id >= max_variable_id {
+                self.on_error(format!(
+                    "global_variable {global_variable_index} uses invalid variable id {}",
+                    global_variable.id
+                ));
+            }
+        }
+
+        // validate variables_pending_zero_initialization have valid variable_id
+        for (variable_pending_zero_initialization_index, variable_id) in
+            self.ir.meta.get_variables_pending_zero_initialization().iter().enumerate()
+        {
+            if variable_id.id >= max_variable_id {
+                self.on_error(format!("variable_pending_zero_initialization {variable_pending_zero_initialization_index} uses invalid variable id {}", variable_id.id));
+            }
+        }
+    }
+
+    fn validate_all_ids_are_present_in_ir_function_entries(&mut self) {
+        for block in &self.ir.function_entries {
+            if let Some(valid_block) = block {
+                self.validate_all_ids_are_present_in_block(&valid_block);
+            }
+        }
+    }
+
+    // TODO
+    // Write a helper function that walks through blocks and instructions in them once and
+    // collect all information needed for validations
+
+    fn validate_all_ids_are_present_in_block(&mut self, block: &Block) {
+        // validate block variables
+        let max_variable_id = self.ir.meta.all_variables().len() as u32;
+        for variable in &block.variables {
+            if variable.id >= max_variable_id {
+                self.on_error(format!("invalid variable id {}", variable.id));
+            }
+        }
+        // validate input
+        if let Some(valid_input) = block.input {
+            self.validate_typed_register_id(&valid_input);
+        }
+        // validate instructions
+        for instruction in &block.instructions {
+            let (opcode, result) = instruction.get_op_and_result(&self.ir.meta);
+            self.validate_instruction_op_code_typed_id_parameters(opcode);
+            if let Some(instruction_result) = result {
+                self.validate_typed_register_id(&instruction_result);
+            }
+        }
+        // validate merge_block
+        if let Some(valid_merge_block) = &block.merge_block {
+            self.validate_all_ids_are_present_in_block(valid_merge_block.as_ref());
+        }
+        // validate loop_condition
+        if let Some(valid_loop_condition) = &block.loop_condition {
+            self.validate_all_ids_are_present_in_block(valid_loop_condition.as_ref());
+        }
+        // validate block1
+        if let Some(valid_block1) = &block.block1 {
+            self.validate_all_ids_are_present_in_block(valid_block1.as_ref());
+        }
+        // validate block2
+        if let Some(valid_block2) = &block.block2 {
+            self.validate_all_ids_are_present_in_block(valid_block2.as_ref());
+        }
+        // validate case_blocks
+        for case_block in &block.case_blocks {
+            self.validate_all_ids_are_present_in_block(&case_block);
+        }
+    }
+
+    // Validate TypedId OpCode parameters
+    fn validate_instruction_op_code_typed_id_parameters(&mut self, op_code: &OpCode) {
+        match op_code {
+            // OpCode that does not take any parameters: do nothing
+            OpCode::MergeInput
+            | OpCode::Discard
+            | OpCode::Break
+            | OpCode::Continue
+            | OpCode::Passthrough
+            | OpCode::NextBlock
+            | OpCode::Loop
+            | OpCode::DoLoop
+            | OpCode::Return(None)
+            | OpCode::Merge(None) => (),
+            // OpCode that takes in Vec<TypedId> params, verify Vec<TypedId> params
+            OpCode::Call(_, params)
+            | OpCode::ConstructVectorFromMultiple(params)
+            | OpCode::ConstructMatrixFromMultiple(params)
+            | OpCode::ConstructStruct(params)
+            | OpCode::ConstructArray(params)
+            | OpCode::BuiltIn(_, params) => {
+                for param in params {
+                    self.validate_typed_id(param);
+                }
+            }
+            // OpCode that takes in TypedId params, verify TypedId
+            OpCode::Return(Some(id))
+            | OpCode::Merge(Some(id))
+            | OpCode::If(id)
+            | OpCode::LoopIf(id)
+            | OpCode::Switch(id, _)
+            | OpCode::ExtractVectorComponent(id, _)
+            | OpCode::ExtractVectorComponentMulti(id, _)
+            | OpCode::ExtractStructField(id, _)
+            | OpCode::ConstructScalarFromScalar(id)
+            | OpCode::ConstructVectorFromScalar(id)
+            | OpCode::ConstructMatrixFromScalar(id)
+            | OpCode::ConstructMatrixFromMatrix(id)
+            | OpCode::AccessVectorComponent(id, _)
+            | OpCode::AccessVectorComponentMulti(id, _)
+            | OpCode::AccessStructField(id, _)
+            | OpCode::Load(id)
+            | OpCode::Alias(id)
+            | OpCode::Unary(_, id) => {
+                self.validate_typed_id(id);
+            }
+            // OpCode that takes two TypedId, verify both TypedId
+            OpCode::ExtractVectorComponentDynamic(lhs, rhs)
+            | OpCode::ExtractMatrixColumn(lhs, rhs)
+            | OpCode::ExtractArrayElement(lhs, rhs)
+            | OpCode::AccessVectorComponentDynamic(lhs, rhs)
+            | OpCode::AccessMatrixColumn(lhs, rhs)
+            | OpCode::AccessArrayElement(lhs, rhs)
+            | OpCode::Store(lhs, rhs)
+            | OpCode::Binary(_, lhs, rhs) => {
+                self.validate_typed_id(lhs);
+                self.validate_typed_id(rhs);
+            }
+            // OpCode that takes compound TypedId
+            OpCode::Texture(texture_op, sampler, coord) => {
+                self.validate_typed_id(sampler);
+                self.validate_typed_id(coord);
+                match texture_op {
+                    TextureOpCode::Implicit { is_proj: _, offset }
+                    | TextureOpCode::Gather { offset } => {
+                        if let Some(valid_offset) = offset {
+                            self.validate_typed_id(valid_offset);
+                        }
+                    }
+                    TextureOpCode::Compare { compare } => {
+                        self.validate_typed_id(compare);
+                    }
+                    TextureOpCode::Lod { is_proj: _, lod, offset } => {
+                        self.validate_typed_id(lod);
+                        if let Some(valid_offset) = offset {
+                            self.validate_typed_id(valid_offset);
+                        }
+                    }
+                    TextureOpCode::CompareLod { compare, lod } => {
+                        self.validate_typed_id(compare);
+                        self.validate_typed_id(lod);
+                    }
+                    TextureOpCode::Bias { is_proj: _, bias, offset } => {
+                        self.validate_typed_id(bias);
+                        if let Some(valid_offset) = offset {
+                            self.validate_typed_id(valid_offset);
+                        }
+                    }
+                    TextureOpCode::CompareBias { compare, bias } => {
+                        self.validate_typed_id(compare);
+                        self.validate_typed_id(bias);
+                    }
+                    TextureOpCode::Grad { is_proj: _, dx, dy, offset } => {
+                        self.validate_typed_id(dx);
+                        self.validate_typed_id(dy);
+                        if let Some(valid_offset) = offset {
+                            self.validate_typed_id(valid_offset);
+                        }
+                    }
+                    TextureOpCode::GatherComponent { component, offset } => {
+                        self.validate_typed_id(component);
+                        if let Some(valid_offset) = offset {
+                            self.validate_typed_id(valid_offset);
+                        }
+                    }
+                    TextureOpCode::GatherRef { refz, offset } => {
+                        self.validate_typed_id(refz);
+                        if let Some(valid_offset) = offset {
+                            self.validate_typed_id(valid_offset);
+                        }
+                    }
+                }
+            }
+        };
+    }
+
+    fn validate_typed_register_id(&mut self, result: &TypedRegisterId) {
+        let max_register_id = self.ir.meta.all_instruction_registers().len() as u32;
+        let max_type_id = self.ir.meta.all_types().len() as u32;
+        if result.id.id >= max_register_id {
+            self.on_error(format!("instruction result has invalid RegisterId {}", result.id.id));
+        }
+        if result.type_id.id >= max_type_id {
+            self.on_error(format!("instruction result has invalid TypeId {}", result.type_id.id));
+        }
+    }
+
+    fn validate_typed_id(&mut self, typed_id: &TypedId) {
+        let all_instruction_registers = self.ir.meta.all_instruction_registers().len() as u32;
+        let max_constant_id = self.ir.meta.all_constants().len() as u32;
+        let max_variable_id = self.ir.meta.all_variables().len() as u32;
+        match typed_id.id {
+            Id::Register(_) => {
+                if typed_id.type_id.id >= all_instruction_registers {
+                    self.on_error(format!("invalid register id {}", typed_id.type_id.id));
+                }
+            }
+            Id::Constant(_) => {
+                if typed_id.type_id.id >= max_constant_id {
+                    self.on_error(format!("invalid constant id {}", typed_id.type_id.id));
+                }
+            }
+            Id::Variable(_) => {
+                if typed_id.type_id.id >= max_variable_id {
+                    self.on_error(format!("invalid variable id {}", typed_id.type_id.id));
+                }
+            }
+        }
     }
 }
