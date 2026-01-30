@@ -53,13 +53,126 @@
 //     block being merge and the other discard/return/break/continue, but no such code can be
 //     generated right now).
 use crate::ir::*;
-struct Validator {}
+pub struct Validator {}
 
 impl Validator {
-    fn new() -> Validator {
+    pub fn new() -> Validator {
         Validator {}
     }
-    fn validate(&mut self, _ir: &IR) -> bool {
+    pub fn validate(&mut self, _ir: &IR) -> bool {
+        if !self.validate_all_ids_are_present(_ir) {
+            println!("!!!!!!!!!!!!!!!!!Validation failed");
+            return false;
+        }
+        println!("!!!!!!!!!!!!!!!Validation passed");
         true
+    }
+
+    fn validate_all_ids_are_present(&self, _ir: &IR) -> bool {
+        // validate constants type_id
+        let max_type_id = _ir.meta.all_types().len() as u32;
+        for constant in _ir.meta.all_constants() {
+            if constant.type_id.id >= max_type_id {
+                return false;
+            }
+        }
+        // validate variables type_id
+        for variable in _ir.meta.all_variables() {
+            if variable.type_id.id >= max_type_id {
+                return false;
+            }
+        }
+        // validate function return type_id
+        for function in _ir.meta.all_functions() {
+            if function.return_type_id.id >= max_type_id {
+                return false;
+            }
+        }
+
+        // Validate instruction TypedRegisterId type_id
+        // Need to get each instruction from Block.instructions
+
+        // Validate global_variables have valid variable_id
+        let max_variable_id = _ir.meta.all_variables().len() as u32;
+        for global_variable in _ir.meta.all_global_variables() {
+            if global_variable.id >= max_variable_id {
+                return false;
+            }
+        }
+
+        // Validate image_type_map
+        for ((_image_basic_type, _image_type), image_type_id) in _ir.meta.get_image_type_map() {
+            if image_type_id.id >= max_type_id {
+                return false;
+            }
+        }
+
+        // validate array_type_map
+        for ((array_basic_type, _array_len), array_type_id) in _ir.meta.get_array_type_map() {
+            if array_basic_type.id >= max_type_id {
+                return false;
+            }
+            if array_type_id.id >= max_type_id {
+                return false;
+            }
+        }
+
+        // validate pointer_type_map
+        for (pointer_pointed_to_data_type, pointer_type) in _ir.meta.get_pointer_type_map() {
+            if pointer_pointed_to_data_type.id >= max_type_id {
+                return false;
+            }
+            if pointer_type.id >= max_type_id {
+                return false;
+            }
+        }
+
+        // validate float_constant_map
+        let max_constant_id = _ir.meta.all_constants().len() as u32;
+        for (_float_constant, constant_id) in _ir.meta.get_float_constant_map() {
+            if constant_id.id >= max_constant_id {
+                return false;
+            }
+        }
+
+        // validate int_constant_map
+        for (_int_constant, constant_id) in _ir.meta.get_int_constant_map() {
+            if constant_id.id >= max_constant_id {
+                return false;
+            }
+        }
+
+        // validate uint_constant_map
+        for (_uint_constant, constant_id) in _ir.meta.get_uint_constant_map() {
+            if constant_id.id >= max_constant_id {
+                return false;
+            }
+        }
+
+        // validate composite_constant_map
+        for ((base_type, constant_id_vec), constant_composite_id) in
+            _ir.meta.get_composite_constant_map()
+        {
+            if base_type.id >= max_type_id {
+                return false;
+            }
+            for constant_id in constant_id_vec {
+                if constant_id.id >= max_constant_id {
+                    return false;
+                }
+            }
+            if constant_composite_id.id >= max_constant_id {
+                return false;
+            }
+        }
+
+        // validate variables_pending_zero_initialization
+        for variable_id in _ir.meta.get_variables_pending_zero_initialization() {
+            if variable_id.id >= max_variable_id {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

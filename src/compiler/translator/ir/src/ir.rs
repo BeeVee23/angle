@@ -2476,6 +2476,30 @@ impl IRMeta {
     pub fn on_per_vertex_out_redeclaration(&mut self) {
         self.per_vertex_out_is_redeclared = true;
     }
+    pub fn get_image_type_map(&self) -> &HashMap<(ImageBasicType, ImageType), TypeId> {
+        &self.image_type_map
+    }
+    pub fn get_array_type_map(&self) -> &HashMap<(TypeId, u32), TypeId> {
+        &self.array_type_map
+    }
+    pub fn get_pointer_type_map(&self) -> &HashMap<TypeId, TypeId> {
+        &self.pointer_type_map
+    }
+    pub fn get_float_constant_map(&self) -> &HashMap<u32, ConstantId> {
+        &self.float_constant_map
+    }
+    pub fn get_int_constant_map(&self) -> &HashMap<i32, ConstantId> {
+        &self.int_constant_map
+    }
+    pub fn get_uint_constant_map(&self) -> &HashMap<u32, ConstantId> {
+        &self.uint_constant_map
+    }
+    pub fn get_composite_constant_map(&self) -> &HashMap<(TypeId, Vec<ConstantId>), ConstantId> {
+        &self.composite_constant_map
+    }
+    pub fn get_variables_pending_zero_initialization(&self) -> &HashSet<VariableId> {
+        &self.variables_pending_zero_initialization
+    }
 
     fn add_item_and_get_id<T>(items: &mut Vec<T>, new_item: T) -> u32 {
         let item_id = items.len() as u32;

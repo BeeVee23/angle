@@ -6,6 +6,7 @@
 // to be used by transformations, as they can generate IR more efficiently.
 
 use crate::ir::*;
+use crate::validator::*;
 use crate::*;
 
 // Used when building the IR from GLSL, holds an intermediate block to be filled with instructions.
@@ -739,6 +740,8 @@ pub struct Builder {
     // with it.
     gl_clip_distance_length_var_id: Option<VariableId>,
     gl_cull_distance_length_var_id: Option<VariableId>,
+
+    ir_validator: Validator,
 }
 
 impl Builder {
@@ -752,6 +755,7 @@ impl Builder {
             interm_ids: Vec::new(),
             gl_clip_distance_length_var_id: None,
             gl_cull_distance_length_var_id: None,
+            ir_validator: Validator::new(),
         }
     }
 
@@ -803,6 +807,10 @@ impl Builder {
     }
     pub fn take_ir(&mut self) -> IR {
         std::mem::replace(&mut self.ir, IR::new(ShaderType::Vertex))
+    }
+
+    pub fn validate_ir(&mut self) {
+        self.ir_validator.validate(&self.ir);
     }
 
     fn variable_is_private_and_can_be_initialized(
@@ -3533,9 +3541,12 @@ fn builder_new(shader_type: ffi::ASTShaderType, options: ffi::BuildOptions) -> B
 
 fn builder_finish(mut builder: Box<BuilderWrapper>) -> Box<IR> {
     builder.builder.finish();
+    builder.builder.validate_ir();
 
     // Propagate precision to constant
     let mut ir = builder.builder.take_ir();
+
+    // debug::dump(&ir);
     transform::propagate_precision::run(&mut ir);
 
     Box::new(ir)
