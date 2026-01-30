@@ -53,13 +53,39 @@
 //     block being merge and the other discard/return/break/continue, but no such code can be
 //     generated right now).
 use crate::ir::*;
-struct Validator {}
+pub struct Validator {}
 
 impl Validator {
-    fn new() -> Validator {
+    pub fn new() -> Validator {
         Validator {}
     }
-    fn validate(&mut self, _ir: &IR) -> bool {
+    pub fn validate(&mut self, _ir: &IR) -> bool {
+        if !self.validate_all_ids_are_present(_ir) {
+            return false;
+        }
         true
+    }
+
+    fn validate_all_ids_are_present(&self, _ir: &IR) -> bool {
+        // validate constants type_id
+        let max_type_id = _ir.meta.all_types().len() as u32;
+        for constant in _ir.meta.all_constants() {
+            if constant.type_id.id >= max_type_id {
+                return false;
+            }
+        }
+        // validate variables type_id
+        for variable in _ir.meta.all_variables() {
+            if variable.type_id.id >= max_type_id {
+                return false;
+            }
+        }
+        // validate function return type_id
+        for function in _ir.meta.all_functions() {
+            if function.return_type_id.id >= max_type_id {
+                return false;
+            }
+        }
+        return true;
     }
 }
