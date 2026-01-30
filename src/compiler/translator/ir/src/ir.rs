@@ -2476,6 +2476,9 @@ impl IRMeta {
     pub fn on_per_vertex_out_redeclaration(&mut self) {
         self.per_vertex_out_is_redeclared = true;
     }
+    pub fn get_variables_pending_zero_initialization(&self) -> &HashSet<VariableId> {
+        &self.variables_pending_zero_initialization
+    }
 
     fn add_item_and_get_id<T>(items: &mut Vec<T>, new_item: T) -> u32 {
         let item_id = items.len() as u32;
