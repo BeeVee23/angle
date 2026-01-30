@@ -22,6 +22,30 @@
       },
       "revId": "78fa9620e3052466c75ac3062f7c53e42af89131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9089b84_3b2bb096",
+        "filename": "src/compiler/translator/glsl/TranslatorESSL.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-01-30T15:17:13Z",
+      "side": 1,
+      "message": "Mistake! Thanks for catching!",
+      "parentUuid": "adef6d62_7262f0a6",
+      "range": {
+        "startLine": 87,
+        "startChar": 61,
+        "endLine": 87,
+        "endChar": 63
+      },
+      "revId": "78fa9620e3052466c75ac3062f7c53e42af89131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
