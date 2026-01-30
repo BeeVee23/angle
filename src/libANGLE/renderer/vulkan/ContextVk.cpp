@@ -3763,6 +3763,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     // amount of garbage, also trigger the cleanup.
     mShareGroupVk->cleanupExcessiveRefCountedEventGarbage();
 
+    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
     mComputeDirtyBits |= mNewComputeCommandBufferDirtyBits;
 
     mTotalBufferToImageCopySize       = 0;
@@ -7908,7 +7909,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     }
 
     // Set dirty bits if render pass was open (and thus will be closed).
-    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    mGraphicsDirtyBits |= mDynamicStateDirtyBits;
 
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
@@ -8024,7 +8025,7 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
     ASSERT(mRenderPassCommands->started());
 
     ANGLE_TRY(flushCommandsAndEndRenderPass(reason));
-
+#if 0
     // Set dirty bits that need processing on new render pass on the dirty bits iterator that's
     // being processed right now.
     dirtyBitsIterator->setLaterBits(mNewGraphicsCommandBufferDirtyBits & dirtyBitMask);
@@ -8033,6 +8034,7 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
     // processing.  Note that |dirtyBitMask| is removed from |mNewGraphicsCommandBufferDirtyBits|
     // after dirty bits are iterated, so there's no need to mask them out.
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+#endif
 
     ASSERT(mGraphicsPipelineDesc->getSubpass() == 0);
 
