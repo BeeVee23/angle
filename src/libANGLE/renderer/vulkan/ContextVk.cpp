@@ -6834,6 +6834,9 @@ void ContextVk::pauseTransformFeedbackIfActiveUnpaused()
 angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *dirtyBitsIterator,
                                                            DirtyBits dirtyBitMask)
 {
+    ProgramExecutableVk *executableVk        = vk::GetImpl(mState.getProgramExecutable());
+    const vk::PipelineLayout &pipelineLayout = executableVk->getPipelineLayout();
+
     FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
 
     static_assert(gl::IMPLEMENTATION_MAX_FRAMEBUFFER_SIZE <= 0xFFFF,
@@ -6879,19 +6882,6 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
 
     // Create the extended driver uniform, and populate the extended data fields if necessary.
     GraphicsDriverUniformsExtended driverUniformsExt = {};
-    if (ShouldUseGraphicsDriverUniformsExtended(this))
-    {
-        if (mState.isTransformFeedbackActiveUnpaused())
-        {
-            TransformFeedbackVk *transformFeedbackVk =
-                vk::GetImpl(mState.getCurrentTransformFeedback());
-            transformFeedbackVk->getBufferOffsets(this, mXfbBaseVertex,
-                                                  driverUniformsExt.xfbBufferOffsets.data(),
-                                                  driverUniformsExt.xfbBufferOffsets.size());
-        }
-        driverUniformsExt.xfbVerticesPerInstance = static_cast<int32_t>(mXfbVertexCountPerInstance);
-    }
-
     // Create the driver uniform object that will be used as push constant argument.
     GraphicsDriverUniforms *driverUniforms = &driverUniformsExt.common;
     uint32_t driverUniformSize             = GetDriverUniformSize(this, PipelineType::Graphics);
@@ -6953,10 +6943,29 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
     }
 
     // Update push constant driver uniforms.
-    ProgramExecutableVk *executableVk = vk::GetImpl(mState.getProgramExecutable());
     mRenderPassCommands->getCommandBuffer().pushConstants(
-        executableVk->getPipelineLayout(), getRenderer()->getSupportedVulkanShaderStageMask(), 0,
-        driverUniformSize, driverUniforms);
+        pipelineLayout, getRenderer()->getSupportedVulkanShaderStageMask(), 0, driverUniformSize,
+        driverUniforms);
+
+    if (getFeatures().emulateTransformFeedback.enabled &&
+        mState.isTransformFeedbackActiveUnpaused())
+    {
+        TransformFeedbackVk *transformFeedbackVk =
+            vk::GetImpl(mState.getCurrentTransformFeedback());
+        transformFeedbackVk->getBufferOffsets(this, mXfbBaseVertex,
+                                              driverUniformsExt.xfbBufferOffsets.data(),
+                                              driverUniformsExt.xfbBufferOffsets.size());
+        driverUniformsExt.xfbVerticesPerInstance = static_cast<int32_t>(mXfbVertexCountPerInstance);
+
+        uint32_t updateSize = driverUniformsExt.xfbBufferOffsets.size() * sizeof(int32_t) +
+                              sizeof(driverUniformsExt.xfbVerticesPerInstance);
+
+        mRenderPassCommands->getCommandBuffer().pushConstants(
+            pipelineLayout, mRenderer->getSupportedVulkanShaderStageMask(),
+            offsetof(GraphicsDriverUniformsExtended, xfbBufferOffsets), updateSize,
+            driverUniformsExt.xfbBufferOffsets.data());
+    }
+
     mPerfCounters.graphicsDriverUniformsUpdated++;
 
     return angle::Result::Continue;
