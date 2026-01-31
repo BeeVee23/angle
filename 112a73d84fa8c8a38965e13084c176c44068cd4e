@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc279bdf_7948fa10",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-31T01:43:42Z",
+      "side": 1,
+      "message": "\u003e Shouldn\u0027t we create the sRGB views regardless of prior storage image usage?\n\nyup, miss on my part. fixed\n\n\u003e Please add a test\n\ndone",
+      "parentUuid": "889ab9de_4c703c9a",
+      "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c9689ae_06b4fc2e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2dce0c0_d5a41a03",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-31T01:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9689ae_06b4fc2e",
+      "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3faf52aa_a50aaf7d",
@@ -65,6 +101,30 @@
       "writtenOn": "2026-01-30T00:28:53Z",
       "side": 1,
       "message": "Annoying naming nit: Since compatibility sounds like a positive thing, but it actually has an adverse effect on perf:\n\n```suggestion\nenum class ImageFormatReinterpretability\n{\n    Colorspace,\n    Full,\n};\n```",
+      "range": {
+        "startLine": 2113,
+        "startChar": 0,
+        "endLine": 2117,
+        "endChar": 2
+      },
+      "revId": "112a73d84fa8c8a38965e13084c176c44068cd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc0fbd2_f043a70d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-31T01:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3faf52aa_a50aaf7d",
       "range": {
         "startLine": 2113,
         "startChar": 0,

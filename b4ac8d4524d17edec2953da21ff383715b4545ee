@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea2fb0d_b0ab9d07",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-31T01:43:42Z",
+      "side": 1,
+      "message": "had to do this because of a weird corner case in `DmaBufImageSiblingVkLinux`",
+      "range": {
+        "startLine": 2115,
+        "startChar": 4,
+        "endLine": 2115,
+        "endChar": 8
+      },
+      "revId": "b4ac8d4524d17edec2953da21ff383715b4545ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
