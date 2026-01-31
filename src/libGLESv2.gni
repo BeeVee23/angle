@@ -394,6 +394,7 @@ libangle_headers = [
   "src/libANGLE/validationESEXT_autogen.h",
   "src/common/base/anglebase/trace_event/trace_event.h",
   "src/libANGLE/CLPlatform.h",
+  "src/libANGLE/CLDevice.h",
   "src/libANGLE/renderer/CLPlatformImpl.h",
   "src/libANGLE/CLObject.h",
   "src/libANGLE/renderer/CLContextImpl.h",
