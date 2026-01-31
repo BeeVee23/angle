@@ -22,6 +22,29 @@
       },
       "revId": "b4ac8d4524d17edec2953da21ff383715b4545ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87490fdd_29d409ed",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-01-31T01:46:43Z",
+      "side": 1,
+      "message": "`dispatch and draw`",
+      "range": {
+        "startLine": 980,
+        "startChar": 46,
+        "endLine": 980,
+        "endChar": 63
+      },
+      "revId": "b4ac8d4524d17edec2953da21ff383715b4545ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
