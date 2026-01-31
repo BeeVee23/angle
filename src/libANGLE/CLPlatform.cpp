@@ -200,18 +200,39 @@ angle::Result Platform::getDeviceIDs(DeviceType deviceType,
                                      cl_device_id *devices,
                                      cl_uint *numDevices) const
 {
-    cl_uint found = 0u;
+    cl_uint found                = 0u;
+    const bool requestForAll     = deviceType.intersects(CL_DEVICE_TYPE_ALL);
+    const bool requestForDefault = deviceType.intersects(CL_DEVICE_TYPE_DEFAULT);
+
     for (const DevicePtr &device : mDevices)
     {
-        if (IsDeviceTypeMatch(deviceType, device->getInfo().type))
+        // "default" and "all" types are edge cases
+        if (requestForDefault || requestForAll)
         {
             if (devices != nullptr && found < numEntries)
             {
                 devices[found] = device.get();
             }
             ++found;
+            if (requestForDefault)
+            {
+                break;  // just return the 1st device as the "default"
+            }
+        }
+        else
+        {
+            // otherwise, check for type-match
+            if (IsDeviceTypeMatch(deviceType, device->getInfo().type))
+            {
+                if (devices != nullptr && found < numEntries)
+                {
+                    devices[found] = device.get();
+                }
+                ++found;
+            }
         }
     }
+
     if (numDevices != nullptr)
     {
         *numDevices = found;
@@ -228,6 +249,11 @@ angle::Result Platform::getDeviceIDs(DeviceType deviceType,
 
 bool Platform::hasDeviceType(DeviceType deviceType) const
 {
+    if (deviceType.intersects(CL_DEVICE_TYPE_DEFAULT | CL_DEVICE_TYPE_ALL))
+    {
+        return true;  // valid - should always have at least one device (will also be default)
+    }
+
     for (const DevicePtr &device : mDevices)
     {
         if (IsDeviceTypeMatch(deviceType, device->getInfo().type))
