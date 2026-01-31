@@ -1726,6 +1726,7 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
     gl::ActiveTextureArray<TextureVk *> *activeTextures)
 {
     const gl::ShaderBitSet &linkedShaderStages = mExecutable->getLinkedShaderStages();
+    uint32_t pushConstantSize                  = sizeof(GraphicsDriverUniforms);
 
     // Store a reference to the pipeline and descriptor set layouts. This will create them if they
     // don't already exist in the cache.
@@ -1760,6 +1761,7 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
             mDefaultUniformAndXfbSetDesc.addBinding(binding, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1,
                                                     VK_SHADER_STAGE_VERTEX_BIT, nullptr);
         }
+        pushConstantSize += sizeof(XFBEmulationGraphicsDriverUniforms);
     }
 
     ANGLE_TRY(descriptorSetLayoutCache->getDescriptorSetLayout(
@@ -1841,7 +1843,6 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
     VkShaderStageFlags pushConstantShaderStageFlags =
         context->getRenderer()->getSupportedVulkanShaderStageMask();
 
-    uint32_t pushConstantSize = GetDriverUniformSize(context, PipelineType::Graphics);
     pipelineLayoutDesc.updatePushConstantRange(pushConstantShaderStageFlags, 0, pushConstantSize);
 
     ANGLE_TRY(pipelineLayoutCache->getPipelineLayout(context, pipelineLayoutDesc,
