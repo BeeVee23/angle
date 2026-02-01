@@ -52,6 +52,24 @@
       "parentUuid": "ca6de4a7_fecab739",
       "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84514079_6545a604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-01T17:45:43Z",
+      "side": 1,
+      "message": "with backends like vulkan that support pass through colorspace is it even queryable? but i suppose that is a vulkan problem and not a gles issue\n\nto adhere to this interpretation the only alternative i can think of is to disable write control extension on vendors that dont support `VK_KHR_swapchain_mutable_format`. IIRC, Android 16 is the 1st version that requires `VK_KHR_swapchain_mutable_format` support as part of the vulkan profile and just about ~10% Android devices support it\n\nwith all this info, let me know if it is preferable to disable srgb write control and i can put up a patch",
+      "parentUuid": "cd613631_7b247162",
+      "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
