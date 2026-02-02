@@ -267,6 +267,24 @@
       "parentUuid": "4f19f6c6_9d546520",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f578d4f_e4e1f2d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-02T20:19:33Z",
+      "side": 1,
+      "message": "all bots are green, do you still need to make the change? i think it is perfectly valid that a trace gets skipped if an extension it needs is unsupported",
+      "parentUuid": "54edcc32_6eeeb834",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
