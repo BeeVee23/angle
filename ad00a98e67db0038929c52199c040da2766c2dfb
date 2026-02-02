@@ -52,6 +52,23 @@
       "parentUuid": "fc52296d_e8345713",
       "revId": "ad00a98e67db0038929c52199c040da2766c2dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dc26ab_b2995cef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-02T18:45:05Z",
+      "side": 1,
+      "message": "I need to revert this change for now because ANGLE -\u003e Android autoroll is blocked by the presubmit failure: https://googleplex-android-review.git.corp.google.com/c/platform/external/angle/+/38179542?tab\u003dchecks.\n\nWe will land it again when the test fix is merged in Android external/deqp repo.",
+      "revId": "ad00a98e67db0038929c52199c040da2766c2dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
