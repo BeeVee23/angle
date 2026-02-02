@@ -544,8 +544,8 @@ void Renderer::ensureCapsInitialized() const
         vk::GetTextureSRGBOverrideSupport(this, mNativeExtensions);
     mNativeExtensions.textureSRGBDecodeEXT = vk::GetTextureSRGBDecodeSupport(this);
 
-    // EXT_srgb_write_control requires image_format_list
-    mNativeExtensions.sRGBWriteControlEXT = getFeatures().supportsImageFormatList.enabled;
+    // EXT_srgb_write_control requires swapchains to support mutable format
+    mNativeExtensions.sRGBWriteControlEXT = getFeatures().supportsSwapchainMutableFormat.enabled;
 
     // Vulkan natively supports io interface block.
     mNativeExtensions.shaderIoBlocksOES = true;
