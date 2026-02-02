@@ -177,6 +177,24 @@
       "parentUuid": "9b25e9c2_38251e88",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd83c17_15fc1eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T17:23:31Z",
+      "side": 1,
+      "message": "My vote is on this with an appropriate comment:\n\n```\nmNativeExtensions.sRGBWriteControlEXT \u003d getFeatures().supportsSwapchainMutableFormat.enabled ||\n                                       (getFeatures().supportsImageFormatList.enabled \u0026\u0026 getFeatures().exposeNonConformantExtensionsAndVersions.enabled)\n\n```",
+      "parentUuid": "3bc21a0a_dbae518c",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
