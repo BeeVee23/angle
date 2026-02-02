@@ -65,6 +65,8 @@ class TracePerfTest : public ANGLERenderTest
     void initializeBenchmark() override;
     void destroyBenchmark() override;
     void drawBenchmark() override;
+    void startGpuTimer() override;
+    void stopGpuTimer(bool mayNeedFlush = true) override;
 
     // TODO(http://anglebug.com/42264418): Add support for creating EGLSurface:
     // - eglCreatePbufferSurface()
@@ -1825,6 +1827,38 @@ void TracePerfTest::drawBenchmark()
         {
             queryIndex++;
         }
+    }
+}
+
+void TracePerfTest::startGpuTimer()
+{
+    EGLContext currentEglContext = eglGetCurrentContext();
+    if (currentEglContext != mEglContext)
+    {
+        eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
+                       eglGetCurrentSurface(EGL_READ), mEglContext);
+    }
+    ANGLERenderTest::startGpuTimer();
+    if (currentEglContext != mEglContext)
+    {
+        eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
+                       eglGetCurrentSurface(EGL_READ), currentEglContext);
+    }
+}
+
+void TracePerfTest::stopGpuTimer(bool mayNeedFlush)
+{
+    EGLContext currentEglContext = eglGetCurrentContext();
+    if (currentEglContext != mEglContext)
+    {
+        eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
+                       eglGetCurrentSurface(EGL_READ), mEglContext);
+    }
+    ANGLERenderTest::stopGpuTimer(mayNeedFlush);
+    if (currentEglContext != mEglContext)
+    {
+        eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
+                       eglGetCurrentSurface(EGL_READ), currentEglContext);
     }
 }
 
