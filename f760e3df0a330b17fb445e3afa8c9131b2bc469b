@@ -87,6 +87,24 @@
       "parentUuid": "8174a4ea_e42671cb",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df1c7b5_a795d8e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-02T16:49:03Z",
+      "side": 1,
+      "message": "\u003e It looks to me like `GL_EXT_srgb_write_control` can enable sRGB on a linear framebuffer\n\nIt can only disable sRGB on an sRGB framebuffer. It does not affect linear framebuffers.",
+      "parentUuid": "28d6b435_ad202406",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
