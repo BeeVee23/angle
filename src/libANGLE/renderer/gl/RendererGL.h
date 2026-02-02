@@ -55,7 +55,8 @@ class RendererGL : angle::NonCopyable
   public:
     RendererGL(std::unique_ptr<FunctionsGL> functions,
                const egl::AttributeMap &attribMap,
-               DisplayGL *display);
+               DisplayGL *display,
+               bool isExternalContext);
     virtual ~RendererGL();
 
     angle::Result flush();

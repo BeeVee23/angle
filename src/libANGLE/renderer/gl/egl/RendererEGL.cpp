@@ -16,7 +16,7 @@ RendererEGL::RendererEGL(std::unique_ptr<FunctionsGL> functionsGL,
                          DisplayEGL *display,
                          EGLContext context,
                          bool isExternalContext)
-    : RendererGL(std::move(functionsGL), attribMap, display),
+    : RendererGL(std::move(functionsGL), attribMap, display, isExternalContext),
       mDisplay(display),
       mContext(context),
       mIsExternalContext(isExternalContext)

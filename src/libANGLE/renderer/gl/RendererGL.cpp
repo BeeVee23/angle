@@ -149,7 +149,8 @@ namespace rx
 
 RendererGL::RendererGL(std::unique_ptr<FunctionsGL> functions,
                        const egl::AttributeMap &attribMap,
-                       DisplayGL *display)
+                       DisplayGL *display,
+                       bool isExternalContext)
     : mMaxSupportedESVersion(0, 0),
       mFunctions(std::move(functions)),
       mStateManager(nullptr),
@@ -166,10 +167,14 @@ RendererGL::RendererGL(std::unique_ptr<FunctionsGL> functions,
     {
         nativegl_gl::InitializeFeatures(mFunctions.get(), &mFeatures);
     }
-    mStateManager =
-        new StateManagerGL(mFunctions.get(), getNativeCaps(), getNativeExtensions(), mFeatures);
-    mBlitter          = new BlitGL(mFunctions.get(), mFeatures, mStateManager);
-    mMultiviewClearer = new ClearMultiviewGL(mFunctions.get(), mStateManager);
+
+    if (!isExternalContext)
+    {
+        mStateManager =
+            new StateManagerGL(mFunctions.get(), getNativeCaps(), getNativeExtensions(), mFeatures);
+        mBlitter          = new BlitGL(mFunctions.get(), mFeatures, mStateManager);
+        mMultiviewClearer = new ClearMultiviewGL(mFunctions.get(), mStateManager);
+    }
 
     bool hasDebugOutput = mFunctions->isAtLeastGL(gl::Version(4, 3)) ||
                           mFunctions->hasGLExtension("GL_KHR_debug") ||
