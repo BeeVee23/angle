@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01025d68_25328412",
+        "filename": "include/GLES2/gl2ext_angle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-02T16:36:45Z",
+      "side": 0,
+      "message": "I see this one is called by the command decoder with only a `\u003e\u003d ES3` check. We will need to remove it there first: https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/service/gles2_cmd_decoder_passthrough_handlers_autogen.cc;l\u003d1136;drc\u003d1d1fcea6ebbc1c2c3d04ab5538c74f742c66444f",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 136
+      },
+      "revId": "0ca58fd089924bc323b84d602355ab7efb9fd06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
