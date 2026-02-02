@@ -16,6 +16,24 @@
       "message": "Please stop throwing nonsense at the reviewers. This is a rehash of https://chromium-review.googlesource.com/c/angle/angle/+/7535528",
       "revId": "1537867d1c104ce08d9d50d02705b423ae669ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f574c4f7_f1a214f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533962
+      },
+      "writtenOn": "2026-02-02T20:19:58Z",
+      "side": 1,
+      "message": "This CL (as well as the other listed one) was not directed at any reviewers and was left in a WIP state. Is it still notifying owners despite this?",
+      "parentUuid": "70eae023_4db72ec7",
+      "revId": "1537867d1c104ce08d9d50d02705b423ae669ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
