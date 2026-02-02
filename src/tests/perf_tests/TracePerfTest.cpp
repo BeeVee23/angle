@@ -56,6 +56,13 @@ using namespace egl_platform;
 namespace
 {
 
+enum ContextType
+{
+    DRAW_BENCHMARK,
+    GPU_TIMER,
+    MAX_CONTEXT_TYPE,
+};
+
 class TracePerfTest : public ANGLERenderTest
 {
   public:
@@ -65,6 +72,8 @@ class TracePerfTest : public ANGLERenderTest
     void initializeBenchmark() override;
     void destroyBenchmark() override;
     void drawBenchmark() override;
+    void startGpuTimer() override;
+    void stopGpuTimer(bool mayNeedFlush = true) override;
 
     // TODO(http://anglebug.com/42264418): Add support for creating EGLSurface:
     // - eglCreatePbufferSurface()
@@ -188,7 +197,7 @@ class TracePerfTest : public ANGLERenderTest
     int mWindowHeight                                                   = 0;
     GLuint mDrawFramebufferBinding                                      = 0;
     GLuint mReadFramebufferBinding                                      = 0;
-    EGLContext mEglContext                                              = 0;
+    EGLContext mEglContexts[MAX_CONTEXT_TYPE]                           = {0, 0};
     uint32_t mCurrentFrame                                              = 0;
     uint32_t mCurrentIteration                                          = 0;
     uint32_t mCurrentOffscreenGridIteration                             = 0;
@@ -1487,7 +1496,7 @@ void TracePerfTest::initializeBenchmark()
         renderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, mWindowWidth, mWindowHeight);
         bindRenderbuffer(GL_RENDERBUFFER, 0);
 
-        mEglContext = eglGetCurrentContext();
+        mEglContexts[DRAW_BENCHMARK] = eglGetCurrentContext();
 
         genFramebuffers(mMaxOffscreenBufferCount, mOffscreenFramebuffers.data());
         glGenTextures(mMaxOffscreenBufferCount, mOffscreenTextures.data());
@@ -1650,10 +1659,10 @@ void TracePerfTest::drawBenchmark()
             GLuint offscreenBuffer = mOffscreenFramebuffers[offscreenBufferIndex];
 
             EGLContext currentEglContext = eglGetCurrentContext();
-            if (currentEglContext != mEglContext)
+            if (currentEglContext != mEglContexts[DRAW_BENCHMARK])
             {
                 eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
-                               eglGetCurrentSurface(EGL_READ), mEglContext);
+                               eglGetCurrentSurface(EGL_READ), mEglContexts[DRAW_BENCHMARK]);
             }
 
             GLint currentDrawFBO, currentReadFBO;
@@ -1744,7 +1753,7 @@ void TracePerfTest::drawBenchmark()
                 glDeleteSync(sync);
             }
 
-            if (currentEglContext != mEglContext)
+            if (currentEglContext != mEglContexts[DRAW_BENCHMARK])
             {
                 eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
                                eglGetCurrentSurface(EGL_READ), currentEglContext);
@@ -1825,6 +1834,35 @@ void TracePerfTest::drawBenchmark()
         {
             queryIndex++;
         }
+    }
+}
+
+void TracePerfTest::startGpuTimer()
+{
+    if (mTestParams.trackGpuTime && mIsTimestampQueryAvailable)
+    {
+        mEglContexts[GPU_TIMER] = eglGetCurrentContext();
+        ANGLERenderTest::startGpuTimer();
+    }
+}
+
+void TracePerfTest::stopGpuTimer(bool mayNeedFlush)
+{
+    if (mTestParams.trackGpuTime && mIsTimestampQueryAvailable)
+    {
+        EGLContext currentEglContext = eglGetCurrentContext();
+        if (currentEglContext != mEglContexts[GPU_TIMER])
+        {
+            eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
+                           eglGetCurrentSurface(EGL_READ), mEglContexts[GPU_TIMER]);
+        }
+        ANGLERenderTest::stopGpuTimer(mayNeedFlush);
+        if (currentEglContext != mEglContexts[GPU_TIMER])
+        {
+            eglMakeCurrent(eglGetCurrentDisplay(), eglGetCurrentSurface(EGL_DRAW),
+                           eglGetCurrentSurface(EGL_READ), currentEglContext);
+        }
+        mEglContexts[GPU_TIMER] = 0;
     }
 }
 
