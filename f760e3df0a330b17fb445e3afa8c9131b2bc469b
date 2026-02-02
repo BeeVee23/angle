@@ -141,6 +141,24 @@
       "parentUuid": "dbe813dd_e221f116",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b25e9c2_38251e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T17:13:30Z",
+      "side": 1,
+      "message": "It does 😂\n\nOk another question. There can be multiple surfaces. Say one is sRGB and one is linear. The app binds context + linear-surface, queries extensions and we return `GL_EXT_srgb_write_control` as supported (without the VK swapchain ext). Then the app rebinds context + srgb-surface and tries to disable FRAMEBUFFER_SRGB_EXT, which doesn\u0027t work. What\u0027s stopping that from happening?\n\nThe thing is, if we want to disable the ext, we have to make that decision in `Context::generateSupportedExtensions()`, but the surface cannot have anything to do with that.",
+      "parentUuid": "9288bf46_6d1f75f7",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
