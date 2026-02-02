@@ -69,6 +69,24 @@
       "parentUuid": "8a010c89_ce22d280",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d6b435_ad202406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T16:46:03Z",
+      "side": 1,
+      "message": "Took a deeper look at the specs, `EGL_KHR_gl_colorpsace` says:\n\n\u003e EGL_GL_COLORSPACE_KHR specifies the color space used by OpenGL and\n\u003e OpenGL ES when rendering to the surface[fn1]. If its value is\n\u003e EGL_GL_COLORSPACE_SRGB_KHR, then a non-linear, perceptually uniform\n\u003e color space is assumed, with a corresponding\n\u003e GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING value of GL_SRGB. If its value\n\u003e is EGL_GL_COLORSPACE_LINEAR_KHR, then a linear color space is assumed,\n\u003e with a corresponding GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING value of\n\u003e GL_LINEAR. The default value of EGL_GL_COLORSPACE_KHR is\n\u003e EGL_GL_COLORSPACE_LINEAR_KHR.\n\nSo the EGL colorspace dictates what goes in `GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING`. `GL_EXT_srgb_write_control` changes instances of `GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING \u003d\u003d SRGB` to `GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING \u003d\u003d SRGB || FRAMEBUFFER_SRGB_EXT \u003d\u003d enabled`.\n\nIt looks to me like `GL_EXT_srgb_write_control` can enable sRGB on a linear framebuffer and disable sRGB on an sRGB framebuffer. So, what stops the app from creating a `EGL_GL_COLORSPACE_LINEAR_KHR` surface and enable sRGB encoding on it with `FRAMEBUFFER_SRGB_EXT`?",
+      "parentUuid": "8174a4ea_e42671cb",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
