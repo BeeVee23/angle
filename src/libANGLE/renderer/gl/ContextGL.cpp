@@ -44,15 +44,19 @@ namespace
 {
 GLsizei GetDrawAdjustedInstanceCount(const gl::ProgramExecutable *executable)
 {
-    const bool usesMultiview = executable->usesMultiview();
-    return usesMultiview ? executable->getNumViews() : 0;
+    if (executable && executable->usesMultiview())
+    {
+        return executable->getNumViews();
+    }
+
+    return 0;
 }
 
 GLsizei GetInstancedDrawAdjustedInstanceCount(const gl::ProgramExecutable *executable,
                                               GLsizei instanceCount)
 {
     GLsizei adjustedInstanceCount = instanceCount;
-    if (executable->usesMultiview())
+    if (executable && executable->usesMultiview())
     {
         adjustedInstanceCount *= executable->getNumViews();
     }
@@ -660,13 +664,13 @@ angle::Result ContextGL::drawRangeElements(const gl::Context *context,
                                            gl::DrawElementsType type,
                                            const void *indices)
 {
-    const gl::ProgramExecutable *executable = mState.getProgramExecutable();
+    const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
     const void *drawIndexPointer            = nullptr;
 
     ANGLE_TRY(
         setDrawElementsState(context, count, type, indices, instanceCount, &drawIndexPointer));
-    if (!executable->usesMultiview())
+    if (!executable || !executable->usesMultiview())
     {
         ANGLE_GL_TRY(context, getFunctions()->drawRangeElements(ToGLenum(mode), start, end, count,
                                                                 ToGLenum(type), drawIndexPointer));
@@ -691,13 +695,13 @@ angle::Result ContextGL::drawRangeElementsBaseVertex(const gl::Context *context,
                                                      const void *indices,
                                                      GLint baseVertex)
 {
-    const gl::ProgramExecutable *executable = mState.getProgramExecutable();
+    const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
     const void *drawIndexPointer            = nullptr;
 
     ANGLE_TRY(
         setDrawElementsState(context, count, type, indices, instanceCount, &drawIndexPointer));
-    if (!executable->usesMultiview())
+    if (!executable || !executable->usesMultiview())
     {
         ANGLE_GL_TRY(context, getFunctions()->drawRangeElementsBaseVertex(
                                   ToGLenum(mode), start, end, count, ToGLenum(type),
