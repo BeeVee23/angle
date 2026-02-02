@@ -159,6 +159,24 @@
       "parentUuid": "9288bf46_6d1f75f7",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc21a0a_dbae518c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-02T17:18:58Z",
+      "side": 1,
+      "message": "\u003e but the surface cannot have anything to do with that\n\nThat\u0027s truly unfortunate. Then our options are:\n1. Implement a non-trivial emulation when `VK_KHR_swapchain_mutable_format` is not available.\n2. Do not expose `GL_EXT_srgb_write_control` when `VK_KHR_swapchain_mutable_format` is not available.\n3. Do expose `GL_EXT_srgb_write_control` when `VK_KHR_swapchain_mutable_format` is not available and intentionally fail conformance in that case.",
+      "parentUuid": "9b25e9c2_38251e88",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
