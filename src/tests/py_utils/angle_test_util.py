@@ -208,7 +208,15 @@ def GetTestsFromOutput(output):
 
 
 def FilterTests(tests, test_filter):
-    matches = set()
+    positive_matches = set()
+    # Add everything selected by the positive filters
     for single_filter in test_filter.split(':'):
-        matches.update(fnmatch.filter(tests, single_filter))
+        if not single_filter.startswith('-'):
+            positive_matches.update(fnmatch.filter(tests, single_filter))
+
+    # From that list, remove everything that matches the negative filters
+    matches = positive_matches
+    for single_filter in test_filter.split(':'):
+        if single_filter.startswith('-'):
+            matches.difference_update(fnmatch.filter(matches, single_filter[1:]))
     return sorted(matches)
