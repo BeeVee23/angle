@@ -88,6 +88,24 @@
       "parentUuid": "84514079_6545a604",
       "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e28f577_639acd2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-02T14:11:24Z",
+      "side": 1,
+      "message": "since im not aware of a path for reliably querying colorspace with vulkan backend i have put up a change to disable write control when mutable swapchains aren\u0027t supported -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7538199",
+      "parentUuid": "c1f45d65_1a758710",
+      "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
