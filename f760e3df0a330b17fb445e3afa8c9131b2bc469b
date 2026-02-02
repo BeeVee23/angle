@@ -195,6 +195,24 @@
       "parentUuid": "3bc21a0a_dbae518c",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4abad8_11af720c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-02T17:37:20Z",
+      "side": 1,
+      "message": "`supportsSwapchainMutableFormat` already requires `supportsImageFormatList`\n\nbut i can add `exposeNonConformantExtensionsAndVersions` as well",
+      "parentUuid": "bfd83c17_15fc1eeb",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
