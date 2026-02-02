@@ -249,6 +249,24 @@
       "parentUuid": "c429c650_e97a6a11",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54edcc32_6eeeb834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T18:45:01Z",
+      "side": 1,
+      "message": "\u003e supportsSwapchainMutableFormat already requires supportsImageFormatList\n\u003e\n\u003e but i can add exposeNonConformantExtensionsAndVersions as well\n\nThe `exposeNonConformantExtensionsAndVersions` check is paired with format list _without_ swapchain mutable format.\n\n\u003e Do we need a dedicated test config that sets supportsSwapchainMutableFormat to false and exposeNonConformantExtensionsAndVersions to true to ensure that nothing crashes when this extension is used with the default framebuffer?\n\n`exposeNonConformantExtensionsAndVersions` is already set in all our tests. Some bots don\u0027t have swapchain mutable format, so we\u0027re already covered.",
+      "parentUuid": "4f19f6c6_9d546520",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
