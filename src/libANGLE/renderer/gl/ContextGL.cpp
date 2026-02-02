@@ -344,6 +344,11 @@ angle::Result ContextGL::drawArrays(const gl::Context *context,
                                     GLsizei count)
 {
     const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
 
 #if defined(ANGLE_STATE_VALIDATION_ENABLED)
@@ -372,6 +377,11 @@ angle::Result ContextGL::drawArraysInstanced(const gl::Context *context,
                                              GLsizei instanceCount)
 {
     const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei adjustedInstanceCount =
         GetInstancedDrawAdjustedInstanceCount(executable, instanceCount);
 
@@ -466,6 +476,11 @@ angle::Result ContextGL::drawArraysInstancedBaseInstance(const gl::Context *cont
                                                          GLuint baseInstance)
 {
     const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei adjustedInstanceCount =
         GetInstancedDrawAdjustedInstanceCount(executable, instanceCount);
 
@@ -508,6 +523,11 @@ angle::Result ContextGL::drawElements(const gl::Context *context,
 {
     const gl::State &glState                = context->getState();
     const gl::ProgramExecutable *executable = glState.getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
     const void *drawIndexPtr                = nullptr;
 
@@ -541,6 +561,11 @@ angle::Result ContextGL::drawElementsBaseVertex(const gl::Context *context,
 {
     const gl::State &glState                = context->getState();
     const gl::ProgramExecutable *executable = glState.getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
     const void *drawIndexPtr                = nullptr;
 
@@ -573,6 +598,11 @@ angle::Result ContextGL::drawElementsInstanced(const gl::Context *context,
                                                GLsizei instances)
 {
     const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei adjustedInstanceCount =
         GetInstancedDrawAdjustedInstanceCount(executable, instances);
     const void *drawIndexPointer = nullptr;
@@ -594,6 +624,11 @@ angle::Result ContextGL::drawElementsInstancedBaseVertex(const gl::Context *cont
                                                          GLint baseVertex)
 {
     const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei adjustedInstanceCount =
         GetInstancedDrawAdjustedInstanceCount(executable, instances);
     const void *drawIndexPointer = nullptr;
@@ -618,6 +653,11 @@ angle::Result ContextGL::drawElementsInstancedBaseVertexBaseInstance(const gl::C
                                                                      GLuint baseInstance)
 {
     const gl::ProgramExecutable *executable = context->getState().getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei adjustedInstanceCount =
         GetInstancedDrawAdjustedInstanceCount(executable, instances);
     const void *drawIndexPointer = nullptr;
@@ -661,6 +701,11 @@ angle::Result ContextGL::drawRangeElements(const gl::Context *context,
                                            const void *indices)
 {
     const gl::ProgramExecutable *executable = mState.getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
     const void *drawIndexPointer            = nullptr;
 
@@ -692,6 +737,11 @@ angle::Result ContextGL::drawRangeElementsBaseVertex(const gl::Context *context,
                                                      GLint baseVertex)
 {
     const gl::ProgramExecutable *executable = mState.getProgramExecutable();
+    if (!executable)
+    {
+        // A program is required to draw.
+        return angle::Result::Continue;
+    }
     const GLsizei instanceCount             = GetDrawAdjustedInstanceCount(executable);
     const void *drawIndexPointer            = nullptr;
 
