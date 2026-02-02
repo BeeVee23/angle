@@ -123,6 +123,24 @@
       "parentUuid": "0df1c7b5_a795d8e8",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9288bf46_6d1f75f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-02T17:04:14Z",
+      "side": 1,
+      "message": "Inverting the conditions makes them clearer.\n\nLogic without the extension:\n```\nif (FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING_EXT \u003d\u003d SRGB) {\n  decode from sRGB\n} else {\n  passthrough\n}\n```\n\nLogic with the extension:\n```\nif (FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING_EXT \u003d\u003d SRGB \u0026\u0026\n    FRAMEBUFFER_SRGB_EXT \u003d\u003d true) {\n  decode from sRGB\n} else {\n  passthrough\n}\n```",
+      "parentUuid": "dbe813dd_e221f116",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
