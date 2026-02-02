@@ -51,6 +51,24 @@
       "parentUuid": "d4438502_ce538501",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8174a4ea_e42671cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-02T16:15:28Z",
+      "side": 1,
+      "message": "The logic goes like this.\n\nIf an app didn\u0027t use `EGL_KHR_gl_colorspace` at all or used it to choose a non-sRGB encoded option, the `GL_EXT_srgb_write_control` extension can be supported without requiring `VK_KHR_swapchain_mutable_format` because the state controlled by the write control extension would not affect the default framebuffer.\n\nIf an app used `EGL_KHR_gl_colorspace` to request a surface with sRGB encoding (such as `EGL_GL_COLORSPACE_SRGB_KHR` or `EGL_GL_COLORSPACE_DISPLAY_P3_EXT`), then the `GL_EXT_srgb_write_control` extension would affect the default framebuffer and that can only be implemented with `VK_KHR_swapchain_mutable_format`.",
+      "parentUuid": "8a010c89_ce22d280",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
