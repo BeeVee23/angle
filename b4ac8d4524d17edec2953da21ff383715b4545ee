@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c7e442_05cb3216",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ea2fb0d_b0ab9d07",
+      "range": {
+        "startLine": 2115,
+        "startChar": 4,
+        "endLine": 2115,
+        "endChar": 8
+      },
+      "revId": "b4ac8d4524d17edec2953da21ff383715b4545ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87490fdd_29d409ed",

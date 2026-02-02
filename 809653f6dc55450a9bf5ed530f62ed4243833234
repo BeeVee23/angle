@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32809fb2_5f9638f5",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "This will destroy chrome\u0027s performance. The logic of using `ColorspaceOverrides` or `Full` based on `STORAGE` usage flag should be applied here.",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03fef5f8_16d1b7d1",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
         "patchSetId": 20
@@ -14,6 +31,30 @@
       "writtenOn": "2026-01-31T19:49:35Z",
       "side": 1,
       "message": "this could be `None`?",
+      "range": {
+        "startLine": 6879,
+        "startChar": 67,
+        "endLine": 6879,
+        "endChar": 86
+      },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698a742d_9088f68a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 6879,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "Please add a test in `MultisampledRenderToTextureTest.cpp`! Create an MSRTT framebuffer, set the sRGB override (`glEnable(GL_FRAMEBUFFER_SRGB_EXT)`) and render. When the emulation path is hit on tilers, I think setting `None` here would use the wrong view, right?\n\nI think the MSRTT tests would also need a `ES*_VULKAN().disable(Feature::SupportsMultisampledRenderToSingleSampled)` config so the combination of MSRTT-emulation + tiler runs even after we upgrade the bots to newer devices.",
+      "parentUuid": "03fef5f8_16d1b7d1",
       "range": {
         "startLine": 6879,
         "startChar": 67,
@@ -43,6 +84,138 @@
         "endLine": 6923,
         "endChar": 86
       },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a2f571_c3b877a9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 6923,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "This one I\u0027m not sure. How does EXT_sRGB_write_control interact with EXT_yuv_target? I don\u0027t see it defined, but we also don\u0027t seem to be marking the framebuffer incomplete or fail any validation.\n\nYou could try to add a test for it. Take on of the YUV rendering tests and see what happens if `glEnable(GL_FRAMEBUFFER_SRGB_EXT)` is used.",
+      "parentUuid": "56649fb2_81672221",
+      "range": {
+        "startLine": 6923,
+        "startChar": 67,
+        "endLine": 6923,
+        "endChar": 86
+      },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8ac839_cd1d58f6",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "```suggestion\n    glDispatchCompute(1, 1, 1);\n    glMemoryBarrier(GL_TEXTURE_FETCH_BARRIER_BIT);\n```",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc60bc3_20b31beb",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "nit: this one does dispatch first, then sets sRGB override.",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9aef38c_d06f4634",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "```suggestion\n    glDispatchCompute(1, 1, 1);\n    glMemoryBarrier(GL_TEXTURE_FETCH_BARRIER_BIT);\n```",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e6a89c_96e389a1",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "The test above does a similar thing. How about we make this one do this?\n\n* Dispatch\n* Set sRGB\n* Draw\n* Set Linear\n* Draw\n\nBasically, remove the linear draw here so we exercise dispatch straight to sRGB decoding.",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbf7f25_12608366",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "Redundant",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1017,
+        "endChar": 29
+      },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64f7a9c_54a5a988",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T14:43:26Z",
+      "side": 1,
+      "message": "For completeness, could we also add a test that does image-write followed by sRGB _rendering_ (with `glEnable(GL_FRAMEBUFFER_SRGB_EXT)`)?",
       "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
