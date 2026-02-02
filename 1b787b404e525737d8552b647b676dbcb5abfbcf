@@ -70,6 +70,24 @@
       "parentUuid": "cd613631_7b247162",
       "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f45d65_1a758710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-02T12:19:09Z",
+      "side": 1,
+      "message": "From the EGL/GLES application point of view:\n- If the default framebuffer uses linear encoding, the sRGB write control state _must not_ affect it.\n- If the default framebuffer uses sRGB encoding, the sRGB write control state _must_ affect it.\n\nSo we may expose the `GL_EXT_sRGB_write_control` extension only in the two following cases:\n1. The application didn\u0027t request `EGL_GL_COLORSPACE_SRGB_KHR` or `EGL_GL_COLORSPACE_DISPLAY_P3_EXT`, therefore the default framebuffer encoding is linear, and therefore we don\u0027t need `VK_KHR_swapchain_mutable_format`.\n2. The application requested `EGL_GL_COLORSPACE_SRGB_KHR` or `EGL_GL_COLORSPACE_DISPLAY_P3_EXT` and we do have `VK_KHR_swapchain_mutable_format`.\n\nFor simplicity, we might as well require `VK_KHR_swapchain_mutable_format` for `GL_EXT_sRGB_write_control` at all times.",
+      "parentUuid": "84514079_6545a604",
+      "revId": "1b787b404e525737d8552b647b676dbcb5abfbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
