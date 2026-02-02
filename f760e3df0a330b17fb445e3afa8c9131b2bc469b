@@ -105,6 +105,24 @@
       "parentUuid": "28d6b435_ad202406",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe813dd_e221f116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-02T16:52:04Z",
+      "side": 1,
+      "message": "I know I should believe you, so I\u0027m also half-challenging the spec text. How do you explain a diff like this?\n\n```\nfrom:\n\n    If the value of FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING_EXT is not SRGB,\n    no linearization is performed.\n\nto:\n\n    If the value of FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING_EXT is not SRGB,\n    or FRAMEBUFFER_SRGB_EXT is disabled, no linearization is performed.\n```\n\nIf `FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING_EXT !\u003d SRGB` always means linear, then why bother changing it to `|| FRAMEBUFFER_SRGB_EXT \u003d\u003d disabled`?",
+      "parentUuid": "0df1c7b5_a795d8e8",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
