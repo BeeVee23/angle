@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6033ceea_c96081f1",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-02-03T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99d64a3_658dd8b5",
+      "range": {
+        "startLine": 1492,
+        "startChar": 0,
+        "endLine": 1492,
+        "endChar": 45
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bac14f7_9c086cf1",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-02-03T23:08:59Z",
       "side": 1,
       "message": "Can you add a comment something like this:\n```\n// Some traces will switch contexts mid-frame and not switch back.  Since our\n// queries are per context, we need to switch back before gathering data.\n```",
+      "range": {
+        "startLine": 1835,
+        "startChar": 0,
+        "endLine": 1835,
+        "endChar": 58
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed5d746_26197fbf",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-02-03T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bac14f7_9c086cf1",
       "range": {
         "startLine": 1835,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d89cce_31f61f64",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-02-03T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b116c20a_96699b95",
+      "range": {
+        "startLine": 1841,
+        "startChar": 0,
+        "endLine": 1841,
+        "endChar": 37
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d58afcc9_5d62b7cd",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-02-03T23:08:59Z",
       "side": 1,
       "message": "Similarly here.  Make it clear why we\u0027re calling the base class.",
+      "range": {
+        "startLine": 1857,
+        "startChar": 0,
+        "endLine": 1857,
+        "endChar": 48
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9dea538_96d10f0b",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-02-03T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d58afcc9_5d62b7cd",
       "range": {
         "startLine": 1857,
         "startChar": 0,
