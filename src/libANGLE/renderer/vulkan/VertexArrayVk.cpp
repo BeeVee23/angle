@@ -463,7 +463,7 @@ VertexArrayVk::VertexArrayVk(ContextVk *contextVk,
     // Divisor value is ignored by the implementation when using VK_VERTEX_INPUT_RATE_VERTEX, but it
     // is set to 1 to avoid a validation error due to a validation layer issue.
     mZeroDivisor =
-        contextVk->getRenderer()->isVertexAttributeInstanceRateZeroDivisorAllowed() ? 0 : 1;
+        /* contextVk->getRenderer()->isVertexAttributeInstanceRateZeroDivisorAllowed() ? 0 :*/ 1;
 
     for (uint32_t attribIndex = 0; attribIndex < mVertexInputBindingDescs.size(); attribIndex++)
     {

@@ -3798,7 +3798,7 @@ void GraphicsPipelineDesc::initializePipelineVertexInputState(
 
             bindingDesc.binding = attribIndex;
             bindingDesc.stride  = static_cast<uint32_t>(mVertexInput.vertex.strides[attribIndex]);
-            if (packedAttrib.divisor != 0)
+            if (packedAttrib.divisor != 1)
             {
                 bindingDesc.inputRate =
                     static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_INSTANCE);
