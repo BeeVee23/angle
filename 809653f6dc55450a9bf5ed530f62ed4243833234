@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "954957a3_a2020d2f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 6879,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T20:44:32Z",
+      "side": 1,
+      "message": "MSRTT + sRGB was broken even before any of these changes, i have split it into its own fix along with a test here -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7542410",
+      "parentUuid": "698a742d_9088f68a",
+      "range": {
+        "startLine": 6879,
+        "startChar": 67,
+        "endLine": 6879,
+        "endChar": 86
+      },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56649fb2_81672221",
@@ -390,6 +414,24 @@
       "side": 1,
       "message": "Ah yes, that\u0027s what Alexey brought up in the other CL. If the format was _not_ linear, is there a test to be had? Probably then you can\u0027t use the texture as storage image, so maybe those stars can\u0027t align.\n\nI\u0027d add a test anyway with the linear format, even if `GL_FRAMEBUFFER_SRGB_EXT` is ineffective, it\u0027s changing state and the test would make sure nothing blows up.",
       "parentUuid": "ded62f23_6a763bab",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce52c2c_97cd6c68",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T20:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f8cbc4_69cbbd2e",
       "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
