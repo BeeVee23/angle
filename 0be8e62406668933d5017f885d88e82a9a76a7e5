@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92197f9_1e6505cf",
+        "filename": "src/tests/gl_tests/FenceSyncTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-03T19:11:11Z",
+      "side": 1,
+      "message": "```suggestion\n    glClientWaitSync(sync, GL_SYNC_FLUSH_COMMANDS_BIT, GL_TIMEOUT_IGNORED);\n    ASSERT_GL_NO_ERROR();\n```",
+      "revId": "0be8e62406668933d5017f885d88e82a9a76a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
