@@ -244,6 +244,67 @@ angle::Result FramebufferWgpu::blit(const gl::Context *context,
                                     GLbitfield mask,
                                     GLenum filter)
 {
+    ContextWgpu *contextWgpu = GetImplAs<ContextWgpu>(context);
+    bool blitColor           = IsMaskFlagSet(mask, static_cast<GLbitfield>(GL_COLOR_BUFFER_BIT));
+    bool blitDepth           = IsMaskFlagSet(mask, static_cast<GLbitfield>(GL_DEPTH_BUFFER_BIT));
+    bool blitStencil         = IsMaskFlagSet(mask, static_cast<GLbitfield>(GL_STENCIL_BUFFER_BIT));
+
+    const gl::Framebuffer *readFBO = context->getState().getReadFramebuffer();
+    FramebufferWgpu *readFBOWgpu   = GetImplAs<FramebufferWgpu>(readFBO);
+    bool srcFlipY                  = readFBOWgpu->flipY();
+    bool dstFlipY                  = flipY();
+
+    bool isScissor = context->getState().isScissorTestEnabled();
+    bool geometryMatches =
+        sourceArea.width == destArea.width && sourceArea.height == destArea.height;
+    bool flipsMatch = srcFlipY == dstFlipY;
+
+    bool canDoDirectCopyCommon = geometryMatches && flipsMatch && !isScissor;
+
+    if (blitColor)
+    {
+        RenderTargetWgpu *readRenderTarget = readFBOWgpu->getReadPixelsRenderTarget();
+        ASSERT(readRenderTarget);
+
+        const gl::DrawBufferMask &drawBufferMask = mState.getEnabledDrawBuffers();
+        for (size_t drawBufferIdx : drawBufferMask)
+        {
+            RenderTargetWgpu *drawRenderTarget =
+                mRenderTargetCache.getColorDraw(mState, drawBufferIdx);
+            ASSERT(drawRenderTarget);
+
+            ANGLE_TRY(blitDirect(contextWgpu, readRenderTarget, drawRenderTarget, sourceArea,
+                                 destArea, srcFlipY, dstFlipY, canDoDirectCopyCommon,
+                                 WGPUTextureAspect_All));
+        }
+    }
+
+    if (blitDepth || blitStencil)
+    {
+        RenderTargetWgpu *readRT = readFBOWgpu->mRenderTargetCache.getDepthStencil();
+        RenderTargetWgpu *drawRT = mRenderTargetCache.getDepthStencil();
+
+        if (readRT && drawRT)
+        {
+            WGPUTextureAspect aspect = WGPUTextureAspect_All;
+            if (blitDepth && blitStencil)
+            {
+                aspect = WGPUTextureAspect_All;
+            }
+            else if (blitDepth)
+            {
+                aspect = WGPUTextureAspect_DepthOnly;
+            }
+            else if (blitStencil)
+            {
+                aspect = WGPUTextureAspect_StencilOnly;
+            }
+
+            ANGLE_TRY(blitDirect(contextWgpu, readRT, drawRT, sourceArea, destArea, srcFlipY,
+                                 dstFlipY, canDoDirectCopyCommon, aspect));
+        }
+    }
+
     return angle::Result::Continue;
 }
 
@@ -622,6 +683,85 @@ gl::Rectangle FramebufferWgpu::getReadArea(const gl::Context *context,
     }
 
     return flippedArea;
+}
+
+bool FramebufferWgpu::canDoDirectCopy(RenderTargetWgpu *readRenderTarget,
+                                      RenderTargetWgpu *drawRenderTarget,
+                                      const gl::Rectangle &sourceArea,
+                                      const gl::Rectangle &destArea,
+                                      bool commonChecks) const
+{
+    webgpu::ImageHelper *srcImage = readRenderTarget->getImage();
+    webgpu::ImageHelper *dstImage = drawRenderTarget->getImage();
+
+    bool formatsMatch      = srcImage->getActualFormatID() == dstImage->getActualFormatID();
+    bool srcIsMultisampled = srcImage->getSamples() > 1;
+
+    WGPUExtent3D srcLevelSize =
+        srcImage->getLevelSize(srcImage->toWgpuLevel(readRenderTarget->getGlLevel()));
+    WGPUExtent3D dstLevelSize =
+        dstImage->getLevelSize(dstImage->toWgpuLevel(drawRenderTarget->getGlLevel()));
+
+    auto isWithinBounds = [](const gl::Rectangle &rect, const WGPUExtent3D &size) {
+        return rect.x >= 0 && rect.y >= 0 && rect.width >= 0 && rect.height >= 0 &&
+               static_cast<uint32_t>(rect.x + rect.width) <= size.width &&
+               static_cast<uint32_t>(rect.y + rect.height) <= size.height;
+    };
+
+    bool boundsMatch =
+        isWithinBounds(sourceArea, srcLevelSize) && isWithinBounds(destArea, dstLevelSize);
+
+    return commonChecks && formatsMatch && !srcIsMultisampled && boundsMatch;
+}
+
+angle::Result FramebufferWgpu::blitDirect(ContextWgpu *contextWgpu,
+                                          RenderTargetWgpu *readRenderTarget,
+                                          RenderTargetWgpu *drawRenderTarget,
+                                          const gl::Rectangle &sourceArea,
+                                          const gl::Rectangle &destArea,
+                                          bool srcFlipY,
+                                          bool dstFlipY,
+                                          bool commonChecks,
+                                          WGPUTextureAspect aspect)
+{
+    webgpu::ImageHelper *srcImage = readRenderTarget->getImage();
+    webgpu::ImageHelper *dstImage = drawRenderTarget->getImage();
+
+    ANGLE_TRY(srcImage->flushStagedUpdates(contextWgpu));
+    ANGLE_TRY(dstImage->flushStagedUpdates(contextWgpu));
+
+    if (canDoDirectCopy(readRenderTarget, drawRenderTarget, sourceArea, destArea, commonChecks))
+    {
+        WGPUExtent3D srcLevelSize =
+            srcImage->getLevelSize(srcImage->toWgpuLevel(readRenderTarget->getGlLevel()));
+        WGPUExtent3D dstLevelSize =
+            dstImage->getLevelSize(dstImage->toWgpuLevel(drawRenderTarget->getGlLevel()));
+
+        gl::Box sourceBox(sourceArea.x, sourceArea.y, 0, sourceArea.width, sourceArea.height, 1);
+        if (srcFlipY)
+        {
+            sourceBox.y = srcLevelSize.height - sourceArea.y - sourceArea.height;
+        }
+
+        gl::Offset dstOffset(destArea.x, destArea.y, 0);
+        if (dstFlipY)
+        {
+            dstOffset.y = dstLevelSize.height - destArea.y - destArea.height;
+        }
+        dstOffset.z = drawRenderTarget->getLayer();
+
+        gl::ImageIndex dstIndex = gl::ImageIndex::Make2D(drawRenderTarget->getGlLevel().get());
+
+        ANGLE_TRY(dstImage->CopyImage(contextWgpu, srcImage, dstIndex, dstOffset,
+                                      readRenderTarget->getGlLevel(), readRenderTarget->getLayer(),
+                                      sourceBox, aspect));
+    }
+    else
+    {
+        UNIMPLEMENTED();
+    }
+
+    return angle::Result::Continue;
 }
 
 }  // namespace rx
