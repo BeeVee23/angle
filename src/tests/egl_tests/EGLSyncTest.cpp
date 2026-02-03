@@ -943,6 +943,112 @@ void main(void)
     EXPECT_LT(numLongWaits, kMinLongWaitsToFail);
 }
 
+class EGLSignalSyncTest : public EGLSyncTest
+{
+  protected:
+    bool hasFenceSyncExtension() const
+    {
+        return IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(), "EGL_KHR_fence_sync");
+    }
+    bool hasWaitSyncExtension() const
+    {
+        return hasFenceSyncExtension() &&
+               IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(), "EGL_KHR_wait_sync");
+    }
+    bool hasGLSyncExtension() const { return IsGLExtensionEnabled("GL_OES_EGL_sync"); }
+
+    bool hasAndroidNativeFenceSyncExtension() const
+    {
+        return IsEGLDisplayExtensionEnabled(getEGLWindow()->getDisplay(),
+                                            "EGL_ANDROID_native_fence_sync");
+    }
+};
+
+// Test functionality of EGL_KHR_reusable_sync.
+TEST_P(EGLSignalSyncTest, SignalSync)
+{
+    EGLDisplay display = getEGLWindow()->getDisplay();
+
+    ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension());
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(display, "EGL_KHR_reusable_sync"));
+
+    // Generate a sync with wait FD
+    EGLSyncKHR syncWithGeneratedFD1 = eglCreateSyncKHR(display, EGL_SYNC_NATIVE_FENCE_ANDROID, nullptr);
+    EXPECT_NE(syncWithGeneratedFD1, EGL_NO_SYNC_KHR);
+    int wait_fd = eglDupNativeFenceFDANDROID(display, syncWithGeneratedFD1);
+    EGLint const wait_sync_attribs[] = { EGL_SYNC_NATIVE_FENCE_FD_ANDROID, wait_fd, EGL_NONE };
+    EGLSyncKHR syncWithWaitFD = eglCreateSyncKHR(display, EGL_SYNC_NATIVE_FENCE_ANDROID, wait_sync_attribs);
+    EXPECT_NE(syncWithWaitFD, EGL_NO_SYNC_KHR);
+
+    // Generate a sync with signal FD
+    EGLSyncKHR syncWithGeneratedFD2 = eglCreateSyncKHR(display, EGL_SYNC_NATIVE_FENCE_ANDROID, nullptr);
+    EXPECT_NE(syncWithGeneratedFD2, EGL_NO_SYNC_KHR);
+    int signal_fd = eglDupNativeFenceFDANDROID(display, syncWithGeneratedFD2);
+    EGLint const signal_sync_attribs[] = { EGL_SYNC_NATIVE_FENCE_FD_ANDROID, signal_fd, EGL_NONE };
+    EGLSyncKHR syncWithSignalFD = eglCreateSyncKHR(display, EGL_SYNC_NATIVE_FENCE_ANDROID, signal_sync_attribs);
+    EXPECT_NE(syncWithSignalFD, EGL_NO_SYNC_KHR);
+
+    // Use the original shader verbatim
+    constexpr char kCS[]  = R"(#version 310 es
+layout (local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+layout(binding = 0, rgba8i) readonly uniform highp iimage2D in_img;
+layout(binding = 1, rgba8i) writeonly uniform highp iimage2D out_img;
+
+void main() {
+    ivec4 val = imageLoad(in_img, ivec2(0, 0));
+    val.x += 2;
+    imageStore(out_img, ivec2(0, 0), val);
+}
+)";
+    GLuint computeProgram = glCreateProgram();
+    GLuint cs             = CompileShader(GL_COMPUTE_SHADER, kCS);
+    EXPECT_NE(0u, cs);
+    glAttachShader(computeProgram, cs);
+    glDeleteShader(cs);
+    glLinkProgram(computeProgram);
+    GLint linkStatus;
+    glGetProgramiv(computeProgram, GL_LINK_STATUS, &linkStatus);
+    EXPECT_GL_TRUE(linkStatus);
+    glDetachShader(computeProgram, cs);
+    EXPECT_GL_NO_ERROR();
+    glUseProgram(computeProgram);
+
+    // Generate a 1x1 texture to read and increment
+    int width = 1, height = 1;
+    GLuint inputValues[] = {40};
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_R32UI, width, height);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_RED_INTEGER, GL_UNSIGNED_INT, inputValues);
+    EXPECT_GL_NO_ERROR();
+    glBindImageTexture(1, texture, 0, GL_FALSE, 0, GL_WRITE_ONLY, GL_RGBA8I);
+    glBindImageTexture(0, texture, 0, GL_FALSE, 0, GL_READ_ONLY, GL_RGBA8I);
+    EXPECT_GL_NO_ERROR();
+
+    // This isn't exactly like our source test since it stands alone
+    // Ideally the wait would be signaled in another thread
+    // But for testing, wait and then immediately signal each sync
+    eglWaitSyncKHR(display, syncWithWaitFD, 0);
+    eglSignalSyncKHR(display, syncWithWaitFD, 0);
+
+    glDispatchCompute(1, 1, 1);
+    glMemoryBarrier(GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
+
+    eglWaitSyncKHR(display, syncWithSignalFD, 0);
+    eglSignalSyncKHR(display, syncWithSignalFD, 0);
+
+    glFlush();
+    glFinish();
+    EXPECT_GL_NO_ERROR();
+
+    EXPECT_EGL_TRUE(eglDestroySyncKHR(display, syncWithGeneratedFD1));
+    EXPECT_EGL_TRUE(eglDestroySyncKHR(display, syncWithGeneratedFD2));
+    EXPECT_EGL_TRUE(eglDestroySyncKHR(display, syncWithWaitFD));
+    EXPECT_EGL_TRUE(eglDestroySyncKHR(display, syncWithSignalFD));
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(EGLSyncTest,
                                        ES2_VULKAN().enable(Feature::EnableExtraSubmitFence),
                                        ES3_VULKAN().enable(Feature::EnableExtraSubmitFence));
+
+ANGLE_INSTANTIATE_TEST_ES31(EGLSignalSyncTest);
