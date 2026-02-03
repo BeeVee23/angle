@@ -417,6 +417,7 @@ inline constexpr const char *kInvalidTextureRange = "Cannot be less than 0 or gr
 inline constexpr const char *kInvalidTextureTarget = "Invalid or unsupported texture target.";
 inline constexpr const char *kInvalidTextureType = "Texture has incompatible target.";
 inline constexpr const char *kInvalidTextureWrap = "Texture wrap mode not recognized.";
+inline constexpr const char *kInstanceCountTooLarge = "Instance count is too large.";
 inline constexpr const char *kInvalidTimeout = "Invalid value for timeout.";
 inline constexpr const char *kInvalidTransformation = "Invalid transformation.";
 inline constexpr const char *kInvalidTransformFeedbackAttribsCount = "Count exceeds MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS.";
