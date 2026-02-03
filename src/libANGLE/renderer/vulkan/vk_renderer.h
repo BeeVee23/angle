@@ -713,8 +713,7 @@ class Renderer : angle::NonCopyable
 
     bool isVertexAttributeInstanceRateZeroDivisorAllowed() const
     {
-        return !mFeatures.supportsVertexInputDynamicState.enabled ||
-               mVertexAttributeDivisorFeatures.vertexAttributeInstanceRateZeroDivisor == VK_TRUE;
+        return !mFeatures.supportsVertexInputDynamicState.enabled;
     }
 
     angle::Result onFrameBoundary(const gl::Context *contextGL);
