@@ -374,6 +374,24 @@
       "parentUuid": "b64f7a9c_54a5a988",
       "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f8cbc4_69cbbd2e",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-03T15:13:54Z",
+      "side": 1,
+      "message": "Ah yes, that\u0027s what Alexey brought up in the other CL. If the format was _not_ linear, is there a test to be had? Probably then you can\u0027t use the texture as storage image, so maybe those stars can\u0027t align.\n\nI\u0027d add a test anyway with the linear format, even if `GL_FRAMEBUFFER_SRGB_EXT` is ineffective, it\u0027s changing state and the test would make sure nothing blows up.",
+      "parentUuid": "ded62f23_6a763bab",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
