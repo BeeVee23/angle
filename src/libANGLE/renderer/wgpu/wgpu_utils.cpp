@@ -262,6 +262,17 @@ void GenerateCaps(const WGPULimits &limitsWgpu,
     glExtensions->requiredInternalformatOES    = true;
     glExtensions->copyTextureCHROMIUM          = true;
 
+    // Depth/stencil extensions
+    glExtensions->packedDepthStencilOES = true;
+    glExtensions->depth24OES            = true;
+
+    // Blit extensions
+    glExtensions->framebufferBlitANGLE = true;
+    glExtensions->framebufferBlitNV    = true;
+
+    // Draw buffers extensions
+    glExtensions->drawBuffersEXT = true;
+
     // OpenGL ES caps
     glCaps->maxElementIndex       = std::numeric_limits<GLuint>::max() - 1;
     glCaps->max3DTextureSize      = rx::LimitToInt(limitsWgpu.maxTextureDimension3D);

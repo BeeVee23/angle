@@ -130,6 +130,22 @@ class FramebufferWgpu : public FramebufferImpl
                                       bool clearDepth,
                                       bool clearStencil);
 
+    bool canDoDirectCopy(RenderTargetWgpu *readRenderTarget,
+                         RenderTargetWgpu *drawRenderTarget,
+                         const gl::Rectangle &sourceArea,
+                         const gl::Rectangle &destArea,
+                         bool commonChecks) const;
+
+    angle::Result blitDirect(ContextWgpu *contextWgpu,
+                             RenderTargetWgpu *readRenderTarget,
+                             RenderTargetWgpu *drawRenderTarget,
+                             const gl::Rectangle &sourceArea,
+                             const gl::Rectangle &destArea,
+                             bool srcFlipY,
+                             bool dstFlipY,
+                             bool commonChecks,
+                             WGPUTextureAspect aspect);
+
     RenderTargetCache<RenderTargetWgpu> mRenderTargetCache;
     webgpu::PackedRenderPassDescriptor mCurrentRenderPassDesc;
 
