@@ -9033,7 +9033,12 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
                     ? 0
                     : vertexArray.getCurrentArrayBufferStride(attribIndex);
 
-            GLuint divisor = vertexArray.getCurrentArrayBufferDivisor(attribIndex);
+            // GraphicsPipelineDesc is a packed structure. It uses 0 divisor value to indicate it is
+            // not instanced. The divisor value in VertexArray is 1 when not instanced. So we can't
+            // directly use getCurrentArrayBufferDivisor here.
+            GLuint divisor = vertexArray.isCurrentVertexInstanced(attribIndex)
+                                 ? vertexArray.getCurrentArrayBufferDivisor(attribIndex)
+                                 : 0;
             ASSERT(divisor <= mRenderer->getMaxVertexAttribDivisor());
 
             mGraphicsPipelineDesc->updateVertexInput(

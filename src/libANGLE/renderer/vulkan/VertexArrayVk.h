@@ -125,6 +125,11 @@ class VertexArrayVk : public VertexArrayImpl
     {
         return mVertexInputBindingDescs[attribIndex].divisor;
     }
+    bool isCurrentVertexInstanced(size_t attribIndex) const
+    {
+        return mVertexInputBindingDescs[attribIndex].inputRate ==
+               static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_INSTANCE);
+    }
 
     // Update mCurrentElementArrayBuffer based on the vertex array state
     void updateCurrentElementArrayBuffer();
@@ -245,9 +250,6 @@ class VertexArrayVk : public VertexArrayImpl
     gl::AttributesMask mNeedsConversionAttribsMask;
 
     gl::ComponentTypeMask mCurrentVertexAttributesTypeMask;
-
-    // This maybe 0 or 1 depends on feature bit
-    uint32_t mZeroDivisor;
 };
 }  // namespace rx
 
