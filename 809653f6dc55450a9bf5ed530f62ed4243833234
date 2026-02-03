@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ecb2f8_165997c8",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32809fb2_5f9638f5",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03fef5f8_16d1b7d1",
@@ -112,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "accedfdd_8a97d1b8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 6923,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "\u003e How does EXT_sRGB_write_control interact with EXT_yuv_target? \n\nGLES has no native YUV format so `Table 8.23: sRGB texture internal formats.` has no reference to YUV formats. We can safely ignore this usecase",
+      "parentUuid": "73a2f571_c3b877a9",
+      "range": {
+        "startLine": 6923,
+        "startChar": 67,
+        "endLine": 6923,
+        "endChar": 86
+      },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a8ac839_cd1d58f6",
@@ -125,6 +167,24 @@
       "writtenOn": "2026-02-02T14:43:26Z",
       "side": 1,
       "message": "```suggestion\n    glDispatchCompute(1, 1, 1);\n    glMemoryBarrier(GL_TEXTURE_FETCH_BARRIER_BIT);\n```",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7603c3_bd0bc74b",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8ac839_cd1d58f6",
       "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705dac06_e6d3d7f2",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc60bc3_20b31beb",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9aef38c_d06f4634",
@@ -163,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6ad38b_5f165158",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9aef38c_d06f4634",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7e6a89c_96e389a1",
@@ -176,6 +272,24 @@
       "writtenOn": "2026-02-02T14:43:26Z",
       "side": 1,
       "message": "The test above does a similar thing. How about we make this one do this?\n\n* Dispatch\n* Set sRGB\n* Draw\n* Set Linear\n* Draw\n\nBasically, remove the linear draw here so we exercise dispatch straight to sRGB decoding.",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4eded2_54874f12",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e6a89c_96e389a1",
       "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c19451_90d445e9",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbf7f25_12608366",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1017,
+        "endChar": 29
+      },
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64f7a9c_54a5a988",
@@ -216,6 +354,24 @@
       "writtenOn": "2026-02-02T14:43:26Z",
       "side": 1,
       "message": "For completeness, could we also add a test that does image-write followed by sRGB _rendering_ (with `glEnable(GL_FRAMEBUFFER_SRGB_EXT)`)?",
+      "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded62f23_6a763bab",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-03T13:29:38Z",
+      "side": 1,
+      "message": "srgb_override affects sampling not rendering. So, even if `GL_FRAMEBUFFER_SRGB_EXT` is enabled since texture is linear format it won\u0027t have impact on rendered result.\n\ndid you have something else in mind?",
+      "parentUuid": "b64f7a9c_54a5a988",
       "revId": "809653f6dc55450a9bf5ed530f62ed4243833234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
