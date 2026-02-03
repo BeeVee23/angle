@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99d64a3_658dd8b5",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-03T23:08:59Z",
+      "side": 1,
+      "message": "If you move this line out of the offscreen path, I believe your other code should work fine.  Maybe add a comment around the lines of:\n```\n// Track the context we\u0027re using to run this test so we can switch to it for queries and offscreen rendering.\n```",
+      "range": {
+        "startLine": 1492,
+        "startChar": 0,
+        "endLine": 1492,
+        "endChar": 45
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bac14f7_9c086cf1",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1835,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-03T23:08:59Z",
+      "side": 1,
+      "message": "Can you add a comment something like this:\n```\n// Some traces will switch contexts mid-frame and not switch back.  Since our\n// queries are per context, we need to switch back before gathering data.\n```",
+      "range": {
+        "startLine": 1835,
+        "startChar": 0,
+        "endLine": 1835,
+        "endChar": 58
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b116c20a_96699b95",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-03T23:08:59Z",
+      "side": 1,
+      "message": "nit: another comment\n```\n// Call the base class to start timer on the correct context\n```",
+      "range": {
+        "startLine": 1841,
+        "startChar": 0,
+        "endLine": 1841,
+        "endChar": 37
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d58afcc9_5d62b7cd",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-03T23:08:59Z",
+      "side": 1,
+      "message": "Similarly here.  Make it clear why we\u0027re calling the base class.",
+      "range": {
+        "startLine": 1857,
+        "startChar": 0,
+        "endLine": 1857,
+        "endChar": 48
+      },
+      "revId": "5e560dd78aaa826a964874c380436c4149cefc1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
