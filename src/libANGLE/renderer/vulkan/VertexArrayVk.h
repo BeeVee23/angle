@@ -123,7 +123,10 @@ class VertexArrayVk : public VertexArrayImpl
 
     GLuint getCurrentArrayBufferDivisor(size_t attribIndex) const
     {
-        return mVertexInputBindingDescs[attribIndex].divisor;
+        return mVertexInputBindingDescs[attribIndex].inputRate ==
+                       static_cast<VkVertexInputRate>(VK_VERTEX_INPUT_RATE_VERTEX)
+                   ? 0
+                   : mVertexInputBindingDescs[attribIndex].divisor;
     }
 
     // Update mCurrentElementArrayBuffer based on the vertex array state
@@ -245,9 +248,6 @@ class VertexArrayVk : public VertexArrayImpl
     gl::AttributesMask mNeedsConversionAttribsMask;
 
     gl::ComponentTypeMask mCurrentVertexAttributesTypeMask;
-
-    // This maybe 0 or 1 depends on feature bit
-    uint32_t mZeroDivisor;
 };
 }  // namespace rx
 
