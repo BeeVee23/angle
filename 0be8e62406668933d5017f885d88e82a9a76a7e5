@@ -16,6 +16,42 @@
       "message": "```suggestion\n    glClientWaitSync(sync, GL_SYNC_FLUSH_COMMANDS_BIT, GL_TIMEOUT_IGNORED);\n    ASSERT_GL_NO_ERROR();\n```",
       "revId": "0be8e62406668933d5017f885d88e82a9a76a7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fb1647_68127997",
+        "filename": "src/tests/gl_tests/FenceSyncTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-03T21:03:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b92197f9_1e6505cf",
+      "revId": "0be8e62406668933d5017f885d88e82a9a76a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f96d96_2d4d3f39",
+        "filename": "src/tests/gl_tests/FenceSyncTests.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-03T21:03:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b92197f9_1e6505cf",
+      "revId": "0be8e62406668933d5017f885d88e82a9a76a7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
