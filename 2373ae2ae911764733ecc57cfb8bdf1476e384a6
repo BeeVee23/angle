@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29d6f95_195c4524",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T15:24:52Z",
+      "side": 1,
+      "message": "nit: Not sure why you\u0027ve opted to define these separately, isn\u0027t it more readable to just write them in the shader and not have to break the string so many times?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 54
+      },
+      "revId": "2373ae2ae911764733ecc57cfb8bdf1476e384a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333de112_98f2049b",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T15:24:52Z",
+      "side": 1,
+      "message": "Same question as the other CL, why `Load` if we\u0027re clearing it?",
+      "revId": "2373ae2ae911764733ecc57cfb8bdf1476e384a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
