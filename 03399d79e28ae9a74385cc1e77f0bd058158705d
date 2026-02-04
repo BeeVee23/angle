@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4651c5d7_4e47e558",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-04T15:33:44Z",
+      "side": 1,
+      "message": "Don\u0027t we need to Load to ensure ethat the areas outside the viewport are untouched?",
+      "parentUuid": "36101c27_20de8c72",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb8be8a_25a5102a",
         "filename": "src/tests/gl_tests/ClearTest.cpp",
         "patchSetId": 8
