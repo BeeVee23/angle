@@ -266,9 +266,13 @@ std::ostream &FmtHex(std::ostream &os, T value)
         (expression ? static_cast<void>(0)                                                    \
                     : (FATAL() << "\t! Assert failed in " << __FUNCTION__ << " (" << __FILE__ \
                                << ":" << __LINE__ << "): " << #expression))
+#    define IF_ASSERT_ENABLED(condition) condition
 #else
 #    define ASSERT(condition) ANGLE_EAT_STREAM_PARAMETERS << !(condition)
+#    define IF_ASSERT_ENABLED(condition) false
 #endif  // defined(ANGLE_ENABLE_ASSERTS)
+
+#define ASSERT_IF_ENABLED(condition) ASSERT(IF_ASSERT_ENABLED(condition))
 
 // A macro to indicate unimplemented functionality
 #ifndef NOASSERT_UNIMPLEMENTED

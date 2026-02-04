@@ -3197,9 +3197,15 @@ class ImageHelper final : public Resource, public angle::Subject
     // Used only for assertions, these functions verify that
     // SubresourceUpdate::refcountedObject::image or buffer references have the correct ref count.
     // This is to prevent accidental leaks.
-    bool validateSubresourceUpdateImageRefConsistent(RefCounted<ImageHelper> *image) const;
-    bool validateSubresourceUpdateBufferRefConsistent(RefCounted<BufferHelper> *buffer) const;
-    bool validateSubresourceUpdateRefCountsConsistent() const;
+    bool validateSubresourceUpdateImageRefConsistentImpl(RefCounted<ImageHelper> *image) const;
+    bool validateSubresourceUpdateBufferRefConsistentImpl(RefCounted<BufferHelper> *buffer) const;
+    bool validateSubresourceUpdateRefCountsConsistentImpl() const;
+#if defined(ANGLE_ENABLE_ASSERTS)
+    bool validateSubresourceUpdateRefCountsConsistent() const
+    {
+        return validateSubresourceUpdateRefCountsConsistentImpl();
+    }
+#endif
 
     void resetCachedProperties();
     void setEntireContentDefined();
