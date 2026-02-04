@@ -33,6 +33,24 @@
       "message": "```suggestion\n    ANGLE_ALL_TEST_PLATFORMS_ES3,\n    ES3_VULKAN().enable(Feature::AllowMultisampledRenderToTextureEmulation));\n```",
       "revId": "bffe53f1d5d5670cbeb74613e3835d39773bf27a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7d3a2e_2cafb09b",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4696,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-04T02:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ccd183c_f9fd8624",
+      "revId": "bffe53f1d5d5670cbeb74613e3835d39773bf27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
