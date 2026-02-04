@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e878836a_554807d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T00:04:56Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "bffe53f1d5d5670cbeb74613e3835d39773bf27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccd183c_f9fd8624",
+        "filename": "src/tests/gl_tests/MultisampledRenderToTextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4696,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T00:04:56Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_ALL_TEST_PLATFORMS_ES3,\n    ES3_VULKAN().enable(Feature::AllowMultisampledRenderToTextureEmulation));\n```",
+      "revId": "bffe53f1d5d5670cbeb74613e3835d39773bf27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
