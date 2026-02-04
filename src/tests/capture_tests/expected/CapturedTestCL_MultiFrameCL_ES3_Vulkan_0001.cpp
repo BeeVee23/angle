@@ -55,6 +55,16 @@ void ReplayFrame5(void)
     clEnqueueNDRangeKernel(clCommandQueuesMap[0], clKernelsMap[1], 1, NULL, (const size_t *)GetBinaryData(48), NULL, 0, NULL, NULL);
 }
 
+void ReplayFrame6(void)
+{
+    clEnqueueReadBuffer(clCommandQueuesMap[0], clMemMap[0], 1, 0, 512, (void *)gReadBuffer, 0, NULL, NULL);
+    clReleaseKernel(clKernelsMap[1]);
+    clReleaseMemObject(clMemMap[0]);
+    clReleaseProgram(clProgramsMap[0]);
+    clReleaseCommandQueue(clCommandQueuesMap[0]);
+    clReleaseContext(clContextsMap[0]);
+}
+
 // Public Functions
 
 void SetupReplay(void)
