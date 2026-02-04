@@ -270,6 +270,9 @@ std::ostream &FmtHex(std::ostream &os, T value)
 #    define ASSERT(condition) ANGLE_EAT_STREAM_PARAMETERS << !(condition)
 #endif  // defined(ANGLE_ENABLE_ASSERTS)
 
+#define VOID_AS_TRUE(void_expression) ((void_expression), true)
+#define ASSERT_VOID(void_assert_function) ASSERT(VOID_AS_TRUE(void_assert_function))
+
 // A macro to indicate unimplemented functionality
 #ifndef NOASSERT_UNIMPLEMENTED
 #    define NOASSERT_UNIMPLEMENTED 1
