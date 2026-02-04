@@ -209,8 +209,10 @@ class RefCountedEvent final
 
     bool valid() const { return mHandle != nullptr; }
 
-    // Only intended for assertion in recycler
+#if defined(ANGLE_ENABLE_ASSERTS)
+    // Only intended for assertions
     bool validAndNoReference() const { return mHandle != nullptr && !mHandle->isReferenced(); }
+#endif
 
     // Returns the underlying Event object
     const Event &getEvent() const
@@ -444,7 +446,7 @@ class RefCountedEventRecycler final
     // Add single event to the toReset list
     void recycle(RefCountedEvent &&garbageObject, VkDevice device)
     {
-        ASSERT(garbageObject.validAndNoReference());
+        ASSERT_IF_ENABLED(garbageObject.validAndNoReference());
         std::lock_guard<angle::SimpleMutex> lock(mMutex);
         if (mEventsToReset.size() >= kMaxEventToKeepCount)
         {
@@ -513,7 +515,7 @@ class RefCountedEventsGarbageRecycler final
 
     void recycle(RefCountedEvent &&garbageObject, VkDevice device)
     {
-        ASSERT(garbageObject.validAndNoReference());
+        ASSERT_IF_ENABLED(garbageObject.validAndNoReference());
         mEventsToReset.emplace_back(std::move(garbageObject));
     }
 
