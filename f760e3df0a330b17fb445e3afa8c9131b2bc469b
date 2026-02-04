@@ -321,6 +321,24 @@
       "parentUuid": "ec3ca526_f9acb35b",
       "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfc29e5_1b3a59d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T15:28:35Z",
+      "side": 1,
+      "message": "Chatted with Cody offline about it.\n\n\u003e why are we making a special case for this extension\n\nOur preference in the end is to continue exposing the ext as non-conformant because we don\u0027t have new Mali-based bots on CQ yet. Once we get newer devices, we can revert that part.\n\nSo please add this anyway (your change to add the ext to trace prerequisites is perfectly good though, no need to take that out):\n\n```\nmNativeExtensions.sRGBWriteControlEXT \u003d getFeatures().supportsSwapchainMutableFormat.enabled ||\n                                       (getFeatures().supportsImageFormatList.enabled \u0026\u0026 getFeatures().exposeNonConformantExtensionsAndVersions.enabled);\n```",
+      "parentUuid": "524d8cd0_e3c6099f",
+      "revId": "f760e3df0a330b17fb445e3afa8c9131b2bc469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
