@@ -43,7 +43,8 @@ void main()
 varying vec3 normal_view;
 
 void main() {
-    gl_FragColor = vec4(1.0, 1.0, 1.0, 1.0) * dot(vec3(0.0, 0, 1.0), normalize(normal_view));
+    gl_FragColor = vec4(1.0, normal_view.y, 1.0, 1.0) * dot(vec3(0.0, 0, 1.0), normalize(normal_view));
+
 })";
 
         mProgram = CompileProgram(kVS, kFS);

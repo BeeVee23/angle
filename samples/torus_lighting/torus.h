@@ -47,7 +47,7 @@ void GenerateTorus(GLuint *vertexBuffer, GLuint *indexBuffer, GLsizei *indexCoun
         for (uint32_t i = 0; i <= kSize; i++)
         {
             float angleU = kPi * 2 * i / kSize;
-            float cosU   = cosf(angleU);
+            float cosU   = cosf(angleU * 0.5 * sinf(10 * angleV));
             float sinU   = sinf(angleU);
             float d      = 3.0f + 0.75f * cosU;
 
