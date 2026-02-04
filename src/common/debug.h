@@ -13,6 +13,7 @@
 #include <assert.h>
 #include <stdio.h>
 
+#include <atomic>
 #include <iomanip>
 #include <ios>
 #include <mutex>
@@ -86,6 +87,30 @@ void InitializeDebugMutexIfNeeded();
 
 angle::SimpleMutex &GetDebugMutex();
 }  // namespace gl
+
+namespace angle
+{
+ANGLE_INLINE bool MessageCounterBelowMaxRepeat(std::atomic_uint32_t *counter,
+                                               uint32_t maxRepeat,
+                                               bool *isLastRepeat)
+{
+    // Stop incrementing the counter after max value to avoid unnecessary cache effects
+    if (counter->load(std::memory_order_relaxed) < maxRepeat)
+    {
+        uint32_t count = counter->fetch_add(1, std::memory_order_relaxed);
+        // Check not strictly necessary as worst case is an additional log, but is good practice.
+        if (count < maxRepeat)
+        {
+            if (count == maxRepeat - 1)
+            {
+                *isLastRepeat = true;
+            }
+            return true;
+        }
+    }
+    return false;
+}
+}  // namespace angle
 
 // The state tracked by ANGLE will be validated with the driver state before each call
 #if defined(ANGLE_ENABLE_DEBUG_TRACE)

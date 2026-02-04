@@ -13,10 +13,10 @@
 #include "common/PackedEnums.h"
 #include "common/SimpleMutex.h"
 #include "common/angleutils.h"
+#include "common/debug.h"
 #include "libANGLE/AttributeMap.h"
 #include "libANGLE/Error.h"
 
-#include <atomic>
 #include <deque>
 #include <string>
 #include <vector>
@@ -170,43 +170,19 @@ class Debug : angle::NonCopyable
 };
 }  // namespace egl
 
-namespace
-{
-ANGLE_INLINE bool MessageCounterBelowMaxRepeat(std::atomic<uint32_t> *counter,
-                                               uint32_t maxRepeat,
-                                               bool *isLastRepeat)
-{
-    // Stop incrementing the counter after max value to avoid unnecessary cache effects
-    if (counter->load(std::memory_order_relaxed) < maxRepeat)
-    {
-        uint32_t count = counter->fetch_add(1, std::memory_order_relaxed);
-        // Check not strictly necessary as worst case is an additional log, but is good practice.
-        if (count < maxRepeat)
-        {
-            if (count == maxRepeat - 1)
-            {
-                *isLastRepeat = true;
-            }
-            return true;
-        }
-    }
-    return false;
-}
-}  // namespace
-
 // Generate a perf warning.  Only outputs the same message a few times to avoid spamming the logs.
-#define ANGLE_PERF_WARNING(debug, severity, ...)                                        \
-    do                                                                                  \
-    {                                                                                   \
-        static std::atomic<uint32_t> sRepeatCount = 0;                                  \
-        bool isLastRepeat                         = false;                              \
-        constexpr uint32_t kMaxPerfRepeat         = 4;                                  \
-        if (MessageCounterBelowMaxRepeat(&sRepeatCount, kMaxPerfRepeat, &isLastRepeat)) \
-        {                                                                               \
-            char ANGLE_MESSAGE[200];                                                    \
-            snprintf(ANGLE_MESSAGE, sizeof(ANGLE_MESSAGE), __VA_ARGS__);                \
-            (debug).insertPerfWarning(severity, isLastRepeat, ANGLE_MESSAGE);           \
-        }                                                                               \
+#define ANGLE_PERF_WARNING(debug, severity, ...)                                               \
+    do                                                                                         \
+    {                                                                                          \
+        static std::atomic_uint32_t sRepeatCount = 0;                                          \
+        bool isLastRepeat                        = false;                                      \
+        constexpr uint32_t kMaxPerfRepeat        = 4;                                          \
+        if (angle::MessageCounterBelowMaxRepeat(&sRepeatCount, kMaxPerfRepeat, &isLastRepeat)) \
+        {                                                                                      \
+            char ANGLE_MESSAGE[200];                                                           \
+            snprintf(ANGLE_MESSAGE, sizeof(ANGLE_MESSAGE), __VA_ARGS__);                       \
+            (debug).insertPerfWarning(severity, isLastRepeat, ANGLE_MESSAGE);                  \
+        }                                                                                      \
     } while (0)
 
 #endif  // LIBANGLE_DEBUG_H_

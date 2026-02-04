@@ -48,17 +48,38 @@ void TDiagnostics::writeInfo(Severity severity,
             break;
     }
 
-    /* VC++ format: file(linenum) : error #: 'token' : extrainfo */
+    const size_t messageStartIndex = mInfoSink.str().size();
+
+    // Format is file:linenum: 'token' : extrainfo
     mInfoSink.prefix(severity);
-    mInfoSink.location(loc.file, loc.line);
-    mInfoSink << "'" << token << "' : " << reason << "\n";
+    if (token != nullptr)
+    {
+        mInfoSink.location(loc.file, loc.line);
+        mInfoSink << "'" << token << "' : ";
+    }
+    mInfoSink << reason;
+
+    {
+        // Report the error in the logs so it's more obviously visible.
+        static std::atomic_uint32_t sLoggedMessages = 0;
+        constexpr uint32_t kMaxLoggedMessages       = 4;
+        bool isLastMessage                          = false;
+        if (angle::MessageCounterBelowMaxRepeat(&sLoggedMessages, kMaxLoggedMessages,
+                                                &isLastMessage))
+        {
+            const std::string completeMessage = mInfoSink.str().substr(messageStartIndex);
+            WARN() << "Compiler message: " << completeMessage
+                   << (isLastMessage ? " (No more compiler messages will be reported in logs)"
+                                     : "");
+        }
+    }
+
+    mInfoSink << "\n";
 }
 
 void TDiagnostics::globalError(const char *message)
 {
-    onError();
-    mInfoSink.prefix(SH_ERROR);
-    mInfoSink << message << "\n";
+    writeInfo(SH_ERROR, {}, message, nullptr);
 }
 
 void TDiagnostics::error(const angle::pp::SourceLocation &loc,

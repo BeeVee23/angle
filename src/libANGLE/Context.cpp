@@ -10155,7 +10155,7 @@ void ErrorSet::validationError(angle::EntryPoint entryPoint, GLenum errorCode, c
     // The error messages are always reported for Chromium which uses the debug callback to detect
     // errors instead of glGetError().
     reportMessage =
-        MessageCounterBelowMaxRepeat(&mErrorMessageCount, mMaxErrorMessages, &isLastMessage);
+        angle::MessageCounterBelowMaxRepeat(&mErrorMessageCount, mMaxErrorMessages, &isLastMessage);
 #endif
 
     if (reportMessage)
