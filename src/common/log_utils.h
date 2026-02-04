@@ -312,4 +312,36 @@ std::ostream &FmtHex(std::ostream &os, T value)
 #    define ANGLE_FUNCTION __func__
 #endif
 
+#if defined(ANGLE_ENABLE_ASSERTS)
+#    define UNREACHABLE_IF_ASSERTS_DISABLED() \
+        do                                    \
+        {                                     \
+        } while (0)
+#else
+#    define UNREACHABLE_IF_ASSERTS_DISABLED() UNREACHABLE()
+#endif  // defined(ANGLE_ENABLE_ASSERTS)
+
+namespace angle
+{
+// Debug class that must only be used from code reachable from ASSERT expressions.
+template <typename T>
+class DebugValue final : NonCopyable
+{
+  public:
+    // Allow implicit conversion
+    DebugValue(T &&value) : mValue(std::move(value)) { UNREACHABLE_IF_ASSERTS_DISABLED(); }
+
+    const T &getDebugValue() const
+    {
+        UNREACHABLE_IF_ASSERTS_DISABLED();
+        return mValue;
+    }
+
+  private:
+    const T mValue;
+};
+
+using DebugBool = DebugValue<bool>;
+}  // namespace angle
+
 #endif  // COMMON_LOG_UTILS_H_
