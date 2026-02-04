@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ad85d4_3d6e2b30",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T15:20:36Z",
+      "side": 1,
+      "message": "LUMA formats aren\u0027t renderable. And if the output has fewer components, the extra output components get discarded (in GLSL and SPIR-V, I assume the same is true for WGSL).\n\nAnyway, the `if` is about formats that have an emulated alpha channel, that only really happens with RGB-\u003eRGBA so the format is bound to have 3 components.",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36101c27_20de8c72",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T15:20:36Z",
+      "side": 1,
+      "message": "Why `Load` if it\u0027s about to be cleared?",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb8be8a_25a5102a",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 4036,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-04T15:20:36Z",
+      "side": 1,
+      "message": "nit: remember to clean up",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
