@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c63b7d4_562c226e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-02-04T15:35:32Z",
+      "side": 1,
+      "message": "Keep seeing problems happening on Windows due to driver compatibility.\nTested age_of_origins_z on S24(QCOM) locally, and does not reproduce any issue.\n\n```\nNote: Google Test filter \u003d TraceTest.age_of_origins_z\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from TraceTest\n[ RUN      ] TraceTest.age_of_origins_z\nDriver does not expose wglChoosePixelFormatARB.\n\nE19:18:24.825313Z Error count exceeded max errors (3). Aborting.\nresult_adapter: open result file: open C:\\b\\s\\w\\ioxl2959l3\\output.json: The system cannot find the file specified.\n[W2026-02-03T19:18:24.959948-08:00 2704 0 cmd_stream.go:589] rdb-stream: test process exited with error: exit status 123\n[I2026-02-03T19:18:24.960000-08:00 2704 0 cmd_stream.go:573] rdb-stream: the test process terminated\n```",
+      "revId": "c8068a9c6c0661715199d71b518fd085cc5e8e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
