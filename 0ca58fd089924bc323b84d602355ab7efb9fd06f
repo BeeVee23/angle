@@ -22,6 +22,30 @@
       },
       "revId": "0ca58fd089924bc323b84d602355ab7efb9fd06f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475e51ad_2ecc2b94",
+        "filename": "include/GLES2/gl2ext_angle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-04T15:57:49Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "01025d68_25328412",
+      "range": {
+        "startLine": 378,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 136
+      },
+      "revId": "0ca58fd089924bc323b84d602355ab7efb9fd06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
