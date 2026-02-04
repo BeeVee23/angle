@@ -4,6 +4,7 @@
 const char clGetExtensionFunctionAddress_func_name_0[] = { "clIcdGetPlatformIDsKHR" };
 const char clGetExtensionFunctionAddress_func_name_1[] = { "clEnqueueAcquireExternalMemObjectsKHR" };
 const char clGetExtensionFunctionAddress_func_name_2[] = { "clEnqueueReleaseExternalMemObjectsKHR" };
+const char clGetExtensionFunctionAddress_func_name_3[] = { "clImportMemoryARM" };
 const char * clCreateProgramWithSource_strings_0[] = { 
 "\n"
 "        __kernel void frame1(__global float *output)\n"
@@ -78,6 +79,9 @@ void ReplayFrame(uint32_t frameIndex)
         case 5:
             ReplayFrame5();
             break;
+        case 6:
+            ReplayFrame6();
+            break;
         default:
             break;
     }
@@ -88,6 +92,7 @@ void SetupFirstFrame()
     clIcdGetPlatformIDsKHR = (clIcdGetPlatformIDsKHR_fn)clGetExtensionFunctionAddress(clGetExtensionFunctionAddress_func_name_0);
     clEnqueueAcquireExternalMemObjectsKHR = (clEnqueueAcquireExternalMemObjectsKHR_fn)clGetExtensionFunctionAddress(clGetExtensionFunctionAddress_func_name_1);
     clEnqueueReleaseExternalMemObjectsKHR = (clEnqueueReleaseExternalMemObjectsKHR_fn)clGetExtensionFunctionAddress(clGetExtensionFunctionAddress_func_name_2);
+    clImportMemoryARM = (clImportMemoryARM_fn)clGetExtensionFunctionAddress(clGetExtensionFunctionAddress_func_name_3);
     clGetPlatformIDs(1, clPlatformsMap, NULL);
     temporaryDevicesList.clear();
     temporaryDevicesList.resize(1);
@@ -106,10 +111,5 @@ void SetupFirstFrame()
 
 void ResetReplay(void)
 {
-    clReleaseContext(clContextsMap[0]);
-    clReleaseCommandQueue(clCommandQueuesMap[0]);
-    clReleaseProgram(clProgramsMap[0]);
-    clReleaseMemObject(clMemMap[0]);
-    clReleaseKernel(clKernelsMap[1]);
 }
 
