@@ -16,6 +16,24 @@
       "message": "```suggestion\n    glMemoryBarrier(GL_FRAMEBUFFER_BARRIER_BIT);\n```",
       "revId": "789f6c5f3e38ef290744c749512d3400f8f443c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e250e977_5831df12",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-04T02:10:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b17d1a_b59a9ed6",
+      "revId": "789f6c5f3e38ef290744c749512d3400f8f443c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
