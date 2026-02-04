@@ -224,7 +224,8 @@ bool ValidateDebugMessageInsert(const Context *context,
 }
 
 bool ValidateDisablei(const PrivateState &state,
-                      ErrorSet *errors,
+                      //ErrorSet *errors,
+                      angle::span<ErrorSet> errors,
                       angle::EntryPoint entryPoint,
                       GLenum target,
                       GLuint index)
