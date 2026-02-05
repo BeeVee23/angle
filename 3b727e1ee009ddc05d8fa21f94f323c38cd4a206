@@ -63,6 +63,30 @@
       },
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0209a8b6_2845b377",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-05T23:33:13Z",
+      "side": 1,
+      "message": "\u003e I did not know that hasDisplayTextureShareGroup can\u0027t be used by a normal app. My logic is - if it is available it can be used.\n\nI just run `EGLPrintEGLinfoTest.PrintEGLInfo/ES3_Vulkan` end2end test, and `EGL_DISPLAY_TEXTURE_SHARE_GROUP_ANGLE` is not in it.",
+      "parentUuid": "45d25be6_3c6ed605",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
