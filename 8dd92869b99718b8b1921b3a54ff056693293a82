@@ -77,6 +77,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86423c25_f2b5dfe4",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T15:45:27Z",
+      "side": 1,
+      "message": "Used where you made the other comment, see there for response",
+      "parentUuid": "4ec2aeaf_cd38a653",
+      "range": {
+        "startLine": 3099,
+        "startChar": 11,
+        "endLine": 3099,
+        "endChar": 25
+      },
+      "revId": "8dd92869b99718b8b1921b3a54ff056693293a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c803166_5527a6fb",
@@ -90,6 +114,30 @@
       "writtenOn": "2026-02-05T01:46:59Z",
       "side": 1,
       "message": "What if main has included a `return` or a `discard`? The preamble won\u0027t run right? Since this only goes at the end of main. Is there somewhere else that ensures this?\n\nI don\u0027t see how this works in the C++ AST implementation either. Return can be worked around with a main function wrapper like RunAtEndOfShader() but discard might need to be handled specially, right, given that it can show up anywhere in a shader including in another function?\n\nP.S. Does third_party/angle/src/compiler/translator/tree_util/RunAtTheEndOfShader.h handle discards that occur in random places?",
+      "range": {
+        "startLine": 110,
+        "startChar": 15,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "8dd92869b99718b8b1921b3a54ff056693293a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c7ad2f_8a2de45f",
+        "filename": "src/compiler/translator/ir/src/transform/rewrite_pixel_local_storage.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T15:45:27Z",
+      "side": 1,
+      "message": "That\u0027s a very good point, and you\u0027re right, just appending to main doesn\u0027t work. In the case of PLS in particular it _does_ work because PLS forbids `discard` anywhere in the shader as well as `return` inside `main`.\n\nOn the AST side, with `RunAtTheEndOfShader` as you found, if `main` has `return` in it, we rename `main` to another function, then add a new `main` that calls that function. Then the code that\u0027s appended to the new `main` always runs. We actually wrap `main` if there\u0027s `discard` too, but that seems a bit pointless; if the shader `discard`s, nothing after it runs(-with-side-effect) anyway.\n\nLooking at the history of how `discard` ended up in `RunAtTheEndOfShader`, it looks like I added it just to prevent having code appended to main after `discard`, which would trigger asserts elsewhere due to it being dead code. The way `append_to_main()` is done in the IR, that doesn\u0027t actually happen. There _is_ a functionality change though, with AST if we try to append code to a `main` that ends in `discard`, that code never runs. With `append_to_main()`, it does get run before `discard`.\n\nI think that is actually a bug fix, but I\u0027m not 100% sure.\n\n---\n\nRegarding what to do here, you\u0027re right that this is misleading. I\u0027ll add a comment about the fact that this function doesn\u0027t work if `main` has `return` in it.\n\nI\u0027ll follow up with another change that auto-wraps main while building the IR if it has `return`, and together with validation that transformations never add an early return to `main`, the function as-is should actually work correctly.",
+      "parentUuid": "5c803166_5527a6fb",
       "range": {
         "startLine": 110,
         "startChar": 15,
