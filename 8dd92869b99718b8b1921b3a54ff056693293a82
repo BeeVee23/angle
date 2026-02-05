@@ -101,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6004a77_12081a70",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T18:51:54Z",
+      "side": 1,
+      "message": "Right sorry, it\u0027s unused now, but upcoming transformations will use it. See https://chromium-review.googlesource.com/c/angle/angle/+/7546286 which makes this function easy.",
+      "parentUuid": "86423c25_f2b5dfe4",
+      "range": {
+        "startLine": 3099,
+        "startChar": 11,
+        "endLine": 3099,
+        "endChar": 25
+      },
+      "revId": "8dd92869b99718b8b1921b3a54ff056693293a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c803166_5527a6fb",
