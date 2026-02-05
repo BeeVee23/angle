@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8f3988_729eaa62",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T16:51:35Z",
+      "side": 1,
+      "message": "The reason `ASSERT` doesn\u0027t already do this is that by making `condition` disappear, the compiler starts complaining about unused variables, unused methods etc when asserts are disabled. Not happening with _this_ change, but I rather not introduce a trap.\n\nI have a suggestion elsewhere how to achieve what you\u0027re trying to achieve so we don\u0027t need this. Same with `IF_ASSERT_ENABLED` and the weird `(void)foo, ...` patterns.",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff55d09_62c17a92",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T16:51:35Z",
+      "side": 1,
+      "message": "With something like this, you can keep using `ASSERT` normally:\n\n```suggestion\n    bool validateSubresourceUpdateRefCountsConsistent() const\n    {\n#if defined(ANGLE_ENABLE_ASSERTS)\n        return validateSubresourceUpdateRefCountsConsistentImpl();\n#else\n        return true;\n#endif\n    }\n```",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b10dcb7_3511b732",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T16:51:35Z",
+      "side": 1,
+      "message": "typo nit:\n\n```suggestion\n    // Debug functions only used for assertions.\n```",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db868492_8589c489",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T16:51:35Z",
+      "side": 1,
+      "message": "Similarly here, please make the implementations return `true` when asserts are disabled, and then you can use `ASSERT`s as usual everywhere. That can remove some more ifdefs too, like around `validAndNoReference`",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
