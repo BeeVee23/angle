@@ -52,6 +52,52 @@
       "parentUuid": "1358da00_d099019b",
       "revId": "8dd92869b99718b8b1921b3a54ff056693293a82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec2aeaf_cd38a653",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 3099,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-05T01:46:59Z",
+      "side": 1,
+      "message": "Seems unused, fine to include this but as mentioned elsewhere, isn\u0027t appending sort of hard?",
+      "range": {
+        "startLine": 3099,
+        "startChar": 11,
+        "endLine": 3099,
+        "endChar": 25
+      },
+      "revId": "8dd92869b99718b8b1921b3a54ff056693293a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c803166_5527a6fb",
+        "filename": "src/compiler/translator/ir/src/transform/rewrite_pixel_local_storage.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-05T01:46:59Z",
+      "side": 1,
+      "message": "What if main has included a `return` or a `discard`? The preamble won\u0027t run right? Since this only goes at the end of main. Is there somewhere else that ensures this?\n\nI don\u0027t see how this works in the C++ AST implementation either. Return can be worked around with a main function wrapper like RunAtEndOfShader() but discard might need to be handled specially, right, given that it can show up anywhere in a shader including in another function?\n\nP.S. Does third_party/angle/src/compiler/translator/tree_util/RunAtTheEndOfShader.h handle discards that occur in random places?",
+      "range": {
+        "startLine": 110,
+        "startChar": 15,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "8dd92869b99718b8b1921b3a54ff056693293a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
