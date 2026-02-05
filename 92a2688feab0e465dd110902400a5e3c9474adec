@@ -109,6 +109,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd6fcac4_e626b588",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T22:38:54Z",
+      "side": 1,
+      "message": "\u003e so what\u0027s the difference? 😊\n\nAt first I wanted to wrap all 3 functions with `if defined(ANGLE_ENABLE_ASSERTS)`, but I assumed you will not like to have big blocks of code wrapped in ifdef, so I made a compromise.\n\n\u003e  I think you can make things even simpler by making `validateSubresourceUpdateRefCountsConsistent` return `void`, and put the `ASSERT` right inside the function. So in this case anyone can call `validateSubresourceUpdateRefCountsConsistent()` without a problem.\n\n\nThen this should be a new pattern and we need to update other functions (like `ValidateTransformedSpirV()` for example).",
+      "parentUuid": "982ab335_e34c491e",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b10dcb7_3511b732",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
         "patchSetId": 2
