@@ -39,6 +39,30 @@
       },
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d25be6_3c6ed605",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T23:21:35Z",
+      "side": 1,
+      "message": "\u003e Are you trying to fix the hasDisplayTextureShareGroup\u003d\u003dtrue usage case?\n\nYes.\n\nI did not know that `hasDisplayTextureShareGroup` can\u0027t be used by a normal app. My logic is - if it is available it can be used.\n\n\u003e which itself has its own restrictions (I am not sure if there is an actual race condition).\n\nRace between GC thread and Context thread. If chromium does not use a GC thread, then there should be no race. If this is the case, why we need `mOrphanedSamplerMutex`?\n\n\nIMO, if we need `mOrphanedSamplerMutex` then we also need atomic reference counter.",
+      "parentUuid": "4f3c9ecd_5e249ad0",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
