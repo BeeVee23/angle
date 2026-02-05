@@ -16,6 +16,29 @@
       "message": "@syoussefi@chromium.org\n\nIf we need to use atomic counter anyway, maybe move `SamplerCache` and `SamplerYcbcrConversionCache` back to the `Renderer` and just protect payload with the mutex? We do this in our ANGLE. This way we do not need complications with orphaned samplers.\n\nI will try to get some statistics of how many times mutex is locked in each approach in different scenarios.",
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3c9ecd_5e249ad0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-05T23:12:31Z",
+      "side": 1,
+      "message": "The only time a samplerHelper gets orphaned is when hasDisplayTextureShareGroup is true, which is a special usage case for chromium, which itself has its own restrictions (I am not sure if there is an actual race condition). But on android, it should never enter orphan list, if I read correctly. Are you trying to fix the hasDisplayTextureShareGroup\u003d\u003dtrue usage case?",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
