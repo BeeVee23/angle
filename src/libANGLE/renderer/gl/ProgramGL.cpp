@@ -885,10 +885,6 @@ void ProgramGL::markUnusedUniformLocations(std::vector<gl::VariableLocation> *un
             {
                 locationRef.markIgnored();
             }
-            else
-            {
-                locationRef.markUnused();
-            }
         }
     }
 }
