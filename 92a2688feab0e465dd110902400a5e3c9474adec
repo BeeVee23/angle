@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae62ce36_2c000132",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T18:51:33Z",
+      "side": 1,
+      "message": "I aware why `ASSERT` works the way it works. The `ASSERT_IF_ENABLED` and `IF_ASSERT_ENABLED ` have a trade off between not allowing accidental use of assert-only function in a release code at compile time and potentially using weird `(void)foo, ...` patterns (or just `(void)foo;` lines).\n\nMy idea is to use `ASSERT_IF_ENABLED` and `IF_ASSERT_ENABLED` only for such cases. Also this way we can easily search for each instance where we have such assertions, so it would relatively easy to remove some such functions if they are no longer needed.\n\n\u003e I have a suggestion elsewhere how to achieve what you\u0027re trying to achieve so we don\u0027t need this. \n\nWhere?",
+      "parentUuid": "7c8f3988_729eaa62",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ff55d09_62c17a92",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2026-02-05T16:51:35Z",
       "side": 1,
       "message": "With something like this, you can keep using `ASSERT` normally:\n\n```suggestion\n    bool validateSubresourceUpdateRefCountsConsistent() const\n    {\n#if defined(ANGLE_ENABLE_ASSERTS)\n        return validateSubresourceUpdateRefCountsConsistentImpl();\n#else\n        return true;\n#endif\n    }\n```",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae75fc55_094f8eb7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T18:51:33Z",
+      "side": 1,
+      "message": "But you can also use `validateSubresourceUpdateRefCountsConsistent()` without ASSERT at all - and this is a problem I want to avoid.\n\nLike we are now using `SharedPtr\u003c\u003e::unique()` (potentially unreachable `AtomicRefCounted::isLastReferenceCount()`) in a normal code, when previously it was suggested for use only with `ASSERT`.\n\nI wanted to avoid a runtime problems (which we may not encounter for some time) and replace them with compile time errors.\n\nWithout this change, replacing `SharedSamplerPtr` with `AtomicSharedPtr\u003c\u003e` would produce runtime bug **in release builds** of calling `AtomicRefCounted\u003c\u003e::isLastReferenceCount()` which always returns `false`, preventing semaphore destruction. The `UNREACHABLE()` will also not work in release. Maybe we should version of `UNREACHABLE()` that works in release builds so we can use them specifically in such assert-only functions (like `ANGLE_ABORT()` for example) opposite to a normal code (switch case).",
+      "parentUuid": "5ff55d09_62c17a92",
       "range": {
         "startLine": 3203,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d398ceb_8ff8dc39",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T18:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b10dcb7_3511b732",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db868492_8589c489",
@@ -71,6 +131,24 @@
       "writtenOn": "2026-02-05T16:51:35Z",
       "side": 1,
       "message": "Similarly here, please make the implementations return `true` when asserts are disabled, and then you can use `ASSERT`s as usual everywhere. That can remove some more ifdefs too, like around `validAndNoReference`",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b406c90c_0b7b1eb4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T18:51:33Z",
+      "side": 1,
+      "message": "The problem I try to solve that `isReferenced()` (and similar assert-only functions) is never called without `ASSERT_IF_ENABLED` or `if defined(ANGLE_ENABLE_ASSERTS)`. I want to avoid accidental usage of `isReferenced()` in a normal release code that will always return same value and causing undesired behavior.\n\n\u003e , please make the implementations return true when asserts are disabled\n\nWhy not `false`?\n\nMaybe we can replace `bool` with some wrapper structure, which will make it clear that this function should be only used for debugging?\n```\n#if defined(ANGLE_ENABLE_ASSERTS)\n#    define UNREACHABLE_IF_ASSERTS_DISABLED() \\\n        do                                    \\\n        {                                     \\\n        } while (0)\n#else\n#    define UNREACHABLE_IF_ASSERTS_DISABLED() UNREACHABLE()\n#endif  // defined(ANGLE_ENABLE_ASSERTS)\n\n// Debug class that must only be used from code reachable from ASSERT expressions.\ntemplate \u003ctypename T\u003e\nclass DebugValue final : NonCopyable\n{\n  public:\n    // Allow implicit conversion\n    DebugValue(T \u0026\u0026value) : mValue(std::move(value)) { UNREACHABLE_IF_ASSERTS_DISABLED(); }\n\n    const T \u0026getDebugValue() const\n    {\n        UNREACHABLE_IF_ASSERTS_DISABLED();\n        return mValue;\n    }\n\n  private:\n    const T mValue;\n};\n```",
+      "parentUuid": "db868492_8589c489",
       "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
