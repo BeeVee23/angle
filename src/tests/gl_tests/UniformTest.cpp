@@ -3397,6 +3397,50 @@ TEST_P(UniformTestES31, PackedEncoderWorksForArrayOfNestedStructs)
     glDeleteProgram(program);
 }
 
+// Test that we can get and set a float array of uniforms.
+TEST_P(UniformTestES31, UintArrayUniformStateQuery)
+{
+    constexpr char kVertShader[] = R"(#version 310 es
+
+layout(location = 0) uniform uint uints[4];
+vec4 v(uint v_1) {
+  return vec4(0.5f, 0.5f, 0.40000000596046447754f, 1.0f);
+}
+void main() {
+  vec4 v_3 = v(uints[0u]);
+  gl_Position = vec4(v_3.x, -(v_3.y), ((2.0f * v_3.z) - v_3.w), v_3.w);
+  gl_PointSize = 1.0f;
+})";
+
+    constexpr char kFragShader[] = R"(#version 310 es
+precision highp float;
+precision highp int;
+
+layout(location = 0) uniform uint uints[4];
+layout(location = 0) out vec4 v;
+void main() {
+  v = vec4(0.0, 1.0, 0.0, 1.0);
+})";
+
+    ANGLE_GL_PROGRAM(mProgram, kVertShader, kFragShader);
+    glUseProgram(mProgram);
+    std::vector<GLuint> expected = {{42, 21, 14, 7}};
+
+    for (size_t i = 0; i < expected.size(); i++)
+    {
+        std::string locationName = "uints[" + std::to_string(i) + "]";
+        GLint uniformLocation    = glGetUniformLocation(mProgram, locationName.c_str());
+        glUniform1ui(uniformLocation, expected[i]);
+        ASSERT_GL_NO_ERROR();
+        ASSERT_NE(uniformLocation, -1);
+
+        GLuint result = 0;
+        glGetUniformuiv(mProgram, uniformLocation, &result);
+        ASSERT_GL_NO_ERROR();
+        EXPECT_EQ(result, expected[i]);
+    }
+}
+
 // Test a uniform struct containing a non-square matrix and a boolean.
 // Minimal test case for a bug revealed by dEQP tests.
 TEST_P(UniformTestES3, StructWithNonSquareMatrixAndBool)
