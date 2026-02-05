@@ -2308,7 +2308,8 @@ class SamplerHelper final : angle::NonCopyable
     SamplerSerial mSamplerSerial;
 };
 
-using SharedSamplerPtr = SharedPtr<SamplerHelper>;
+// Atomic for thread safe access from |Renderer::cleanupOrphanedSamplers| and Context threads.
+using SharedSamplerPtr = AtomicSharedPtr<SamplerHelper>;
 
 class RenderPassHelper final : angle::NonCopyable
 {
