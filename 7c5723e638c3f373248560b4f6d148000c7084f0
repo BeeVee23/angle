@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b66412_9570364a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-02-05T04:17:30Z",
+      "side": 1,
+      "message": "Client-side array pointer updates were previously tracked intra-frame by keeping an AttribArray of call indices.  This index was used to retrieve the paramCapture data for the pointer parameter, and from that the pointer value as well as the type were referenced. To track this same information across frames, the AttribArray now just gets a copy of the pointer as the type is not needed.",
+      "revId": "7c5723e638c3f373248560b4f6d148000c7084f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
