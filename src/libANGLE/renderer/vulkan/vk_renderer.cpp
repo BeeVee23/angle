@@ -6765,7 +6765,12 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // This feature flag shows reduced CPU instruction. Samsung GPU appears have some test failures
     // needs to figure out.
-    ANGLE_FEATURE_CONDITION(&mFeatures, enableMergeClientAttribBuffer, !isSamsung);
+    // Older Samsung drivers with version < 26.0.0 have a bug in vertex attribute that causes
+    // failures in some tests when enableMergeClientAttribBuffer is enabled.
+    const bool isSamsungDriverWithVertexAttributePackingBug =
+        isSamsung && driverVersion < angle::VersionTriple(26, 0, 0);
+    ANGLE_FEATURE_CONDITION(&mFeatures, enableMergeClientAttribBuffer,
+                            !isSamsungDriverWithVertexAttributePackingBug);
 }
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
