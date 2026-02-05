@@ -16,6 +16,24 @@
       "message": "Could we split this into its own change so we can land the other fixes (removing duplicate ref count inc/dec, fixing the bug and adding onDeallocateHandle) first?\n\nThis one needs some looking into.",
       "revId": "9337c5ad4e930e57db00061f5a7d416122a2851b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633b7365_6d716387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T18:50:55Z",
+      "side": 1,
+      "message": "Will do.\n\nAbout \"adding onDeallocateHandle\". Commit message was not clear. There are already were `onDeallocateHandle` calls, but they were called even if handle count is `0`. In this change `onDeallocateHandle` is called **only** when necessary (I missed the only word).",
+      "parentUuid": "4265abaa_367a4148",
+      "revId": "9337c5ad4e930e57db00061f5a7d416122a2851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
