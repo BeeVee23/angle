@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e073f3_98591003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-05T22:38:35Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org\n\nIf we need to use atomic counter anyway, maybe move `SamplerCache` and `SamplerYcbcrConversionCache` back to the `Renderer` and just protect payload with the mutex? We do this in our ANGLE. This way we do not need complications with orphaned samplers.\n\nI will try to get some statistics of how many times mutex is locked in each approach in different scenarios.",
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
