@@ -1,5 +1,46 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc469a80_c9d68f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-05T05:51:29Z",
+      "side": 1,
+      "message": "Tested locally and this gets offscreen working on Windows again, thanks Merck.",
+      "revId": "ac9ef06403494256b722d9c12e84b74e67815dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5c7329_46bfcff5",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-05T05:51:29Z",
+      "side": 1,
+      "message": "Since we aren\u0027t switching to the context you\u0027re passing in, how about `MaybeSwitchToMainContext` and `MaybeSwitchToTraceContext`?",
+      "range": {
+        "startLine": 170,
+        "startChar": 9,
+        "endLine": 170,
+        "endChar": 29
+      },
+      "revId": "ac9ef06403494256b722d9c12e84b74e67815dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
