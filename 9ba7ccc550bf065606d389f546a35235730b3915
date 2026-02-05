@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522ead1b_aec10dc4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7378,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-05T21:27:08Z",
+      "side": 1,
+      "message": "Slightly better way is \n```\nsamplerCountBefore \u003d mOrphanedSamplers.size();\n    mOrphanedSamplers.erase(std::remove_if(mOrphanedSamplers.begin(), mOrphanedSamplers.end(),\n                                           [](SharedSamplerPtr \u0026sampler) {\n                                               return sampler.unique();\n                                           }),\n                            mOrphanedSamplers.end());\ndestroyedSamplerCount \u003d samplerCountBefore-mOrphanedSamplers.size();\n```",
+      "range": {
+        "startLine": 7367,
+        "startChar": 4,
+        "endLine": 7378,
+        "endChar": 53
+      },
+      "revId": "9ba7ccc550bf065606d389f546a35235730b3915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
