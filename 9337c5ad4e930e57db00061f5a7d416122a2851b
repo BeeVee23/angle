@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4265abaa_367a4148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-05T18:25:58Z",
+      "side": 1,
+      "message": "Could we split this into its own change so we can land the other fixes (removing duplicate ref count inc/dec, fixing the bug and adding onDeallocateHandle) first?\n\nThis one needs some looking into.",
+      "revId": "9337c5ad4e930e57db00061f5a7d416122a2851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
