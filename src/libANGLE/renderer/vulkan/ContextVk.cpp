@@ -7797,6 +7797,8 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
 
     // Set dirty bits if render pass was open (and thus will be closed).
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    // Always update all pushConstants for new render pass
+    mGraphicsDriverUniforms.setAllDirtyBits();
 
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
@@ -7922,6 +7924,8 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
     // processing.  Note that |dirtyBitMask| is removed from |mNewGraphicsCommandBufferDirtyBits|
     // after dirty bits are iterated, so there's no need to mask them out.
     mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    // Always update all pushConstants for new render pass
+    mGraphicsDriverUniforms.setAllDirtyBits();
 
     ASSERT(mGraphicsPipelineDesc->getSubpass() == 0);
 
@@ -9037,5 +9041,7 @@ void ContextVk::restoreAllGraphicsState()
     DirtyBits allDrawStateDirtyBits =
         mNewGraphicsCommandBufferDirtyBits & ~DirtyBits{DIRTY_BIT_RENDER_PASS};
     mGraphicsDirtyBits |= allDrawStateDirtyBits;
+    // update all pushConstants
+    mGraphicsDriverUniforms.setAllDirtyBits();
 }
 }  // namespace rx
