@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1646e01_5169a7b2",
+        "filename": "src/libANGLE/validationES.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T15:52:39Z",
+      "side": 1,
+      "message": "I\u0027d avoid the adhoc multiplexing here and just define two new functions:\n\n```suggestion\nbool ValidateRobustEntryPoint(const Context *context,\n                              angle::EntryPoint entryPoint,\n                              GLsizei bufSize);\nbool ValidateRobustEntryPointParamCount(const Context *context,\n                              angle::EntryPoint entryPoint,\n                              GLsizei paramCount);\n\nbool ValidateRobustBufferSize(const Context *context,\n                              angle::EntryPoint entryPoint,\n                              GLsizei bufSize,\n                              GLsizei dataSize);\nbool ValidateRobustParamCount(const Context *context,\n                              angle::EntryPoint entryPoint,\n                              GLsizei paramCount,\n                              GLsizei numParams);\n```\n\n(feel free to rename `ValidateRobustEntryPointParamCount` to something less weird)",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 56
+      },
+      "revId": "9fe42089185d655298cb7e1805db571fab61cdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
