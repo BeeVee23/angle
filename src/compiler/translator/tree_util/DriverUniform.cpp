@@ -22,12 +22,12 @@ namespace sh
 namespace
 {
 
-constexpr const char kAcbBufferOffsets[] = "acbBufferOffsets";
 constexpr const char kDepthRange[]       = "depthRange";
 constexpr const char kRenderArea[]       = "renderArea";
 constexpr const char kFlipXY[]           = "flipXY";
-constexpr const char kDither[]           = "dither";
 constexpr const char kMisc[]             = "misc";
+constexpr const char kDither[]           = "dither";
+constexpr const char kAcbBufferOffsets[] = "acbBufferOffsets";
 
 // Extended uniforms
 constexpr const char kXfbBufferOffsets[]       = "xfbBufferOffsets";

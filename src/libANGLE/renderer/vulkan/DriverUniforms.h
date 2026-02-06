@@ -47,6 +47,8 @@ class GraphicsDriverUniforms
 {
   public:
     GraphicsDriverUniforms()
+        : mAllDirtyBits(
+              {DIRTY_BIT_DEPTH_RANGE, DIRTY_BIT_RENDER_AREA, DIRTY_BIT_FLIP_XY, DIRTY_BIT_MISC})
     {
         std::ranges::fill(mUniformData.acbBufferOffsets, 0);
         std::ranges::fill(mUniformData.depthRange, 0.0f);
@@ -55,7 +57,7 @@ class GraphicsDriverUniforms
         mUniformData.dither     = 0;
         mUniformData.uint32Misc = 0;
 
-        mDirtyBits.set();
+        mDirtyBits = mAllDirtyBits;
     }
 
     bool updateDepthRange(float nearPlane, float farPlane)
@@ -166,12 +168,14 @@ class GraphicsDriverUniforms
             mUniformData.acbBufferOffsets[bufferIndex / 4] |= static_cast<uint8_t>(offsetDiff)
                                                               << ((bufferIndex % 4) * 8);
         }
+        mAllDirtyBits.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
         mDirtyBits.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
     }
 
     void updateEmulatedDitherControl(uint32_t emulatedDitherControl)
     {
         mUniformData.dither = emulatedDitherControl;
+        mAllDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
         mDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
     }
 
@@ -212,7 +216,7 @@ class GraphicsDriverUniforms
         return false;
     }
 
-    void setAllDirtyBits() { mDirtyBits.set(); }
+    void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
     // Update push constant driver uniforms.
     void pushConstants(vk::Renderer *renderer,
@@ -224,7 +228,7 @@ class GraphicsDriverUniforms
             return;
         }
 
-        if (mDirtyBits.all())
+        if (mDirtyBits == mAllDirtyBits)
         {
             commandBuffer->pushConstants(pipelineLayout,
                                          renderer->getSupportedVulkanShaderStageMask(), 0,
@@ -288,9 +292,9 @@ class GraphicsDriverUniforms
         DIRTY_BIT_DEPTH_RANGE,
         DIRTY_BIT_RENDER_AREA,
         DIRTY_BIT_FLIP_XY,
-        DIRTY_BIT_ATOMIC_COUNTER_BUFFER,
-        DIRTY_BIT_EMULATED_DITHER_CONTROL,
         DIRTY_BIT_MISC,
+        DIRTY_BIT_EMULATED_DITHER_CONTROL,
+        DIRTY_BIT_ATOMIC_COUNTER_BUFFER,
         DIRTY_BIT_MAX,
     };
     using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
@@ -302,7 +306,6 @@ class GraphicsDriverUniforms
         // allowed in GL.
         std::array<uint32_t, 2> acbBufferOffsets;
 
-        // .x is near, .y is far
         std::array<float, 2> depthRange;
 
         // Used to flip gl_FragCoord.  Packed uvec2
@@ -349,6 +352,7 @@ class GraphicsDriverUniforms
 
     struct UniformData mUniformData;
     DirtyBits mDirtyBits;
+    DirtyBits mAllDirtyBits;
 };
 
 // Only used when transform feedback is emulated.
