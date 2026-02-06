@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eac2a98_dac644a3",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:01:19Z",
+      "side": 1,
+      "message": "So in the case of any discard in the program we won\u0027t run the postamble right? Or rather, it will run as a helper invocation which means any observable side effects in the postamble will be silently dropped which seems error prone. I\u0027m not sure we want to duplicate this logic from the AST transformations since it seems a mistake, but I\u0027m also not sure what the solution is!\n\nThis could be a transformation that takes a param \"okay_if_postamble_skipped_because_of_discard\" or something",
+      "range": {
+        "startLine": 801,
+        "startChar": 33,
+        "endLine": 801,
+        "endChar": 74
+      },
+      "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
