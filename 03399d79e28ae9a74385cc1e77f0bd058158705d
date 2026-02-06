@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f5b254_829efb3b",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:23:42Z",
+      "side": 1,
+      "message": "Got it, removed comment",
+      "parentUuid": "33ad85d4_3d6e2b30",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36101c27_20de8c72",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e966e053_2dbe0ffe",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:23:42Z",
+      "side": 1,
+      "message": "Talked about this offline, there is no way to set render pass area in WebGPU.",
+      "parentUuid": "52c588e7_93a2f009",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeb8be8a_25a5102a",
@@ -84,6 +120,24 @@
       "writtenOn": "2026-02-04T15:20:36Z",
       "side": 1,
       "message": "nit: remember to clean up",
+      "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc216dc4_b5158b3f",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 4036,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb8be8a_25a5102a",
       "revId": "03399d79e28ae9a74385cc1e77f0bd058158705d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
