@@ -22,6 +22,30 @@
       },
       "revId": "c931d2a61f846b50e52756435dc92b9b5140d311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78b4dec_45f8268e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10003,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-06T00:10:10Z",
+      "side": 1,
+      "message": "I do not like this pattern. This way compiler may potentially generate some code from that `if` in release builds (or affect generation of other code).\n\nAlternative:\n```\nASSERT(IsClearOfAllChannels(update.updateSource) ||\n                   (update.updateSource \u003d\u003d UpdateSource::ClearPartial) ||\n                   (update.updateSource \u003d\u003d UpdateSource::Buffer \u0026\u0026\n                    update.data.buffer.bufferHelper !\u003d nullptr) ||\n                   (update.updateSource \u003d\u003d UpdateSource::Image \u0026\u0026\n                    update.refCounted.image !\u003d nullptr \u0026\u0026\n                    VOID_AS_TRUE(update.refCounted.image-\u003eassertIsReferenced()) \u0026\u0026\n                    update.refCounted.image-\u003eget().valid()));\n```",
+      "parentUuid": "0a7f0b95_4beb5b25",
+      "range": {
+        "startLine": 9996,
+        "startChar": 0,
+        "endLine": 10003,
+        "endChar": 61
+      },
+      "revId": "c931d2a61f846b50e52756435dc92b9b5140d311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

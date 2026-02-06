@@ -133,6 +133,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e04e146_56c64b50",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-06T00:10:10Z",
+      "side": 1,
+      "message": "Problem with the new pattern is that now release code will end up actually calling `validateSubresourceUpdateRefCountsConsistent()` (or rather `assertSubresourceUpdateRefCountsConsistent()`) in release builds. Only leaf logic will be no-op, like `assertIsRefCountAsExpected()` call, but reference counting loop may still be executed.\n\nWhat if we make special new macros like this:\n```\n#define VOID_AS_TRUE(void_expression) ((void_expression), true)\n#define ASSERT_VOID(void_assert_function) ASSERT(VOID_AS_TRUE(void_assert_function))\n```\n\nAnd then use it like:\n```\nASSERT_VOID(assertSubresourceUpdateRefCountsConsistent();\n```\n\nIn release builds, `ASSERT` will remove the code, but in debug code `void_expression` will be called, while the `ASSERT` itself will always pass, since the assert condition is always `true`.\n\n\nI implemented this in the new patchset.\n\nI also like that now ASSERT will happen at the root of the problem and not at the top function, which is more useful for debugging (assuming we have a crash call stack...)",
+      "parentUuid": "fd6fcac4_e626b588",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b10dcb7_3511b732",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
         "patchSetId": 2
@@ -233,6 +257,24 @@
       "side": 1,
       "message": "Ok yeah, just returning `true` doesn\u0027t work. What we do elsewhere is actually similar to the suggestion in the other comment. See for example `assertLocked()` in `SimpleMutex.h`: instead of providing an `isLocked()` function and tell everyone to use it with ASSERT, you can put `ASSERT` right in the function itself.\n\nSo my recommendation is to do that instead. Instead of `isReferenced()` you can add `assertIsReferenced()`, same with `assertValidAndNoReference()` etc. It\u0027ll make the function more obvious (that it\u0027s only for assertions) and calling it accidentally won\u0027t work on release so we can\u0027t rely on its function.",
       "parentUuid": "4f793c3a_829119bb",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef896ab_e7e38357",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-06T00:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06839513_63f7aec1",
       "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
