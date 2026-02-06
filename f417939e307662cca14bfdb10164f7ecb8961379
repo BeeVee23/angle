@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a9e56b_bb4bb13a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T03:19:35Z",
+      "side": 1,
+      "message": "Nice",
+      "revId": "f417939e307662cca14bfdb10164f7ecb8961379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3821a66_2dbc4a61",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T03:19:35Z",
+      "side": 1,
+      "message": "If the scissor is the whole screen we can probably still do direct copy right?",
+      "range": {
+        "startLine": 262,
+        "startChar": 67,
+        "endLine": 262,
+        "endChar": 76
+      },
+      "revId": "f417939e307662cca14bfdb10164f7ecb8961379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bdce9c_5a89b526",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T03:19:35Z",
+      "side": 1,
+      "message": "nit: Can we early-out with this",
+      "range": {
+        "startLine": 714,
+        "startChar": 11,
+        "endLine": 714,
+        "endChar": 23
+      },
+      "revId": "f417939e307662cca14bfdb10164f7ecb8961379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237503cb_f70758a0",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T03:19:35Z",
+      "side": 1,
+      "message": "nit: feels like we should have a helper for this. Eh, for future code cleanup",
+      "range": {
+        "startLine": 743,
+        "startChar": 12,
+        "endLine": 743,
+        "endChar": 21
+      },
+      "revId": "f417939e307662cca14bfdb10164f7ecb8961379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23df54ba_1c15b35c",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T03:19:35Z",
+      "side": 1,
+      "message": "```suggestion\n        }\n        else\n        {\n            UNREACHABLE();\n        }\n```",
+      "range": {
+        "startLine": 659,
+        "startChar": 7,
+        "endLine": 659,
+        "endChar": 8
+      },
+      "revId": "f417939e307662cca14bfdb10164f7ecb8961379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d331a1_4f694fd3",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T03:19:35Z",
+      "side": 1,
+      "message": "```suggestion\n        }\n        else\n        {\n            UNREACHABLE();\n        }\n```",
+      "range": {
+        "startLine": 667,
+        "startChar": 8,
+        "endLine": 667,
+        "endChar": 9
+      },
+      "revId": "f417939e307662cca14bfdb10164f7ecb8961379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
