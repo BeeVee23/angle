@@ -26,7 +26,13 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
+<<<<<<< PATCH SET (6e0e0011f8636bffa55e9c3eae9a1e116083ec4a Translator: Do not validate uniform packing)
+#define ANGLE_SH_VERSION 398
+||||||| BASE      (d1399ee62c332e5247160cde223b922f1bf476d6 Vulkan: Fix and optimize Renderer::cleanupOrphanedSamplers())
+#define ANGLE_SH_VERSION 397
+=======
 #define ANGLE_SH_VERSION 399
+>>>>>>> BASE      (a27fae5810b121fbc2f85c3d214da6879d3e2d3c Translator: Move uniform sorting to after emulation-with-uni)
 
 enum ShShaderSpec
 {
@@ -201,11 +207,7 @@ struct ShCompileOptions
     // This flag works around bug in Intel Mac drivers related to abs(i) where i is an integer.
     uint64_t emulateAbsIntFunction : 1;
 
-    // Enforce the GLSL 1.017 Appendix A section 7 packing restrictions.  This flag only enforces
-    // (and can only enforce) the packing restrictions for uniform variables in both vertex and
-    // fragment shaders. ShCheckVariablesWithinPackingLimits() lets embedders enforce the packing
-    // restrictions for varying variables during program link time.
-    uint64_t enforcePackingRestrictions : 1;
+    uint64_t unused : 1;
 
     // This flag ensures all indirect (expression-based) array indexing is clamped to the bounds of
     // the array. This ensures, for example, that you cannot read off the end of a uniform, whether
