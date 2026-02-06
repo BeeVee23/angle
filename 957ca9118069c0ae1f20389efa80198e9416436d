@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e619fb8_9709a6b6",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 10231,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T14:45:08Z",
+      "side": 1,
+      "message": "Nack, this is under `if (useIR)`. It\u0027s a temporary hack to make things work while we still go back to AST after IR, so we set it for AST here. The IR transformation takes care of manipulating the IR state.\n\nNote that `this` is AST state, and `mIRBuilder` is the IR state.",
+      "parentUuid": "c66798f5_cf85786d",
+      "range": {
+        "startLine": 10231,
+        "startChar": 37,
+        "endLine": 10231,
+        "endChar": 39
+      },
+      "revId": "957ca9118069c0ae1f20389efa80198e9416436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "596f9027_83e925a2",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb59c49_693368c9",
+        "filename": "src/compiler/translator/ir/src/transform/rewrite_pixel_local_storage.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T14:45:08Z",
+      "side": 1,
+      "message": "I like the second one, didn\u0027t even remember that was a possibility! Done.",
+      "parentUuid": "596f9027_83e925a2",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "957ca9118069c0ae1f20389efa80198e9416436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fabb0a2d_94f7db72",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-02-06T02:00:46Z",
       "side": 1,
       "message": "nit: could always do a .filter()",
+      "range": {
+        "startLine": 998,
+        "startChar": 8,
+        "endLine": 998,
+        "endChar": 10
+      },
+      "revId": "957ca9118069c0ae1f20389efa80198e9416436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd2c8a8_3a09abe3",
+        "filename": "src/compiler/translator/ir/src/transform/rewrite_pixel_local_storage.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T14:45:08Z",
+      "side": 1,
+      "message": "Tried it. I thought the borrow checker would complain about `state.planes` being borrowed both in the `filter`\u0027s closure and `for_each`\u0027s, but somehow it managed to figure it out.\n\n`plane_info` needs to be looked up twice this way, which increased the binary size by 300 bytes on x64 (so the optimizer couldn\u0027t figure it out). Anyway, looking at the diff, it didn\u0027t improve the code either (same indentation for most of the code):\n\n```\n     // write them all back out after all PLS is complete.\n-    global_variables.iter().for_each(|\u0026id| {\n-        let plane_info \u003d \u0026state.planes[id.id as usize];\n-        if plane_info.implementation \u003d\u003d PixelLocalStorageImpl::FramebufferFetch {\n+    global_variables\n+        .iter()\n+        .filter(|\u0026id| {\n+            state.planes[id.id as usize].implementation \u003d\u003d PixelLocalStorageImpl::FramebufferFetch\n+        })\n+        .for_each(|\u0026id| {\n+            let plane_info \u003d \u0026state.planes[id.id as usize];\n             // In the beginning of the shader, load from the inout variable and assign to the\n```\n\nI think I\u0027ll keep it as is",
+      "parentUuid": "fabb0a2d_94f7db72",
       "range": {
         "startLine": 998,
         "startChar": 8,
