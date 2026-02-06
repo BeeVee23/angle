@@ -22,6 +22,30 @@
       },
       "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e47318_941bc9b5",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T14:50:39Z",
+      "side": 1,
+      "message": "I think so far we don\u0027t actually have any postambles that really care if they are run after `discard`. The only thing I\u0027m wondering about is framebuffer fetch, there we turn writes to the `inout` variable into a write to a global, then store the global to the `inout` variable at the end of the shader. I have to check what the rules are. Like for `out` parameters too, if you write to an out parameter but then discard the shader, should the write happen anyway or not? I think PLS explicitly disallowed `discard` just to avoid dealing with side-effect-after-postamble.\n\nAbout your suggestion, I\u0027m not sure what the transformation could even do if `okay_if_postamble_skipped_because_of_discard` is false?",
+      "parentUuid": "5eac2a98_dac644a3",
+      "range": {
+        "startLine": 801,
+        "startChar": 33,
+        "endLine": 801,
+        "endChar": 74
+      },
+      "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
