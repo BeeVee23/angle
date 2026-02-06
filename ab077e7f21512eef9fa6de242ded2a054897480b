@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b0101b_5abadb9f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T20:20:14Z",
+      "side": 1,
+      "message": "Not 100% accurate, since UtilsVk samplers don\u0027t get allocated from sampler cache.\n\n```suggestion\n            // Samplers are never garbage collected.\n```",
+      "revId": "ab077e7f21512eef9fa6de242ded2a054897480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
