@@ -52,6 +52,24 @@
       "parentUuid": "3e2521b2_d19dac6c",
       "revId": "ea0c4aa6fde88dfad3ef5a0c57e6f73aaa9a02a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1acf8d_201cac39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-06T17:29:58Z",
+      "side": 1,
+      "message": "even with the exact same driver version im unable to repro the failures in gles2 and gles3 deqp tests. For now to unblock S24 bot i\u0027ll update the condition to enable the feature to drivers with version \u003e 25.0.0",
+      "parentUuid": "d6b0b243_4bf6e795",
+      "revId": "ea0c4aa6fde88dfad3ef5a0c57e6f73aaa9a02a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
