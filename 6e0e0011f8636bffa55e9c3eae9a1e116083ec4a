@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d15547b_bc23da1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T17:01:30Z",
+      "side": 1,
+      "message": "Pending https://chromium-review.googlesource.com/c/chromium/src/+/7546070 rolling into ANGLE.",
+      "revId": "6e0e0011f8636bffa55e9c3eae9a1e116083ec4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
