@@ -46,6 +46,30 @@
       },
       "revId": "c931d2a61f846b50e52756435dc92b9b5140d311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd9f04c_f674a078",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10003,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T19:47:05Z",
+      "side": 1,
+      "message": "The compiler will most definitely optimize that out. You can try it out if you\u0027d like and verify the libGLESv2.so binary doesn\u0027t change. We rely on this optimization in other places as well.\n\nAnother way to make this ASSERT cleaner is this, which will again definitely be optimized out by the compiler:\n\n```suggestion\n            ASSERT(IsClearOfAllChannels(update.updateSource) ||\n                   (update.updateSource \u003d\u003d UpdateSource::ClearPartial) ||\n                   (update.updateSource \u003d\u003d UpdateSource::Buffer \u0026\u0026\n                    update.data.buffer.bufferHelper !\u003d nullptr) ||\n                   (update.updateSource \u003d\u003d UpdateSource::Image \u0026\u0026\n                    update.refCounted.image !\u003d nullptr \u0026\u0026\n                    update.refCounted.image-\u003eget().valid()));\n            if (update.updateSource \u003d\u003d UpdateSource::Image)\n            {\n                update.refCounted.image-\u003eassertIsReferenced();\n            }\n```",
+      "parentUuid": "b78b4dec_45f8268e",
+      "range": {
+        "startLine": 9996,
+        "startChar": 0,
+        "endLine": 10003,
+        "endChar": 61
+      },
+      "revId": "c931d2a61f846b50e52756435dc92b9b5140d311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

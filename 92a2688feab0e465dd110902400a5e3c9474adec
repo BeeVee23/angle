@@ -157,6 +157,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0ee3e3d_61c8f183",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T19:47:05Z",
+      "side": 1,
+      "message": "I\u0027m sorry, this looks like so weird. I don\u0027t want to incur a cost either, so I was thinking of a combination of your original idea of using `Impl` and the idea to move the ASSERT to the function. That way there is no cost:\n\n```\n    bool validateSubresourceUpdateRefCountsConsistentImpl() const;\n    void assertSubresourceUpdateRefCountsConsistent() const\n    {\n        ASSERTvalidateSubresourceUpdateRefCountsConsistentImpl());\n    }\n```\n\nThe `assert*` call will get inlined and then eliminated.",
+      "parentUuid": "6e04e146_56c64b50",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b10dcb7_3511b732",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
         "patchSetId": 2
