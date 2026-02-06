@@ -34,6 +34,24 @@
       "parentUuid": "9277febc_ff0ea001",
       "revId": "ea0c4aa6fde88dfad3ef5a0c57e6f73aaa9a02a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b0b243_4bf6e795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-06T02:29:09Z",
+      "side": 1,
+      "message": "these were the tests that failed -\u003e\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s24-test/1478/test-results?cols\u003d\n\nim unable to repro these failures on internal devices with the vulkan driver version on the S24 bot. This is just a hunch but it could be due to differences in the image installed on a commercial S24 device vs. what we have internally",
+      "parentUuid": "3e2521b2_d19dac6c",
+      "revId": "ea0c4aa6fde88dfad3ef5a0c57e6f73aaa9a02a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
