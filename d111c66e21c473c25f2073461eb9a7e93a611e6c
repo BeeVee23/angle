@@ -16,6 +16,24 @@
       "message": "oops, thanks",
       "revId": "d111c66e21c473c25f2073461eb9a7e93a611e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd947eb_d5db479b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-06T21:37:41Z",
+      "side": 1,
+      "message": "fyi - i dont have +1 permissions anymore, so you will need someone else to do that",
+      "parentUuid": "50c395e2_1bd1f028",
+      "revId": "d111c66e21c473c25f2073461eb9a7e93a611e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
