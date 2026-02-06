@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66798f5_cf85786d",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 10231,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:00:46Z",
+      "side": 1,
+      "message": "AST\n```suggestion\n        // No need to set it for the AST, the PLS rewrite transformation will do that.\n```",
+      "range": {
+        "startLine": 10231,
+        "startChar": 37,
+        "endLine": 10231,
+        "endChar": 39
+      },
+      "revId": "957ca9118069c0ae1f20389efa80198e9416436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596f9027_83e925a2",
+        "filename": "src/compiler/translator/ir/src/transform/rewrite_pixel_local_storage.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:00:46Z",
+      "side": 1,
+      "message": "nit: can avoid duplicating the boolean condition, and matching the comment a little better if you use if/else as a ternary:\n\n```suggestion\n    let (override_format, basic_type) \u003d if !options.pls.supports_native_rgba8_image_formats {\n        match format {\n            ImageInternalFormat::RGBA8 | ImageInternalFormat::RGBA8UI \u003d\u003e (ImageInternalFormat::R32UI, ImageBasicType::Uint),\n            ImageInternalFormat::RGBA8I \u003d\u003e (ImageInternalFormat::R32I, ImageBasicType::Int),\n            _ \u003d\u003e (format, basic_type),\n        }\n    } else {\n        (format, basic_type)\n    };\n```\n\nOr if you\u0027re feeling super rusty and want to avoid duplicating the default condition:\n```suggestion\n    let (override_format, basic_type) \u003d match (format, options.pls.supports_native_rgba8_image_formats) {\n        (ImageInternalFormat::RGBA8 | ImageInternalFormat::RGBA8UI, false) \u003d\u003e (ImageInternalFormat::R32UI, ImageBasicType::Uint),\n        (ImageInternalFormat::RGBA8I, false) \u003d\u003e (ImageInternalFormat::R32I, ImageBasicType::Int),\n        _ \u003d\u003e (format, basic_type),\n    };\n```\n\n\nOr just ignore these suggestions, your choice",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "957ca9118069c0ae1f20389efa80198e9416436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabb0a2d_94f7db72",
+        "filename": "src/compiler/translator/ir/src/transform/rewrite_pixel_local_storage.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-06T02:00:46Z",
+      "side": 1,
+      "message": "nit: could always do a .filter()",
+      "range": {
+        "startLine": 998,
+        "startChar": 8,
+        "endLine": 998,
+        "endChar": 10
+      },
+      "revId": "957ca9118069c0ae1f20389efa80198e9416436d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
