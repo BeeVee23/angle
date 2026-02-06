@@ -135,6 +135,30 @@
       },
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0e023b_a3d20912",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T19:39:48Z",
+      "side": 1,
+      "message": "If there\u0027s a bug with display texture, we _do_ want a fix for Chromium. But I\u0027d like us to find a way to avoid making this atomic and have everyone pay the price.\n\nSo far I don\u0027t know of any sampler related crashes coming from chromium, so it could be chromium itself is not causing races for the samplers. If there are display texture issues, that\u0027s on me (chromium side) to fix. For Android, extensions are allowlisted by the platform, so random ANGLE extensions don\u0027t show up to apps and so you wouldn\u0027t need to bother with them.\n\nRegarding clean up thread, what is the issue exactly? Looking at `SamplerCache::destroy` (ignoring `orphanReferencedSamplers`), the samplers don\u0027t even get to the clean up thread, do they? They get destroyed right away, and besides at that point all users have dropped so there are no races.",
+      "parentUuid": "3c8dde3e_eac1153d",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
