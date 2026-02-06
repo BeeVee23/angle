@@ -46,6 +46,30 @@
       },
       "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3f548e_bb3754bf",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T19:06:48Z",
+      "side": 1,
+      "message": "It says:\n\n\u003e If a shader executes the discard keyword, the fragment is discarded, and the values of any user-defined fragment outputs, become irrelevant.\n\nSo it looks like it doesn\u0027t matter if `out`/`inout` writes are done before or after `discard`. So yeah, I\u0027m pretty sure we don\u0027t have any transformations that cares if the postamble is added before or after discard.",
+      "parentUuid": "e4e47318_941bc9b5",
+      "range": {
+        "startLine": 801,
+        "startChar": 33,
+        "endLine": 801,
+        "endChar": 74
+      },
+      "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
