@@ -16,6 +16,40 @@
       "message": "Nvm not ready for review",
       "revId": "fdb439032657d495124cbdd97044b2ec16014e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2c8231_23d74613",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T20:05:47Z",
+      "side": 1,
+      "message": "Looking at `FramebufferVk::syncState`, we also do this in the `default` case. You could try to copy that.",
+      "revId": "fdb439032657d495124cbdd97044b2ec16014e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fb2dee_136cde2b",
+        "filename": "src/tests/gl_tests/ClearTest.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-06T20:05:47Z",
+      "side": 1,
+      "message": "This looks like too much backend detail in the middle of the tests. Suggest opening an issue and putting the information there. A test suppression could point to that issue.",
+      "revId": "fdb439032657d495124cbdd97044b2ec16014e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
