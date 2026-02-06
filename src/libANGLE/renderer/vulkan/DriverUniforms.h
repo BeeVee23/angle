@@ -44,6 +44,8 @@ class GraphicsDriverUniforms
 {
   public:
     GraphicsDriverUniforms()
+        : mAllDirtyBits(
+              {DIRTY_BIT_DEPTH_RANGE, DIRTY_BIT_RENDER_AREA, DIRTY_BIT_FLIP_XY, DIRTY_BIT_MISC})
     {
         std::ranges::fill(mUniformData.acbBufferOffsets, 0);
         std::ranges::fill(mUniformData.depthRange, 0.0f);
@@ -51,11 +53,14 @@ class GraphicsDriverUniforms
         mUniformData.flipXY     = 0;
         mUniformData.dither     = 0;
         mUniformData.uint32Misc = 0;
+
+        mDirtyBits = mAllDirtyBits;
     }
 
     void updateDepthRange(float nearPlane, float farPlane)
     {
         mUniformData.depthRange = {nearPlane, farPlane};
+        mDirtyBits.set(DIRTY_BIT_DEPTH_RANGE);
     }
 
     void updateRenderArea(int width, int height)
@@ -69,6 +74,7 @@ class GraphicsDriverUniforms
         SetBitField(renderAreaWidth, width);
         SetBitField(renderAreaHeight, height);
         mUniformData.renderArea = renderAreaHeight << 16 | renderAreaWidth;
+        mDirtyBits.set(DIRTY_BIT_RENDER_AREA);
     }
 
     void updateflipXY(SurfaceRotation rotation,
@@ -108,12 +114,14 @@ class GraphicsDriverUniforms
         }
 
         mUniformData.flipXY = MakeFlipUniform(flipX, flipY, viewportFlipped);
+        mDirtyBits.set(DIRTY_BIT_FLIP_XY);
 
         const uint32_t swapXY = IsRotatedAspectRatio(rotation);
         ASSERT((swapXY & ~sh::vk::kDriverUniformsMiscSwapXYMask) == 0);
         SetBitField(mUniformData.misc.swapXY, swapXY);
         SetBitField(mUniformData.misc.numSamples, numSamples);
         SetBitField(mUniformData.misc.layeredFramebuffer, layeredFramebuffer);
+        mDirtyBits.set(DIRTY_BIT_MISC);
     }
 
     void updateAtomicCounterBufferOffset(vk::Renderer *renderer,
@@ -152,11 +160,15 @@ class GraphicsDriverUniforms
             mUniformData.acbBufferOffsets[bufferIndex / 4] |= static_cast<uint8_t>(offsetDiff)
                                                               << ((bufferIndex % 4) * 8);
         }
+        mAllDirtyBits.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
+        mDirtyBits.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
     }
 
     void updateEmulatedDitherControl(uint32_t emulatedDitherControl)
     {
         mUniformData.dither = emulatedDitherControl;
+        mAllDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
+        mDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
     }
 
     void updateAdvancedBlendEquation(uint32_t advancedBlendEquation)
@@ -164,32 +176,106 @@ class GraphicsDriverUniforms
         ASSERT((advancedBlendEquation & ~sh::vk::kDriverUniformsMiscAdvancedBlendEquationMask) ==
                0);
         SetBitField(mUniformData.misc.advancedBlendEquation, advancedBlendEquation);
+        mDirtyBits.set(DIRTY_BIT_MISC);
     }
 
     void updateEnabledClipDistances(uint32_t enabledClipDistances)
     {
         ASSERT((enabledClipDistances & ~sh::vk::kDriverUniformsMiscEnabledClipPlanesMask) == 0);
         SetBitField(mUniformData.misc.clipDistancesEnabledMask, enabledClipDistances);
+        mDirtyBits.set(DIRTY_BIT_MISC);
     }
 
     void updateTransformDepth(uint32_t transformDepth)
     {
         ASSERT((transformDepth & ~sh::vk::kDriverUniformsMiscTransformDepthMask) == 0);
         SetBitField(mUniformData.misc.transformDepth, transformDepth);
+        mDirtyBits.set(DIRTY_BIT_MISC);
     }
+
+    void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
     // Update push constant driver uniforms.
     void pushConstants(vk::Renderer *renderer,
                        const vk::PipelineLayout &pipelineLayout,
                        vk::RenderPassCommandBuffer *commandBuffer)
     {
-        commandBuffer->pushConstants(pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
-                                     0, sizeof(mUniformData), &mUniformData);
+        if (mDirtyBits.none())
+        {
+            return;
+        }
+
+        if (mDirtyBits == mAllDirtyBits)
+        {
+            commandBuffer->pushConstants(pipelineLayout,
+                                         renderer->getSupportedVulkanShaderStageMask(), 0,
+                                         sizeof(mUniformData), &mUniformData);
+        }
+        else
+        {
+            for (size_t dityBit : mDirtyBits)
+            {
+                switch (dityBit)
+                {
+                    case DIRTY_BIT_DEPTH_RANGE:
+                        commandBuffer->pushConstants(
+                            pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
+                            offsetof(struct UniformData, depthRange), sizeof(float) * 2,
+                            mUniformData.depthRange.data());
+                        break;
+                    case DIRTY_BIT_RENDER_AREA:
+                        commandBuffer->pushConstants(
+                            pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
+                            offsetof(struct UniformData, renderArea),
+                            sizeof(mUniformData.renderArea), &mUniformData.renderArea);
+                        break;
+                    case DIRTY_BIT_FLIP_XY:
+                        commandBuffer->pushConstants(
+                            pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
+                            offsetof(struct UniformData, flipXY), sizeof(mUniformData.flipXY),
+                            &mUniformData.flipXY);
+                        break;
+                    case DIRTY_BIT_ATOMIC_COUNTER_BUFFER:
+                        commandBuffer->pushConstants(
+                            pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
+                            offsetof(struct UniformData, acbBufferOffsets), sizeof(uint32_t) * 2,
+                            mUniformData.acbBufferOffsets.data());
+                        break;
+                    case DIRTY_BIT_EMULATED_DITHER_CONTROL:
+                        commandBuffer->pushConstants(
+                            pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
+                            offsetof(struct UniformData, dither), sizeof(mUniformData.dither),
+                            &mUniformData.dither);
+                        break;
+                    case DIRTY_BIT_MISC:
+                        commandBuffer->pushConstants(pipelineLayout,
+                                                     renderer->getSupportedVulkanShaderStageMask(),
+                                                     offsetof(struct UniformData, misc),
+                                                     sizeof(mUniformData.misc), &mUniformData.misc);
+                        break;
+                    default:
+                        UNREACHABLE();
+                }
+            }
+        }
+        mDirtyBits.reset();
     }
 
     uint32_t getUniformDataSize() const { return sizeof(mUniformData); }
 
   private:
+    enum DirtyBitType
+    {
+        DIRTY_BIT_DEPTH_RANGE,
+        DIRTY_BIT_RENDER_AREA,
+        DIRTY_BIT_FLIP_XY,
+        DIRTY_BIT_MISC,
+        DIRTY_BIT_EMULATED_DITHER_CONTROL,
+        DIRTY_BIT_ATOMIC_COUNTER_BUFFER,
+        DIRTY_BIT_MAX,
+    };
+    using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
+
     struct UniformData
     {
         // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
@@ -197,7 +283,6 @@ class GraphicsDriverUniforms
         // allowed in GL.
         std::array<uint32_t, 2> acbBufferOffsets;
 
-        // .x is near, .y is far
         std::array<float, 2> depthRange;
 
         // Used to flip gl_FragCoord.  Packed uvec2
@@ -243,6 +328,8 @@ class GraphicsDriverUniforms
                   "Not enough bits for enabled clip planes");
 
     struct UniformData mUniformData;
+    DirtyBits mDirtyBits;
+    DirtyBits mAllDirtyBits;
 };
 
 // Only used when transform feedback is emulated.
