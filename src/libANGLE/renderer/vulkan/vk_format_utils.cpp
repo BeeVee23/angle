@@ -164,14 +164,6 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
 {
     size_t skip                 = renderer->getFeatures().forceFallbackFormat.enabled ? 1 : 0;
 
-    // For R5G6B5, the fallback B5G6R5 is for performance reasons, and only used for some
-    // platforms by enabling the proper feature flag. Therefore, forcing format fallback should
-    // not apply to R5G6B5.
-    skip += (info[0].format == angle::FormatID::R5G6B5_UNORM &&
-             renderer->getFeatures().preferBGR565ToRGB565.enabled)
-                ? 1
-                : 0;
-
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (format.isInt() || (format.isFloat() && format.redBits >= 32))
@@ -191,6 +183,12 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
     if (testFunction != HasNonFilterableTextureFormatSupport &&
         !(format.isSnorm() && format.channelCount == 3) && !format.isBlock)
     {
+        // Test: Use BGR565 instead of RGB565 only for rendering.
+        if (info[0].format == angle::FormatID::R5G6B5_UNORM &&
+            renderer->getFeatures().preferBGR565ToRGB565.enabled)
+        {
+            skip++;
+        }
         // Rendering to RGB SNORM textures is not supported on Android.
         // Compressed textures also need to perform this check.
         testFunction = HasFullTextureFormatSupport;
