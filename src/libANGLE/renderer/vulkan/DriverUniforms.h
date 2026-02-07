@@ -47,12 +47,12 @@ class GraphicsDriverUniforms
         : mAllDirtyBits(
               {DIRTY_BIT_DEPTH_RANGE, DIRTY_BIT_RENDER_AREA, DIRTY_BIT_FLIP_XY, DIRTY_BIT_MISC})
     {
-        std::ranges::fill(mUniformData.acbBufferOffsets, 0);
         std::ranges::fill(mUniformData.depthRange, 0.0f);
         mUniformData.renderArea = 0;
         mUniformData.flipXY     = 0;
         mUniformData.dither     = 0;
         mUniformData.uint32Misc = 0;
+        std::ranges::fill(mUniformData.acbBufferOffsets, 0);
 
         mDirtyBits = mAllDirtyBits;
     }
@@ -278,11 +278,6 @@ class GraphicsDriverUniforms
 
     struct UniformData
     {
-        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
-        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
-        // allowed in GL.
-        std::array<uint32_t, 2> acbBufferOffsets;
-
         std::array<float, 2> depthRange;
 
         // Used to flip gl_FragCoord.  Packed uvec2
@@ -318,6 +313,11 @@ class GraphicsDriverUniforms
             } misc;
             uint32_t uint32Misc;
         };
+
+        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
+        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
+        // allowed in GL.
+        std::array<uint32_t, 2> acbBufferOffsets;
     } UniformData;
 
     static_assert(sizeof(UniformData) % (sizeof(uint32_t) * 4) == 0,
