@@ -82,7 +82,7 @@ void UpdateAtomicCounterBufferOffset(vk::Renderer *renderer,
 class GraphicsDriverUniforms
 {
   public:
-    GraphicsDriverUniforms()
+    GraphicsDriverUniforms(vk::Renderer *renderer)
     {
         std::ranges::fill(mUniformData.acbBufferOffsets, 0);
         std::ranges::fill(mUniformData.depthRange, 0.0f);
@@ -92,7 +92,14 @@ class GraphicsDriverUniforms
         mUniformData.uint32Misc = 0;
 
         mAllDirtyBits.set();
-        mDirtyBits = mAllDirtyBits;
+        if (!renderer->getFeatures().emulateTransformFeedback.enabled)
+        {
+            mAllDirtyBits.reset(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
+        }
+
+        // By default we dont update transform feedback constants
+        mUniformDataSize = offsetof(struct UniformData, xfbBufferOffsets);
+        mDirtyBits       = mAllDirtyBits;
     }
 
     void updateDepthRange(float nearPlane, float farPlane)
@@ -192,6 +199,18 @@ class GraphicsDriverUniforms
         mDirtyBits.set(DIRTY_BIT_MISC);
     }
 
+    std::array<int32_t, 4> &updateTransformFeedbackData(int32_t xfbVerticesPerInstance)
+    {
+        mUniformData.xfbVerticesPerInstance = xfbVerticesPerInstance;
+        mDirtyBits.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
+
+        // Grow the maxsize if needed
+        mAllDirtyBits.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
+        mUniformDataSize = sizeof(struct UniformData);
+
+        return mUniformData.xfbBufferOffsets;
+    }
+
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
     // Update push constant driver uniforms.
@@ -209,7 +228,7 @@ class GraphicsDriverUniforms
             // If there are more than two bits are dirty we just always push all constants
             commandBuffer->pushConstants(pipelineLayout,
                                          renderer->getSupportedVulkanShaderStageMask(), 0,
-                                         sizeof(mUniformData), &mUniformData);
+                                         mUniformDataSize, &mUniformData);
         }
         else
         {
@@ -254,6 +273,12 @@ class GraphicsDriverUniforms
                                                      offsetof(struct UniformData, misc),
                                                      sizeof(mUniformData.misc), &mUniformData.misc);
                         break;
+                    case DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK:
+                        commandBuffer->pushConstants(
+                            pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
+                            offsetof(struct UniformData, xfbBufferOffsets), sizeof(int32_t) * 8,
+                            mUniformData.xfbBufferOffsets.data());
+                        break;
                     default:
                         UNREACHABLE();
                 }
@@ -262,8 +287,14 @@ class GraphicsDriverUniforms
         mDirtyBits.reset();
     }
 
-    uint32_t getUniformDataSize() const { return sizeof(mUniformData); }
     uint32_t getRenderArea() const { return mUniformData.renderArea; }
+
+    static uint32_t GetMaxUniformDataSize(vk::Renderer *renderer)
+    {
+        return renderer->getFeatures().emulateTransformFeedback.enabled
+                   ? sizeof(struct UniformData)
+                   : offsetof(struct UniformData, xfbBufferOffsets);
+    }
 
   private:
     enum DirtyBitType
@@ -274,6 +305,7 @@ class GraphicsDriverUniforms
         DIRTY_BIT_EMULATED_DITHER_CONTROL,
         DIRTY_BIT_MISC,
         DIRTY_BIT_ATOMIC_COUNTER_BUFFER,
+        DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK,
         DIRTY_BIT_MAX,
     };
     using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
@@ -343,6 +375,11 @@ class GraphicsDriverUniforms
             } misc;
             uint32_t uint32Misc;
         };
+
+        // Only used when transform feedback is emulated.
+        std::array<int32_t, 4> xfbBufferOffsets;
+        int32_t xfbVerticesPerInstance;
+        int32_t padding[3];
     } UniformData;
     ANGLE_DISABLE_STRUCT_PADDING_WARNINGS
 
@@ -353,28 +390,21 @@ class GraphicsDriverUniforms
                       sh::vk::kDriverUniformsMiscEnabledClipPlanesMask,
                   "Not enough bits for enabled clip planes");
 
+    // Driver uniforms are updated using push constants and Vulkan spec guarantees universal support
+    // for 128 bytes worth of push constants. For maximum compatibility ensure
+    // GraphicsDriverUniforms plus extended size are within that limit.
+    static_assert(sizeof(UniformData) <= 128, "Only 128 bytes are guaranteed for push constants");
+
     struct UniformData mUniformData;
+    // Maximum uniform data size when mDirtyBits equals mAllDirtyBits
+    uint32_t mUniformDataSize;
+
     // Track which constant is dirty
     DirtyBits mDirtyBits;
     // All possible dirty bits. Note that depends on feature bit, it may bot be all bits in the
     // DirtyBits.
     DirtyBits mAllDirtyBits;
 };
-
-// Only used when transform feedback is emulated.
-struct XFBEmulationGraphicsDriverUniforms
-{
-    std::array<int32_t, 4> xfbBufferOffsets;
-    int32_t xfbVerticesPerInstance;
-    int32_t padding[3];
-};
-static_assert(sizeof(XFBEmulationGraphicsDriverUniforms) % (sizeof(uint32_t) * 4) == 0,
-              "GraphicsDriverUniformsExtended should be 16bytes aligned");
-// Driver uniforms are updated using push constants and Vulkan spec guarantees universal support for
-// 128 bytes worth of push constants. For maximum compatibility ensure
-// GraphicsDriverUniforms plus extended size are within that limit.
-static_assert(sizeof(GraphicsDriverUniforms) + sizeof(XFBEmulationGraphicsDriverUniforms) <= 128,
-              "Only 128 bytes are guaranteed for push constants");
 
 struct ComputeDriverUniforms
 {
