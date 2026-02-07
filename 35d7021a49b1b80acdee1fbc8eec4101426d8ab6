@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d760990a_fe31a910",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5587,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T05:58:24Z",
+      "side": 1,
+      "message": "This needs to be done in `ContextVk::onDrawFramebufferRenderPassDescChange`. Looks like there is no test for it. Something like this should reproduce the bug:\n\n* Create a texture of size A*B, attach to framebuffer, bind it\n* Create a program for which render area matters\n* Draw\n* Create another texture of size C*D, attach to the same already-bound framebuffer\n* Draw\n\nThe second draw doesn\u0027t see `DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING`, but `FramebufferVk::syncState` calls `onDrawFramebufferRenderPassDescChange` and dirties the driver uniforms, but doesn\u0027t update render area in this change.",
+      "revId": "35d7021a49b1b80acdee1fbc8eec4101426d8ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c1bf43_c48c28fb",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T05:58:24Z",
+      "side": 1,
+      "message": "Redundant with the `static_assert` I suggested in the other comment and the ASSERT that\u0027s already in `SetBitField`. Same in the other places below",
+      "revId": "35d7021a49b1b80acdee1fbc8eec4101426d8ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4da788_cbfa3ad8",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T05:58:24Z",
+      "side": 1,
+      "message": "Would be good to deduplicate with `ContextVk::writeAtomicCounterBufferDriverUniformOffsets`",
+      "revId": "35d7021a49b1b80acdee1fbc8eec4101426d8ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f481947_e1c56436",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T05:58:24Z",
+      "side": 1,
+      "message": "```suggestion\nANGLE_ENABLE_STRUCT_PADDING_WARNINGS\n\n    struct UniformData\n```",
+      "revId": "35d7021a49b1b80acdee1fbc8eec4101426d8ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42507ee_9ac81776",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T05:58:24Z",
+      "side": 1,
+      "message": "The bitfields make it convenient on the C++ side, but risk getting out of sync with `sh::vk::kDriverUniformsMisc*` values. If you would add a pair of `static_assert`s above each field to make sure the offset and mask is as expected, that\u0027s good enough",
+      "revId": "35d7021a49b1b80acdee1fbc8eec4101426d8ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e421d812_ba860500",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T05:58:24Z",
+      "side": 1,
+      "message": "```suggestion\n    } UniformData;\n\nANGLE_DISABLE_STRUCT_PADDING_WARNINGS\n```",
+      "revId": "35d7021a49b1b80acdee1fbc8eec4101426d8ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
