@@ -1039,6 +1039,8 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
       mLastSwapchain(VK_NULL_HANDLE),
       mSwapchainPresentMode(vk::PresentMode::FifoKHR),
       mDesiredSwapchainPresentMode(vk::PresentMode::FifoKHR),
+      mPreserveOnSwap(false),
+      mDesiredPreserveOnSwap(false),
       mMinImageCount(0),
       mPreTransform(VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR),
       mEmulatedPreTransform(VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR),
@@ -1602,7 +1604,7 @@ angle::Result WindowSurfaceVk::recreateSwapchain(vk::ErrorContext *context)
     ASSERT(mSwapchain == VK_NULL_HANDLE);
 
     // May happen in case if it is recreate after a previous failure.
-    if (!mSwapchainImages.empty() || mDepthStencilImage.valid() || mAncillaryColorImage.valid())
+    if (!mSwapchainImages.empty() || mDepthStencilImage.valid() || hasAncillaryColor())
     {
         releaseSwapchainImages(context->getRenderer());
     }
@@ -1834,7 +1836,7 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
 
     bool robustInit = mState.isRobustResourceInitEnabled();
 
-    if (samples > 1)
+    if (samples > 1 || (mPreserveOnSwap && !isSharedPresentMode()))
     {
         VkImageUsageFlags usage = kSurfaceVkColorImageUsageFlags;
         if (ColorNeedsInputAttachmentUsage(renderer->getFeatures()))
@@ -1847,7 +1849,10 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
         // the resolve.  The ImageHelper::mExtents will have non-rotated extents in order to fit
         // with the rest of ANGLE, (e.g. which calculates the Vulkan scissor with non-rotated
         // values and then rotates the final rectangle).
-        ANGLE_TRY(mAncillaryColorImage.initMSAASwapchain(
+        //
+        // If single-sampled but the EGL_SWAP_BEHAVIOR is PRESERVED, an ancillary color image is
+        // used as well.
+        ANGLE_TRY(mAncillaryColorImage.initAncillarySwapchain(
             context, gl::TextureType::_2D, vkExtents, Is90DegreeRotation(getPreTransform()),
             intendedFormatID, actualFormatID, samples, usage, gl::LevelIndex(0), 1, 1, robustInit,
             mState.hasProtectedContent()));
@@ -1855,8 +1860,6 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
             context, mState.hasProtectedContent(), VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
             vk::MemoryAllocationType::SwapchainMSAAImage));
 
-        // Initialize the color render target with the multisampled targets.  If not multisampled,
-        // the render target will be updated to refer to a swapchain image on every acquire.
         mColorRenderTarget.init(&mAncillaryColorImage, &mAncillaryColorImageViews, nullptr, nullptr,
                                 {}, gl::LevelIndex(0), 0, 1, RenderTargetTransience::Default);
     }
@@ -1923,7 +1926,12 @@ angle::Result WindowSurfaceVk::createSwapChain(vk::ErrorContext *context)
     return angle::Result::Continue;
 }
 
-bool WindowSurfaceVk::isMultiSampled() const
+bool WindowSurfaceVk::isMultisampledSurface() const
+{
+    return mAncillaryColorImage.valid() && mAncillaryColorImage.getSamples() > 1;
+}
+
+bool WindowSurfaceVk::hasAncillaryColor() const
 {
     return mAncillaryColorImage.valid();
 }
@@ -2159,7 +2167,7 @@ void WindowSurfaceVk::releaseSwapchainImages(vk::Renderer *renderer)
         mDepthStencilImage.releaseStagedUpdates(renderer);
     }
 
-    if (mAncillaryColorImage.valid())
+    if (hasAncillaryColor())
     {
         ASSERT(!mAncillaryColorImage.hasAnyRenderPassUsageFlags());
         renderer->collectGarbage(mAncillaryColorImage.getResourceUse(), &mAncillaryFramebuffer);
@@ -2378,15 +2386,25 @@ angle::Result WindowSurfaceVk::checkSwapchainOutOfDate(vk::ErrorContext *context
     }
 
     const vk::PresentMode desiredSwapchainPresentMode = getDesiredSwapchainPresentMode();
+    const bool desiredPreserveOnSwap = mDesiredPreserveOnSwap.load(std::memory_order_relaxed);
 
     // Invalidate the swapchain on failure to avoid repeated swapchain use and to be able to recover
     // from the error.
+    //
+    // If the present mode is (incompatibly) changed, the swapchain needs to be recreated.
+    //
+    // If the swap behavior is changed and the surface is single-sampled, the swapchain is also
+    // recreated (even if technically all that is needed is adding an ancillary color image).  For a
+    // multisampled surface, there is already an ancillary color image, and preserving it is a
+    // simple matter of not invalidating it.
     if (presentOutOfDate || isFailure ||
         !IsCompatiblePresentMode(desiredSwapchainPresentMode, mCompatiblePresentModes.data(),
-                                 mCompatiblePresentModes.size()))
+                                 mCompatiblePresentModes.size()) ||
+        (desiredPreserveOnSwap != mPreserveOnSwap && !isMultisampledSurface()))
     {
         invalidateSwapchain(context->getRenderer());
         mSwapchainPresentMode = desiredSwapchainPresentMode;
+        mPreserveOnSwap       = desiredPreserveOnSwap;
         if (isFailure)
         {
             ANGLE_VK_TRY(context, presentResult);
@@ -2400,7 +2418,7 @@ angle::Result WindowSurfaceVk::checkSwapchainOutOfDate(vk::ErrorContext *context
 
 vk::Framebuffer &WindowSurfaceVk::chooseFramebuffer()
 {
-    if (isMultiSampled())
+    if (hasAncillaryColor())
     {
         return mAncillaryFramebuffer;
     }
@@ -2434,18 +2452,18 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
 
     bool imageResolved = false;
     // Make sure deferred clears are applied, if any.
-    if (mAncillaryColorImage.valid())
+    if (hasAncillaryColor())
     {
         ASSERT(mAncillaryColorImage.areStagedUpdatesClearOnly());
         // http://anglebug.com/382006939
         // If app calls:
         //     glClear(GL_COLOR_BUFFER_BIT);
         //     eglSwapBuffers();
-        // As an optimization, deferred clear could skip msaa buffer and applied to back buffer
-        // directly instead of clearing msaa buffer and then resolve.
-        // The exception is that when we back buffer data has to be preserved under
-        // certain situations, we must also ensure msaa buffer contains the right content.
-        // Under that situation, this optimization will not apply.
+        // As an optimization, deferred clear could skip ancillary buffer and applied to back buffer
+        // directly instead of clearing ancillary buffer and then resolve/copy.
+        // The exception is that when we back buffer data has to be preserved under certain
+        // situations, we must also ensure ancillary buffer contains the right content.  Under that
+        // situation, this optimization will not apply.
 
         if (!shouldPreserveColor())
         {
@@ -2466,8 +2484,8 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         }
         else
         {
-            // Apply clear value to multisampled mAncillaryColorImage and then resolve to single
-            // sampled image later if EGL surface is single buffered or when EGL_SWAP_BEHAVIOR is
+            // Apply clear value to mAncillaryColorImage and then resolve/copy to swapchain image
+            // later if EGL surface is single buffered or when EGL_SWAP_BEHAVIOR is
             // EGL_BUFFER_PRESERVED
             ANGLE_TRY(mAncillaryColorImage.flushStagedUpdates(contextVk, gl::LevelIndex(0),
                                                               gl::LevelIndex(1), 0, 1, {}));
@@ -2501,8 +2519,14 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         // If image is resolved above, render pass is necessary closed.
         ASSERT(!imageResolved);
 
+        // If an ancillary color image is used for a multisampled surface, the render pass can use a
+        // resolve attachment to write to the swapchain image and can immediately also change its
+        // layout to PRESENT_SRC.  However, if the surface is single sampled, a separate copy pass
+        // needs to be done so the image layout cannot be transitioned yet.
         const PresentImageLayout layout =
-            isSharedPresentMode() ? PresentImageLayout::Keep : PresentImageLayout::PresentSrc;
+            isSharedPresentMode() || (hasAncillaryColor() && !isMultisampledSurface())
+                ? PresentImageLayout::Keep
+                : PresentImageLayout::PresentSrc;
         const SurfaceAncillaryColorBehavior ancillaryBehavior =
             shouldPreserveColor() ? SurfaceAncillaryColorBehavior::Preserve
                                   : SurfaceAncillaryColorBehavior::InvalidateOnPresent;
@@ -2511,9 +2535,9 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
                                                           ancillaryBehavior, &imageResolved));
     }
 
-    if (mAncillaryColorImage.valid() && !imageResolved)
+    if (hasAncillaryColor() && !imageResolved)
     {
-        // Transition the multisampled image to TRANSFER_SRC for resolve.
+        // Transition the ancillary image to TRANSFER_SRC for resolve.
         vk::CommandResources resources;
         resources.onImageTransferRead(VK_IMAGE_ASPECT_COLOR_BIT, &mAncillaryColorImage);
         resources.onImageTransferWrite(gl::LevelIndex(0), 1, 0, 1, VK_IMAGE_ASPECT_COLOR_BIT,
@@ -2523,20 +2547,30 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         ANGLE_TRY(
             contextVk->getOutsideRenderPassCommandBufferHelper(resources, &commandBufferHelper));
 
-        VkImageResolve resolveRegion                = {};
-        resolveRegion.srcSubresource.aspectMask     = VK_IMAGE_ASPECT_COLOR_BIT;
-        resolveRegion.srcSubresource.mipLevel       = 0;
-        resolveRegion.srcSubresource.baseArrayLayer = 0;
-        resolveRegion.srcSubresource.layerCount     = 1;
-        resolveRegion.srcOffset                     = {};
-        resolveRegion.dstSubresource                = resolveRegion.srcSubresource;
-        resolveRegion.dstOffset                     = {};
-        resolveRegion.extent                        = image.image->getRotatedExtents();
+        if (isMultisampledSurface())
+        {
+            VkImageResolve resolveRegion            = {};
+            resolveRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            resolveRegion.srcSubresource.layerCount = 1;
+            resolveRegion.dstSubresource            = resolveRegion.srcSubresource;
+            resolveRegion.extent                    = image.image->getRotatedExtents();
 
-        mAncillaryColorImage.resolve(renderer, image.image.get(), resolveRegion,
-                                     &commandBufferHelper->getCommandBuffer());
+            mAncillaryColorImage.resolve(renderer, image.image.get(), resolveRegion,
+                                         &commandBufferHelper->getCommandBuffer());
 
-        contextVk->getPerfCounters().swapchainResolveOutsideSubpass++;
+            contextVk->getPerfCounters().swapchainResolveOutsideSubpass++;
+        }
+        else
+        {
+            VkImageCopy copyRegion               = {};
+            copyRegion.srcSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+            copyRegion.srcSubresource.layerCount = 1;
+            copyRegion.dstSubresource            = copyRegion.srcSubresource;
+            copyRegion.extent                    = image.image->getRotatedExtents();
+
+            mAncillaryColorImage.copy(renderer, image.image.get(), copyRegion,
+                                      &commandBufferHelper->getCommandBuffer());
+        }
     }
 
     // The overlay is drawn after this.  This ensures that drawing the overlay does not interfere
@@ -3128,7 +3162,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     // Update RenderTarget pointers to this swapchain image if not multisampling.  Note: a possible
     // optimization is to defer the |vkAcquireNextImageKHR| call itself to |present()| if
     // multisampling, as the swapchain image is essentially unused until then.
-    if (!mAncillaryColorImage.valid())
+    if (!hasAncillaryColor())
     {
         mColorRenderTarget.updateSwapchainImage(image.image.get(), &image.imageViews, nullptr,
                                                 nullptr);
@@ -3139,7 +3173,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     if (!shouldPreserveColor())
     {
         image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
-        if (mAncillaryColorImage.valid())
+        if (hasAncillaryColor())
         {
             mAncillaryColorImage.invalidateEntireLevelContent(context, gl::LevelIndex(0));
         }
@@ -3227,6 +3261,15 @@ void WindowSurfaceVk::setSwapInterval(const egl::Display *display, EGLint interv
     if (!isSharedPresentModeDesired())
     {
         setDesiredSwapInterval(interval);
+    }
+}
+
+void WindowSurfaceVk::setSwapBehavior(EGLenum behavior)
+{
+    // Don't change behavior if using SHARED present, it's always preserved.
+    if (!isSharedPresentModeDesired())
+    {
+        mDesiredPreserveOnSwap.store(behavior == EGL_BUFFER_PRESERVED, std::memory_order_relaxed);
     }
 }
 
@@ -3398,7 +3441,7 @@ angle::Result WindowSurfaceVk::getCurrentFramebuffer(ContextVk *contextVk,
         imageViews[1] = imageView->getHandle();
     }
 
-    if (isMultiSampled())
+    if (hasAncillaryColor())
     {
         const vk::ImageView *imageView = nullptr;
         ANGLE_TRY(mColorRenderTarget.getImageView(contextVk, &imageView));
@@ -3451,9 +3494,8 @@ angle::Result WindowSurfaceVk::initializeContents(const gl::Context *context,
         case GL_BACK:
         {
             vk::ImageHelper *image =
-                mAncillaryColorImage.valid()
-                    ? &mAncillaryColorImage
-                    : mSwapchainImages[mCurrentSwapchainImageIndex].image.get();
+                hasAncillaryColor() ? &mAncillaryColorImage
+                                    : mSwapchainImages[mCurrentSwapchainImageIndex].image.get();
             image->stageRobustResourceClear(imageIndex);
             ANGLE_TRY(image->flushAllStagedUpdates(contextVk));
             break;
@@ -3554,8 +3596,8 @@ egl::Error WindowSurfaceVk::getBufferAge(const gl::Context *context, EGLint *age
 
     ANGLE_TRACE_EVENT0("gpu.angle", "getBufferAge");
 
-    // ANI may be skipped in case of multi sampled surface.
-    if (isMultiSampled())
+    // ANI may be skipped in case of surfaces with an ancillary color image.
+    if (hasAncillaryColor())
     {
         *age = 0;
         return egl::NoError();
@@ -3767,7 +3809,7 @@ void WindowSurfaceVk::onSubjectStateChange(angle::SubjectIndex index, angle::Sub
         const vk::ResourceUse &use = mDepthStencilImage.getResourceUse();
 
         // Free all cached VkFramebuffers
-        if (isMultiSampled())
+        if (hasAncillaryColor())
         {
             mRenderer->collectGarbage(use, &mAncillaryFramebuffer);
         }

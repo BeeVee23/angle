@@ -306,6 +306,7 @@ class WindowSurfaceVk : public SurfaceVk
     egl::Error getSyncValues(EGLuint64KHR *ust, EGLuint64KHR *msc, EGLuint64KHR *sbc) override;
     egl::Error getMscRate(EGLint *numerator, EGLint *denominator) override;
     void setSwapInterval(const egl::Display *display, EGLint interval) override;
+    void setSwapBehavior(EGLenum behavior) override;
 
     // Explicitly resolves surface size to use before state synchronization (e.g. validation).
     angle::Result ensureSizeResolved(const gl::Context *context) final;
@@ -474,7 +475,8 @@ class WindowSurfaceVk : public SurfaceVk
     bool overlayHasEnabledWidget(ContextVk *contextVk) const;
     angle::Result drawOverlay(ContextVk *contextVk, impl::SwapchainImage *image) const;
 
-    bool isMultiSampled() const;
+    bool isMultisampledSurface() const;
+    bool hasAncillaryColor() const;
 
     bool supportsPresentMode(vk::PresentMode presentMode) const;
 
@@ -499,6 +501,8 @@ class WindowSurfaceVk : public SurfaceVk
     // Cached information used to recreate swapchains.
     vk::PresentMode mSwapchainPresentMode;                      // Current swapchain mode
     std::atomic<vk::PresentMode> mDesiredSwapchainPresentMode;  // Desired swapchain mode
+    bool mPreserveOnSwap;                                       // Current swapchain behavior
+    std::atomic_bool mDesiredPreserveOnSwap;                    // Desired swapchain behavior
     uint32_t mMinImageCount;
     VkSurfaceTransformFlagBitsKHR mPreTransform;
     VkSurfaceTransformFlagBitsKHR mEmulatedPreTransform;

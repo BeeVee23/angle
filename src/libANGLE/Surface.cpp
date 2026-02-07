@@ -92,6 +92,7 @@ Surface::Surface(EGLint surfaceType,
       mPixelAspectRatio(static_cast<EGLint>(1.0 * EGL_DISPLAY_SCALING)),
       mRenderBuffer(EGL_BACK_BUFFER),
       mRequestedRenderBuffer(EGL_BACK_BUFFER),
+      mRequestedSwapBehavior(mState.swapBehavior),
       mRequestedSwapInterval(mState.swapInterval),
       mOrientation(0),
       mTexture(nullptr),
@@ -230,7 +231,7 @@ Error Surface::initialize(const Display *display)
 
     // Initialized here since impl is nullptr in the constructor.
     // Must happen after implementation initialize for Android.
-    mState.swapBehavior = mImplementation->getSwapBehavior();
+    mRequestedSwapBehavior = mState.swapBehavior = mImplementation->getSwapBehavior();
 
     // Update render buffer based on what the impl supports.
     if ((mType == EGL_WINDOW_BIT) && mRenderBuffer == EGL_SINGLE_BUFFER &&
@@ -429,10 +430,14 @@ void Surface::setMultisampleResolve(EGLenum resolve)
     mMultisampleResolve = resolve;
 }
 
+void Surface::setRequestedSwapBehavior(EGLenum behavior)
+{
+    mRequestedSwapBehavior = behavior;
+}
+
 void Surface::setSwapBehavior(EGLenum behavior)
 {
-    // Behaviour is set but ignored
-    UNIMPLEMENTED();
+    mImplementation->setSwapBehavior(behavior);
     mState.swapBehavior = behavior;
 }
 
@@ -816,6 +821,11 @@ Error Surface::updatePropertiesOnSwap(const gl::Context *context)
     {
         setSwapInterval(context->getDisplay(), mRequestedSwapInterval);
     }
+    if (mState.swapBehavior != mRequestedSwapBehavior)
+    {
+        setSwapBehavior(mRequestedSwapBehavior);
+    }
+    // mState.swapBehavior = behavior;
     return NoError();
 }
 

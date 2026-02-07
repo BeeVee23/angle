@@ -105,6 +105,7 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
 
     void setMipmapLevel(EGLint level);
     void setMultisampleResolve(EGLenum resolve);
+    void setRequestedSwapBehavior(EGLenum behavior);
     void setSwapBehavior(EGLenum behavior);
 
     void setFixedWidth(EGLint width);
@@ -278,7 +279,7 @@ class Surface : public LabeledObject, public gl::FramebufferAttachmentObject
     EGLint mPixelAspectRatio;        // Display aspect ratio
     EGLenum mRenderBuffer;           // Render buffer
     EGLenum mRequestedRenderBuffer;  // Requested render buffer
-
+    EGLenum mRequestedSwapBehavior;
     EGLint mRequestedSwapInterval;
 
     EGLint mOrientation;
