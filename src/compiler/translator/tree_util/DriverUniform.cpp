@@ -61,9 +61,10 @@ bool DriverUniform::addComputeDriverUniformsToShader(TIntermBlock *root, TSymbol
     }
 
     // Define a driver uniform block "ANGLEUniformBlock" with instance name "ANGLEUniforms".
+    // Compute push constants are placed after graphics push constants.
     TLayoutQualifier layoutQualifier = TLayoutQualifier::Create();
     layoutQualifier.blockStorage     = EbsStd140;
-    layoutQualifier.pushConstant     = true;
+    layoutQualifier.pushConstantOffset = vk::kComputeDriverUniformsOffset;
 
     const TInterfaceBlock *interfaceBlock = DeclareInterfaceBlock(
         symbolTable, driverFieldList, layoutQualifier, kDriverUniformsBlockName);
@@ -166,7 +167,7 @@ bool DriverUniform::addGraphicsDriverUniformsToShader(TIntermBlock *root, TSymbo
         // Define a driver uniform block "ANGLEUniformBlock" with instance name "ANGLEUniforms".
         TLayoutQualifier layoutQualifier = TLayoutQualifier::Create();
         layoutQualifier.blockStorage     = EbsStd140;
-        layoutQualifier.pushConstant     = true;
+        layoutQualifier.pushConstantOffset = 0;
 
         const TInterfaceBlock *interfaceBlock = DeclareInterfaceBlock(
             symbolTable, driverFieldList, layoutQualifier, kDriverUniformsBlockName);

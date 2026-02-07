@@ -214,7 +214,9 @@ impl Generator {
             Decoration::Volatile => qualifiers.push("volatile".to_string()),
             Decoration::Uniform => qualifiers.push("uniform".to_string()),
             Decoration::Buffer => qualifiers.push("buffer".to_string()),
-            Decoration::PushConstant => layout_qualifiers.push("push_constant".to_string()),
+            Decoration::PushConstant(_) => {
+                layout_qualifiers.push("push_constant_todo_offset".to_string())
+            }
             Decoration::NonCoherent => qualifiers.push("noncoherent".to_string()),
             Decoration::Yuv => layout_qualifiers.push("yuv".to_string()),
             Decoration::Input => qualifiers.push("in".to_string()),

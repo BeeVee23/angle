@@ -126,6 +126,9 @@ struct SpirvType
     // distinguish it from storage images (which have a basic type of Ebt*Image*).
     bool isSamplerBaseImage = false;
 
+    // For push constant blocks, what the base offset is.
+    uint8_t pushConstantOffset = 0;
+
     // Anything that can cause the same GLSL type to produce different SPIR-V types.
     SpirvTypeSpec typeSpec;
 };
@@ -181,6 +184,9 @@ struct SpirvTypeHash
         // precision must be set to UseFP16 or Default when saving to hash map SPIRVBuilder.mTypeMap
         ASSERT(type.typeSpec.precision != SPIRVPrecisionChoice::Unset);
 
+        // Push constant offset must only affect the type if it's a block type.
+        ASSERT(type.pushConstantOffset == 0 || type.block != nullptr);
+
         size_t result = 0;
 
         if (!type.arraySizes.empty())
@@ -195,7 +201,8 @@ struct SpirvTypeHash
                    (static_cast<size_t>(type.typeSpec.isRowMajorQualifiedBlock) << 1) ^
                    (static_cast<size_t>(type.typeSpec.isRowMajorQualifiedArray) << 2) ^
                    (static_cast<size_t>(type.typeSpec.isPatchIOBlock) << 3) ^
-                   (type.typeSpec.blockStorage << 4);
+                   (type.typeSpec.blockStorage << 4) ^
+                   static_cast<size_t>(type.pushConstantOffset) << 16;
         }
 
         static_assert(sh::EbtLast < 256, "Basic type doesn't fit in uint8_t");

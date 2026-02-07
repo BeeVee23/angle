@@ -1718,7 +1718,7 @@ pub enum Decoration {
     Volatile,
     Uniform,
     Buffer,
-    PushConstant,
+    PushConstant(u32),
     NonCoherent,
     Yuv,
     // TODO(http://anglebug.com/349994211): handle __pixel_localEXT, likely in combination with

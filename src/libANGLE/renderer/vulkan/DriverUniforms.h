@@ -251,12 +251,7 @@ class GraphicsDriverUniforms
 
     uint32_t getRenderArea() const { return mUniformData.renderArea; }
 
-    static uint32_t GetMaxUniformDataSize(vk::Renderer *renderer)
-    {
-        return renderer->getFeatures().emulateTransformFeedback.enabled
-                   ? sizeof(struct UniformData)
-                   : offsetof(struct UniformData, xfbBufferOffsets);
-    }
+    static uint32_t GetMaxUniformDataSize() { return sizeof(struct UniformData); }
 
   private:
     enum DirtyBitType : uint8_t

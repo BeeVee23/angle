@@ -6788,8 +6788,8 @@ angle::Result ContextVk::handleDirtyComputeDriverUniforms(DirtyBits::Iterator *d
     // Update push constant driver uniforms.
     ProgramExecutableVk *executableVk = vk::GetImpl(mState.getProgramExecutable());
     mOutsideRenderPassCommands->getCommandBuffer().pushConstants(
-        executableVk->getPipelineLayout(), getRenderer()->getSupportedVulkanShaderStageMask(), 0,
-        sizeof(ComputeDriverUniforms), &driverUniforms);
+        executableVk->getPipelineLayout(), getRenderer()->getSupportedVulkanShaderStageMask(),
+        sh::vk::kComputeDriverUniformsOffset, sizeof(ComputeDriverUniforms), &driverUniforms);
     mPerfCounters.graphicsDriverUniformsUpdated++;
 
     return angle::Result::Continue;

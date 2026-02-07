@@ -1727,7 +1727,7 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
 {
     const gl::ShaderBitSet &linkedShaderStages = mExecutable->getLinkedShaderStages();
     uint32_t pushConstantSize =
-        GraphicsDriverUniforms::GetMaxUniformDataSize(context->getRenderer());
+        GraphicsDriverUniforms::GetMaxUniformDataSize() + sizeof(ComputeDriverUniforms);
 
     // Store a reference to the pipeline and descriptor set layouts. This will create them if they
     // don't already exist in the cache.
@@ -1845,7 +1845,6 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
     // for the shader stages, both graphics and compute stages are used.
     VkShaderStageFlags pushConstantShaderStageFlags =
         context->getRenderer()->getSupportedVulkanShaderStageMask();
-
     pipelineLayoutDesc.updatePushConstantRange(pushConstantShaderStageFlags, 0, pushConstantSize);
 
     ANGLE_TRY(pipelineLayoutCache->getPipelineLayout(context, pipelineLayoutDesc,
