@@ -488,11 +488,10 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
     }
 
     VkImageFormatListCreateInfoKHR imageFormatListCreateInfo;
-    vk::ImageHelper::ImageListFormats imageListFormatsStorage;
-    const void *imageCreateInfoPNext = vk::ImageHelper::DeriveCreateInfoPNext(
-        displayVk, actualImageFormatID, &externalMemoryImageCreateInfo, &imageFormatListCreateInfo,
-        &imageListFormatsStorage, formatReinterpretability, &createFlags);
-
+    vk::ImageHelper::ImageFormats formats;
+    vk::ImageHelper::DeriveImageFormatListCreateInfo(displayVk, actualImageFormatID,
+                                                     formatReinterpretability, &createFlags,
+                                                     &formats, &imageFormatListCreateInfo);
     if (!FindSupportedFlagsForFormat(renderer, vulkanFormat, plane0Modifier,
                                      imageFormatListCreateInfo, &usageFlags, createFlags,
                                      &imageFormatProperties))
@@ -561,9 +560,10 @@ angle::Result DmaBufImageSiblingVkLinux::initWithFormat(DisplayVk *displayVk,
 
     ANGLE_TRY(mImage->initExternal(
         displayVk, gl::TextureType::_2D, vkExtents, intendedFormatID, actualImageFormatID, 1,
-        usageFlags, createFlags, vk::ImageAccess::ExternalPreInitialized, imageCreateInfoPNext,
-        gl::LevelIndex(0), 1, 1, kIsRobustInitEnabled, hasProtectedContent(),
-        vk::TileMemory::Prohibited, conversionDesc, nullptr, formatReinterpretability));
+        usageFlags, createFlags, vk::ImageAccess::ExternalPreInitialized,
+        &externalMemoryImageCreateInfo, gl::LevelIndex(0), 1, 1, kIsRobustInitEnabled,
+        hasProtectedContent(), vk::TileMemory::Prohibited, conversionDesc, nullptr,
+        formatReinterpretability));
 
     VkMemoryRequirements externalMemoryRequirements;
     mImage->getImage().getMemoryRequirements(renderer->getDevice(), &externalMemoryRequirements);

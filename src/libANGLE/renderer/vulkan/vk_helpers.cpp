@@ -568,6 +568,38 @@ bool IsTileMemoryCompatible(const vk::Renderer *renderer, const VkImageCreateInf
 
     return compatible;
 }
+
+void DeriveImageViewFormatsFromCreateInfoPNext(VkFormat actualVkFormat,
+                                               const void *externalImageCreateInfo,
+                                               vk::ImageHelper::ImageFormats *formatsOut)
+{
+    // Parse pNext chain for VkImageFormatListCreateInfoKHR
+    const VkBaseInStructure *pNextChain =
+        reinterpret_cast<const VkBaseInStructure *>(externalImageCreateInfo);
+    while (pNextChain != nullptr &&
+           pNextChain->sType != VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR)
+    {
+        pNextChain = pNextChain->pNext;
+    }
+
+    ASSERT(formatsOut);
+    formatsOut->clear();
+
+    if (pNextChain != nullptr)
+    {
+        const VkImageFormatListCreateInfoKHR *imageFormatCreateInfo =
+            reinterpret_cast<const VkImageFormatListCreateInfoKHR *>(pNextChain);
+
+        for (uint32_t i = 0; i < imageFormatCreateInfo->viewFormatCount; i++)
+        {
+            formatsOut->push_back(*(imageFormatCreateInfo->pViewFormats + i));
+        }
+    }
+    else
+    {
+        formatsOut->push_back(actualVkFormat);
+    }
+}
 }  // anonymous namespace
 
 // This is an arbitrary max. We can change this later if necessary.
@@ -5489,8 +5521,7 @@ void ImageHelper::resetCachedProperties()
     mMemoryTypeIndex             = kInvalidMemoryTypeIndex;
     mTileMemoryCompatible        = false;
     mUseTileMemory               = false;
-    std::fill(mViewFormats.begin(), mViewFormats.begin() + mViewFormats.max_size(),
-              VK_FORMAT_UNDEFINED);
+    mViewFormats.clear();
     mYcbcrConversionDesc.reset();
     mCurrentSingleClearValue.reset();
     mRenderPassUsageFlags.reset();
@@ -5743,7 +5774,7 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
                                         bool hasProtectedContent,
                                         TileMemory tileMemoryPreference,
                                         YcbcrConversionDesc conversionDesc,
-                                        const void *compressionControl,
+                                        const VkImageCompressionControlEXT *compressionControl,
                                         ImageFormatReinterpretability formatReinterpretability)
 {
     ASSERT(!valid());
@@ -5774,28 +5805,74 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     ASSERT(textureType != gl::TextureType::CubeMap || mLayerCount == gl::kCubeFaceCount);
     ASSERT(textureType != gl::TextureType::CubeMapArray || mLayerCount % gl::kCubeFaceCount == 0);
 
-    // If externalImageCreateInfo is provided, use that directly.  Otherwise derive the necessary
-    // pNext chain.
-    const void *imageCreateInfoPNext = externalImageCreateInfo;
-    VkImageFormatListCreateInfoKHR imageFormatListInfoStorage;
-    ImageListFormats imageListFormatsStorage;
-
-    if (externalImageCreateInfo == nullptr)
+    // Setup image create info's pNext chain
+    const void *imageCreateInfoPNext                       = externalImageCreateInfo;
+    VkImageCompressionControlEXT mutableCompressionControl = {};
+    if (compressionControl)
     {
-        imageCreateInfoPNext = DeriveCreateInfoPNext(
-            context, actualFormatID, compressionControl, &imageFormatListInfoStorage,
-            &imageListFormatsStorage, formatReinterpretability, &mCreateFlags);
+        ASSERT(compressionControl->pNext == nullptr);
+        mutableCompressionControl = *compressionControl;
+
+        mutableCompressionControl.pNext = imageCreateInfoPNext;
+        imageCreateInfoPNext            = &mutableCompressionControl;
+    }
+
+    // Setup image format list, if necessary
+    VkImageFormatListCreateInfoKHR imageFormatListCreateInfo;
+    VkFormat actualVkFormat = GetVkFormatFromFormatID(renderer, actualFormatID);
+    ImageFormats imageFormats;
+    if (formatReinterpretability == ImageFormatReinterpretability::ColorspaceOverrides)
+    {
+        DeriveImageFormatListCreateInfo(context, actualFormatID, formatReinterpretability, nullptr,
+                                        &imageFormats, &imageFormatListCreateInfo);
+        // If linear and sRGB variants are allowed, add VkImageFormatListCreateInfoKHR to the chain
+        if (imageFormats.size() == kImageColorspaceOverrideFormatCount)
+        {
+            imageFormatListCreateInfo.pNext = imageCreateInfoPNext;
+            imageCreateInfoPNext            = &imageFormatListCreateInfo;
+        }
+    }
+    else if (formatReinterpretability == ImageFormatReinterpretability::None)
+    {
+        // If format reinterpretability is None, derive the image format list from
+        // image create info's pNext chain
+        DeriveImageViewFormatsFromCreateInfoPNext(actualVkFormat, externalImageCreateInfo,
+                                                  &imageFormats);
     }
     else
+    {
+        ASSERT(formatReinterpretability == ImageFormatReinterpretability::Full);
+        imageFormats.push_back(actualVkFormat);
+    }
+
+    // If externalImageCreateInfo is provided, derive tiling info from pNext chain.
+    if (externalImageCreateInfo != nullptr)
     {
         // Derive the tiling for external images.
         deriveExternalImageTiling(externalImageCreateInfo);
     }
 
+    // Cache allowed image formats
+    ASSERT(!imageFormats.empty());
+    mViewFormats = imageFormats;
+
+    // For images where ImageFormatReinterpretability is not "None", update create flag
+    // with mutable bit if any of the following is true -
+    // - format reinterpretability is "Full"
+    // - usage flag has storage bit
+    // - multiple image formats are allowed
+    const bool updateCreateFlagWithMutableBit =
+        formatReinterpretability == ImageFormatReinterpretability::Full ||
+        (mRequestedUsage & VK_IMAGE_USAGE_STORAGE_BIT) != 0 || mViewFormats.size() > 1;
+    if (formatReinterpretability != ImageFormatReinterpretability::None &&
+        updateCreateFlagWithMutableBit)
+    {
+        mCreateFlags |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
+    }
+
     mYcbcrConversionDesc = conversionDesc;
 
     const angle::Format &actualFormat = angle::Format::Get(actualFormatID);
-    VkFormat actualVkFormat           = GetVkFormatFromFormatID(renderer, actualFormatID);
 
     ANGLE_TRACE_EVENT_INSTANT(
         "gpu.angle.texture_metrics", "ImageHelper::initExternal", "intended_format",
@@ -5883,9 +5960,6 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 
     ANGLE_VK_TRY(context, mImage.init(context->getDevice(), imageInfo));
 
-    // Find the image formats in pNext chain in imageInfo.
-    deriveImageViewFormatFromCreateInfoPNext(imageInfo, mViewFormats);
-
     mVkImageCreateInfo               = imageInfo;
     mVkImageCreateInfo.pNext         = nullptr;
     mVkImageCreateInfo.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
@@ -5903,57 +5977,60 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
 }
 
 // static
-const void *ImageHelper::DeriveCreateInfoPNext(
+void ImageHelper::DeriveImageFormatListCreateInfo(
     ErrorContext *context,
     angle::FormatID actualFormatID,
-    const void *pNext,
-    VkImageFormatListCreateInfoKHR *imageFormatListInfoStorage,
-    std::array<VkFormat, kImageListFormatCount> *imageListFormatsStorage,
-    ImageFormatReinterpretability formatReinterpretability,
-    VkImageCreateFlags *createFlagsOut)
+    const vk::ImageFormatReinterpretability formatReinterpretability,
+    VkImageCreateFlags *createFlagsOut,
+    vk::ImageHelper::ImageFormats *imageFormatsOut,
+    VkImageFormatListCreateInfoKHR *imageFormatListCreateInfo)
 {
-    // Early-return if format reinterpretability was "None"
-    if (formatReinterpretability == ImageFormatReinterpretability::None)
+    Renderer *renderer = context->getRenderer();
+
+    // actualFormatID is always a valid format in the list
+    ASSERT(imageFormatsOut);
+    imageFormatsOut->clear();
+    imageFormatsOut->push_back(vk::GetVkFormatFromFormatID(renderer, actualFormatID));
+
+    // Update ImageFormats if format reinterpretability is "ColorspaceOverrides"
+    if (formatReinterpretability == ImageFormatReinterpretability::ColorspaceOverrides)
     {
-        return pNext;
+        // With the introduction of sRGB related GLES extensions any sample/render target could be
+        // respecified causing it to be interpreted in a different colorspace.
+        const angle::Format &actualFormat = angle::Format::Get(actualFormatID);
+        angle::FormatID additionalFormatID =
+            actualFormat.isSRGB ? ConvertToLinear(actualFormatID) : ConvertToSRGB(actualFormatID);
+
+        // Allow linear and sRGB variants if image format list is supported and format features
+        // match
+        if (renderer->getFeatures().supportsImageFormatList.enabled &&
+            renderer->haveSameFormatFeatureBits(actualFormatID, additionalFormatID))
+        {
+            // VkImageView can be created with the linear or sRGB variant of the actual format as
+            // well
+            imageFormatsOut->push_back(vk::GetVkFormatFromFormatID(renderer, additionalFormatID));
+            ASSERT(imageFormatsOut->size() == kImageColorspaceOverrideFormatCount);
+            // VUID-VkImageFormatListCreateInfo-viewFormatCount-09540
+            //    If viewFormatCount is not 0, each element of pViewFormats
+            //    must not be VK_FORMAT_UNDEFINED
+            ASSERT(imageFormatsOut->at(0) != VK_FORMAT_UNDEFINED);
+            ASSERT(imageFormatsOut->at(1) != VK_FORMAT_UNDEFINED);
+        }
     }
 
-    // For full format reinterpretability just update the VkImage create flags and return
-    if (formatReinterpretability == ImageFormatReinterpretability::Full)
+    // Update image create flags if format reinterpretability is "ColorspaceOverrides" or "Full"
+    if (createFlagsOut &&
+        (formatReinterpretability == ImageFormatReinterpretability::ColorspaceOverrides ||
+         formatReinterpretability == ImageFormatReinterpretability::Full))
     {
         *createFlagsOut |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
-        return pNext;
     }
 
-    ASSERT(formatReinterpretability == ImageFormatReinterpretability::ColorspaceOverrides);
-
-    // With the introduction of sRGB related GLES extensions any sample/render target could be
-    // respecified causing it to be interpreted in a different colorspace.
-    Renderer *renderer                = context->getRenderer();
-    const angle::Format &actualFormat = angle::Format::Get(actualFormatID);
-    angle::FormatID additionalFormatID =
-        actualFormat.isSRGB ? ConvertToLinear(actualFormatID) : ConvertToSRGB(actualFormatID);
-
-    // Allow linear and sRGB variants if image format list is supported and format features match
-    if (renderer->getFeatures().supportsImageFormatList.enabled &&
-        renderer->haveSameFormatFeatureBits(actualFormatID, additionalFormatID))
-    {
-        // Add the VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT to VkImage create flag
-        *createFlagsOut |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
-
-        // VkImageView can be created with either the linear or sRGB variant of the format
-        (*imageListFormatsStorage)[0] = vk::GetVkFormatFromFormatID(renderer, actualFormatID);
-        (*imageListFormatsStorage)[1] = vk::GetVkFormatFromFormatID(renderer, additionalFormatID);
-
-        imageFormatListInfoStorage->sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR;
-        imageFormatListInfoStorage->pNext = pNext;
-        imageFormatListInfoStorage->viewFormatCount = kImageListFormatCount;
-        imageFormatListInfoStorage->pViewFormats    = imageListFormatsStorage->data();
-
-        pNext = imageFormatListInfoStorage;
-    }
-
-    return pNext;
+    ASSERT(imageFormatListCreateInfo);
+    *imageFormatListCreateInfo       = {};
+    imageFormatListCreateInfo->sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR;
+    imageFormatListCreateInfo->viewFormatCount = static_cast<uint32_t>(imageFormatsOut->size());
+    imageFormatListCreateInfo->pViewFormats    = imageFormatsOut->data();
 }
 
 // static
@@ -5990,42 +6067,6 @@ bool ImageHelper::FormatSupportsUsage(const Renderer *renderer,
                imageFormatProperties2.imageFormatProperties.sampleCounts > 1;
     }
     return result == VK_SUCCESS;
-}
-
-void ImageHelper::setImageFormatsFromActualFormat(VkFormat actualFormat,
-                                                  ImageFormats &imageFormatsOut)
-{
-    imageFormatsOut.push_back(actualFormat);
-}
-
-void ImageHelper::deriveImageViewFormatFromCreateInfoPNext(const VkImageCreateInfo &imageInfo,
-                                                           ImageFormats &formatOut)
-{
-    const VkBaseInStructure *pNextChain =
-        reinterpret_cast<const VkBaseInStructure *>(imageInfo.pNext);
-    while (pNextChain != nullptr &&
-           pNextChain->sType != VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR)
-    {
-        pNextChain = pNextChain->pNext;
-    }
-
-    // Clear formatOut in case it has leftovers from previous VkImage in the case of releaseImage
-    // followed by initExternal.
-    std::fill(formatOut.begin(), formatOut.begin() + formatOut.max_size(), VK_FORMAT_UNDEFINED);
-    if (pNextChain != nullptr)
-    {
-        const VkImageFormatListCreateInfoKHR *imageFormatCreateInfo =
-            reinterpret_cast<const VkImageFormatListCreateInfoKHR *>(pNextChain);
-
-        for (uint32_t i = 0; i < imageFormatCreateInfo->viewFormatCount; i++)
-        {
-            formatOut.push_back(*(imageFormatCreateInfo->pViewFormats + i));
-        }
-    }
-    else
-    {
-        setImageFormatsFromActualFormat(imageInfo.format, formatOut);
-    }
 }
 
 void ImageHelper::deriveExternalImageTiling(const void *createInfoChain)
@@ -6703,7 +6744,8 @@ void ImageHelper::init2DWeakReference(ErrorContext *context,
                                       VkImageCreateFlags createFlags,
                                       VkImageUsageFlags usage,
                                       GLint samples,
-                                      bool isRobustResourceInitEnabled)
+                                      bool isRobustResourceInitEnabled,
+                                      const ImageFormats &imageFormats)
 {
     ASSERT(!valid());
     ASSERT(!IsAnySubresourceContentDefined(mVkImageContentDefined));
@@ -6725,11 +6767,8 @@ void ImageHelper::init2DWeakReference(ErrorContext *context,
     mLayerCount              = 1;
     mLevelCount              = 1;
 
-    // The view formats and usage flags are used for imageless framebuffers. Here, the former is set
-    // similar to deriveImageViewFormatFromCreateInfoPNext() when there is no pNext from a
-    // VkImageCreateInfo object.
-    setImageFormatsFromActualFormat(GetVkFormatFromFormatID(renderer, actualFormatID),
-                                    mViewFormats);
+    // The view formats and usage flags are used for imageless framebuffers.
+    mViewFormats = imageFormats;
 
     mImage.setHandle(handle);
     // Even though we did not use mVkImageCreateInfo to create mImage, mVkImageCreateInfo.usage  is

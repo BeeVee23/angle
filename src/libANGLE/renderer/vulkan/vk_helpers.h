@@ -2112,9 +2112,9 @@ enum class TileMemory
 
 enum class ImageFormatReinterpretability
 {
-    None,
     ColorspaceOverrides,
     Full,
+    None,
 };
 
 constexpr VkImageAspectFlagBits IMAGE_ASPECT_DEPTH_STENCIL =
@@ -2183,7 +2183,7 @@ class ImageHelper final : public Resource, public angle::Subject
                                bool hasProtectedContent,
                                TileMemory tileMemoryPreference,
                                YcbcrConversionDesc conversionDesc,
-                               const void *compressionControl,
+                               const VkImageCompressionControlEXT *compressionControl,
                                ImageFormatReinterpretability formatReinterpretability);
     VkResult initMemory(ErrorContext *context,
                         VkMemoryPropertyFlags flags,
@@ -2294,16 +2294,15 @@ class ImageHelper final : public Resource, public angle::Subject
     // pNext chain based on the given parameters, and adjust create flags.  In some cases, these
     // shouldn't be automatically derived, for example when importing images through
     // EXT_external_objects and ANGLE_external_objects_flags.
-    static constexpr uint32_t kImageListFormatCount = 2;
-    using ImageListFormats                          = std::array<VkFormat, kImageListFormatCount>;
-    static const void *DeriveCreateInfoPNext(
+    static constexpr uint32_t kImageColorspaceOverrideFormatCount = 2;
+    using ImageFormats = angle::FixedVector<VkFormat, kImageColorspaceOverrideFormatCount>;
+    static void DeriveImageFormatListCreateInfo(
         ErrorContext *context,
         angle::FormatID actualFormatID,
-        const void *pNext,
-        VkImageFormatListCreateInfoKHR *imageFormatListInfoStorage,
-        ImageListFormats *imageListFormatsStorage,
-        ImageFormatReinterpretability formatReinterpretability,
-        VkImageCreateFlags *createFlagsOut);
+        const vk::ImageFormatReinterpretability formatReinterpretability,
+        VkImageCreateFlags *createFlagsOut,
+        vk::ImageHelper::ImageFormats *imageFormatsOut,
+        VkImageFormatListCreateInfoKHR *imageFormatListCreateInfo);
 
     // Check whether the given format supports the provided flags.
     enum class FormatSupportCheck
@@ -2322,14 +2321,8 @@ class ImageHelper final : public Resource, public angle::Subject
                                     const FormatSupportCheck formatSupportCheck);
 
     // Image formats used for the creation of imageless framebuffers.
-    using ImageFormats = angle::FixedVector<VkFormat, kImageListFormatCount>;
     ImageFormats &getViewFormats() { return mViewFormats; }
     const ImageFormats &getViewFormats() const { return mViewFormats; }
-
-    // Helper for initExternal and users to extract the view formats of the image from the pNext
-    // chain in VkImageCreateInfo.
-    void deriveImageViewFormatFromCreateInfoPNext(const VkImageCreateInfo &imageInfo,
-                                                  ImageFormats &formatOut);
 
     // Release the underlying VkImage object for garbage collection.
     void releaseImage(Renderer *renderer);
@@ -2362,7 +2355,8 @@ class ImageHelper final : public Resource, public angle::Subject
                              VkImageCreateFlags createFlags,
                              VkImageUsageFlags usage,
                              GLint samples,
-                             bool isRobustResourceInitEnabled);
+                             bool isRobustResourceInitEnabled,
+                             const ImageFormats &imageFormats);
     void resetImageWeakReference();
 
     const Image &getImage() const { return mImage; }
@@ -3057,10 +3051,6 @@ class ImageHelper final : public Resource, public angle::Subject
     using LevelContentDefinedMask = angle::BitSet8<kMaxContentDefinedLayerCount>;
 
     void deriveExternalImageTiling(const void *createInfoChain);
-
-    // Used to initialize ImageFormats from actual format, with no pNext from a VkImageCreateInfo
-    // object.
-    void setImageFormatsFromActualFormat(VkFormat actualFormat, ImageFormats &imageFormatsOut);
 
     // Called from flushStagedUpdates, removes updates that are later superseded by another.  This
     // cannot be done at the time the updates were staged, as the image is not created (and thus the
