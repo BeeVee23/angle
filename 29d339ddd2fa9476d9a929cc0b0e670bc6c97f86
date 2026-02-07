@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a8464f_aa385934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-07T06:02:49Z",
+      "side": 1,
+      "message": "Note to self: This needs tests, to make sure toggling between DESTROYED and PRESERVED works ok.",
+      "revId": "29d339ddd2fa9476d9a929cc0b0e670bc6c97f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
