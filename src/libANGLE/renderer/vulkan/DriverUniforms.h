@@ -49,12 +49,12 @@ class GraphicsDriverUniforms
         : mAllDirtyBits({DIRTY_BIT_DEPTH_RANGE, DIRTY_BIT_RENDER_AREA, DIRTY_BIT_FLIP_XY,
                          DIRTY_BIT_EMULATED_DITHER_CONTROL, DIRTY_BIT_MISC})
     {
-        std::ranges::fill(mUniformData.acbBufferOffsets, 0);
         std::ranges::fill(mUniformData.depthRange, 0.0f);
         mUniformData.renderArea = 0;
         mUniformData.flipXY     = 0;
         mUniformData.dither     = 0;
         mUniformData.uint32Misc = 0;
+        std::ranges::fill(mUniformData.acbBufferOffsets, 0);
 
         // By default we dont update acbBufferOffsets and xfbBufferOffsets
         mUniformDataSize = offsetof(struct UniformData, acbBufferOffsets);
@@ -300,11 +300,6 @@ class GraphicsDriverUniforms
 
     struct UniformData
     {
-        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
-        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
-        // allowed in GL.
-        std::array<uint32_t, 2> acbBufferOffsets;
-
         // .x is near, .y is far
         std::array<float, 2> depthRange;
 
@@ -341,6 +336,11 @@ class GraphicsDriverUniforms
             } misc;
             uint32_t uint32Misc;
         };
+
+        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
+        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
+        // allowed in GL.
+        std::array<uint32_t, 2> acbBufferOffsets;
 
         // Only used when transform feedback is emulated.
         std::array<int32_t, 4> xfbBufferOffsets;
