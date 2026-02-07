@@ -45,12 +45,12 @@ class GraphicsDriverUniforms
   public:
     GraphicsDriverUniforms(vk::Renderer *renderer)
     {
-        std::ranges::fill(mUniformData.acbBufferOffsets, 0);
         std::ranges::fill(mUniformData.depthRange, 0.0f);
         mUniformData.renderArea = 0;
         mUniformData.flipXY     = 0;
         mUniformData.dither     = 0;
         mUniformData.uint32Misc = 0;
+        std::ranges::fill(mUniformData.acbBufferOffsets, 0);
 
         mAllDirtyBits.set();
         if (!renderer->getFeatures().emulateTransformFeedback.enabled)
@@ -308,11 +308,6 @@ class GraphicsDriverUniforms
 
     struct UniformData
     {
-        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
-        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
-        // allowed in GL.
-        std::array<uint32_t, 2> acbBufferOffsets;
-
         // .x is near, .y is far
         std::array<float, 2> depthRange;
 
@@ -349,6 +344,11 @@ class GraphicsDriverUniforms
             } misc;
             uint32_t uint32Misc;
         };
+
+        // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
+        // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
+        // allowed in GL.
+        std::array<uint32_t, 2> acbBufferOffsets;
 
         // Only used when transform feedback is emulated.
         std::array<int32_t, 4> xfbBufferOffsets;
