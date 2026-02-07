@@ -458,6 +458,8 @@ class WindowSurfaceVk : public SurfaceVk
     angle::Result cleanUpPresentHistory(vk::ErrorContext *context);
     angle::Result cleanUpOldSwapchains(vk::ErrorContext *context);
 
+    bool shouldPreserveColor() const;
+
     // Throttle the CPU such that application's logic and command buffer recording doesn't get more
     // than two frame ahead of the frame being rendered (and three frames ahead of the one being
     // presented).  This is a failsafe, as the application should ensure command buffer recording is
@@ -543,7 +545,8 @@ class WindowSurfaceVk : public SurfaceVk
     vk::ImageViewHelper mDepthStencilImageViews;
     angle::ObserverBinding mDepthStencilImageBinding;
 
-    // Ancillary color image, view and framebuffer, if multisampling is enabled.
+    // Ancillary color image, view and framebuffer, if multisampling or preserved swap behavior is
+    // enabled.
     vk::ImageHelper mAncillaryColorImage;
     vk::ImageViewHelper mAncillaryColorImageViews;
     angle::ObserverBinding mAncillaryColorImageBinding;

@@ -2411,6 +2411,20 @@ vk::Framebuffer &WindowSurfaceVk::chooseFramebuffer()
                : mSwapchainImages[mCurrentSwapchainImageIndex].framebuffer;
 }
 
+bool WindowSurfaceVk::shouldPreserveColor() const
+{
+    // According to EGL, on swap:
+    //
+    // - When EGL_BUFFER_DESTROYED is specified, the contents of the color image can be invalidated.
+    //    * This is disabled when buffer age has been queried to work around a dEQP test bug.
+    // - Depth/Stencil is always invalidated before last submission.
+    //
+    // In all cases, when in shared present mode, swap is implicit and the swap behavior doesn't
+    // apply so no invalidation is done.
+    return mState.swapBehavior == EGL_BUFFER_PRESERVED || mIsBufferAgeQueried ||
+           isSharedPresentMode();
+}
+
 angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
                                                 const vk::Semaphore &presentSemaphore)
 {
@@ -2433,8 +2447,7 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         // certain situations, we must also ensure msaa buffer contains the right content.
         // Under that situation, this optimization will not apply.
 
-        if (!isSharedPresentMode() &&
-            (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried))
+        if (!shouldPreserveColor())
         {
             vk::ClearValuesArray deferredClearValues;
             ANGLE_TRY(mAncillaryColorImage.flushSingleSubresourceStagedUpdates(
@@ -2488,9 +2501,14 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         // If image is resolved above, render pass is necessary closed.
         ASSERT(!imageResolved);
 
+        const PresentImageLayout layout =
+            isSharedPresentMode() ? PresentImageLayout::Keep : PresentImageLayout::PresentSrc;
+        const SurfaceAncillaryColorBehavior ancillaryBehavior =
+            shouldPreserveColor() ? SurfaceAncillaryColorBehavior::Preserve
+                                  : SurfaceAncillaryColorBehavior::InvalidateOnPresent;
         ANGLE_TRY(contextVk->optimizeRenderPassForPresent(&image.imageViews, image.image.get(),
-                                                          &mAncillaryColorImage,
-                                                          isSharedPresentMode(), &imageResolved));
+                                                          &mAncillaryColorImage, layout,
+                                                          ancillaryBehavior, &imageResolved));
     }
 
     if (mAncillaryColorImage.valid() && !imageResolved)
@@ -3057,7 +3075,7 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
     const VkSemaphore acquireImageSemaphore =
         mAcquireOperation.unlockedAcquireResult.acquireSemaphore;
 
-    // Let Image keep the ani semaphore so that it can add to the semaphore wait list if it is
+    // Let Image keep the ANI semaphore so that it can add to the semaphore wait list if it is
     // being used. Image's barrier code will move the semaphore into CommandBufferHelper object
     // and then added to waitSemaphores when commands gets flushed and submitted. Since all
     // image use after ANI must go through barrier code, this approach is very robust. And since
@@ -3116,24 +3134,14 @@ VkResult WindowSurfaceVk::acquireNextSwapchainImage(vk::ErrorContext *context)
                                                 nullptr);
     }
 
-    // Auto-invalidate the contents of the surface.  According to EGL, on swap:
-    //
-    // - When EGL_BUFFER_DESTROYED is specified, the contents of the color image can be
-    //   invalidated.
-    //    * This is disabled when buffer age has been queried to work around a dEQP test bug.
-    // - Depth/Stencil is always invalidated before last submission.
-    //
-    // In all cases, when in shared present mode, swap is implicit and the swap behavior
-    // doesn't apply so no invalidation is done.
-    if (!isSharedPresentMode())
+    // Auto-invalidate the contents of the surface.  Depth/Stencil is always invalidated before last
+    // submission.
+    if (!shouldPreserveColor())
     {
-        if (mState.swapBehavior == EGL_BUFFER_DESTROYED && !mIsBufferAgeQueried)
+        image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
+        if (mAncillaryColorImage.valid())
         {
-            image.image->invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            if (mAncillaryColorImage.valid())
-            {
-                mAncillaryColorImage.invalidateEntireLevelContent(context, gl::LevelIndex(0));
-            }
+            mAncillaryColorImage.invalidateEntireLevelContent(context, gl::LevelIndex(0));
         }
     }
     // Depth buffer (excluding emulated channel) should have been invalidated before the last
@@ -3349,7 +3357,8 @@ EGLint WindowSurfaceVk::isPostSubBufferSupported() const
 
 EGLint WindowSurfaceVk::getSwapBehavior() const
 {
-    // TODO(jmadill)
+    // Default behavior is to not preserve the contents of the surface across swaps, which is more
+    // efficient than trying to preserve it.
     return EGL_BUFFER_DESTROYED;
 }
 
