@@ -511,18 +511,11 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
         (externalFormat.externalFormat != 0)
             ? vk::ImageFormatReinterpretability::None
             : vk::ImageFormatReinterpretability::ColorspaceOverrides;
-    VkImageFormatListCreateInfoKHR imageFormatListInfoStorage;
-    vk::ImageHelper::ImageListFormats imageListFormatsStorage;
-
-    const void *imageCreateInfoPNext = vk::ImageHelper::DeriveCreateInfoPNext(
-        displayVk, actualRenderableFormatID, &externalMemoryImageCreateInfo,
-        &imageFormatListInfoStorage, &imageListFormatsStorage, formatReinterpretability,
-        &imageCreateFlags);
 
     ANGLE_TRY(mImage->initExternal(
         displayVk, textureType, vkExtents, vkFormat->getIntendedFormatID(),
         actualRenderableFormatID, 1, usage, imageCreateFlags,
-        vk::ImageAccess::ExternalPreInitialized, imageCreateInfoPNext, gl::LevelIndex(0),
+        vk::ImageAccess::ExternalPreInitialized, &externalMemoryImageCreateInfo, gl::LevelIndex(0),
         mLevelCount, layerCount, robustInitEnabled, hasProtectedContent(),
         vk::TileMemory::Prohibited, conversionDesc, nullptr, formatReinterpretability));
 

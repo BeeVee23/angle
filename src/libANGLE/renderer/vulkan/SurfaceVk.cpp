@@ -1763,23 +1763,20 @@ angle::Result WindowSurfaceVk::createSwapchain(vk::ErrorContext *context)
 
     // Enable mutable swapchain if VK_KHR_swapchain_mutable_format is supported
     // This enables us to fully support GL_EXT_sRGB_write_control for default framebuffers
-    VkImageFormatListCreateInfo imageFormatListInfo = {};
-    vk::ImageHelper::ImageListFormats formatsList;
+    VkImageFormatListCreateInfoKHR imageFormatListCreateInfo;
+    vk::ImageHelper::ImageFormats formats;
     if (renderer->getFeatures().supportsSwapchainMutableFormat.enabled)
     {
         ASSERT(renderer->getFeatures().supportsImageFormatList.enabled);
 
-        // Request mutable image irrespective of intended image usage
-        VkImageCreateFlags unusedCreateFlags = 0;
-        const void *pNext                    = nullptr;
-        pNext                                = vk::ImageHelper::DeriveCreateInfoPNext(
-            context, actualFormatID, pNext, &imageFormatListInfo, &formatsList,
-            vk::ImageFormatReinterpretability::ColorspaceOverrides, &unusedCreateFlags);
-        if (pNext != nullptr)
+        // Check if swapchain needs to be created with mutable format bit
+        vk::ImageHelper::DeriveImageFormatListCreateInfo(
+            context, actualFormatID, vk::ImageFormatReinterpretability::ColorspaceOverrides,
+            nullptr, &formats, &imageFormatListCreateInfo);
+        if (formats.size() == vk::ImageHelper::kImageColorspaceOverrideFormatCount)
         {
-            ASSERT(imageFormatListInfo.viewFormatCount == vk::ImageHelper::kImageListFormatCount);
             swapchainInfo.flags |= VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR;
-            vk::AddToPNextChain(&swapchainInfo, &imageFormatListInfo);
+            vk::AddToPNextChain(&swapchainInfo, &imageFormatListCreateInfo);
         }
     }
 
@@ -1858,16 +1855,19 @@ angle::Result WindowSurfaceVk::createSwapchain(vk::ErrorContext *context)
         SwapchainImage &member = mSwapchainImages[imageIndex];
 
         // Convert swapchain create flags to image create flags
-        const VkImageCreateFlags createFlags =
+        VkImageCreateFlags createFlags =
             (swapchainInfo.flags & VK_SWAPCHAIN_CREATE_PROTECTED_BIT_KHR) != 0
                 ? VK_IMAGE_CREATE_PROTECTED_BIT
                 : 0;
+        createFlags |= (swapchainInfo.flags & VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR) != 0
+                           ? VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT
+                           : 0;
 
         ASSERT(member.image);
         member.image->init2DWeakReference(
             context, swapchainImages[imageIndex], nonZeroSurfaceExtents,
             Is90DegreeRotation(getPreTransform()), intendedFormatID, actualFormatID, createFlags,
-            imageUsageFlags, 1, robustInit);
+            imageUsageFlags, 1, robustInit, formats);
         member.imageViews.init(renderer);
         member.frameNumber = 0;
     }

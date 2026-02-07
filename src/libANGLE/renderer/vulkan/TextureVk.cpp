@@ -2253,11 +2253,8 @@ angle::Result TextureVk::setStorageExternalMemory(const gl::Context *context,
     createFlags &= vk::GetMinimalImageCreateFlags(renderer, type, usageFlags) |
                    VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
 
-    // Require full format reinterpretability for textures backed by external memory objects
-    // with storage usage
-    mFormatReinterpretability = ((usageFlags & VK_IMAGE_USAGE_STORAGE_BIT) == 0)
-                                    ? vk::ImageFormatReinterpretability::ColorspaceOverrides
-                                    : vk::ImageFormatReinterpretability::Full;
+    // Disallow format reinterpretability for textures backed by external memory objects
+    mFormatReinterpretability = vk::ImageFormatReinterpretability::None;
     ANGLE_TRY(memoryObjectVk->createImage(contextVk, type, levels, internalFormat, size, offset,
                                           mImage, createFlags, usageFlags,
                                           mFormatReinterpretability, imageCreateInfoPNext));
@@ -3614,8 +3611,10 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
     VkImageUsageFlags oldUsageFlags                               = mImageUsageFlags;
     VkImageCreateFlags oldCreateFlags                             = mImageCreateFlags;
 
-    // Create a new image if the storage state is enabled for the first time.
-    if (mState.hasBeenBoundAsImage())
+    // Create a new image if the storage state is enabled for the first time
+    // If ImageFormatReinterpretability is "None" don't reinit the image.
+    if (mState.hasBeenBoundAsImage() &&
+        mFormatReinterpretability != vk::ImageFormatReinterpretability::None)
     {
         mImageUsageFlags |= VK_IMAGE_USAGE_STORAGE_BIT;
         mRequiresMutableStorage   = true;
