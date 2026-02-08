@@ -1508,7 +1508,19 @@ void FramebufferGL::syncClearState(const gl::Context *context, GLbitfield mask)
     }
     else
     {
-        stateManager->setFramebufferSRGBEnabled(context, !isDefault());
+        bool enableSRGB = false;
+        if (!isDefault())
+        {
+            for (const auto &attachment : mState.getColorAttachments())
+            {
+                if (attachment.isAttached() && attachment.getColorEncoding() == GL_SRGB)
+                {
+                    enableSRGB = true;
+                    break;
+                }
+            }
+        }
+        stateManager->setFramebufferSRGBEnabled(context, enableSRGB);
     }
 }
 
