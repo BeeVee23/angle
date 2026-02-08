@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1e2915_c401c300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-08T12:46:15Z",
+      "side": 1,
+      "message": "Any opinions on the `ContextNoErrorTest.InvalidGetIntegerDoesNotCrash` test? If we allow it, then that behavior should be extended to all similar queries, and all asserts should be changed to early exits.",
+      "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
