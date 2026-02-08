@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ecaaaccf_55ed2494",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-08T18:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc5ab447_555350ea",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "1ecbcd9c10f51ffe4af5abd42c5766885638eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f9b8962d_faca3712",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2026-02-08T17:54:20Z",
       "side": 1,
       "message": "Should this even take a parameter or can it just always use `mRequestedSwapBehavior`?  The distinction between the two is a bit muddy.  It feels like requested is `frontend`, actual is `backend`.\n\nActually, should this call even exist in the frontend, or should it be limited to backends?",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 47
+      },
+      "revId": "1ecbcd9c10f51ffe4af5abd42c5766885638eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81811c68_1fe5bd2a",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-08T18:09:53Z",
+      "side": 1,
+      "message": "I followed the pattern of of swap interval. Probably not a big deal either way.\n\nIt\u0027s not a front-end/backend thing though, it\u0027s a configuring things and them taking effect only after swap thing. Igor did things this way for swap interval, which makes sense; the app sets the swap interval and we don\u0027t apply it until swap. I did the same with swap behavior.",
+      "parentUuid": "3f838144_2a0b68d1",
       "range": {
         "startLine": 438,
         "startChar": 0,
