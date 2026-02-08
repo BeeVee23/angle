@@ -548,6 +548,12 @@ angle::Result FramebufferGL::invalidateSub(const gl::Context *context,
 
 angle::Result FramebufferGL::clear(const gl::Context *context, GLbitfield mask)
 {
+    // If the framebuffer has been deleted, this is a no-op.
+    if (!isDefault() && mFramebufferID == 0)
+    {
+        return angle::Result::Continue;
+    }
+
     ContextGL *contextGL         = GetImplAs<ContextGL>(context);
     const FunctionsGL *functions = GetFunctionsGL(context);
     StateManagerGL *stateManager = GetStateManagerGL(context);
