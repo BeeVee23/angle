@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5ab447_555350ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-08T17:54:20Z",
+      "side": 1,
+      "message": "nit: machinery",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "1ecbcd9c10f51ffe4af5abd42c5766885638eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b8962d_faca3712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-08T17:54:20Z",
+      "side": 1,
+      "message": "LGTM, although I think you could refactor/reword to clarify what role requested vs. real is, could help prevent confusion in the future.",
+      "revId": "1ecbcd9c10f51ffe4af5abd42c5766885638eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f838144_2a0b68d1",
+        "filename": "src/libANGLE/Surface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-08T17:54:20Z",
+      "side": 1,
+      "message": "Should this even take a parameter or can it just always use `mRequestedSwapBehavior`?  The distinction between the two is a bit muddy.  It feels like requested is `frontend`, actual is `backend`.\n\nActually, should this call even exist in the frontend, or should it be limited to backends?",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 47
+      },
+      "revId": "1ecbcd9c10f51ffe4af5abd42c5766885638eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
