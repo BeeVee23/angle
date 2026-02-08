@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25949a5_4985ff8b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5790,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-08T01:57:40Z",
+      "side": 1,
+      "message": "fill up `imageFormats` in the else block",
+      "revId": "b013bfc34bc4e9c11f5989549801f8725c767ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
