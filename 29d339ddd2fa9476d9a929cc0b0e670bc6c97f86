@@ -16,6 +16,24 @@
       "message": "Note to self: This needs tests, to make sure toggling between DESTROYED and PRESERVED works ok.",
       "revId": "29d339ddd2fa9476d9a929cc0b0e670bc6c97f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495c1254_2d70bd53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-08T18:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a8464f_aa385934",
+      "revId": "29d339ddd2fa9476d9a929cc0b0e670bc6c97f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
