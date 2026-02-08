@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e1a2be_6766ed6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-08T17:05:54Z",
+      "side": 1,
+      "message": "One side effect of this change I realized while dealing with tests is that if an app asks for a PRESERVED config and no preference for sample count, we\u0027ll end up giving it a multisampled swapchain.\n\nThe very next CL fixes this so I\u0027m not particularly worried, but we might want to either squash the two CLs together or submit them at the same time.",
+      "revId": "53edd4d9fba1129dac382ee749fca37675ff252f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
