@@ -69,6 +69,24 @@
       "parentUuid": "7c128780_5317c95e",
       "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5923899e_489c6b8b",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T18:07:26Z",
+      "side": 1,
+      "message": "Ok, so it\u0027s being defensive. That\u0027s fine, I\u0027d simplify the comment that\u0027s copied in a few places to something like:\n\n```\n    // Make sure ValidateStateQuery sets numParams\n```\n\nAnd then after the call add:\n\n```\n    ASSERT(numParams !\u003d std::numeric_limits\u003cGLsizei\u003e::max());\n```\n\nThat way if such a mistake happens, it\u0027ll be more obvious what went wrong.",
+      "parentUuid": "36a7f083_a1ed6e9e",
+      "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
