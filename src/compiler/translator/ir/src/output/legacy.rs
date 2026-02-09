@@ -116,6 +116,7 @@ pub mod ffi {
             is_redeclared_built_in: bool,
             is_static_use: bool,
         ) -> *mut TIntermTyped;
+        unsafe fn make_internal_variable_gl_layer_vs() -> *mut TIntermTyped;
         unsafe fn make_nameless_block_field_variable(
             compiler: *mut TCompiler,
             variable: *mut TIntermTyped,
@@ -1429,6 +1430,10 @@ impl<'options> Generator<'options> {
             .any(|&decoration| matches!(decoration, Decoration::SpecConst(_)))
         {
             ffi::ASTQualifier::SpecConst
+        } else if decorations.has(Decoration::EmulatedViewIDOut)
+            || decorations.has(Decoration::EmulatedViewIDIn)
+        {
+            ffi::ASTQualifier::EmulatedViewIDOVR
         } else {
             let is_input = decorations.has(Decoration::Input);
             let is_output = decorations.has(Decoration::Output);
@@ -1869,6 +1874,22 @@ impl ast::Target for Generator<'_> {
     }
 
     fn new_variable(&mut self, ir_meta: &IRMeta, id: VariableId, variable: &Variable) {
+        // Some variables are not valid in ESSL, and are declared as internal to the backends.
+        // Those need to be directly retrieved from BuiltInVariable::gl_Foo, and won't be found in
+        // the symbol table.
+        let internal_variable = match (variable.built_in, ir_meta.get_shader_type()) {
+            (Some(BuiltIn::LayerOut), ShaderType::Vertex) => {
+                Some(unsafe { ffi::make_internal_variable_gl_layer_vs() })
+            }
+            // TODO(http://anglebug.com/349994211): gl_VertexIndex and gl_InstanceIndex too, when
+            // added for the SPIR-V output.
+            _ => None,
+        };
+        if let Some(legacy_variable) = internal_variable {
+            self.variables.insert(id, legacy_variable);
+            return;
+        };
+
         let var_type = self.types[&variable.type_id];
         let is_global = variable.scope == VariableScope::Global;
         let ast_type = Self::get_ast_type(
