@@ -16,6 +16,24 @@
       "message": "Any opinions on the `ContextNoErrorTest.InvalidGetIntegerDoesNotCrash` test? If we allow it, then that behavior should be extended to all similar queries, and all asserts should be changed to early exits.",
       "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e11d0f_594266d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-09T15:41:51Z",
+      "side": 1,
+      "message": "That behaviour/test was added to work around an android application bug AFAIK. We don\u0027t need to extend it to all queries, just passing the ones in the test is ok.",
+      "parentUuid": "0f1e2915_c401c300",
+      "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
