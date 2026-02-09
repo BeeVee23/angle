@@ -183,6 +183,30 @@
       },
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0999f627_4c3ee80e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T16:23:05Z",
+      "side": 1,
+      "message": "Thank you for the explanation. I\u0027ll keep your fix in mind, if I start noticing things going wrong with this stack trace in Chrome 😊",
+      "parentUuid": "3b1800de_42502323",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
