@@ -33,6 +33,24 @@
       "message": "Something looks wrong here. `externalImageCreateInfo` is used in interactions with external (like Chrome), and there are some tests for it in `VulkanExternalImageTest.cpp`.\n\nPreviously, if external provides a format list in the pnext chain, `deriveImageViewFormatFromCreateInfoPNext` would find it and make `mViewFormats` match it.\n\nWith this change, the compatible views specified by external are not taken into account at all.",
       "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0ea09d_44b46a62",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-09T20:03:34Z",
+      "side": 1,
+      "message": "\u003e With this change, the compatible views specified by external are not taken into account at all\n\n\"external objects\" generate a format list in the pnext chain by calling into `DeriveCreateInfoPNext` prior to calling `initExternal`. `DeriveCreateInfoPNext` does 2 things, generate the image format list and if necessary, setup `VkImageFormatListCreateInfoKHR`. These 2 now have dedicated helpers and i have pulled the call to `GetImageFormatListAndCreateFlags` out of the `if (externalImageCreateInfo \u003d\u003d nullptr)` check.\n\nAs long as the same `actualFormatID` and `formatReinterpretability` are passed to `initExternal` that was passed into `DeriveCreateInfoPNext` (which is what is expected behavior) then the generated format list is guaranteed to be the same",
+      "parentUuid": "2234b804_7decf0a3",
+      "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
