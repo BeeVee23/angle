@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac4bd8b_eac3ba45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T03:09:25Z",
+      "side": 1,
+      "message": "The windows failures need investigation, but the CL should be ok to review. We could avoid exposing the ext on windows, or suppress the failures given the end2end tests pass (and perhaps something subtle is wrong with the deqp tests themselves)",
+      "revId": "0189105e386fa87daec1401bd06df7e3d7a251f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
