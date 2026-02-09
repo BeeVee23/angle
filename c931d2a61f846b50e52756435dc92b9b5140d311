@@ -70,6 +70,30 @@
       },
       "revId": "c931d2a61f846b50e52756435dc92b9b5140d311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d5458a_145cf9fd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10003,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-09T11:35:22Z",
+      "side": 1,
+      "message": "\u003e The compiler will most definitely optimize that out.\n\nNot if `IsClearOfAllChannels` will be not inlined. in other cases we may call some big functions inside an `ASSERT`, so this may not be and easy pattern in all cases.\n\n\u003e You can try it out if you\u0027d like and verify the libGLESv2.so binary doesn\u0027t change. \n\nThis requires time, while using `VOID_AS_TRUE` does not. Also using it is very easy and does not require thinking. While rewriting old `ASSERT` into a new code requires understanding of the original `ASSERT` expression - so there is more chance to make a mistake.\n\nFor example in this case we are calling `update.refCounted.image-\u003eget().valid()` right after `update.refCounted.image !\u003d nullptr`, while previously we checked `update.refCounted.image-\u003eisReferenced()` first. Is it safe to call `update.refCounted.image-\u003eget().valid()` while `update.refCounted.image-\u003eisReferenced() \u003d\u003d false`? To answer this we need to know and depend on the implementation of the `RefCounted`. This is fine in this case, but may be not in other `ASSERT` expressions. So this approach may be not universal and simple.",
+      "parentUuid": "2bd9f04c_f674a078",
+      "range": {
+        "startLine": 9996,
+        "startChar": 0,
+        "endLine": 10003,
+        "endChar": 61
+      },
+      "revId": "c931d2a61f846b50e52756435dc92b9b5140d311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -181,6 +181,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1b2f309_71862bef",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-09T11:35:22Z",
+      "side": 1,
+      "message": "\u003e I\u0027m sorry, this looks like so weird.\n\nYes, it does, unfortunately.\n\n\u003e That way there is no cost:\n\nThis was my original idea, but I discarded it in favor of a weird macros, because it requires writing `assert*()` in this particular way.\n\nAlso we can\u0027t write `validateSubresourceUpdateRefCountsConsistentImpl()` to return `bool`, since internally it need to use `assertIsRefCountAsExpected()`.\n\nSo we can only write like this:\n```\n    void assertSubresourceUpdateRefCountsConsistentImpl() const;\n    ANGLE_INLINE void assertSubresourceUpdateRefCountsConsistent() const\n    {\n#if defined(ANGLE_ENABLE_ASSERTS)\n        assertSubresourceUpdateRefCountsConsistentImpl());\n#else\n        UNREACHABLE();\n#endif\n    }\n\n```\nAnd this is a lot of typing.\n\nSo to avoid the need to manually wrapping `assert*Impl()` functions, I defined a `ASSERT_VOID` macros (original name was `WRAP_ASSERT`). Or maybe `CALL_IF_ASSERTS_ENABLED(assertSubresourceUpdateRefCountsConsistent())`?",
+      "parentUuid": "e0ee3e3d_61c8f183",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b10dcb7_3511b732",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
         "patchSetId": 2
