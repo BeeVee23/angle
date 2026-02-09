@@ -229,6 +229,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44dc4422_4eb1fa50",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T16:31:07Z",
+      "side": 1,
+      "message": "Continuing this saga 😄, you can remove the `#ifdef` by going back to `validate...Impl` returning a bool, and have `assertSubresourceUpdateRefCountsConsistent` say `ASSERT(validate...Impl());`.\n\nThat\u0027s supposed to get optimized out. If this sort of pattern were not optimized out, we\u0027d be in much bigger trouble. For example see how expensive `ValidateTransformedSpirV` is and how it\u0027s used only in an `ASSERT`. We heavily rely on stuff in `ASSERT` never running in no-assert builds.",
+      "parentUuid": "6170d3d5_71273534",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b10dcb7_3511b732",
         "filename": "src/libANGLE/renderer/vulkan/vk_utils.h",
         "patchSetId": 2
