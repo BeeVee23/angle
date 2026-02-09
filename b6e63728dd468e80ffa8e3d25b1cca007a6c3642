@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2234b804_7decf0a3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T18:27:01Z",
+      "side": 1,
+      "message": "Something looks wrong here. `externalImageCreateInfo` is used in interactions with external (like Chrome), and there are some tests for it in `VulkanExternalImageTest.cpp`.\n\nPreviously, if external provides a format list in the pnext chain, `deriveImageViewFormatFromCreateInfoPNext` would find it and make `mViewFormats` match it.\n\nWith this change, the compatible views specified by external are not taken into account at all.",
+      "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
