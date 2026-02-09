@@ -260,12 +260,6 @@ bool ProgramD3DMetadata::usesVertexID() const
     return shader && shader->usesVertexID;
 }
 
-bool ProgramD3DMetadata::usesViewID() const
-{
-    const SharedCompiledShaderStateD3D &shader = mAttachedShaders[gl::ShaderType::Fragment];
-    return shader && shader->usesViewID;
-}
-
 bool ProgramD3DMetadata::canSelectViewInVertexShader() const
 {
     return mCanSelectViewInVertexShader;
@@ -691,7 +685,6 @@ angle::Result ProgramD3D::linkJobImpl(d3d::Context *context,
     executableD3D->mFragDepthUsage      = metadata.getFragDepthUsage();
     executableD3D->mUsesSampleMask      = metadata.usesSampleMask();
     executableD3D->mUsesVertexID        = metadata.usesVertexID();
-    executableD3D->mUsesViewID          = metadata.usesViewID();
     executableD3D->mHasMultiviewEnabled = metadata.hasMultiviewEnabled();
 
     // Cache if we use flat shading

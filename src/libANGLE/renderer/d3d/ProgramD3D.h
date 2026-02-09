@@ -44,7 +44,6 @@ class ProgramD3DMetadata final : angle::NonCopyable
     bool usesViewScale() const;
     bool hasMultiviewEnabled() const;
     bool usesVertexID() const;
-    bool usesViewID() const;
     bool canSelectViewInVertexShader() const;
     bool addsPointCoordToVertexShader() const;
     bool usesTransformFeedbackGLPosition() const;

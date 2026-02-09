@@ -444,7 +444,6 @@ void ProgramExecutableD3D::reset()
     mUsesSampleMask      = false;
     mHasMultiviewEnabled = false;
     mUsesVertexID        = false;
-    mUsesViewID          = false;
     mPixelShaderKey.clear();
     mUsesPointSize         = false;
     mUsesFlatInterpolation = false;
@@ -656,7 +655,6 @@ bool ProgramExecutableD3D::load(const gl::Context *context,
     stream->readBool(&mUsesSampleMask);
     stream->readBool(&mHasMultiviewEnabled);
     stream->readBool(&mUsesVertexID);
-    stream->readBool(&mUsesViewID);
     stream->readBool(&mUsesPointSize);
     stream->readBool(&mUsesFlatInterpolation);
 
@@ -910,7 +908,6 @@ void ProgramExecutableD3D::save(const gl::Context *context,
     stream->writeBool(mUsesSampleMask);
     stream->writeBool(mHasMultiviewEnabled);
     stream->writeBool(mUsesVertexID);
-    stream->writeBool(mUsesViewID);
     stream->writeBool(mUsesPointSize);
     stream->writeBool(mUsesFlatInterpolation);
 

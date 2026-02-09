@@ -109,7 +109,6 @@ struct BuiltinInfo
     BuiltinVarying glFragCoord;
     BuiltinVarying glPointCoord;
     BuiltinVarying glPointSize;
-    BuiltinVarying glViewIDOVR;
     BuiltinVarying glViewportIndex;
     BuiltinVarying glLayer;
 };

@@ -86,7 +86,6 @@ struct CompiledShaderStateD3D : angle::NonCopyable
     bool usesSampleMask;
     bool hasMultiviewEnabled;
     bool usesVertexID;
-    bool usesViewID;
     bool usesDiscardRewriting;
     bool usesNestedBreak;
     bool requiresIEEEStrictCompiling;

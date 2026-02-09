@@ -451,12 +451,6 @@ void DynamicHLSL::GenerateVaryingLinkHLSL(RendererD3D *renderer,
         hlslStream << "    float gl_PointSize : " << builtins.glPointSize.str() << ";\n";
     }
 
-    if (builtins.glViewIDOVR.enabled)
-    {
-        hlslStream << "    nointerpolation uint gl_ViewID_OVR : " << builtins.glViewIDOVR.str()
-                   << ";\n";
-    }
-
     std::string varyingSemantic =
         GetVaryingSemantic(renderer->getMajorShaderModel(), programUsesPointSize);
 
@@ -650,10 +644,6 @@ void DynamicHLSL::GenerateShaderLinkHLSL(
         }
     }
 
-    if (vertexBuiltins.glViewIDOVR.enabled)
-    {
-        vertexGenerateOutput << "    output.gl_ViewID_OVR = ViewID_OVR;\n";
-    }
     if (programMetadata.hasMultiviewEnabled() && programMetadata.canSelectViewInVertexShader())
     {
         ASSERT(vertexBuiltins.glLayer.enabled);
@@ -794,12 +784,6 @@ void DynamicHLSL::GenerateShaderLinkHLSL(
     pixelStream << "\n";
 
     std::ostringstream pixelPrologue;
-    if (fragmentShaderD3D && fragmentShaderD3D->usesViewID)
-    {
-        ASSERT(pixelBuiltins.glViewIDOVR.enabled);
-        pixelPrologue << "    ViewID_OVR = input.gl_ViewID_OVR;\n";
-    }
-
     if (pixelBuiltins.glFragCoord.enabled)
     {
         pixelPrologue << "    float rhw = 1.0 / input.gl_FragCoord.w;\n";
@@ -1581,8 +1565,6 @@ BuiltinVaryingsD3D::BuiltinVaryingsD3D(const ProgramD3DMetadata &metadata,
                                   mBuiltinInfo[gl::ShaderType::Fragment].glPointCoord.enabled);
     ASSERT(shaderModel < 4 || mBuiltinInfo[gl::ShaderType::Vertex].glPointSize.enabled ==
                                   mBuiltinInfo[gl::ShaderType::Fragment].glPointSize.enabled);
-    ASSERT(shaderModel < 4 || mBuiltinInfo[gl::ShaderType::Vertex].glViewIDOVR.enabled ==
-                                  mBuiltinInfo[gl::ShaderType::Fragment].glViewIDOVR.enabled);
 }
 
 BuiltinVaryingsD3D::~BuiltinVaryingsD3D() = default;
@@ -1654,10 +1636,6 @@ void BuiltinVaryingsD3D::updateBuiltins(gl::ShaderType shaderType,
 
     if (metadata.hasMultiviewEnabled())
     {
-        // Although it is possible to compute gl_ViewID_OVR from the value of
-        // SV_RenderTargetArrayIndex, it is easier and cleaner to always pass it as a varying.
-        builtins->glViewIDOVR.enable(userSemantic, reservedSemanticIndex++);
-
         if ((shaderType == gl::ShaderType::Vertex && metadata.canSelectViewInVertexShader()) ||
             shaderType == gl::ShaderType::Geometry)
         {

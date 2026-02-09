@@ -97,7 +97,6 @@ class ShaderTranslateTaskD3D final : public ShaderTranslateTask
         state->hasMultiviewEnabled =
             translatedSource.find("GL_MULTIVIEW_ENABLED") != std::string::npos;
         state->usesVertexID = translatedSource.find("GL_USES_VERTEX_ID") != std::string::npos;
-        state->usesViewID   = translatedSource.find("GL_USES_VIEW_ID") != std::string::npos;
         state->usesDiscardRewriting =
             translatedSource.find("ANGLE_USES_DISCARD_REWRITING") != std::string::npos;
         state->usesNestedBreak =
@@ -172,7 +171,6 @@ CompiledShaderStateD3D::CompiledShaderStateD3D()
       usesSampleMask(false),
       hasMultiviewEnabled(false),
       usesVertexID(false),
-      usesViewID(false),
       usesDiscardRewriting(false),
       usesNestedBreak(false),
       requiresIEEEStrictCompiling(false),

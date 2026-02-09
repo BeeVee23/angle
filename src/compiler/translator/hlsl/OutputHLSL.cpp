@@ -312,7 +312,6 @@ OutputHLSL::OutputHLSL(sh::GLenum shaderType,
     mHasMultiviewExtensionEnabled =
         IsExtensionEnabled(mExtensionBehavior, TExtension::OVR_multiview) ||
         IsExtensionEnabled(mExtensionBehavior, TExtension::OVR_multiview2);
-    mUsesViewID                  = false;
     mUsesVertexID                = false;
     mUsesFragDepth               = false;
     mUsesSampleID                = false;
@@ -747,11 +746,6 @@ void OutputHLSL::header(TInfoSinkBase &out,
             }
         }
 
-        if (mUsesViewID)
-        {
-            out << "static uint ViewID_OVR = 0;\n";
-        }
-
         if (mUsesFragDepth)
         {
             out << "static float gl_Depth = 0.0;\n";
@@ -961,11 +955,6 @@ void OutputHLSL::header(TInfoSinkBase &out,
             out << "static int gl_InstanceID;\n";
         }
 
-        if (mUsesViewID)
-        {
-            out << "static uint ViewID_OVR;\n";
-        }
-
         if (mUsesVertexID)
         {
             out << "static int gl_VertexID;\n";
@@ -1095,11 +1084,6 @@ void OutputHLSL::header(TInfoSinkBase &out,
     if (mUsesVertexID)
     {
         out << "#define GL_USES_VERTEX_ID\n";
-    }
-
-    if (mUsesViewID)
-    {
-        out << "#define GL_USES_VIEW_ID\n";
     }
 
     if (mUsesSampleID)
@@ -1238,8 +1222,8 @@ void OutputHLSL::visitSymbol(TIntermSymbol *node)
         }
         else if (qualifier == EvqViewIDOVR)
         {
-            out << name;
-            mUsesViewID = true;
+            // gl_ViewID_OVR is always emulated
+            UNREACHABLE();
         }
         else if (qualifier == EvqClipDistance)
         {

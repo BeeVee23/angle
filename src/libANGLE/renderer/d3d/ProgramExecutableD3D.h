@@ -451,7 +451,6 @@ class ProgramExecutableD3D : public ProgramExecutableImpl
     bool mUsesSampleMask;
     bool mHasMultiviewEnabled;
     bool mUsesVertexID;
-    bool mUsesViewID;
     std::vector<PixelShaderOutputVariable> mPixelShaderKey;
 
     // Common code for all dynamic geometry shaders. Consists mainly of the GS input and output
