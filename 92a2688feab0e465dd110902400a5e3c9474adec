@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c765c7_dc7c5546",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-09T17:57:51Z",
+      "side": 1,
+      "message": "Yes. There were many different suggestions, and I was not sure what will replace my intention. So I wanted the the reference to the comment as the answer.\n\nWhile there is no 100% replacement of what I was trying to achieve (do not allow to call assert-only function with ASSERTs disabled) using `void assert...()` pattern is the closest solution (since there it is not possible to use `assert...()` functions in release code to control the code flow, plus it is self explanatory).",
+      "parentUuid": "9c7418c9_f57f6932",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff55d09_62c17a92",
@@ -325,6 +343,30 @@
       "side": 1,
       "message": "Ah ok, didn\u0027t realize that. Ok the way it is now is fine.",
       "parentUuid": "e0634a08_a1d6c63a",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb1f2f0_36cc099a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-09T17:57:51Z",
+      "side": 1,
+      "message": "Yes. With this pattern, `void assert...()` will bubble-up to the top function, almost like an exception, but without the ability to catch it.",
+      "parentUuid": "95cd7fc1_7cbe1b44",
       "range": {
         "startLine": 3203,
         "startChar": 0,
