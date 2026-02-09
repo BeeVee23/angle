@@ -51,6 +51,24 @@
       "message": "I\u0027m a little lost, it looks like the only way `numParams` isn\u0027t set by `ValidateStateQuery` is if it returns `false`. The function doesn\u0027t read `outNumParams` either. What does this do?",
       "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a7f083_a1ed6e9e",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3166,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-09T17:07:34Z",
+      "side": 1,
+      "message": "The `ValidateStateQuery` relies on `context-\u003egetQueryParameterInfo`, which in turn relies on `GetQueryParameterInfo`, to set the `numParams` value.\n\nThe `GetQueryParameterInfo` function is located quite far from the validation code and is rather huge so it\u0027s not impossible that someone updates it without ensuring that `numParams` value is always set.\n\nIf `numParams` is not initialized here (or is initialized to zero) and `GetQueryParameterInfo` erroneously does not update it, then the `ValidateRobustParamCount` check below would become pointless and the robust state query would become effectively non-robust because it wouldn\u0027t be able to validate the client memory size.\n\nOn the other hand if `numParams` is set to INT_MAX here and `GetQueryParameterInfo` erroneously does not update it, then the `ValidateRobustParamCount` check would almost always fail and the missing `numParams` assignment would be discovered as soon as someone tries to query the affected parameter name with a robust command.",
+      "parentUuid": "7c128780_5317c95e",
+      "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
