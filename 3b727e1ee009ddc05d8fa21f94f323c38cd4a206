@@ -207,6 +207,30 @@
       },
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee45f872_a2977d41",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-09T17:29:31Z",
+      "side": 1,
+      "message": "@syoussefi@chromium.org You don\u0027t really need orphan sampler at all. Since these are refcounted object already, they will gets destroyed when last the refcount goes away.",
+      "parentUuid": "0999f627_4c3ee80e",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
