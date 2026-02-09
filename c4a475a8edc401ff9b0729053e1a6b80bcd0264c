@@ -34,6 +34,23 @@
       "parentUuid": "0f1e2915_c401c300",
       "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c128780_5317c95e",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3166,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T16:39:46Z",
+      "side": 1,
+      "message": "I\u0027m a little lost, it looks like the only way `numParams` isn\u0027t set by `ValidateStateQuery` is if it returns `false`. The function doesn\u0027t read `outNumParams` either. What does this do?",
+      "revId": "c4a475a8edc401ff9b0729053e1a6b80bcd0264c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
