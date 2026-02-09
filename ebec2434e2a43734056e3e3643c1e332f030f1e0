@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d481be64_49e7bbc0",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-09T23:59:37Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "a95c1c1a_db15a5f0",
+      "revId": "ebec2434e2a43734056e3e3643c1e332f030f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f59d301_218cbe8c",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-09T18:09:35Z",
       "side": 1,
       "message": "```suggestion\n    // All possible dirty bits. Note that depends on feature bit, it may not be all bits in the\n```",
+      "revId": "ebec2434e2a43734056e3e3643c1e332f030f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54f1302_7c3c0d35",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-09T23:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f59d301_218cbe8c",
       "revId": "ebec2434e2a43734056e3e3643c1e332f030f1e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
