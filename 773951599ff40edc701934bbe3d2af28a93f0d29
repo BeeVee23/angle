@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c226b884_2f3a9e27",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T18:16:04Z",
+      "side": 1,
+      "message": "This should already be set in the constructor, could be an ASSERT. You could also consider making `mAllDirtyBits` a `const`, initialized in the constructor by a helper that takes `renderer`.",
+      "revId": "773951599ff40edc701934bbe3d2af28a93f0d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
