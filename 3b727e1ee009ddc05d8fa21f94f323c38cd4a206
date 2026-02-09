@@ -159,6 +159,30 @@
       },
       "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1800de_42502323",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2313,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-02-09T11:50:18Z",
+      "side": 1,
+      "message": "\u003e So far I don\u0027t know of any sampler related crashes coming from chromium, so it could be chromium itself is not causing races for the samplers. If there are display texture issues, that\u0027s on me (chromium side) to fix. \n\nAfter the `Vulkan: Fix and optimize Renderer::cleanupOrphanedSamplers()` the chance is almost `0`, since the function does not do unnecessary increment/decrement operations.\n\n\u003e For Android, extensions are allowlisted by the platform, so random ANGLE extensions don\u0027t show up to apps and so you wouldn\u0027t need to bother with them.\n\nGood to know, thanks.\n\n\u003e Regarding clean up thread, what is the issue exactly? \n\nIssue is only when there are `orphanReferencedSamplers`.\n\n\u003e Looking at `SamplerCache::destroy` (ignoring `orphanReferencedSamplers`), the samplers don\u0027t even get to the clean up thread, do they?\n\nNo they do not.\n\nThe only way for a sample to go to a clanup thread is `SameplerCache -\u003e orphanReferencedSamplers -\u003e ClenUpThread`, which is only possible when using display texture extension.\n\nSince issue is not relevant for Android I will abandon this change.",
+      "parentUuid": "4b0e023b_a3d20912",
+      "range": {
+        "startLine": 2311,
+        "startChar": 0,
+        "endLine": 2313,
+        "endChar": 0
+      },
+      "revId": "3b727e1ee009ddc05d8fa21f94f323c38cd4a206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
