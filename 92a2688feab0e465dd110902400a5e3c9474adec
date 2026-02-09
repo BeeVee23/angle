@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7418c9_f57f6932",
+        "filename": "src/common/log_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T17:47:18Z",
+      "side": 1,
+      "message": "You mean \"where?\", just the other thread we\u0027ve been talking in.",
+      "parentUuid": "3e2d83e0_a83b0545",
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff55d09_62c17a92",
@@ -283,6 +301,30 @@
       "side": 1,
       "message": "\u003e Continuing this saga 😄, you can remove the `#ifdef` by going back to `validate...Impl` returning a bool, and have `assertSubresourceUpdateRefCountsConsistent` say `ASSERT(validate...Impl());`.\n\nI can not.\n\nFor example `validateSubresourceUpdateBufferRefConsistentImpl()` would need to return `buffer-\u003eisRefCountAsExpected(refs)` which is also replaced with `assert`:\n```\nvoid ImageHelper::assertSubresourceUpdateBufferRefConsistentImpl(\n    RefCounted\u003cBufferHelper\u003e *buffer) const\n{\n    //...\n    buffer-\u003eassertIsRefCountAsExpected(refs);\n}\n```\n\nHow should `validate...Impl()` should be written?:\nLike this:\n```\nbool ImageHelper::validateSubresourceUpdateBufferRefConsistentImpl(\n    RefCounted\u003cBufferHelper\u003e *buffer) const\n{\n    //...\n    buffer-\u003eassertIsRefCountAsExpected(refs);\n    return true;\n}\n```\n?\n\nI do not like this, since this method will always return `true` in release code and can\u0027t be used for debugging either (to print result to the log).",
       "parentUuid": "44dc4422_4eb1fa50",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 6
+      },
+      "revId": "92a2688feab0e465dd110902400a5e3c9474adec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cd7fc1_7cbe1b44",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T17:47:18Z",
+      "side": 1,
+      "message": "Ah ok, didn\u0027t realize that. Ok the way it is now is fine.",
+      "parentUuid": "e0634a08_a1d6c63a",
       "range": {
         "startLine": 3203,
         "startChar": 0,
