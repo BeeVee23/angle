@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95c1c1a_db15a5f0",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T18:09:35Z",
+      "side": 1,
+      "message": "I\u0027m a little worried about multiple calls and the switch, even though this `if` helps. You can probably get the best of both worlds with something like this:\n\n```\n    start \u003d kBitToOffset[mDirtyBits.first()];\n    end \u003d kBitToOffsetAndSize[mDirtyBits.last()];\n    commandBuffer-\u003epushConstants(data + start, end - start);\n```\n\nThen you can avoid the loop and switch, and always update the smallest range even if multiple bits are set. Then we can pair that with a rearrangement of the struct so that most frequently updated data is together.",
+      "revId": "ebec2434e2a43734056e3e3643c1e332f030f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f59d301_218cbe8c",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-09T18:09:35Z",
+      "side": 1,
+      "message": "```suggestion\n    // All possible dirty bits. Note that depends on feature bit, it may not be all bits in the\n```",
+      "revId": "ebec2434e2a43734056e3e3643c1e332f030f1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
