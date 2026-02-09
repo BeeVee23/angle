@@ -4110,6 +4110,28 @@ cl_int ValidateGetKernelSubGroupInfo(cl_kernel kernel,
         return CL_INVALID_OPERATION;
     }
 
+    // CL_INVALID_VALUE if the size in bytes specified by param_value_size is less than
+    // size of the return type specified in the Kernel Object Sub-group Queries table
+    // and param_value is not NULL.
+    switch (param_name)
+    {
+        case KernelSubGroupInfo::SubGroupCountForNdrange:
+        case KernelSubGroupInfo::MaxSubGroupSizeForNdrange:
+            if (param_value_size < sizeof(size_t))
+            {
+                return CL_INVALID_VALUE;
+            }
+            break;
+        case KernelSubGroupInfo::LocalSizeForSubGroupCount:
+            if (param_value && param_value_size < sizeof(size_t[3]))
+            {
+                return CL_INVALID_VALUE;
+            }
+            break;
+        default:
+            break;
+    }
+
     switch (param_name)
     {
         case KernelSubGroupInfo::SubGroupCountForNdrange:
