@@ -6797,7 +6797,8 @@ angle::Result DescriptorSetDescBuilder::updateImages(
                 SetBitField(infoDesc.imageLayoutOrRange, image->getCurrentLayout(renderer));
                 memcpy(&infoDesc.imageSubresourceRange, &serial.subresource, sizeof(uint32_t));
                 infoDesc.imageViewSerialOrOffset = serial.viewSerial.getValue();
-                infoDesc.samplerOrBufferSerial   = 0;
+                // special handling for storage images to store binding format here.
+                infoDesc.samplerOrBufferSerial = static_cast<uint32_t>(binding.format);
 
                 mHandles[infoIndex].imageView = imageView->getHandle();
             }
