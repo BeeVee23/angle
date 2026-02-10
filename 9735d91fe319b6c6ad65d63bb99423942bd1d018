@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd61a86_4805c435",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5131,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-10T18:47:04Z",
+      "side": 1,
+      "message": "Good catch, let me address both finding in the follow up CL. Will paste link here later.",
+      "parentUuid": "f00a4e9d_da5c3da2",
+      "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ab1a78_477e71b6",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Good catch Yuxin, a state-change test that only toggles clip distances between draws should catch this!",
       "parentUuid": "a9ab1a78_477e71b6",
+      "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90fa253_5b440da9",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5786,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-10T18:47:04Z",
+      "side": 1,
+      "message": "Good catch, let me address both finding in the follow up CL. Will paste link here later.",
+      "parentUuid": "09c5a52a_10377189",
       "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
