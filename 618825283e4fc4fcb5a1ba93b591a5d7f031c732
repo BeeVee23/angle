@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f66f2f4_35a00011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-10T18:19:50Z",
+      "side": 1,
+      "message": "offline sync summary -\n```\nImageViewHelper::getLevelLayerStorageImageView and\nImageViewHelper::getLevelStorageImageView should look up the view based on\nformatID... You can just make mLevelStorageImageViews and\nmLayerLevelStorageImageViews be a hashmap of FormatID to whatever they are\nnow to fix it.\n```",
+      "revId": "618825283e4fc4fcb5a1ba93b591a5d7f031c732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3cc477c_24f5d5d1",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
