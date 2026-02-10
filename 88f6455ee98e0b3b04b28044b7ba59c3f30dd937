@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2d1fa9_9eca8377",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-10T04:28:12Z",
+      "side": 1,
+      "message": "Do alignment issues prevent us from putting this after `acbBufferOffsets`? Because with the feature flag stripping out the bits for xfb emulation and dither, having both of them be last means even the first push constant update doesn\u0027t have to write the dither.\n\nIf alignment is an issue, perhaps leaving acb offsets first was actually better in the end?",
+      "revId": "88f6455ee98e0b3b04b28044b7ba59c3f30dd937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
