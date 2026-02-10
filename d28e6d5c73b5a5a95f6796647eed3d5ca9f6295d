@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9e0123_2325cef9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18744,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-10T21:38:04Z",
+      "side": 1,
+      "message": "`Sample from level 1 and verify rendered color`",
+      "range": {
+        "startLine": 18744,
+        "startChar": 7,
+        "endLine": 18744,
+        "endChar": 40
+      },
+      "revId": "d28e6d5c73b5a5a95f6796647eed3d5ca9f6295d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4bc5076_bd16d6d6",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18752,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-10T21:38:04Z",
+      "side": 1,
+      "message": "`Set Swizzle for G and then sample from level 1 and verify rendered color`",
+      "range": {
+        "startLine": 18752,
+        "startChar": 7,
+        "endLine": 18752,
+        "endChar": 24
+      },
+      "revId": "d28e6d5c73b5a5a95f6796647eed3d5ca9f6295d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
