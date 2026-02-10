@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "719554ab_64827562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-10T18:15:24Z",
+      "side": 1,
+      "message": "summary of offline conversation -\n- call to initImageViews(...) in TextureVk has 2 patterns\n - initImageViews(contextVk, getImageViewLevelCount())\n - initImageViews(contextVk, viewLevelCount) where `viewLevelCount` accounts for immutable format textures\n- getImageViewLevelCount() doesn\u0027t do any special handling for immutable format textures\n- this divergence between the 2 initImageViews(...) calls is likely a bug\n\n- proposed fix is to update `getImageViewLevelCount()` to account for immutable format textures\n\ntest request from shabi -\n```\nEvery call to refreshImageViews is under conditions that are unlikely to be\ntested, so corresponding tests would be appreciated. Like we call\nrefreshImageViews when the texture swizzle changes, so you could have a test\nlike:\n\nCreate immutable texture with mips\nSet base/max level to like level [1,2]\nSample once in draw, sample such that a far mip would have been used -\u003e\nshould sample from level 2 because it gets clamped\nChange swizzle\nSample again in draw -\u003e should still sample from level 2\n\nIf the bug is real, the last draw should end up sampling from levels 3+,\nexposing the bug\n\nThen we could have very similar tests for srgb change, etc (everywhere\nwe call refreshImageViews)\n```",
+      "revId": "618825283e4fc4fcb5a1ba93b591a5d7f031c732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3cc477c_24f5d5d1",
         "filename": "src/tests/gl_tests/TextureTest.cpp",
         "patchSetId": 1
