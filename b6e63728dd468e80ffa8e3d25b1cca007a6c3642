@@ -51,6 +51,24 @@
       "parentUuid": "2234b804_7decf0a3",
       "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c294b2_9d2f6ac8",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-10T14:20:44Z",
+      "side": 1,
+      "message": "Overloaded term... I think you\u0027re talking about AHB, dmabuf etc, right? I was talking about `GL_EXT_external_objects` (and the derivative `GL_ANGLE_external_objects_flags`). See how `MemoryObjectVk::createImage` passes `imageCreateInfoPNext` to `ImageHelper::initExternal`; we need to respect whatever the caller has specified in `imageCreateInfoPNext` to be in sync with the caller.",
+      "parentUuid": "6d0ea09d_44b46a62",
+      "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
