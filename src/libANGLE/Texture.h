@@ -624,7 +624,7 @@ class Texture final : public RefCountObject<TextureID>,
                                 GLenum type,
                                 const uint8_t *data);
 
-    void onBindAsImageTexture();
+    void onBindAsImageTexture(bool imageFormatRespecified);
     void onBindAsEglImageSource();
 
     egl::Surface *getBoundSurface() const;

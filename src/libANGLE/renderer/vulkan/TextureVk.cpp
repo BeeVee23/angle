@@ -3892,6 +3892,12 @@ angle::Result TextureVk::syncState(const gl::Context *context,
         ANGLE_TRY(refreshImageViews(contextVk));
     }
 
+    // Handle case where a texture was rebound as an image but with format respecified
+    if (localBits.test(gl::Texture::DIRTY_BIT_BOUND_AS_IMAGE))
+    {
+        ANGLE_TRY(refreshImageViews(contextVk));
+    }
+
     if (localBits.test(gl::Texture::DIRTY_BIT_SRGB_OVERRIDE) ||
         localBits.test(gl::Texture::DIRTY_BIT_SRGB_DECODE))
     {

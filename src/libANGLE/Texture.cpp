@@ -2780,9 +2780,9 @@ angle::Result Texture::getCompressedTexImage(const Context *context,
     return mTexture->getCompressedTexImage(context, packState, packBuffer, target, level, pixels);
 }
 
-void Texture::onBindAsImageTexture()
+void Texture::onBindAsImageTexture(bool imageFormatRespecified)
 {
-    if (!mState.mHasBeenBoundAsImage)
+    if (!mState.mHasBeenBoundAsImage || imageFormatRespecified)
     {
         mDirtyBits.set(DIRTY_BIT_BOUND_AS_IMAGE);
         mState.mHasBeenBoundAsImage = true;
