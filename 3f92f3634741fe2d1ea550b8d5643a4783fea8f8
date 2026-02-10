@@ -94,6 +94,30 @@
       },
       "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9745822_6fafb724",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-10T15:15:08Z",
+      "side": 1,
+      "message": "\u003e Some difficulty with working with the AST came from transformations that were actually incompatible with others\n\nLet\u0027s talk about this on Wednesday. Some transformations depend on others (like some depending on monomorphisation), much less often than AST, but still true for IR. I want to hear more details about this though in case we can make it less bad.\n\nI opted for adding a warning to `append_to_main` about `discard`. Couldn\u0027t think of something accurate enough that wouldn\u0027t make the function name be a whole paragraph 😞\n\nIt\u0027ll be sneaked in the next CL that touches the IR.",
+      "parentUuid": "bce51488_9e90ea72",
+      "range": {
+        "startLine": 801,
+        "startChar": 33,
+        "endLine": 801,
+        "endChar": 74
+      },
+      "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
