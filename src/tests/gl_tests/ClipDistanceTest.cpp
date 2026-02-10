@@ -599,6 +599,77 @@ void main()
     }
 }
 
+// Test clip distance enable/disable toggle
+TEST_P(ClipDistanceAPPLETest, ToggleClipDistances)
+{
+    ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled("GL_APPLE_clip_distance"));
+
+    constexpr char kVS[] = R"(
+#extension GL_APPLE_clip_distance : require
+uniform vec4 u_plane;
+attribute vec2 a_position;
+void main()
+{
+    gl_Position = vec4(a_position, 0.0, 1.0);
+    gl_ClipDistance[0] = dot(gl_Position, u_plane);
+})";
+
+    ANGLE_GL_PROGRAM(programRed, kVS, essl1_shaders::fs::Red());
+    glUseProgram(programRed);
+    ASSERT_GL_NO_ERROR();
+
+    // Enable clip distances
+    glEnsable(GL_CLIP_DISTANCE0_APPLE);
+    ASSERT_GL_NO_ERROR();
+
+    // Clear to blue
+    glClearColor(0, 0, 1, 1);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Draw full screen quad with color red
+    glUniform4f(glGetUniformLocation(programRed, "u_plane"), 1, 0, 0, 0.5);
+    drawQuad(programRed, "a_position", 0);
+    EXPECT_GL_NO_ERROR();
+
+    {
+        // All pixels on the left of the plane x = -0.5 must be blue
+        GLuint x      = 0;
+        GLuint y      = 0;
+        GLuint width  = getWindowWidth() / 4 - 1;
+        GLuint height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
+
+        // All pixels from the plane x = -0.5 to the plane x = 0 must be red
+        x      = getWindowWidth() / 4 + 2;
+        y      = 0;
+        width  = getWindowWidth() / 2 - x;
+        height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::red);
+    }
+
+    ANGLE_GL_PROGRAM(drawGreen, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+    glEnable(GL_CLIP_DISTANCE0_APPLE);
+    glClear(GL_COLOR_BUFFER_BIT);
+    drawQuad(drawGreen, "a_position", 0);
+    EXPECT_GL_NO_ERROR();
+
+    {
+        // All pixels on the left of the plane x = -0.5 must be blue
+        GLuint x      = 0;
+        GLuint y      = 0;
+        GLuint width  = getWindowWidth() / 4 - 1;
+        GLuint height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::green);
+
+        // All pixels from the plane x = -0.5 to the plane x = 0 must be red
+        x      = getWindowWidth() / 4 + 2;
+        y      = 0;
+        width  = getWindowWidth() / 2 - x;
+        height = getWindowHeight();
+        EXPECT_PIXEL_RECT_EQ(x, y, width, height, GLColor::green);
+    }
+}
+
 // Redeclare gl_ClipDistance in shader with explicit size, also use it in a global function
 // outside main()
 TEST_P(ClipDistanceAPPLETest, ThreeClipDistancesRedeclared)
