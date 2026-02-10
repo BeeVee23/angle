@@ -70,6 +70,30 @@
       },
       "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce51488_9e90ea72",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-10T00:03:39Z",
+      "side": 1,
+      "message": "Mostly it would just be like signing a waiver that your shader postamble might not actually run. Some difficulty with working with the AST came from transformations that were actually incompatible with others, and it wasn\u0027t obvious from the traverser name or the top-level documentation. It made me feel like I needed to read every AST transformation before I used it.\n\nWe could also rename `append_to_main` to `append_to_main_but_code_might_not_run` or something.",
+      "parentUuid": "ea3f548e_bb3754bf",
+      "range": {
+        "startLine": 801,
+        "startChar": 33,
+        "endLine": 801,
+        "endChar": 74
+      },
+      "revId": "3f92f3634741fe2d1ea550b8d5643a4783fea8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
