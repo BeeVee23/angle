@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb14d9d_3681f43c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5131,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-10T19:00:23Z",
+      "side": 1,
+      "message": "Fixed the missing dirty bit in https://chromium-review.googlesource.com/c/angle/angle/+/7551566. \nWill add a test separately",
+      "parentUuid": "1dd61a86_4805c435",
+      "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ab1a78_477e71b6",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Good catch, let me address both finding in the follow up CL. Will paste link here later.",
       "parentUuid": "09c5a52a_10377189",
+      "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "202f1dea_ff084f9f",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5786,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-10T19:00:23Z",
+      "side": 1,
+      "message": "Fixed the missing dirty bit in https://chromium-review.googlesource.com/c/angle/angle/+/7551566. \nWill add a test separately",
+      "parentUuid": "a90fa253_5b440da9",
       "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
