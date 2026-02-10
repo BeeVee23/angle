@@ -34,6 +34,24 @@
       "parentUuid": "cb2d1fa9_9eca8377",
       "revId": "88f6455ee98e0b3b04b28044b7ba59c3f30dd937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4555d0_f37312d1",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-10T18:16:08Z",
+      "side": 1,
+      "message": "Ack, I don\u0027t expect it changes much anyway, and changes to `acbBufferOffsets` would be even less frequent. No big deal.",
+      "parentUuid": "aaa2b551_0d6fec96",
+      "revId": "88f6455ee98e0b3b04b28044b7ba59c3f30dd937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
