@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ba4095_f277469e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5131,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-10T16:41:20Z",
+      "side": 1,
+      "message": "Should we also call `invalidateGraphicsDriverUniforms()` here?",
+      "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ab1a78_477e71b6",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5786,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-10T16:41:20Z",
+      "side": 1,
+      "message": "Why we don\u0027t need to call `invalidateGraphicsDriverUniforms()` here?",
+      "revId": "9735d91fe319b6c6ad65d63bb99423942bd1d018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
