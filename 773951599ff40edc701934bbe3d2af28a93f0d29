@@ -16,6 +16,24 @@
       "message": "This should already be set in the constructor, could be an ASSERT. You could also consider making `mAllDirtyBits` a `const`, initialized in the constructor by a helper that takes `renderer`.",
       "revId": "773951599ff40edc701934bbe3d2af28a93f0d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ad16b8_1ddec26a",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-10T00:32:11Z",
+      "side": 1,
+      "message": "I was try to change mAllDirtyBits to dynamic state so that if app never user XFB, we dont have to psuh XFB related constants all the time for every render pass.\n\nBut, lets defer dynamically set bits mAllDirtyBits in later CL.",
+      "parentUuid": "c226b884_2f3a9e27",
+      "revId": "773951599ff40edc701934bbe3d2af28a93f0d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
