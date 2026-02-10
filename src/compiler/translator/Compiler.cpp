@@ -1040,29 +1040,23 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         return false;
     }
 
-    if (mShaderType == GL_VERTEX_SHADER &&
+    if (compileOptions.emulateGLDrawID &&
         IsExtensionEnabled(mExtensionBehavior, TExtension::ANGLE_multi_draw))
     {
-        if (compileOptions.emulateGLDrawID)
+        if (!EmulateGLDrawID(this, root, &mSymbolTable, &mUniforms))
         {
-            if (!EmulateGLDrawID(this, root, &mSymbolTable, &mUniforms))
-            {
-                return false;
-            }
+            return false;
         }
     }
 
-    if (mShaderType == GL_VERTEX_SHADER &&
+    if (compileOptions.emulateGLBaseVertexBaseInstance &&
         IsExtensionEnabled(mExtensionBehavior,
                            TExtension::ANGLE_base_vertex_base_instance_shader_builtin))
     {
-        if (compileOptions.emulateGLBaseVertexBaseInstance)
+        if (!EmulateGLBaseVertexBaseInstance(this, root, &mSymbolTable, &mUniforms,
+                                             compileOptions.addBaseVertexToVertexID))
         {
-            if (!EmulateGLBaseVertexBaseInstance(this, root, &mSymbolTable, &mUniforms,
-                                                 compileOptions.addBaseVertexToVertexID))
-            {
-                return false;
-            }
+            return false;
         }
     }
 
@@ -1303,7 +1297,7 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
 
     if (!useIR)
     {
-        if (getShaderType() == GL_VERTEX_SHADER && compileOptions.clampPointSize)
+        if (compileOptions.clampPointSize)
         {
             if (!ClampPointSize(this, root, mResources.MinPointSize, mResources.MaxPointSize,
                                 &getSymbolTable()))
@@ -1362,6 +1356,11 @@ ShCompileOptions TCompiler::adjustOptions(const ShCompileOptions &compileOptions
     if (mShaderType != GL_VERTEX_SHADER)
     {
         compileOptions.initGLPosition = false;
+        compileOptions.emulateGLDrawID                 = false;
+        compileOptions.emulateGLBaseVertexBaseInstance = false;
+        // Note: technically clamping gl_PointSize should be done in the last pre-rasterization
+        // stage, but is currently only done in the vertex shader.
+        compileOptions.clampPointSize = false;
     }
 
     // gl_Position should always be written in GLSL compatibility output mode.
@@ -1411,36 +1410,31 @@ bool TCompiler::compile(angle::Span<const char *const> shaderStrings,
             }
         }
 
-        if (mShaderType == GL_VERTEX_SHADER)
-        {
-            bool lookForDrawID =
-                IsExtensionEnabled(mExtensionBehavior, TExtension::ANGLE_multi_draw) &&
-                compileOptions.emulateGLDrawID;
-            bool lookForBaseVertexBaseInstance =
-                IsExtensionEnabled(mExtensionBehavior,
-                                   TExtension::ANGLE_base_vertex_base_instance_shader_builtin) &&
-                compileOptions.emulateGLBaseVertexBaseInstance;
+        bool lookForDrawID = IsExtensionEnabled(mExtensionBehavior, TExtension::ANGLE_multi_draw) &&
+                             compileOptions.emulateGLDrawID;
+        bool lookForBaseVertexBaseInstance =
+            IsExtensionEnabled(mExtensionBehavior,
+                               TExtension::ANGLE_base_vertex_base_instance_shader_builtin) &&
+            compileOptions.emulateGLBaseVertexBaseInstance;
 
-            if (lookForDrawID || lookForBaseVertexBaseInstance)
+        if (lookForDrawID || lookForBaseVertexBaseInstance)
+        {
+            for (auto &uniform : mUniforms)
             {
-                for (auto &uniform : mUniforms)
+                if (lookForDrawID && uniform.name == "angle_DrawID" &&
+                    uniform.mappedName == "angle_DrawID")
                 {
-                    if (lookForDrawID && uniform.name == "angle_DrawID" &&
-                        uniform.mappedName == "angle_DrawID")
-                    {
-                        uniform.name = "gl_DrawID";
-                    }
-                    else if (lookForBaseVertexBaseInstance && uniform.name == "angle_BaseVertex" &&
-                             uniform.mappedName == "angle_BaseVertex")
-                    {
-                        uniform.name = "gl_BaseVertex";
-                    }
-                    else if (lookForBaseVertexBaseInstance &&
-                             uniform.name == "angle_BaseInstance" &&
-                             uniform.mappedName == "angle_BaseInstance")
-                    {
-                        uniform.name = "gl_BaseInstance";
-                    }
+                    uniform.name = "gl_DrawID";
+                }
+                else if (lookForBaseVertexBaseInstance && uniform.name == "angle_BaseVertex" &&
+                         uniform.mappedName == "angle_BaseVertex")
+                {
+                    uniform.name = "gl_BaseVertex";
+                }
+                else if (lookForBaseVertexBaseInstance && uniform.name == "angle_BaseInstance" &&
+                         uniform.mappedName == "angle_BaseInstance")
+                {
+                    uniform.name = "gl_BaseInstance";
                 }
             }
         }
