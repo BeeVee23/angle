@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caebec4c_be659cd3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 6129,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-10T18:52:37Z",
+      "side": 1,
+      "message": "One downside of these change is that previously the assertion will show releaseStagedUpdates function. After this change, you will see it hit inside assertSubresourceUpdateRefCountsConsistent, which has less information compared to showing releaseStagedUpdates. minor issue, but want to point out.",
+      "range": {
+        "startLine": 6129,
+        "startChar": 0,
+        "endLine": 6129,
+        "endChar": 49
+      },
+      "revId": "dc72599b11a446c5371a4d464974f5469776e0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
