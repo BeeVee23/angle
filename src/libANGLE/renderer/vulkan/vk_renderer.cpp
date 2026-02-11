@@ -2084,6 +2084,8 @@ Renderer::Renderer()
       mCleanUpThread(this, &mCommandQueue),
       mSupportedBufferWritePipelineStageMask(0),
       mSupportedVulkanShaderStageMask(0),
+      mSupportedVulkanComputeShaderStageMask(0),
+      mSupportedVulkanGraphicsShaderStageMask(0),
       mMemoryAllocationTracker(MemoryAllocationTracker(this)),
       mMaxBufferMemorySizeLimit(0),
       mNativeVectorWidthDouble(0),
@@ -4723,8 +4725,9 @@ angle::Result Renderer::createDeviceAndQueue(vk::ErrorContext *context, uint32_t
     // transitions that cover many stages (such as AllGraphicsReadOnly) to mask out unsupported
     // stages, which avoids enumerating every possible combination of stages in the layouts.
     VkPipelineStageFlags unsupportedStages = 0;
-    mSupportedVulkanShaderStageMask =
-        VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT | VK_SHADER_STAGE_COMPUTE_BIT;
+    mSupportedVulkanComputeShaderStageMask = VK_SHADER_STAGE_COMPUTE_BIT;
+    mSupportedVulkanGraphicsShaderStageMask =
+        VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
     mSupportedBufferWritePipelineStageMask =
         VK_PIPELINE_STAGE_TRANSFER_BIT | VK_PIPELINE_STAGE_VERTEX_SHADER_BIT |
         VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
@@ -4736,7 +4739,7 @@ angle::Result Renderer::createDeviceAndQueue(vk::ErrorContext *context, uint32_t
     }
     else
     {
-        mSupportedVulkanShaderStageMask |=
+        mSupportedVulkanGraphicsShaderStageMask |=
             VK_SHADER_STAGE_TESSELLATION_CONTROL_BIT | VK_SHADER_STAGE_TESSELLATION_EVALUATION_BIT;
         mSupportedBufferWritePipelineStageMask |=
             VK_PIPELINE_STAGE_TESSELLATION_CONTROL_SHADER_BIT |
@@ -4748,7 +4751,7 @@ angle::Result Renderer::createDeviceAndQueue(vk::ErrorContext *context, uint32_t
     }
     else
     {
-        mSupportedVulkanShaderStageMask |= VK_SHADER_STAGE_GEOMETRY_BIT;
+        mSupportedVulkanGraphicsShaderStageMask |= VK_SHADER_STAGE_GEOMETRY_BIT;
         mSupportedBufferWritePipelineStageMask |= VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT;
     }
 
@@ -4756,6 +4759,9 @@ angle::Result Renderer::createDeviceAndQueue(vk::ErrorContext *context, uint32_t
     {
         mSupportedBufferWritePipelineStageMask |= VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT;
     }
+
+    mSupportedVulkanShaderStageMask =
+        mSupportedVulkanComputeShaderStageMask | mSupportedVulkanGraphicsShaderStageMask;
 
     // Initialize the barrierData tables by removing unsupported pipeline stage bits
     InitializeEventStageToVkPipelineStageFlagsMap(&mEventStageToPipelineStageFlagsMap,
