@@ -16,6 +16,24 @@
       "message": "Might be worth updating this only if used too, otherwise every FBO bind is updating some driver uniforms anyway.\n\nAnother idea is for these `update*` calls to return bool, and we dirty the uniforms only if the values actually change. Lots of programs may use dfdx and need flip, but for most RPs the value is the same.",
       "revId": "137fe21d0177edd6fe943e7d6d93b469c2e3dfc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c3252e_c1abff2e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-11T17:27:21Z",
+      "side": 1,
+      "message": "Right. That is in my plan. This needs to be done after the next CL where I try to not update driver uniform for new renderPass. Without that CL, you will have to update flipXY anyway.",
+      "parentUuid": "f8fd30b8_37d799e5",
+      "revId": "137fe21d0177edd6fe943e7d6d93b469c2e3dfc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
