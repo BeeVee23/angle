@@ -24,6 +24,8 @@
 
 namespace rx
 {
+class GraphicsDriverUniforms;
+
 namespace vk
 {
 class ExternalFence;
@@ -256,6 +258,10 @@ class CommandsState : angle::NonCopyable
             imagesToTransitionToForeign.data());
         imagesToTransitionToForeign.clear();
     }
+
+    angle::Result flushGraphicsDriverUniforms(Context *context,
+                                              const vk::PipelineLayout &pipelineLayout,
+                                              rx::GraphicsDriverUniforms *driverUniforms);
 
     angle::Result getCommandsAndWaitSemaphores(
         ErrorContext *context,
