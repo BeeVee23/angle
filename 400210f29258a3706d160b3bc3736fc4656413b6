@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049849bf_7c2bb089",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-11T06:03:52Z",
+      "side": 1,
+      "message": "Just curious, the test does not seem to have a bug, why don\u0027t we skip the test on pixel4, but change the test code instead?",
+      "revId": "400210f29258a3706d160b3bc3736fc4656413b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
