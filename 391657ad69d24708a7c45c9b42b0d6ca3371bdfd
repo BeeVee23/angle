@@ -22,6 +22,30 @@
       },
       "revId": "391657ad69d24708a7c45c9b42b0d6ca3371bdfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b964ff97_8b80b60a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T14:49:41Z",
+      "side": 1,
+      "message": "Hah, compared to every other change to SurfaceVk, this was on the easy side. Removed the qualifier.",
+      "parentUuid": "16441f41_15674450",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "391657ad69d24708a7c45c9b42b0d6ca3371bdfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
