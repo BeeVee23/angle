@@ -217,15 +217,14 @@ class GraphicsDriverUniforms
 
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
+    bool isDirty() const { return mDirtyBits.any(); }
+
     // Update push constant driver uniforms.
     void pushConstants(vk::Renderer *renderer,
                        const vk::PipelineLayout &pipelineLayout,
                        vk::RenderPassCommandBuffer *commandBuffer)
     {
-        if (mDirtyBits.none())
-        {
-            return;
-        }
+        ASSERT(mDirtyBits.any());
 
         static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
             offsetof(struct UniformData, depthRange),
