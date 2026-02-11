@@ -34,6 +34,24 @@
       "parentUuid": "de3b2f2f_7ebb9151",
       "revId": "88fb9b0836d59d6b2126482ff8ac8ff1734df6e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8c75a1_0e54716f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1233114
+      },
+      "writtenOn": "2026-02-11T16:30:42Z",
+      "side": 1,
+      "message": "(I read through the linked bug again for $reasons 😊)",
+      "parentUuid": "5b45ea6b_5548d5ea",
+      "revId": "88fb9b0836d59d6b2126482ff8ac8ff1734df6e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
