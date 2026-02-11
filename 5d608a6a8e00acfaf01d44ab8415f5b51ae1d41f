@@ -67,6 +67,24 @@
       "message": "Did the test fail without the fix? I presume because `baseLevelVk + levelCount` in `TextureVk::initImageViews` was larger than the image\u0027s level count, right?\n\nA clamp in `TextureVk::initImageViews` would have also made the test pass despite being incorrect.\n\nThis test is good, but I suggest adding another test to complement it:\n\n* Create a texture with 10 levels, level 0 is blue, level 1 is red, set BASE level to 0 and MAX level to 1.\n* Set MIN filter to `GL_LINEAR_MIPMAP_NEAREST` to enable mipmapping.\n* Draw with `fs::Texture2D` only a 1x1 square in the output. This should make it use the smallest mip possible (level 1, which is blue)\n* Change swizzle\n* Draw again. Previously, we\u0027d create a view of all the mips, and the draw would use mip 9 (black) and be incorrect",
       "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80472fd5_2e13d0c5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18733,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-11T16:09:24Z",
+      "side": 1,
+      "message": "\u003e Did the test fail without the fix? I presume because baseLevelVk + levelCount in TextureVk::initImageViews was larger than the image\u0027s level count, right?\n\nyes and yes",
+      "parentUuid": "e2457179_efcd4ccd",
+      "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
