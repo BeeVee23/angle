@@ -917,6 +917,14 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void restoreAllGraphicsState();
     bool hasActiveRenderPassQuery() const { return mActiveRenderPassQueryBitmask.any(); }
 
+    void invalidateGraphicsDriverUniforms() { mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS); }
+    void invalidateDriverUniforms()
+    {
+        mGraphicsDriverUniforms.setAllDirtyBits();
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+        mComputeDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+    }
+
   private:
     // Dirty bits.
     enum DirtyBitType : size_t
@@ -1186,8 +1194,6 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result invalidateCurrentTextures(const gl::Context *context, gl::Command command);
     angle::Result invalidateCurrentShaderResources(gl::Command command);
     angle::Result invalidateCurrentShaderUniformBuffers();
-    void invalidateGraphicsDriverUniforms();
-    void invalidateDriverUniforms();
 
     angle::Result handleNoopDrawEvent() override;
     angle::Result handleNoopMultiDrawEvent() override;
@@ -1443,6 +1449,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     vk::RenderPassCommandBuffer *mRenderPassCommandBuffer;
 
+    const vk::PipelineLayout *mCurrentPipelineLayout;
+
     vk::PipelineHelper *mCurrentGraphicsPipeline;
     vk::PipelineHelper *mCurrentGraphicsPipelineShaders;
     vk::PipelineHelper *mCurrentComputePipeline;
@@ -1501,6 +1509,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     DirtyBits mComputeDirtyBits;
     DirtyBits mNonIndexedDirtyBitsMask;
     DirtyBits mIndexedDirtyBitsMask;
+    DirtyBits mNewRenderPassDirtyBits;
     DirtyBits mNewGraphicsCommandBufferDirtyBits;
     DirtyBits mNewComputeCommandBufferDirtyBits;
     DirtyBits mDynamicStateDirtyBits;
