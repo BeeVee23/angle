@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ddaf12_a4f2e932",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T15:34:47Z",
+      "side": 1,
+      "message": "You\u0027d need the same fix here. Could be a follow up, with a similar test but for image buffers.",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272862ce_db43bce4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6801,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T15:34:47Z",
+      "side": 1,
+      "message": "Maybe just rename to `samplerOrBufferSerialOrStorageFormat` so it\u0027s not surprising elsewhere.",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4275190_3f56e5dc",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3419,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T15:34:47Z",
+      "side": 1,
+      "message": "In `BufferViewHelper`, we use `VkFormat` as the key. Slightly more efficient in case multiple `FormatID`s map to the same `VkFormat`.",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
