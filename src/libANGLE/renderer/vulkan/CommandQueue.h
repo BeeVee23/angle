@@ -257,6 +257,20 @@ class CommandsState : angle::NonCopyable
         imagesToTransitionToForeign.clear();
     }
 
+    angle::Result flushPushConstants(Context *context,
+                                     const vk::PipelineLayout &pipelineLayout,
+                                     VkShaderStageFlags shaderStageMask,
+                                     uint32_t offset,
+                                     uint32_t size,
+                                     const void *data)
+    {
+        std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+        ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context));
+        ASSERT(mPrimaryCommands.valid());
+        mPrimaryCommands.pushConstants(pipelineLayout, shaderStageMask, offset, size, data);
+        return angle::Result::Continue;
+    }
+
     angle::Result getCommandsAndWaitSemaphores(
         ErrorContext *context,
         CommandPoolAccess *commandPoolAccess,

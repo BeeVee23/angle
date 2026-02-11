@@ -909,7 +909,7 @@ void StateManager11::syncState(const gl::Context *context,
                 if (mShaderConstants.onMultisamplingChange(
                         state.getDrawFramebuffer()->getSamples(context) != 0))
                 {
-                    invalidateDriverUniforms();
+                    invalidateAllDriverUniforms();
                 }
                 break;
             case gl::state::DIRTY_BIT_VERTEX_ARRAY_BINDING:
