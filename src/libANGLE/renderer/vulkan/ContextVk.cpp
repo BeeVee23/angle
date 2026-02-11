@@ -749,6 +749,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mGraphicsDirtyBitHandlers{},
       mComputeDirtyBitHandlers{},
       mRenderPassCommandBuffer(nullptr),
+      mCurrentPipelineLayout(nullptr),
       mCurrentGraphicsPipeline(nullptr),
       mCurrentGraphicsPipelineShaders(nullptr),
       mCurrentComputePipeline(nullptr),
@@ -770,6 +771,7 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mFlipViewportForDrawFramebuffer(false),
       mFlipViewportForReadFramebuffer(false),
       mIsAnyHostVisibleBufferWritten(false),
+      mSubmitCommandsCount(0),
       mCurrentQueueSerialIndex(kInvalidQueueSerialIndex),
       mInitialContextPriority(renderer->getDriverPriority(GetContextPriority(state))),
       mCommandState(renderer,
@@ -812,16 +814,16 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
     // Note that currently these dirty bits are set every time a new render pass command buffer is
     // begun.  However, using ANGLE's SecondaryCommandBuffer, the Vulkan command buffer (which is
     // the primary command buffer) is not ended, so technically we don't need to rebind these.
-    mNewGraphicsCommandBufferDirtyBits = DirtyBits{
+    mNewRenderPassDirtyBits = DirtyBits{
         DIRTY_BIT_RENDER_PASS,      DIRTY_BIT_COLOR_ACCESS,    DIRTY_BIT_DEPTH_STENCIL_ACCESS,
         DIRTY_BIT_PIPELINE_BINDING, DIRTY_BIT_TEXTURES,        DIRTY_BIT_VERTEX_BUFFERS,
         DIRTY_BIT_INDEX_BUFFER,     DIRTY_BIT_UNIFORM_BUFFERS, DIRTY_BIT_SHADER_RESOURCES,
-        DIRTY_BIT_DESCRIPTOR_SETS,  DIRTY_BIT_DRIVER_UNIFORMS,
+        DIRTY_BIT_DESCRIPTOR_SETS,
     };
     if (getFeatures().supportsTransformFeedbackExtension.enabled ||
         getFeatures().emulateTransformFeedback.enabled)
     {
-        mNewGraphicsCommandBufferDirtyBits.set(DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS);
+        mNewRenderPassDirtyBits.set(DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS);
     }
 
     mNewComputeCommandBufferDirtyBits =
@@ -892,7 +894,17 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
         mDynamicStateDirtyBits.set(DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE);
     }
 
-    mNewGraphicsCommandBufferDirtyBits |= mDynamicStateDirtyBits;
+    mNewRenderPassDirtyBits |= mDynamicStateDirtyBits;
+    // If we are using vulkan renderPass command buffer, we have to update driver uniforms for
+    // every render pass.
+    if (!vk::RenderPassCommandBuffer::ExecutesInline())
+    {
+        mNewRenderPassDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+    }
+
+    mNewGraphicsCommandBufferDirtyBits = mNewRenderPassDirtyBits;
+    // We need to update driver uniform for every new vulkan command buffer.
+    mNewGraphicsCommandBufferDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
 
     mGraphicsDirtyBitHandlers[DIRTY_BIT_MEMORY_BARRIER] =
         &ContextVk::handleDirtyGraphicsMemoryBarrier;
@@ -1550,7 +1562,7 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
 
         transformFeedbackVk->getBufferOffsets(this, firstVertexOrInvalid, bufferOffsets.data(),
                                               bufferOffsets.size());
-        invalidateGraphicsDriverUniforms();
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
 
     DirtyBits dirtyBits = mGraphicsDirtyBits & dirtyBitMask;
@@ -2363,6 +2375,12 @@ angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirt
         ANGLE_TRY(flushDirtyGraphicsRenderPass(dirtyBitsIterator,
                                                dirtyBitMask & ~DirtyBits{DIRTY_BIT_RENDER_PASS},
                                                RenderPassClosureReason::AlreadySpecifiedElsewhere));
+    }
+    else if (mState.getDrawFramebuffer()->getState().isMultiview())
+    {
+        // Spec: When multiview is enabled, ... push constants must be set before they are used.
+        mGraphicsDriverUniforms.setAllDirtyBits();
+        dirtyBitsIterator->setLaterBit(DIRTY_BIT_DRIVER_UNIFORMS);
     }
 
     bool renderPassDescChanged = false;
@@ -3692,6 +3710,7 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     ANGLE_TRY(mRenderer->submitCommands(this, signalSemaphore, externalFence,
                                         mLastFlushedQueueSerial, std::move(mCommandState)));
 
+    mSubmitCommandsCount++;
     mLastSubmittedQueueSerial = mLastFlushedQueueSerial;
     mSubmittedResourceUse.setQueueSerial(mLastSubmittedQueueSerial);
 
@@ -3703,6 +3722,22 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     mShareGroupVk->cleanupExcessiveRefCountedEventGarbage();
 
     mComputeDirtyBits |= mNewComputeCommandBufferDirtyBits;
+    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
+    // Always update all pushConstants for new command buffer
+    mGraphicsDriverUniforms.setAllDirtyBits();
+
+    // If we are using ANGLE's secondary command buffer for renderPass, and still have un-flushed
+    // renderPass commands, the DIRTY_BIT_DRIVER_UNIFORMS we inserted above won't take effect for
+    // them. We must explicitly add pushConstants in the new primary command buffer before this
+    // renderPass gets flushed.
+    if (vk::RenderPassCommandBuffer::ExecutesInline() && !mRenderPassCommands->empty())
+    {
+        uint32_t offset, size;
+        const void *data = mGraphicsDriverUniforms.retrieveDirtyPushConstants(&offset, &size);
+        ANGLE_TRY(mCommandState.flushPushConstants(this, *mCurrentPipelineLayout,
+                                                   mRenderer->getSupportedVulkanShaderStageMask(),
+                                                   offset, size, data));
+    }
 
     mTotalBufferToImageCopySize       = 0;
     mEstimatedPendingImageGarbageSize = 0;
@@ -4827,7 +4862,7 @@ void ContextVk::updateDepthRange(float nearPlane, float farPlane)
     mViewport.maxDepth = farPlane;
 
     mGraphicsDriverUniforms.updateDepthRange(nearPlane, farPlane);
-    invalidateGraphicsDriverUniforms();
+    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     mGraphicsDirtyBits.set(DIRTY_BIT_DYNAMIC_VIEWPORT);
 }
 
@@ -5031,7 +5066,7 @@ void ContextVk::updateAdvancedBlendEquations(const gl::ProgramExecutable *execut
             }
         }
         mGraphicsDriverUniforms.updateAdvancedBlendEquation(advancedBlendEquation);
-        invalidateGraphicsDriverUniforms();
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
 }
 
@@ -5130,7 +5165,7 @@ void ContextVk::updateDither()
         mGraphicsPipelineDesc->updateEmulatedDitherControl(&mGraphicsPipelineTransition,
                                                            ditherControl);
         mGraphicsDriverUniforms.updateEmulatedDitherControl(ditherControl);
-        invalidateGraphicsDriverUniforms();
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
         invalidateCurrentGraphicsPipeline();
     }
 }
@@ -5597,12 +5632,12 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                     mGraphicsDriverUniforms.updateRenderArea(
                         drawFramebufferVk->getState().getDimensions().width,
                         drawFramebufferVk->getState().getDimensions().height);
-                    invalidateGraphicsDriverUniforms();
+                    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                 }
                 mGraphicsDriverUniforms.updateflipXY(
                     mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
                     drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1);
-                invalidateGraphicsDriverUniforms();
+                mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                 break;
             }
             case gl::state::DIRTY_BIT_RENDERBUFFER_BINDING:
@@ -5662,10 +5697,10 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                         mGraphicsDriverUniforms.updateRenderArea(
                             drawFramebufferVk->getState().getDimensions().width,
                             drawFramebufferVk->getState().getDimensions().height);
-                        invalidateGraphicsDriverUniforms();
+                        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                     }
                 }
-
+                mCurrentPipelineLayout = &vk::GetImpl(programExecutable)->getPipelineLayout();
                 break;
             }
             case gl::state::DIRTY_BIT_SAMPLER_BINDINGS:
@@ -5800,13 +5835,13 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                             {
                                 const uint32_t transformDepth = !mState.isClipDepthModeZeroToOne();
                                 mGraphicsDriverUniforms.updateTransformDepth(transformDepth);
-                                invalidateGraphicsDriverUniforms();
+                                mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                             }
                             break;
                         case gl::state::EXTENDED_DIRTY_BIT_CLIP_DISTANCES:
                             mGraphicsDriverUniforms.updateEnabledClipDistances(
                                 mState.getEnabledClipDistances().bits());
-                            invalidateGraphicsDriverUniforms();
+                            mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
                             break;
                         case gl::state::EXTENDED_DIRTY_BIT_DEPTH_CLAMP_ENABLED:
                             // TODO(https://anglebug.com/42266182): Use EDS3
@@ -6270,17 +6305,6 @@ angle::Result ContextVk::invalidateCurrentShaderUniformBuffers()
     return endRenderPassIfUniformBufferReadAfterTransformFeedbackWrite();
 }
 
-void ContextVk::invalidateGraphicsDriverUniforms()
-{
-    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
-}
-
-void ContextVk::invalidateDriverUniforms()
-{
-    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
-    mComputeDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
-}
-
 angle::Result ContextVk::onFramebufferChange(FramebufferVk *framebufferVk, gl::Command command)
 {
     // This is called from FramebufferVk::syncState.  Skip these updates if the framebuffer being
@@ -6374,7 +6398,7 @@ void ContextVk::onTransformFeedbackStateChanged()
     }
     else if (getFeatures().emulateTransformFeedback.enabled)
     {
-        invalidateGraphicsDriverUniforms();
+        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
         invalidateCurrentTransformFeedbackBuffers();
 
         // Invalidate the graphics pipeline too.  On transform feedback state change, the current
@@ -6783,10 +6807,14 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniforms(DirtyBits::Iterator *
                 ((mGraphicsDriverUniforms.getRenderArea() >> 16) & 0xffff)));
 
     // Update push constant driver uniforms.
-    mGraphicsDriverUniforms.pushConstants(mRenderer, pipelineLayout,
-                                          &mRenderPassCommands->getCommandBuffer());
-
-    mPerfCounters.graphicsDriverUniformsUpdated++;
+    if (mGraphicsDriverUniforms.isDirty())
+    {
+        uint32_t offset, size;
+        const void *data = mGraphicsDriverUniforms.retrieveDirtyPushConstants(&offset, &size);
+        mRenderPassCommands->getCommandBuffer().pushConstants(
+            pipelineLayout, mRenderer->getSupportedVulkanShaderStageMask(), offset, size, data);
+        mPerfCounters.graphicsDriverUniformsUpdated++;
+    }
 
     return angle::Result::Continue;
 }
@@ -6809,6 +6837,10 @@ angle::Result ContextVk::handleDirtyComputeDriverUniforms(DirtyBits::Iterator *d
         executableVk->getPipelineLayout(), getRenderer()->getSupportedVulkanShaderStageMask(), 0,
         sizeof(ComputeDriverUniforms), &driverUniforms);
     mPerfCounters.graphicsDriverUniformsUpdated++;
+
+    // Since compute and graphics driver uniforms overlap with each other, we must send down all
+    // graphics driver uniforms before next draw call.
+    invalidateGraphicsDriverUniforms();
 
     return angle::Result::Continue;
 }
@@ -7666,6 +7698,12 @@ angle::Result ContextVk::beginNewRenderPass(
     // By default all render pass should allow to be reactivated.
     mAllowRenderPassToReactivate = true;
 
+    // Spec: When multiview is enabled, ... push constants must be set before they are used.
+    if (mState.getDrawFramebuffer()->getState().isMultiview())
+    {
+        invalidateGraphicsDriverUniforms();
+    }
+
     if (mCurrentGraphicsPipeline)
     {
         ASSERT(mCurrentGraphicsPipeline->valid());
@@ -7757,9 +7795,13 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     }
 
     // Set dirty bits if render pass was open (and thus will be closed).
-    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
-    // Always update all pushConstants for new render pass
-    mGraphicsDriverUniforms.setAllDirtyBits();
+    mGraphicsDirtyBits |= mNewRenderPassDirtyBits;
+
+    if (!vk::RenderPassCommandBuffer::ExecutesInline())
+    {
+        // If we are using vulkan renderPass command buffer, we have to update all driver uniforms
+        mGraphicsDriverUniforms.setAllDirtyBits();
+    }
 
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
@@ -7874,19 +7916,29 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
                                                       RenderPassClosureReason reason)
 {
     ASSERT(mRenderPassCommands->started());
+    uint64_t prevSubmitCommandCount = mSubmitCommandsCount;
 
     ANGLE_TRY(flushCommandsAndEndRenderPass(reason));
 
     // Set dirty bits that need processing on new render pass on the dirty bits iterator that's
     // being processed right now.
-    dirtyBitsIterator->setLaterBits(mNewGraphicsCommandBufferDirtyBits & dirtyBitMask);
+    dirtyBitsIterator->setLaterBits(mNewRenderPassDirtyBits & dirtyBitMask);
 
     // Additionally, make sure any dirty bits not included in the mask are left for future
     // processing.  Note that |dirtyBitMask| is removed from |mNewGraphicsCommandBufferDirtyBits|
     // after dirty bits are iterated, so there's no need to mask them out.
-    mGraphicsDirtyBits |= mNewGraphicsCommandBufferDirtyBits;
-    // Always update all pushConstants for new render pass
-    mGraphicsDriverUniforms.setAllDirtyBits();
+    mGraphicsDirtyBits |= mNewRenderPassDirtyBits;
+
+    if (!vk::RenderPassCommandBuffer::ExecutesInline() ||
+        // If flushCommandsAndEndRenderPass end up did command buffer submission, we have to process
+        // DIRTY_BIT_DRIVER_UNIFORMS on the dirty bits iterator that's being processed right now.
+        prevSubmitCommandCount != mSubmitCommandsCount ||
+        // Spec: When multiview is enabled, ... push constants must be set before they are used.
+        mState.getDrawFramebuffer()->getState().isMultiview())
+    {
+        mGraphicsDriverUniforms.setAllDirtyBits();
+        dirtyBitsIterator->setLaterBit(DIRTY_BIT_DRIVER_UNIFORMS);
+    }
 
     ASSERT(mGraphicsPipelineDesc->getSubpass() == 0);
 
@@ -8999,10 +9051,9 @@ void ContextVk::restoreAllGraphicsState()
 {
     // Recover states that may have been changed by UtilsVk::depthStencilBlitResolve. We dirty all
     // states except DIRTY_BIT_RENDER_PASS so that render pass could still reused.
-    DirtyBits allDrawStateDirtyBits =
-        mNewGraphicsCommandBufferDirtyBits & ~DirtyBits{DIRTY_BIT_RENDER_PASS};
+    DirtyBits allDrawStateDirtyBits = mNewRenderPassDirtyBits & ~DirtyBits{DIRTY_BIT_RENDER_PASS};
     mGraphicsDirtyBits |= allDrawStateDirtyBits;
     // update all pushConstants
-    mGraphicsDriverUniforms.setAllDirtyBits();
+    invalidateDriverUniforms();
 }
 }  // namespace rx
