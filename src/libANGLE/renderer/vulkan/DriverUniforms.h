@@ -107,6 +107,7 @@ class GraphicsDriverUniforms
         }
 
         mDirtyBits = mAllDirtyBits;
+        mStashedPipelineLayout = nullptr;
     }
 
     void updateDepthRange(float nearPlane, float farPlane)
@@ -218,24 +219,15 @@ class GraphicsDriverUniforms
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
     // Update push constant driver uniforms.
+    template <typename CommandBufferT>
     void pushConstants(vk::Renderer *renderer,
                        const vk::PipelineLayout &pipelineLayout,
-                       vk::RenderPassCommandBuffer *commandBuffer)
+                       CommandBufferT *commandBuffer)
     {
         if (mDirtyBits.none())
         {
             return;
         }
-
-        static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
-            offsetof(struct UniformData, depthRange),
-            offsetof(struct UniformData, renderArea),
-            offsetof(struct UniformData, flipXY),
-            offsetof(struct UniformData, misc),
-            offsetof(struct UniformData, dither),
-            offsetof(struct UniformData, acbBufferOffsets),
-            offsetof(struct UniformData, xfbBufferOffsets),
-            sizeof(struct UniformData)};
 
         // Push constant data from first dirty bit to the last dirty bit
         DirtyBitType firstDirtyBit = mDirtyBits.first();
@@ -256,6 +248,29 @@ class GraphicsDriverUniforms
         return renderer->getFeatures().emulateTransformFeedback.enabled
                    ? sizeof(struct UniformData)
                    : offsetof(struct UniformData, xfbBufferOffsets);
+    }
+
+    void stashCurrentPushConstants(const vk::PipelineLayout *pipelineLayout)
+    {
+        mStashedPipelineLayout = pipelineLayout;
+        memcpy(&mStashedUniformData, &mUniformData, sizeof(mUniformData));
+    }
+    void pushStashedConstants(vk::Renderer *renderer, vk::PrimaryCommandBuffer *commandBuffer)
+    {
+        if (mStashedPipelineLayout == nullptr)
+        {
+            return;
+        }
+
+        DirtyBitType firstDirtyBit = mAllDirtyBits.first();
+        DirtyBitType lastDirtyBit  = mAllDirtyBits.last();
+        uint32_t offset            = kPushConstantOffsets[firstDirtyBit];
+        uint32_t size              = kPushConstantOffsets[lastDirtyBit + 1] - offset;
+        void *data                 = reinterpret_cast<uint8_t *>(&mStashedUniformData) + offset;
+
+        commandBuffer->pushConstants(*mStashedPipelineLayout,
+                                     renderer->getSupportedVulkanShaderStageMask(), offset, size,
+                                     data);
     }
 
   private:
@@ -358,6 +373,16 @@ class GraphicsDriverUniforms
     // GraphicsDriverUniforms plus extended size are within that limit.
     static_assert(sizeof(UniformData) <= 128, "Only 128 bytes are guaranteed for push constants");
 
+    static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
+        offsetof(struct UniformData, depthRange),
+        offsetof(struct UniformData, renderArea),
+        offsetof(struct UniformData, flipXY),
+        offsetof(struct UniformData, misc),
+        offsetof(struct UniformData, dither),
+        offsetof(struct UniformData, acbBufferOffsets),
+        offsetof(struct UniformData, xfbBufferOffsets),
+        sizeof(struct UniformData)};
+
     struct UniformData mUniformData;
 
     // Track which constant is dirty
@@ -365,6 +390,10 @@ class GraphicsDriverUniforms
     // All possible dirty bits. Note that depends on feature bit, it may not be all bits in the
     // DirtyBits.
     DirtyBits mAllDirtyBits;
+
+    //
+    const vk::PipelineLayout *mStashedPipelineLayout;
+    struct UniformData mStashedUniformData;
 };
 
 struct ComputeDriverUniforms
