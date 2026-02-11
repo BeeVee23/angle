@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88fc2ba_b1035fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T15:30:19Z",
+      "side": 1,
+      "message": "Thanks for the fix Mohan!",
+      "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a3135e_f2d0a484",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18729,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T15:30:19Z",
+      "side": 1,
+      "message": "Since this scenario was so untested, could you please duplicate the test(s, including the one suggested in the other comment) for mutable textures too, so we\u0027re sure the fix is good for those as well?",
+      "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2457179_efcd4ccd",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18733,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T15:30:19Z",
+      "side": 1,
+      "message": "Did the test fail without the fix? I presume because `baseLevelVk + levelCount` in `TextureVk::initImageViews` was larger than the image\u0027s level count, right?\n\nA clamp in `TextureVk::initImageViews` would have also made the test pass despite being incorrect.\n\nThis test is good, but I suggest adding another test to complement it:\n\n* Create a texture with 10 levels, level 0 is blue, level 1 is red, set BASE level to 0 and MAX level to 1.\n* Set MIN filter to `GL_LINEAR_MIPMAP_NEAREST` to enable mipmapping.\n* Draw with `fs::Texture2D` only a 1x1 square in the output. This should make it use the smallest mip possible (level 1, which is blue)\n* Change swizzle\n* Draw again. Previously, we\u0027d create a view of all the mips, and the draw would use mip 9 (black) and be incorrect",
+      "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
