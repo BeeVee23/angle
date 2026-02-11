@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9133ee70_6449dcd9",
+        "filename": "src/tests/gl_tests/ClipDistanceTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T02:35:18Z",
+      "side": 1,
+      "message": "You can verify both draws simultaneously if the fragment writes a half-red color `(0.5, 0, 0, 0)`, then enable blend with `GL_ONE, GL_ONE` right after clear. Then you can verify that half the screen is `(0.5, 0, 1, 1)` and the other half is `(1, 0, 1, 1)`.\n\nOtherwise if gl_ClipDistance doesn\u0027t work at all, the test still passes.",
+      "revId": "e58e715c24129f1623021f0f5d72c67a38096b89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
