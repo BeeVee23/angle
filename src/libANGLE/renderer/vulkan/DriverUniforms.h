@@ -218,9 +218,10 @@ class GraphicsDriverUniforms
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
     // Update push constant driver uniforms.
+    template <typename CommandBufferT>
     void pushConstants(vk::Renderer *renderer,
                        const vk::PipelineLayout &pipelineLayout,
-                       vk::RenderPassCommandBuffer *commandBuffer)
+                       CommandBufferT *commandBuffer)
     {
         if (mDirtyBits.none())
         {

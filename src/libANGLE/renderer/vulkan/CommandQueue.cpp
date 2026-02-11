@@ -10,6 +10,7 @@
 #include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include <algorithm>
 #include "common/system_utils.h"
+#include "libANGLE/renderer/vulkan/DriverUniforms.h"
 #include "libANGLE/renderer/vulkan/SyncVk.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 #include "vulkan/vulkan_core.h"
@@ -534,6 +535,18 @@ angle::Result CommandsState::ensurePrimaryCommandBufferValidLocked(ErrorContext 
         ANGLE_VK_TRY(context, mPrimaryCommands.begin(beginInfo));
     }
 
+    return angle::Result::Continue;
+}
+
+angle::Result CommandsState::flushGraphicsDriverUniforms(Context *context,
+                                                         const vk::PipelineLayout &pipelineLayout,
+                                                         rx::GraphicsDriverUniforms *driverUniforms)
+{
+    std::lock_guard<angle::SimpleMutex> lock(mCmdPoolMutex);
+    ANGLE_TRY(ensurePrimaryCommandBufferValidLocked(context));
+    ASSERT(mPrimaryCommands.valid());
+
+    driverUniforms->pushConstants(context->getRenderer(), pipelineLayout, &mPrimaryCommands);
     return angle::Result::Continue;
 }
 
