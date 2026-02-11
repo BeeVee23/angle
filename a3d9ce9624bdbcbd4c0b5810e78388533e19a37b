@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083eab2d_9bed1440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-11T19:08:54Z",
+      "side": 1,
+      "message": "Just for giggles, I added measurements around this pass in AST and IR. The cost of the pass went down from ~6us to ~1.2us for some trace that actually uses multiview.\n\nProbably purely due to the fact that we don\u0027t have to walk the shader to replace the variable like the AST does twice.",
+      "revId": "a3d9ce9624bdbcbd4c0b5810e78388533e19a37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
