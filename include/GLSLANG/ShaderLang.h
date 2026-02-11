@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 397
+#define ANGLE_SH_VERSION 398
 
 enum ShShaderSpec
 {
@@ -1167,6 +1167,10 @@ constexpr uint32_t kDriverUniformsMiscAlphaToCoverageOffset       = 21;
 constexpr uint32_t kDriverUniformsMiscAlphaToCoverageMask         = 0x1;
 constexpr uint32_t kDriverUniformsMiscLayeredFramebufferOffset    = 22;
 constexpr uint32_t kDriverUniformsMiscLayeredFramebufferMask      = 0x1;
+
+// The offset of compute shader driver uniform push constants.  Graphics push constants are at
+// offset 0.
+constexpr uint32_t kComputeDriverUniformsOffset = 64;
 }  // namespace vk
 
 namespace mtl

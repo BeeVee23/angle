@@ -62,7 +62,7 @@ TType *Type(const TType *baseType, const ASTType &astType)
         static_cast<TLayoutBlockStorage>(astLayoutQualifier.block_storage);
     layoutQualifier.binding      = astLayoutQualifier.binding;
     layoutQualifier.offset       = astLayoutQualifier.offset;
-    layoutQualifier.pushConstant = astLayoutQualifier.push_constant;
+    layoutQualifier.pushConstantOffset = astLayoutQualifier.push_constant_offset;
     layoutQualifier.depth        = static_cast<TLayoutDepth>(astLayoutQualifier.depth);
     layoutQualifier.imageInternalFormat =
         static_cast<TLayoutImageInternalFormat>(astLayoutQualifier.image_internal_format);

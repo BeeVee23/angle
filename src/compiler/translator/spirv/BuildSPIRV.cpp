@@ -42,7 +42,8 @@ bool operator==(const SpirvType &a, const SpirvType &b)
                a.typeSpec.isRowMajorQualifiedBlock == b.typeSpec.isRowMajorQualifiedBlock &&
                a.typeSpec.isPatchIOBlock == b.typeSpec.isPatchIOBlock &&
                a.typeSpec.isOrHasBoolInInterfaceBlock == b.typeSpec.isOrHasBoolInInterfaceBlock &&
-               a.typeSpec.precision == b.typeSpec.precision;
+               a.typeSpec.precision == b.typeSpec.precision &&
+               a.pushConstantOffset == b.pushConstantOffset;
     }
 
     // Otherwise, match by the type contents.  The AST transformations sometimes recreate types that
@@ -200,6 +201,7 @@ uint32_t Encode(const ShaderVariable &var,
                 bool isStd140,
                 bool isDefaultUniform,
                 bool usePackedEncoder,
+                uint32_t startOffset,
                 spirv::IdRef blockTypeId,
                 spirv::Blob *decorationsBlob)
 {
@@ -215,6 +217,7 @@ uint32_t Encode(const ShaderVariable &var,
     {
         encoder = isStd140 ? &std140 : &std430;
     }
+    encoder->setStartOffset(startOffset);
 
     ASSERT(var.isStruct());
     encoder->enterAggregateType(var);
@@ -230,7 +233,7 @@ uint32_t Encode(const ShaderVariable &var,
         {
             // For structs, recursively encode it.
             const uint32_t structSize =
-                Encode(fieldVar, isStd140, isDefaultUniform, usePackedEncoder, {}, nullptr);
+                Encode(fieldVar, isStd140, isDefaultUniform, usePackedEncoder, 0, {}, nullptr);
 
             encoder->enterAggregateType(fieldVar);
             fieldInfo = encoder->encodeArrayOfPreEncodedStructs(structSize, fieldVar.arraySizes);
@@ -301,7 +304,7 @@ uint32_t GetArrayStrideInBlock(const ShaderVariable &var,
         element.arraySizes.clear();
 
         const uint32_t structSize =
-            Encode(element, isStd140, isDefaultUniform, usePackedEncoder, {}, nullptr);
+            Encode(element, isStd140, isDefaultUniform, usePackedEncoder, 0, {}, nullptr);
 
         // Stride is struct size by inner array size
         return structSize * var.getInnerArraySizeProduct();
@@ -730,6 +733,11 @@ SpirvType SPIRVBuilder::getSpirvType(const TType &type, const SpirvTypeSpec &typ
     spirvType.secondarySize       = type.getSecondarySize();
     spirvType.arraySizes          = type.getArraySizes();
     spirvType.imageInternalFormat = type.getLayoutQualifier().imageInternalFormat;
+    if (type.getLayoutQualifier().pushConstantOffset >= 0)
+    {
+        spirvType.pushConstantOffset =
+            static_cast<uint8_t>(type.getLayoutQualifier().pushConstantOffset);
+    }
 
     switch (spirvType.type)
     {
@@ -1323,8 +1331,8 @@ SpirvTypeData SPIRVBuilder::declareType(const SpirvType &type, const TSymbol *bl
         {
             // Write the Offset decoration for interface blocks and structs in them.
             const ShaderVariable var = SpirvTypeToShaderVariable(type);
-            Encode(var, isStd140, type.typeSpec.isDefaultUniform, usePackEncoder, typeId,
-                   &mSpirvDecorations);
+            Encode(var, isStd140, type.typeSpec.isDefaultUniform, usePackEncoder,
+                   type.pushConstantOffset, typeId, &mSpirvDecorations);
         }
     }
 
@@ -2099,7 +2107,7 @@ void SPIRVBuilder::writeInterfaceVariableDecorations(const TType &type, spirv::I
     const TLayoutQualifier &layoutQualifier = type.getLayoutQualifier();
     const bool isVarying                    = IsVarying(type.getQualifier());
     const bool needsSetBinding =
-        !layoutQualifier.pushConstant &&
+        layoutQualifier.pushConstantOffset < 0 &&
         (IsSampler(type.getBasicType()) ||
          (type.isInterfaceBlock() &&
           (type.getQualifier() == EvqUniform || type.getQualifier() == EvqBuffer)) ||

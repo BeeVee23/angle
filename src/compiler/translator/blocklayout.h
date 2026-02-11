@@ -117,6 +117,13 @@ class BlockLayoutEncoder
   public:
     BlockLayoutEncoder();
     virtual ~BlockLayoutEncoder() {}
+    // Set the start offset of the block, used for push constants that may start at a non-zero
+    // offset.
+    void setStartOffset(uint32_t offset)
+    {
+        // The input offset is in bytes, but this class tracks offset in 4 byte units.
+        mCurrentOffset = offset / 4;
+    }
 
     virtual BlockMemberInfo encodeType(GLenum type,
                                        size_t bytesPerComponent,
