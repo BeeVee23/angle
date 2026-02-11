@@ -229,9 +229,9 @@ class GraphicsDriverUniforms
 
         static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
             offsetof(struct UniformData, depthRange),
-            offsetof(struct UniformData, renderArea),
             offsetof(struct UniformData, flipXY),
             offsetof(struct UniformData, misc),
+            offsetof(struct UniformData, renderArea),
             offsetof(struct UniformData, dither),
             offsetof(struct UniformData, acbBufferOffsets),
             offsetof(struct UniformData, xfbBufferOffsets),
@@ -262,9 +262,9 @@ class GraphicsDriverUniforms
     enum DirtyBitType : uint8_t
     {
         DIRTY_BIT_DEPTH_RANGE,
-        DIRTY_BIT_RENDER_AREA,
         DIRTY_BIT_FLIP_XY,
         DIRTY_BIT_MISC,
+        DIRTY_BIT_RENDER_AREA,
         DIRTY_BIT_EMULATED_DITHER_CONTROL,
         DIRTY_BIT_ATOMIC_COUNTER_BUFFER,
         DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK,
@@ -278,9 +278,6 @@ class GraphicsDriverUniforms
     {
         // .x is near, .y is far
         std::array<float, 2> depthRange;
-
-        // Used to flip gl_FragCoord.  Packed uvec2
-        uint32_t renderArea;
 
         // Packed vec4 of snorm8
         uint32_t flipXY;
@@ -330,6 +327,9 @@ class GraphicsDriverUniforms
             } misc;
             uint32_t uint32Misc;
         };
+
+        // Used to flip gl_FragCoord.  Packed uvec2
+        uint32_t renderArea;
 
         // Only the lower 16 bits used
         uint32_t dither;

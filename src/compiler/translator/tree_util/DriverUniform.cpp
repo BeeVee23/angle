@@ -23,9 +23,9 @@ namespace
 {
 
 constexpr const char kDepthRange[]       = "depthRange";
-constexpr const char kRenderArea[]       = "renderArea";
 constexpr const char kFlipXY[]           = "flipXY";
 constexpr const char kMisc[]             = "misc";
+constexpr const char kRenderArea[]       = "renderArea";
 constexpr const char kDither[]           = "dither";
 constexpr const char kAcbBufferOffsets[] = "acbBufferOffsets";
 
@@ -78,9 +78,9 @@ TFieldList *DriverUniform::createUniformFields(TSymbolTable *symbolTable)
     constexpr size_t kNumGraphicsDriverUniforms                                                = 6;
     constexpr std::array<const char *, kNumGraphicsDriverUniforms> kGraphicsDriverUniformNames = {{
         kDepthRange,
-        kRenderArea,
         kFlipXY,
         kMisc,
+        kRenderArea,
         kDither,
         kAcbBufferOffsets,
     }};
@@ -91,11 +91,11 @@ TFieldList *DriverUniform::createUniformFields(TSymbolTable *symbolTable)
     const std::array<TType *, kNumGraphicsDriverUniforms> kDriverUniformTypes = {{
         // depthRange: Near and far depth
         new TType(EbtFloat, EbpHigh, EvqGlobal, 2),
-        // renderArea: Packed ushort2
-        new TType(EbtUInt, EbpHigh, EvqGlobal),
         // flipXY: Packed snorm4
         new TType(EbtUInt, EbpHigh, EvqGlobal),
         // misc: Various bits of state
+        new TType(EbtUInt, EbpHigh, EvqGlobal),
+        // renderArea: Packed ushort2
         new TType(EbtUInt, EbpHigh, EvqGlobal),
         // emulated dither: ushort
         new TType(EbtUInt, EbpHigh, EvqGlobal),
