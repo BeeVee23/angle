@@ -109,6 +109,15 @@ class GraphicsDriverUniforms
         mDirtyBits = mAllDirtyBits;
     }
 
+    GraphicsDriverUniforms &operator=(const GraphicsDriverUniforms &other)
+    {
+        uint32_t maxDataSize = kPushConstantOffsets[mAllDirtyBits.last() + 1];
+        memcpy(&mUniformData, &other.mUniformData, maxDataSize);
+        mDirtyBits    = other.mDirtyBits;
+        mAllDirtyBits = other.mAllDirtyBits;
+        return *this;
+    }
+
     void updateDepthRange(float nearPlane, float farPlane)
     {
         mUniformData.depthRange = {nearPlane, farPlane};
@@ -215,27 +224,20 @@ class GraphicsDriverUniforms
         return mUniformData.xfbBufferOffsets;
     }
 
+    void resetDirtyBits() { mDirtyBits.reset(); }
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
+    bool isAllDataDirty() { return mDirtyBits == mAllDirtyBits; }
 
     // Update push constant driver uniforms.
+    template <typename CommandBufferT>
     void pushConstants(vk::Renderer *renderer,
                        const vk::PipelineLayout &pipelineLayout,
-                       vk::RenderPassCommandBuffer *commandBuffer)
+                       CommandBufferT *commandBuffer)
     {
         if (mDirtyBits.none())
         {
             return;
         }
-
-        static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
-            offsetof(struct UniformData, depthRange),
-            offsetof(struct UniformData, renderArea),
-            offsetof(struct UniformData, flipXY),
-            offsetof(struct UniformData, misc),
-            offsetof(struct UniformData, dither),
-            offsetof(struct UniformData, acbBufferOffsets),
-            offsetof(struct UniformData, xfbBufferOffsets),
-            sizeof(struct UniformData)};
 
         // Push constant data from first dirty bit to the last dirty bit
         DirtyBitType firstDirtyBit = mDirtyBits.first();
@@ -357,6 +359,16 @@ class GraphicsDriverUniforms
     // for 128 bytes worth of push constants. For maximum compatibility ensure
     // GraphicsDriverUniforms plus extended size are within that limit.
     static_assert(sizeof(UniformData) <= 128, "Only 128 bytes are guaranteed for push constants");
+
+    static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
+        offsetof(struct UniformData, depthRange),
+        offsetof(struct UniformData, renderArea),
+        offsetof(struct UniformData, flipXY),
+        offsetof(struct UniformData, misc),
+        offsetof(struct UniformData, dither),
+        offsetof(struct UniformData, acbBufferOffsets),
+        offsetof(struct UniformData, xfbBufferOffsets),
+        sizeof(struct UniformData)};
 
     struct UniformData mUniformData;
 
