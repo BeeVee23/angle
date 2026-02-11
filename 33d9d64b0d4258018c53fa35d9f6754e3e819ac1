@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c31384_98046e74",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5677,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-11T06:14:01Z",
+      "side": 1,
+      "message": "Maybe it is easier for code reading if the `DIRTY_BIT_SHADER_STORAGE_BUFFER_BINDING` case and `DIRTY_BIT_ATOMIC_COUNTER_BUFFER_BINDING` case are swapped here?",
+      "revId": "33d9d64b0d4258018c53fa35d9f6754e3e819ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
