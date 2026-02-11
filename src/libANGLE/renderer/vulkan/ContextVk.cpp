@@ -6799,7 +6799,7 @@ angle::Result ContextVk::handleDirtyGraphicsDriverUniformsWithXFBEmulation(
     // This is appended after GraphicsDriverUniforms
     uint32_t offset = mGraphicsDriverUniforms.getUniformDataSize();
     mRenderPassCommands->getCommandBuffer().pushConstants(
-        pipelineLayout, mRenderer->getSupportedVulkanShaderStageMask(), offset,
+        pipelineLayout, mRenderer->getSupportedVulkanGraphicsShaderStageMask(), offset,
         sizeof(XFBEmulationGraphicsDriverUniforms), &mXFBEmulationDriverUniforms);
 
     mPerfCounters.graphicsDriverUniformsUpdated++;
@@ -6821,8 +6821,9 @@ angle::Result ContextVk::handleDirtyComputeDriverUniforms(DirtyBits::Iterator *d
     // Update push constant driver uniforms.
     ProgramExecutableVk *executableVk = vk::GetImpl(mState.getProgramExecutable());
     mOutsideRenderPassCommands->getCommandBuffer().pushConstants(
-        executableVk->getPipelineLayout(), getRenderer()->getSupportedVulkanShaderStageMask(), 0,
-        sizeof(ComputeDriverUniforms), &driverUniforms);
+        executableVk->getPipelineLayout(),
+        getRenderer()->getSupportedVulkanComputeShaderStageMask(), 0, sizeof(ComputeDriverUniforms),
+        &driverUniforms);
     mPerfCounters.graphicsDriverUniformsUpdated++;
 
     return angle::Result::Continue;

@@ -517,6 +517,14 @@ class Renderer : angle::NonCopyable
     {
         return mSupportedVulkanShaderStageMask;
     }
+    VkShaderStageFlags getSupportedVulkanComputeShaderStageMask() const
+    {
+        return kSupportedVulkanComputeShaderStageMask;
+    }
+    VkShaderStageFlags getSupportedVulkanGraphicsShaderStageMask() const
+    {
+        return mSupportedVulkanGraphicsShaderStageMask;
+    }
 
     angle::Result getFormatDescriptorCountForVkFormat(vk::ErrorContext *context,
                                                       VkFormat format,
@@ -1088,6 +1096,9 @@ class Renderer : angle::NonCopyable
     // stages.
     VkPipelineStageFlags mSupportedBufferWritePipelineStageMask;
     VkShaderStageFlags mSupportedVulkanShaderStageMask;
+    static constexpr VkShaderStageFlags kSupportedVulkanComputeShaderStageMask =
+        VK_SHADER_STAGE_COMPUTE_BIT;
+    VkShaderStageFlags mSupportedVulkanGraphicsShaderStageMask;
     // The 1:1 mapping between EventStage and VkPipelineStageFlags
     EventStageToVkPipelineStageFlagsMap mEventStageToPipelineStageFlagsMap;
     ImageAccessToMemoryBarrierDataMap mImageLayoutAndMemoryBarrierDataMap;
