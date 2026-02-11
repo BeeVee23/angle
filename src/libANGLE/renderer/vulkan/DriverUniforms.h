@@ -217,36 +217,32 @@ class GraphicsDriverUniforms
 
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
+    bool isDirty() const { return mDirtyBits.any(); }
+
     // Update push constant driver uniforms.
     void pushConstants(vk::Renderer *renderer,
                        const vk::PipelineLayout &pipelineLayout,
                        vk::RenderPassCommandBuffer *commandBuffer)
     {
-        if (mDirtyBits.none())
-        {
-            return;
-        }
-
-        static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
-            offsetof(struct UniformData, depthRange),
-            offsetof(struct UniformData, renderArea),
-            offsetof(struct UniformData, flipXY),
-            offsetof(struct UniformData, misc),
-            offsetof(struct UniformData, dither),
-            offsetof(struct UniformData, acbBufferOffsets),
-            offsetof(struct UniformData, xfbBufferOffsets),
-            sizeof(struct UniformData)};
+        ASSERT(mDirtyBits.any());
 
         // Push constant data from first dirty bit to the last dirty bit
         DirtyBitType firstDirtyBit = mDirtyBits.first();
         DirtyBitType lastDirtyBit  = mDirtyBits.last();
         uint32_t offset            = kPushConstantOffsets[firstDirtyBit];
         uint32_t size              = kPushConstantOffsets[lastDirtyBit + 1] - offset;
-        void *data                 = reinterpret_cast<uint8_t *>(&mUniformData) + offset;
+        const void *data           = reinterpret_cast<const uint8_t *>(&mUniformData) + offset;
 
         commandBuffer->pushConstants(pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
                                      offset, size, data);
         mDirtyBits.reset();
+    }
+
+    const void *getAllPushConstants(uint32_t *offset, uint32_t *size) const
+    {
+        *offset = kPushConstantOffsets[mAllDirtyBits.first()];
+        *size   = kPushConstantOffsets[mAllDirtyBits.last() + 1] - (*offset);
+        return reinterpret_cast<const uint8_t *>(&mUniformData) + (*offset);
     }
 
     uint32_t getRenderArea() const { return mUniformData.renderArea; }
@@ -357,6 +353,16 @@ class GraphicsDriverUniforms
     // for 128 bytes worth of push constants. For maximum compatibility ensure
     // GraphicsDriverUniforms plus extended size are within that limit.
     static_assert(sizeof(UniformData) <= 128, "Only 128 bytes are guaranteed for push constants");
+
+    static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
+        offsetof(struct UniformData, depthRange),
+        offsetof(struct UniformData, renderArea),
+        offsetof(struct UniformData, flipXY),
+        offsetof(struct UniformData, misc),
+        offsetof(struct UniformData, dither),
+        offsetof(struct UniformData, acbBufferOffsets),
+        offsetof(struct UniformData, xfbBufferOffsets),
+        sizeof(struct UniformData)};
 
     struct UniformData mUniformData;
 
