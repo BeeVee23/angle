@@ -24,6 +24,8 @@
 
 namespace rx
 {
+class GraphicsDriverUniforms;
+
 namespace vk
 {
 class ExternalFence;
