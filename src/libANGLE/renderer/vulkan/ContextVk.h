@@ -919,12 +919,20 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     void invalidateGraphicsDriverUniforms()
     {
+        // update all pushConstants for future draw calls
         mGraphicsDriverUniforms.setAllDirtyBits();
         mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
-    void invalidateDriverUniforms()
+    void invalidateAllDriverUniforms()
     {
+        // For future new renderPass
         invalidateGraphicsDriverUniforms();
+        // For already started renderPass
+        if (mRenderPassCommands->started())
+        {
+            mRenderPassCommands->dirtyCurrentDriverUniforms();
+        }
+        // For next compute dispatch
         mComputeDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
 
@@ -1452,6 +1460,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     vk::RenderPassCommandBuffer *mRenderPassCommandBuffer;
 
+    const vk::PipelineLayout *mCurrentPipelineLayout;
+
     vk::PipelineHelper *mCurrentGraphicsPipeline;
     vk::PipelineHelper *mCurrentGraphicsPipelineShaders;
     vk::PipelineHelper *mCurrentComputePipeline;
@@ -1510,6 +1520,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     DirtyBits mComputeDirtyBits;
     DirtyBits mNonIndexedDirtyBitsMask;
     DirtyBits mIndexedDirtyBitsMask;
+    DirtyBits mNewRenderPassDirtyBits;
     DirtyBits mNewGraphicsCommandBufferDirtyBits;
     DirtyBits mNewComputeCommandBufferDirtyBits;
     DirtyBits mDynamicStateDirtyBits;
@@ -1579,6 +1590,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     // We use a single pool for recording commands. We also keep a free list for pool recycling.
     vk::SecondaryCommandPools mCommandPools;
+
+    // Tracks number of submitCommands call from this context
+    uint64_t mSubmitCommandsCount;
 
     // Per context queue serial
     SerialIndex mCurrentQueueSerialIndex;
