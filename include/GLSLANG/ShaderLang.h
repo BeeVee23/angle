@@ -26,7 +26,7 @@
 
 // Version number for shader translation API.
 // It is incremented every time the API changes.
-#define ANGLE_SH_VERSION 397
+#define ANGLE_SH_VERSION 398
 
 enum ShShaderSpec
 {
@@ -973,6 +973,7 @@ enum class MetadataFlags
     HasDiscard,
     EnablesPerSampleShading,
     HasInputAttachment0,
+    HasFragCoord,
     // Flag for attachment i is HasInputAttachment0 + i
     HasInputAttachment7 = HasInputAttachment0 + 7,
     HasDepthInputAttachment,
