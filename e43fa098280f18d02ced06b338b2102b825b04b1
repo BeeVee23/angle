@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f4bb4e_101b69f1",
+        "filename": "src/libANGLE/renderer/vulkan/DriverUniforms.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-11T05:36:26Z",
+      "side": 1,
+      "message": "`mAllDirtyBits` does not seem to be affected by feature bit now, will it be changed later to depend on feature bits?",
+      "revId": "e43fa098280f18d02ced06b338b2102b825b04b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
