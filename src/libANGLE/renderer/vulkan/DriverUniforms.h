@@ -217,15 +217,11 @@ class GraphicsDriverUniforms
 
     void setAllDirtyBits() { mDirtyBits = mAllDirtyBits; }
 
-    // Update push constant driver uniforms.
-    void pushConstants(vk::Renderer *renderer,
-                       const vk::PipelineLayout &pipelineLayout,
-                       vk::RenderPassCommandBuffer *commandBuffer)
+    bool isDirty() const { return mDirtyBits.any(); }
+
+    const void *retrieveDirtyPushConstants(uint32_t *offset, uint32_t *size)
     {
-        if (mDirtyBits.none())
-        {
-            return;
-        }
+        ASSERT(mDirtyBits.any());
 
         static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
             offsetof(struct UniformData, depthRange),
@@ -240,13 +236,12 @@ class GraphicsDriverUniforms
         // Push constant data from first dirty bit to the last dirty bit
         DirtyBitType firstDirtyBit = mDirtyBits.first();
         DirtyBitType lastDirtyBit  = mDirtyBits.last();
-        uint32_t offset            = kPushConstantOffsets[firstDirtyBit];
-        uint32_t size              = kPushConstantOffsets[lastDirtyBit + 1] - offset;
-        void *data                 = reinterpret_cast<uint8_t *>(&mUniformData) + offset;
+        *offset                    = kPushConstantOffsets[firstDirtyBit];
+        *size                      = kPushConstantOffsets[lastDirtyBit + 1] - (*offset);
 
-        commandBuffer->pushConstants(pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
-                                     offset, size, data);
         mDirtyBits.reset();
+
+        return reinterpret_cast<const uint8_t *>(&mUniformData) + (*offset);
     }
 
     uint32_t getRenderArea() const { return mUniformData.renderArea; }
