@@ -244,8 +244,9 @@ class GraphicsDriverUniforms
         uint32_t size              = kPushConstantOffsets[lastDirtyBit + 1] - offset;
         void *data                 = reinterpret_cast<uint8_t *>(&mUniformData) + offset;
 
-        commandBuffer->pushConstants(pipelineLayout, renderer->getSupportedVulkanShaderStageMask(),
-                                     offset, size, data);
+        commandBuffer->pushConstants(pipelineLayout,
+                                     renderer->getSupportedVulkanGraphicsShaderStageMask(), offset,
+                                     size, data);
         mDirtyBits.reset();
     }
 
