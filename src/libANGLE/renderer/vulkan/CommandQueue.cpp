@@ -10,6 +10,7 @@
 #include "libANGLE/renderer/vulkan/CommandQueue.h"
 #include <algorithm>
 #include "common/system_utils.h"
+#include "libANGLE/renderer/vulkan/DriverUniforms.h"
 #include "libANGLE/renderer/vulkan/SyncVk.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 #include "vulkan/vulkan_core.h"
