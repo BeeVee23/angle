@@ -1565,14 +1565,16 @@ impl<'options> Generator<'options> {
             yuv: false,
             index: -1,
             noncoherent: false,
-            push_constant: false,
+            push_constant_offset: -1,
             input_attachment_index: -1,
             raster_ordered: false,
         };
 
         for &decoration in &decorations.decorations {
             match decoration {
-                Decoration::PushConstant => layout_qualifier.push_constant = true,
+                Decoration::PushConstant(offset) => {
+                    layout_qualifier.push_constant_offset = offset as i32
+                }
                 Decoration::NonCoherent => layout_qualifier.noncoherent = true,
                 Decoration::Yuv => layout_qualifier.yuv = true,
                 Decoration::Location(location) => layout_qualifier.location = location as i32,

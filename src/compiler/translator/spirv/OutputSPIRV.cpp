@@ -513,7 +513,7 @@ spv::StorageClass GetStorageClass(const ShCompileOptions &compileOptions,
             // I/O blocks must have already been classified as input or output above.
             ASSERT(!IsShaderIoBlock(qualifier));
 
-            if (type.getLayoutQualifier().pushConstant)
+            if (type.getLayoutQualifier().pushConstantOffset >= 0)
             {
                 ASSERT(type.getInterfaceBlock() != nullptr);
                 return spv::StorageClassPushConstant;

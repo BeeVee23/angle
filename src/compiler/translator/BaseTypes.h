@@ -1240,7 +1240,7 @@ struct TLayoutQualifier
                tesPrimitiveType == EtetUndefined && tesVertexSpacingType == EtetUndefined &&
                tesOrderingType == EtetUndefined && tesPointType == EtetUndefined && index == -1 &&
                inputAttachmentIndex == -1 && noncoherent == false &&
-               !advancedBlendEquations.any() && !pushConstant;
+               !advancedBlendEquations.any() && pushConstantOffset == -1;
     }
 
     bool isCombinationValid() const
@@ -1281,7 +1281,8 @@ struct TLayoutQualifier
     int binding;
     int offset;
 
-    bool pushConstant;
+    // Whether this is a push constant block, and if so what its offset is.
+    int pushConstantOffset;
 
     // Depth layout qualifier
     TLayoutDepth depth;
@@ -1333,7 +1334,7 @@ struct TLayoutQualifier
           localSize(-1),
           binding(-1),
           offset(-1),
-          pushConstant(false),
+          pushConstantOffset(-1),
           depth(EdUnspecified),
           imageInternalFormat(EiifUnspecified),
           numViews(-1),

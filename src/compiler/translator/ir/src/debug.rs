@@ -331,7 +331,7 @@ fn decoration_str(decoration: Decoration) -> String {
         Decoration::Volatile => "volatile".to_string(),
         Decoration::Uniform => "uniform".to_string(),
         Decoration::Buffer => "buffer".to_string(),
-        Decoration::PushConstant => "push_constant".to_string(),
+        Decoration::PushConstant(offset) => format!("push_constant_offset={offset}"),
         Decoration::NonCoherent => "noncoherent".to_string(),
         Decoration::Yuv => "yuv".to_string(),
         Decoration::Input => "input".to_string(),

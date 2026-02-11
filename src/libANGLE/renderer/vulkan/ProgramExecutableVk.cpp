@@ -1845,8 +1845,14 @@ angle::Result ProgramExecutableVk::createPipelineLayout(
     // for the shader stages, both graphics and compute stages are used.
     VkShaderStageFlags pushConstantShaderStageFlags =
         context->getRenderer()->getSupportedVulkanShaderStageMask();
-
-    pipelineLayoutDesc.updatePushConstantRange(pushConstantShaderStageFlags, 0, pushConstantSize);
+    uint32_t pushConstantOffset = 0;
+    const bool isCompute        = mExecutable->hasLinkedShaderStage(gl::ShaderType::Compute);
+    if (isCompute)
+    {
+        pushConstantOffset = sh::vk::kComputeDriverUniformsOffset;
+    }
+    pipelineLayoutDesc.updatePushConstantRange(pushConstantShaderStageFlags, pushConstantOffset,
+                                               pushConstantSize);
 
     ANGLE_TRY(pipelineLayoutCache->getPipelineLayout(context, pipelineLayoutDesc,
                                                      mDescriptorSetLayouts, &mPipelineLayout));

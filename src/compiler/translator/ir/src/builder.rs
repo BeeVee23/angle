@@ -3057,7 +3057,7 @@ pub mod ffi {
 
         // The following fields are only needed while output/legacy.rs is needed, as they may be
         // set in the IR and need to translate back to AST, but can never be set when parsing GLSL.
-        push_constant: bool,
+        push_constant_offset: i32,
         input_attachment_index: i32,
         raster_ordered: bool,
     }
