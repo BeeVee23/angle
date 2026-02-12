@@ -17,16 +17,13 @@ package com.android.angle.common;
 
 import android.content.ContentResolver;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.PackageInfo;
 import android.provider.Settings;
 import android.util.Log;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 import com.android.angle.R;
+
+import java.util.ArrayList;
+import java.util.List;
 
 class GlobalSettings
 {
@@ -34,47 +31,87 @@ class GlobalSettings
     public static final String DRIVER_SELECTION_DEFAULT = "default";
     public static final String DRIVER_SELECTION_NATIVE = "native";
 
+    static final String DRIVER_SELECTION_PACKAGES = "angle_gl_driver_selection_pkgs";
+    static final String DRIVER_SELECTION_VALUES = "angle_gl_driver_selection_values";
+
     private static final String TAG = "ANGLEGlobalSettings";
     private static final boolean DEBUG = false;
 
     private static final String SHOW_ANGLE_IN_USE_DIALOG_BOX = "show_angle_in_use_dialog_box";
-    private static final String DRIVER_SELECTION_PACKAGES = "angle_gl_driver_selection_pkgs";
-    private static final String DRIVER_SELECTION_VALUES = "angle_gl_driver_selection_values";
     private static final String ANGLE_DEBUG_PACKAGE = "angle_debug_package";
 
     private Context mContext;
-    private SharedPreferences mSharedPreferences;
     private List<String> mDriverSelectionPackages = new ArrayList<>();
     private List<String> mDriverSelectionValues = new ArrayList<>();
 
-    GlobalSettings(Context context, SharedPreferences sharedPreferences,
-            List<PackageInfo> installedPackages)
+    GlobalSettings(Context context, List<String> defaultAnglePackages,
+            List<String> defaultNativePackages)
     {
         mContext = context;
-        mSharedPreferences = sharedPreferences;
-
-        initGlobalSettings(installedPackages);
+        initGlobalSettings(defaultAnglePackages, defaultNativePackages);
     }
 
-    void initGlobalSettings(List<PackageInfo> installedPackages)
+    void initGlobalSettings(List<String> defaultAnglePackages, List<String> defaultNativePackages)
+    {
+        // 1. Load current state from Settings.Global
+        syncFromGlobalSettings();
+
+        boolean rulesChanged = false;
+
+        // 2. Check if the current global settings value doesn't have any driver selection value
+        // for the default angle packages, if not, add the defaults back to the global settings.
+        for (String packageName : defaultAnglePackages)
+        {
+            if (getDriverSelectionValue(packageName).equals(DRIVER_SELECTION_DEFAULT))
+            {
+                mDriverSelectionPackages.add(packageName);
+                mDriverSelectionValues.add(DRIVER_SELECTION_ANGLE);
+                rulesChanged = true;
+            }
+        }
+        for (String packageName : defaultNativePackages)
+        {
+            if (getDriverSelectionValue(packageName).equals(DRIVER_SELECTION_DEFAULT))
+            {
+                mDriverSelectionPackages.add(packageName);
+                mDriverSelectionValues.add(DRIVER_SELECTION_NATIVE);
+                rulesChanged = true;
+            }
+        }
+        if (rulesChanged)
+        {
+            writeGlobalSettings();
+        }
+    }
+
+    void syncFromGlobalSettings()
     {
         mDriverSelectionPackages.clear();
         mDriverSelectionValues.clear();
 
-        for (PackageInfo packageInfo : installedPackages)
+        final ContentResolver contentResolver = mContext.getContentResolver();
+        final String globalPackages = Settings.Global.getString(contentResolver,
+                DRIVER_SELECTION_PACKAGES);
+        final String globalValues = Settings.Global.getString(contentResolver,
+                DRIVER_SELECTION_VALUES);
+
+        if (globalPackages != null && !globalPackages.isEmpty() && globalValues != null
+                && !globalValues.isEmpty())
         {
-            final String packageName = packageInfo.packageName;
-            final String driverSelectionValue = mSharedPreferences.getString(packageName, DRIVER_SELECTION_DEFAULT);
-            if (driverSelectionValue.equals(DRIVER_SELECTION_DEFAULT))
+            final String[] pkgs = globalPackages.split(",");
+            final String[] vals = globalValues.split(",");
+
+            if (pkgs.length == vals.length)
             {
-                continue;
+                for (int i = 0; i < pkgs.length; i++)
+                {
+                    mDriverSelectionPackages.add(pkgs[i]);
+                    mDriverSelectionValues.add(vals[i]);
+                }
+            } else
+            {
+                Log.w(TAG, "Global settings packages and values length mismatch, resetting.");
             }
-            mDriverSelectionPackages.add(packageName);
-            mDriverSelectionValues.add(driverSelectionValue);
-        }
-        if (!mDriverSelectionPackages.isEmpty())
-        {
-            writeGlobalSettings();
         }
     }
 
@@ -100,7 +137,7 @@ class GlobalSettings
             Log.v(TAG, "Show angle in use: " + showAngleInUse);
         }
         ContentResolver contentResolver = context.getContentResolver();
-        Settings.Global.putInt(contentResolver, SHOW_ANGLE_IN_USE_DIALOG_BOX, 
+        Settings.Global.putInt(contentResolver, SHOW_ANGLE_IN_USE_DIALOG_BOX,
                 showAngleInUse ? 1 : 0);
     }
 
@@ -119,25 +156,12 @@ class GlobalSettings
             return;
         }
 
-        updateSharedPreferences(packageName, driverSelectionValue);
         updatePackageDriverSelectionInternal(packageName, driverSelectionValue);
         writeGlobalSettings();
     }
 
-    private void updateSharedPreferences(String packageName, String driverSelectionValue)
-    {
-        final SharedPreferences.Editor editor = mSharedPreferences.edit();
-        if (driverSelectionValue.equals(DRIVER_SELECTION_DEFAULT))
-        {
-            editor.remove(packageName);
-            editor.apply();
-            return;
-        }
-        editor.putString(packageName, driverSelectionValue);
-        editor.apply();
-    }
-
-    private void updatePackageDriverSelectionInternal(String packageName, String driverSelectionValue)
+    private void updatePackageDriverSelectionInternal(String packageName,
+            String driverSelectionValue)
     {
         final int packageIndex = getPackageIndex(packageName);
         if (packageIndex < 0)
@@ -163,13 +187,13 @@ class GlobalSettings
     {
         final int packageIndex = getPackageIndex(packageName);
 
-        return packageIndex >= 0
+         return packageIndex >= 0
                 ? mDriverSelectionValues.get(packageIndex) : DRIVER_SELECTION_DEFAULT;
     }
 
     private void writeGlobalSettings()
     {
-        final String driverSelectionPackages   = String.join(",", mDriverSelectionPackages);
+        final String driverSelectionPackages = String.join(",", mDriverSelectionPackages);
         final String driverSelectionValues = String.join(",", mDriverSelectionValues);
 
         final ContentResolver contentResolver = mContext.getContentResolver();
