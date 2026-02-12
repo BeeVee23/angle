@@ -59,6 +59,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57157ce0_2e209fc3",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6354,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T21:09:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d379044e_040e2d15",
+      "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b1f7c0c_3f977fe4",
