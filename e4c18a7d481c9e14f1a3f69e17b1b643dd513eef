@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a2abb0_9edcbb9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-12T20:10:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e4c18a7d481c9e14f1a3f69e17b1b643dd513eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e7c698_1b9f17c9",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-12T20:10:49Z",
+      "side": 1,
+      "message": "I find passing this around a bit awkward, partially because \"common\" doesn\u0027t tell much.\n\nWhat about renaming `FramebufferWgpu::blitDirect` to something like `blitWithDirectCopy` which assumes all the checks have been done before? Then we can move more of the checks into this function:\n\n`FramebufferWgpu::canDoDirectCopy` -\u003e `FramebufferWgpu::formatsAndSizesMatchForDirectCopy`\n\n```\nif (canDoDirectCopyCommon \u0026\u0026 formatsAndSizesMatchForDirectCopy(...))\n{\n    blitWithDirectCopy(...)\n}\nelse\n{\n     UNIMPLEMENTED();\n}\n```",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 81
+      },
+      "revId": "e4c18a7d481c9e14f1a3f69e17b1b643dd513eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1683f982_752ef873",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-12T20:10:49Z",
+      "side": 1,
+      "message": "This whole block would be great to put into a helper function. `GetDepthOnlyFormat` and `GetStencilOnlyFormat`.",
+      "range": {
+        "startLine": 650,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 5
+      },
+      "revId": "e4c18a7d481c9e14f1a3f69e17b1b643dd513eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
