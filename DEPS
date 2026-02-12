@@ -78,7 +78,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling catapult
   # and whatever else without interference from each other.
-  'catapult_revision': '59090f1f5e2b3ad9c90e4dc5fc8e79aed9110587',
+  'catapult_revision': '428ec56fc7b4ad6066c6dcdd24da83984740f760',
 
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
