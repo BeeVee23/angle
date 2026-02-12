@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "ace5e8ac4f7eed6c927b978cc576acb557500e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "babc06ae_53658ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T16:21:46Z",
+      "side": 1,
+      "message": "Thanks for the fix, good catch!",
+      "revId": "ace5e8ac4f7eed6c927b978cc576acb557500e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b96a02_5987bbe5",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 18794,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T16:21:46Z",
+      "side": 1,
+      "message": "To be extra sure views were recreated:\n\n```suggestion\n    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_G, GL_RED);\n    EXPECT_GL_NO_ERROR();\n    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);\n```",
+      "range": {
+        "startLine": 18791,
+        "startChar": 0,
+        "endLine": 18794,
+        "endChar": 46
+      },
+      "revId": "ace5e8ac4f7eed6c927b978cc576acb557500e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b474d52c_56fa643c",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 18863,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T16:21:46Z",
+      "side": 1,
+      "message": "```suggestion\n    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_G, GL_RED);\n    EXPECT_GL_NO_ERROR();\n    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);\n    EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::yellow);\n```",
+      "range": {
+        "startLine": 18860,
+        "startChar": 0,
+        "endLine": 18863,
+        "endChar": 46
+      },
+      "revId": "ace5e8ac4f7eed6c927b978cc576acb557500e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
