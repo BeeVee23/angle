@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96e1a4fa_9dbefc13",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-12T17:21:09Z",
+      "side": 1,
+      "message": "test is already done -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7562177/4/src/tests/gl_tests/TextureTest.cpp#18928\n\ndid you have something else in mind?",
+      "parentUuid": "ce48c9e2_3f21403c",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "272862ce_db43bce4",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 2
