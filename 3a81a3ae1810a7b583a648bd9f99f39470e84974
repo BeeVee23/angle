@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce48c9e2_3f21403c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T17:02:28Z",
+      "side": 1,
+      "message": "Ack. If you\u0027d like to go the extra mile, a test to prove this stays correct would be great.",
+      "parentUuid": "5146f874_163b54f5",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "272862ce_db43bce4",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "to be more intuitive i\u0027d like to use the \"intended format\" i.e, the `binding.format` itself, wdyt?",
       "parentUuid": "b4275190_3f56e5dc",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349274ea_43ac4a1e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3419,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T17:02:28Z",
+      "side": 1,
+      "message": "Acknowledged, no big deal. It\u0027ll be _slightly_ less efficient if two formats map to the same `VkFormat` _and_ the app happens to reinterpret the texture in both formats. Highly unlikely I\u0027d say.",
+      "parentUuid": "af3a550d_eab1548d",
       "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
