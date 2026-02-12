@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3100248_56d1f006",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-12T23:59:54Z",
+      "side": 1,
+      "message": "DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING bit only triggers `invalidateGraphicsDriverUniforms()`, not `invalidateDriverUniforms()`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/ContextVk.cpp;l\u003d5598;drc\u003db3eab4fd06ddbeee84b37224f4cc9d78094fc2f7\n\nShould we change the switch case for `DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING` to call `invalidateDriverUniforms()`?",
+      "revId": "32d4065f7be702151e9bf904dd61f928ebd6fa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
