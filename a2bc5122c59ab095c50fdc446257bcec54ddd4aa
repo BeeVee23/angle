@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e81c0a1_952b99b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-12T17:04:45Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6ab42e37_f0441c6e",
+      "revId": "a2bc5122c59ab095c50fdc446257bcec54ddd4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54095b1c_52ba7936",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-02-12T16:26:02Z",
       "side": 1,
       "message": "Another case for why it\u0027s good to have an internal API to get these info directly instead of using the entry-point-y `getInfo()` API.\n\n```suggestion\n                angle::Result getInfoResult \u003d device-\u003ecast\u003cDevice\u003e().getInfo(\n                        DeviceInfo::MaxWorkItemDimensions, sizeof(size_t), \u0026maxWorkItemDimensions,\n                        nullptr);\n                // MaxWorkItemDimensions is always handled\n                ASSERT(!IsError(getInfoResult));\n```",
+      "range": {
+        "startLine": 4138,
+        "startChar": 0,
+        "endLine": 4143,
+        "endChar": 17
+      },
+      "revId": "a2bc5122c59ab095c50fdc446257bcec54ddd4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7f2c11_31037348",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4143,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-12T17:04:45Z",
+      "side": 1,
+      "message": "Yupp, on the todo list... 😄\n\nDone.",
+      "parentUuid": "54095b1c_52ba7936",
       "range": {
         "startLine": 4138,
         "startChar": 0,
