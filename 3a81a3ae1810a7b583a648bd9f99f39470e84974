@@ -67,6 +67,24 @@
       "message": "In `BufferViewHelper`, we use `VkFormat` as the key. Slightly more efficient in case multiple `FormatID`s map to the same `VkFormat`.",
       "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3a550d_eab1548d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3419,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-12T02:55:56Z",
+      "side": 1,
+      "message": "to be more intuitive i\u0027d like to use the \"intended format\" i.e, the `binding.format` itself, wdyt?",
+      "parentUuid": "b4275190_3f56e5dc",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
