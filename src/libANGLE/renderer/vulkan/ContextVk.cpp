@@ -5622,10 +5622,12 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                         drawFramebufferVk->getState().getDimensions().height);
                     invalidateGraphicsDriverUniforms();
                 }
-                mGraphicsDriverUniforms.updateflipXY(
-                    mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
-                    drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1);
-                invalidateGraphicsDriverUniforms();
+                if (mGraphicsDriverUniforms.updateflipXY(
+                        mCurrentRotationDrawFramebuffer, isViewportFlipEnabledForDrawFBO(),
+                        drawFramebufferVk->getSamples(), drawFramebufferVk->getLayerCount() > 1))
+                {
+                    invalidateGraphicsDriverUniforms();
+                }
                 break;
             }
             case gl::state::DIRTY_BIT_RENDERBUFFER_BINDING:

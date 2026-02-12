@@ -129,11 +129,12 @@ class GraphicsDriverUniforms
         mDirtyBits.set(DIRTY_BIT_RENDER_AREA);
     }
 
-    void updateflipXY(SurfaceRotation rotation,
+    bool updateflipXY(SurfaceRotation rotation,
                       bool viewportFlipped,
                       uint32_t numSamples,
                       uint32_t layeredFramebuffer)
     {
+        bool dirty = false;
         bool flipX = false;
         bool flipY = false;
         // Y-axis flipping only comes into play with the default framebuffer (i.e. a swapchain
@@ -164,14 +165,26 @@ class GraphicsDriverUniforms
                 break;
         }
 
-        mUniformData.flipXY = MakeFlipUniform(flipX, flipY, viewportFlipped);
-        mDirtyBits.set(DIRTY_BIT_FLIP_XY);
+        bool flipXY = MakeFlipUniform(flipX, flipY, viewportFlipped);
+        if (mUniformData.flipXY != flipXY)
+        {
+            mUniformData.flipXY = flipXY;
+            mDirtyBits.set(DIRTY_BIT_FLIP_XY);
+            dirty = true;
+        }
 
         const uint32_t swapXY = IsRotatedAspectRatio(rotation);
-        SetBitField(mUniformData.misc.swapXY, swapXY);
-        SetBitField(mUniformData.misc.numSamples, numSamples);
-        SetBitField(mUniformData.misc.layeredFramebuffer, layeredFramebuffer);
-        mDirtyBits.set(DIRTY_BIT_MISC);
+        if (swapXY != mUniformData.misc.swapXY || numSamples != mUniformData.misc.numSamples ||
+            layeredFramebuffer != mUniformData.misc.layeredFramebuffer)
+        {
+            SetBitField(mUniformData.misc.swapXY, swapXY);
+            SetBitField(mUniformData.misc.numSamples, numSamples);
+            SetBitField(mUniformData.misc.layeredFramebuffer, layeredFramebuffer);
+            mDirtyBits.set(DIRTY_BIT_MISC);
+            dirty = true;
+        }
+
+        return dirty;
     }
 
     void updateAtomicCounterBufferOffset(vk::Renderer *renderer,
