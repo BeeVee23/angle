@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4a7b02_cefa4f4a",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6316,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-12T20:57:19Z",
+      "side": 1,
+      "message": "ref",
+      "range": {
+        "startLine": 6306,
+        "startChar": 0,
+        "endLine": 6316,
+        "endChar": 9
+      },
+      "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c90b1e57_ed2e87a8",
@@ -20,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d379044e_040e2d15",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6354,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-12T20:57:19Z",
+      "side": 1,
+      "message": "I saw above at `ref` that arrays of arrays are not allowed for uniforms so I think that check can be skipped.",
+      "parentUuid": "c90b1e57_ed2e87a8",
+      "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b1f7c0c_3f977fe4",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 6
@@ -31,6 +72,24 @@
       "writtenOn": "2026-02-12T20:04:47Z",
       "side": 1,
       "message": "Please move to `GLSLValidationTest.cpp`, it has helpers to verify that the shader fails for the reason we think it should fail.",
+      "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1526b686_5d86fa2e",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 22301,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-12T20:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1f7c0c_3f977fe4",
       "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
