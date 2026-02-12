@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f7ea15_0203d4c0",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18729,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-12T00:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a3135e_f2d0a484",
+      "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2457179_efcd4ccd",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "\u003e Did the test fail without the fix? I presume because baseLevelVk + levelCount in TextureVk::initImageViews was larger than the image\u0027s level count, right?\n\nyes and yes",
       "parentUuid": "e2457179_efcd4ccd",
+      "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd48b9b_d6db23a6",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 18733,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-12T00:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80472fd5_2e13d0c5",
       "revId": "5d608a6a8e00acfaf01d44ab8415f5b51ae1d41f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
