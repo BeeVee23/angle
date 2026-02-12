@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e472ad93_23b8b652",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-12T21:56:52Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Can we consider adding more clarification in comments? For example:\n\n```\n2. Check for missing rules using passed defaults from ANGLE rules\nIf packages listed in a4a_rules.json are not present in Settings.Global, apply the settings specified in a4a_rules.json to Settings.Global\n```",
+      "parentUuid": "75445704_eff35e91",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c40b42_7b7b76fb",
