@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc77d050_0545b356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-02-12T16:02:30Z",
+      "side": 1,
+      "message": "Rebased to try to get mac-angle-chromium-try to pass as it appears that it should be unaffected by this CL.\n\nTested with Huuuge Casino (GLES3.2) as well as with GLES1 apps Street Fighter IV CE and Swordigo, both trace and replay fine in native and Vulkan mode.",
+      "revId": "ded7a8bfd90c187e432b3951433c5043e6abd85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
