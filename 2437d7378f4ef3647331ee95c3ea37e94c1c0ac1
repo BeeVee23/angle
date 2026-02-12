@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90b1e57_ed2e87a8",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6354,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T20:04:47Z",
+      "side": 1,
+      "message": "The UBO could be an array of array, but that doesn\u0027t practically apply to the circumstances under which this flag matters. You could perhaps `ASSERT(arraySizes \u003d\u003d nullptr || arraySizes-\u003esize() \u003d\u003d 1)`.\n\nIf you do that, you might consider also dropping the check for every other stage than VS/FS?",
+      "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1f7c0c_3f977fe4",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 22301,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-12T20:04:47Z",
+      "side": 1,
+      "message": "Please move to `GLSLValidationTest.cpp`, it has helpers to verify that the shader fails for the reason we think it should fail.",
+      "revId": "2437d7378f4ef3647331ee95c3ea37e94c1c0ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
