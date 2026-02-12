@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61035d8b_645fb634",
+        "filename": "src/android_system_settings/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-12T21:34:50Z",
+      "side": 1,
+      "message": "Oh right, forgot to update that, done",
+      "parentUuid": "8227ed8c_a0400d6c",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "133111a5_6f1eadf4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75445704_eff35e91",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-12T21:34:50Z",
+      "side": 1,
+      "message": "getDriverSelectionValue is checking if the current selection value in global settings is DEFAULT or not, and only use the \"default\" value from ANGLE rule",
+      "parentUuid": "133111a5_6f1eadf4",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c40b42_7b7b76fb",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-02-12T19:00:11Z",
       "side": 1,
       "message": "Should we add `.trim()` to each pkgs and vals after splitting by \",\"? In case user run adb commands but leave a space between each package name: e.g. `adb shell settings put global \"com.android.calculator2, com.example.app\"`",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bdf47b_23830fd5",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-12T21:34:50Z",
+      "side": 1,
+      "message": "GraphicsEnvironment.java doesn\u0027t trim and won\u0027t handle such invalid user input so I think we can keep it as it is.",
+      "parentUuid": "37c40b42_7b7b76fb",
       "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
