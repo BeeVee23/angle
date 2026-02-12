@@ -233,7 +233,7 @@ unsigned int ResourcesHLSL::assignUniformRegister(const TType &type,
         registerIndex = mUniformRegister;
     }
 
-    if (uniform->name == "angle_DrawID" && uniform->mappedName == "angle_DrawID")
+    if (uniform->name == "angle_DrawID")
     {
         mUniformRegisterMap["gl_DrawID"] = registerIndex;
     }
@@ -242,7 +242,7 @@ unsigned int ResourcesHLSL::assignUniformRegister(const TType &type,
         mUniformRegisterMap[uniform->name] = registerIndex;
     }
 
-    if (uniform->name == "angle_BaseVertex" && uniform->mappedName == "angle_BaseVertex")
+    if (uniform->name == "angle_BaseVertex")
     {
         mUniformRegisterMap["gl_BaseVertex"] = registerIndex;
     }
