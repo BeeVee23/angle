@@ -1001,17 +1001,6 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
                 return false;
             }
         }
-
-        // https://crbug.com/437678149:
-        // On Metal, if ANGLE internal uniforms are not placed on the top of ANGLE_UserUniforms
-        // struct, the other user-defined uniforms are not intercepted correctly by the shader code.
-        // Sort user-defined uniforms first before adding ANGLE internal uniforms like angle_DrawID
-        // on top of them, so that the sort doesn't reorder the ANGLE internal uniforms and trigger
-        // the bug on Metal.
-        if (!sortUniforms(root))
-        {
-            return false;
-        }
     }
 
     if (compileOptions.emulateGLDrawID &&
@@ -1041,6 +1030,14 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         if (!EmulateGLFragColorBroadcast(this, root, mResources.MaxDrawBuffers,
                                          mResources.MaxDualSourceDrawBuffers, &mOutputVariables,
                                          &mSymbolTable, mShaderVersion))
+        {
+            return false;
+        }
+    }
+
+    if (!useIR)
+    {
+        if (!sortUniforms(root))
         {
             return false;
         }
