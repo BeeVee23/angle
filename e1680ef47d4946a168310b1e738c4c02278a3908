@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8227ed8c_a0400d6c",
+        "filename": "src/android_system_settings/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-12T19:00:11Z",
+      "side": 1,
+      "message": "Should this line be updated? Now that when developer options are disabled, we no longer clear the settings.",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "133111a5_6f1eadf4",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 3
@@ -14,6 +31,23 @@
       "writtenOn": "2026-02-12T18:48:33Z",
       "side": 1,
       "message": "I don\u0027t quite understand the code logic: why are adding `mDriverSelectionValues.add(DRIVER_SELECTION_ANGLE)` when the driver selection value for the package is `DRIVER_SELECTION_DEFAULT`?",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c40b42_7b7b76fb",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-12T19:00:11Z",
+      "side": 1,
+      "message": "Should we add `.trim()` to each pkgs and vals after splitting by \",\"? In case user run adb commands but leave a space between each package name: e.g. `adb shell settings put global \"com.android.calculator2, com.example.app\"`",
       "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
