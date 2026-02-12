@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5146f874_163b54f5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6766,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-12T13:52:37Z",
+      "side": 1,
+      "message": "if format was respecified in the shader then the `textureVk-\u003egetBufferView` call above would take care of refreshing the imageview and hence the `infoDesc` would end up being updated. do we need to do anything else?",
+      "parentUuid": "e6ddaf12_a4f2e932",
+      "revId": "3a81a3ae1810a7b583a648bd9f99f39470e84974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "272862ce_db43bce4",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 2
