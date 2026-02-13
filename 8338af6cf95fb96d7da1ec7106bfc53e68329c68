@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e883655_2c6d58ac",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-13T04:58:02Z",
+      "side": 1,
+      "message": "How do we make sure it won\u0027t trigger the bug in https://crbug.com/437678149?",
+      "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
