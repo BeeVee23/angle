@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b80a394_41aa18fd",
+        "filename": "build",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2026-02-13T09:47:47Z",
+      "side": 1,
+      "message": "Adding a comment to prevent submission, since we\u0027re waiting for the manual roll in crrev.com/c/7573880",
+      "revId": "ab4f10d181133b25ebc18c4204db303a881376d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
