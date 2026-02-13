@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8ed1d9_bbf71823",
+        "filename": "src/android_system_settings/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-13T05:55:51Z",
+      "side": 1,
+      "message": "Do you mean:\n\nThe ANGLE Settings UI can be launched in Settings app named \"ANGLE Preferences\"?",
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c83311_29a72216",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-13T05:55:51Z",
+      "side": 1,
+      "message": "Do you mean: \"Check if the current global settings value doesn\u0027t have packages listed in a4a_rules.json\"?",
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
