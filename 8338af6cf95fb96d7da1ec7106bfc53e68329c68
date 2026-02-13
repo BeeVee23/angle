@@ -34,6 +34,24 @@
       "parentUuid": "6e883655_2c6d58ac",
       "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1ed6f3_bf910686",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-13T05:42:24Z",
+      "side": 1,
+      "message": "Unfortunately the test in https://chromium-review.googlesource.com/c/angle/angle/+/6847281 was not a test that can reproduce the bug in https://crbug.com/437678149. Geoff was following the bug description and use https://jsfiddle.net/nh3rpjev/57/ in chrome browser to repro the bug and verify the fix. It would be best to use the same method to check if this change will trigger the same bug.",
+      "parentUuid": "dab09872_3ca65faa",
+      "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
