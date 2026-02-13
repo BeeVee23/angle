@@ -9,6 +9,7 @@
 #ifndef LIBANGLE_RENDERER_GL_EGL_SYNCEGL_H_
 #define LIBANGLE_RENDERER_GL_EGL_SYNCEGL_H_
 
+#include <memory>
 #include "libANGLE/renderer/EGLSyncImpl.h"
 
 namespace egl
@@ -48,7 +49,7 @@ class SyncEGL final : public EGLSyncImpl
   private:
     const FunctionsEGL *mEGL;
 
-    EGLSync mSync;
+    std::shared_ptr<EGLSync> mSync;
 };
 
 }  // namespace rx
