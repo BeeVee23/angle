@@ -16,6 +16,46 @@
       "message": "Rebased to try to get mac-angle-chromium-try to pass as it appears that it should be unaffected by this CL.\n\nTested with Huuuge Casino (GLES3.2) as well as with GLES1 apps Street Fighter IV CE and Swordigo, both trace and replay fine in native and Vulkan mode.",
       "revId": "ded7a8bfd90c187e432b3951433c5043e6abd85d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cab8383_59b81a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-13T21:08:55Z",
+      "side": 1,
+      "message": "LGTM, thanks Mark!  Just one nit about the comment location.",
+      "revId": "ded7a8bfd90c187e432b3951433c5043e6abd85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728567a4_cbfc8b91",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8624,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-13T21:08:55Z",
+      "side": 1,
+      "message": "Can you move this comment inside the case but before the GLES1 check?",
+      "range": {
+        "startLine": 8623,
+        "startChar": 0,
+        "endLine": 8624,
+        "endChar": 48
+      },
+      "revId": "ded7a8bfd90c187e432b3951433c5043e6abd85d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
