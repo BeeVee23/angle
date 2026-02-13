@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f47d60_286a4b7b",
+        "filename": "src/compiler/translator/ir/src/compile.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-13T06:02:21Z",
+      "side": 1,
+      "message": "```suggestion\n    opt-\u003eselect_viewport_layer_in_emulated_multiview \u003d options.selectViewInNvGLSLVertexShader;\n```",
+      "range": {
+        "startLine": 142,
+        "startChar": 9,
+        "endLine": 142,
+        "endChar": 52
+      },
+      "revId": "b9aae5487e174d340d8f90ce202396082d32563c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98aaaa3b_5e67045d",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-13T06:02:21Z",
+      "side": 1,
+      "message": "```suggestion\n        select_viewport_layer_in_emulated_multiview: bool,\n```",
+      "range": {
+        "startLine": 188,
+        "startChar": 8,
+        "endLine": 188,
+        "endChar": 51
+      },
+      "revId": "b9aae5487e174d340d8f90ce202396082d32563c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
