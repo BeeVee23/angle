@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd71af61_4bf336c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-13T22:19:12Z",
+      "side": 1,
+      "message": "It\u0027s the same ID, I don\u0027t know if the automerger will complain? Do we need Merged-In?",
+      "parentUuid": "2cdaed55_a090e82d",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "72f87890ec3550bb117033a2e6a468039bcf751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4d8cefbb_84f63a16",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-02-13T22:15:59Z",
       "side": 1,
       "message": "Actually I have a question, since this downstream fix was added back in 2024, does it mean buildling the OSS version of ANGLE package and install the apk to update the system UI isn\u0027t an option? Otherwise it would have been broken?",
+      "revId": "72f87890ec3550bb117033a2e6a468039bcf751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28324310_76fe702b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-13T22:19:12Z",
+      "side": 1,
+      "message": "I guess this is WAI, the open source and internal main package uses different package names, and the settings UI only recognizes  `com.android.angle` but not the OSS `org.chromium.angle`",
+      "parentUuid": "ecf79041_3118d389",
       "revId": "72f87890ec3550bb117033a2e6a468039bcf751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
