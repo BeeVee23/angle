@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde0aaa9_efc4dd2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-13T05:28:46Z",
+      "side": 1,
+      "message": "The `ShaderVariable`s that `CollectVariables()` gathers. It\u0027s what the front-end uses to know what interface variables there are in the shader.",
+      "parentUuid": "2c178660_38304fc0",
+      "revId": "12719e7379ac1d1d41d7ff32ed40bb0732811334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b17809_d31b0135",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-13T04:55:57Z",
       "side": 1,
       "message": "There was a bug https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/Compiler.cpp;l\u003d1032;drc\u003d558b061145b94684dfeb3b94db91e2ea60225a21 where the ANGLE internal uniforms have to be placed at the top of uniform declarations, and they are not supposed to be sorted. Will this change intend to sort the internal uniforms? Or when you say \"This didn\u0027t play well with uniform sorting\", you meant this comment: \n\n```\n// DeclareGlobalVariable prepends to the declarations, but the uniforms are appended.  So if both base vertex and instance variables are added, the order doesn\u0027t match.  Fix that here.\n```",
+      "revId": "12719e7379ac1d1d41d7ff32ed40bb0732811334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1cdb5b_71cab360",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-13T05:28:46Z",
+      "side": 1,
+      "message": "I meant the fact that you had to move `sortUniforms()` up. As you noticed in the next CL, it can be moved back down again.",
+      "parentUuid": "c6b17809_d31b0135",
       "revId": "12719e7379ac1d1d41d7ff32ed40bb0732811334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
