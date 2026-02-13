@@ -45,7 +45,7 @@ vars = {
   'checkout_angle_mesa': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': 'c20ea2818f50051773ebfd097a5930e40b7a9a5a',
+  'chromium_revision': 'fb186c5a89514fdb8a56483217932a9c474df224',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
@@ -78,7 +78,7 @@ vars = {
   # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling catapult
   # and whatever else without interference from each other.
-  'catapult_revision': 'e9b441c153fa2bd5327a2d798bd9a528f203f38d',
+  'catapult_revision': '520359912034c843ec1903864f88182b1afb88d1',
 
   # the commit queue can handle CLs rolling Fuchsia sdk
   # and whatever else without interference from each other.
@@ -531,7 +531,7 @@ vars = {
 deps = {
 
   'build': {
-    'url': Var('chromium_git') + '/chromium/src/build.git@127eb430bc3cc21a2e937ded944ab85197e229c8',
+    'url': Var('chromium_git') + '/chromium/src/build.git@bc3e93b3c459cfa0bb6bef8944b6398bbd9a7be8',
     'condition': 'not build_with_chromium',
   },
 
@@ -590,7 +590,7 @@ deps = {
   },
 
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@4dfcb6ce65c1110ef49d6991dfb52741305f0434',
+    'url': '{chromium_git}/chromium/src/testing@f8550ce1adedefd3f398c3573ae5a91b3eab2e75',
     'condition': 'not build_with_chromium',
   },
 
@@ -1050,7 +1050,7 @@ deps = {
   },
 
   'third_party/rust': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/rust@70f4d8276c08eb40c1ad4290e0cdafb5daa08260',
+    'url': Var('chromium_git') + '/chromium/src/third_party/rust@4dd93ea5574b162596c3440e0394183d123baa28',
     'condition': 'not build_with_chromium',
   },
 
@@ -1161,7 +1161,7 @@ deps = {
   },
 
   'tools/android': {
-    'url': Var('chromium_git') + '/chromium/src/tools/android@58d18d4484c1c6b9788d1175d50f828f586bf801',
+    'url': Var('chromium_git') + '/chromium/src/tools/android@d40c8ece9ac5de1dbdd0c086185c23d795c09670',
     'condition': 'checkout_android and not build_with_chromium',
   },
 
@@ -1205,7 +1205,7 @@ deps = {
   },
 
   'tools/perf': {
-    'url': Var('chromium_git') + '/chromium/src/tools/perf@326ee3fea626223d7f2d48626e00f2d2854a9074',
+    'url': Var('chromium_git') + '/chromium/src/tools/perf@8c516e4f19a26742ecc8b9edab6e56fff2fb7a99',
     'condition': 'not build_with_chromium',
   },
 
