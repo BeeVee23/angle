@@ -16,6 +16,24 @@
       "message": "How do we make sure it won\u0027t trigger the bug in https://crbug.com/437678149?",
       "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab09872_3ca65faa",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-13T05:30:48Z",
+      "side": 1,
+      "message": "I\u0027m relying on the test you\u0027ve added when moving this up.\n\nI see now (https://chromium-review.googlesource.com/c/angle/angle/+/6847281) that it\u0027s a compiler test though, I\u0027ll port it to end2end tomorrow to be extra sure.",
+      "parentUuid": "6e883655_2c6d58ac",
+      "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
