@@ -16,6 +16,23 @@
       "message": "This is to cherrypick back the change to upstream to unblock the other change from merge conflict.",
       "revId": "72f87890ec3550bb117033a2e6a468039bcf751e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf79041_3118d389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-13T22:15:59Z",
+      "side": 1,
+      "message": "Actually I have a question, since this downstream fix was added back in 2024, does it mean buildling the OSS version of ANGLE package and install the apk to update the system UI isn\u0027t an option? Otherwise it would have been broken?",
+      "revId": "72f87890ec3550bb117033a2e6a468039bcf751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
