@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c178660_38304fc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-13T04:56:43Z",
+      "side": 1,
+      "message": "What does \"reflection info\" mean?",
+      "revId": "12719e7379ac1d1d41d7ff32ed40bb0732811334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6b17809_d31b0135",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
