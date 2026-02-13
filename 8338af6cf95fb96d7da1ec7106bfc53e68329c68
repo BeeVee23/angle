@@ -52,6 +52,24 @@
       "parentUuid": "dab09872_3ca65faa",
       "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb7ddfa_f9b56ad8",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-13T19:26:32Z",
+      "side": 1,
+      "message": "Got it. I don\u0027t know how `bool` was problematic but only on mac. I could reproduce it with using a mediump uniform that definitely gets sorted before the gl_DrawID etc uniforms. Verified that the tests as modified in this CL fail before https://chromium-review.googlesource.com/c/angle/angle/+/7571632 if I move `sortUniforms` later, and pass after it.",
+      "parentUuid": "8a1ed6f3_bf910686",
+      "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
