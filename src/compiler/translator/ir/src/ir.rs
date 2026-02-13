@@ -2930,6 +2930,47 @@ impl IRMeta {
             )
         }
     }
+    // Declare a global variable to cache the contents of an interface variable.  The original
+    // variable is replaced with the global variable and a new id is assigned to the interface
+    // variable and returned.  This way, the shader does not need to be modified except for
+    // possibly writing to the cache variable at the start of shader and reading from it at the
+    // end.
+    pub fn declare_cached_global_for_variable(
+        &mut self,
+        variable_id: VariableId,
+        cache_name: &'static str,
+    ) -> (VariableId, TypedId) {
+        let variable = self.get_variable_mut(variable_id);
+
+        // Replace the variable with a private global.
+        let original_name = std::mem::replace(&mut variable.name, Name::new_temp(cache_name));
+        let type_id = variable.type_id;
+        let precision = variable.precision;
+        let original_decorations =
+            std::mem::replace(&mut variable.decorations, Decorations::new_none());
+        let original_built_in = std::mem::take(&mut variable.built_in);
+        let is_static_use = variable.is_static_use;
+        debug_assert!(variable.initializer.is_none());
+        debug_assert!(variable.scope == VariableScope::Global);
+        debug_assert!(!variable.is_const);
+        debug_assert!(!variable.is_dead_code_eliminated);
+
+        // Create a new variable for the original one.
+        let (new_id, new_typed_id) = self.declare_variable(
+            original_name,
+            type_id,
+            precision,
+            original_decorations,
+            original_built_in,
+            None,
+            VariableScope::Global,
+        );
+        if is_static_use {
+            self.get_variable_mut(new_id).is_static_use = true;
+        }
+
+        (new_id, new_typed_id)
+    }
 
     // Used only by builder.rs.  Transformations should set the initializer at the same time as
     // declaring the variable with `declare_variable`.
