@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cb4c44_c75e2862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-13T22:10:59Z",
+      "side": 1,
+      "message": "Thanks to Cody who offered to manually test this and pointed out that there is merge conflict when merging this back to main. I did run into conflict when merging back to oss but didn\u0027t pay attention why, and now I figured out we need to cherrypick a downstream-only patch back up. So I cherrypicked that and updated the dependency chain here.",
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f8ed1d9_bbf71823",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9288d3d3_9b8a6941",
+        "filename": "src/android_system_settings/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-13T22:10:59Z",
+      "side": 1,
+      "message": "Fixed!",
+      "parentUuid": "6f8ed1d9_bbf71823",
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31c83311_29a72216",
@@ -31,6 +66,24 @@
       "writtenOn": "2026-02-13T05:55:51Z",
       "side": 1,
       "message": "Do you mean: \"Check if the current global settings value doesn\u0027t have packages listed in a4a_rules.json\"?",
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6aa030_db56d948",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-13T22:10:59Z",
+      "side": 1,
+      "message": "Sorry I figured out my issue, the AI generated update / fix doesn\u0027t auto-save. Fixed!",
+      "parentUuid": "31c83311_29a72216",
       "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
