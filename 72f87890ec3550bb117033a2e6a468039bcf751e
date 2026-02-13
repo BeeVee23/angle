@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdaed55_a090e82d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-13T22:17:37Z",
+      "side": 1,
+      "message": "Do we have precedence for upstreaming? i.e. is using the same ID the right approach?\n\nMaybe it is since this is two different gerrit instances.  I don\u0027t see any `Merged-In` in our history.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "72f87890ec3550bb117033a2e6a468039bcf751e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4d8cefbb_84f63a16",
