@@ -88,6 +88,24 @@
       "parentUuid": "3eb7ddfa_f9b56ad8",
       "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33e9c6d_c684028f",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-14T00:40:43Z",
+      "side": 1,
+      "message": "resolved offline. The bug https://issues.chromium.org/issues/437678149 was because `emulation-with-uniform` passes place the `gl_DrawID` at the top of the reflection info, so we have to make `gl_DrawID` be placed at the top of AST uniform declaration block, otherwise there is a mismatch between the AST code and the reflection info.\n\nWith this change https://chromium-review.googlesource.com/c/angle/angle/+/7571632, the `emulation-with-uniform` passes no longer place `gl_DrawID` at the top of the reflection info. CollectVariables() now collects every uniforms in the sorted order, and the reflection info matches with the AST blocks.",
+      "parentUuid": "634e081e_54268fb3",
+      "revId": "8338af6cf95fb96d7da1ec7106bfc53e68329c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
