@@ -557,7 +557,22 @@ angle::Result FramebufferGL::clear(const gl::Context *context, GLbitfield mask)
 
     if (!RequiresMultiviewClear(mState, context->getState().isScissorTestEnabled()))
     {
-        functions->clear(mask);
+        if (mState.getEnabledDrawBuffers().hasGaps() && (mask & GL_COLOR_BUFFER_BIT) != 0 &&
+            GetVersionString(functions).find("Mesa") != std::string::npos)
+        {
+            const auto &clearColor = context->getState().getColorClearValue();
+            for (size_t drawBufferIdx : mState.getEnabledDrawBuffers())
+            {
+                functions->clearBufferfv(GL_COLOR, static_cast<GLint>(drawBufferIdx),
+                                         clearColor.data());
+            }
+            mask &= ~GL_COLOR_BUFFER_BIT;
+        }
+
+        if (mask != 0)
+        {
+            functions->clear(mask);
+        }
     }
     else
     {
