@@ -69,6 +69,24 @@
       "parentUuid": "6d0ea09d_44b46a62",
       "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6602d4_3e28e6c5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 5845,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-15T16:54:56Z",
+      "side": 1,
+      "message": "yeah, looks like there are multiple ways of doing the same thing, let me see if i can streamline them",
+      "parentUuid": "f8c294b2_9d2f6ac8",
+      "revId": "b6e63728dd468e80ffa8e3d25b1cca007a6c3642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
