@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3133fb6838fc238cf80b363ea2cf04ed7cb4d0af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca7a0c1_198a12b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-16T18:37:46Z",
+      "side": 1,
+      "message": "Not triggering CQ, since I suspect this will conflict with https://chromium-review.googlesource.com/c/angle/angle/+/7577420.",
+      "revId": "3133fb6838fc238cf80b363ea2cf04ed7cb4d0af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
