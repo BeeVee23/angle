@@ -16,6 +16,24 @@
       "message": "Should `float[]`, `vec*[]`, and `mat*[]` array types be placed after \"Other scalar\" and \"other vector\" types?\n\n```\n // - Other scalar\n // - Other vector\n // - float[]\n // - vec*[] (with the same suborder as above)\n // - mat*[] (with the same suborder as above)\n // - Other scalar array\n // - Other vector array\n // - Structs and Opaque types\n```",
       "revId": "69b4214558226808786cfe235b18f8fdfd433110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e139617d_2ef8acb1",
+        "filename": "src/compiler/translator/ir/src/transform/sort_uniforms.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-17T14:17:28Z",
+      "side": 1,
+      "message": "I figured we might pack them with fp16, so it\u0027s better to have float-y types be together.",
+      "parentUuid": "439d0c09_a3a4864f",
+      "revId": "69b4214558226808786cfe235b18f8fdfd433110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
