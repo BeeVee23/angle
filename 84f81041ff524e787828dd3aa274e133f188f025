@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41141be2_7d8c31e3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-17T14:38:52Z",
+      "side": 1,
+      "message": "I\u0027m still pretty sure you can\u0027t do these when `MemoryObjectVk::createImage` is using this function. For those images, the external create info must be used _exactly as is_.\n\nThe commit message lists a number of things, might I suggest creating a separate CL for each? Like, \"unify ImageFormats and ImageListFormats data types\" and some others should be fairly straightforward. Then we can look deeper into `DeriveCreateInfoPNext` in a hopefully simpler CL.",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
