@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75985ac9_b7df204c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5780,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-17T17:51:06Z",
+      "side": 1,
+      "message": "`imageFormats`",
+      "range": {
+        "startLine": 5780,
+        "startChar": 17,
+        "endLine": 5780,
+        "endChar": 24
+      },
+      "revId": "1dad8099914122e8823c08ccf526fb89dc63f217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c083a97_d4faaee5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-17T17:51:06Z",
+      "side": 1,
+      "message": "`imageFormats`",
+      "range": {
+        "startLine": 5785,
+        "startChar": 83,
+        "endLine": 5785,
+        "endChar": 90
+      },
+      "revId": "1dad8099914122e8823c08ccf526fb89dc63f217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4395f71c_16f6d983",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-17T17:51:06Z",
+      "side": 1,
+      "message": "`imageFormats`",
+      "range": {
+        "startLine": 2304,
+        "startChar": 22,
+        "endLine": 2304,
+        "endChar": 29
+      },
+      "revId": "1dad8099914122e8823c08ccf526fb89dc63f217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
