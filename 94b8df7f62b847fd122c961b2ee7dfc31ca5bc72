@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953274d3_181877b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-17T19:43:10Z",
+      "side": 1,
+      "message": "Interestingly simple, but I\u0027m wondering, is this an improvement? What does `VK_FORMAT_A8_UNORM_KHR` give us?",
+      "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
