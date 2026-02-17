@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e3d027_83978a50",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2026-02-17T16:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79e7c698_1b9f17c9",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 81
+      },
+      "revId": "e4c18a7d481c9e14f1a3f69e17b1b643dd513eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1683f982_752ef873",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-02-12T20:10:49Z",
       "side": 1,
       "message": "This whole block would be great to put into a helper function. `GetDepthOnlyFormat` and `GetStencilOnlyFormat`.",
+      "range": {
+        "startLine": 650,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 5
+      },
+      "revId": "e4c18a7d481c9e14f1a3f69e17b1b643dd513eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d312cc90_8cd01531",
+        "filename": "src/libANGLE/renderer/wgpu/wgpu_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1516597
+      },
+      "writtenOn": "2026-02-17T16:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1683f982_752ef873",
       "range": {
         "startLine": 650,
         "startChar": 4,
