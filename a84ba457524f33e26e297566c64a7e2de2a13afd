@@ -16,6 +16,24 @@
       "message": "Why not remove the `pointer` parameter instead?",
       "revId": "a84ba457524f33e26e297566c64a7e2de2a13afd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5e5e5b_3ba489ab",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6974,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-17T14:36:05Z",
+      "side": 1,
+      "message": "Mostly for easier reviewing and better scoping of this CL. A follow up CL will update the non-pointer functions together with removing the parameter.",
+      "parentUuid": "e8cd7f18_80bfc55b",
+      "revId": "a84ba457524f33e26e297566c64a7e2de2a13afd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
