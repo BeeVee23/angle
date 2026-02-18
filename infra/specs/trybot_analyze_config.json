@@ -5,5 +5,12 @@
             "DEPS",
             "infra/specs/.*"
         ]
+    },
+    "try": {
+        "exclusions": [
+            ".vpython3",
+            "DEPS",
+            "infra/specs/.*"
+        ]
     }
 }
