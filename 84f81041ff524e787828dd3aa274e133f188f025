@@ -51,6 +51,24 @@
       "parentUuid": "41141be2_7d8c31e3",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b18701_384f5971",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-18T19:49:37Z",
+      "side": 1,
+      "message": "next up -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7590218",
+      "parentUuid": "24b7a4e3_d2865170",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
