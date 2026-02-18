@@ -33,6 +33,23 @@
       "message": "Swapping reviewers to Amirali, who removed the condition for webgl in https://chromium-review.googlesource.com/c/angle/angle/+/7009068",
       "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd147495_a1a86d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-02-18T15:38:11Z",
+      "side": 1,
+      "message": "Backend reports support for `robustBufferAccessBehaviorKHR`. This caused `mBufferAccessValidationEnabled` to be `false`\n\nBut WebGL requires GL_INVALID_OPERATION error for out-of-bounds accesses",
+      "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
