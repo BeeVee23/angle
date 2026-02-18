@@ -16,6 +16,23 @@
       "message": "PTAL\n\nKicking off an led build to confirm that this fixes the issue.",
       "revId": "c220d24c1f60ab68a3ef056138be53167a727c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450d0226_a3cc7e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-18T19:27:09Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t see this before uploading https://chromium-review.googlesource.com/c/angle/angle/+/7587903/2.\nWe can either land this, and I\u0027ll restrict my CL to just disabling retries, or we can land mine directly.",
+      "revId": "c220d24c1f60ab68a3ef056138be53167a727c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
