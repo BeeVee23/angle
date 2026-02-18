@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08458141_adbbb965",
+        "filename": "src/libANGLE/renderer/wgpu/ContextWgpu.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-02-18T22:03:36Z",
+      "side": 1,
+      "message": "Now that we\u0027re calling this on every framebuffer change, can you add some logic to `RenderPipelineDesc::setColorWriteMask` to return if the pipeline state changed and potentially skip the invalidation?",
+      "range": {
+        "startLine": 1010,
+        "startChar": 4,
+        "endLine": 1010,
+        "endChar": 35
+      },
+      "revId": "04baca064899514af4eb4f96342257903fe7f8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
