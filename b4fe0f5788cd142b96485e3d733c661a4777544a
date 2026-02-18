@@ -68,6 +68,24 @@
       "parentUuid": "bd147495_a1a86d23",
       "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc082add_09d8ac02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-18T16:36:43Z",
+      "side": 1,
+      "message": "The WebGL position is as follows: if the platform has robust access, then draw calls that might go OOB do not generate any errors.",
+      "parentUuid": "8fe3d648_35c9d28a",
+      "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
