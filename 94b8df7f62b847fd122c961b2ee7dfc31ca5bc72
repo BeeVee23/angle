@@ -106,6 +106,24 @@
       "parentUuid": "f720e48e_386085b1",
       "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f82aca_50101280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-02-18T23:56:25Z",
+      "side": 1,
+      "message": "No problem 😊\nMakes sense. I have updated the bug.\nThank you!",
+      "parentUuid": "0a6fac7f_5ce9e287",
+      "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
