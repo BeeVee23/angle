@@ -52,6 +52,24 @@
       "parentUuid": "f311748d_9ed99400",
       "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84973097_1e9df0ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-02-18T16:40:33Z",
+      "side": 1,
+      "message": "The idea was that ANGLE emulation path might be eventually removed if/when all Vulkan drivers support A8 directly.",
+      "parentUuid": "fb86ee71_e25ddc5a",
+      "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
