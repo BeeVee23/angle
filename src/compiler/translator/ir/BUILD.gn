@@ -18,6 +18,8 @@ angle_translator_ir_sources = [
   "src/output.rs",
   "src/output/glsl.rs",
   "src/output/legacy.rs",
+  "src/output/wgsl.rs",
+  "src/output/wgsl/output_wgsl.rs",
   "src/transform.rs",
   "src/transform/astify.rs",
   "src/transform/clamp_point_size.rs",
