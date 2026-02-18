@@ -4668,9 +4668,12 @@ void Context::updateCaps()
 
     // If we are in a WebGL or robust access context and the back-end does not support robust buffer
     // access behaviour, we need to validate the buffer bounds manually.
+    // WebGL requires buffer access validation because the spec mandates INVALID_OPERATION errors
+    // for out-of-bounds access.
     mRequiresRobustBehavior = mState.isWebGL() || mState.hasRobustAccess();
     mBufferAccessValidationEnabled =
-        !mSupportedExtensions.robustBufferAccessBehaviorKHR && mRequiresRobustBehavior;
+        mState.isWebGL() ||
+        (!mSupportedExtensions.robustBufferAccessBehaviorKHR && mRequiresRobustBehavior);
 
     // Cache this in the VertexArrays. They need to check it in state change notifications.
     // Note: vertex array objects are private to context and so the map doesn't need locking
