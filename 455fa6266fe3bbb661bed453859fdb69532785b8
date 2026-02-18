@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b0f0ce_ee58b27c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-18T19:39:03Z",
+      "side": 1,
+      "message": "Needs to be rebased on top of https://chromium-review.googlesource.com/c/angle/angle/+/7587903 once it lands.",
+      "revId": "455fa6266fe3bbb661bed453859fdb69532785b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
