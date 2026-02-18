@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e62079_cdd72b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-18T19:23:57Z",
+      "side": 1,
+      "message": "PTAL at the new approach.\nNow we really have no way to test it before landing, but I copied it from here https://chromium-review.googlesource.com/c/chromium/src/+/5838550, so hope it works.",
+      "revId": "cc00f152954c1136ab81c37af70fd6a2232d3baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
