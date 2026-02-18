@@ -16,6 +16,23 @@
       "message": "Brian, PTAL.\nNot sure if \"try\" is the right name, maybe \"angle/try\"?",
       "revId": "e52d3a8834d116fd995a89abef4860825082ef24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada60697_6ec20de5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-18T18:46:23Z",
+      "side": 1,
+      "message": "Hmm, still \"No compile necessary\" in https://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/398/overview.\nNot sure if because I failed to configure it properly, or because it still uses the old config before this actually lands.",
+      "revId": "e52d3a8834d116fd995a89abef4860825082ef24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
