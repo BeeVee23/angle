@@ -33,6 +33,24 @@
       "message": "Hmm, still \"No compile necessary\" in https://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/398/overview.\nNot sure if because I failed to configure it properly, or because it still uses the old config before this actually lands.",
       "revId": "e52d3a8834d116fd995a89abef4860825082ef24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ff2bd0_b0eb6881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-18T18:53:44Z",
+      "side": 1,
+      "message": "I *think* that it should apply immediately. IIRC it\u0027s really only some of the generated stuff under `//infra/config/` that doesn\u0027t apply until it lands.\n\nSome of the legacy builders set `analyze_names` https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle/trybots.py;l\u003d43?q\u003d-file:%5Eout%20-file:%5Egen%20analyze%20angle%20file:recipe, perhaps we need to do the same for the new ones.",
+      "parentUuid": "ada60697_6ec20de5",
+      "revId": "e52d3a8834d116fd995a89abef4860825082ef24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
