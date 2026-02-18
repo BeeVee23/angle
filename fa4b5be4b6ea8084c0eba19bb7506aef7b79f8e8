@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844d85f7_c2db0fbc",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-18T03:02:34Z",
+      "side": 1,
+      "message": "There should be a way to compile this out in release builds. I\u0027m not actually really sure what it is, though. In `debug.rs`, I have this under a comment to look into it:\n\n```\n#[cfg(debug_assertions)]\n```\n\nDo you think you could try it out (like in `debug.rs` probably) and verify that verification can actually be skipped when asserts are off?",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
