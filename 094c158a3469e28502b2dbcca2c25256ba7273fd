@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb7b63d_2a010549",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-18T01:37:17Z",
+      "side": 0,
+      "message": "Can you remove all the format only changes here?  More important to preserve history than get all the curly braces at once.  Also allows us to easily find what the real changes are.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "094c158a3469e28502b2dbcca2c25256ba7273fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

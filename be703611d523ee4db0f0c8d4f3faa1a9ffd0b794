@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9e76cc3_60fbf88a",
+        "filename": "src/android_system_settings/res/xml/main.xml",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-18T01:37:17Z",
+      "side": 1,
+      "message": "This wasn\u0027t clear to me in the UI, like I couldn\u0027t find it at first.\nCan we give it its own `PreferenceCategory`, before `select_opengl_driver_title`?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31c83311_29a72216",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 5
@@ -84,6 +107,29 @@
       "side": 1,
       "message": "Sorry I figured out my issue, the AI generated update / fix doesn\u0027t auto-save. Fixed!",
       "parentUuid": "31c83311_29a72216",
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e72a2fd_b54a2c91",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-18T01:37:17Z",
+      "side": 1,
+      "message": "nit: Can you clean up the spacing here?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 24
+      },
       "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
