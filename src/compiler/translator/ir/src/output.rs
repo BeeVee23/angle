@@ -4,3 +4,4 @@
 
 pub mod glsl;
 pub mod legacy;
+pub mod wgsl;
