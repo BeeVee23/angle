@@ -16,6 +16,24 @@
       "message": "Interestingly simple, but I\u0027m wondering, is this an improvement? What does `VK_FORMAT_A8_UNORM_KHR` give us?",
       "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f311748d_9ed99400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-02-18T01:48:31Z",
+      "side": 1,
+      "message": "Not sure if it improves performance. I wonder if we can include a test that would fail if the swizzled R8 is used?",
+      "parentUuid": "953274d3_181877b5",
+      "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
