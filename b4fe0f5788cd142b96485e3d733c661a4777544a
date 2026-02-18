@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "219a18c3_efd17ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-02-18T12:59:15Z",
+      "side": 1,
+      "message": "PTAL. \nThis change fixes https://registry.khronos.org/webgl/sdk/tests/conformance/extensions/angle-instanced-arrays-out-of-bounds.html",
+      "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
