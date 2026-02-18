@@ -50,6 +50,24 @@
       "message": "Backend reports support for `robustBufferAccessBehaviorKHR`. This caused `mBufferAccessValidationEnabled` to be `false`\n\nBut WebGL requires GL_INVALID_OPERATION error for out-of-bounds accesses",
       "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe3d648_35c9d28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-18T15:47:02Z",
+      "side": 1,
+      "message": "Ok I see this test is basically marked as failing everywhere: https://source.chromium.org/chromium/chromium/src/+/main:content/test/gpu/gpu_tests/test_expectations/webgl_conformance_expectations.txt;l\u003d407;drc\u003de818e9a078b2bb2821a5f0341a7776500ebac7d1\n\nBut it seems that it was expected that https://github.com/KhronosGroup/WebGL/pull/2607 fixes it, and this regression sneaked in while the test was suppressed.\n\nThat said, the CPU validation to generate GL_INVALID_OPERATION is extremely expensive, and given the backend has robust access, I\u0027m not sure what value returning this error provides. So I\u0027d argue the better choice here would be to change the WebGL spec not to require this. Would you please open an issue about this in https://github.com/KhronosGroup/WebGL/issues so that it can be discussed?",
+      "parentUuid": "bd147495_a1a86d23",
+      "revId": "b4fe0f5788cd142b96485e3d733c661a4777544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
