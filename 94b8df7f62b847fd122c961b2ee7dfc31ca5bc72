@@ -34,6 +34,24 @@
       "parentUuid": "953274d3_181877b5",
       "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb86ee71_e25ddc5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-18T03:54:13Z",
+      "side": 1,
+      "message": "LUMA formats are neither renderable nor can be storage images (at least not in GLES). So as long as texture upload and sampling is handled, swizzled R8 should be fine. I\u0027m more worried that we might find a situation that using A8 directly has a bug; we never had a \"red channel can be emulated\" situation before, but at the same time there should be enough tests with upload and sample that the CL is most likely just fine.\n\nIn terms of performance, I\u0027m not sure it really makes a difference. Looking at where this came from: https://gitlab.khronos.org/vulkan/vulkan/-/issues/3234 and https://github.com/KhronosGroup/Vulkan-Docs/issues/1944, looks like the A8 format was specifically added for D3D emulation where it can be used as a storage image format.\n\n@lexa.knyazev@gmail.com what was the reason for suggesting we use this format?",
+      "parentUuid": "f311748d_9ed99400",
+      "revId": "94b8df7f62b847fd122c961b2ee7dfc31ca5bc72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
