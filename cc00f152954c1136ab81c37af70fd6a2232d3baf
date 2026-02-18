@@ -16,6 +16,24 @@
       "message": "PTAL at the new approach.\nNow we really have no way to test it before landing, but I copied it from here https://chromium-review.googlesource.com/c/chromium/src/+/5838550, so hope it works.",
       "revId": "cc00f152954c1136ab81c37af70fd6a2232d3baf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c844c8_c9d85aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-18T19:28:47Z",
+      "side": 1,
+      "message": "led run with the analyze name manually added to the JSON build definition works as expected https://ci.chromium.org/ui/p/angle/builders/try.shadow/angle-cq-linux-x64-rel/2/infra",
+      "parentUuid": "63e62079_cdd72b95",
+      "revId": "cc00f152954c1136ab81c37af70fd6a2232d3baf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
