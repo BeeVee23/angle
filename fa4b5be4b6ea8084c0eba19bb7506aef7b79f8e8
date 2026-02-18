@@ -16,6 +16,24 @@
       "message": "There should be a way to compile this out in release builds. I\u0027m not actually really sure what it is, though. In `debug.rs`, I have this under a comment to look into it:\n\n```\n#[cfg(debug_assertions)]\n```\n\nDo you think you could try it out (like in `debug.rs` probably) and verify that verification can actually be skipped when asserts are off?",
       "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c39d5f7_7df515ea",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-18T20:16:59Z",
+      "side": 1,
+      "message": "Thank you for the tips! I wrap the expensive validation code with `#[cfg(debug_assertions)]`, and wrap the stub version of validation code that doesn\u0027t do anything with `#[cfg(not(debug_assertions))]`. The caller just calls the same `validator::validate_ir(\u0026ir);` without having to tag the call with `#[cfg(debug_assertions)]`.\n\nI verified that with gn arg set to `is_debug \u003d false`, the stub validation code is called.",
+      "parentUuid": "844d85f7_c2db0fbc",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
