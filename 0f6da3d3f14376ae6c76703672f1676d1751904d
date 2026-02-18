@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094b363b_931d3195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-18T16:54:42Z",
+      "side": 1,
+      "message": "Please also apply https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/specs/test_suite_exceptions.pyl;l\u003d62;drc\u003d6d8018d4f683c9823c75e51a13a957d78b9c2547",
+      "revId": "0f6da3d3f14376ae6c76703672f1676d1751904d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
