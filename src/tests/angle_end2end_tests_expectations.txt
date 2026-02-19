@@ -554,6 +554,11 @@
 // Test is not suitable for GLES.
 444335354 ANDROID GLES : ImageTestES3.RGBXAHBUploadDataRGBA/* = SKIP
 
+// Maleoon expectations.
+488042710 VULKAN : CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/* = SKIP
+488042710 VULKAN : CopyTexImageLumaWorkaroundTestES3.DifferentCubeFacesLuminanceAlpha/* = SKIP
+488042710 VULKAN : CopyTexImageLumaWorkaroundTestES3.DifferentTexturesBothLuminanceAlpha/* = SKIP
+
 // Nexus 5X expectations.
 42264673 NEXUS5X GLES : GLSLTest_ES31.StructAndArrayEqualOperator/* = SKIP
 42264717 NEXUS5X GLES : GLSLTest_ES31.BuiltInsWithOutParameters/* = SKIP
