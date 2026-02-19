@@ -151,6 +151,30 @@
       },
       "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f22157f_7d7c854b",
+        "filename": "src/android_system_settings/src/com/android/angle/common/Receiver.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T19:39:58Z",
+      "side": 1,
+      "message": "Same as the other comment, I think separation of concerns could be better here. Imagine we add another default source and change here, we don\u0027t want to have a untracked dependency of comment inside the GlobalSettings.java on this.",
+      "parentUuid": "84738fa5_413a24ab",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 92
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
