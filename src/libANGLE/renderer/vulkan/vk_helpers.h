@@ -181,6 +181,8 @@ class DynamicBuffer : angle::NonCopyable
 
     bool valid() const { return mSize != 0; }
 
+    size_t getTotalBuffersCount() { return mInFlightBuffers.size() + mBufferFreeList.size(); }
+
   private:
     void reset();
     angle::Result allocateNewBuffer(ErrorContext *context);

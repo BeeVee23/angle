@@ -1512,6 +1512,27 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
             context, firstVertexOrInvalid, vertexOrIndexCount, instanceCount, indexTypeOrInvalid,
             indices, &strideDirtyAttribMask));
 
+        // Check memory here?
+        constexpr size_t kLimitToCheckStreamingBufferCount = 4096;  // TODO: Needed?
+        if (mRenderer->getPhysicalDeviceProperties().limits.maxMemoryAllocationCount <=
+            kLimitToCheckStreamingBufferCount)
+        {
+            size_t totalBufferCount = 0;
+            for (size_t attribIndex : vertexArrayVk->getStreamingVertexAttribsMask())
+            {
+                totalBufferCount += mStreamedVertexBuffers[attribIndex].getTotalBuffersCount();
+            }
+
+            // If the total allocated buffer count exceed a fraction of the maximum allocation count
+            // allowed, there should be a submission and garbage cleanup to prevent errors due to
+            // too many handles.
+            if (totalBufferCount >
+                mRenderer->getPhysicalDeviceProperties().limits.maxMemoryAllocationCount / 2)
+            {
+                ANGLE_TRY(finishImpl(QueueSubmitReason::TooManyMemoryHandles));
+            }
+        }
+
         // We may switch between merged attrib and non-merged. If stride changed, and
         // mGraphicsPipelineDesc is using it, we must update mGraphicsPipelineDesc and
         // invalidate graphics pipeline.
@@ -5272,6 +5293,8 @@ angle::Result ContextVk::syncState(const gl::Context *context,
 
     FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
     VertexArrayVk *vertexArrayVk     = getVertexArray();
+
+    // Check memory here?
 
     for (auto iter = dirtyBits.begin(), endIter = dirtyBits.end(); iter != endIter; ++iter)
     {
