@@ -34,6 +34,24 @@
       "parentUuid": "844d85f7_c2db0fbc",
       "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34044d5_b4cffedf",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "Thanks. Is it possible to set the `cfg` on the `validate_ir` function itself and avoid the `internal` mod?\n\nPlease check, but it should be fine to have all the validation unconditionally there, because they are not `pub` and as long as the `validate_ir` itself simply does nothing, all the unused functions would automatically get dead-code eliminated.\n\nYou should be able to verify it by removing the `internal` mod, move the `cfg` above `validate_ir` itself and see that libGLESv2.so doesn\u0027t meaningfully change in size (in release builds).",
+      "parentUuid": "5c39d5f7_7df515ea",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

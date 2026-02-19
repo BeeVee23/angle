@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9a6a15_3e626003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "Thank you Yuxin, exciting to see this coming together!",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3040108_fedf4e46",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "Super tiny nit, but `validate_ir(\u0026ir)` has a redundant `ir` in it. I think we can just call this `validate()`.",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d7c3e2_60a2f918",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "nit: If ids are `{0, 1, 2}`, then \"max id\" as the name suggests should be 2. But these would hold 3. You could either rename these (to maybe `type_count`, `variable_count` etc?) or make the validation accept `id \u003c\u003d max` instead of `id \u003c max`.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084f91d3_fb1377e1",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "This could be `ir.meta.max_register_id()` since we probably never need to actually look at the list of instructions outside of walking over the IR.",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6f0674_254c713f",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "There\u0027s a helper for this, see e.g. https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/ir/src/transform/prune_unused_variables.rs;l\u003d50;drc\u003d79314d8b7b7f60d078063b23dd382bb129529f08\n\n`traverser::visitor::for_each_function` is used to traverse over all the functions (that are not dead-code eliminated), and then a callback is given every `block` to visit. The helper takes care of descending to all the sub-blocks etc, so you wouldn\u0027t need to duplicate that in `validate_all_ids_are_present_in_block`.\n\nWhen visiting the block, you can do something like this to iterate over the instructions:\n\n```\n    for instruction in block.instructions.iter() {\n        let (opcode, result) \u003d instruction.get_op_and_result(self.ir.meta);\n```",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6adc33_f51b5349",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "Rust\u0027s style is to let it figure out the types. It\u0027s a bit awkward as we\u0027re used to C++, but it\u0027ll grow on you 😊\n\n```suggestion\n            let mut constant_member_id_validation_result \u003d None;\n```",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0374ce7_e331ae55",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "In the spirit of `panic!` on the spot, how about we simplify some of the machinery here and `panic!` right away? You could make the function not return anything, pass in `constant_id`, remove the \"result\" variable, and just do this here:\n\n```\nself.dump_invalid_ir_and_panic(format!(\"Constant id {..} has invalid type id {..}\", constant_id, type_id));\n```\n\n`dump_invalid_ir_and_panic` can `println!` the message itself.",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1b5c23_10d8c4c8",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "nit: Also, feel free to simplify some of the names, like `result` is probably just fine here. (moot if you take my suggestion in the comment above)",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e91963d_dc5b94cc",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:05:43Z",
+      "side": 1,
+      "message": "nit: One more thing. Rust leans heavily on variable name shadowing, so if you find it awkward to come up with new names, it\u0027s ok to reuse them. Like this could _also_ be called `result` and that\u0027s still fine! It might even be a good thing, because it means you can\u0027t accidentally reference the shadowed `result` while borrowing it here. (also moot if you take the other suggestion)",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
