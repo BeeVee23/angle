@@ -52,6 +52,24 @@
       "parentUuid": "5c39d5f7_7df515ea",
       "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113a4698_37eb2a4d",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-19T18:20:14Z",
+      "side": 1,
+      "message": "If I move the `#[cfg(debug_assertions)]` above `validate_ir`, there are compilation errors at all places where I print OpCode:\n\n```\nerror[E0277]: `ir::OpCode` doesn\u0027t implement `Debug`\n    --\u003e ../../src/compiler/translator/ir/src/validator.rs:295:29\n     |\n 293 | /                         println!(\n 294 | |                             \"invalid block {:?} instruction result: {instruction_result_validation_error}\",\n     | |                                            ---- required by this formatting parameter\n 295 | |                             opcode\n     | |                             ^^^^^^ `ir::OpCode` cannot be formatted using `{:?}` because it doesn\u0027t implement `Debug`\n```\n\nThat\u0027s because OpCode only derive Debug trait in debug build:\n```\n#[cfg_attr(debug_assertions, derive(Debug))]\npub enum OpCode\n```\n\nIt seems before the compiler \"dead code eliminates\" the `struct Validator` and its implementation block, it still tries to compile them and hit the above error.\n\nAnother tradeoff is whenever we call `validator::validate_ir(\u0026ir);`, we need to tag the call with `#[cfg(debug_assertions)]`.",
+      "parentUuid": "c34044d5_b4cffedf",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
