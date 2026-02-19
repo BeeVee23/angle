@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3b55b2_8d521c15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-19T06:14:52Z",
+      "side": 1,
+      "message": "Can you also tag:\nBug: b/485671640",
+      "revId": "bc435fc197ce10579d9831e53c69e94c3d2e7c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
