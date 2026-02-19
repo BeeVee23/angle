@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "76ef024d17346f4d305f2019104599fdfac65afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27cb57f_37e6277b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:47:08Z",
+      "side": 1,
+      "message": "Tiny refactor, if you return the `pNextChain`, `DeriveImageViewFormatsFromExternalCreateInfo` can call this function too.\n\n```suggestion\nconst VkImageFormatListCreateInfoKHR *GetImageFormatListCreateInfo(const void *createInfoPNext)\n```",
+      "revId": "76ef024d17346f4d305f2019104599fdfac65afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab5bba1_babf8375",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T16:47:08Z",
+      "side": 1,
+      "message": "```suggestion\n        ASSERT(GetImageFormatListCreateInfo(imageCreateInfoPNext) \u003d\u003d nullptr);\n```",
+      "revId": "76ef024d17346f4d305f2019104599fdfac65afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
