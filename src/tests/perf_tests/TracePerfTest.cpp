@@ -11,6 +11,9 @@
 #    pragma allow_unsafe_buffers
 #endif
 
+#include <dlfcn.h>
+#include "android/log.h"
+
 #include "tests/perf_tests/TracePerfTest.h"
 #include <gtest/gtest.h>
 #include "common/PackedEnums.h"
@@ -1479,6 +1482,26 @@ void TracePerfTest::initializeBenchmark()
     // Track the context we're using to run this test so we can switch to it for queries and
     // offscreen rendering.
     mEglContext = getGLWindow()->getCurrentContext();
+
+    auto printSymbolInfo = [](const char *symbolName, void *symbolPtr) {
+        Dl_info info;
+        if (dladdr(symbolPtr, &info))
+        {
+            __android_log_print(ANDROID_LOG_INFO, "ANGLE", "%s is in %s", symbolName,
+                                info.dli_fname);
+            printf("ANGLE: %s is in %s\n", symbolName, info.dli_fname);
+        }
+    };
+
+    printSymbolInfo("glGenQueriesEXT", (void *)glGenQueriesEXT);
+    printSymbolInfo("glQueryCounterEXT", (void *)glQueryCounterEXT);
+    printSymbolInfo("glDrawElements", (void *)glDrawElements);
+    printSymbolInfo("glViewport", (void *)glViewport);
+    printSymbolInfo("glScissor", (void *)glScissor);
+    printSymbolInfo("glTexImage2D", (void *)glTexImage2D);
+    printSymbolInfo("glBufferData", (void *)glBufferData);
+    printSymbolInfo("glFinish", (void *)glFinish);
+    printSymbolInfo("glFlush", (void *)glFlush);
 
     // If we're rendering offscreen we set up a default back buffer.
     if (mParams->surfaceType == SurfaceType::Offscreen)
