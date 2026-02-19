@@ -554,6 +554,15 @@
 // Test is not suitable for GLES.
 444335354 ANDROID GLES : ImageTestES3.RGBXAHBUploadDataRGBA/* = SKIP
 
+// Luma workaround failures on Vulkan, GLES and GL.
+488042710 QUALCOMM VULKAN : CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/* = SKIP
+488042710 QUALCOMM VULKAN : CopyTexImageLumaWorkaroundTestES3.DifferentCubeFacesLuminanceAlpha/* = SKIP
+488042710 QUALCOMM VULKAN : CopyTexImageLumaWorkaroundTestES3.DifferentTexturesBothLuminanceAlpha/* = SKIP
+492439208 QUALCOMM GLES : CopyTexImageLumaWorkaroundTestES3.DifferentCubeFacesLuminanceAlpha/* = SKIP
+// Modifying a cubemap face while another face is attached to the source FBO triggers
+// GL_INVALID_FRAMEBUFFER_OPERATION on Desktop GL per spec (cubemap becomes incomplete).
+492439210 OPENGL : CopyTexImageLumaWorkaroundTestES3.DifferentCubeFacesLuminanceAlpha/* = SKIP
+
 // Nexus 5X expectations.
 42264673 NEXUS5X GLES : GLSLTest_ES31.StructAndArrayEqualOperator/* = SKIP
 42264717 NEXUS5X GLES : GLSLTest_ES31.BuiltInsWithOutParameters/* = SKIP
