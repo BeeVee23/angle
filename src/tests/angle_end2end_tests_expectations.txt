@@ -1867,19 +1867,10 @@
 42266907 WGPU : AttributeLayoutNonIndexed.Test/* = SKIP
 42266907 WGPU : BindUniformLocationTest.Compositor/* = SKIP
 42266907 WGPU : BlendPackedTest.RGB565/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.BlitColorToDefault/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.BlitColorWithFlip/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.ReverseColorBlit/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.ScissoredBlit/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.ReverseScissoredBlit/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.OversizedBlit/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.ReverseOversizedBlit/* = SKIP
+42266907 WGPU : BlitFramebufferANGLETest.BlitWithMissingAttachments/* = SKIP
 42266907 WGPU : BlitFramebufferANGLETest.BlitWithDepthUserToDefault/* = SKIP
 42266907 WGPU : BlitFramebufferANGLETest.BlitWithDepthDefaultToUser/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.BlitPartialColor/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.BlitDifferentSizes/* = SKIP
 42266907 WGPU : BlitFramebufferANGLETest.BlitStencil/* = SKIP
-42266907 WGPU : BlitFramebufferANGLETest.BlitWithMissingAttachments/* = SKIP
 42266907 WGPU : SimpleStateChangeTest.TexSubImageOnTextureBoundToFrambuffer/* = SKIP
 42266907 WGPU : SRGBFramebufferDefaultLinearTest.Blit*LinearFbo/* = SKIP
 42266907 WGPU : DebugMarkerTest.Rendering/* = SKIP
@@ -1962,6 +1953,7 @@
 42266907 WGPU : LineLoopStateChangeTest.DrawElementsThenDrawArrays/* = SKIP
 42266907 WGPU : LineLoopStateChangeTest.DrawArraysThenDrawElements/* = SKIP
 42266907 WGPU : LineLoopStateChangeTest.DrawElementsThenDrawElements/* = SKIP
+42266907 WGPU : MaskedScissoredClearTest.Test/* = SKIP
 42266907 WGPU : PbufferTest.* = SKIP
 42266907 WGPU : PointSpritesTest.* = SKIP
 42266907 WGPU : RobustResourceInitTest.* = SKIP
@@ -2059,6 +2051,13 @@
 42266907 WGPU : WebGLFramebufferTest.TestFramebufferRequiredCombinations/* = SKIP
 42266907 WGPU : WebGLReadOutsideFramebufferTest.CopyTexSubImage2D/* = SKIP
 42266907 WGPU : WebGLReadOutsideFramebufferTest.CopyTexImage2D/* = SKIP
+
+42266907 WGPU : BlitFramebufferTest.BlitLargeColorSmallDepthAttachments/* = SKIP
+42266907 WGPU : BlitFramebufferTest.BlitSmallColorLargeDepthAttachments/* = SKIP
+389145696 WGPU : BlitFramebufferTest.Blit2DArray/* = SKIP
+389145696 WGPU : BlitFramebufferTest.Blit3DTo2DArray/* = SKIP
+389145696 WGPU : BlitFramebufferTest.Blit2DArrayTo3D/* = SKIP
+
 
 // 42267100 failures are due to the shader (which uses textures) failing to compile
 42267100 WGPU : Texture2DTest.NegativeAPISubImage* = SKIP
