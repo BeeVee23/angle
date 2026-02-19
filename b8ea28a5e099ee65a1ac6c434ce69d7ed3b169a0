@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7f8f37_55cdc9a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-19T18:05:54Z",
+      "side": 1,
+      "message": "PTAL\n\nOnly difference I can notice between the new and legacy versions at this point is that the new one is slightly slower due to the use of slower GCE instances. A few minutes extra per build shouldn\u0027t be a problem, though.",
+      "revId": "b8ea28a5e099ee65a1ac6c434ce69d7ed3b169a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
