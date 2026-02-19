@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb942614_542c5500",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T19:36:44Z",
+      "side": 1,
+      "message": "No it\u0027s on the contrary, we don\u0027t \"correct\" the current state, as the name suggests, the passed in values are \"default\" values which are not supposed to override the current state but only serve as \"default\" or whenever it\u0027s not set.",
+      "parentUuid": "1d45e285_16306618",
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50dcd983_a5fe00fd",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 10
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "352cb675_d944a502",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T19:36:44Z",
+      "side": 1,
+      "message": "if it\u0027s DRIVER_SELECTION_NATIVE, it means user set it to NATIVE (before), then we ignore whatever value from the defaults.",
+      "parentUuid": "50dcd983_a5fe00fd",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 84
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1674c49_e894e55f",
         "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
         "patchSetId": 10
@@ -54,6 +96,30 @@
       "writtenOn": "2026-02-19T06:11:45Z",
       "side": 1,
       "message": "It looks like the spacing got weird here again.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 38
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331999f1_9fa4e144",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T19:36:44Z",
+      "side": 1,
+      "message": "Eh yeah the format is very inconsistent here in this file, I fixed the inner part of this function to use Google style Java instead.",
+      "parentUuid": "a1674c49_e894e55f",
       "range": {
         "startLine": 208,
         "startChar": 0,

@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1c2498c_5a71301a",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T19:36:44Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to mention the rules here for the separation of concerns. Global settings is the source of truth, it can get \"default\" value from other sources than rules.",
+      "parentUuid": "7191d2d0_80597c81",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c40b42_7b7b76fb",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 3
