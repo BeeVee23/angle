@@ -22,8 +22,13 @@ EXIT_FAILURE = 1
 
 TEST_SUITE = 'angle_end2end_tests'
 BUILDERS = [
-    'angle/ci/android-arm64-test', 'angle/ci/linux-test', 'angle/ci/win-test',
-    'angle/ci/win-x86-test'
+    'angle/ci/android-arm64-test',
+    'angle/ci/angle-linux-x64-amd-rx5500xt-rel',
+    'angle/ci/angle-linux-x64-intel-uhd630-rel',
+    'angle/ci/angle-linux-x64-nvidia-gtx1660-rel',
+    'angle/ci/angle-linux-x64-sws-rel',
+    'angle/ci/win-test',
+    'angle/ci/win-x86-test',
 ]
 SWARMING_SERVER = 'chromium-swarm.appspot.com'
 
