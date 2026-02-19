@@ -799,6 +799,23 @@ angle::Result TextureGL::copyImage(const gl::Context *context,
 
         LevelInfoGL levelInfo =
             GetLevelInfo(features, originalInternalFormatInfo, copyTexImageFormat.internalFormat);
+
+        ERR() << "copyImage: levelInfo.lumaWorkaround.enabled = " << levelInfo.lumaWorkaround.enabled
+              << ", originalInternalFormatInfo.isLUMA() = " << originalInternalFormatInfo.isLUMA()
+              << ", functions->standard = " << functions->standard
+              << ", functions->isAtLeastGLES(3, 0) = "
+              << functions->isAtLeastGLES(gl::Version(3, 0));
+
+        if (!levelInfo.lumaWorkaround.enabled && originalInternalFormatInfo.isLUMA() &&
+            functions->standard == STANDARD_GL_ES &&
+            functions->isAtLeastGLES(gl::Version(3, 0)))
+        {
+            const GLenum workaroundFormat =
+                (originalInternalFormatInfo.format == GL_LUMINANCE_ALPHA) ? GL_RG : GL_RED;
+            levelInfo.lumaWorkaround = LUMAWorkaroundGL(true, workaroundFormat);
+            ERR() << "Enable LUMAWorkaroundGL, workaroundFormat = " << std::hex << levelInfo.lumaWorkaround.workaroundFormat;
+        }
+
         gl::Offset destOffset(clippedArea.x - sourceArea.x, clippedArea.y - sourceArea.y, 0);
 
         if (levelInfo.lumaWorkaround.enabled)
