@@ -22,6 +22,30 @@
       },
       "revId": "094c158a3469e28502b2dbcca2c25256ba7273fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c78b03_4d93f519",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T02:37:36Z",
+      "side": 0,
+      "message": "Sounds good, I reset most of the auto-format",
+      "parentUuid": "6cb7b63d_2a010549",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "094c158a3469e28502b2dbcca2c25256ba7273fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

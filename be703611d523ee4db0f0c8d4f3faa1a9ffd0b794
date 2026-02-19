@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5123238_7f6faffd",
+        "filename": "src/android_system_settings/res/xml/main.xml",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T02:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e76cc3_60fbf88a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 43
+      },
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31c83311_29a72216",
@@ -124,6 +148,30 @@
       "writtenOn": "2026-02-18T01:37:17Z",
       "side": 1,
       "message": "nit: Can you clean up the spacing here?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 24
+      },
+      "revId": "be703611d523ee4db0f0c8d4f3faa1a9ffd0b794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a552e834_f493654a",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T02:37:36Z",
+      "side": 1,
+      "message": "Done, found to be related to IDE auto-format",
+      "parentUuid": "7e72a2fd_b54a2c91",
       "range": {
         "startLine": 111,
         "startChar": 0,

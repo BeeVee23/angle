@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8ecd52a_730dbd81",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-19T02:37:36Z",
+      "side": 1,
+      "message": "\u003e this section of code doesn\u0027t make sense.\n\nCan you elaborate on which part is still confusing here with the new text comment?",
+      "parentUuid": "bd32033a_ed9061bb",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c40b42_7b7b76fb",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 3
