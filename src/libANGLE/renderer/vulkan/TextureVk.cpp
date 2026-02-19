@@ -3164,6 +3164,12 @@ angle::Result TextureVk::reinitImageAsRenderable(ContextVk *contextVk, const vk:
         // invalidate must be called after wait for finish.
         ANGLE_TRY(srcBuffer->invalidate(renderer));
 
+        if (sourceBox.width > 1000 && sourceBox.height > 1000 && layerCount > 3)
+        {
+            uint32_t to_assert = sourceBox.width * sourceBox.height * sourceBox.depth *
+                                 dstFormat.pixelBytes * layerCount;
+            ASSERT(to_assert > 3'000'000);
+        }
         size_t dstBufferSize = sourceBox.width * sourceBox.height * sourceBox.depth *
                                dstFormat.pixelBytes * layerCount;
 
