@@ -70,6 +70,24 @@
       "parentUuid": "c34044d5_b4cffedf",
       "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07388429_f9646416",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-19T18:35:03Z",
+      "side": 1,
+      "message": "Oh yeah, that makes sense. Not sure adding `cfg` over the validate _call_ fixes it, unless we just also don\u0027t build the validator at all. Actually that may not be bad, we could add a macro to hide the ugliness; we probably need one to automatically run validation after every pass anyway.\n\nAnother alternative could be to put a `cfg` above every helper function in this file. That\u0027s also kind of ugly. If you can make your suggestion work (`cfg` at call site, and don\u0027t build this file at all in release), I think that\u0027ll be the cleanest.",
+      "parentUuid": "113a4698_37eb2a4d",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
