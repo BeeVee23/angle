@@ -130,6 +130,9 @@ constexpr angle::PackedEnumMap<QueueSubmitReason, const char *> kQueueSubmitReas
      "Queue submission imminent due to exceeding pending garbage memory size threshold"},
     {QueueSubmitReason::OutOfMemory,
      "Queue submission imminent due to context finish to mitigate running out of device memory"},
+    {QueueSubmitReason::TooManyMemoryHandles,
+     "Queue submission imminent due to context finish to mitigate using too many device memory "
+     "handles"},
     {QueueSubmitReason::RenderPassCountLimitReached,
      "Queue submission imminent due to exceeding the threshold for render pass command count"},
     {QueueSubmitReason::RenderPassCommandLimitReached,

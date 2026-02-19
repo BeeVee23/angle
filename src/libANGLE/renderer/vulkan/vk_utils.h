@@ -1752,6 +1752,7 @@ enum class QueueSubmitReason
     // In case of memory budget issues, pending garbage needs to be freed.
     ExcessivePendingGarbage,
     OutOfMemory,
+    TooManyMemoryHandles,
 
     // In case of reaching the render pass limit in the command buffer, it should be submitted.
     RenderPassCountLimitReached,
