@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c14f1c_e0bce84b",
+        "filename": "scripts/gl_angle_ext.xml",
+        "patchSetId": 15
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-02-19T20:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90d6c26_484c2496",
+      "revId": "1a272909e814d58486c863520fb898a519171bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc410e1_2036cf9c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87d3ad5_f02e728d",
+        "filename": "scripts/gl_angle_ext.xml",
+        "patchSetId": 15
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-02-19T20:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc410e1_2036cf9c",
+      "revId": "1a272909e814d58486c863520fb898a519171bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f83f69bd_d7d0c25a",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-02-05T20:30:48Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 1597,
+        "startChar": 0,
+        "endLine": 1604,
+        "endChar": 103
+      },
+      "revId": "1a272909e814d58486c863520fb898a519171bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b45632_61baac64",
+        "filename": "scripts/gl_angle_ext.xml",
+        "patchSetId": 15
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-02-19T20:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f83f69bd_d7d0c25a",
       "range": {
         "startLine": 1597,
         "startChar": 0,
