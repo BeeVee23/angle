@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7191d2d0_80597c81",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-19T06:11:45Z",
+      "side": 1,
+      "message": "I think you should mention how you are using the rules file.",
+      "parentUuid": "e8ecd52a_730dbd81",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c40b42_7b7b76fb",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 3

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d45e285_16306618",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-19T06:11:45Z",
+      "side": 1,
+      "message": "What\u0027s not obvious here is that you are passing in ANGLE and Native selections from the rules file.  You could update the names to reflect that.\n\nSo for those apps alone, you are comparing against the current state, and correcting the current state.\n\nOnly if you change them, you update the global settings.",
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50dcd983_a5fe00fd",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-19T06:11:45Z",
+      "side": 1,
+      "message": "What if this is `DRIVER_SELECTION_NATIVE`?  Wouldn\u0027t you also want to set that back to ANGLE?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 84
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1674c49_e894e55f",
+        "filename": "src/android_system_settings/src/com/android/angle/common/MainFragment.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-19T06:11:45Z",
+      "side": 1,
+      "message": "It looks like the spacing got weird here again.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 38
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84738fa5_413a24ab",
+        "filename": "src/android_system_settings/src/com/android/angle/common/Receiver.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-19T06:11:45Z",
+      "side": 1,
+      "message": "I think this answers my earlier question about whether to check for default. You could move this whole comment to `initGlobalSettings` if I\u0027m following.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 92
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
