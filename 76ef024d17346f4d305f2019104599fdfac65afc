@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe69ee21_3068d253",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-19T17:31:34Z",
+      "side": 1,
+      "message": "good point, done",
+      "parentUuid": "e27cb57f_37e6277b",
+      "revId": "76ef024d17346f4d305f2019104599fdfac65afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab5bba1_babf8375",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-02-19T16:47:08Z",
       "side": 1,
       "message": "```suggestion\n        ASSERT(GetImageFormatListCreateInfo(imageCreateInfoPNext) \u003d\u003d nullptr);\n```",
+      "revId": "76ef024d17346f4d305f2019104599fdfac65afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea5312c_451de258",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-19T17:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eab5bba1_babf8375",
       "revId": "76ef024d17346f4d305f2019104599fdfac65afc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
