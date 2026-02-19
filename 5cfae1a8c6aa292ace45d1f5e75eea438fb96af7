@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd78a23_bc47f4b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-19T14:31:39Z",
+      "side": 1,
+      "message": "Yeah, seems to be working:\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/430/overview\n```\nAnalyze disabled: matched exclusion\n```",
+      "revId": "5cfae1a8c6aa292ace45d1f5e75eea438fb96af7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
