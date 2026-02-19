@@ -332,9 +332,9 @@ angle::Result TextureWgpu::copySubImageImpl(const gl::Context *context,
     if (CanCopyWithDraw(*colorReadRT->getImage(), mImage->getUsage()))
     {
         webgpu::TextureViewHandle dstView;
-        ANGLE_TRY(mImage->createTextureViewSingleLevel(gl::LevelIndex(index.getLevelIndex()),
-                                                       index.hasLayer() ? index.getLayerIndex() : 0,
-                                                       dstView));
+        ANGLE_TRY(mImage->createTextureViewSingleLevel(
+            gl::LevelIndex(index.getLevelIndex()), index.hasLayer() ? index.getLayerIndex() : 0,
+            dstView, WGPUTextureAspect_All, WGPUTextureFormat_Undefined));
 
         WGPUExtent3D srcSize = colorReadRT->getImage()->getTextureDescriptor().size;
         WGPUExtent3D dstSize = mImage->getTextureDescriptor().size;
@@ -346,7 +346,7 @@ angle::Result TextureWgpu::copySubImageImpl(const gl::Context *context,
         return contextWgpu->getUtils()->copyImage(
             contextWgpu, colorReadRT->getTextureView(), dstView, finalSourceArea,
             modifiedDestOffset, srcSize, dstSize, false, false, isViewportFlipY, false, srcFormat,
-            dstAngleFormat.id, dstActualFormatID);
+            dstAngleFormat.id, dstActualFormatID, nullptr);
     }
 
     return getImage()->copyImageCpuReadback(
@@ -455,10 +455,12 @@ angle::Result TextureWgpu::copySubTextureImpl(const gl::Context *context,
     {
         webgpu::TextureViewHandle srcView;
         ANGLE_TRY(sourceTextureWgpu->getImage()->createTextureViewSingleLevel(
-            gl::LevelIndex(sourceLevel), 0, srcView));
+            gl::LevelIndex(sourceLevel), 0, srcView, WGPUTextureAspect_All,
+            WGPUTextureFormat_Undefined));
         webgpu::TextureViewHandle dstView;
         ANGLE_TRY(mImage->createTextureViewSingleLevel(gl::LevelIndex(index.getLevelIndex()), 0,
-                                                       dstView));
+                                                       dstView, WGPUTextureAspect_All,
+                                                       WGPUTextureFormat_Undefined));
 
         WGPUExtent3D srcSize = sourceTextureWgpu->getImage()->getTextureDescriptor().size;
         WGPUExtent3D dstSize = mImage->getTextureDescriptor().size;
@@ -470,7 +472,8 @@ angle::Result TextureWgpu::copySubTextureImpl(const gl::Context *context,
         return contextWgpu->getUtils()->copyImage(
             contextWgpu, srcView, dstView, sourceRect, destOffset, srcSize, dstSize,
             unpackPremultiplyAlpha, unpackUnmultiplyAlpha, false, unpackFlipY, srcFormat,
-            dstWebgpuFormat.getIntendedFormatID(), dstWebgpuFormat.getActualImageFormatID());
+            dstWebgpuFormat.getIntendedFormatID(), dstWebgpuFormat.getActualImageFormatID(),
+            nullptr);
     }
 
     const gl::ImageDesc &srcImageDesc = sourceTextureWgpu->mState.getImageDesc(
@@ -594,8 +597,8 @@ angle::Result TextureWgpu::syncState(const gl::Context *context,
     ANGLE_TRY(initializeImage(contextWgpu, isGenerateMipmap
                                                ? ImageMipLevels::FullMipChainForGenerateMipmap
                                                : ImageMipLevels::EnabledLevels));
-    ANGLE_TRY(mImage->flushStagedUpdates(contextWgpu));
 
+    ANGLE_TRY(mImage->flushStagedUpdates(contextWgpu));
     return angle::Result::Continue;
 }
 
@@ -1015,7 +1018,9 @@ angle::Result TextureWgpu::initSingleLayerRenderTargets(
     for (uint32_t layerIndex = 0; layerIndex < layerCount; ++layerIndex)
     {
         webgpu::TextureViewHandle textureView;
-        ANGLE_TRY(mImage->createTextureViewSingleLevel(levelIndex, layerIndex, textureView));
+        ANGLE_TRY(mImage->createTextureViewSingleLevel(levelIndex, layerIndex, textureView,
+                                                       WGPUTextureAspect_All,
+                                                       WGPUTextureFormat_Undefined));
 
         renderTargets[layerIndex].set(mImage, textureView, mImage->toWgpuLevel(levelIndex),
                                       layerIndex, mImage->toWgpuTextureFormat());
