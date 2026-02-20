@@ -16,6 +16,24 @@
       "message": "Why we don\u0027t have to reset the original variable\u0027s built_in? Just curious why the reset behavior is only applied to `variable.decorations`, but not `variable.built_in`.",
       "revId": "ce5721e3ae59adcf25d283f32a176fcdce1d6cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3c1db7_f9971a40",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2957,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-20T03:19:06Z",
+      "side": 1,
+      "message": "`mem::take` replaces the value it\u0027s taken with its default, in this case `None` (from rust\u0027s `Option`). `Decorations` is an ANGLE type that doesn\u0027t have a default so I used `mem::replace`.\n\nIf you\u0027d like to go off on a tangent, perhaps you could figure out how to set something as default so `mem::take` could be used with `Decorations` too and put up a CL 😊",
+      "parentUuid": "257565c1_15bc95c9",
+      "revId": "ce5721e3ae59adcf25d283f32a176fcdce1d6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
