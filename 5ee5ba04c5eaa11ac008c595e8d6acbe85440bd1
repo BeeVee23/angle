@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5ee5ba04c5eaa11ac008c595e8d6acbe85440bd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff54193d_b071079f",
+        "filename": "scripts/trigger.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-20T16:17:29Z",
+      "side": 1,
+      "message": "Better to use angle.ci/angle-linux-x64-intel-uhd630-rel, since the rest of example is on Intel.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "5ee5ba04c5eaa11ac008c595e8d6acbe85440bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
