@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d883b42_88e58bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-20T23:12:35Z",
+      "side": 1,
+      "message": "Sorry @chris@rive.app for the revert. Probably needs some adjustment to the tests in the reland. Weird that the tests didn\u0027t fail in our own CQ.",
+      "revId": "8ef3062d7f4af6bab4251da7f8c7cec11f3ab001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
