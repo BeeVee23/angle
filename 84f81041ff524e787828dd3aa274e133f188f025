@@ -87,6 +87,24 @@
       "parentUuid": "40b18701_384f5971",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d645febe_1ea041f9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-20T23:06:35Z",
+      "side": 1,
+      "message": "Yes. `MemoryObjectVk` is used for `GL_EXT_external_object` and `GL_ANGLE_external_object_flags`. It\u0027s used to import images created in Vulkan by the application into GL (which is ANGLE, which is Vulkan itself!). In the case of the ANGLE extension, the application is telling us _exactly_ how it created the Vulkan image. We can\u0027t modify the create info because then it won\u0027t faithfully correspond to the imported `VkImage`.\n\nDid that make sense? If the app creates a `VkImage` without MUTABLE, imports it in ANGLE and tells us the flags don\u0027t include MUTABLE, then we can\u0027t just add that flag, the rest of ANGLE would be wrong to assume that flag was specified on the `VkImage`.",
+      "parentUuid": "42245cb5_e2c07c8b",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
