@@ -88,6 +88,24 @@
       "parentUuid": "113a4698_37eb2a4d",
       "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62853c3d_c3ab034d",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "Adding `cfg` over the validate does not fix the \"error[E0277]: ir::OpCode doesn\u0027t implement Debug\" 😞\n\nI made the change to guard `validate()`, `struct Validator\u003c\u0027a\u003e`, and `impl\u003c\u0027a\u003e Validator\u003c\u0027a\u003e`, and all the `use statements` with the `cfg`. I wrap the `cfg` and the call to the `validate` function with a macro `validate_in_debug_build_only`, so that the callers of validate doesn\u0027t have to remember to add the `cfg` before they call `validate()`. I verified on Linux, in `libGLESv2.so` generated from debug build is 133895896, and the size changes to 109180480 in release build.\n\nAnother alternative is to add `cfg` above the `mod validator;` in `lib.rs`, so that the compiler doesn\u0027t compile the file `validator.rs` at all in release build. And then export the macro `validate_in_debug_build_only` in `lib.rs`. But I am not sure if stuffing too many code in `lib.rs` is a good idea.",
+      "parentUuid": "07388429_f9646416",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

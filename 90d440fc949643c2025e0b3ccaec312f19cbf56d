@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af8ecb1_3a8449f4",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "Good idea! I changed the \"max id\" value to `len() - 1`.",
+      "parentUuid": "f9d7c3e2_60a2f918",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "084f91d3_fb1377e1",
@@ -71,6 +95,24 @@
       "writtenOn": "2026-02-19T16:05:43Z",
       "side": 1,
       "message": "This could be `ir.meta.max_register_id()` since we probably never need to actually look at the list of instructions outside of walking over the IR.",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26b6c4a_b833bb17",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084f91d3_fb1377e1",
       "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26524e54_8d4ef74c",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6f0674_254c713f",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b6adc33_f51b5349",
@@ -105,6 +165,24 @@
       "writtenOn": "2026-02-19T16:05:43Z",
       "side": 1,
       "message": "Rust\u0027s style is to let it figure out the types. It\u0027s a bit awkward as we\u0027re used to C++, but it\u0027ll grow on you 😊\n\n```suggestion\n            let mut constant_member_id_validation_result \u003d None;\n```",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6835098_c171830f",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6adc33_f51b5349",
       "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a34d509_fe1eef93",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0374ce7_e331ae55",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f1b5c23_10d8c4c8",
@@ -143,6 +239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d853cd71_d53e7839",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "I took the suggestion in https://chromium-review.googlesource.com/c/angle/angle/+/7545992/comment/a0374ce7_e331ae55/.",
+      "parentUuid": "6f1b5c23_10d8c4c8",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e91963d_dc5b94cc",
@@ -156,6 +270,24 @@
       "writtenOn": "2026-02-19T16:05:43Z",
       "side": 1,
       "message": "nit: One more thing. Rust leans heavily on variable name shadowing, so if you find it awkward to come up with new names, it\u0027s ok to reuse them. Like this could _also_ be called `result` and that\u0027s still fine! It might even be a good thing, because it means you can\u0027t accidentally reference the shadowed `result` while borrowing it here. (also moot if you take the other suggestion)",
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294072f7_eee39184",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:05:32Z",
+      "side": 1,
+      "message": "I took the suggestion in https://chromium-review.googlesource.com/c/angle/angle/+/7545992/comment/a0374ce7_e331ae55/.",
+      "parentUuid": "9e91963d_dc5b94cc",
       "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
