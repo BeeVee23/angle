@@ -16,6 +16,24 @@
       "message": "Need +2 again!",
       "revId": "938ba11004f43561edb5c306274e2cb821135809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f068fb_50294b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-20T14:19:06Z",
+      "side": 1,
+      "message": "Done, hopefully it stays after the bots are fixed",
+      "parentUuid": "2f0a43b7_d7d829c8",
+      "revId": "938ba11004f43561edb5c306274e2cb821135809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
