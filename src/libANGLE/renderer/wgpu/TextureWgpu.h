@@ -15,6 +15,8 @@
 #include "libANGLE/renderer/wgpu/RenderTargetWgpu.h"
 #include "libANGLE/renderer/wgpu/wgpu_helpers.h"
 
+#include <deque>
+
 namespace rx
 {
 
@@ -245,6 +247,7 @@ class TextureWgpu : public TextureImpl, public angle::ObserverInterface
 
     void setImageHelper(webgpu::ImageHelper *imageHelper, bool ownsImageHelper);
 
+    void resetImageAndReleaseViews();
     bool mOwnsImage             = false;
     webgpu::ImageHelper *mImage = nullptr;
     gl::LevelIndex mCurrentBaseLevel;
@@ -258,7 +261,7 @@ class TextureWgpu : public TextureImpl, public angle::ObserverInterface
     // - First dimension: only RenderToTextureImageIndex::Default for now.
     // - Second dimension: level
     // - Third dimension: layer
-    gl::RenderToTextureImageMap<std::vector<std::vector<RenderTargetWgpu>>>
+    gl::RenderToTextureImageMap<std::vector<std::deque<RenderTargetWgpu>>>
         mSingleLayerRenderTargets;
 };
 

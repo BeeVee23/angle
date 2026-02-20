@@ -39,6 +39,16 @@ rust::Str Str(const ImmutableString &str)
     return rust::Str(str.data(), str.length());
 }
 
+ffi::BuildOptions MakeBuildOptions(const ShCompileOptions &options)
+{
+    return ffi::BuildOptions{
+        .initialize_uninitialized_variables = options.initializeUninitializedLocals,
+        .initializer_allowed_on_non_const_global_variables =
+            !options.forceDeferNonConstGlobalInitializers,
+        .initialize_output_variables = options.initOutputVariables,
+    };
+}
+
 ffi::ASTLayoutQualifier MakeASTLayoutQualifier(const TLayoutQualifier &qualifier)
 {
     return ffi::ASTLayoutQualifier{
@@ -49,7 +59,6 @@ ffi::ASTLayoutQualifier MakeASTLayoutQualifier(const TLayoutQualifier &qualifier
         qualifier.offset,
         static_cast<ffi::ASTLayoutDepth>(qualifier.depth),
         static_cast<ffi::ASTLayoutImageInternalFormat>(qualifier.imageInternalFormat),
-        qualifier.numViews,
         qualifier.yuv,
         qualifier.index,
         qualifier.noncoherent,
@@ -82,9 +91,10 @@ ffi::ASTType MakeASTType(const TType &type, TypeId typeId)
 }
 }  // anonymous namespace
 
-Builder::Builder(gl::ShaderType shaderType)
+Builder::Builder(gl::ShaderType shaderType, const ShCompileOptions &options)
     :  // C++ and Rust enums are identically defined.
-      mBuilder(ffi::builder_new(static_cast<ffi::ASTShaderType>(shaderType)))
+      mBuilder(
+          ffi::builder_new(static_cast<ffi::ASTShaderType>(shaderType), MakeBuildOptions(options)))
 
 {}
 
@@ -151,6 +161,11 @@ TypeId Builder::getArrayTypeId(TypeId elementTypeId,
 void Builder::setEarlyFragmentTests(bool value)
 {
     mBuilder->set_early_fragment_tests(value);
+}
+
+void Builder::setNumViews(uint32_t value)
+{
+    mBuilder->set_num_views(value);
 }
 
 void Builder::setAdvancedBlendEquations(uint32_t value)
@@ -290,14 +305,16 @@ void Builder::updateFunctionParamNames(FunctionId id,
 }
 VariableId Builder::declareFunctionParam(const ImmutableString &name,
                                          TypeId typeId,
-                                         const TType &type)
+                                         const TType &type,
+                                         TQualifier direction)
 {
     if (mHasError)
     {
         return {};
     }
 
-    return mBuilder->declare_function_param(Str(name), typeId, MakeASTType(type, typeId));
+    return mBuilder->declare_function_param(Str(name), typeId, MakeASTType(type, typeId),
+                                            static_cast<ffi::ASTQualifier>(direction));
 }
 
 void Builder::beginFunction(FunctionId id)

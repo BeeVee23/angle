@@ -689,45 +689,45 @@ void QueryVertexAttribBase(const VertexAttribute &attrib,
 }
 
 template <typename ParamType>
-void QueryBufferParameterBase(const Buffer *buffer, GLenum pname, ParamType *params)
+void QueryBufferParameterBase(const Buffer *buffer, BufferParam pnamePacked, ParamType *params)
 {
+    static_assert(std::is_same_v<ParamType, GLint> || std::is_same_v<ParamType, GLint64>);
     ASSERT(buffer != nullptr);
 
-    switch (pname)
+    switch (pnamePacked)
     {
-        case GL_BUFFER_USAGE:
-            *params = CastFromGLintStateValue<ParamType>(pname, ToGLenum(buffer->getUsage()));
+        case BufferParam::ImmutableStorage:
+            *params = static_cast<ParamType>(buffer->isImmutable());
             break;
-        case GL_BUFFER_SIZE:
-            *params = CastFromStateValue<ParamType>(pname, buffer->getSize());
+        case BufferParam::StorageFlags:
+            *params = static_cast<ParamType>(buffer->getStorageExtUsageFlags());
             break;
-        case GL_BUFFER_ACCESS_FLAGS:
-            *params = CastFromGLintStateValue<ParamType>(pname, buffer->getAccessFlags());
+        case BufferParam::BufferSize:
+            *params = clampCast<ParamType>(buffer->getSize());
             break;
-        case GL_BUFFER_ACCESS_OES:
-            *params = CastFromGLintStateValue<ParamType>(pname, buffer->getAccess());
+        case BufferParam::BufferUsage:
+            *params = static_cast<ParamType>(ToGLenum(buffer->getUsage()));
             break;
-        case GL_BUFFER_MAPPED:
-            *params = CastFromStateValue<ParamType>(pname, buffer->isMapped());
+        case BufferParam::BufferAccess:
+            *params = static_cast<ParamType>(buffer->getAccess());
             break;
-        case GL_BUFFER_MAP_OFFSET:
-            *params = CastFromStateValue<ParamType>(pname, buffer->getMapOffset());
+        case BufferParam::BufferMapped:
+            *params = static_cast<ParamType>(buffer->isMapped());
             break;
-        case GL_BUFFER_MAP_LENGTH:
-            *params = CastFromStateValue<ParamType>(pname, buffer->getMapLength());
+        case BufferParam::BufferAccessFlags:
+            *params = static_cast<ParamType>(buffer->getAccessFlags());
             break;
-        case GL_MEMORY_SIZE_ANGLE:
-            *params = CastFromStateValue<ParamType>(pname, buffer->getMemorySize());
+        case BufferParam::BufferMapLength:
+            *params = clampCast<ParamType>(buffer->getMapLength());
             break;
-        case GL_BUFFER_IMMUTABLE_STORAGE_EXT:
-            *params = CastFromStateValue<ParamType>(pname, buffer->isImmutable());
+        case BufferParam::BufferMapOffset:
+            *params = clampCast<ParamType>(buffer->getMapOffset());
             break;
-        case GL_BUFFER_STORAGE_FLAGS_EXT:
-            *params = CastFromGLintStateValue<ParamType>(pname, buffer->getStorageExtUsageFlags());
+        case BufferParam::MemorySize:
+            *params = clampCast<ParamType>(buffer->getMemorySize());
             break;
-        case GL_RESOURCE_INITIALIZED_ANGLE:
-            *params = CastFromStateValue<ParamType>(
-                pname, ConvertToGLBoolean(buffer->initState() == InitState::Initialized));
+        case BufferParam::ResourceInitialized:
+            *params = static_cast<ParamType>(buffer->initState() == InitState::Initialized);
             break;
         default:
             UNREACHABLE();
@@ -1053,7 +1053,7 @@ template <typename ShaderVariableT>
 void GetShaderVariableBufferResourceProperty(const ShaderVariableT &buffer,
                                              GLenum pname,
                                              GLint *params,
-                                             GLsizei bufSize,
+                                             GLsizei count,
                                              GLsizei *outputPosition)
 
 {
@@ -1067,7 +1067,7 @@ void GetShaderVariableBufferResourceProperty(const ShaderVariableT &buffer,
             break;
         case GL_ACTIVE_VARIABLES:
             for (size_t memberIndex = 0;
-                 memberIndex < buffer.memberIndexes.size() && *outputPosition < bufSize;
+                 memberIndex < buffer.memberIndexes.size() && *outputPosition < count;
                  ++memberIndex)
             {
                 params[(*outputPosition)++] = clampCast<GLint>(buffer.memberIndexes[memberIndex]);
@@ -1102,7 +1102,7 @@ void GetShaderVariableBufferResourceProperty(const ShaderVariableT &buffer,
 void GetInterfaceBlockResourceProperty(const InterfaceBlock &block,
                                        GLenum pname,
                                        GLint *params,
-                                       GLsizei bufSize,
+                                       GLsizei count,
                                        GLsizei *outputPosition)
 {
     if (pname == GL_NAME_LENGTH)
@@ -1110,18 +1110,18 @@ void GetInterfaceBlockResourceProperty(const InterfaceBlock &block,
         params[(*outputPosition)++] = clampCast<GLint>(block.nameWithArrayIndex().size() + 1);
         return;
     }
-    GetShaderVariableBufferResourceProperty(block, pname, params, bufSize, outputPosition);
+    GetShaderVariableBufferResourceProperty(block, pname, params, count, outputPosition);
 }
 
 void GetUniformBlockResourceProperty(const Program *program,
                                      GLuint blockIndex,
                                      GLenum pname,
                                      GLint *params,
-                                     GLsizei bufSize,
+                                     GLsizei count,
                                      GLsizei *outputPosition)
 
 {
-    ASSERT(*outputPosition < bufSize);
+    ASSERT(*outputPosition < count);
 
     if (pname == GL_BUFFER_BINDING)
     {
@@ -1130,18 +1130,18 @@ void GetUniformBlockResourceProperty(const Program *program,
     }
 
     const auto &block = program->getExecutable().getUniformBlockByIndex(blockIndex);
-    GetInterfaceBlockResourceProperty(block, pname, params, bufSize, outputPosition);
+    GetInterfaceBlockResourceProperty(block, pname, params, count, outputPosition);
 }
 
 void GetShaderStorageBlockResourceProperty(const Program *program,
                                            GLuint blockIndex,
                                            GLenum pname,
                                            GLint *params,
-                                           GLsizei bufSize,
+                                           GLsizei count,
                                            GLsizei *outputPosition)
 
 {
-    ASSERT(*outputPosition < bufSize);
+    ASSERT(*outputPosition < count);
 
     if (pname == GL_BUFFER_BINDING)
     {
@@ -1151,18 +1151,18 @@ void GetShaderStorageBlockResourceProperty(const Program *program,
     }
 
     const auto &block = program->getExecutable().getShaderStorageBlockByIndex(blockIndex);
-    GetInterfaceBlockResourceProperty(block, pname, params, bufSize, outputPosition);
+    GetInterfaceBlockResourceProperty(block, pname, params, count, outputPosition);
 }
 
 void GetAtomicCounterBufferResourceProperty(const Program *program,
                                             GLuint index,
                                             GLenum pname,
                                             GLint *params,
-                                            GLsizei bufSize,
+                                            GLsizei count,
                                             GLsizei *outputPosition)
 
 {
-    ASSERT(*outputPosition < bufSize);
+    ASSERT(*outputPosition < count);
 
     if (pname == GL_BUFFER_BINDING)
     {
@@ -1171,7 +1171,7 @@ void GetAtomicCounterBufferResourceProperty(const Program *program,
     }
 
     const auto &buffer = program->getExecutable().getAtomicCounterBuffers()[index];
-    GetShaderVariableBufferResourceProperty(buffer, pname, params, bufSize, outputPosition);
+    GetShaderVariableBufferResourceProperty(buffer, pname, params, count, outputPosition);
 }
 
 bool IsTextureEnvEnumParameter(TextureEnvParameter pname)
@@ -1348,28 +1348,14 @@ void QueryFramebufferAttachmentParameteriv(const Context *context,
     }
 }
 
-void QueryBufferParameteriv(const Buffer *buffer, GLenum pname, GLint *params)
+void QueryBufferParameteriv(const Buffer *buffer, BufferParam pnamePacked, GLint *params)
 {
-    QueryBufferParameterBase(buffer, pname, params);
+    QueryBufferParameterBase(buffer, pnamePacked, params);
 }
 
-void QueryBufferParameteri64v(const Buffer *buffer, GLenum pname, GLint64 *params)
+void QueryBufferParameteri64v(const Buffer *buffer, BufferParam pnamePacked, GLint64 *params)
 {
-    QueryBufferParameterBase(buffer, pname, params);
-}
-
-void QueryBufferPointerv(const Buffer *buffer, GLenum pname, void **params)
-{
-    switch (pname)
-    {
-        case GL_BUFFER_MAP_POINTER:
-            *params = buffer->getMapPointer();
-            break;
-
-        default:
-            UNREACHABLE();
-            break;
-    }
+    QueryBufferParameterBase(buffer, pnamePacked, params);
 }
 
 void QueryProgramiv(Context *context, Program *program, GLenum pname, GLint *params)
@@ -1762,21 +1748,23 @@ void QueryInternalFormativ(const Context *context,
                            GLenum internalformat,
                            const TextureCaps &format,
                            GLenum pname,
-                           GLsizei bufSize,
+                           GLsizei count,
                            GLint *params)
 {
+    if (count < 1)
+    {
+        return;
+    }
+
     switch (pname)
     {
         case GL_NUM_SAMPLE_COUNTS:
-            if (bufSize != 0)
-            {
-                *params = clampCast<GLint>(format.sampleCounts.size());
-            }
+            *params = clampCast<GLint>(format.sampleCounts.size());
             break;
 
         case GL_SAMPLES:
         {
-            size_t returnCount   = std::min<size_t>(bufSize, format.sampleCounts.size());
+            size_t returnCount   = std::min<size_t>(count, format.sampleCounts.size());
             auto sampleCounts    = format.sampleCounts.sampleCounts();
             auto sampleReverseIt = sampleCounts.rbegin();
             for (size_t sampleIndex = 0; sampleIndex < returnCount; ++sampleIndex)
@@ -1790,15 +1778,14 @@ void QueryInternalFormativ(const Context *context,
             if (texture != nullptr)
             {
                 *params = texture->getFormatSupportedCompressionRates(context, internalformat,
-                                                                      bufSize, nullptr);
+                                                                      count, nullptr);
             }
             break;
 
         case GL_SURFACE_COMPRESSION_EXT:
             if (texture != nullptr)
             {
-                texture->getFormatSupportedCompressionRates(context, internalformat, bufSize,
-                                                            params);
+                texture->getFormatSupportedCompressionRates(context, internalformat, count, params);
             }
             break;
 
@@ -1936,14 +1923,14 @@ void QueryFramebufferPixelLocalStorageParameteriv(Context *context,
 angle::Result QuerySynciv(const Context *context,
                           const Sync *sync,
                           GLenum pname,
-                          GLsizei bufSize,
+                          GLsizei count,
                           GLsizei *length,
                           GLint *values)
 {
     ASSERT(sync != nullptr || pname == GL_SYNC_STATUS);
 
-    // All queries return one value, exit early if the buffer can't fit anything.
-    if (bufSize < 1)
+    // All queries return one value, exit early if the requested count is less.
+    if (count < 1)
     {
         if (length != nullptr)
         {
@@ -2336,7 +2323,7 @@ void QueryProgramResourceiv(const Program *program,
                             UniformBlockIndex index,
                             GLsizei propCount,
                             const GLenum *props,
-                            GLsizei bufSize,
+                            GLsizei count,
                             GLsizei *length,
                             GLint *params)
 {
@@ -2350,9 +2337,8 @@ void QueryProgramResourceiv(const Program *program,
         *length = 0;
     }
 
-    if (bufSize == 0)
+    if (count < 1)
     {
-        // No room to write the results
         return;
     }
 
@@ -2382,18 +2368,18 @@ void QueryProgramResourceiv(const Program *program,
                 break;
 
             case GL_UNIFORM_BLOCK:
-                GetUniformBlockResourceProperty(program, index.value, props[i], params, bufSize,
+                GetUniformBlockResourceProperty(program, index.value, props[i], params, count,
                                                 &pos);
                 break;
 
             case GL_SHADER_STORAGE_BLOCK:
-                GetShaderStorageBlockResourceProperty(program, index.value, props[i], params,
-                                                      bufSize, &pos);
+                GetShaderStorageBlockResourceProperty(program, index.value, props[i], params, count,
+                                                      &pos);
                 break;
 
             case GL_ATOMIC_COUNTER_BUFFER:
                 GetAtomicCounterBufferResourceProperty(program, index.value, props[i], params,
-                                                       bufSize, &pos);
+                                                       count, &pos);
                 break;
 
             case GL_TRANSFORM_FEEDBACK_VARYING:
@@ -2406,7 +2392,7 @@ void QueryProgramResourceiv(const Program *program,
                 UNREACHABLE();
                 params[i] = GL_INVALID_VALUE;
         }
-        if (pos == bufSize)
+        if (pos == count)
         {
             // Most properties return one value, but GL_ACTIVE_VARIABLES returns an array of values.
             // This checks not to break buffer bounds for such case.
@@ -4854,7 +4840,7 @@ egl::Error QuerySurfaceAttrib(const Display *display,
             }
             break;
         case EGL_SWAP_BEHAVIOR:
-            *value = surface->getSwapBehavior();
+            *value = surface->getRequestedSwapBehavior();
             break;
         case EGL_TEXTURE_FORMAT:
             // The EGL spec states that value is not written if the surface is not a pbuffer
@@ -4991,7 +4977,7 @@ egl::Error SetSurfaceAttrib(Surface *surface, EGLint attribute, EGLint value)
             surface->setMultisampleResolve(value);
             break;
         case EGL_SWAP_BEHAVIOR:
-            surface->setSwapBehavior(value);
+            surface->setRequestedSwapBehavior(value);
             break;
         case EGL_WIDTH:
             surface->setFixedWidth(value);
