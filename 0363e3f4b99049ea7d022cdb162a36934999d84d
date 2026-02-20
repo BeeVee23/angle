@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6e1b6c7_2aa18d9b",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-20T02:23:28Z",
+      "side": 1,
+      "message": "Thanks Xiang, this is clearer and I follow now.",
+      "parentUuid": "efb5f110_6b329657",
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50dcd983_a5fe00fd",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 10
