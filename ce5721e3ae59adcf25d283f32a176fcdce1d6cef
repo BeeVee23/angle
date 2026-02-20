@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257565c1_15bc95c9",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2957,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T00:50:09Z",
+      "side": 1,
+      "message": "Why we don\u0027t have to reset the original variable\u0027s built_in? Just curious why the reset behavior is only applied to `variable.decorations`, but not `variable.built_in`.",
+      "revId": "ce5721e3ae59adcf25d283f32a176fcdce1d6cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
