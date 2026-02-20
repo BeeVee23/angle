@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b4d900_dabd5a97",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-20T18:32:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d6e1b6c7_2aa18d9b",
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50dcd983_a5fe00fd",
@@ -269,6 +287,30 @@
       "side": 1,
       "message": "You are describing the contents of the function you are about to call, and doing it better than the comments inside the function itself.  There\u0027s less congnitive load if you move them there.  Not a big deal, but like we said, this is already confusing. :)  Hopefully the suggestion above helps.",
       "parentUuid": "5f22157f_7d7c854b",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 92
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fda28e2_ab3ed8be",
+        "filename": "src/android_system_settings/src/com/android/angle/common/Receiver.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1601192
+      },
+      "writtenOn": "2026-02-20T18:32:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "656f4514_a615b3ab",
       "range": {
         "startLine": 58,
         "startChar": 0,
