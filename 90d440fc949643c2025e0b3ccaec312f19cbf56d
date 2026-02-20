@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e6fef6_da592242",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T01:54:04Z",
+      "side": 1,
+      "message": "Actually using `len() - 1` can cause problems if `len()` is 0. I change the name to `*_count` which stores the value returned from `len()`, and the check is verifying `id \u003c *_count`.",
+      "parentUuid": "8af8ecb1_3a8449f4",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 29
+      },
+      "revId": "90d440fc949643c2025e0b3ccaec312f19cbf56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "084f91d3_fb1377e1",
