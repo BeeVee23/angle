@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c26aa78_265e4513",
+        "filename": "scripts/update_extension_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-20T18:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d2da9d_cb2155b9",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 46
+      },
+      "revId": "f7f05d330581dc4fcf4e90db1d7a152d474475fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae80614_5ef0f17b",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-02-20T14:33:15Z",
       "side": 1,
       "message": "Looks like for these builders output format is different than for old builders, so these crash in `test_suite_hash \u003d get_json[\u0027output\u0027][\u0027properties\u0027][\u0027swarm_hashes\u0027][TEST_SUITE]`\nSeems like there are `swarm_hashes` in `input` instead of `output`, probably because of builder/tester split.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "f7f05d330581dc4fcf4e90db1d7a152d474475fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b7e4de_b7258f31",
+        "filename": "scripts/update_extension_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-20T18:51:34Z",
+      "side": 1,
+      "message": "Updated to look in input properties before falling back to output properties. Script runs to completion locally now and modifies the scripts/extension_data/*.json files.",
+      "parentUuid": "eae80614_5ef0f17b",
       "range": {
         "startLine": 27,
         "startChar": 0,
