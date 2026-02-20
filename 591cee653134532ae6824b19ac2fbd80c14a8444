@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93067ef8_fbd810f1",
+        "filename": "scripts/update_extension_data.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-20T19:12:58Z",
+      "side": 1,
+      "message": "Maybe assert that test_suite_hash is not null after this?\nSo it doesn\u0027t crash later or produce weird results.",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 0
+      },
+      "revId": "591cee653134532ae6824b19ac2fbd80c14a8444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
