@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b962f38e_bb8a77de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-20T13:46:49Z",
+      "side": 1,
+      "message": "While this is true, I took a look at the location filters for linux-trace here, and I believe they cover everything that can affect trace tests, so running it on every CL actually isn\u0027t neccessary.\nCould you please add the filters to the new bot?",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 63
+      },
+      "revId": "b8ea28a5e099ee65a1ac6c434ce69d7ed3b169a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ad7f8f37_55cdc9a0",
