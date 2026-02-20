@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfdf0db_e9ea07c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-20T13:41:45Z",
+      "side": 1,
+      "message": "nit: wasn\u0027t tested on https://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s24-test/1619/overview\nI triaged as positive:\nhttps://angle-gold.skia.org/detail?grouping\u003dname%3Ddr_parking_4%26source_type%3Dangle\u0026digest\u003d5f0c47bc62e8eced1a2075a0c482d80c",
+      "revId": "e91c3be81542252d3942763a2d305690b4317e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
