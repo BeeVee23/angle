@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47387085_d503797b",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-20T00:03:13Z",
+      "side": 1,
+      "message": "Okay, I think what\u0027s confusing is the overloading of the term \"default\".  The values coming in to the function are choices loaded (currently) from a rules file.  They are used IIF the user has set the value to something *other* than `DRIVER_SELECTION_DEFAULT`.\n\nIf I\u0027m following, this could be stated as something like:\n```\n// For packages that have predetermined ANGLE and native selections, apply them\n// *only* if the user has unset the preference (i.e. DRIVER_SELECTION_DEFAULT),\n// and set them *back* to the predetermined value (*_ANGLE or *_NATIVE)\n```",
+      "parentUuid": "eb942614_542c5500",
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50dcd983_a5fe00fd",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 10
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "if it\u0027s DRIVER_SELECTION_NATIVE, it means user set it to NATIVE (before), then we ignore whatever value from the defaults.",
       "parentUuid": "50dcd983_a5fe00fd",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 84
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be50cf2_ef537f54",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-20T00:03:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "352cb675_d944a502",
       "range": {
         "startLine": 65,
         "startChar": 0,
@@ -167,6 +209,30 @@
       "side": 1,
       "message": "Same as the other comment, I think separation of concerns could be better here. Imagine we add another default source and change here, we don\u0027t want to have a untracked dependency of comment inside the GlobalSettings.java on this.",
       "parentUuid": "84738fa5_413a24ab",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 92
+      },
+      "revId": "0363e3f4b99049ea7d022cdb162a36934999d84d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656f4514_a615b3ab",
+        "filename": "src/android_system_settings/src/com/android/angle/common/Receiver.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-20T00:03:13Z",
+      "side": 1,
+      "message": "You are describing the contents of the function you are about to call, and doing it better than the comments inside the function itself.  There\u0027s less congnitive load if you move them there.  Not a big deal, but like we said, this is already confusing. :)  Hopefully the suggestion above helps.",
+      "parentUuid": "5f22157f_7d7c854b",
       "range": {
         "startLine": 58,
         "startChar": 0,
