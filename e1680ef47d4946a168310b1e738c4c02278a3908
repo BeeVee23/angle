@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0af0f04d_d719c656",
+        "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-20T06:39:38Z",
+      "side": 1,
+      "message": "I believe Cody means it helps code reading if we mention the predeterminedAnglePackages and predeterminedNativePackages right now comes from a4a_rules.json. But given below code in MainFragment.java:\n\n```\nmGlobalSettings \u003d new GlobalSettings(getContext(),\n                angleRuleHelper.getPackageNamesForAngle(),\n                angleRuleHelper.getPackageNamesForNative());\n```\n\nI guess it is clear that the predetermined* rules now come from a4a_rules.json.",
+      "parentUuid": "a1c2498c_5a71301a",
+      "revId": "e1680ef47d4946a168310b1e738c4c02278a3908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c40b42_7b7b76fb",
         "filename": "src/android_system_settings/src/com/android/angle/common/GlobalSettings.java",
         "patchSetId": 3
