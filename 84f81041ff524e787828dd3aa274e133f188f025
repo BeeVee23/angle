@@ -69,6 +69,24 @@
       "parentUuid": "24b7a4e3_d2865170",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42245cb5_e2c07c8b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-20T22:17:33Z",
+      "side": 1,
+      "message": "shabi - before i start on the last change i\u0027d like to get some clarifications about differences in how we treat images backed by external memory\n\nfrom what i can see there are 3 such images -\n `HardwareBufferImageSiblingVkAndroid`\n `DmaBufImageSiblingVkLinux`\n `MemoryObjectVk`\n\nANGLE modifies the create flags for `HardwareBufferImageSiblingVkAndroid` and `DmaBufImageSiblingVkLinux` but doesn\u0027t do so for `MemoryObjectVk`. Is there a reason `MemoryObjectVk` is treated differently?",
+      "parentUuid": "40b18701_384f5971",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
