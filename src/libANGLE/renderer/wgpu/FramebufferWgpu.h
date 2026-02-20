@@ -156,6 +156,25 @@ class FramebufferWgpu : public FramebufferImpl
                                      bool dstFlipY,
                                      WGPUTextureAspect aspect);
 
+    angle::Result blitWithShader(const gl::Context *context,
+                                 RenderTargetWgpu *readRenderTarget,
+                                 RenderTargetWgpu *drawRenderTarget,
+                                 const gl::Rectangle &sourceArea,
+                                 const gl::Rectangle &destArea,
+                                 GLenum filter,
+                                 bool srcFlipY,
+                                 bool dstFlipY,
+                                 WGPUTextureAspect aspect,
+                                 const gl::Rectangle *scissor);
+
+    angle::Result setupBlit(ContextWgpu *contextWgpu,
+                            RenderTargetWgpu *readRenderTarget,
+                            RenderTargetWgpu *drawRenderTarget,
+                            webgpu::ImageHelper **srcImageOut,
+                            webgpu::ImageHelper **dstImageOut,
+                            WGPUExtent3D *srcLevelSizeOut,
+                            WGPUExtent3D *dstLevelSizeOut);
+
     RenderTargetCache<RenderTargetWgpu> mRenderTargetCache;
     webgpu::PackedRenderPassDescriptor mCurrentRenderPassDesc;
 
