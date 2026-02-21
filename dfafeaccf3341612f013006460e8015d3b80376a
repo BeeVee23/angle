@@ -22,6 +22,30 @@
       },
       "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd530e7_2af788f2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5738,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-21T02:05:10Z",
+      "side": 1,
+      "message": "None of those are public bugs.  Is there a less verbose way to tag them?",
+      "parentUuid": "e5f7075b_6470109f",
+      "range": {
+        "startLine": 5736,
+        "startChar": 0,
+        "endLine": 5738,
+        "endChar": 35
+      },
+      "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
