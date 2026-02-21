@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ab867b_665b44e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-21T00:50:06Z",
+      "side": 1,
+      "message": "(Triggering CQ+2 again to confirm that the CQ is unblocked)",
+      "revId": "2be244d30d3ae286806ee566e29249500587b7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
