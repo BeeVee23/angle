@@ -70,6 +70,30 @@
       },
       "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609e5f0a_6f3be3fe",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5738,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-21T02:14:12Z",
+      "side": 1,
+      "message": "Even if not public, partners look at the code too. Like http://issuetracker.google.com/477725737 is accessible to Qualcomm engineers, but b/477725737 is cryptic to them.\n\nI don\u0027t know of a shorter way, but it seems short enough already?",
+      "parentUuid": "1cd530e7_2af788f2",
+      "range": {
+        "startLine": 5736,
+        "startChar": 0,
+        "endLine": 5738,
+        "endChar": 35
+      },
+      "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
