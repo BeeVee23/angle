@@ -88,11 +88,103 @@ struct Validator<'a> {
 }
 
 #[cfg(debug_assertions)]
+enum TypedIdValidationCategory {
+    ValidateIdInBound,
+    ValidateVaribleDeclared,
+}
+
+#[cfg(debug_assertions)]
+struct DeclaredVarState<'a> {
+    global_vars: &'a Vec<VariableId>,
+    parent_scoped_vars: Vec<&'a [VariableId]>,
+}
+
+enum TypedIdValidationCategory {
+    ValidateIdInBound,
+    ValidateVaribleDeclared,
+}
+
+#[cfg(debug_assertions)]
+struct DeclaredVarMap {
+    total_variable_size: u32,
+    all_declared_vars: Vec<u8>,
+    all_declared_vars_global_scope: Vec<u8>,
+    all_declared_vars_parent_scope: Vec<Vec<u8>>,
+}
+
+#[cfg(debug_assertions)]
+impl DeclaredVarMap {
+    fn new(all_declared_var_size: u32) -> DeclaredVarMap {
+        DeclaredVarMap {
+            total_variable_size: all_declared_var_size,
+            all_declared_vars: vec![0, all_declared_var_size],
+            all_declared_vars_global_scope: vec![0, all_declared_var_size],
+            all_declared_vars_parent_scope: Vec::new(),
+        }
+    }
+
+    fn set_global_declared_vars(&mut self, ir_meta_global_vars: &Vec<VariableId>) {
+        for global_var in ir_meta_global_vars {
+            self.set_var_as_declared(global_var.id);
+        }
+    }
+
+    fn add_parent_declared_vars(&mut self, parent_declared_vars: &Vec<VariableId>) {
+        let parent_declared_var_map = vec![0, total_variable_size];
+
+        for parent_var in parent_declared_vars {
+            let byte_index = index / 8;
+            let bit_offset = index % 8;
+            parent_declared_var_map[byte_index] &= !(1 << bit_offset);
+            all_declared_vars[byte_index] &= !(1 << bit_offset);
+        }
+
+        all_declared_vars_parent_scope.push(parent_declared_var_map);
+    }
+
+    fn remove_last_parent_declared_vars(&mut self) {
+        let parent_declared_vars = all_declared_vars_parent_scope.back();
+        for (all_declared_var_bit_map, &parent_declared_var_bit_map) in
+            all_declared_vars.iter_mut().zip(parent_declared_vars.iter())
+        {
+            *all_declared_var_bit_map &= !parent_declared_var_bit_map;
+        }
+
+        all_declared_vars_parent_scope.pop();
+    }
+
+    fn set_var_as_declared(&mut self, index: usize) {
+        let byte_index = index / 8;
+        let bit_offset = index % 8;
+        self.all_declared_vars[byte_index] |= (1 << bit_offset);
+    }
+
+    fn set_var_as_undeclared(&mut self, index: usize) {
+        let byte_index = index / 8;
+        let bit_offset = index % 8;
+        self.all_declared_vars[byte_index] &= !(1 << bit_offset);
+    }
+
+    // Returns true if the bit at `index` is 1
+    fn get_bit(&self, index: usize) -> bool {
+        let byte_index = index / 8;
+        let bit_offset = index % 8;
+        self.bitmap.get(byte_index).map(|&byte| (byte & (1 << bit_offset)) != 0).unwrap_or(false)
+    }
+}
+
+#[cfg(debug_assertions)]
+struct DeclaredVarState<'a> {
+    global_vars: &'a Vec<VariableId>,
+    parent_scoped_vars: Vec<&'a [VariableId]>,
+}
+
+#[cfg(debug_assertions)]
 impl<'a> Validator<'a> {
     // Validator constructor
     fn new(ir: &'a IR) -> Validator<'a> {
         Validator {
-            ir,
+            ir: ir,
             max_type_count: ir.meta.all_types().len() as u32,
             max_variable_count: ir.meta.all_variables().len() as u32,
             max_constant_count: ir.meta.all_constants().len() as u32,
@@ -103,6 +195,7 @@ impl<'a> Validator<'a> {
     // ANGLE IR validation entry point
     fn validate(&self) {
         self.validate_all_ids_are_present();
+        self.validate_all_variables_are_declared_in_scope();
     }
 
     fn validate_all_ids_are_present(&self) {
@@ -245,7 +338,11 @@ impl<'a> Validator<'a> {
         // validate instructions
         for instruction in &block.instructions {
             let (opcode, result) = instruction.get_op_and_result(&self.ir.meta);
-            self.validate_instruction_op_code_typed_id_parameters(opcode);
+            self.validate_instruction_op_code_typed_id_parameters(
+                opcode,
+                &TypedIdValidationCategory::ValidateIdInBound,
+                &None,
+            );
             if let Some(instruction_result) = result {
                 self.validate_opcode_instruction_result_has_valid_ids(opcode, &instruction_result);
             }
@@ -253,7 +350,12 @@ impl<'a> Validator<'a> {
     }
 
     // Validate OpCode parameters
-    fn validate_instruction_op_code_typed_id_parameters(&self, op_code: &OpCode) {
+    fn validate_instruction_op_code_typed_id_parameters(
+        &self,
+        op_code: &OpCode,
+        category: &TypedIdValidationCategory,
+        state: &Option<&mut DeclaredVarState>,
+    ) {
         match op_code {
             // OpCode that does not take any parameters: do nothing
             OpCode::MergeInput
@@ -274,7 +376,9 @@ impl<'a> Validator<'a> {
             | OpCode::ConstructArray(params)
             | OpCode::BuiltIn(_, params) => {
                 for param in params {
-                    self.validate_opcode_instruction_typed_id_params(op_code, param);
+                    self.validate_opcode_instruction_typed_id_params(
+                        op_code, param, category, state,
+                    );
                 }
             }
             // OpCode that takes in TypedId params, verify TypedId
@@ -296,7 +400,7 @@ impl<'a> Validator<'a> {
             | OpCode::Load(id)
             | OpCode::Alias(id)
             | OpCode::Unary(_, id) => {
-                self.validate_opcode_instruction_typed_id_params(op_code, id);
+                self.validate_opcode_instruction_typed_id_params(op_code, id, category, state);
             }
             // OpCode that takes two TypedId, verify both TypedId
             OpCode::ExtractVectorComponentDynamic(lhs, rhs)
@@ -307,8 +411,8 @@ impl<'a> Validator<'a> {
             | OpCode::AccessArrayElement(lhs, rhs)
             | OpCode::Store(lhs, rhs)
             | OpCode::Binary(_, lhs, rhs) => {
-                self.validate_opcode_instruction_typed_id_params(op_code, lhs);
-                self.validate_opcode_instruction_typed_id_params(op_code, rhs);
+                self.validate_opcode_instruction_typed_id_params(op_code, lhs, category, state);
+                self.validate_opcode_instruction_typed_id_params(op_code, rhs, category, state);
             }
             // OpCode that takes Another OpCode (texture_op) as Parameter
             OpCode::Texture(texture_op, sampler, coord) => {
@@ -435,31 +539,90 @@ impl<'a> Validator<'a> {
 
     // Helper function to check OpCode instruction TypedId parameters contain valid id and
     // type_id members
-    fn validate_opcode_instruction_typed_id_params(&self, op_code: &OpCode, typed_id: &TypedId) {
+    fn validate_opcode_instruction_typed_id_params(
+        &self,
+        op_code: &OpCode,
+        typed_id: &TypedId,
+        category: &TypedIdValidationCategory,
+        state: &Option<&mut DeclaredVarState>,
+    ) {
         // validate id
         match typed_id.id {
             Id::Register(register_id) => {
-                if register_id.id >= self.max_register_count {
-                    self.on_error(format_args!(
-                        "invalid {:?} instruction: invalid register id {}",
-                        op_code, register_id.id
-                    ));
+                match category {
+                    TypedIdValidationCategory::ValidateIdInBound => {
+                        if register_id.id >= self.max_register_count {
+                            self.on_error(format_args!(
+                                "invalid {:?} instruction: invalid register id {}",
+                                op_code, register_id.id
+                            ));
+                        }
+                    }
+
+                    TypedIdValidationCategory::ValidateVaribleDeclared => {
+                        // Do nothing
+                    }
                 }
             }
             Id::Constant(constant_id) => {
-                if constant_id.id >= self.max_constant_count {
-                    self.on_error(format_args!(
-                        "invalid {:?} instruction: invalid constant id {}",
-                        op_code, constant_id.id
-                    ));
+                match category {
+                    TypedIdValidationCategory::ValidateIdInBound => {
+                        if constant_id.id >= self.max_constant_count {
+                            self.on_error(format_args!(
+                                "invalid {:?} instruction: invalid constant id {}",
+                                op_code, constant_id.id
+                            ));
+                        }
+                    }
+
+                    TypedIdValidationCategory::ValidateVaribleDeclared => {
+                        // Do nothing
+                    }
                 }
             }
             Id::Variable(variable_id) => {
-                if variable_id.id >= self.max_variable_count {
-                    self.on_error(format_args!(
-                        "invalid {:?} instruction: invalid variable id {}",
-                        op_code, variable_id.id
-                    ));
+                match category {
+                    TypedIdValidationCategory::ValidateIdInBound => {
+                        if variable_id.id >= self.max_variable_count {
+                            self.on_error(format_args!(
+                                "invalid {:?} instruction: invalid variable id {}",
+                                op_code, variable_id.id
+                            ));
+                        }
+                    }
+
+                    TypedIdValidationCategory::ValidateVaribleDeclared => {
+                        let declared_vars =
+                            state.as_ref().expect("Expecting valid DeclaredVarState");
+                        // check variable_id is declared
+                        let mut found_var_declaration = false;
+                        // first check global_vars
+                        for global_var in declared_vars.global_vars {
+                            if variable_id == *global_var {
+                                // found matching var, stop checking
+                                found_var_declaration = true;
+                                break;
+                            }
+                        }
+                        // then check variables declared by parent scope
+                        if !found_var_declaration {
+                            for &parent_declared_vars in &declared_vars.parent_scoped_vars {
+                                for parent_declared_var in parent_declared_vars {
+                                    if variable_id == *parent_declared_var {
+                                        // found matching var, stop checking
+                                        found_var_declaration = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        if !found_var_declaration {
+                            self.on_error(format_args!(
+                                "invalid {:?} instruction: undeclared variable id {}",
+                                op_code, variable_id.id
+                            ));
+                        }
+                    }
                 }
             }
         }
@@ -520,5 +683,79 @@ impl<'a> Validator<'a> {
         println!("Internal error: Invalid ANGLE IR! {}", validation_error_msg);
         debug::dump(self.ir);
         panic!();
+    }
+
+    fn validate_all_variables_are_declared_in_scope(&self) {
+        // vars_declared carries the global variables and variables declared in parent scope
+        let mut vars_declared = DeclaredVarState {
+            global_vars: self.ir.meta.all_global_variables(),
+            parent_scoped_vars: Vec::new(),
+        };
+
+        for entry in &self.ir.function_entries {
+            if entry.is_none() {
+                // Skip over functions that have been dead-code eliminated.
+                continue;
+            }
+            self.validate_all_variables_in_a_block_are_declared_in_scope(
+                &mut vars_declared,
+                entry.as_ref().unwrap(),
+            );
+        }
+    }
+
+    fn validate_all_variables_in_a_block_are_declared_in_scope<'b>(
+        &self,
+        vars_declared: &mut DeclaredVarState<'b>,
+        block: &'b Block,
+    ) {
+        // push the block variable to vars_declared
+        vars_declared.parent_scoped_vars.push(&block.variables);
+
+        // Validate variable used in each instructions
+        for instruction in &block.instructions {
+            let (opcode, _result) = instruction.get_op_and_result(&self.ir.meta);
+            self.validate_instruction_op_code_typed_id_parameters(
+                opcode,
+                &TypedIdValidationCategory::ValidateVaribleDeclared,
+                &Some(vars_declared),
+            );
+        }
+
+        // Check sub-blocks
+        if let Some(valid_merge_block) = &block.merge_block {
+            self.validate_all_variables_in_a_block_are_declared_in_scope(
+                vars_declared,
+                valid_merge_block,
+            );
+        }
+
+        if let Some(valid_loop_condition) = &block.loop_condition {
+            self.validate_all_variables_in_a_block_are_declared_in_scope(
+                vars_declared,
+                valid_loop_condition,
+            );
+        }
+
+        if let Some(valid_block1) = &block.block1 {
+            self.validate_all_variables_in_a_block_are_declared_in_scope(
+                vars_declared,
+                valid_block1,
+            );
+        }
+
+        if let Some(valid_block2) = &block.block2 {
+            self.validate_all_variables_in_a_block_are_declared_in_scope(
+                vars_declared,
+                valid_block2,
+            );
+        }
+
+        for case_block in &block.case_blocks {
+            self.validate_all_variables_in_a_block_are_declared_in_scope(vars_declared, case_block);
+        }
+
+        // pop the block variable from vars_declared
+        vars_declared.parent_scoped_vars.pop();
     }
 }
