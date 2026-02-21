@@ -105,6 +105,24 @@
       "parentUuid": "42245cb5_e2c07c8b",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40eaba68_7043cbb1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-21T12:45:25Z",
+      "side": 1,
+      "message": "\u003e Did that make sense?\n\nyes but im not quite sure why that logic isnt extended to AHB / DMABuffer images. Adding create flags that could potentially impact memory layout of the underlying allocation doesn\u0027t seem right, esp. since this is done without the \"approval\" of the caller. Isn\u0027t this a problem?\n\ni guess what im trying to get at is - shouldnt we treat _all images with \"imported\" memory_ the same way and not modify any flags that could impact underlying allocation?",
+      "parentUuid": "d645febe_1ea041f9",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
