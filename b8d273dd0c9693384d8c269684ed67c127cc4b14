@@ -16,6 +16,23 @@
       "message": "Hi, could I please get a review of this reland? Would very much like to get this in again so we can follow up with the needed Chromium side changes. Will not land it until the Chromium test has been disabled. Thanks.",
       "revId": "b8d273dd0c9693384d8c269684ed67c127cc4b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3d6ba6_55b3f350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-02-21T01:35:44Z",
+      "side": 1,
+      "message": "Note, let\u0027s wait until next Monday to reland this. It needs to be followed by https://chromium-review.googlesource.com/c/chromium/src/+/7598107 , and a WebGL conformance roll including https://github.com/KhronosGroup/WebGL/pull/3765 and un-suppressing the WebGL PLS extension test.",
+      "revId": "b8d273dd0c9693384d8c269684ed67c127cc4b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
