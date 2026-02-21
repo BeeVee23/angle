@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f7075b_6470109f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5738,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-21T02:00:47Z",
+      "side": 1,
+      "message": "nit: Non-googler accessible links\n\n```suggestion\n    // http://issuetracker.google.com/200067929 - ARM\n    // http://issuetracker.google.com/477725737 - Qualcomm\n    // http://issuetracker.google.com/485970552 - PowerVR\n```",
+      "range": {
+        "startLine": 5736,
+        "startChar": 0,
+        "endLine": 5738,
+        "endChar": 35
+      },
+      "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
