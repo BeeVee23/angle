@@ -94,6 +94,30 @@
       },
       "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f241059b_1d1d31c3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5738,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-21T02:15:35Z",
+      "side": 1,
+      "message": "(Race condition)\n\nThanks (but also, there\u0027s no patchset 2?)",
+      "parentUuid": "609e5f0a_6f3be3fe",
+      "range": {
+        "startLine": 5736,
+        "startChar": 0,
+        "endLine": 5738,
+        "endChar": 35
+      },
+      "revId": "dfafeaccf3341612f013006460e8015d3b80376a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
