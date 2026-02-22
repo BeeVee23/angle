@@ -4541,6 +4541,18 @@ TEST_P(EGLWindowSurfaceColorspaceTestES3, ToggleSrgbWriteControl)
 
     EXPECT_PIXEL_COLOR_NEAR(0, 0, linearColor, 1.0);
     EXPECT_GL_NO_ERROR();
+
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    EXPECT_EGL_SUCCESS();
+
+    // Draw and swap
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Blue());
+    glUseProgram(program);
+    EXPECT_GL_NO_ERROR();
+    drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
+    EXPECT_GL_NO_ERROR();
+    eglSwapBuffers(mDisplay, mWindowSurface);
+    EXPECT_EGL_SUCCESS();
 }
 
 // Regression test for a vulkan backend bug where toggling colorspace within a renderpass

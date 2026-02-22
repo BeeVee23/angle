@@ -5963,9 +5963,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // - Avoiding swapchain recreation when present modes change
     // - Amortizing the cost of memory allocation for swapchain creation over multiple frames
     //
-    ANGLE_FEATURE_CONDITION(&mFeatures, supportsSwapchainMaintenance1,
-                            mSwapchainMaintenance1Features.swapchainMaintenance1 == VK_TRUE &&
-                                useVulkanSwapchain == UseVulkanSwapchain::Yes);
+    ANGLE_FEATURE_CONDITION(&mFeatures, supportsSwapchainMaintenance1, false);
 
     // The VK_EXT_legacy_dithering extension enables dithering support without emulation
     // Disable the usage of VK_EXT_legacy_dithering on ARM until the driver bug

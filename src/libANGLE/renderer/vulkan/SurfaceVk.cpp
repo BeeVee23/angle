@@ -1076,6 +1076,9 @@ WindowSurfaceVk::WindowSurfaceVk(const egl::SurfaceState &surfaceState, EGLNativ
     // Reserve enough room upfront to avoid storage re-allocation.
     mSwapchainImages.reserve(8);
     mSwapchainImageBindings.reserve(8);
+    // Initialize threadpool with a single async thread
+    mThreadPool = angle::WorkerThreadPool::Create(angle::ThreadPoolType::Asynchronous, 1, nullptr);
+    ASSERT(mThreadPool && mThreadPool->isAsync());
 }
 
 WindowSurfaceVk::~WindowSurfaceVk()
@@ -1091,6 +1094,10 @@ void WindowSurfaceVk::destroy(const egl::Display *display)
     vk::Renderer *renderer = displayVk->getRenderer();
     VkDevice device        = renderer->getDevice();
     VkInstance instance    = renderer->getInstance();
+
+    // Destroy the thredpool so no new jobs can be posted
+    mThreadPool.reset();
+    recycleQueuePresentTaskState(displayVk);
 
     // flush the pipe.
     (void)finish(displayVk);
@@ -2294,14 +2301,21 @@ void WindowSurfaceVk::destroySwapchainImages(DisplayVk *displayVk)
 
 egl::Error WindowSurfaceVk::prepareSwap(const gl::Context *context)
 {
+    ContextVk *contextVk = vk::GetImpl(context);
+
+    // Process previous queue present task result
+    angle::Result queuePresentTaskResult = processQueuePresentTaskResults(contextVk);
+    if (queuePresentTaskResult != angle::Result::Continue)
+    {
+        return angle::ToEGL(queuePresentTaskResult, EGL_BAD_SURFACE);
+    }
+
     // Image is only required to be acquired here in case of a blocking present modes (FIFO).
     // However, we will acquire the image in any case, for simplicity and possibly for performance.
     if (mAcquireOperation.state != ImageAcquireState::Unacquired)
     {
         return egl::NoError();
     }
-
-    ContextVk *contextVk = vk::GetImpl(context);
 
     angle::Result result = prepareSwapchainForAcquireNextImage(contextVk);
     if (result != angle::Result::Continue)
@@ -2741,6 +2755,66 @@ angle::Result WindowSurfaceVk::recordPresentLayoutBarrierIfNecessary(ContextVk *
     return angle::Result::Continue;
 }
 
+void WindowSurfaceVk::QueuePresentTask::operator()()
+{
+    ASSERT(mQueuePresentTaskState);
+    mQueuePresentResult = mRenderer->queuePresent(nullptr, mQueuePresentTaskState->priority,
+                                                  mQueuePresentTaskState->presentInfo);
+}
+
+void WindowSurfaceVk::recycleQueuePresentTaskState(vk::ErrorContext *context)
+{
+    if (!mQueuePresentTask)
+    {
+        return;
+    }
+
+    // Wait for queue present task to complete
+    mQueuePresentTask->mQueuePresentEvent->wait();
+
+    // Place the semaphore in the present history.
+    mPresentHistory.emplace_back();
+    mPresentHistory.back().semaphore = std::move(mQueuePresentTaskState.presentSemaphore);
+    if (context->getFeatures().supportsSwapchainMaintenance1.enabled)
+    {
+        mPresentHistory.back().imageIndex = kInvalidImageIndex;
+        mPresentHistory.back().fence      = std::move(mQueuePresentTaskState.presentFence);
+    }
+    else
+    {
+        // Image index is used to associate swapSerial in the next present.
+        ASSERT(mQueuePresentTaskState.swapchainImageIndex < mMinImageCount);
+        mPresentHistory.back().imageIndex    = mQueuePresentTaskState.swapchainImageIndex;
+        mPresentHistory.back().oldSwapchains = std::move(mOldSwapchains);
+    }
+}
+
+angle::Result WindowSurfaceVk::processQueuePresentTaskResults(vk::ErrorContext *context)
+{
+    if (!mQueuePresentTask)
+    {
+        return angle::Result::Continue;
+    }
+
+    recycleQueuePresentTaskState(context);
+    ASSERT(mQueuePresentTask->mQueuePresentEvent->isReady());
+
+    // Schedule pending old swapchains to be destroyed at the same time the
+    // semaphore for this present can be destroyed.
+    if (context->getFeatures().supportsSwapchainMaintenance1.enabled)
+    {
+        ANGLE_TRY(cleanUpOldSwapchains(context));
+    }
+
+    // Check for out of date swapchain.  Note, possible swapchain invalidate will also defer
+    // ANI.
+    ANGLE_TRY(checkSwapchainOutOfDate(context, mQueuePresentTask->mQueuePresentResult));
+
+    mQueuePresentTask.reset();
+
+    return angle::Result::Continue;
+}
+
 angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
                                        const EGLint *rects,
                                        EGLint n_rects,
@@ -2758,8 +2832,12 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
     // to reduce number of allocations.
     ANGLE_TRY(cleanUpPresentHistory(contextVk));
 
+    // Clear out QueuePresentTaskState
+    ASSERT(!mQueuePresentTaskState.valid());
+    mQueuePresentTaskState.clear();
+
     // Get a new semaphore to use for present.
-    vk::Semaphore presentSemaphore;
+    vk::Semaphore &presentSemaphore = mQueuePresentTaskState.presentSemaphore;
     ANGLE_TRY(NewSemaphore(contextVk, &mPresentSemaphoreRecycler, &presentSemaphore));
 
     // Make a submission before present to flush whatever's pending.  In the very least, a
@@ -2777,19 +2855,21 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
                                                &mPresentHistory);
     }
 
-    VkPresentInfoKHR presentInfo   = {};
-    presentInfo.sType              = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
-    presentInfo.pNext              = pNextChain;
-    presentInfo.waitSemaphoreCount = 1;
-    presentInfo.pWaitSemaphores    = presentSemaphore.ptr();
-    presentInfo.swapchainCount     = 1;
-    presentInfo.pSwapchains        = &mSwapchain;
-    presentInfo.pImageIndices      = &mCurrentSwapchainImageIndex;
-    presentInfo.pResults           = nullptr;
+    VkPresentInfoKHR &presentInfo              = mQueuePresentTaskState.presentInfo;
+    presentInfo.sType                          = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
+    presentInfo.pNext                          = pNextChain;
+    presentInfo.waitSemaphoreCount             = 1;
+    presentInfo.pWaitSemaphores                = presentSemaphore.ptr();
+    presentInfo.swapchainCount                 = 1;
+    mQueuePresentTaskState.swapchain           = mSwapchain;
+    presentInfo.pSwapchains                    = &mQueuePresentTaskState.swapchain;
+    mQueuePresentTaskState.swapchainImageIndex = mCurrentSwapchainImageIndex;
+    presentInfo.pImageIndices                  = &mQueuePresentTaskState.swapchainImageIndex;
+    presentInfo.pResults                       = nullptr;
 
-    VkPresentRegionKHR presentRegion   = {};
-    VkPresentRegionsKHR presentRegions = {};
-    std::vector<VkRectLayerKHR> vkRects;
+    VkPresentRegionKHR &presentRegion    = mQueuePresentTaskState.presentRegion;
+    VkPresentRegionsKHR &presentRegions  = mQueuePresentTaskState.presentRegions;
+    std::vector<VkRectLayerKHR> &vkRects = mQueuePresentTaskState.vkRects;
     if (contextVk->getFeatures().supportsIncrementalPresent.enabled && (n_rects > 0))
     {
         EGLint width  = mWidth;
@@ -2813,10 +2893,10 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
         vk::AddToPNextChain(&presentInfo, &presentRegions);
     }
 
-    VkSwapchainPresentFenceInfoEXT presentFenceInfo = {};
-    VkSwapchainPresentModeInfoEXT presentModeInfo   = {};
-    vk::Fence presentFence;
-    VkPresentModeKHR presentMode;
+    VkSwapchainPresentFenceInfoEXT &presentFenceInfo = mQueuePresentTaskState.presentFenceInfo;
+    VkSwapchainPresentModeInfoEXT &presentModeInfo   = mQueuePresentTaskState.presentModeInfo;
+    vk::Fence &presentFence                          = mQueuePresentTaskState.presentFence;
+    VkPresentModeKHR &presentMode                    = mQueuePresentTaskState.presentMode;
     if (contextVk->getFeatures().supportsSwapchainMaintenance1.enabled)
     {
         ANGLE_VK_TRY(contextVk,
@@ -2852,8 +2932,8 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
                 .valid());
 
     // EGL_ANDROID_presentation_time: set the desired presentation time for the frame.
-    VkPresentTimesInfoGOOGLE presentTimesInfo = {};
-    VkPresentTimeGOOGLE presentTime           = {};
+    VkPresentTimesInfoGOOGLE &presentTimesInfo = mQueuePresentTaskState.presentTimesInfo;
+    VkPresentTimeGOOGLE &presentTime           = mQueuePresentTaskState.presentTime;
     if (mDesiredPresentTime.has_value())
     {
         ASSERT(contextVk->getFeatures().supportsTimestampSurfaceAttribute.enabled);
@@ -2868,8 +2948,21 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
         vk::AddToPNextChain(&presentInfo, &presentTimesInfo);
     }
 
-    VkResult presentResult =
-        renderer->queuePresent(contextVk, contextVk->getPriority(), presentInfo);
+    mQueuePresentTaskState.priority = contextVk->getContextPriority();
+    mQueuePresentTask = std::make_shared<QueuePresentTask>(renderer, &mQueuePresentTaskState);
+    ASSERT(mQueuePresentTask);
+    if (!isSharedPresentMode())
+    {
+        mQueuePresentTask->mQueuePresentEvent = mThreadPool->postWorkerTask(mQueuePresentTask);
+    }
+    else
+    {
+        // When in shared present mode just inline the call
+        mQueuePresentTask->operator()();
+        mQueuePresentTask->mQueuePresentEvent = std::make_shared<angle::WaitableEventDone>();
+        // Process queue present task result
+        ANGLE_TRY(processQueuePresentTaskResults(contextVk));
+    }
 
     // EGL_EXT_buffer_age
     // 4) What is the buffer age of a single buffered surface?
@@ -2890,26 +2983,6 @@ angle::Result WindowSurfaceVk::present(ContextVk *contextVk,
         ASSERT(feedback != nullptr);
         feedback->swapChainImageChanged = true;
     }
-
-    // Place the semaphore in the present history.  Schedule pending old swapchains to be destroyed
-    // at the same time the semaphore for this present can be destroyed.
-    mPresentHistory.emplace_back();
-    mPresentHistory.back().semaphore = std::move(presentSemaphore);
-    if (contextVk->getFeatures().supportsSwapchainMaintenance1.enabled)
-    {
-        mPresentHistory.back().imageIndex = kInvalidImageIndex;
-        mPresentHistory.back().fence      = std::move(presentFence);
-        ANGLE_TRY(cleanUpOldSwapchains(contextVk));
-    }
-    else
-    {
-        // Image index is used to associate swapSerial in the next present.
-        mPresentHistory.back().imageIndex    = mCurrentSwapchainImageIndex;
-        mPresentHistory.back().oldSwapchains = std::move(mOldSwapchains);
-    }
-
-    // Check for out of date swapchain.  Note, possible swapchain invalidate will also defer ANI.
-    ANGLE_TRY(checkSwapchainOutOfDate(contextVk, presentResult));
 
     // Now apply CPU throttle if needed
     ANGLE_TRY(throttleCPU(contextVk, swapSerial));
@@ -3110,6 +3183,10 @@ void WindowSurfaceVk::deferAcquireNextImage()
 angle::Result WindowSurfaceVk::doDeferredAcquireNextImage(vk::ErrorContext *context)
 {
     ASSERT(mAcquireOperation.state != ImageAcquireState::Ready);
+
+    // Process previous queue present task result
+    ANGLE_TRY(processQueuePresentTaskResults(context));
+
     // prepareSwapchainForAcquireNextImage() may recreate Swapchain even if there is an image
     // acquired. Avoid this, by skipping the prepare call.
     if (mAcquireOperation.state == ImageAcquireState::Unacquired)

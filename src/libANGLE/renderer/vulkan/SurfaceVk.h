@@ -13,6 +13,7 @@
 #include <optional>
 #include "common/CircularBuffer.h"
 #include "common/SimpleMutex.h"
+#include "common/WorkerThread.h"
 #include "common/vulkan/vk_headers.h"
 #include "libANGLE/renderer/SurfaceImpl.h"
 #include "libANGLE/renderer/vulkan/RenderTargetVk.h"
@@ -501,6 +502,9 @@ class WindowSurfaceVk : public SurfaceVk
 
     void onSubjectStateChange(angle::SubjectIndex index, angle::SubjectMessage message) override;
 
+    void recycleQueuePresentTaskState(vk::ErrorContext *context);
+    angle::Result processQueuePresentTaskResults(vk::ErrorContext *context);
+
     bool mIsSurfaceSizedBySwapchain;
 
     // Atomic is to allow update state without necessarily locking the mSizeMutex.
@@ -594,6 +598,65 @@ class WindowSurfaceVk : public SurfaceVk
     vk::FramebufferFetchMode mFramebufferFetchMode = vk::FramebufferFetchMode::None;
 
     vk::Renderer *mRenderer;
+
+    struct QueuePresentTaskState
+    {
+        bool valid() const { return presentSemaphore.valid() || presentFence.valid(); }
+        void clear()
+        {
+            ASSERT(!presentSemaphore.valid());
+            presentRegion  = {};
+            presentRegions = {};
+            vkRects.clear();
+            ASSERT(!presentFence.valid());
+            presentFenceInfo = {};
+            presentModeInfo  = {};
+            presentTime      = {};
+            presentTimesInfo = {};
+            presentInfo      = {};
+
+            swapchain           = VK_NULL_HANDLE;
+            swapchainImageIndex = std::numeric_limits<uint32_t>::max();
+        }
+
+        egl::ContextPriority priority;
+        vk::Semaphore presentSemaphore;
+        VkPresentRegionKHR presentRegion;
+        VkPresentRegionsKHR presentRegions;
+        std::vector<VkRectLayerKHR> vkRects;
+        vk::Fence presentFence;
+        VkSwapchainPresentFenceInfoEXT presentFenceInfo;
+        VkPresentModeKHR presentMode;
+        VkSwapchainPresentModeInfoEXT presentModeInfo;
+        VkPresentTimeGOOGLE presentTime;
+        VkPresentTimesInfoGOOGLE presentTimesInfo;
+        VkPresentInfoKHR presentInfo;
+        VkSwapchainKHR swapchain;
+        uint32_t swapchainImageIndex;
+    };
+
+    class QueuePresentTask : public angle::Closure
+    {
+      public:
+        QueuePresentTask(vk::Renderer *renderer, const QueuePresentTaskState *queuePresentTaskState)
+            : mRenderer(renderer),
+              mQueuePresentTaskState(queuePresentTaskState),
+              mQueuePresentResult(VK_ERROR_UNKNOWN)
+        {}
+        ~QueuePresentTask() override = default;
+
+        void operator()() override;
+
+        vk::Renderer *mRenderer;
+        const QueuePresentTaskState *mQueuePresentTaskState;
+        std::shared_ptr<angle::WaitableEvent> mQueuePresentEvent;
+        VkResult mQueuePresentResult;
+    };
+
+    // Use an async thread to perform vkQueuePresentKHR
+    std::shared_ptr<angle::WorkerThreadPool> mThreadPool;
+    QueuePresentTaskState mQueuePresentTaskState;
+    std::shared_ptr<QueuePresentTask> mQueuePresentTask;
 };
 
 }  // namespace rx

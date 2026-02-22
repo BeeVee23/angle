@@ -578,8 +578,7 @@ void DisplayVk::generateExtensions(egl::DisplayExtensions *outExtensions) const
 
     outExtensions->createSurfaceSwapIntervalANGLE = true;
 
-    outExtensions->mutableRenderBufferKHR =
-        getFeatures().supportsSharedPresentableImageExtension.enabled;
+    outExtensions->mutableRenderBufferKHR = false;
 
     outExtensions->vulkanImageANGLE = true;
 
