@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b99fd3c_286d0988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T19:40:52Z",
+      "side": 1,
+      "message": "Coming together nicely!",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c8fd57_3c0e2317",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T19:40:52Z",
+      "side": 1,
+      "message": "note: `git cl format` works on these files too!",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653803ac_032a2fc9",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T19:40:52Z",
+      "side": 1,
+      "message": "nit: What this function does on error is its own business, every call site doesn\u0027t need to spell it out 😊\n\n```suggestion\n    fn on_error(\u0026self, validation_error_msg: fmt::Arguments) {\n```",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bff8ca1_74bd6ddd",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T19:40:52Z",
+      "side": 1,
+      "message": "Since the IR is erroneous, it\u0027s possible that this would crash too. Probably the best option is to `println!` the error first, then dump the IR, then `panic!` for good measure. If the dump crashes, at least we see the error message.",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f11b85_2ebcff41",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T19:40:52Z",
+      "side": 1,
+      "message": "TIL about this, but why not use `format!()` at call site instead of `format_args`?",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

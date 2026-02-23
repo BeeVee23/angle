@@ -124,6 +124,24 @@
       "parentUuid": "62853c3d_c3ab034d",
       "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e036ca7_e595b9fa",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T19:40:52Z",
+      "side": 1,
+      "message": "Thanks. This is fine. I have some macro in head for simplifying transformation calls, I might rejig this so they are done together in the same macro. I\u0027ll probably implement your idea at the same time.",
+      "parentUuid": "32aff50d_b63d56a6",
+      "revId": "fa4b5be4b6ea8084c0eba19bb7506aef7b79f8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
