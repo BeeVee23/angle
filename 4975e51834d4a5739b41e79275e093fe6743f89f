@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ade7f9c_9c4b50c5",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-23T23:24:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653803ac_032a2fc9",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bff8ca1_74bd6ddd",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae8e14f_d732e38c",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-23T23:24:09Z",
+      "side": 1,
+      "message": "Thanks for the pro tips!",
+      "parentUuid": "0bff8ca1_74bd6ddd",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14f11b85_2ebcff41",
@@ -82,6 +118,24 @@
       "writtenOn": "2026-02-23T19:40:52Z",
       "side": 1,
       "message": "TIL about this, but why not use `format!()` at call site instead of `format_args`?",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5260a55_80b4dd59",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-23T23:24:09Z",
+      "side": 1,
+      "message": "This is what I learned from Gemini, and I also checked the documentation: https://doc.rust-lang.org/std/fmt/index.html#format_args:\n\n```\nformat_args! is a curious macro used to safely pass around an opaque object describing the format string. This object does not require any heap allocations to create, and it only references information on the stack.\n```\n\nIn short, `format!()` will incur heap allocation immediately to store the error message string, but `fmt::format()` will defer heap allocation until we eventually need to print it in `panic!()`. \n\nI realized I actually should remove the explicit `fmt::format()` inside `panic!()` to avoid heap allocation upfront.",
+      "parentUuid": "14f11b85_2ebcff41",
       "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
