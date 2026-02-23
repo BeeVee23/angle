@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0599a33e_81746ece",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4016,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-23T18:47:25Z",
+      "side": 1,
+      "message": "Can you add a comment here with an example?\n\n```\n// The struct check makes sure sole struct declarations (with no variable) are handled.\n\nFor example: \u003cexample\u003e\n```",
+      "revId": "52877063b62c74f97e060efecda99c3cb59a8c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
