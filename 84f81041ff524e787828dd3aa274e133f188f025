@@ -159,6 +159,24 @@
       "parentUuid": "2bf1bc45_0c208348",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8cff145_394260c0",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-23T18:28:17Z",
+      "side": 1,
+      "message": "If the code becomes cleaner, I have no objection.\n\nThe opaque externInfo struct will need to stay forever in the function signature. The user of the memory object path may be using an arbitrary complex pnext chain. If deriving the format list can be simplified otherwise, sure why not! If it\u0027s just shuffling code around without a meaningful simplification, then probably not worth pursuing.",
+      "parentUuid": "fbb48631_88ba1be3",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
