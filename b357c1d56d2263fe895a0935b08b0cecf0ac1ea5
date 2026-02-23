@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a8e4fa6_b7c36c6a",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2965,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-23T21:22:05Z",
+      "side": 1,
+      "message": "when single buffer is disabled, this simple code works as well -\n```\nmQueuePresentTaskState.priority \u003d contextVk-\u003egetContextPriority();\nmQueuePresentTask \u003d std::make_shared\u003cQueuePresentTask\u003e(renderer, \u0026mQueuePresentTaskState);\nASSERT(mQueuePresentTask);\nmQueuePresentTask-\u003emQueuePresentEvent \u003d mThreadPool-\u003epostWorkerTask(mQueuePresentTask);\n```",
+      "range": {
+        "startLine": 2951,
+        "startChar": 4,
+        "endLine": 2965,
+        "endChar": 5
+      },
+      "revId": "b357c1d56d2263fe895a0935b08b0cecf0ac1ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "806786d2_29941ec8",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 1
