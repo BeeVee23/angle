@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe69fc8_de268e23",
+        "filename": "src/compiler/translator/ir/src/transform/astify.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-23T18:27:48Z",
+      "side": 1,
+      "message": "Do we need all of these conditions to be true, or any of them to be true? It would be helpful it that is specified in the comment:\n\n```\n    // To avoid duplicating complex code, similarly the result of the instruction is cached in a\n    // variable if it\u0027s:\n    //\n    // - a register AND\n    // - complext AND\n    // - read multiple times\n```",
+      "revId": "2db0cf7913518f864c4d88fb398e8bd6004bae22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
