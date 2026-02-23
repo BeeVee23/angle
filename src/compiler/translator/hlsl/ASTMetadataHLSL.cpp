@@ -236,7 +236,9 @@ class PullComputeDiscontinuousAndGradientLoops : public TIntermTraverser
 
     bool visitBranch(Visit visit, TIntermBranch *node) override
     {
-        if (visit == PreVisit)
+        // A branch directly in the body of a loop does not turn it into a discontinuous loop as all
+        // lanes would take that branch.
+        if (visit == PreVisit && getParentNode()->getAsLoopNode() == nullptr)
         {
             switch (node->getFlowOp())
             {
