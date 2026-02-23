@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04401b42_5e2b92bb",
+        "filename": "src/compiler/translator/hlsl/ASTMetadataHLSL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-23T22:02:17Z",
+      "side": 1,
+      "message": "From chat, this is for high level code like this, which has an unconditional continue:\n```\nfor (int i \u003d 0; i \u003c 10; ++i)\n{\n    ...\n    continue;\n}\n```\nwhich would not diverge between lanes.\n\nMight be good to add to the comment.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 40
+      },
+      "revId": "8fd4b3891e33cb68cad824ceaa9d2c413479d516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
