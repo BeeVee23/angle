@@ -308,6 +308,7 @@ enum class Feature
     SkipVSConstantRegisterZero,
     SlowDownMonolithicPipelineCreationForTesting,
     SrgbBlendingBroken,
+    SubmitCommandsOnSyncStatusCheck,
     SupportFragmentShadingRateExtExtensions,
     Supports16BitInputOutput,
     Supports16BitPushConstant,

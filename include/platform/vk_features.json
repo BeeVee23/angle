@@ -585,6 +585,13 @@
             "issue": "http://anglebug.com/42262606"
         },
         {
+            "name": "submit_commands_on_sync_status_check",
+            "category": "Workarounds",
+            "description": [
+                "Submit commands in all contexts of the sharegroup during GLSync status check"
+            ]
+        },
+        {
             "name": "force_texture_lod_offset_1",
             "category": "Workarounds",
             "description": [

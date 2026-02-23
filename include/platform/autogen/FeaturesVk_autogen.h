@@ -452,6 +452,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo submitCommandsOnSyncStatusCheck = {
+        "submitCommandsOnSyncStatusCheck",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
     FeatureInfo forceTextureLodOffset1 = {
         "forceTextureLodOffset1",
         FeatureCategory::VulkanWorkarounds,
