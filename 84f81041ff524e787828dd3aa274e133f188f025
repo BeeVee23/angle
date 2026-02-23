@@ -141,6 +141,24 @@
       "parentUuid": "40eaba68_7043cbb1",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb48631_88ba1be3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-23T17:55:03Z",
+      "side": 1,
+      "message": "i see, yeah agree that android\u003c-\u003evulkan handshake is not quite well defined\n\nthen if we are going with \"treat MemoryObjectVk as special case\" then the next step here would be to deduplicate the image format list generation in AHB and then make the callers set formatReinterpretability accordingly. Then `initExternal` will rely only on that info to decide whether to append the struct (instead of the existence if an opaque externInfo struct)\n\nif you are strongly opposed to this i can drop working on it, let me know",
+      "parentUuid": "2bf1bc45_0c208348",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
