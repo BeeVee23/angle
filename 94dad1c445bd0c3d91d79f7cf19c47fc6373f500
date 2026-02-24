@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e7dc92_7f2500b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-24T05:56:27Z",
+      "side": 1,
+      "message": "Some of the changes are from `git cl format`, which I still don\u0027t know why it differs between our setups.\n\nA few small changes to validator.rs are because of clippy\u0027s complaints.",
+      "revId": "94dad1c445bd0c3d91d79f7cf19c47fc6373f500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
