@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9075bba7_5875b5fd",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-24T00:37:28Z",
+      "side": 1,
+      "message": "I added `format_strings \u003d true` in `.rustfmt.toml` and that seems fix the long line problem.",
+      "parentUuid": "4fadfd59_a88d4b6a",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653803ac_032a2fc9",
