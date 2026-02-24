@@ -311,6 +311,7 @@ ANGLEPerfTest::ANGLEPerfTest(const std::string &name,
       mBackend(backend),
       mStory(story),
       mGPUTimeNs(0),
+      mTrackGpuTime(false),
       mFrameWallTimeSec(0.0),
       mBusyWaitCpuTimeSec(0.0),
       mSkipTest(false),
@@ -624,7 +625,7 @@ void ANGLEPerfTest::processResults()
     }
     processClockResult(".wall_time", mTrialTimer.getElapsedWallClockTime());
 
-    if (mGPUTimeNs > 0)
+    if (mTrackGpuTime)
     {
         processClockResult(".gpu_time", mGPUTimeNs * 1e-9);
     }
@@ -882,6 +883,7 @@ ANGLERenderTest::ANGLERenderTest(const std::string &name,
       mOSWindow(nullptr),
       mSwapEnabled(true)
 {
+    mTrackGpuTime = testParams.trackGpuTime;
     // Force fast tests to make sure our slowest bots don't time out.
     if (OneFrame())
     {

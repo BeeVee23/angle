@@ -138,6 +138,7 @@ class ANGLEPerfTest : public testing::Test, angle::NonCopyable
     std::string mStory;
     Timer mTrialTimer;
     uint64_t mGPUTimeNs;
+    bool mTrackGpuTime;
     double mFrameWallTimeSec;
     double mBusyWaitCpuTimeSec;
     bool mSkipTest;

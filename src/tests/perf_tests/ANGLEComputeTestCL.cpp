@@ -28,6 +28,7 @@ ANGLEComputeTestCL::ANGLEComputeTestCL(const std::string &name,
                     units),
       mTestParams(testParams)
 {
+    mTrackGpuTime = testParams.trackGpuTime;
     // Force fast tests to make sure our slowest bots don't time out.
     if (OneFrame())
     {
