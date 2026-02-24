@@ -1081,6 +1081,13 @@ void ANGLERenderTest::SetUp()
     {
         mIsTimestampQueryAvailable = EnsureGLExtensionEnabled("GL_EXT_disjoint_timer_query");
 
+        if (!mIsTimestampQueryAvailable)
+        {
+            skipTest(
+                "Tracking GPU time is not supported due to the absence of "
+                "GL_EXT_disjoint_timer_query.");
+        }
+
         if (IsAndroid() && mIsTimestampQueryAvailable &&
             mTestParams.driver == GLESDriverType::SystemEGL)
         {
