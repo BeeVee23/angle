@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fadfd59_a88d4b6a",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-24T00:18:05Z",
+      "side": 1,
+      "message": "Hmm I ran the command `git cl format` but it doesn\u0027t change the line width you pointed out. I also synced the latest depot_tools.",
+      "parentUuid": "77c8fd57_3c0e2317",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "653803ac_032a2fc9",
         "filename": "src/compiler/translator/ir/src/validator.rs",
         "patchSetId": 16
