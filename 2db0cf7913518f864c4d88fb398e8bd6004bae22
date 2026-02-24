@@ -34,6 +34,24 @@
       "parentUuid": "ffe69fc8_de268e23",
       "revId": "2db0cf7913518f864c4d88fb398e8bd6004bae22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce84a17_f48a202c",
+        "filename": "src/compiler/translator/ir/src/transform/astify.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-24T22:12:50Z",
+      "side": 1,
+      "message": "(lost +1 in rebase, also with later CLs 😞)",
+      "parentUuid": "f50738c7_06a24526",
+      "revId": "2db0cf7913518f864c4d88fb398e8bd6004bae22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
