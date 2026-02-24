@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13588640_b9a419a2",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-24T01:30:11Z",
+      "side": 1,
+      "message": "Weird, it should have broken the arguments in different lines anyway :shrug:",
+      "parentUuid": "9075bba7_5875b5fd",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653803ac_032a2fc9",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "This is what I learned from Gemini, and I also checked the documentation: https://doc.rust-lang.org/std/fmt/index.html#format_args:\n\n```\nformat_args! is a curious macro used to safely pass around an opaque object describing the format string. This object does not require any heap allocations to create, and it only references information on the stack.\n```\n\nIn short, `format!()` will incur heap allocation immediately to store the error message string, but `fmt::format()` will defer heap allocation until we eventually need to print it in `panic!()`. \n\nI realized I actually should remove the explicit `fmt::format()` inside `panic!()` to avoid heap allocation upfront.",
       "parentUuid": "14f11b85_2ebcff41",
+      "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fc1e42_c0799e4e",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-24T01:30:11Z",
+      "side": 1,
+      "message": "Yeah that was interesting, but in this case I\u0027m not sure it\u0027s achieving anything other than making the call site slightly longer... the allocation only happens on the error case and only in debug builds, i.e. basically never! Either it\u0027s just `format!` vs `format_args!` so not a big deal either.",
+      "parentUuid": "c5260a55_80b4dd59",
       "revId": "4975e51834d4a5739b41e79275e093fe6743f89f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
