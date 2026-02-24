@@ -1092,6 +1092,12 @@ void ANGLERenderTest::SetUp()
                                        ? EndQueryFlushPolicy::FenceSync
                                        : EndQueryFlushPolicy::Flush;
         }
+        else if (!mIsTimestampQueryAvailable)
+        {
+            skipTest(
+                "Tracking GPU time is not supported due to the absence of "
+                "GL_EXT_disjoint_timer_query.");
+        }
     }
 
     skipTestIfMissingExtensionPrerequisites();
