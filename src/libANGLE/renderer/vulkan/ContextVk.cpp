@@ -128,7 +128,9 @@ constexpr angle::PackedEnumMap<gl::PrimitiveMode, gl::PrimitiveMode> kPrimitiveT
 }};
 
 constexpr VkBufferUsageFlags kVertexBufferUsage = VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
-constexpr size_t kDynamicVertexDataSize         = 16 * 1024;
+constexpr size_t kDynamicVertexDataSizeCoarse   = 128 * 1024;
+constexpr size_t kDynamicVertexDataSizeFine     = 16 * 1024;
+constexpr size_t kAllocationCountThresholdForDynamicVertexDataSize = 4 * 1024;
 
 bool CanMultiDrawIndirectUseCmd(ContextVk *contextVk,
                                 VertexArrayVk *vertexArray,
@@ -634,6 +636,16 @@ VkDependencyFlags GetLocalDependencyFlags(ContextVk *contextVk)
         dependencyFlags |= VK_DEPENDENCY_VIEW_LOCAL_BIT;
     }
     return dependencyFlags;
+}
+
+size_t GetDynamicVertexDataSize(ContextVk *contextVk)
+{
+    return contextVk->getRenderer()
+                       ->getPhysicalDeviceProperties()
+                       .limits.maxMemoryAllocationCount <=
+                   kAllocationCountThresholdForDynamicVertexDataSize
+               ? kDynamicVertexDataSizeCoarse
+               : kDynamicVertexDataSizeFine;
 }
 
 bool BlendModeSupportsDither(const ContextVk *contextVk, size_t colorIndex)
@@ -1302,7 +1314,7 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
     for (vk::DynamicBuffer &buffer : mStreamedVertexBuffers)
     {
         buffer.init(mRenderer, kVertexBufferUsage, vk::kVertexBufferAlignment,
-                    kDynamicVertexDataSize, true);
+                    GetDynamicVertexDataSize(this), true);
     }
 
     // Assign initial command buffers from queue
