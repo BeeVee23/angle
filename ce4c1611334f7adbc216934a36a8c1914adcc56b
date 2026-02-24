@@ -16,6 +16,29 @@
       "message": "Thanks for the review coments.",
       "revId": "ce4c1611334f7adbc216934a36a8c1914adcc56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd347b23_c5f13945",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-02-24T14:27:03Z",
+      "side": 1,
+      "message": "Is this change OK or does it need\nif (mFunctions-\u003eisAtLeastGL(gl::Version(3, 3)))\n{\n  // GL_TEXTURE_SWIZZLE_RGBA\n}\nelse if (mFunctions-\u003eisAtLeastGLES(gl::Version(3, 0))) {\n  // per-channel swizzle\n}\n\nper-channel swizzle fixes the issue on Huawei Maleoon.",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 404,
+        "endChar": 93
+      },
+      "revId": "ce4c1611334f7adbc216934a36a8c1914adcc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
