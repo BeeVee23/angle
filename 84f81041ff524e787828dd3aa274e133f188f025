@@ -177,6 +177,24 @@
       "parentUuid": "fbb48631_88ba1be3",
       "revId": "84f81041ff524e787828dd3aa274e133f188f025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0ec571_2bf2095f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 5817,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-24T13:29:00Z",
+      "side": 1,
+      "message": "thanks for the inputs shabi, going to stash this for now and will get back to it when other upstreaming work is done",
+      "parentUuid": "e8cff145_394260c0",
+      "revId": "84f81041ff524e787828dd3aa274e133f188f025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
