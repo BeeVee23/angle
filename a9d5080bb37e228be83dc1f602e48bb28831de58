@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a9d5080bb37e228be83dc1f602e48bb28831de58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e642909b_ec070d4c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6780,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-24T15:34:36Z",
+      "side": 1,
+      "message": "This is required for correct function, so what we usually do is call this `...ForTesting` and let it be disabled by default (and remove `ANGLE_FEATURE_CONDITION`), it reduces the chances of mistakes.\n\nI suggest calling this `disableSubmitCommandsOnSyncStatusCheckForTesting`",
+      "revId": "a9d5080bb37e228be83dc1f602e48bb28831de58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
