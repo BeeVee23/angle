@@ -969,6 +969,13 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
         }
     }
 
+    // The check of mIsTimestampQueryAvailable is omitted, because it's only valid after
+    // ANGLERenderTest::SetUp() is called.
+    if (mParams->trackGpuTime && mParams->traceInfo.contextClientMajorVersion == 1)
+    {
+        skipTest("GPU time measurement is not supported in GLES1");
+    }
+
     // Configuration-specific test exceptions. Only include exceptions that are outside the scope
     // of the trace tests expectations file, "angle_trace_tests_expectations.txt".
 
