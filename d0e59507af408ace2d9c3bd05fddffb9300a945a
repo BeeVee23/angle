@@ -45,6 +45,30 @@
       },
       "revId": "d0e59507af408ace2d9c3bd05fddffb9300a945a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4d8703_d212d70e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-25T20:18:29Z",
+      "side": 1,
+      "message": "(code will be easier to read when information is local)",
+      "parentUuid": "b1b35fd4_d4f78d85",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 31
+      },
+      "revId": "d0e59507af408ace2d9c3bd05fddffb9300a945a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
