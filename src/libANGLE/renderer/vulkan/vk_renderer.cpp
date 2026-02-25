@@ -5918,7 +5918,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // The number of minimum write commands in the command buffer to trigger one submission of
     // pending commands at draw call time
-    if (isARMProprietary)
+    // if (isARMProprietary)
     {
         mMinRPWriteCommandCountToEarlySubmit = 128;
     }
@@ -6490,7 +6490,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // query back to back, this should only introduce one extra flush per frame.
     // https://issuetracker.google.com/250706693
     ANGLE_FEATURE_CONDITION(&mFeatures, preferSubmitOnAnySamplesPassedQueryEnd,
-                            isTileBasedRenderer);
+                            /*isTileBasedRenderer*/ true);
 
     // ARM proprietary driver appears having a bug that if we did not wait for submission to
     // complete, but call vkGetQueryPoolResults(VK_QUERY_RESULT_WAIT_BIT), it may result
@@ -6613,8 +6613,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     //
     // This only applies to legacy render passes; with dynamic rendering there is no render pass
     // break when switching framebuffer fetch usage.
-    ANGLE_FEATURE_CONDITION(&mFeatures, permanentlySwitchToFramebufferFetchMode,
-                            isTileBasedRenderer && !mFeatures.preferDynamicRendering.enabled);
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, permanentlySwitchToFramebufferFetchMode,
+        /*isTileBasedRenderer && !mFeatures.preferDynamicRendering.enabled*/ true);
 
     // Vulkan supports depth/stencil input attachments same as it does with color.
     // GL_ARM_shader_framebuffer_fetch_depth_stencil requires coherent behavior however, so this

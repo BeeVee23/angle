@@ -3725,6 +3725,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     // renderPass gets flushed.
     if (vk::RenderPassCommandBuffer::ExecutesInline() && !mRenderPassCommands->empty())
     {
+        WARN() << "reason:" << ToUnderlying(reason)
+               << " mGraphicsDriverUniforms=" << mGraphicsDriverUniforms;
         ANGLE_TRY(mCommandState.flushStashedPushConstants(this, &mGraphicsDriverUniforms));
     }
 
@@ -7678,6 +7680,7 @@ angle::Result ContextVk::beginNewRenderPass(
         this, std::move(framebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
         colorAttachmentCount, depthStencilAttachmentIndex, clearValues, renderPassQueueSerial,
         commandBufferOut));
+
     mRenderPassCountSinceSubmit++;
 
     // For each renderPass, stash the current pushConstants for possible later usage. If for
@@ -9043,5 +9046,26 @@ void ContextVk::restoreAllGraphicsState()
     mGraphicsDirtyBits |= allDrawStateDirtyBits;
     // update all pushConstants
     invalidateDriverUniforms();
+}
+
+std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms)
+{
+    os << " mDirtyBits:0x" << std::hex << driverUniforms.mDirtyBits.bits();
+    os << std::endl;
+    os << "mUniformData \t= depthRange:{" << driverUniforms.mUniformData.depthRange[0] << ","
+       << driverUniforms.mUniformData.depthRange[1] << "}";
+    os << " renderArea:" << driverUniforms.mUniformData.renderArea;
+    os << " flipXY:" << driverUniforms.mUniformData.flipXY;
+    os << " uint32Misc:" << driverUniforms.mUniformData.uint32Misc;
+    os << " dither:" << driverUniforms.mUniformData.dither;
+    os << std::endl;
+    os << " mStashedUniformData \t= depthRange:{"
+       << driverUniforms.mStashedUniformData.depthRange[0] << ","
+       << driverUniforms.mStashedUniformData.depthRange[1] << "}";
+    os << " renderArea:" << driverUniforms.mStashedUniformData.renderArea;
+    os << " flipXY:" << driverUniforms.mStashedUniformData.flipXY;
+    os << " uint32Misc:" << driverUniforms.mStashedUniformData.uint32Misc;
+    os << " dither:" << driverUniforms.mStashedUniformData.dither;
+    return os;
 }
 }  // namespace rx

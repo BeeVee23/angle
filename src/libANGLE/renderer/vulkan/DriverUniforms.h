@@ -14,6 +14,9 @@
 #    pragma allow_unsafe_buffers
 #endif
 
+#include <iostream>
+#include <string>
+
 #include "GLSLANG/ShaderLang.h"
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
@@ -108,6 +111,14 @@ class GraphicsDriverUniforms
 
         mDirtyBits = mAllDirtyBits;
         mStashedPipelineLayout = nullptr;
+    }
+
+    GraphicsDriverUniforms &operator=(const GraphicsDriverUniforms &other)
+    {
+        mDirtyBits    = other.mDirtyBits;
+        mAllDirtyBits = other.mAllDirtyBits;
+        std::memcpy(&mUniformData, &other.mUniformData, sizeof(mUniformData));
+        return *this;
     }
 
     void updateDepthRange(float nearPlane, float farPlane)
@@ -274,6 +285,8 @@ class GraphicsDriverUniforms
     }
 
   private:
+    friend std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms);
+
     enum DirtyBitType : uint8_t
     {
         DIRTY_BIT_DEPTH_RANGE,
@@ -395,6 +408,7 @@ class GraphicsDriverUniforms
     const vk::PipelineLayout *mStashedPipelineLayout;
     struct UniformData mStashedUniformData;
 };
+std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms);
 
 struct ComputeDriverUniforms
 {
