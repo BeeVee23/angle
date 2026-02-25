@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fa06d9_c9da6220",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-02-25T22:24:44Z",
+      "side": 1,
+      "message": "Maybe add the other new guys here too (cpu_m, infra#)?",
+      "revId": "368eca466b0100de7cc43e1c4c15ec9a6c6ebc12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
