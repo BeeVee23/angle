@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae96f56_df5e0989",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T19:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e74f5837_cb50a3c2",
+      "revId": "f5085ddb3b34031f2dbf7f773df7e53a43a4101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b1d26c_db22bd42",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-25T18:12:52Z",
       "side": 1,
       "message": "Dittoy, in this case I\u0027m not sure the text is adding any new information\n\n```suggestion\n        ASSERT(subgroupSize \u003e 0);\n```",
+      "revId": "f5085ddb3b34031f2dbf7f773df7e53a43a4101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f95bc80_d34373d3",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T19:26:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00b1d26c_db22bd42",
       "revId": "f5085ddb3b34031f2dbf7f773df7e53a43a4101a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
