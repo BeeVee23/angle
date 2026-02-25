@@ -14,6 +14,9 @@
 #    pragma allow_unsafe_buffers
 #endif
 
+#include <iostream>
+#include <string>
+
 #include "GLSLANG/ShaderLang.h"
 #include "common/PackedEnums.h"
 #include "common/angleutils.h"
@@ -274,6 +277,8 @@ class GraphicsDriverUniforms
     }
 
   private:
+    friend std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms);
+
     enum DirtyBitType : uint8_t
     {
         DIRTY_BIT_DEPTH_RANGE,
@@ -395,6 +400,7 @@ class GraphicsDriverUniforms
     const vk::PipelineLayout *mStashedPipelineLayout;
     struct UniformData mStashedUniformData;
 };
+std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms);
 
 struct ComputeDriverUniforms
 {

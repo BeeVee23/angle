@@ -3725,6 +3725,8 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     // renderPass gets flushed.
     if (vk::RenderPassCommandBuffer::ExecutesInline() && !mRenderPassCommands->empty())
     {
+        WARN() << "reason:" << ToUnderlying(reason)
+               << " mGraphicsDriverUniforms=" << mGraphicsDriverUniforms;
         ANGLE_TRY(mCommandState.flushStashedPushConstants(this, &mGraphicsDriverUniforms));
     }
 
@@ -9043,5 +9045,25 @@ void ContextVk::restoreAllGraphicsState()
     mGraphicsDirtyBits |= allDrawStateDirtyBits;
     // update all pushConstants
     invalidateDriverUniforms();
+}
+
+std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms)
+{
+    os << " mDirtyBits:0x" << std::hex << driverUniforms.mDirtyBits.bits();
+    os << std::endl;
+    os << "mUniformData \t\t= depthRange:{" << std::dec << driverUniforms.mUniformData.depthRange[0]
+       << "," << driverUniforms.mUniformData.depthRange[1] << "}";
+    os << " renderArea:" << driverUniforms.mUniformData.renderArea;
+    os << " flipXY:0x" << std::hex << driverUniforms.mUniformData.flipXY;
+    os << " uint32Misc:0x" << std::hex << driverUniforms.mUniformData.uint32Misc;
+    os << " dither:" << std::dec << driverUniforms.mUniformData.dither;
+    os << std::endl;
+    os << "mStashedUniformData \t= depthRange:{" << driverUniforms.mStashedUniformData.depthRange[0]
+       << "," << driverUniforms.mStashedUniformData.depthRange[1] << "}";
+    os << " renderArea:" << driverUniforms.mStashedUniformData.renderArea;
+    os << " flipXY:0x" << std::hex << driverUniforms.mStashedUniformData.flipXY;
+    os << " uint32Misc:0x" << std::hex << driverUniforms.mStashedUniformData.uint32Misc;
+    os << " dither:" << std::dec << driverUniforms.mStashedUniformData.dither;
+    return os;
 }
 }  // namespace rx

@@ -5918,7 +5918,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // The number of minimum write commands in the command buffer to trigger one submission of
     // pending commands at draw call time
-    if (isARMProprietary)
+    // if (isARMProprietary)
     {
         mMinRPWriteCommandCountToEarlySubmit = 128;
     }
