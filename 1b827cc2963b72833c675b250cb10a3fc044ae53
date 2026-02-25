@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc0ec5b_27fc8c8b",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T16:11:18Z",
+      "side": 1,
+      "message": "possible overflow, user passes param buffer large enough for param return `e.g. 1024`, but also asks for `paramValueSizeRet`. Later, we try memcpy on `outputLocalWorkSize` with size 1024...\n\n\n```suggestion\n            copySize  \u003d sizeof(WorkgroupSize);\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 39
+      },
+      "revId": "1b827cc2963b72833c675b250cb10a3fc044ae53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
