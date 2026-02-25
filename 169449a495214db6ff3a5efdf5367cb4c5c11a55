@@ -16,6 +16,24 @@
       "message": "I am observing a compilation error saying `ERROR: Rust source file or input not in GN sources: ../../src/compiler/translator/ir/src/validator.rs`, with below GN args:\n\n```\nuse_remoteexec\u003dtrue\nis_debug \u003d true\nangle_enable_trace \u003d true\nbuild_angle_trace_perf_tests \u003d true\nis_asan \u003d false\nsymbol_level \u003d 2\nangle_enable_vulkan_api_dump_layer \u003d true\nangle_ir \u003d true\nenable_rust_clippy \u003d true\nangle_enable_cl \u003d true\nangle_enable_cl_testing \u003d true\n```\n\nIf I add `angle_assert_always_on \u003d true` the build passes. Having `is_debug \u003d true` itself is not enough. Is that expected?",
       "revId": "169449a495214db6ff3a5efdf5367cb4c5c11a55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2922674f_408cca66",
+        "filename": "src/compiler/translator/ir/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-25T02:03:57Z",
+      "side": 1,
+      "message": "Oh no. I\u0027m surprised `is_debug` doesn\u0027t influence `dcheck_always_on` (which in turn sets `angle_assert_always_on`.\n\nWould you upload a quick fix that changes this to `if (angle_debug_layers_enabled)`? That one is initialized with `is_debug || angle_assert_always_on`",
+      "parentUuid": "70e98aeb_dd65379f",
+      "revId": "169449a495214db6ff3a5efdf5367cb4c5c11a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
