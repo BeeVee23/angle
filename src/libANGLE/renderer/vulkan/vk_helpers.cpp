@@ -2203,7 +2203,8 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPass(
     const PackedAttachmentIndex depthStencilAttachmentIndex,
     const PackedClearValuesArray &clearValues,
     const QueueSerial &queueSerial,
-    RenderPassCommandBuffer **commandBufferOut)
+    RenderPassCommandBuffer **commandBufferOut,
+    const GraphicsDriverUniforms &graphicsDriverUniforms)
 {
     ASSERT(!mRenderPassStarted);
 
@@ -2219,6 +2220,9 @@ angle::Result RenderPassCommandBufferHelper::beginRenderPass(
 
     mRenderPassStarted = true;
     mCounter++;
+
+    mGraphicsDriverUniforms  = std::make_unique<GraphicsDriverUniforms>(contextVk->getRenderer());
+    *mGraphicsDriverUniforms = graphicsDriverUniforms;
 
     return beginRenderPassCommandBuffer(contextVk);
 }

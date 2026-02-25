@@ -31,6 +31,7 @@ class ImageIndex;
 
 namespace rx
 {
+class GraphicsDriverUniforms;
 namespace vk
 {
 constexpr VkBufferUsageFlags kVertexBufferUsageFlags =
@@ -1835,7 +1836,8 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                                   const PackedAttachmentIndex depthStencilAttachmentIndex,
                                   const PackedClearValuesArray &clearValues,
                                   const QueueSerial &queueSerial,
-                                  RenderPassCommandBuffer **commandBufferOut);
+                                  RenderPassCommandBuffer **commandBufferOut,
+                                  const GraphicsDriverUniforms &graphicsDriverUniforms);
 
     angle::Result endRenderPass(ContextVk *contextVk);
 
@@ -1960,6 +1962,10 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                                                        angle::VulkanPerfCounters *countersOut);
 
     bool isDefault() const { return mFramebuffer.isDefault(); }
+    const GraphicsDriverUniforms *getGraphicsDriverUniforms() const
+    {
+        return mGraphicsDriverUniforms.get();
+    }
 
   private:
     uint32_t getSubpassCommandBufferCount() const { return mCurrentSubpassCommandBufferIndex + 1; }
@@ -2049,6 +2055,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     // The list of VkEvents copied from RefCountedEventArray
     EventArray mVkEventArray;
 
+    std::unique_ptr<GraphicsDriverUniforms> mGraphicsDriverUniforms;
     friend class CommandBufferHelperCommon;
 };
 

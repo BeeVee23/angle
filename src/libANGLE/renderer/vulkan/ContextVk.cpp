@@ -3725,6 +3725,10 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
     // renderPass gets flushed.
     if (vk::RenderPassCommandBuffer::ExecutesInline() && !mRenderPassCommands->empty())
     {
+        WARN() << "reason:" << ToUnderlying(reason)
+               << " mGraphicsDriverUniforms=" << mGraphicsDriverUniforms
+               << " renderPass.GraphicsDriverUniforms="
+               << *mRenderPassCommands->getGraphicsDriverUniforms();
         ANGLE_TRY(mCommandState.flushGraphicsDriverUniforms(this, *mCurrentPipelineLayout,
                                                             &mGraphicsDriverUniforms));
     }
@@ -7678,7 +7682,7 @@ angle::Result ContextVk::beginNewRenderPass(
     ANGLE_TRY(mRenderPassCommands->beginRenderPass(
         this, std::move(framebuffer), renderArea, renderPassDesc, renderPassAttachmentOps,
         colorAttachmentCount, depthStencilAttachmentIndex, clearValues, renderPassQueueSerial,
-        commandBufferOut));
+        commandBufferOut, mGraphicsDriverUniforms));
     mRenderPassCountSinceSubmit++;
 
     // By default all render pass should allow to be reactivated.
@@ -9038,5 +9042,17 @@ void ContextVk::restoreAllGraphicsState()
     mGraphicsDirtyBits |= allDrawStateDirtyBits;
     // update all pushConstants
     invalidateDriverUniforms();
+}
+
+std::ostream &operator<<(std::ostream &os, const GraphicsDriverUniforms &driverUniforms)
+{
+    os << " mDirtyBits:0x" << std::hex << driverUniforms.mDirtyBits.bits();
+    os << " depthRange:{" << driverUniforms.mUniformData.depthRange[0] << ","
+       << driverUniforms.mUniformData.depthRange[1] << "}";
+    os << " renderArea:" << driverUniforms.mUniformData.renderArea;
+    os << " flipXY:" << driverUniforms.mUniformData.flipXY;
+    os << " uint32Misc:" << driverUniforms.mUniformData.uint32Misc;
+    os << " dither:" << driverUniforms.mUniformData.dither;
+    return os;
 }
 }  // namespace rx
