@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892ee7ef_5a7065a3",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7215,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-25T02:48:17Z",
+      "side": 1,
+      "message": "typo: break",
+      "range": {
+        "startLine": 7215,
+        "startChar": 65,
+        "endLine": 7215,
+        "endChar": 69
+      },
+      "revId": "636151d1da26830a50d7db2bbf2243d1bcfcf94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
