@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a0420a_5bbb18db",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-25T20:17:52Z",
+      "side": 1,
+      "message": "This name sounds a bit odd to me. Maybe instead of Coarse/Fine, use Large/Small?",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "d0e59507af408ace2d9c3bd05fddffb9300a945a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b35fd4_d4f78d85",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-25T20:17:52Z",
+      "side": 1,
+      "message": "Since only one place is using this, I suggest get rid of this function and add logic in line 1313 directly.",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 31
+      },
+      "revId": "d0e59507af408ace2d9c3bd05fddffb9300a945a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
