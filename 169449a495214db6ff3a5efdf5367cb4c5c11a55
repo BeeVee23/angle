@@ -34,6 +34,24 @@
       "parentUuid": "70e98aeb_dd65379f",
       "revId": "169449a495214db6ff3a5efdf5367cb4c5c11a55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74fa8db_720a179c",
+        "filename": "src/compiler/translator/ir/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-25T05:24:11Z",
+      "side": 1,
+      "message": "Thank you for clarifying! I uploaded the change at https://chromium-review.git.corp.google.com/c/angle/angle/+/7605475",
+      "parentUuid": "2922674f_408cca66",
+      "revId": "169449a495214db6ff3a5efdf5367cb4c5c11a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
