@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef649e87_c2bfb80c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-25T18:49:24Z",
+      "side": 1,
+      "message": "I tried it on my CL, and it seems to work:\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-trace/6/overview",
+      "revId": "d5f67f17ee48eed48b6c8ec283646ccbeb0b77ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
