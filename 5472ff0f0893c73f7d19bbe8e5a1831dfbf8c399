@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5173d92f_370425fe",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-25T02:05:40Z",
+      "side": 1,
+      "message": "Note for the WGSL backend I vibe-coded, I implemented ast::Target because I figured the things handled by astify and ast::Generator are useful for all the text-based languages.",
+      "range": {
+        "startLine": 326,
+        "startChar": 26,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "5472ff0f0893c73f7d19bbe8e5a1831dfbf8c399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e903fb02_17db44d0",
+        "filename": "src/compiler/translator/ir/src/output/wgsl.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-25T02:05:40Z",
+      "side": 1,
+      "message": "Note I expanded this into a directory in my very WIP vibe-coded WGSL translator https://chromium-review.googlesource.com/c/angle/angle/+/7586755",
+      "revId": "5472ff0f0893c73f7d19bbe8e5a1831dfbf8c399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
