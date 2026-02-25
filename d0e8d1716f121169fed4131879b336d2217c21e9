@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca29879d_502cc677",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T17:24:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e4d2b71_4168a07c",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 9
+      },
+      "revId": "d0e8d1716f121169fed4131879b336d2217c21e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a11a1ee_f60276fa",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-02-12T16:41:07Z",
       "side": 1,
       "message": "This belongs in the validation function which should have a similar `switch` to calculate `copySize`.",
+      "revId": "d0e8d1716f121169fed4131879b336d2217c21e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5e3e92_2445d1c1",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T17:24:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5a11a1ee_f60276fa",
       "revId": "d0e8d1716f121169fed4131879b336d2217c21e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345850d8_5a6930c4",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T17:24:43Z",
+      "side": 1,
+      "message": "makes sense - \"complete\" subgroups and not partial.\n\nAck.",
+      "parentUuid": "a8eff550_9de278fd",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "d0e8d1716f121169fed4131879b336d2217c21e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96243199_c8abfffd",
@@ -94,6 +160,30 @@
       "writtenOn": "2026-02-12T16:41:07Z",
       "side": 1,
       "message": "Per our style, we don\u0027t implicitly cast to bool. That masked a bug here that any of the three bits set in `supportedOperations` enabled the feature, instead of checking for all three bits.\n\n```suggestion\n    constexpr VkSubgroupFeatureFlags kRequiredSubgroupBits \u003d\n                 VK_SUBGROUP_FEATURE_BASIC_BIT | VK_SUBGROUP_FEATURE_VOTE_BIT |\n                                  VK_SUBGROUP_FEATURE_ARITHMETIC_BIT;\n\n    ANGLE_FEATURE_CONDITION(\u0026mFeatures, supportsClKhrSubgroups,\n                            (mSubgroupProperties.supportedStages \u0026 VK_SHADER_STAGE_COMPUTE_BIT) !\u003d 0 \u0026\u0026\n                                (mSubgroupProperties.supportedOperations \u0026\n                                 kRequiredSubgroupBits) \u003d\u003d kRequiredSubgroupBits);\n```",
+      "range": {
+        "startLine": 6889,
+        "startChar": 0,
+        "endLine": 6893,
+        "endChar": 72
+      },
+      "revId": "d0e8d1716f121169fed4131879b336d2217c21e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d75c7cf_6e4ed73d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6893,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-25T17:24:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "96243199_c8abfffd",
       "range": {
         "startLine": 6889,
         "startChar": 0,
