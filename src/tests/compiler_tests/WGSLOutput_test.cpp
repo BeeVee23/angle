@@ -54,6 +54,11 @@ TEST_F(WGSLOutputTest, BasicTranslation)
             mat3 aMatrix;
         };
 
+        struct Bar {
+            vec3 a;
+            float b;
+        };
+
         vec4 doFoo(Foo foo, float zw);
 
         vec4 doFoo(Foo foo, float zw)
@@ -75,6 +80,8 @@ TEST_F(WGSLOutputTest, BasicTranslation)
 
         void main()
         {
+            Bar bar = Bar(vec3(1.0, 2.0, 3.0), 4.0);
+
             Foo foo;
             // Struct field accesses.
             foo.x = 2.0;
@@ -104,8 +111,10 @@ TEST_F(WGSLOutputTest, BasicTranslation)
             vec3 comp1 = vec3(0.0, 0.0, 0.0);
             float f3 = float(comp1 == foo.multiArray[0][0]);
 
-            outColor = vec4(f3, 0.0, 0.0, 0.0);
+            outColor = vec4(f3, 0.0, bar.a.x, 0.0);
         })";
+
+        // TODO XXX: add Bar.
     const std::string &outputString =
         R"(diagnostic(warning,derivative_uniformity);
 struct ANGLE_Output_Global {

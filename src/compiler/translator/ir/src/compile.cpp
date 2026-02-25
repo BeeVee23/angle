@@ -6,6 +6,7 @@
 
 #include "compiler/translator/ir/src/compile.h"
 
+#include "common/log_utils.h"
 #include "compiler/translator/Compiler.h"
 #include "compiler/translator/PoolAlloc.h"
 
@@ -151,6 +152,7 @@ void SetOptions(TCompiler *compiler, const ShCompileOptions &options, ffi::Compi
 
 Output GenerateAST(IR ir, TCompiler *compiler, const ShCompileOptions &options)
 {
+    ANGLE_LOG(INFO) << "GenerateAST in CPP" << std::endl;
     ffi::CompileOptions opt;
     SetOptions(compiler, options, &opt);
     SetEnabledExtensions(compiler->getExtensionBehavior(), &opt.extensions);
