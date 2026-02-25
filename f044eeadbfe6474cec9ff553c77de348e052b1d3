@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d14d67_4bfe60c7",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-25T01:31:47Z",
+      "side": 1,
+      "message": "This is the natural thing to check - can we not use it after Setup and still skip?",
+      "range": {
+        "startLine": 972,
+        "startChar": 20,
+        "endLine": 972,
+        "endChar": 46
+      },
+      "revId": "f044eeadbfe6474cec9ff553c77de348e052b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
