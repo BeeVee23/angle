@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74f5837_cb50a3c2",
+        "filename": "src/libANGLE/CLKernel.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-25T18:12:52Z",
+      "side": 1,
+      "message": "Tiny nit: We don\u0027t normally do this thing with `\u0026\u0026 string` implicitly turning to `\u0026\u0026 true`.\n\n```suggestion\n        // paramValue needs to be at least as big as copySize\n        ASSERT(paramValueSize \u003e\u003d copySize);\n```",
+      "revId": "f5085ddb3b34031f2dbf7f773df7e53a43a4101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b1d26c_db22bd42",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-25T18:12:52Z",
+      "side": 1,
+      "message": "Dittoy, in this case I\u0027m not sure the text is adding any new information\n\n```suggestion\n        ASSERT(subgroupSize \u003e 0);\n```",
+      "revId": "f5085ddb3b34031f2dbf7f773df7e53a43a4101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
