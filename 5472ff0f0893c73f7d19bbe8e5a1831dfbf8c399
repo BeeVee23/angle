@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "275a49c8_75212079",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-25T02:27:50Z",
+      "side": 1,
+      "message": "Yes, I think you\u0027d end up calling that inside this function, then we have to add a little mechanism to make the common to-ast path after this be skipped. The design of `ast::Target` is indeed intended for basically all the text-generators to use.",
+      "parentUuid": "5173d92f_370425fe",
+      "range": {
+        "startLine": 326,
+        "startChar": 26,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "5472ff0f0893c73f7d19bbe8e5a1831dfbf8c399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e903fb02_17db44d0",
         "filename": "src/compiler/translator/ir/src/output/wgsl.rs",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2026-02-25T02:05:40Z",
       "side": 1,
       "message": "Note I expanded this into a directory in my very WIP vibe-coded WGSL translator https://chromium-review.googlesource.com/c/angle/angle/+/7586755",
+      "revId": "5472ff0f0893c73f7d19bbe8e5a1831dfbf8c399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca4d2df_e4e1190a",
+        "filename": "src/compiler/translator/ir/src/output/wgsl.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-25T02:27:50Z",
+      "side": 1,
+      "message": "Ack! You could probably still have generate be in `output/wgsl.rs` as the coordinator while all the helpers are under `output/wgsl/` that makes sense.",
+      "parentUuid": "e903fb02_17db44d0",
       "revId": "5472ff0f0893c73f7d19bbe8e5a1831dfbf8c399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
