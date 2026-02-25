@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e80721_f50faf03",
+        "filename": "src/compiler/translator/ir/src/util.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1297347
+      },
+      "writtenOn": "2026-02-25T02:14:48Z",
+      "side": 1,
+      "message": "Was the lack of Alias checking technically a bug in the original monomorphize?",
+      "range": {
+        "startLine": 465,
+        "startChar": 31,
+        "endLine": 465,
+        "endChar": 36
+      },
+      "revId": "6728f928108ac7de6f64c7cbee915095636f1690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
