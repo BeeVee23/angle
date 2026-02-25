@@ -22,6 +22,30 @@
       },
       "revId": "6728f928108ac7de6f64c7cbee915095636f1690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88fe4a38_012a2ab8",
+        "filename": "src/compiler/translator/ir/src/util.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-25T02:35:33Z",
+      "side": 1,
+      "message": "_Practically_ no. `Alias` is only created by a handful of `instruction::foo()` functions where an instruction is folded. Like `vec4(some_vec4)` becomes an `Alias`, or `!!boolean`, or something constant folded in combination with `instruction::make_with_result!()`. None of those create an `Alias` for an `Access*` instruction.\n\n_Technically_, if one day some transformation deliberately creates an `Alias` with those instructions, then yes it would have turned into a bug that is now fixed.",
+      "parentUuid": "36e80721_f50faf03",
+      "range": {
+        "startLine": 465,
+        "startChar": 31,
+        "endLine": 465,
+        "endChar": 36
+      },
+      "revId": "6728f928108ac7de6f64c7cbee915095636f1690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
