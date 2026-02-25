@@ -1865,6 +1865,7 @@ angle::Result UtilsVk::setupComputeProgram(
     {
         commandBuffer->pushConstants(*pipelineLayout, VK_SHADER_STAGE_COMPUTE_BIT, 0,
                                      static_cast<uint32_t>(pushConstantsSize), pushConstants);
+        contextVk->invalidateDriverUniforms();
     }
 
     return angle::Result::Continue;
@@ -1929,6 +1930,7 @@ angle::Result UtilsVk::setupGraphicsProgramWithLayout(
     {
         commandBuffer->pushConstants(pipelineLayout, VK_SHADER_STAGE_FRAGMENT_BIT, 0,
                                      static_cast<uint32_t>(pushConstantsSize), pushConstants);
+        contextVk->invalidateDriverUniforms();
     }
 
     ResetDynamicState(contextVk, commandBuffer);
@@ -2470,6 +2472,7 @@ angle::Result UtilsVk::convertVertexBufferImpl(
             // values, thus no barrier is needed here.
             commandBuffer->dispatch(UnsignedCeilDivide(constants.outputCount, 64), 1, 1);
         }
+        contextVk->invalidateDriverUniforms();
     }
 
     return angle::Result::Continue;
@@ -4921,6 +4924,7 @@ angle::Result UtilsVk::unresolve(ContextVk *contextVk,
 
             commandBuffer->draw(3, 0);
         }
+        contextVk->invalidateDriverUniforms();
     }
 
     return angle::Result::Continue;
@@ -5067,6 +5071,8 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
                                      sizeof(shaderParams), &shaderParams);
         commandBuffer->drawInstanced(4, params.textWidgetCount, 0);
     }
+
+    contextVk->invalidateDriverUniforms();
 
     // Overlay is always drawn as the last render pass before present.  Automatically move the
     // layout to PresentSrc.
