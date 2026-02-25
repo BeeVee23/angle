@@ -22,6 +22,30 @@
       },
       "revId": "f044eeadbfe6474cec9ff553c77de348e052b1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ddfc3f_17d0b29e",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-02-25T17:12:07Z",
+      "side": 1,
+      "message": "At this point, the SetUp() has not been called yet, so it\u0027s by default FALSE at this point, hence the if-logic (A \u0026\u0026 B \u0026\u0026 C) here will never be TRUE.\n\nIf we want to read a valid value from mIsTimestampQueryAvailable variable, this logic needs to be moved after SetUp() (implemented in the parent class) is called.\n\nB/c I don\u0027t see an obvious and good location in the child (this) class that either overrides SetUp() method or is being called after SetUp() in the child class.\n\nSo, I skip the check on mIsTimestampQueryAvailable in this version of patchset.\n\nI\u0027m aware of that if we check mIsTimestampQueryAvailable and if it\u0027s FALSE, the ANGLE trace harness will continue the test, and just simply skip taking the GPU time.\n\nIn this patchset, we simply and always skip a GLES1 test if the user asks for taking GPU time.\n\nPlease advise, I notice there is a nuance here (between check or not check it).",
+      "parentUuid": "a2d14d67_4bfe60c7",
+      "range": {
+        "startLine": 972,
+        "startChar": 20,
+        "endLine": 972,
+        "endChar": 46
+      },
+      "revId": "f044eeadbfe6474cec9ff553c77de348e052b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
