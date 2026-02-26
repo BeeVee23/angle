@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0ea24b_1ecdef3f",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-26T19:31:41Z",
+      "side": 1,
+      "message": "Yes it is a good idea to update the comment. Thank you for the suggestion",
+      "parentUuid": "7d4f3b61_e0175f25",
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "589ed896_9b89d3b5",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b116a8_598f4ba7",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-26T19:31:41Z",
+      "side": 1,
+      "message": "Got it, I added it to the TODO list.",
+      "parentUuid": "589ed896_9b89d3b5",
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0d6a277_1fccf8e1",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-02-26T18:03:23Z",
       "side": 1,
       "message": "Wouldn\u0027t it be simpler to use `HashSet\u003cVariableId\u003e`?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d6efa4_5564502b",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-26T19:31:41Z",
+      "side": 1,
+      "message": "I think the major difficulty with `HashSet\u003cVariableId\u003e`, is the step in `remove_last_parent_declared_vars()`. We will need to iterate each element in the variables declared in the scope we finished traversing and remove them from the hashset one by one. With the bitmap, we can just do a bit operation: `*all_declared_var_bit_map \u0026\u003d !*parent_declared_var_bit_map;`.\n\nBut reading the code again, I agree right now the `remove_last_parent_declared_vars()` is not very efficient because it iterates all the variables, not just the `8-variable-range` the parent scoped variables touched. Let me think about if I should use the `HashSet` or optimize the bitmap.",
+      "parentUuid": "b0d6a277_1fccf8e1",
       "range": {
         "startLine": 83,
         "startChar": 0,
