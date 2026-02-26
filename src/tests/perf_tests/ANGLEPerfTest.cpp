@@ -1374,6 +1374,8 @@ void ANGLERenderTest::startGpuTimer()
     {
         glGenQueriesEXT(1, &mCurrentTimestampBeginQuery);
         glQueryCounterEXT(mCurrentTimestampBeginQuery, GL_TIMESTAMP_EXT);
+        // Ensure the timestamp query commands arrive GPU immediately.
+        glFlush();
     }
 }
 
@@ -1401,14 +1403,19 @@ void ANGLERenderTest::stopGpuTimer(bool mayNeedFlush)
         GLuint endQuery = 0;
         glGenQueriesEXT(1, &endQuery);
         glQueryCounterEXT(endQuery, GL_TIMESTAMP_EXT);
+        // Ensure the timestamp query commands arrive GPU immediately.
+        glFlush();
         mTimestampQueries.push({mCurrentTimestampBeginQuery, endQuery});
     }
 }
 
 void ANGLERenderTest::computeGPUTime()
 {
+    __android_log_print(ANDROID_LOG_INFO, "ANGLE",
+                        "ANGLERenderTest::computeGPUTime() mGPUTimeNs=%zu", mGPUTimeNs);
     if (mTestParams.trackGpuTime && mIsTimestampQueryAvailable)
     {
+        size_t idx = 0;
         while (!mTimestampQueries.empty())
         {
             const TimestampSample &sample = mTimestampQueries.front();
@@ -1433,8 +1440,22 @@ void ANGLERenderTest::computeGPUTime()
             glDeleteQueriesEXT(1, &sample.endQuery);
             mTimestampQueries.pop();
 
+            GLint disjointOccurred = false;
+            glGetIntegerv(GL_GPU_DISJOINT_EXT, &disjointOccurred);
+            if (disjointOccurred)
+            {
+                __android_log_print(ANDROID_LOG_INFO, "ANGLE", "GPU time disjoint has occurred");
+            }
+
+            __android_log_print(ANDROID_LOG_INFO, "ANGLE", "idx=%zu, b=%zu, e=%zu, t1=%zu", idx++,
+                                beginGLTimeNs, endGLTimeNs, mGPUTimeNs);
+
             // compute GPU time
             mGPUTimeNs += endGLTimeNs - beginGLTimeNs;
+
+            __android_log_print(ANDROID_LOG_INFO, "ANGLE", "e<b=%d, e-b=%zu, t2=%zu",
+                                endGLTimeNs < beginGLTimeNs, endGLTimeNs - beginGLTimeNs,
+                                mGPUTimeNs);
         }
     }
 }
