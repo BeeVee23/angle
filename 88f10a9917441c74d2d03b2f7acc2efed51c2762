@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2483e7d_3930c6d4",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 4216,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-26T22:59:31Z",
+      "side": 1,
+      "message": "Note: This gives me the right answer, but I\u0027m happy to add another entrypoint that explicitly serves this purpose, i.e. `getSamplesMSRTT()`",
+      "range": {
+        "startLine": 4216,
+        "startChar": 39,
+        "endLine": 4216,
+        "endChar": 76
+      },
+      "revId": "88f10a9917441c74d2d03b2f7acc2efed51c2762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
