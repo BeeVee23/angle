@@ -116,6 +116,30 @@
       },
       "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae51550f_b2fd7656",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T19:38:15Z",
+      "side": 1,
+      "message": "About that! Especially with the comment above regarding tracking register ids, I was thinking you could make the scope be a stack. I actually thought the `Vec\u003cVec\u003c..\u003e\u003e` was already a stack, but maybe I misread.\n\nSo then getting out of scope is a single `pop` of the stack. Look up becomes more complicated though, because you have to check every level of the stack, but FWIW that\u0027s exactly how looking up symbols in a symbol table work (for example while parsing the GLSL). You could also put the global variables in the first scope of the stack and the function parameters as the second scope, then the body starts at the third scope.\n\nFor validating registers, you could pile registers in the scope as you see the instructions that define them, look up in the scope when an instruction uses them, and at the end of the scope the `pop` would take care of removing them all, so that works out well.",
+      "parentUuid": "24d6efa4_5564502b",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
