@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f46e65b_f84290bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T15:57:23Z",
+      "side": 1,
+      "message": "This one is a really specific metal compiler crash workaround. I think adding the LoopForwardProgress to _all_ the loops actually works, it kind of disables some optimizations, so all this is just a best-effort way of avoiding it for the most common cases.\n\nI tried to make this transformation as close to the AST one as possible (except bugs I fixed), maybe one day someone could think of generalizing it in a way that also simplifies it as long as it doesn\u0027t hit that compiler crash.",
+      "revId": "30fcd44b24809fa27752169e4464e563e2bf90b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aced1869_1b507bea",
+        "filename": "src/compiler/translator/ir/src/transform/msl/ensure_loop_forward_progress.rs",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T15:57:23Z",
+      "side": 1,
+      "message": "I have a feeling this sort of pattern matching could turn into a helper in the future. I didn\u0027t try to make it a helper yet though, first because I actually don\u0027t know if any other transformation would actually need it, and also don\u0027t know how to generalize it without seeing other users of it.\n\nI\u0027ll keep it in mind though, if I encounter this sort of thing again.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "30fcd44b24809fa27752169e4464e563e2bf90b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
