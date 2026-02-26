@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4913196f667d5ca32e0712c8c24e5a1bfce1e9ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68afbd7_7fadb6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-26T18:32:47Z",
+      "side": 1,
+      "message": "Builders show up in the experimental console and have been paused in the scheduler.",
+      "revId": "4913196f667d5ca32e0712c8c24e5a1bfce1e9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
