@@ -16,6 +16,24 @@
       "message": "Drive by no-action-required comment: these look annoying to read / maintain. Maybe put up a list of separate strings somewhere and generate the header row with some list comprehension + join?",
       "revId": "cb736f3aebaa7d8948602a39083e8a1b1201448e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3af3d0b_889fe7d0",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-26T15:42:08Z",
+      "side": 1,
+      "message": "Ack - They are hard to read because I\u0027m inserting a new line after each word so you get column headers that are vertical and you can fit more data on the screen.  I can spend some time making it more readable as a follow up.",
+      "parentUuid": "ab656498_5a55c7f3",
+      "revId": "cb736f3aebaa7d8948602a39083e8a1b1201448e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
