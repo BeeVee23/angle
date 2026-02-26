@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4f3b61_e0175f25",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:03:23Z",
+      "side": 1,
+      "message": "It\u0027s probably a good idea to move anything that\u0027s done above the `TODO`. I wrote them hastily, so feel free to improve the language or restructure to make them more readable (like all the ID related stuff together, etc)",
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589ed896_9b89d3b5",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:03:23Z",
+      "side": 1,
+      "message": "A similar validation could be to check that every register is used after it\u0027s defined. I think it\u0027ll fit nicely with your current check for variable definitions.",
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d6a277_1fccf8e1",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:03:23Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be simpler to use `HashSet\u003cVariableId\u003e`?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
