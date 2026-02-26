@@ -16,6 +16,24 @@
       "message": "Maybe add the other new guys here too (cpu_m, infra#)?",
       "revId": "368eca466b0100de7cc43e1c4c15ec9a6c6ebc12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9e415f_6e579b92",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-26T15:30:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25fa06d9_c9da6220",
+      "revId": "368eca466b0100de7cc43e1c4c15ec9a6c6ebc12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
