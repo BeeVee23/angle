@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef991b39_9b40994c",
+        "filename": "infra/specs/test_suite_exceptions.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-26T18:20:12Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "1510b2b2_4160d960",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "4cdaedf9edec70ce678b4dfa78b0617c2eb6f798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eec7d8d_b89b40ae",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-02-26T18:11:49Z",
       "side": 1,
       "message": "Having `gpu_linux_gce_experimental` mixin would look better.\nBut, since people want to move away from SwiftShader, I think just not add an experimental bot at all?",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 501,
+        "endChar": 10
+      },
+      "revId": "4cdaedf9edec70ce678b4dfa78b0617c2eb6f798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562a4c6c_bb80f42a",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-26T18:20:12Z",
+      "side": 1,
+      "message": "Ack. Since this isn\u0027t going to be running any tests anyways, I\u0027d prefer to land this as-is to keep parity with the legacy version and then remove in a follow-up. Also allows us to avoid losing the CR +2 and having to run through the CQ again.",
+      "parentUuid": "9eec7d8d_b89b40ae",
       "range": {
         "startLine": 495,
         "startChar": 0,
