@@ -51,6 +51,24 @@
       "parentUuid": "ba409d31_79aa7ab2",
       "revId": "852f7a848d3f222a40736181e6ea526380c2ad56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9324463_bf1f62ab",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T19:55:26Z",
+      "side": 1,
+      "message": "Yeah, I mean it\u0027s unreachable so Should Never Happen right? But like the other places (e.g. `OffscreenSurfaceVk::querySurfacePointerANGLE`), the established behavior is to return an error code just in case.",
+      "parentUuid": "6051f741_045f3b75",
+      "revId": "852f7a848d3f222a40736181e6ea526380c2ad56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
