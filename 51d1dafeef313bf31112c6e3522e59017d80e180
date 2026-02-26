@@ -52,6 +52,24 @@
       "parentUuid": "d4081f25_cbfb9db5",
       "revId": "51d1dafeef313bf31112c6e3522e59017d80e180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebedfa64_f31e0713",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-02-26T16:42:25Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1005a473_7c69cb7c",
+      "revId": "51d1dafeef313bf31112c6e3522e59017d80e180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
