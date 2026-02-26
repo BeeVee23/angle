@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ff6294_23b5f817",
+        "filename": "src/compiler/translator/ir/src/util.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T19:12:39Z",
+      "side": 1,
+      "message": "There is some similarity here to the check in the previous CL, but it\u0027s not quite the same. I\u0027m hoping to understand the need for this sort of check better and refactor as the rest of the transformer is ported.",
+      "revId": "a8ace8aa7d4c967a64f98eeaf8a715c72ddce529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
