@@ -10,6 +10,7 @@
 
 #include "common/debug.h"
 #include "common/span.h"
+#define XXH_INLINE_ALL
 #include "xxhash.h"
 
 namespace angle
@@ -23,7 +24,7 @@ inline size_t ComputeGenericHash(angle::Span<const uint8_t> key)
     // We can't support "odd" alignments.  ComputeGenericHash requires aligned types
     ASSERT(key.size() % 4 == 0);
 #if defined(ANGLE_IS_64_BIT_CPU)
-    return XXH64(key.data(), key.size(), kSeed);
+    return XXH3_64bits_withSeed(key.data(), key.size(), kSeed);
 #else
     return XXH32(key.data(), key.size(), kSeed);
 #endif  // defined(ANGLE_IS_64_BIT_CPU)
