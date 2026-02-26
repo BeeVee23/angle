@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6a92c4_168b3ee2",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:56:50Z",
+      "side": 1,
+      "message": "The feature is not enabled anywhere, what\u0027s the plan for it? I\u0027m wondering if there is a best strategy for everyone?",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff0424e_44b8c4d0",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:56:50Z",
+      "side": 1,
+      "message": "```suggestion\n        if (localSize[dim] \u003e maxSize)\n```\n\nYou could also probably just use `std::min(..., maxSize)` directly in the three values assigned to `localSize` above and avoid a tiny loop?",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0888c3_e13049c9",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:56:50Z",
+      "side": 1,
+      "message": "I think this can an ASSERT instead? Is it even possible that `maxSize \u003d\u003d 1`? Because the only way the maximum dimension is 1 is if `maxSize` and all dimensions are 1... in which case the `while` condition above would be false anyway.",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a45ab8d_d7768975",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:56:50Z",
+      "side": 1,
+      "message": "nit: When 1 is reached, `%` will be zero. It\u0027s an unfortunate loop though, is there no property in `globalWorkSize` that can be exploited? Like, if it\u0027s always power of 2 or something it can be simpler.\n\n```suggestion\n            --localSize[maxDim];  // back-off by one initially\n            while (ndrange.globalWorkSize[maxDim] % localSize[maxDim] !\u003d 0)\n            {\n                --localSize[maxDim];\n            }\n```",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e450e2eb_1588fc6c",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:56:50Z",
+      "side": 1,
+      "message": "What if `currentSize` is way less than `maxSize`, should the other dimensions be increased while staying under `maxSize`? Isn\u0027t it wasteful to have the dimension be Nx1x1?",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
