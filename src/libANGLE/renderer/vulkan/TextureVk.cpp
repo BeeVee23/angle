@@ -3052,8 +3052,26 @@ angle::Result TextureVk::reinitImageAsRenderable(ContextVk *contextVk, const vk:
         // invalidate must be called after wait for finish.
         ANGLE_TRY(srcBuffer->invalidate(renderer));
 
+<<<<<<< HEAD   (2d08a9518d40ae1f84a7ab670a4c2703dd7efc08 [M138-LTS] Reorder structs entirely made of samplers to the )
         size_t dstBufferSize = sourceBox.width * sourceBox.height * sourceBox.depth *
                                dstFormat.pixelBytes * layerCount;
+||||||| BASE   (425ea1de41aa9303e9733bf6344cb56dbee65b23 Roll vulkan-deps from 2d365e2fbc40 to bd2a0f8993f5 (13 revis)
+        // Use size_t calculations to avoid 32-bit overflows.  Note that the dimensions are bound by
+        // the maximums specified in Constants.h, and that gl::Box members are signed 32-bit
+        // integers.
+        static_assert(gl::IMPLEMENTATION_MAX_2D_TEXTURE_SIZE *
+                          gl::IMPLEMENTATION_MAX_2D_TEXTURE_SIZE <
+                      std::numeric_limits<int32_t>::max());
+        size_t dstBufferSize = sourceBox.width * sourceBox.height;
+        static_assert(gl::IMPLEMENTATION_MAX_3D_TEXTURE_SIZE *
+                          gl::IMPLEMENTATION_MAX_2D_ARRAY_TEXTURE_LAYERS * 16 <
+                      std::numeric_limits<int32_t>::max());
+        dstBufferSize *= sourceBox.depth * dstFormat.pixelBytes * layerCount;
+=======
+        size_t dstBufferSize =
+            static_cast<size_t>(sourceBox.width) * static_cast<size_t>(sourceBox.height) *
+            static_cast<size_t>(sourceBox.depth) * dstFormat.pixelBytes * layerCount;
+>>>>>>> CHANGE (4de47461e45248eeaf8fd0ef04ca3949f98029da Vulkan: Cap memory allocation size to 1GB)
 
         // Allocate memory in the destination texture for the copy/conversion.
         uint8_t *dstData = nullptr;

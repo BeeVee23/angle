@@ -87,6 +87,9 @@ constexpr uint32_t kPreferredDefaultUniformBufferSize = 64 * 1024u;
 // value will use a dedicated VkDeviceMemory.
 constexpr size_t kImageSizeThresholdForDedicatedMemoryAllocation = 4 * 1024 * 1024;
 
+// Maximum size for an allocated memory for a single object.
+constexpr VkDeviceSize kMemoryAllocationSizeLimit = 1 * 1024 * 1024 * 1024;
+
 // Pipeline cache header version. It should be incremented any time there is an update to the cache
 // header or data structure.
 constexpr uint32_t kPipelineCacheVersion = 3;
@@ -1977,7 +1980,24 @@ Renderer::Renderer()
       mSupportedBufferWritePipelineStageMask(0),
       mSupportedVulkanShaderStageMask(0),
       mMemoryAllocationTracker(MemoryAllocationTracker(this)),
+<<<<<<< HEAD   (2d08a9518d40ae1f84a7ab670a4c2703dd7efc08 [M138-LTS] Reorder structs entirely made of samplers to the )
       mMaxBufferMemorySizeLimit(0)
+||||||| BASE   (425ea1de41aa9303e9733bf6344cb56dbee65b23 Roll vulkan-deps from 2d365e2fbc40 to bd2a0f8993f5 (13 revis)
+      mMaxBufferMemorySizeLimit(0),
+      mNativeVectorWidthDouble(0),
+      mNativeVectorWidthHalf(0),
+      mPreferredVectorWidthDouble(0),
+      mPreferredVectorWidthHalf(0),
+      mMinRPWriteCommandCountToEarlySubmit(UINT32_MAX)
+=======
+      mMaxMemoryAllocationSize(0),
+      mMaxBufferMemorySizeLimit(0),
+      mNativeVectorWidthDouble(0),
+      mNativeVectorWidthHalf(0),
+      mPreferredVectorWidthDouble(0),
+      mPreferredVectorWidthHalf(0),
+      mMinRPWriteCommandCountToEarlySubmit(UINT32_MAX)
+>>>>>>> CHANGE (4de47461e45248eeaf8fd0ef04ca3949f98029da Vulkan: Cap memory allocation size to 1GB)
 {
     VkFormatProperties invalid = {0, 0, kInvalidFormatFeatureFlags};
     mFormatProperties.fill(invalid);
@@ -5313,18 +5333,37 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     mMaxVertexAttribStride = std::min(static_cast<uint32_t>(gl::limits::kMaxVertexAttribStride),
                                       mPhysicalDeviceProperties.limits.maxVertexInputBindingStride);
 
+    // Although the maximum memory allocation size for a single object can be derived from the
+    // Vulkan driver, it could still be too large for common use (e.g., ~4GB on some platforms) and
+    // increase the risk of overflow if the object dimensions used for size calculations are 32-bit.
+    // The limit can be restricted to a specific fixed value to reduce this risk.
+    mMaxMemoryAllocationSize =
+        std::min(mMaintenance3Properties.maxMemoryAllocationSize, kMemoryAllocationSizeLimit);
+
     // The limits related to buffer size should also take the max memory allocation size and padding
     // (if applicable) into account.
+<<<<<<< HEAD   (2d08a9518d40ae1f84a7ab670a4c2703dd7efc08 [M138-LTS] Reorder structs entirely made of samplers to the )
     mMaxBufferMemorySizeLimit = getFeatures().padBuffersToMaxVertexAttribStride.enabled
                                     ? getMaxMemoryAllocationSize() - mMaxVertexAttribStride
                                     : getMaxMemoryAllocationSize();
+||||||| BASE   (425ea1de41aa9303e9733bf6344cb56dbee65b23 Roll vulkan-deps from 2d365e2fbc40 to bd2a0f8993f5 (13 revis)
+    mMaxBufferMemorySizeLimit = getMaxMemoryAllocationSize() - mMaxVertexAttribStride;
+=======
+    mMaxBufferMemorySizeLimit = mMaxMemoryAllocationSize - mMaxVertexAttribStride;
+>>>>>>> CHANGE (4de47461e45248eeaf8fd0ef04ca3949f98029da Vulkan: Cap memory allocation size to 1GB)
 
     ANGLE_FEATURE_CONDITION(&mFeatures, forceD16TexFilter, IsAndroid() && isQualcommProprietary);
 
+<<<<<<< HEAD   (2d08a9518d40ae1f84a7ab670a4c2703dd7efc08 [M138-LTS] Reorder structs entirely made of samplers to the )
     ANGLE_FEATURE_CONDITION(&mFeatures, disableFlippingBlitWithCommand,
                             IsAndroid() && isQualcommProprietary);
 
     // Allocation sanitization disabled by default because of a heaveyweight implementation
+||||||| BASE   (425ea1de41aa9303e9733bf6344cb56dbee65b23 Roll vulkan-deps from 2d365e2fbc40 to bd2a0f8993f5 (13 revis)
+    // Allocation sanitization disabled by default because of a heaveyweight implementation
+=======
+    // Allocation sanitization disabled by default because of a heavyweight implementation
+>>>>>>> CHANGE (4de47461e45248eeaf8fd0ef04ca3949f98029da Vulkan: Cap memory allocation size to 1GB)
     // that can cause OOM and timeouts.
     ANGLE_FEATURE_CONDITION(&mFeatures, allocateNonZeroMemory, false);
 
