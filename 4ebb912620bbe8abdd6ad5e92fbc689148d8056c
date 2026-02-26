@@ -16,6 +16,23 @@
       "message": "I tried to understand Angles tests. Please check the src/tests/gl_tests/CopyTexImageTest.cpp\n\nI see SameTextureDifferentLevelLuminanceAlpha test passes on Maleoon with the luma workaround fix. It reports failure with vulkan. Can we disable running vulkan?\n\nINFO: ANGLE DisplayEGL initialized: Maleoon 910\n[       OK ] CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/ES3_OpenGLES (100 ms)\n\n[  FAILED  ] CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/ES3_Vulkan, where GetParam() \u003d ES3_Vulkan\n[  FAILED  ] CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/ES3_Vulkan_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv, where GetParam() \u003d ES3_Vulkan_EnableParallelCompileAndLink_VaryingsRequireMatchingPrecisionInSpirv\n\nI am going to add two more tests. Any comments about current test code?\nThank you very much!",
       "revId": "4ebb912620bbe8abdd6ad5e92fbc689148d8056c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8253107b_99baeb4e",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T18:38:57Z",
+      "side": 1,
+      "message": "```suggestion\n    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);\n```",
+      "revId": "4ebb912620bbe8abdd6ad5e92fbc689148d8056c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
