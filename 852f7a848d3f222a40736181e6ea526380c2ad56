@@ -16,6 +16,23 @@
       "message": "shabi - PTAL",
       "revId": "852f7a848d3f222a40736181e6ea526380c2ad56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba409d31_79aa7ab2",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3312,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T19:07:19Z",
+      "side": 1,
+      "message": "A little comment as to why unreachable would be nice.\n\nMore importantly, this should return an error then if it\u0027s unreachable.",
+      "revId": "852f7a848d3f222a40736181e6ea526380c2ad56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
