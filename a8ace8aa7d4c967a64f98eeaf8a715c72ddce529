@@ -16,6 +16,23 @@
       "message": "There is some similarity here to the check in the previous CL, but it\u0027s not quite the same. I\u0027m hoping to understand the need for this sort of check better and refactor as the rest of the transformer is ported.",
       "revId": "a8ace8aa7d4c967a64f98eeaf8a715c72ddce529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c569079_fe168368",
+        "filename": "src/tests/deqp_support/deqp_gles3_test_expectations.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-26T19:13:42Z",
+      "side": 1,
+      "message": "Unsuppressing this will have to wait until HLSL generation is done from IR so the is-this-loop-uniform check can be done without having to go through AST generation.",
+      "revId": "a8ace8aa7d4c967a64f98eeaf8a715c72ddce529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
