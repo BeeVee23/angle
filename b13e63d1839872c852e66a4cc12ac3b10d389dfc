@@ -16,6 +16,24 @@
       "message": "Is it a superset or a subset?",
       "revId": "b13e63d1839872c852e66a4cc12ac3b10d389dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030b9d7b_542d059d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T03:02:58Z",
+      "side": 1,
+      "message": "Superset. Like prefix ++ is not in the list of minimum supported `for` loop formats in ESSL 100, but we turn that into a `for` loop too. Similarly, if the vector variable is a `vec4`, a `for` loop is generated now, while ESSL only talks about `int` and `float`.\n\nFor ESSL 100 output it doesn\u0027t really matter, since the _input_ couldn\u0027t have those kinds of loops anyway, so this really serves the likes of hlsl etc that would be happier to see `for` instead of `while` in more places (in ESSL 300+)",
+      "parentUuid": "acf1afff_1893816b",
+      "revId": "b13e63d1839872c852e66a4cc12ac3b10d389dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
