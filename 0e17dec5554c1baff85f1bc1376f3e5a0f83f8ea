@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6fec22_f14fdf07",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T18:54:57Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for the explanation",
+      "parentUuid": "1d85b18d_e2e65029",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff0424e_44b8c4d0",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdeaec9_3ce405c1",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T18:54:57Z",
+      "side": 1,
+      "message": "Oof, I guess that would be a CPU implementation or something",
+      "parentUuid": "68d2f8f4_de0e8b9f",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a45ab8d_d7768975",
@@ -135,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb0a613_d96bcd87",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T18:54:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "956592e2_79c9895f",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e450e2eb_1588fc6c",
@@ -166,6 +226,24 @@
       "side": 1,
       "message": "I thought that\u0027s what the 2nd pass was trying to achieve. If we end up in this 3rd pass, we could not do what you are suggesting. Unless there is a hole there?\n\nI think there was a case where we had GWS consisting of `all prime numbers`.\nAnd JIT-time was more important to app/customer than compute efficiency, so\nwe just added this 3rd pass case of `N x 1 x 1` just so we only have 1 pipeline.\n\n\u003e Isn\u0027t it wasteful to have the dimension be Nx1x1?\n\nOh absolutely! And we would argue this to app folks for sure\n(at the very least make them aware of this tradeoff).",
       "parentUuid": "e450e2eb_1588fc6c",
+      "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86605ea9_2120f325",
+        "filename": "src/libANGLE/renderer/vulkan/CLDeviceVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T18:54:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e5df1f7c_d6e345df",
       "revId": "0e17dec5554c1baff85f1bc1376f3e5a0f83f8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
