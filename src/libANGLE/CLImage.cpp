@@ -10,8 +10,10 @@
 #    pragma allow_unsafe_buffers
 #endif
 
-#include "libANGLE/CLImage.h"
+#include "CL/cl_half.h"
+
 #include "libANGLE/CLContext.h"
+#include "libANGLE/CLImage.h"
 #include "libANGLE/cl_utils.h"
 
 #include <cstring>
@@ -116,6 +118,136 @@ angle::Result Image::getInfo(ImageInfo name,
         *valueSizeRet = copySize;
     }
     return angle::Result::Continue;
+}
+
+PixelColor Image::packPixels(const void *fillColor) const
+{
+    PixelColor packedColor;
+    const cl_image_format &fmt = getFormat();
+    const size_t channelCount  = GetChannelCount(fmt.image_channel_order);
+    ChannelMapping swizzle     = GetChannelOrderMapping(fmt.image_channel_order);
+
+    switch (fmt.image_channel_data_type)
+    {
+        case CL_UNORM_INT8:
+        {
+            const float *src = static_cast<const float *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.u8[i] =
+                    static_cast<uint8_t>(NormalizeFloatValue(src[swizzle[i]], 255.f));
+            }
+            break;
+        }
+        case CL_UNORM_INT16:
+        {
+            const float *src = static_cast<const float *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.u16[i] =
+                    static_cast<uint16_t>(NormalizeFloatValue(src[swizzle[i]], 65535.f));
+            }
+            break;
+        }
+        case CL_SNORM_INT8:
+        {
+            const float *src = static_cast<const float *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.s8[i] =
+                    static_cast<int8_t>(roundf(std::clamp(src[swizzle[i]], -1.0f, 1.0f) * 127.0f));
+            }
+            break;
+        }
+        case CL_SNORM_INT16:
+        {
+            const float *src = static_cast<const float *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.s16[i] = static_cast<int16_t>(
+                    roundf(std::clamp(src[swizzle[i]], -1.0f, 1.0f) * 32767.0f));
+            }
+            break;
+        }
+
+        case CL_SIGNED_INT8:
+        {
+            const int *src = static_cast<const int *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.s8[i] = static_cast<int8_t>(std::clamp(src[swizzle[i]], -128, 127));
+            }
+            break;
+        }
+        case CL_SIGNED_INT16:
+        {
+            const int *src = static_cast<const int *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.s16[i] =
+                    static_cast<int16_t>(std::clamp(src[swizzle[i]], -32768, 32767));
+            }
+            break;
+        }
+        case CL_SIGNED_INT32:
+        {
+            const int *src = static_cast<const int *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.s32[i] = src[swizzle[i]];
+            }
+            break;
+        }
+        case CL_UNSIGNED_INT8:
+        {
+            const unsigned *src = static_cast<const unsigned *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.u8[i] = static_cast<uint8_t>(std::clamp(src[swizzle[i]], 0u, 255u));
+            }
+            break;
+        }
+        case CL_UNSIGNED_INT16:
+        {
+            const unsigned *src = static_cast<const unsigned *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.u16[i] = static_cast<uint16_t>(std::clamp(src[swizzle[i]], 0u, 65535u));
+            }
+            break;
+        }
+        case CL_UNSIGNED_INT32:
+        {
+            const unsigned *src = static_cast<const unsigned *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.u32[i] = src[swizzle[i]];
+            }
+            break;
+        }
+        case CL_HALF_FLOAT:
+        {
+            const float *src = static_cast<const float *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.fp16[i] = cl_half_from_float(src[swizzle[i]], CL_HALF_RTE);
+            }
+            break;
+        }
+        case CL_FLOAT:
+        {
+            const float *src = static_cast<const float *>(fillColor);
+            for (size_t i = 0; i < channelCount; ++i)
+            {
+                packedColor.fp32[i] = src[swizzle[i]];
+            }
+            break;
+        }
+        default:
+            UNIMPLEMENTED();
+            break;
+    }
+    return packedColor;
 }
 
 Image::~Image() = default;
