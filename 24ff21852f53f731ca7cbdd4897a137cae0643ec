@@ -16,6 +16,24 @@
       "message": "Thanks for the quick fix. For the failing test, you can reduce the width/height of the image to avoid creating such a large image.",
       "revId": "24ff21852f53f731ca7cbdd4897a137cae0643ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c7ed21_cc9c83b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-02-27T19:59:34Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "e74b71bc_2ab9d61b",
+      "revId": "24ff21852f53f731ca7cbdd4897a137cae0643ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
