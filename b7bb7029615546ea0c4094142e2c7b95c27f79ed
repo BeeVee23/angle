@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "936757a5_32bf9038",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T18:31:18Z",
+      "side": 1,
+      "message": "\u003e\u003e Suggest splitting this into a separate change\n\n\u003e sure\n\ndone -\u003e",
+      "parentUuid": "d125e9f9_e344b7b4",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47a2462b_87998f22",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
@@ -107,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c266db_30d2497d",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T18:31:18Z",
+      "side": 1,
+      "message": "not going to do this due to perf degradation",
+      "parentUuid": "c142a691_49e9da61",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182e7c51_dc060d79",
@@ -144,6 +180,30 @@
       "side": 1,
       "message": "Given the seed is arbitrary, I highly doubt it.",
       "parentUuid": "182e7c51_dc060d79",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977f8cf2_3339b926",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T18:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd23800_d21539e9",
       "range": {
         "startLine": 27,
         "startChar": 11,
