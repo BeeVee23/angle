@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63b3f538_a88a2a16",
+        "filename": "src/compiler/translator/ir/src/transform/msl/ensure_loop_forward_progress.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T03:31:55Z",
+      "side": 1,
+      "message": "In the comment, can we provide a GLSL code example where the loop condition block contains other instructions?",
+      "revId": "a34577640dc35ad35d2e261736867bd6fc698b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1478496c_20f36e96",
+        "filename": "src/compiler/translator/ir/src/transform/msl/ensure_loop_forward_progress.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T03:31:55Z",
+      "side": 1,
+      "message": "Can we add a comment with a GLSL code example where the variable is written more than once in the continue block?",
+      "revId": "a34577640dc35ad35d2e261736867bd6fc698b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e4209dd_47a39417",
         "filename": "src/compiler/translator/ir/src/transform/msl/ensure_loop_forward_progress.rs",
         "patchSetId": 7
