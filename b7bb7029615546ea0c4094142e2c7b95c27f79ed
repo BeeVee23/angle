@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ca3a01c_69175d38",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T14:35:15Z",
+      "side": 1,
+      "message": "Suggest splitting this into a separate change. The cost saved from the function call is small, the effect of inlining on the instruction cache is unknown. I have no idea how big the functions being inlined are.\n\nOne estimate for it could be to check the binary size of libGLESv2.so before and after, if inlining bloats too much it\u0027s likely more harmful than helpful.",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "182e7c51_dc060d79",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2026-02-27T13:18:16Z",
       "side": 1,
       "message": "documentation claims `XXH3_64bits` to be a bit faster (i.e, no seed). is using `kSeed` strictly necessary?",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd23800_d21539e9",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T14:35:15Z",
+      "side": 1,
+      "message": "Given the seed is arbitrary, I highly doubt it.",
+      "parentUuid": "182e7c51_dc060d79",
       "range": {
         "startLine": 27,
         "startChar": 11,
