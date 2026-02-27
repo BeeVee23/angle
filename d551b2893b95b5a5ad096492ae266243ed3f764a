@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7291bdb5_fedee5a4",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T23:05:48Z",
+      "side": 1,
+      "message": "Can this `#include` be removed?",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c598ef_3255023b",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T23:05:48Z",
+      "side": 1,
+      "message": "Can this line be removed? Code seems compiling fine without this forward declaration.",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721dbb3b_99b347ae",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 6861,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T23:05:48Z",
+      "side": 1,
+      "message": "typo: already **started**",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6f919d_ebd0620e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T23:05:48Z",
+      "side": 1,
+      "message": "typo: `f` --\u003e `if`",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
