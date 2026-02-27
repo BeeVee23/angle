@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aae1b214_e5ad7a24",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T17:19:25Z",
+      "side": 1,
+      "message": "\u003e Suggest splitting this into a separate change\n\nsure\n\n\u003e the effect of inlining on the instruction cache is unknown\n\nnot arm but it is documented here by author -\u003e\nhttps://fastcompression.blogspot.com/2018/03/xxhash-for-small-keys-impressive-power.html\n\n\u003e check the binary size of libGLESv2.so before and after\n\nwill do",
+      "parentUuid": "1ca3a01c_69175d38",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47a2462b_87998f22",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
