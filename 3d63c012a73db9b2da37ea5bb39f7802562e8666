@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3d63c012a73db9b2da37ea5bb39f7802562e8666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb52a09_1f7b3a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-02-27T19:33:51Z",
+      "side": 1,
+      "message": "CI tester and manual trybot are both running builds successfully, so landing this.",
+      "revId": "3d63c012a73db9b2da37ea5bb39f7802562e8666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
