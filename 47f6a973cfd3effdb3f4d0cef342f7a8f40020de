@@ -140,6 +140,30 @@
       },
       "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7cd626_7e6c491d",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T03:19:41Z",
+      "side": 1,
+      "message": "Thank you, after thinking about the bitmap option, I find even the lookup time complexity is O(1), it needs O(ceil(total_variable / 8) * scope_depth) space to keep track of scoped declared vars, and every time we exit a scope, we have to go over at least the number of bytes the scope declared variables touches. Versus using hash_sets, the lookup time complexity is O(scope_depth), which is not terrible, and the space complexity is only O(variables_declared_so_far). When exiting a scope, it is O(1) complexity. Plus the code is easy to read. I changed the implementation to use the HashSet as you suggested.",
+      "parentUuid": "ae51550f_b2fd7656",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "47f6a973cfd3effdb3f4d0cef342f7a8f40020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
