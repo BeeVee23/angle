@@ -33,6 +33,24 @@
       "message": "```suggestion\n    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);\n```",
       "revId": "4ebb912620bbe8abdd6ad5e92fbc689148d8056c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412c9b1b_983054a5",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-02-27T08:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8253107b_99baeb4e",
+      "revId": "4ebb912620bbe8abdd6ad5e92fbc689148d8056c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
