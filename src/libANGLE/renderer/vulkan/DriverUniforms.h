@@ -138,11 +138,13 @@ class GraphicsDriverUniforms
         mDirtyBits.set(DIRTY_BIT_RENDER_AREA);
     }
 
-    void updateflipXY(SurfaceRotation rotation,
+    bool updateflipXY(SurfaceRotation rotation,
                       bool viewportFlipped,
                       uint32_t numSamples,
                       uint32_t layeredFramebuffer)
     {
+        uint32_t prevFlipXY     = mUniformData.flipXY;
+        uint32_t prevUint32Misc = mUniformData.uint32Misc;
         bool flipX = false;
         bool flipY = false;
         // Y-axis flipping only comes into play with the default framebuffer (i.e. a swapchain
@@ -174,13 +176,21 @@ class GraphicsDriverUniforms
         }
 
         mUniformData.flipXY = MakeFlipUniform(flipX, flipY, viewportFlipped);
-        mDirtyBits.set(DIRTY_BIT_FLIP_XY);
 
         const uint32_t swapXY = IsRotatedAspectRatio(rotation);
         SetBitField(mUniformData.misc.swapXY, swapXY);
         SetBitField(mUniformData.misc.numSamples, numSamples);
         SetBitField(mUniformData.misc.layeredFramebuffer, layeredFramebuffer);
+
+        if (prevFlipXY == mUniformData.flipXY && prevUint32Misc == mUniformData.uint32Misc)
+        {
+            // No change.
+            return false;
+        }
+
+        mDirtyBits.set(DIRTY_BIT_FLIP_XY);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        return true;
     }
 
     void updateAtomicCounterBufferOffset(vk::Renderer *renderer,
