@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "c2f3b0799a32cead0daf3956c4a4989a69a638cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7800f25d_b3560081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-02-27T16:23:23Z",
+      "side": 1,
+      "message": "Thanks!\nBut also infra/specs/waterfalls.pyl",
+      "revId": "c2f3b0799a32cead0daf3956c4a4989a69a638cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
