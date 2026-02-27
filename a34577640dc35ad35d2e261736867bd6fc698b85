@@ -16,6 +16,24 @@
       "message": "For this pattern:\n\n```\nfor (int i \u003d 0; i \u003c 10; i--)\n```\n\nIt will be categorized as finite loop, but it is actually infinite, should we take care of such case?",
       "revId": "a34577640dc35ad35d2e261736867bd6fc698b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d39c02_c86ad10d",
+        "filename": "src/compiler/translator/ir/src/transform/msl/ensure_loop_forward_progress.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T02:56:02Z",
+      "side": 1,
+      "message": "The AST transform seems to not care about it, it relies on wrap around behavior on integer underflow which presumably the MSL compiler provides for signed integers too. It won\u0027t be an infinite loop in that case.",
+      "parentUuid": "2e4209dd_47a39417",
+      "revId": "a34577640dc35ad35d2e261736867bd6fc698b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
