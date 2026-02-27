@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d125e9f9_e344b7b4",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T17:34:06Z",
+      "side": 1,
+      "message": "\u003e\u003e check the binary size of libGLESv2.so before and after\n\n\u003e will do\n\ninline\u0027ing has negligible impact on size -\n```\nbaseline\n\n$ ls -lh out/Android/libGLESv2_samsung.so\n-rwxrwxr-x 1 m.maiya m.maiya 6.2M Feb 27 11:28 out/Android/libGLESv2_samsung.so\n\n$ ls -l out/Android/libGLESv2_samsung.so\n-rwxrwxr-x 1 m.maiya m.maiya 6448736 Feb 27 11:28 out/Android/libGLESv2_samsung.so\n\n\nafter inline\u0027ing\n\n$ ls -lh out/Android/libGLESv2_samsung.so\n-rwxrwxr-x 1 m.maiya m.maiya 6.2M Feb 27 07:10 out/Android/libGLESv2_samsung.so\n\n$ ls -l out/Android/libGLESv2_samsung.so\n-rwxrwxr-x 1 m.maiya m.maiya 6451168 Feb 27 07:10 out/Android/libGLESv2_samsung.so\n```",
+      "parentUuid": "aae1b214_e5ad7a24",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47a2462b_87998f22",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
