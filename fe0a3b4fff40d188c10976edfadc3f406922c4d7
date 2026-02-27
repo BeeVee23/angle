@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584e0465_65343814",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-27T18:52:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ed15733_48fe38fd",
+      "revId": "fe0a3b4fff40d188c10976edfadc3f406922c4d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9e8e9b_52677f89",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "So sorry for this again. I\u0027m thinking we/Samsung need a scrubber tool for this...\n\nWill fix!",
       "parentUuid": "9b9e8e9b_52677f89",
+      "revId": "fe0a3b4fff40d188c10976edfadc3f406922c4d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d34dd46_5746b42e",
+        "filename": "src/libANGLE/renderer/vulkan/CLCommandQueueVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-02-27T18:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1b0d29_fd365194",
       "revId": "fe0a3b4fff40d188c10976edfadc3f406922c4d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
