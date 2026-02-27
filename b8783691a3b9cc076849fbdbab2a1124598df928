@@ -16,6 +16,24 @@
       "message": "This is fine, but you could also consider making the internal shaders push constants start at an offset like 64 so they never conflict",
       "revId": "b8783691a3b9cc076849fbdbab2a1124598df928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a119d32_eb4cfefc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-27T22:02:06Z",
+      "side": 1,
+      "message": "Given Qualcomm\u0027s comment on pushConstants, making pushConstant range bigger is bad (since they are copying entire range anyway). If we do what you said, we will have to make the range bigger.",
+      "parentUuid": "94b9646f_e37d70f0",
+      "revId": "b8783691a3b9cc076849fbdbab2a1124598df928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
