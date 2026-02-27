@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4209dd_47a39417",
+        "filename": "src/compiler/translator/ir/src/transform/msl/ensure_loop_forward_progress.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-02-27T02:25:10Z",
+      "side": 1,
+      "message": "For this pattern:\n\n```\nfor (int i \u003d 0; i \u003c 10; i--)\n```\n\nIt will be categorized as finite loop, but it is actually infinite, should we take care of such case?",
+      "revId": "a34577640dc35ad35d2e261736867bd6fc698b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
