@@ -27,6 +27,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
         seedSize64 = 0;
     }
     XXH64_hash_t unusedHash64bit = XXH64(&data[seedSize64], size - seedSize64, seed64);
+    unusedHash64bit = XXH3_64bits_withSeed(&data[seedSize64], size - seedSize64, seed64);
     (void)unusedHash64bit;
 #endif  // !defined(XXH_NO_LONG_LONG)
 
