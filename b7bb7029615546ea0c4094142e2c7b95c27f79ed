@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47a2462b_87998f22",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T16:53:10Z",
+      "side": 1,
+      "message": "offline conversation summary - pick a size to define \"small size\" and then call `XXH3_64bits` for those small keys and `XXH64` for the rest",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "182e7c51_dc060d79",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
