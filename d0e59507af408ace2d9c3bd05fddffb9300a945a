@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72737bef_7ff2c33e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-02-27T00:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a0420a_5bbb18db",
+      "range": {
+        "startLine": 131,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "d0e59507af408ace2d9c3bd05fddffb9300a945a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1b35fd4_d4f78d85",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "(code will be easier to read when information is local)",
       "parentUuid": "b1b35fd4_d4f78d85",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 31
+      },
+      "revId": "d0e59507af408ace2d9c3bd05fddffb9300a945a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fb3811_02a19d45",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-02-27T00:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc4d8703_d212d70e",
       "range": {
         "startLine": 641,
         "startChar": 7,
