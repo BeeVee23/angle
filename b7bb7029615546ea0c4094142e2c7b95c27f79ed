@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94ae01f2_6766805f",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-02-27T18:36:56Z",
+      "side": 1,
+      "message": "Ok I guess that\u0027s expected given the way the test doesn\u0027t let the compiler see the key size when calling the hash function.\n\nThe hash size is always `T::size()` in the test, you could try making the call be `angle::Span span(key.begin(), T::size());` (or whatever compiles along those lines) and see that the `if` won\u0027t hurt.\n\nHowever, I also understand you might be worried about non-constant hashes in the code base. There are some things we could do about it, including having two functions, one that calls `XXH64` and one that calls `XXH3` (call them `ComputeGenericHashLargeData` and `ComputeGenericHashSmallData`?) then have `ComputeGenericHash` be a template and let it choose one or the other based on data size.\n\nIt\u0027ll be a little annoying with templates and overrides, so I\u0027d do an audit first to see where we even use non-constant-sized spans to see if there\u0027s any ROI.",
+      "parentUuid": "c142a691_49e9da61",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "182e7c51_dc060d79",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
