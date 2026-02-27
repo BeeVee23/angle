@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f1d4bbe_563333e9",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-27T17:36:44Z",
+      "side": 1,
+      "message": "bad impact on perf when adding such a branch -\n```\ndiff --git a/src/common/hash_utils.h b/src/common/hash_utils.h\nindex f103771b19..ceb81b2dc2 100644\n--- a/src/common/hash_utils.h\n+++ b/src/common/hash_utils.h\n@@ -23,8 +23,16 @@ inline size_t ComputeGenericHash(angle::Span\u003cconst uint8_t\u003e key)\n\n     // We can\u0027t support \"odd\" alignments.  ComputeGenericHash requires aligned types\n     ASSERT(key.size() % 4 \u003d\u003d 0);\n+    const bool kSmallKeySize \u003d key.size() \u003c 256;\n #if defined(ANGLE_IS_64_BIT_CPU)\n-    return XXH3_64bits_withSeed(key.data(), key.size(), kSeed);\n+    if (kSmallKeySize)\n+    {\n+        return XXH3_64bits(key.data(), key.size());\n+    }\n+    else\n+    {\n+        return XXH64(key.data(), key.size(), kSeed);\n+    }\n #else\n     return XXH32(key.data(), key.size(), kSeed);\n #endif  // defined(ANGLE_IS_64_BIT_CPU)\n```",
+      "parentUuid": "47a2462b_87998f22",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "182e7c51_dc060d79",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 1
