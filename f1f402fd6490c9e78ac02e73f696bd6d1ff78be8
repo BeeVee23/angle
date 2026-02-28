@@ -16,6 +16,24 @@
       "message": "Drive by: Is the risk here that it has bugs, or performs bad? My concern is that if the implementation is bad, exposing it would be a trap for every other Vulkan app, disabling it in ANGLE doesn\u0027t help with that.\n\n(That is, my suggestion is to not expose to EXT until we know it\u0027s good, and that includes getting it tested with ANGLE)",
       "revId": "f1f402fd6490c9e78ac02e73f696bd6d1ff78be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6854894d_0229ef04",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6290,
+      "author": {
+        "id": 1590238
+      },
+      "writtenOn": "2026-02-28T09:09:20Z",
+      "side": 1,
+      "message": "The plan is to use ANGLE (with this CL revert) to assess the quality over the next weeks (months in the worst case).\nWe primarily do not want to impact any P26 experiences where ANGLE is the default, and has been working well in Dogfooding by making it use the extension too early.\n\nSteps on our end:\n1. Completion of the extension with Vulkan CTS (required for shipping Android 17)\n2. Additional hardening with the help of ANGLE\n3. Performance assessment\n4. Eventually enablement for ANGLE\n\nTo our understanding Arm\u0027s driver is also somewhere between 3\u00264 (which might be sad but is reality), so we follow suit with IMG where the extension is just getting ready.",
+      "parentUuid": "781534c9_9e65ff06",
+      "revId": "f1f402fd6490c9e78ac02e73f696bd6d1ff78be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
