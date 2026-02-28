@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fb6f6a_32c8572c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5635,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-02-28T12:22:28Z",
+      "side": 1,
+      "message": "`flipXY` is valid only for default framebuffers, right? if so can we move this inside the if-block above with some modifications like -\n```\nif (mState.getDrawFramebuffer()-\u003eisDefault())\n{\n    if (programExecutable !\u003d nullptr \u0026\u0026 programExecutable-\u003ehasFragCoord())\n    {\n        ...\n    }\n    const bool flipXYDirty \u003d mGraphicsDriverUniforms.updateflipXY(...)\n    mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS, flipXYDirty);\n}\n```",
+      "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
