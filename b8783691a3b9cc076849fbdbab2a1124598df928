@@ -69,6 +69,24 @@
       "message": "Can we add a comment here:\n\n// Invalidate Driver Uniforms so that render pass command buffers are aware of push constant changes?",
       "revId": "b8783691a3b9cc076849fbdbab2a1124598df928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1a3a0e_50f2bc91",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-28T01:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47487c51_1f2d909e",
+      "revId": "b8783691a3b9cc076849fbdbab2a1124598df928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
