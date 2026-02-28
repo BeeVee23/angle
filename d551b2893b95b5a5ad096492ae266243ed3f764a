@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "336b81a2_f1a05e81",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-28T00:29:07Z",
+      "side": 1,
+      "message": "No longer needed in later patch. Will remove in next update.",
+      "parentUuid": "7291bdb5_fedee5a4",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59c598ef_3255023b",
         "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
         "patchSetId": 28
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-27T23:05:48Z",
       "side": 1,
       "message": "Can this line be removed? Code seems compiling fine without this forward declaration.",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3d26e9_528309f5",
+        "filename": "src/libANGLE/renderer/vulkan/CommandQueue.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-28T00:29:07Z",
+      "side": 1,
+      "message": "No longer needed in later patch. Will remove in next update.",
+      "parentUuid": "59c598ef_3255023b",
       "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2026-02-27T23:05:48Z",
       "side": 1,
       "message": "typo: `f` --\u003e `if`",
+      "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a47358_d41d3841",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 28
+      },
+      "lineNbr": 2464,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-28T00:29:07Z",
+      "side": 1,
+      "message": "This is already fixed in PS29.",
+      "parentUuid": "6d6f919d_ebd0620e",
       "revId": "d551b2893b95b5a5ad096492ae266243ed3f764a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

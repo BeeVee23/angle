@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49e712e5_22395a94",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 7967,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-28T00:29:07Z",
+      "side": 1,
+      "message": "Yes. `flushCommandsAndEndRenderPass` call at line 7957 may end up do submission if there is a deferred flush, or other reasons.",
+      "parentUuid": "984d83d2_dfa39336",
+      "revId": "7ca26a99833ba72d4fdd22afe8cfb21efcde8050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15dc79b8_b08d3fa3",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 29
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-27T23:05:48Z",
       "side": 1,
       "message": "The ASSERT here is confusing, it seems to contradict to the purpose of this CL where we don\u0027t want to update driver uniform for new renderpass.",
+      "revId": "7ca26a99833ba72d4fdd22afe8cfb21efcde8050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42c06bf_c1fb50b8",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 7978,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-02-28T00:29:07Z",
+      "side": 1,
+      "message": "The assertion is for `dirtyBitMask` not for mGraphicsDirtyBits. I added assertion because at line 7977, we should supposedly add new bits outside of dirtyBitMask into mGraphicsDirtyBits. Because dirtyBitMask always contains DIRTY_BIT_DRIVER_UNIFORMS, we don\u0027t need to explicitly add DIRTY_BIT_DRIVER_UNIFORMS to mGraphicsDirtyBits here.",
+      "parentUuid": "15dc79b8_b08d3fa3",
       "revId": "7ca26a99833ba72d4fdd22afe8cfb21efcde8050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
