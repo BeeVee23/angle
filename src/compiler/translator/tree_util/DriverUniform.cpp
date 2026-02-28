@@ -26,8 +26,8 @@ constexpr const char kDepthRange[]       = "depthRange";
 constexpr const char kRenderArea[]       = "renderArea";
 constexpr const char kFlipXY[]           = "flipXY";
 constexpr const char kMisc[]             = "misc";
-constexpr const char kDither[]           = "dither";
 constexpr const char kAcbBufferOffsets[] = "acbBufferOffsets";
+constexpr const char kDither[]           = "dither";
 
 // Extended uniforms
 constexpr const char kXfbBufferOffsets[]       = "xfbBufferOffsets";
@@ -81,8 +81,8 @@ TFieldList *DriverUniform::createUniformFields(TSymbolTable *symbolTable)
         kRenderArea,
         kFlipXY,
         kMisc,
-        kDither,
         kAcbBufferOffsets,
+        kDither,
     }};
 
     // This field list mirrors the structure of GraphicsDriverUniforms in ContextVk.cpp.
@@ -97,10 +97,10 @@ TFieldList *DriverUniform::createUniformFields(TSymbolTable *symbolTable)
         new TType(EbtUInt, EbpHigh, EvqGlobal),
         // misc: Various bits of state
         new TType(EbtUInt, EbpHigh, EvqGlobal),
-        // emulated dither: ushort
-        new TType(EbtUInt, EbpHigh, EvqGlobal),
         // acbBufferOffsets: Packed ubyte8
         new TType(EbtUInt, EbpHigh, EvqGlobal, 2),
+        // emulated dither: ushort
+        new TType(EbtUInt, EbpHigh, EvqGlobal),
     }};
 
     for (size_t uniformIndex = 0; uniformIndex < kNumGraphicsDriverUniforms; ++uniformIndex)

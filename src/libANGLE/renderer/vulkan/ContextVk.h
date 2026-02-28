@@ -921,6 +921,10 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     void invalidateGraphicsDriverUniforms();
     void invalidateDriverUniforms();
+    const GraphicsDriverUniforms &getGraphicsDriverUniforms() const
+    {
+        return mGraphicsDriverUniforms;
+    }
 
   private:
     // Dirty bits.

@@ -86,9 +86,7 @@ void UpdateAtomicCounterBufferOffset(vk::Renderer *renderer,
 class GraphicsDriverUniforms
 {
   public:
-    GraphicsDriverUniforms(vk::Renderer *renderer)
-        : mAllDirtyBits({DIRTY_BIT_ATOMIC_COUNTER_BUFFER, DIRTY_BIT_DEPTH_RANGE,
-                         DIRTY_BIT_RENDER_AREA, DIRTY_BIT_FLIP_XY, DIRTY_BIT_MISC})
+    GraphicsDriverUniforms(vk::Renderer *renderer) : mAllDirtyBits(makeAllDirtyBits(renderer))
     {
         std::fill(mUniformData.depthRange.begin(), mUniformData.depthRange.end(), 0.0f);
         mUniformData.renderArea = 0;
@@ -96,15 +94,6 @@ class GraphicsDriverUniforms
         mUniformData.uint32Misc = 0;
         mUniformData.dither     = 0;
         std::fill(mUniformData.acbBufferOffsets.begin(), mUniformData.acbBufferOffsets.end(), 0);
-
-        if (renderer->getFeatures().emulateDithering.enabled)
-        {
-            mAllDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
-        }
-        if (renderer->getFeatures().emulateTransformFeedback.enabled)
-        {
-            mAllDirtyBits.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
-        }
 
         mDirtyBits = mAllDirtyBits;
     }
@@ -274,9 +263,10 @@ class GraphicsDriverUniforms
 
     static uint32_t GetMaxUniformDataSize(vk::Renderer *renderer)
     {
-        return renderer->getFeatures().emulateTransformFeedback.enabled
-                   ? sizeof(struct UniformData)
-                   : offsetof(struct UniformData, xfbBufferOffsets);
+        DirtyBits allDirtyBits    = makeAllDirtyBits(renderer);
+        DirtyBitType lastDirtyBit = allDirtyBits.last();
+        uint32_t size             = kPushConstantOffsets[lastDirtyBit + 1];
+        return size;
     }
 
   private:
@@ -293,6 +283,21 @@ class GraphicsDriverUniforms
         EnumCount
     };
     using DirtyBits = angle::PackedEnumBitSet<DirtyBitType>;
+
+    static DirtyBits makeAllDirtyBits(vk::Renderer *renderer)
+    {
+        DirtyBits dirtyBits({DIRTY_BIT_ATOMIC_COUNTER_BUFFER, DIRTY_BIT_DEPTH_RANGE,
+                             DIRTY_BIT_RENDER_AREA, DIRTY_BIT_FLIP_XY, DIRTY_BIT_MISC});
+        if (renderer->getFeatures().emulateDithering.enabled)
+        {
+            dirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
+        }
+        if (renderer->getFeatures().emulateTransformFeedback.enabled)
+        {
+            dirtyBits.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
+        }
+        return dirtyBits;
+    }
 
     ANGLE_ENABLE_STRUCT_PADDING_WARNINGS
     struct UniformData
@@ -352,13 +357,13 @@ class GraphicsDriverUniforms
             uint32_t uint32Misc;
         };
 
-        // Only the lower 16 bits used
-        uint32_t dither;
-
         // Contain packed 8-bit values for atomic counter buffer offsets.  These offsets are within
         // Vulkan's minStorageBufferOffsetAlignment limit and are used to support unaligned offsets
         // allowed in GL.
         std::array<uint32_t, 2> acbBufferOffsets;
+
+        // Only the lower 16 bits used
+        uint32_t dither;
 
         // Only used when transform feedback is emulated.
         std::array<int32_t, 4> xfbBufferOffsets;
@@ -380,14 +385,10 @@ class GraphicsDriverUniforms
     static_assert(sizeof(UniformData) <= 128, "Only 128 bytes are guaranteed for push constants");
 
     static constexpr std::array<uint32_t, DirtyBitType::EnumCount + 1> kPushConstantOffsets = {
-        offsetof(struct UniformData, depthRange),
-        offsetof(struct UniformData, renderArea),
-        offsetof(struct UniformData, flipXY),
-        offsetof(struct UniformData, misc),
-        offsetof(struct UniformData, dither),
-        offsetof(struct UniformData, acbBufferOffsets),
-        offsetof(struct UniformData, xfbBufferOffsets),
-        sizeof(struct UniformData)};
+        offsetof(struct UniformData, depthRange),       offsetof(struct UniformData, renderArea),
+        offsetof(struct UniformData, flipXY),           offsetof(struct UniformData, misc),
+        offsetof(struct UniformData, acbBufferOffsets), offsetof(struct UniformData, dither),
+        offsetof(struct UniformData, xfbBufferOffsets), sizeof(struct UniformData)};
 
     struct UniformData mUniformData;
 
