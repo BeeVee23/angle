@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f536a9_8c745d2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-02-28T02:33:35Z",
+      "side": 1,
+      "message": "Alexey, Chris: PTAL. Thanks. This was tested with the needed Chromium-side changes.",
+      "revId": "ab7229cf50d0787ab04e9ea1ec5fa6801b0b6819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
