@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363f547b_5e7e0e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-01T14:30:21Z",
+      "side": 1,
+      "message": "re: data on our platform instead of windows box - im not setup to run whitebox_perf tests on device so ended up porting test to the end2end test suite\n\nI\u0027m using the `Timer` class that perf test uses like so -\n```\ntimer.start();\ntimer.stop();\ntimer.getElapsedCpuTime();\ntimer.getElapsedWallClockTime();\n```\nbut im having a hard time getting meaningful timing out of the device (the same end2end test on windows works just fine and provides expected results). I get data like -\n```\n[ RUN      ] ComputeGenericHashTest.Timing/ES3_2_Vulkan\nxxh64CPUTime in ms: 0.001\nxxh64WallClockTime in ms: 0.000665\nxxh3CPUTime in ms: 0.002\nxxh3WallClockTime in ms: 0.01\n[       OK ] ComputeGenericHashTest.Timing/ES3_2_Vulkan (60 ms)\n```",
+      "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
