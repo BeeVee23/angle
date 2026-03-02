@@ -52,6 +52,24 @@
       "parentUuid": "21cdd976_f53ec71e",
       "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62d26a3_bcf8c523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-02T18:29:50Z",
+      "side": 1,
+      "message": "One thing to try before verifying how much this helps is to make the push constants cheaper to begin with based on QCOM\u0027s feedback. Basically, we should move `renderArea` to before `dither`, and then have the compiler shrink the push constants struct on output to exclude unused fields. acb offsets and dither would practically always go away, and renderArea might for many shaders too.\n\nThat would shrink the 32 byte push constant to 16 or 20 bytes almost everywhere. Once we have that optimization, we can measure if this change saves anything.",
+      "parentUuid": "8dd9c925_086e1c7a",
+      "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
