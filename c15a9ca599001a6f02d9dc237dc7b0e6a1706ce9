@@ -70,6 +70,24 @@
       "parentUuid": "8a672032_919515b3",
       "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd8f9ff_17bd3df4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5635,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-02T19:22:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0defd65_1473a7d5",
+      "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

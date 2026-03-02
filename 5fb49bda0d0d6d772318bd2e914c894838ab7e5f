@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79774bc_c5447d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-02T19:22:59Z",
+      "side": 1,
+      "message": "I am going to land these two CLs first, even though they really won\u0027t help until https://chromium-review.git.corp.google.com/c/angle/angle/+/7561801 lands. But it does make my pending land queue shorter.",
+      "revId": "5fb49bda0d0d6d772318bd2e914c894838ab7e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
