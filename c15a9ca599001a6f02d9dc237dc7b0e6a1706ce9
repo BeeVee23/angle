@@ -34,6 +34,24 @@
       "parentUuid": "d2fb6f6a_32c8572c",
       "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a672032_919515b3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5635,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-02T12:50:15Z",
+      "side": 1,
+      "message": "\u003e It\u0027s false for default framebuffers\n\nyou mean its false for non-default framebuffers, right?\nanyways, it will never be dirty though but im not sure about impact of samples and layer count. ok, will stash this thought for now\n\nthe branch / if-check is an additional but redundant cost, you can pass in a bool to `set`",
+      "parentUuid": "e652c9a9_ecbab65d",
+      "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
