@@ -52,6 +52,24 @@
       "parentUuid": "e652c9a9_ecbab65d",
       "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0defd65_1473a7d5",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5635,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-02T18:26:04Z",
+      "side": 1,
+      "message": "flipXY needs to be set whenever it changes: when it switch between surface and FBO. We could potentially detect that and avoid calling into updateflipXY, but you still need to add logic for that, and updateflipXY isn\u0027t that more than that, so not really worth it. And then you still need check numSamples and layeredFramebuffer, which just make it more complicated. So I think simply eat up a few instructions here and make it simpler is not bad choice.\n\nIf you really want to further reduce CPU instructions, we could cache flipXY inside FramebufferVk. But like I said, probably minor improvement given this is per drawFBO switch cost.",
+      "parentUuid": "8a672032_919515b3",
+      "revId": "c15a9ca599001a6f02d9dc237dc7b0e6a1706ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
