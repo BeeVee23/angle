@@ -16,6 +16,24 @@
       "message": "Sorry Charlie, would you mind reordering the changes and leave this for when I come back from vacation for a proper review? I can\u0027t really understand why the CL does things the way it does. It feels like this should have been much simpler. I\u0027m sure you\u0027ve given it enough thought though, so I just want to talk it over to understand it.",
       "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21cdd976_f53ec71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-02T17:00:03Z",
+      "side": 1,
+      "message": "I can\u0027t reorder: without this change, the next two changes is pointless. flipXY and renderArea are constant within one renderPass. If only way we can save these is get rid of per renderPass driver uniform full update. With this CL and next CL, pushConstants reduced in half, completely fix qcom\u0027s complain.\n\nBut sure, lets wait until you are back and we can discuss more in detail off gerrit.",
+      "parentUuid": "87812f38_5899e300",
+      "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
