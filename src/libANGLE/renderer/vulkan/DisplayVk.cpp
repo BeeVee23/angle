@@ -575,6 +575,7 @@ void DisplayVk::generateExtensions(egl::DisplayExtensions *outExtensions) const
     outExtensions->presentationTime    = getFeatures().supportsTimestampSurfaceAttribute.enabled;
     outExtensions->protectedContentEXT = (getFeatures().supportsProtectedMemory.enabled &&
                                           getFeatures().supportsSurfaceProtectedSwapchains.enabled);
+    outExtensions->protectedSurfaceEXT = outExtensions->protectedContentEXT;
 
     outExtensions->createSurfaceSwapIntervalANGLE = true;
 

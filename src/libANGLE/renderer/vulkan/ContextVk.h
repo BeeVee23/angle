@@ -412,6 +412,13 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
         mCommandState.setPriority(newPriority);
         mDeviceQueueIndex = mRenderer->getDeviceQueueIndex(newPriority);
     }
+    void setProtectionType(rx::vk::ProtectionType newProtectionType)
+    {
+        mCommandState.setProtectionType(newProtectionType);
+        mGraphicsPipelineDesc->updatePipelineProtected(&mGraphicsPipelineTransition,
+                                                       newProtectionType);
+        invalidateCurrentComputePipeline();
+    }
 
     VkDevice getDevice() const;
     // Effective Context Priority
@@ -1159,6 +1166,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void updateTopology(gl::PrimitiveMode mode);
     void updateDepthRange(float nearPlane, float farPlane);
     void updateMissingAttachments();
+    void needProtectedSwitch();
     void updateSampleMaskWithRasterizationSamples(const uint32_t rasterizationSamples);
     void updateAlphaToCoverageWithRasterizationSamples(const uint32_t rasterizationSamples);
     void updateFrameBufferFetchSamples(const uint32_t prevSamples, const uint32_t curSamples);
