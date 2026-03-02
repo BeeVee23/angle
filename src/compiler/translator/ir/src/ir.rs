@@ -2260,6 +2260,7 @@ pub struct IRMeta {
     // set is determined during parse, but zero-initialization needs to be done late in
     // compilation.
     variables_pending_zero_initialization: HashSet<VariableId>,
+    // Shader reflection info
 }
 
 impl IRMeta {
