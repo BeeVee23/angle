@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9c953d_8a2f2080",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-02T22:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac629da8_0939568d",
+      "revId": "05190f42daee40f2b4766c454eb4c57918396bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a86d7337_bb5b6216",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-02-28T03:14:40Z",
       "side": 1,
       "message": "You can simplify this further by putting the global vars in `scoped_vars` at index 0, and the function param vars at index 1. Then look up would just be a loop over `scoped_vars`.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 51
+      },
+      "revId": "05190f42daee40f2b4766c454eb4c57918396bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b1e6ba_cf33d49c",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 18
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-02T22:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86d7337_bb5b6216",
       "range": {
         "startLine": 89,
         "startChar": 0,
