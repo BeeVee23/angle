@@ -1788,6 +1788,7 @@ bool ValidateBlitFramebufferParameters(const Context *context,
 
         if (readColorBuffer)
         {
+            FramebufferAttachmentObject *readBufferRes = readColorBuffer->getResource();
             const Format &readFormat = readColorBuffer->getFormat();
 
             for (size_t drawbufferIdx = 0;
@@ -1866,6 +1867,15 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
                         return false;
                     }
+
+                    FramebufferAttachmentObject *writeBufferRes = attachment->getResource();
+                    if (readBufferRes->hasProtectedContent() &&
+                        !writeBufferRes->hasProtectedContent())
+                    {
+                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                               kBlitProtectedReadUnprotectedDraw);
+                        return false;
+                    }
                 }
             }
 
@@ -1918,6 +1928,14 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                 if (IsBlitSameResource(readBuffer, drawBuffer))
                 {
                     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
+                    return false;
+                }
+
+                FramebufferAttachmentObject *readBufferRes  = readBuffer->getResource();
+                FramebufferAttachmentObject *writeBufferRes = drawBuffer->getResource();
+                if (readBufferRes->hasProtectedContent() && !writeBufferRes->hasProtectedContent())
+                {
+                    ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitProtectedReadUnprotectedDraw);
                     return false;
                 }
             }
@@ -3876,6 +3894,13 @@ bool ValidateCopyTexImageParametersBase(const Context *context,
     if (!texture)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureNotBound);
+        return false;
+    }
+
+    FramebufferAttachmentObject *readBufferRes = source->getResource();
+    if (readBufferRes->hasProtectedContent() && !texture->hasProtectedContent())
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kCopyTexImageProtectedFramebuffer);
         return false;
     }
 
@@ -7143,6 +7168,12 @@ bool ValidateReadPixelsBase(const Context *context,
         default:
             readBuffer = readFramebuffer->getReadColorAttachment();
             break;
+    }
+
+    FramebufferAttachmentObject *readBufferRes = readBuffer->getResource();
+    if (readBufferRes->hasProtectedContent())
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kReadPixelsProtectedFramebuffer);
     }
 
     // OVR_multiview, Revision 1:
