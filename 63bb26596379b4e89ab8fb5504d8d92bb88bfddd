@@ -88,6 +88,24 @@
       "parentUuid": "8dd9c925_086e1c7a",
       "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47aab9a3_38473c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-02T19:15:16Z",
+      "side": 1,
+      "message": "\u003e One thing to try before verifying how much this helps is to make the push constants cheaper to begin with based on QCOM\u0027s feedback.\n\nThat is quite complicated than you thought. The main problem you will run into with per shader optimization is that now the pushConstant range will be different based on program. Once you run into one shader that uses ACB, you will have to ensure that pushConstants for other programs that not using ACB don\u0027t use the same range (otherwise you will run into VVL error). What I am suggesting is that we could essentially use the similar optimization to reduce the extra data copy I introduced in this CL, which should be much simpler to implement without any other concerns. Further, the optimization you mentioned here to reduce the pushConstant size from 32b to 16b/20b is very much orthogonal to this: this CL should still help as much as it does today - cut VkCmdPushConstants calls into half, just the data size is slightly less.",
+      "parentUuid": "7aaf24db_71808c34",
+      "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
