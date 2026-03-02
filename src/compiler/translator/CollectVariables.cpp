@@ -649,6 +649,8 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
                 recordBuiltInVaryingUsed(symbol->variable(), &mLayerAdded, mInputVaryings);
                 break;
             case EvqShared:
+                // TODO: this looks wrong, write a test.  The shared variables are not built-in, and
+                // there could be more than one, right?
                 if (mShaderType == GL_COMPUTE_SHADER)
                 {
                     recordBuiltInVaryingUsed(symbol->variable(), &mSharedVariableAdded,
@@ -827,6 +829,8 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
 
         if (arraySizes[0] == 0)
         {
+            // TODO: don't these get sized during parse?
+            ASSERT(false);
             // Tessellation Control & Evaluation shader inputs:
             // Declaring an array size is optional. If no size is specified, it will be taken from
             // the implementation-dependent maximum patch size (gl_MaxPatchVertices).

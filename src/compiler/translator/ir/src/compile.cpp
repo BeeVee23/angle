@@ -146,6 +146,7 @@ void SetOptions(TCompiler *compiler, const ShCompileOptions &options, ffi::Compi
     opt->add_base_vertex_to_vertex_id                = options.addBaseVertexToVertexID;
     opt->clamp_point_size                            = options.clampPointSize;
     opt->clamp_frag_depth                            = options.clampFragDepth;
+    opt->transform_float_uniform_to_fp16             = options.transformFloatUniformTo16Bits;
 
     opt->rewrite_pixel_local_storage = compiler->hasPixelLocalStorageUniforms();
     opt->pls_options.implementation  = static_cast<ffi::PixelLocalStorageImpl>(options.pls.type);
@@ -157,6 +158,20 @@ void SetOptions(TCompiler *compiler, const ShCompileOptions &options, ffi::Compi
 
     // MSL-specific flags
     opt->ensure_loop_forward_progress = options.ensureLoopForwardProgress;
+}
+
+std::vector<ShaderVariable> ConvertShaderVariables(const rust::Vec<ffi::ShaderVariable> &variables)
+{
+    std::vector<ShaderVariable> converted;
+    // TODO
+    return converted;
+}
+
+std::vector<InterfaceBlock> ConvertInterfaceBlocks(const rust::Vec<ffi::InterfaceBlock> &blocks)
+{
+    std::vector<InterfaceBlock> converted;
+    // TODO
+    return converted;
 }
 }  // namespace
 
@@ -171,7 +186,12 @@ Output GenerateAST(IR ir, TCompiler *compiler, const ShCompileOptions &options)
 
     Output out;
     out.root          = output.ast;
-    out.TODOvariables = {};
+    out.inputs        = ConvertShaderVariables(output.inputs);
+    out.outputs       = ConvertShaderVariables(output.outputs);
+    out.uniforms      = ConvertShaderVariables(output.uniforms);
+    out.shared        = ConvertShaderVariables(output.shared);
+    out.uniformBlocks = ConvertInterfaceBlocks(output.uniform_blocks);
+    out.storageBlocks = ConvertInterfaceBlocks(output.storage_blocks);
 
     return out;
 }
