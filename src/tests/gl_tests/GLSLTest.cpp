@@ -17960,8 +17960,7 @@ void main()
         discard;
     }
 
-    // `a` should be 100.  `u1` and `u2` are effectively inactive uniforms (currently not detected
-    // by the compiler)
+    // `a` should be 100.  `u1` and `u2` are effectively inactive uniforms
     color = a == 100 ? vec4(0, 1, 0, 1) : vec4(1, 0, 0, 1);
 })";
 
@@ -17971,6 +17970,16 @@ void main()
     EXPECT_GL_NO_ERROR();
 
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
+
+    // `u1` and `u2` can be inactive, which is only detected by the IR
+    if (getEGLWindow()->isFeatureEnabled(Feature::UseIr))
+    {
+        GLuint index = glGetProgramResourceIndex(program, GL_UNIFORM, "u1");
+        EXPECT_EQ(index, GL_INVALID_INDEX);
+
+        index = glGetProgramResourceIndex(program, GL_UNIFORM, "u2");
+        EXPECT_EQ(index, GL_INVALID_INDEX);
+    }
 }
 
 // Test for loops where the continue block should be executed
