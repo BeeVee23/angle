@@ -4872,6 +4872,15 @@ void GraphicsPipelineDesc::setRenderPassFoveation(bool isFoveated)
     mSharedNonVertexInput.renderPass.setFragmentShadingAttachment(isFoveated);
 }
 
+void GraphicsPipelineDesc::updatePipelineProtected(GraphicsPipelineTransitionBits *transition,
+                                                   ProtectionType newProtectionType)
+{
+    mVertexInput.inputAssembly.bits.isProtectedContext = mShaders.shaders.bits.isProtectedContext =
+        mFragmentOutput.blendMaskAndLogic.bits.isProtectedContext =
+            (newProtectionType == ProtectionType::Protected);
+    transition->set(ANGLE_GET_TRANSITION_BIT(mShaders.shaders.bits));
+}
+
 // AttachmentOpsArray implementation.
 AttachmentOpsArray::AttachmentOpsArray()
 {
