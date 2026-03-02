@@ -5,6 +5,7 @@
 // The IR itself, consisting of a number of enums and structs.
 
 use super::instruction;
+use super::reflection;
 use std::collections::{HashMap, HashSet};
 
 // Strong types for ids that refer to constants, registers, variables, types etc.  They are used to
@@ -253,7 +254,7 @@ impl TypedId {
 pub enum UnaryOpCode {
     // Get the array length of a pointer.  The result is an `int` per GLSL.
     //   %result = ArrayLength %ptr
-    ArrayLength,
+    ArrayLength, // The parameter is a pointer
 
     // Calculate -operand.
     //   %result = Negate %operand
@@ -1583,6 +1584,15 @@ impl Variable {
             is_dead_code_eliminated: false,
         }
     }
+
+    pub fn is_built_in(&self) -> bool {
+        self.built_in.is_some()
+    }
+    pub fn is_interface_variable(&self) -> bool {
+        let is_interface_variable = self.is_built_in() || !self.decorations.decorations.is_empty();
+        debug_assert!(!is_interface_variable || self.scope == VariableScope::Global);
+        is_interface_variable
+    }
 }
 
 #[derive(Copy, Clone, PartialEq)]
@@ -1853,6 +1863,8 @@ pub enum Decoration {
     // Used internally to emulate instanced multiview.
     EmulatedViewIDOut,
     EmulatedViewIDIn,
+    // Used internally to emulate multidraw built-ins.
+    EmulatedMultiDrawBuiltIn,
 }
 
 // A set of decorations that only affect variables.  They are placed in a vector that's expected to
@@ -1983,6 +1995,8 @@ pub struct Field {
     pub type_id: TypeId,
     pub precision: Precision,
     pub decorations: Decorations,
+    // Reflection info.  Tracking is only needed for fields of nameless interface blocks.
+    pub is_static_use: bool,
 }
 
 impl Field {
@@ -1992,7 +2006,7 @@ impl Field {
         precision: Precision,
         decorations: Decorations,
     ) -> Field {
-        Field { name, type_id, precision, decorations }
+        Field { name, type_id, precision, decorations, is_static_use: false }
     }
 }
 
@@ -2303,7 +2317,6 @@ impl AdvancedBlendEquations {
 // closures makes it hard for Rust to verify things, everything in the IR except the function
 // blocks are split into an `IRMeta` struct (allowing both the `.functions` and `.meta` to be
 // borrowed as &mut).
-#[cfg_attr(debug_assertions, derive(Debug))]
 pub struct IRMeta {
     types: Vec<Type>,
     constants: Vec<Constant>,
@@ -2373,6 +2386,8 @@ pub struct IRMeta {
     // set is determined during parse, but zero-initialization needs to be done late in
     // compilation.
     variables_pending_zero_initialization: HashSet<VariableId>,
+    // Shader reflection info
+    reflection_info: reflection::Info,
 }
 
 impl IRMeta {
@@ -2517,6 +2532,7 @@ impl IRMeta {
             per_vertex_in_is_redeclared: false,
             per_vertex_out_is_redeclared: false,
             variables_pending_zero_initialization: HashSet::new(),
+            reflection_info: reflection::Info::new(),
         }
     }
 
@@ -2543,13 +2559,15 @@ impl IRMeta {
     }
     pub fn prune_global_variables<Keep>(&mut self, keep: Keep)
     where
-        Keep: Fn(VariableId) -> bool,
+        Keep: Fn(VariableId, &Variable) -> bool,
     {
-        self.global_variables.retain(|&variable_id| keep(variable_id));
+        self.global_variables
+            .retain(|&variable_id| keep(variable_id, &self.variables[variable_id.id as usize]));
     }
-    // Used by transformations that non-trivially modify the list of global variables.
-    pub fn replace_global_variables(&mut self, replacement: Vec<VariableId>) {
-        self.global_variables = replacement;
+    // Used by transformations that non-trivially modify the list of global variables.  Returns the
+    // old list.
+    pub fn replace_global_variables(&mut self, replacement: Vec<VariableId>) -> Vec<VariableId> {
+        std::mem::replace(&mut self.global_variables, replacement)
     }
 
     pub fn get_main_function_id(&self) -> Option<FunctionId> {
@@ -3266,9 +3284,12 @@ impl IRMeta {
         debug_assert!(type_info.is_pointer());
         type_info.get_element_type_id().unwrap()
     }
+
+    pub fn take_reflection_info(&mut self) -> reflection::Info {
+        std::mem::replace(&mut self.reflection_info, reflection::Info::new())
+    }
 }
 
-#[cfg_attr(debug_assertions, derive(Debug))]
 pub struct IR {
     pub meta: IRMeta,
     // The first block of the function for each function id.  This is the root of the block graph.
@@ -3317,6 +3338,15 @@ impl IR {
         let main_function_id = self.meta.get_main_function_id().unwrap();
         let main_entry = self.function_entries[main_function_id.id as usize].as_mut().unwrap();
         main_entry.append_code(block);
+    }
+
+    pub fn collect_reflection_info(
+        &mut self,
+        options: &reflection::Options,
+        active_interface_variables: &HashSet<VariableId>,
+    ) {
+        self.meta.reflection_info =
+            reflection::collect_info(self, options, active_interface_variables);
     }
 }
 
