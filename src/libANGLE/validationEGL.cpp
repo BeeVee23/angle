@@ -3649,6 +3649,18 @@ bool ValidateMakeCurrent(const ValidationContext *val,
 
     const Surface *drawSurface = GetSurfaceIfValid(display, drawSurfaceID);
     const Surface *readSurface = GetSurfaceIfValid(display, readSurfaceID);
+
+    // If EGL_PROTECTED_CONTENT_EXT attributes of read is EGL_TRUE and
+    // EGL_PROTECTED_CONTENT_EXT attributes of draw is EGL_FALSE, an
+    // EGL_BAD_ACCESS error is generated.
+    if (readSurface != nullptr && readSurface->hasProtectedContent() && drawSurface != nullptr &&
+        !drawSurface->hasProtectedContent())
+    {
+        val->setError(EGL_BAD_ACCESS,
+                      "Protected read surface with unprotected draw surface is illegal.");
+        return false;
+    }
+
     const gl::Context *context = GetContextIfValid(display, contextID);
 
     const gl::Context *previousContext = val->eglThread->getContext();

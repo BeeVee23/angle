@@ -1145,6 +1145,9 @@ class GraphicsPipelineDesc final
         return mShaders.shaders.bits.isProtectedContext;
     }
 
+    void updatePipelineProtected(GraphicsPipelineTransitionBits *transition,
+                                 ProtectionType newProtectionType);
+
   private:
     void updateSubpass(GraphicsPipelineTransitionBits *transition, uint32_t subpass);
 
