@@ -1788,6 +1788,7 @@ bool ValidateBlitFramebufferParameters(const Context *context,
 
         if (readColorBuffer)
         {
+            FramebufferAttachmentObject *readBufferRes = readColorBuffer->getResource();
             const Format &readFormat = readColorBuffer->getFormat();
 
             for (size_t drawbufferIdx = 0;
@@ -1866,6 +1867,18 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
                         return false;
                     }
+
+                    FramebufferAttachmentObject *drawBufferRes = attachment->getResource();
+                    if (readBufferRes && drawBufferRes)
+                    {
+                        if (readBufferRes->hasProtectedContent() &&
+                            !drawBufferRes->hasProtectedContent())
+                        {
+                            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                                   kBlitProtectedReadUnprotectedDraw);
+                            return false;
+                        }
+                    }
                 }
             }
 
@@ -1919,6 +1932,19 @@ bool ValidateBlitFramebufferParameters(const Context *context,
                 {
                     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kBlitSameResource);
                     return false;
+                }
+
+                FramebufferAttachmentObject *readBufferRes = readBuffer->getResource();
+                FramebufferAttachmentObject *drawBufferRes = drawBuffer->getResource();
+                if (readBufferRes && drawBufferRes)
+                {
+                    if (readBufferRes->hasProtectedContent() &&
+                        !drawBufferRes->hasProtectedContent())
+                    {
+                        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION,
+                                               kBlitProtectedReadUnprotectedDraw);
+                        return false;
+                    }
                 }
             }
             // WebGL 2.0 BlitFramebuffer when blitting from a missing attachment
@@ -3877,6 +3903,16 @@ bool ValidateCopyTexImageParametersBase(const Context *context,
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureNotBound);
         return false;
+    }
+
+    FramebufferAttachmentObject *readBufferRes = source->getResource();
+    if (readBufferRes)
+    {
+        if (readBufferRes->hasProtectedContent() && !texture->hasProtectedContent())
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kCopyTexImageProtectedFramebuffer);
+            return false;
+        }
     }
 
     if (texture->getImmutableFormat() && !isSubImage)
@@ -7184,6 +7220,16 @@ bool ValidateReadPixelsBase(const Context *context,
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kMissingReadAttachment);
         return false;
+    }
+
+    FramebufferAttachmentObject *readBufferRes = readBuffer->getResource();
+    if (readBufferRes)
+    {
+        if (readBufferRes->hasProtectedContent())
+        {
+            ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kReadPixelsProtectedFramebuffer);
+            return false;
+        }
     }
 
     GLenum currentFormat = GL_NONE;

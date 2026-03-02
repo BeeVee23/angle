@@ -17,6 +17,7 @@
 #include <iostream>
 #include <thread>
 #include "test_utils/ANGLETest.h"
+#include "test_utils/gl_raii.h"
 #include "util/EGLWindow.h"
 #include "util/OSWindow.h"
 
@@ -334,10 +335,12 @@ class EGLProtectedContentTest : public ANGLETest<>
     }
 
     void pbufferTest(bool isProtectedContext, bool isProtectedSurface);
+    void pbufferTwoSurfacesTest(bool isProtectedContext);
     void windowTest(bool isProtectedContext,
                     bool isProtectedSurface,
                     bool mutableRenderBuffer = false);
-    void textureTest(bool isProtectedContext, bool isProtectedTexture);
+    void windowAndfboTest(bool isProtectedContext, bool isProtectedSurface);
+    void textureTest(bool isProtectedContext, bool isProtectedTexture, bool isProtectedSurface);
     void textureFromImageTest(bool isProtectedContext, bool isProtectedTexture);
     void textureFromPbufferTest(bool isProtectedContext, bool isProtectedTexture);
     void textureFromAndroidNativeBufferTest(bool isProtectedContext, bool isProtectedTexture);
@@ -365,7 +368,7 @@ class EGLProtectedContentTest : public ANGLETest<>
         {
             if (isProtectedSurface)
             {
-                std::cout << "Operator should see color: BLACK" << std::endl;
+                std::cout << "Operator should see color: " << color << std::endl;
             }
             else
             {
@@ -420,6 +423,64 @@ void EGLProtectedContentTest::pbufferTest(bool isProtectedContext, bool isProtec
 TEST_P(EGLProtectedContentTest, UnprotectedContextWithUnprotectedPbufferSurface)
 {
     pbufferTest(false, false);
+}
+
+void EGLProtectedContentTest::pbufferTwoSurfacesTest(bool isProtectedContext)
+{
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_content"));
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_surface"));
+
+    EGLConfig config = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
+    ANGLE_SKIP_TEST_IF(config == EGL_NO_CONFIG_KHR);
+
+    EGLContext context = EGL_NO_CONTEXT;
+    EXPECT_TRUE(createContext(isProtectedContext, config, &context));
+    ASSERT_EGL_SUCCESS() << "eglCreateContext failed.";
+
+    EGLSurface protectedPbufferSurface = EGL_NO_SURFACE;
+    EXPECT_TRUE(createPbufferSurface(true, config, &protectedPbufferSurface));
+    ASSERT_EGL_SUCCESS() << "eglCreatePbufferSurface failed.";
+    EGLSurface unprotectedPbufferSurface = EGL_NO_SURFACE;
+    EXPECT_TRUE(createPbufferSurface(true, config, &unprotectedPbufferSurface));
+    ASSERT_EGL_SUCCESS() << "eglCreatePbufferSurface failed.";
+
+    EXPECT_TRUE(
+        eglMakeCurrent(mDisplay, protectedPbufferSurface, protectedPbufferSurface, context));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent failed.";
+
+    glClearColor(1.0, 0.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glFinish();
+    ASSERT_GL_NO_ERROR() << "glFinish failed";
+
+    EXPECT_TRUE(
+        eglMakeCurrent(mDisplay, unprotectedPbufferSurface, unprotectedPbufferSurface, context));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent failed.";
+
+    glClearColor(0.0, 0.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glFinish();
+    ASSERT_GL_NO_ERROR() << "glFinish failed";
+
+    EXPECT_TRUE(eglMakeCurrent(mDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, context));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent - uncurrent failed.";
+
+    eglDestroySurface(mDisplay, protectedPbufferSurface);
+    protectedPbufferSurface = EGL_NO_SURFACE;
+    eglDestroySurface(mDisplay, unprotectedPbufferSurface);
+    unprotectedPbufferSurface = EGL_NO_SURFACE;
+
+    eglDestroyContext(mDisplay, context);
+    context = EGL_NO_CONTEXT;
+}
+
+// Unprotected context with protected and unprotected PbufferSurface
+TEST_P(EGLProtectedContentTest, UnprotectedContextWithTwoPbufferSurfaces)
+{
+    pbufferTwoSurfacesTest(false);
 }
 
 void EGLProtectedContentTest::windowTest(bool isProtectedContext,
@@ -512,11 +573,93 @@ TEST_P(EGLProtectedContentTest, ProtectedContextWithProtectedMutableRenderBuffer
     windowTest(true, true, true);
 }
 
-void EGLProtectedContentTest::textureTest(bool isProtectedContext, bool isProtectedTexture)
+void EGLProtectedContentTest::windowAndfboTest(bool isProtectedContext, bool isProtectedSurface)
 {
     ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_content"));
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_surface"));
 
-    bool isProtectedSurface = isProtectedTexture;
+    EGLConfig config = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
+    ANGLE_SKIP_TEST_IF(config == EGL_NO_CONFIG_KHR);
+
+    EGLContext context = EGL_NO_CONTEXT;
+    EXPECT_TRUE(createContext(isProtectedContext, config, &context));
+    ASSERT_EGL_SUCCESS() << "eglCreateContext failed.";
+
+    OSWindow *osWindow = OSWindow::New();
+    osWindow->initialize("ProtectedContentTest", kWidth, kHeight);
+    EGLSurface windowSurface          = EGL_NO_SURFACE;
+    EGLBoolean createWinSurfaceResult = createWindowSurface(
+        isProtectedSurface, config, osWindow->getNativeWindow(), &windowSurface);
+    EXPECT_TRUE(createWinSurfaceResult);
+    ASSERT_EGL_SUCCESS() << "eglCreateWindowSurface failed.";
+
+    EXPECT_TRUE(eglMakeCurrent(mDisplay, windowSurface, windowSurface, context));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent failed.";
+
+    // Red to protected Windowsurface
+    glClearColor(1.0, 0.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR() << "glClear failed";
+    eglSwapBuffers(mDisplay, windowSurface);
+    ASSERT_EGL_SUCCESS() << "eglSwapBuffers failed.";
+    checkSwapBuffersResult("RED", isProtectedContext, isProtectedSurface);
+    // Although in protection mode, the context is still unprotected context.
+    EGLint val;
+    EXPECT_TRUE(eglQueryContext(mDisplay, context, EGL_PROTECTED_CONTENT_EXT, &val) != EGL_FALSE);
+    EXPECT_TRUE(val == EGL_FALSE);
+
+    GLuint fbo, unprotectedTexture;
+    glGenFramebuffers(1, &fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    createTexture(false, &unprotectedTexture);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, unprotectedTexture,
+                           0);
+
+    // Green to unprotected fbo attachment
+    glClearColor(0.0, 1.0, 0.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR() << "glClear failed";
+
+    // Blue to protected WindowSurface
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    glClearColor(0.0, 0.0, 1.0, 1.0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    ASSERT_GL_NO_ERROR() << "glClear failed";
+    eglSwapBuffers(mDisplay, windowSurface);
+    ASSERT_EGL_SUCCESS() << "eglSwapBuffers failed.";
+    checkSwapBuffersResult("BLUE", isProtectedContext, isProtectedSurface);
+    EXPECT_TRUE(eglQueryContext(mDisplay, context, EGL_PROTECTED_CONTENT_EXT, &val) != EGL_FALSE);
+    EXPECT_TRUE(val == EGL_FALSE);
+
+    EXPECT_TRUE(eglMakeCurrent(mDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, context));
+    ASSERT_EGL_SUCCESS() << "eglMakeCurrent - uncurrent failed.";
+
+    eglDestroySurface(mDisplay, windowSurface);
+    windowSurface = EGL_NO_SURFACE;
+    osWindow->destroy();
+    OSWindow::Delete(&osWindow);
+
+    eglDestroyContext(mDisplay, context);
+    context = EGL_NO_CONTEXT;
+}
+
+// unprotected context with protected window surface with unprotected fbo attachment
+// The test verifies that in unprotected context, when switching the render target, the protection
+// type is correctly switched.
+// Step 1. Draw to default fbo. Enter protected mode.
+// Step 2. Draw to user fbo and the attachment is unprotected. Switch to unprotected mode.
+// Step 3. Draw to default fbo. Switch to protected mode.
+TEST_P(EGLProtectedContentTest, UnprotectedContextWithprotectedWindowSurface)
+{
+    windowAndfboTest(false, true);
+}
+
+void EGLProtectedContentTest::textureTest(bool isProtectedContext,
+                                          bool isProtectedTexture,
+                                          bool isProtectedSurface)
+{
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_content"));
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
     EXPECT_TRUE(chooseConfig(&config));
@@ -582,13 +725,33 @@ void EGLProtectedContentTest::textureTest(bool isProtectedContext, bool isProtec
 // Unprotected context with unprotected texture
 TEST_P(EGLProtectedContentTest, UnprotectedContextWithUnprotectedTexture)
 {
-    textureTest(false, false);
+    textureTest(false, false, false);
 }
 
 // Protected context with protected texture
 TEST_P(EGLProtectedContentTest, ProtectedContextWithProtectedTexture)
 {
-    textureTest(true, true);
+    textureTest(true, true, true);
+}
+
+// Protected context with unprotected texture and protected surface
+TEST_P(EGLProtectedContentTest, ProtectedContextWithUnprotectedTextureProtectedSurface)
+{
+    textureTest(true, false, true);
+}
+
+// Unprotected context with protected texture and protected surface
+TEST_P(EGLProtectedContentTest, UnprotectedContextWithProtectedTexture)
+{
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_surface"));
+    textureTest(false, true, true);
+}
+
+// Unprotected context with unprotected texture but protected surface
+TEST_P(EGLProtectedContentTest, UnprotectedContextWithUnprotectedTextureProtectedSurface)
+{
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(mDisplay, "EGL_EXT_protected_surface"));
+    textureTest(false, false, true);
 }
 
 void EGLProtectedContentTest::textureFromImageTest(bool isProtectedContext, bool isProtectedTexture)

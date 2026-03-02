@@ -4649,6 +4649,28 @@ void ContextVk::updateMissingAttachments()
     }
 }
 
+void ContextVk::needProtectedSwitch()
+{
+    FramebufferVk *framebufferVk        = vk::GetImpl(mState.getDrawFramebuffer());
+    gl::FramebufferID framebufferHandle = framebufferVk->getState().id();
+
+    if (framebufferHandle.value == 0 && getProtectionType() == vk::ProtectionType::Unprotected)
+    {
+        setProtectionType(vk::ProtectionType::Protected);
+    }
+    else
+    {
+        if (getProtectionType() == vk::ProtectionType::Protected)
+        {
+            // A force finish might be needed so that when switching from protected mode to
+            // unprotected mode, all tasks in protected mode has been done and the protected
+            // data will not be leaked. Vulkan driver does this so ignore this in angle for
+            // now.
+            setProtectionType(vk::ProtectionType::Unprotected);
+        }
+    }
+}
+
 void ContextVk::updateBlendFuncsAndEquations()
 {
     const gl::BlendStateExt &blendStateExt = mState.getBlendStateExt();
@@ -5601,6 +5623,12 @@ angle::Result ContextVk::syncState(const gl::Context *context,
                 }
 
                 onDrawFramebufferRenderPassDescChange(drawFramebufferVk, nullptr);
+                const egl::Surface *drawSurface = context->getCurrentDrawSurface();
+                if (!mState.hasProtectedContent() && drawSurface != nullptr &&
+                    drawSurface->hasProtectedContent())
+                {
+                    needProtectedSwitch();
+                }
 
                 // Update render area in the driver uniforms. Note that these are only used for
                 // surfaces, which always result in DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING being set
@@ -5958,6 +5986,25 @@ angle::Result ContextVk::onMakeCurrent(const gl::Context *context)
         if (getFeatures().supportsTransformFeedbackExtension.enabled)
         {
             mGraphicsDirtyBits.set(DIRTY_BIT_TRANSFORM_FEEDBACK_RESUME);
+        }
+    }
+
+    if (!mState.hasProtectedContent())
+    {
+        if (drawSurface != nullptr && drawSurface->hasProtectedContent())
+        {
+            if (getProtectionType() != vk::ProtectionType::Protected)
+            {
+                setProtectionType(vk::ProtectionType::Protected);
+            }
+        }
+        else
+        {
+            // surfaceless context or makecurrent to unprotected draw surface
+            if (getProtectionType() == vk::ProtectionType::Protected)
+            {
+                setProtectionType(vk::ProtectionType::Unprotected);
+            }
         }
     }
 
