@@ -239,6 +239,7 @@ impl Generator {
             Decoration::RasterOrdered => layout_qualifiers.push("raster_ordered".to_string()),
             Decoration::EmulatedViewIDOut => layout_qualifiers.push("flat out".to_string()),
             Decoration::EmulatedViewIDIn => layout_qualifiers.push("flat in".to_string()),
+            Decoration::EmulatedMultiDrawBuiltIn => (),
         }
     }
 
@@ -306,7 +307,6 @@ impl Generator {
             BuiltIn::SampleMask => "gl_SampleMask",
             BuiltIn::NumSamples => "gl_NumSamples",
             BuiltIn::NumWorkGroups => "gl_NumWorkGroups",
-            BuiltIn::WorkGroupSize => "gl_WorkGroupSize",
             BuiltIn::WorkGroupID => "gl_WorkGroupID",
             BuiltIn::LocalInvocationID => "gl_LocalInvocationID",
             BuiltIn::GlobalInvocationID => "gl_GlobalInvocationID",

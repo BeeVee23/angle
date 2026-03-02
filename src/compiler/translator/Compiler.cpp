@@ -527,13 +527,20 @@ TIntermBlock *TCompiler::compileTreeImpl(angle::Span<const char *const> shaderSt
         ir::IR ir = parseContext.getIR();
 
         // Create an AST out of the IR while the rest of the translator is still AST based.
-        root = ir::GenerateAST(std::move(ir), this, compileOptions).root;
+        ir::Output output = ir::GenerateAST(std::move(ir), this, compileOptions);
+        root              = output.root;
+
+        // TODO: move variables what collectVariables() is collecting.
+        mVariablesCollected = true;
     }
 #endif
     ASSERT(root != nullptr);
     if (compileOptions.skipAllValidationAndTransforms)
     {
-        collectVariables(root);
+        if (!compileOptions.useIR)
+        {
+            collectVariables(root);
+        }
     }
     else
     {
@@ -1090,9 +1097,9 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
         {
             return false;
         }
-    }
 
-    collectVariables(root);
+        collectVariables(root);
+    }
 
     if (compileOptions.useUnusedStandardSharedBlocks)
     {
@@ -1540,6 +1547,8 @@ void TCompiler::setResourceString()
 
 void TCompiler::collectVariables(TIntermBlock *root)
 {
+    // Variable collection is done from the IR already.
+    ASSERT(!mCompileOptions.useIR);
     ASSERT(!mVariablesCollected);
     CollectVariables(root, &mAttributes, &mOutputVariables, &mUniforms, &mInputVaryings,
                      &mOutputVaryings, &mSharedVariables, &mUniformBlocks, &mShaderStorageBlocks,

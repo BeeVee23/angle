@@ -36,16 +36,6 @@ pub fn run(ir: &mut IR) {
         },
     };
 
-    // Don't prune interface variables, as reflection info is not yet gathered.
-    // TODO(http://anglebug.com/349994211): Once reflection info is collected before this step,
-    // removing the following loop would let inactive variables be pruned.
-    for &variable_id in state.ir_meta.all_global_variables() {
-        let variable = state.ir_meta.get_variable(variable_id);
-        if !variable.decorations.decorations.is_empty() || variable.built_in.is_some() {
-            state.referenced.variables[variable_id.id as usize] = true;
-        }
-    }
-
     // Visit all instructions and mark types, constants and variables that are visited.
     traverser::visitor::for_each_function(
         &mut state,

@@ -649,6 +649,8 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
                 recordBuiltInVaryingUsed(symbol->variable(), &mLayerAdded, mInputVaryings);
                 break;
             case EvqShared:
+                // TODO: this looks wrong, write a test.  The shared variables are not built-in, and
+                // there could be more than one, right?
                 if (mShaderType == GL_COMPUTE_SHADER)
                 {
                     recordBuiltInVaryingUsed(symbol->variable(), &mSharedVariableAdded,
@@ -827,6 +829,8 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
 
         if (arraySizes[0] == 0)
         {
+            // TODO: don't these get sized during parse?
+            ASSERT(false);
             // Tessellation Control & Evaluation shader inputs:
             // Declaring an array size is optional. If no size is specified, it will be taken from
             // the implementation-dependent maximum patch size (gl_MaxPatchVertices).
@@ -1190,10 +1194,6 @@ bool CollectVariablesTraverser::visitDeclaration(Visit, TIntermDeclaration *node
             continue;
         }
 
-        // SpirvTransformer::transform uses a map of ShaderVariables, it needs member variables and
-        // (named or unnamed) structure as ShaderVariable. at link between two shaders, validation
-        // between of named and unnamed, needs the same structure, its members, and members order
-        // except instance name.
         if (typedNode.getBasicType() == EbtInterfaceBlock && !IsShaderIoBlock(qualifier) &&
             qualifier != EvqPatchIn && qualifier != EvqPatchOut)
         {
@@ -1203,8 +1203,6 @@ bool CollectVariablesTraverser::visitDeclaration(Visit, TIntermDeclaration *node
             recordInterfaceBlock(isUnnamed ? nullptr : variable.getName().data(), type,
                                  &interfaceBlock);
 
-            // all fields in interface block will be added for updating interface variables because
-            // the temporal structure variable will be ignored.
             switch (qualifier)
             {
                 case EvqUniform:
@@ -1380,6 +1378,17 @@ void CollectVariables(TIntermBlock *root,
                                       symbolTable, shaderType, extensionBehavior, resources,
                                       tessControlShaderOutputVertices, transformFloatUniformToFP16);
     root->traverse(&collect);
+
+    // Attributes are simply vertex shader inputs, and are exclusive with input varyings.
+    ASSERT(shaderType != GL_VERTEX_SHADER || inputVaryings->empty());
+    ASSERT(shaderType == GL_VERTEX_SHADER || attributes->empty());
+
+    // Outputs are simply fragment shader outputs, and are exclusive with output varyings.
+    ASSERT(shaderType != GL_FRAGMENT_SHADER || outputVaryings->empty());
+    ASSERT(shaderType == GL_FRAGMENT_SHADER || outputVariables->empty());
+
+    // Shared variables exist only in compute shaders.
+    ASSERT(shaderType == GL_COMPUTE_SHADER || sharedVariables->empty());
 }
 
 }  // namespace sh

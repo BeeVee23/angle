@@ -211,7 +211,19 @@ mod ffi {
 
     // TODO(http://anglebug.com/349994211): Equivalent to sh::ShaderVariable, to be done after
     // CollectVariables is implemented in the IR.
+    // TODO: ignore hashFunction, it's only used for validating.  Don't actually build a string
+    // here, let C++ do it.  So in term of "names", ShaderVariable and InterfaceBlock should give
+    // back a &'static str plus ffi::ASTSymbolType, just like AST generator uses; if AST gen can
+    // create a variable name with that info, then collector can also reconstruct the reflection
+    // info out of it.
+    // TODO: add the fields of ShaderVariable and InterfaceBlock, instantiate for attributes,
+    // outputs, uniforms, input/output varyings, shared variables + UBOs and SSBOs.
+    // TODO: figure out why extensionBehavior, resources and the other parameters are passed.
+    // TODO: Deal with useUnusedStandardSharedBlocks right away, instead of after the fact.
     struct ShaderVariable {
+        todo: i32,
+    }
+    struct InterfaceBlock {
         todo: i32,
     }
 
@@ -221,6 +233,17 @@ mod ffi {
         ast: *mut TIntermBlock,
         // TODO(http://anglebug.com/349994211): Reflection data collected by the IR (equivalent to
         // what CollectVariables produces).
+        // TODO: move to IRMeta. The transformations may want to tweak them, like we do with AST.
+        // But more importantly, it lets Rust delete storage for them and avoid the
+        // double-copy-of-allocator issue.
+        // TODO: retaining these in IRMeta is fine, because future transformations may need to
+        // touch them (though ideal if that can be avoided, if so, don't store in IRMeta). But
+        // importantly, after generate_ast returns, the IR is drop()ed, so we can't return a "view"
+        // of the vectors in IRMeta anyway.  Try to return a vec in Output as originally planned,
+        // see if the double-allocator issue is hit (might only be an issue in Chromium with
+        // partition alloc?).  If hit, I'd probably have to make an FFI call to
+        // "set_reflection_info()" back to the compiler, before actually returning from
+        // generate_ast().
         variables: Vec<ShaderVariable>,
     }
 

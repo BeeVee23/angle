@@ -5,6 +5,7 @@
 // The IR itself, consisting of a number of enums and structs.
 
 use super::instruction;
+use super::reflection;
 use std::collections::{HashMap, HashSet};
 
 // Strong types for ids that refer to constants, registers, variables, types etc.  They are used to
@@ -122,8 +123,6 @@ pub const TEMP_VARIABLE_PREFIX: &str = "t";
 pub const TEMP_FUNCTION_PREFIX: &str = "f";
 pub const TEMP_STRUCT_PREFIX: &str = "s";
 pub const TEMP_STRUCT_FIELD_PREFIX: &str = "m";
-// Make sure ANGLE symbols start with this to avoid collision with the user symbol prefixes above.
-pub const ANGLE_SYMBOL_PREFIX: &str = "ANGLE";
 
 // An ID that can be referred to by an operand of an instruction.
 #[derive(Copy, Clone, Eq, PartialEq)]
@@ -1546,7 +1545,6 @@ pub enum BuiltIn {
     SampleMask,
     NumSamples,
     NumWorkGroups,
-    WorkGroupSize,
     WorkGroupID,
     LocalInvocationID,
     GlobalInvocationID,
@@ -1727,7 +1725,6 @@ pub enum Decoration {
     // Corresponding to GLSL qualifiers with the same name
     Invariant,
     Precise,
-    Interpolant,
     Smooth,
     Flat,
     NoPerspective,
@@ -1772,12 +1769,16 @@ pub enum Decoration {
     Depth(Depth),
     // Internal format declared on storage images
     ImageInternalFormat(ImageInternalFormat),
+    // Used internally to implement OES_shader_multisample_interpolation for Metal.
+    Interpolant,
     // Used internally to implement ANGLE_pixel_local_storage, indicates a D3D 11.3 Rasterizer
     // Order Views (ROV) and Metal raster_order_groups.
     RasterOrdered,
     // Used internally to emulate instanced multiview.
     EmulatedViewIDOut,
     EmulatedViewIDIn,
+    // Used internally to emulate multidraw built-ins.
+    EmulatedMultiDrawBuiltIn,
 }
 
 // A set of decorations that only affect variables.  They are placed in a vector that's expected to
@@ -1810,6 +1811,38 @@ impl Decorations {
         self.decorations.contains(&query)
     }
 }
+
+// For decorations with data, macros are needed to simplify querying and extracting them. 
+//
+// has_decoration: Similar to Decorations::has, but for enums with data.  For example:
+//
+//     has_decoration!(decoration, Decoration::Location) // returns a bool
+//
+// get_decoration: Get a decoration matching a variant.  For example:
+//
+//     get_decoration!(decoration, Decoration::Location) // returns Some(Location(l)) or None
+//
+// get_decoration_value: Get the value inside a decoration matching a variant.  For example:
+//
+//     get_decoration!(decoration, Decoration::Location) // returns Some(l) or None
+macro_rules! has_decoration {
+    ($decorations:expr, $variant:path) => {
+        $decorations.decorations.iter().any(|decoration| matches!(decoration, $variant(..)))
+    }
+}
+macro_rules! get_decoration {
+    ($decorations:expr, $variant:path) => {
+        $decorations.decorations.iter().find(|decoration| matches!(decoration, $variant(..))).copied()
+    }
+}
+macro_rules! get_decoration_value {
+    ($decorations:expr, $variant:path) => {
+        $decorations.decorations.iter().find_map(|decoration| if let $variant(value) = decoration { Some(*value) } else { None })
+    }
+}
+pub(crate) use has_decoration;
+pub(crate) use get_decoration;
+pub(crate) use get_decoration_value;
 
 #[derive(Eq, PartialEq, Hash, Copy, Clone)]
 #[cfg_attr(debug_assertions, derive(Debug))]
@@ -1870,6 +1903,8 @@ pub struct Field {
     pub type_id: TypeId,
     pub precision: Precision,
     pub decorations: Decorations,
+    // Reflection info.  Tracking is only needed for fields of nameless interface blocks.
+    pub is_static_use: bool,
 }
 
 impl Field {
@@ -1879,7 +1914,7 @@ impl Field {
         precision: Precision,
         decorations: Decorations,
     ) -> Field {
-        Field { name, type_id, precision, decorations }
+        Field { name, type_id, precision, decorations, is_static_use: false }
     }
 }
 
@@ -2190,7 +2225,6 @@ impl AdvancedBlendEquations {
 // closures makes it hard for Rust to verify things, everything in the IR except the function
 // blocks are split into an `IRMeta` struct (allowing both the `.functions` and `.meta` to be
 // borrowed as &mut).
-#[cfg_attr(debug_assertions, derive(Debug))]
 pub struct IRMeta {
     types: Vec<Type>,
     constants: Vec<Constant>,
@@ -2260,6 +2294,8 @@ pub struct IRMeta {
     // set is determined during parse, but zero-initialization needs to be done late in
     // compilation.
     variables_pending_zero_initialization: HashSet<VariableId>,
+    // Shader reflection info
+    reflection_info: reflection::Info,
 }
 
 impl IRMeta {
@@ -2404,6 +2440,7 @@ impl IRMeta {
             per_vertex_in_is_redeclared: false,
             per_vertex_out_is_redeclared: false,
             variables_pending_zero_initialization: HashSet::new(),
+            reflection_info: reflection::Info::new(),
         }
     }
 
@@ -3153,9 +3190,12 @@ impl IRMeta {
         debug_assert!(type_info.is_pointer());
         type_info.get_element_type_id().unwrap()
     }
+
+    pub fn get_reflection_info(&self) -> &reflection::Info {
+        &self.reflection_info
+    }
 }
 
-#[cfg_attr(debug_assertions, derive(Debug))]
 pub struct IR {
     pub meta: IRMeta,
     // The first block of the function for each function id.  This is the root of the block graph.
@@ -3204,6 +3244,10 @@ impl IR {
         let main_function_id = self.meta.get_main_function_id().unwrap();
         let main_entry = self.function_entries[main_function_id.id as usize].as_mut().unwrap();
         main_entry.append_code(block);
+    }
+
+    pub fn collect_reflection_info(&mut self) {
+        self.meta.reflection_info = reflection::collect_info(self);
     }
 }
 
