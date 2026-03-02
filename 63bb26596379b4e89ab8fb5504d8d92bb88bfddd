@@ -70,6 +70,24 @@
       "parentUuid": "8dd9c925_086e1c7a",
       "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aaf24db_71808c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-02T18:51:41Z",
+      "side": 1,
+      "message": "\u003e while I haven\u0027t figured out what makes multiview special,\n\nBecause spec requires it: See https://docs.vulkan.org/spec/latest/chapters/renderpass.html\n```\nWhen multiview is enabled, at the beginning of each subpass all non-render pass state is undefined. In particular, each time vkCmdBeginRenderPass or vkCmdNextSubpass is called the graphics pipeline must be bound, any relevant descriptor sets or vertex/index buffers must be bound, and any relevant dynamic state or push constants must be set before they are used.\n\n```\nThe spec put the complexity of MultiView handling into developer\u0027s hand.\n\n\n\u003e it\u0027s because outside RP commands or earlier RP commands may get flushed and then suddenly the RP is left with the push constants never set, right?\n\nThat is correct.\n\n\n\u003e  The extra cost of the copy and associated tracking might be even more than one extra push constant per render pass.\n\nIt will still saves CPU instruction for sure. This CL cuts the pushConstants call into half for the traces that qualcomm brought up. When we call pushConstants, the pushConstants data have to be copied twice at least: once into ANGL:E\u0027s secondary command buffer, once by driver into GPU internal storage. With this CL, majority time you will only see it copy once (into RenderPassCommandsBufferHelper as the safety backup). And when we call VkCmdPushCOnstants, driver might do more that just data copy, they may have to inspect data and dirty other stuff. Most usage case you will not actually need to send down pushConstants due to ousideRenderpass command buffer submission. And on top of that we could even further reduce the data copied by tracking actual data needed to be copied (not done in this CL, but will follow up later), for example, ACB offsets etc.\n\n\n\u003e Anyway, sorry to keep the CL waiting, but thanks for understanding\n\nNo worry, enjoy your vacation. We can keep it open until you come back.",
+      "parentUuid": "8dd9c925_086e1c7a",
+      "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
