@@ -10,6 +10,11 @@
 use crate::ir::*;
 use crate::*;
 
+pub struct Options {
+    pub remove_inactive_interface_variables: bool,
+    pub retain_inactive_outputs: bool,
+}
+
 #[cfg_attr(debug_assertions, derive(Debug))]
 struct Referenced {
     pub variables: Vec<bool>,
@@ -22,7 +27,7 @@ struct State<'a> {
     referenced: Referenced,
 }
 
-pub fn run(ir: &mut IR) {
+pub fn run(ir: &mut IR, options: &Options) {
     let referenced_variables = vec![false; ir.meta.all_variables().len()];
     let referenced_constants = vec![false; ir.meta.all_constants().len()];
     let referenced_types = vec![false; ir.meta.all_types().len()];
@@ -36,15 +41,8 @@ pub fn run(ir: &mut IR) {
         },
     };
 
-    // Don't prune interface variables, as reflection info is not yet gathered.
-    // TODO(http://anglebug.com/349994211): Once reflection info is collected before this step,
-    // removing the following loop would let inactive variables be pruned.
-    for &variable_id in state.ir_meta.all_global_variables() {
-        let variable = state.ir_meta.get_variable(variable_id);
-        if !variable.decorations.decorations.is_empty() || variable.built_in.is_some() {
-            state.referenced.variables[variable_id.id as usize] = true;
-        }
-    }
+    // Interface variables, even if inactive, sometimes need to be retained.
+    retain_interface_variables(&mut state, options);
 
     // Visit all instructions and mark types, constants and variables that are visited.
     traverser::visitor::for_each_function(
@@ -111,6 +109,27 @@ pub fn run(ir: &mut IR) {
             state.ir_meta.dead_code_eliminate_type(TypeId { id: id as u32 });
         }
     });
+}
+
+fn retain_interface_variables(state: &mut State, options: &Options) {
+    for &variable_id in state.ir_meta.all_global_variables() {
+        let variable = state.ir_meta.get_variable(variable_id);
+
+        // The following are retained:
+        //
+        // * Built-in variables
+        // * Output non-fragment variables
+        // * Output fragment variables, if possible
+        let is_built_in = variable.built_in.is_some();
+        let is_interface_variable = !variable.decorations.decorations.is_empty();
+        let retain = (is_interface_variable && !options.remove_inactive_interface_variables)
+            || is_built_in
+            || (variable.decorations.has(Decoration::Output) && options.retain_inactive_outputs);
+
+        if retain {
+            state.referenced.variables[variable_id.id as usize] = true;
+        }
+    }
 }
 
 fn record_reference(referenced: &mut Referenced, id: TypedId) {
