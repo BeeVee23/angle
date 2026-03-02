@@ -65,6 +65,12 @@ class FlagSamplersWithTexelFetchTraverser : public TIntermTraverser
 
         for (ShaderVariable &uniform : *mUniforms)
         {
+            // TODO: this is not going to work with samplers in structs.  Add a test
+            // TODO: this is wrong for arrays with fixed index, the other members shouldn't be
+            // flagged as such.  The isStaticallyUsed thing could be turned into an array of
+            // _flattened_ indices so it can remain single-dimensional.
+            // TODO: for arrays with dynamic index, the whole array should be considered statically
+            // used
             if (samplerVariable.name() == uniform.name)
             {
                 ASSERT(gl::IsSamplerType(uniform.type));
