@@ -34,6 +34,24 @@
       "parentUuid": "87812f38_5899e300",
       "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd9c925_086e1c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-02T17:33:58Z",
+      "side": 1,
+      "message": "Thanks. I slept over it and while I haven\u0027t figured out what makes multiview special, I think I understand why the RP command buffer has to keep a copy of the driver uniforms... it\u0027s because outside RP commands or earlier RP commands may get flushed and then suddenly the RP is left with the push constants never set, right?\n\nI think it\u0027s best to make sure this actually helps before landing the complication. The extra cost of the copy and associated tracking might be even more than one extra push constant per render pass.\n\nAnyway, sorry to keep the CL waiting, but thanks for understanding",
+      "parentUuid": "21cdd976_f53ec71e",
+      "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
