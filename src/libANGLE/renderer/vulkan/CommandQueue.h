@@ -273,6 +273,10 @@ class CommandsState : angle::NonCopyable
     bool hasWaitSemaphoresPendingSubmission() const { return !mWaitSemaphores.empty(); }
 
     void setPriority(egl::ContextPriority newPriority) { mPriority = newPriority; }
+    void setProtectionType(ProtectionType newProtectionType)
+    {
+        mProtectionType = newProtectionType;
+    }
     egl::ContextPriority getPriority() const { return mPriority; }
     ProtectionType getProtectionType() const { return mProtectionType; }
 
@@ -283,8 +287,8 @@ class CommandsState : angle::NonCopyable
 
     // Command pool mutex lock shared with CommandPoolAccess
     angle::SimpleMutex &mCmdPoolMutex;
-    // This is immutable
-    const vk::ProtectionType mProtectionType;
+
+    vk::ProtectionType mProtectionType;
     egl::ContextPriority mPriority;
 
     std::vector<VkSemaphore> mWaitSemaphores;
