@@ -649,6 +649,8 @@ void CollectVariablesTraverser::visitSymbol(TIntermSymbol *symbol)
                 recordBuiltInVaryingUsed(symbol->variable(), &mLayerAdded, mInputVaryings);
                 break;
             case EvqShared:
+                // TODO: this looks wrong, write a test.  The shared variables are not built-in, and
+                // there could be more than one, right?
                 if (mShaderType == GL_COMPUTE_SHADER)
                 {
                     recordBuiltInVaryingUsed(symbol->variable(), &mSharedVariableAdded,
@@ -833,6 +835,8 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
             if (type.getQualifier() == EvqTessControlIn ||
                 type.getQualifier() == EvqTessEvaluationIn)
             {
+                // TODO: don't these get sized during parse?
+                ASSERT(false);
                 variableOut->arraySizes[0] = mResources.MaxPatchVertices;
             }
 
@@ -841,6 +845,8 @@ void CollectVariablesTraverser::setFieldOrVariableProperties(const TType &type,
             // output patch size declared in the shader.
             if (type.getQualifier() == EvqTessControlOut)
             {
+                // TODO: don't these get sized during parse?
+                ASSERT(false);
                 ASSERT(mTessControlShaderOutputVertices > 0);
                 variableOut->arraySizes[0] = mTessControlShaderOutputVertices;
             }
