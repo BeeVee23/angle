@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87812f38_5899e300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-02T03:54:06Z",
+      "side": 1,
+      "message": "Sorry Charlie, would you mind reordering the changes and leave this for when I come back from vacation for a proper review? I can\u0027t really understand why the CL does things the way it does. It feels like this should have been much simpler. I\u0027m sure you\u0027ve given it enough thought though, so I just want to talk it over to understand it.",
+      "revId": "63bb26596379b4e89ab8fb5504d8d92bb88bfddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
