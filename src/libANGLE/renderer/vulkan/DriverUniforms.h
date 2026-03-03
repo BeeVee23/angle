@@ -109,19 +109,30 @@ class GraphicsDriverUniforms
         mDirtyBits = mAllDirtyBits;
     }
 
-    GraphicsDriverUniforms &operator=(const GraphicsDriverUniforms &other)
+    void snapshotGraphicsDriverUniforms(GraphicsDriverUniforms *src)
     {
-        uint32_t maxDataSize = kPushConstantOffsets[mAllDirtyBits.last() + 1];
-        memcpy(&mUniformData, &other.mUniformData, maxDataSize);
-        mDirtyBits    = other.mDirtyBits;
-        mAllDirtyBits = other.mAllDirtyBits;
-        return *this;
+        // We should never directly update the snapshot copy of driver uniforms
+        ASSERT(mDirtyBitsSinceSnapshot.none());
+        if (src->mDirtyBitsSinceSnapshot.none())
+        {
+            // If nothing have changed since last snapshot
+            return;
+        }
+
+        DirtyBitType firstDirtyBit = src->mDirtyBitsSinceSnapshot.first();
+        DirtyBitType lastDirtyBit  = src->mDirtyBitsSinceSnapshot.last();
+        uint32_t offset            = kPushConstantOffsets[firstDirtyBit];
+        uint32_t dataSize          = kPushConstantOffsets[lastDirtyBit + 1] - offset;
+        memcpy(reinterpret_cast<uint8_t *>(&mUniformData) + offset,
+               reinterpret_cast<uint8_t *>(&src->mUniformData) + offset, dataSize);
+        src->mDirtyBitsSinceSnapshot.reset();
     }
 
     void updateDepthRange(float nearPlane, float farPlane)
     {
         mUniformData.depthRange = {nearPlane, farPlane};
         mDirtyBits.set(DIRTY_BIT_DEPTH_RANGE);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_DEPTH_RANGE);
     }
 
     bool updateRenderArea(int width, int height)
@@ -131,20 +142,22 @@ class GraphicsDriverUniforms
         static_assert(gl::IMPLEMENTATION_MAX_RENDERBUFFER_SIZE <= 0xFFFF,
                       "Not enough bits for render area");
 
-        uint32_t prevRenderArea = mUniformData.renderArea;
         uint16_t renderAreaWidth, renderAreaHeight;
         SetBitField(renderAreaWidth, width);
         SetBitField(renderAreaHeight, height);
-        mUniformData.renderArea = renderAreaHeight << 16 | renderAreaWidth;
+        uint32_t renderArea = renderAreaHeight << 16 | renderAreaWidth;
 
-        if (prevRenderArea == mUniformData.renderArea)
+        // Always copy if this gets called
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_RENDER_AREA);
+
+        if (renderArea != mUniformData.renderArea)
         {
-            // No change.
-            return false;
+            mUniformData.renderArea = renderArea;
+            mDirtyBits.set(DIRTY_BIT_RENDER_AREA);
+            return true;
         }
 
-        mDirtyBits.set(DIRTY_BIT_RENDER_AREA);
-        return true;
+        return false;
     }
 
     bool updateflipXY(SurfaceRotation rotation,
@@ -184,6 +197,7 @@ class GraphicsDriverUniforms
         }
 
         uint32_t flipXY = MakeFlipUniform(flipX, flipY, viewportFlipped);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_FLIP_XY);
         if (flipXY != mUniformData.flipXY)
         {
             mUniformData.flipXY = flipXY;
@@ -197,6 +211,7 @@ class GraphicsDriverUniforms
         SetBitField(mUniformData.misc.numSamples, numSamples);
         SetBitField(mUniformData.misc.layeredFramebuffer, layeredFramebuffer);
 
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
         if (prevUint32Misc != mUniformData.uint32Misc)
         {
             mDirtyBits.set(DIRTY_BIT_MISC);
@@ -213,36 +228,42 @@ class GraphicsDriverUniforms
         UpdateAtomicCounterBufferOffset(renderer, atomicCounterBufferCount, atomicCounterBuffers,
                                         mUniformData.acbBufferOffsets);
         mDirtyBits.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
     }
 
     void updateEmulatedDitherControl(uint32_t emulatedDitherControl)
     {
         mUniformData.dither = emulatedDitherControl;
         mDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
     }
 
     void updateAdvancedBlendEquation(uint32_t advancedBlendEquation)
     {
         SetBitField(mUniformData.misc.advancedBlendEquation, advancedBlendEquation);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
     }
 
     void updateEnabledClipDistances(uint32_t enabledClipDistances)
     {
         SetBitField(mUniformData.misc.clipDistancesEnabledMask, enabledClipDistances);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
     }
 
     void updateTransformDepth(uint32_t transformDepth)
     {
         SetBitField(mUniformData.misc.transformDepth, transformDepth);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
     }
 
     std::array<int32_t, 4> &updateTransformFeedbackData(int32_t xfbVerticesPerInstance)
     {
         mUniformData.xfbVerticesPerInstance = xfbVerticesPerInstance;
         mDirtyBits.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
 
         return mUniformData.xfbBufferOffsets;
     }
@@ -400,6 +421,9 @@ class GraphicsDriverUniforms
     // All possible dirty bits. Note that depends on feature bit, it may not be all bits in the
     // DirtyBits.
     DirtyBits mAllDirtyBits;
+
+    // Tracks data modified since last snapshotGraphicsDriverUniforms call.
+    DirtyBits mDirtyBitsSinceSnapshot;
 };
 
 struct ComputeDriverUniforms
