@@ -1964,7 +1964,7 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
     bool isDefault() const { return mFramebuffer.isDefault(); }
 
     void addCurrentDriverUniforms(const vk::PipelineLayout *pipelineLayout,
-                                  const GraphicsDriverUniforms &graphicsDriverUniforms);
+                                  GraphicsDriverUniforms *srcGraphicsDriverUniforms);
     void dirtyCurrentDriverUniforms();
 
   private:

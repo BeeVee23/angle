@@ -7742,7 +7742,7 @@ angle::Result ContextVk::beginNewRenderPass(
         // if issued pushConstants in outsideRenderPassCommands (which flushes to primary before
         // renderPassCommands), we have to issue this stashed driver uniforms.
         mRenderPassCommands->addCurrentDriverUniforms(mCurrentPipelineLayout,
-                                                      mGraphicsDriverUniforms);
+                                                      &mGraphicsDriverUniforms);
     }
 
     // By default all render pass should allow to be reactivated.

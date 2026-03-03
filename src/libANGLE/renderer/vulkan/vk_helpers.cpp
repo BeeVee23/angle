@@ -2198,12 +2198,12 @@ void RenderPassCommandBufferHelper::updatePerfCountersForDynamicRenderingInstanc
 
 void RenderPassCommandBufferHelper::addCurrentDriverUniforms(
     const vk::PipelineLayout *pipelineLayout,
-    const GraphicsDriverUniforms &graphicsDriverUniforms)
+    GraphicsDriverUniforms *srcGraphicsDriverUniforms)
 {
     mPipelineLayout = pipelineLayout;
     if (pipelineLayout != nullptr)
     {
-        *mGraphicsDriverUniforms = graphicsDriverUniforms;
+        mGraphicsDriverUniforms->snapshotGraphicsDriverUniforms(srcGraphicsDriverUniforms);
         // By default we should not need to call pushConstants
         mGraphicsDriverUniforms->resetDirtyBits();
     }
