@@ -51,6 +51,24 @@
       "parentUuid": "363f547b_5e7e0e74",
       "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce467275_35b303c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-03T21:40:08Z",
+      "side": 1,
+      "message": "\u003e It could also be that xxh3 is faster on x64 but not ARM64?\n\ni sure hope not, given how the readme kept talking about neon based optimizations\n\nanyways, getting data with whitebox perf test now (baseline data shows meaningful numbers unlike the end2end test experiment), will update shortly\n\nPS: i straight up think the issue was that my device\u0027s CPU\u0027s single core clock is much higher than the single core clock speed of my desktop, LOL",
+      "parentUuid": "b9068932_ab6e7b3c",
+      "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
