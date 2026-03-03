@@ -98,6 +98,24 @@
       "parentUuid": "4d62ac0d_ca0f66c9",
       "revId": "a5836abd8cab090476c6a6db214ac6d563cb966a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ed34a6_e79ff436",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-03T21:28:16Z",
+      "side": 1,
+      "message": "\u003e there is no method to append the entire VulkanLayerVector, so we will need a loop to append the element in the local VulkanLayerVector to the enabledLayerNames\n\nthats a bummer\n\n\u003e Can we keep the current implementation, and if other people complain about readability then we can add the local VulkanLayerVector as you suggest?\n\nofcourse, thanks",
+      "parentUuid": "e9dab3a0_05a5f07b",
+      "revId": "a5836abd8cab090476c6a6db214ac6d563cb966a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
