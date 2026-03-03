@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec6bd5a1_ffbcef74",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-03T21:12:58Z",
+      "side": 1,
+      "message": "did a quick glance, not sure that it does handle it?\n\nThere is this however ... but I see its under private namespace.\n```\ninline int8_t ToPackedSnorm8(float f)\n{\n    return static_cast\u003cint8_t\u003e(roundf(clamp(f, -1.0f, 1.0f) * 127.0f));\n}\n```",
+      "parentUuid": "4b41c7ac_636ee4ca",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59ca9fa5_5fb40b7d",
         "filename": "src/libANGLE/cl_types.h",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-03T04:24:38Z",
       "side": 1,
       "message": "Suggest an explicitly sized type for this. How about `uint8_t` instead of `unsigned`? Or `uint32_t` if that\u0027s better somehow?",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9127621_5e061db7",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-03T21:12:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59ca9fa5_5fb40b7d",
       "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2026-03-03T04:24:38Z",
       "side": 1,
       "message": "There is already `floatToNormalized` in `mathutils.h` that does this",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f886a3d9_e4e07d46",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-03T21:12:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be1758ca_39a6730f",
       "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d3988d_eb1f46bc",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-03T21:12:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b3df7c_32704860",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4cfb830_986ba0fd",
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92f6797_ac07106f",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-03T21:12:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cfb830_986ba0fd",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd69742f_801f3423",
@@ -105,6 +201,24 @@
       "writtenOn": "2026-03-03T04:24:38Z",
       "side": 1,
       "message": "```suggestion\n        // TODO: Add support for this format\n```",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c3df3d_585e3920",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-03T21:12:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd69742f_801f3423",
       "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
