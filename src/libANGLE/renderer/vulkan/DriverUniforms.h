@@ -109,19 +109,27 @@ class GraphicsDriverUniforms
         mDirtyBits = mAllDirtyBits;
     }
 
-    GraphicsDriverUniforms &operator=(const GraphicsDriverUniforms &other)
+    void snapshotGraphicsDriverUniforms(GraphicsDriverUniforms *src)
     {
-        uint32_t maxDataSize = kPushConstantOffsets[mAllDirtyBits.last() + 1];
-        memcpy(&mUniformData, &other.mUniformData, maxDataSize);
-        mDirtyBits    = other.mDirtyBits;
-        mAllDirtyBits = other.mAllDirtyBits;
-        return *this;
+        if (mDirtyBitsSinceSnapshot.none())
+        {
+            return;
+        }
+
+        DirtyBitType firstDirtyBit = mDirtyBitsSinceSnapshot.first();
+        DirtyBitType lastDirtyBit  = mDirtyBitsSinceSnapshot.last();
+        uint32_t offset            = kPushConstantOffsets[firstDirtyBit];
+        uint32_t dataSize          = kPushConstantOffsets[lastDirtyBit + 1] - offset;
+        memcpy(reinterpret_cast<uint8_t *>(&mUniformData) + offset,
+               reinterpret_cast<uint8_t *>(&src->mUniformData) + offset, dataSize);
+        src->mDirtyBitsSinceSnapshot.reset();
     }
 
     void updateDepthRange(float nearPlane, float farPlane)
     {
         mUniformData.depthRange = {nearPlane, farPlane};
         mDirtyBits.set(DIRTY_BIT_DEPTH_RANGE);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_DEPTH_RANGE);
     }
 
     bool updateRenderArea(int width, int height)
@@ -144,6 +152,7 @@ class GraphicsDriverUniforms
         }
 
         mDirtyBits.set(DIRTY_BIT_RENDER_AREA);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_RENDER_AREA);
         return true;
     }
 
@@ -188,6 +197,7 @@ class GraphicsDriverUniforms
         {
             mUniformData.flipXY = flipXY;
             mDirtyBits.set(DIRTY_BIT_FLIP_XY);
+            mDirtyBitsSinceSnapshot.set(DIRTY_BIT_FLIP_XY);
             dirty = true;
         }
 
@@ -200,6 +210,7 @@ class GraphicsDriverUniforms
         if (prevUint32Misc != mUniformData.uint32Misc)
         {
             mDirtyBits.set(DIRTY_BIT_MISC);
+            mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
             dirty = true;
         }
 
@@ -213,36 +224,42 @@ class GraphicsDriverUniforms
         UpdateAtomicCounterBufferOffset(renderer, atomicCounterBufferCount, atomicCounterBuffers,
                                         mUniformData.acbBufferOffsets);
         mDirtyBits.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_ATOMIC_COUNTER_BUFFER);
     }
 
     void updateEmulatedDitherControl(uint32_t emulatedDitherControl)
     {
         mUniformData.dither = emulatedDitherControl;
         mDirtyBits.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_EMULATED_DITHER_CONTROL);
     }
 
     void updateAdvancedBlendEquation(uint32_t advancedBlendEquation)
     {
         SetBitField(mUniformData.misc.advancedBlendEquation, advancedBlendEquation);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
     }
 
     void updateEnabledClipDistances(uint32_t enabledClipDistances)
     {
         SetBitField(mUniformData.misc.clipDistancesEnabledMask, enabledClipDistances);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
     }
 
     void updateTransformDepth(uint32_t transformDepth)
     {
         SetBitField(mUniformData.misc.transformDepth, transformDepth);
         mDirtyBits.set(DIRTY_BIT_MISC);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_MISC);
     }
 
     std::array<int32_t, 4> &updateTransformFeedbackData(int32_t xfbVerticesPerInstance)
     {
         mUniformData.xfbVerticesPerInstance = xfbVerticesPerInstance;
         mDirtyBits.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
+        mDirtyBitsSinceSnapshot.set(DIRTY_BIT_EMULATED_TRANSFORM_FEEDBACK);
 
         return mUniformData.xfbBufferOffsets;
     }
@@ -400,6 +417,9 @@ class GraphicsDriverUniforms
     // All possible dirty bits. Note that depends on feature bit, it may not be all bits in the
     // DirtyBits.
     DirtyBits mAllDirtyBits;
+
+    // Tracks data modified since last snapshotGraphicsDriverUniforms call.
+    DirtyBits mDirtyBitsSinceSnapshot;
 };
 
 struct ComputeDriverUniforms
