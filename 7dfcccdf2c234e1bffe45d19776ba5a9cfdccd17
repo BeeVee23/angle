@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b41c7ac_636ee4ca",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-03T04:24:38Z",
+      "side": 1,
+      "message": "`floatToNormalized` from `mathutils.h` should also handle snorm IIUC.",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ca9fa5_5fb40b7d",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-03T04:24:38Z",
+      "side": 1,
+      "message": "Suggest an explicitly sized type for this. How about `uint8_t` instead of `unsigned`? Or `uint32_t` if that\u0027s better somehow?",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1758ca_39a6730f",
+        "filename": "src/libANGLE/cl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-03T04:24:38Z",
+      "side": 1,
+      "message": "There is already `floatToNormalized` in `mathutils.h` that does this",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b3df7c_32704860",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-03T04:24:38Z",
+      "side": 1,
+      "message": "1. Please avoid declaring variables in `if`\n2. `x ? y : false` is the same thing as `x \u0026\u0026 y`.\n\n```suggestion\n        const angle::FormatID id \u003d cl::GetImageAngleFormat(clFmt)\n        if (id !\u003d angle::FormatID::NONE \u0026\u0026 mRenderer-\u003ehasImageFormatFeatureBits(id, requiredFeatures))\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cfb830_986ba0fd",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-03T04:24:38Z",
+      "side": 1,
+      "message": "```suggestion\n    static constexpr cl_image_format kSupportedFormats[] \u003d {\n```",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd69742f_801f3423",
+        "filename": "src/libANGLE/renderer/vulkan/CLContextVk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-03T04:24:38Z",
+      "side": 1,
+      "message": "```suggestion\n        // TODO: Add support for this format\n```",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
