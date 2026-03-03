@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4b8bf8a8_99cdbf01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-03T21:25:51Z",
+      "side": 1,
+      "message": "Thanks! I updated the bug id in the latest patch.",
+      "parentUuid": "2f43cfff_e9bb36e0",
+      "range": {
+        "startLine": 21,
+        "startChar": 18,
+        "endLine": 21,
+        "endChar": 22
+      },
+      "revId": "a5836abd8cab090476c6a6db214ac6d563cb966a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "90d876cb_28966f77",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2026-03-03T18:47:40Z",
       "side": 1,
       "message": "just a thought - would it be a lot cleaner to use a local var and fill that in and in the end we can do -\n```\nVulkanLayerVector validationLayers;\n...\nif (validationLayers.size() \u003d\u003d 0)\n{\n    ...\n    return false;\n}\n\nenabledLayerNames-\u003epush_back(validationLayers);\nreturn true;\n```\nnot sure if `push_back` can take another `VulkanLayerVector` though",
+      "revId": "a5836abd8cab090476c6a6db214ac6d563cb966a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9dab3a0_05a5f07b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-03T21:25:51Z",
+      "side": 1,
+      "message": "Thank you Mohan for the suggestion. I think both ways are fine. If I read the code correctly, creating a local VulkanLayerVector will allocate another `angle::FixedVector` on stack that can hold 20 `const char*`, and there is no method to append the entire VulkanLayerVector, so we will need a loop to append the element in the local VulkanLayerVector to the enabledLayerNames. If the function logic is complex, it is helpful to use a local VulkanLayerVector for readability. However in this case, I think the function logic is not that complex so maybe a local `VulkanLayerVector` is an overkill? Can we keep the current implementation, and if other people complain about readability then we can add the local VulkanLayerVector as you suggest?",
+      "parentUuid": "4d62ac0d_ca0f66c9",
       "revId": "a5836abd8cab090476c6a6db214ac6d563cb966a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
