@@ -87,6 +87,30 @@
       },
       "revId": "3e6282f12182669d000b97769c87ff32b5394598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4531003a_c375c2c6",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-04T21:49:40Z",
+      "side": 1,
+      "message": "At least, the skipTest message here should suggest \"drop --track-gpu-time`.",
+      "parentUuid": "d7d73db4_b5ebeebf",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 20
+      },
+      "revId": "3e6282f12182669d000b97769c87ff32b5394598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
