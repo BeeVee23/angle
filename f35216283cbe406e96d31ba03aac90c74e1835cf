@@ -69,6 +69,41 @@
       "parentUuid": "b9068932_ab6e7b3c",
       "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7a3cdc_d0ff9add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-04T02:11:20Z",
+      "side": 1,
+      "message": "ok, got the data on our latest platform and its a doozie, check out the data\nhere -\u003e https://issues.angleproject.org/issues/488078893#comment8\n\ntl;dr -\nfor key size 4, 8 and 16 -\n```\nbaseline                        - x\nmanual update + using old XXH64 - ~50x improvement\nmanual update + using new XXH3  - ~50x improvement\n```\n\nfor key size \u003e 16 -\n```\nbaseline                        - x\nmanual update + using old XXH64 - ~10% improvement\nmanual update + using new XXH3  - greater than ~100x improvement\n```\n\nthe improvements are exaggerated when using the new xxh3 variant for key sizes \u003e 16 bytes where we get \u003e ~100x improvement",
+      "parentUuid": "ce467275_35b303c5",
+      "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86cd249_314c941f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-04T02:11:20Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f35216283cbe406e96d31ba03aac90c74e1835cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

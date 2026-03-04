@@ -269,6 +269,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "353d4cb8_673c7b8a",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-04T02:11:20Z",
+      "side": 1,
+      "message": "going to resolve this as wont fix for now given new data from ARM posted here -\u003e https://issues.angleproject.org/issues/488078893#comment8",
+      "parentUuid": "c8153b05_387c49c0",
+      "revId": "b7bb7029615546ea0c4094142e2c7b95c27f79ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182e7c51_dc060d79",
