@@ -55,6 +55,7 @@ struct TraceInfo
     bool isBindGeneratesResourcesEnabled;
     bool isWebGLCompatibilityEnabled;
     bool isRobustResourceInitEnabled;
+    bool areExtensionsEnabled;
     bool isCL;
     std::vector<std::string> traceFiles;
     int windowSurfaceContextId;
