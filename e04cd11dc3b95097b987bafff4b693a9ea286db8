@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d218d747_232698ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e967f994_9758a47f",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a684a0f_56981a41",
@@ -31,6 +49,42 @@
       "writtenOn": "2026-03-04T03:16:11Z",
       "side": 1,
       "message": "This should also dirty the graphics pipeline. It probably works now because changing the protection mode is paired with changing the render pass, but better be explicit.",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c1bca0_a8c01223",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a684a0f_56981a41",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9755d8e8_8428d746",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a684a0f_56981a41",
       "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +106,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e973301f_d74b9e31",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71fb94df_72368162",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a323706_66cb4d40",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71fb94df_72368162",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1656ec0a_0a0d350c",
@@ -69,6 +159,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7397c5a7_0cd14e51",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1656ec0a_0a0d350c",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ac55b6_ec0467c9",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1656ec0a_0a0d350c",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d3f109_d317fb37",
@@ -82,6 +208,42 @@
       "writtenOn": "2026-03-04T03:16:11Z",
       "side": 1,
       "message": "Please bind `fbo` and verify it\u0027s great",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92b5267_ade88a0f",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d3f109_d317fb37",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7e63c1_6627b1ca",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 3616483
+      },
+      "writtenOn": "2026-03-04T11:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d3f109_d317fb37",
       "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
