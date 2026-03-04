@@ -16,6 +16,24 @@
       "message": "Why is this section being removed?",
       "revId": "c880f15d1668303be17183fd24d87d82f18ca9f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c1f130_b6c0cb19",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-04T19:34:06Z",
+      "side": 0,
+      "message": "Because all `*RobustANGLE` commands, including PLS, are consistently and completely defined in the robust client memory extension. Having them in one place simplifies maintenance and aligns extension docs with XML and C headers.",
+      "parentUuid": "dac3b25e_8d2a06ca",
+      "revId": "c880f15d1668303be17183fd24d87d82f18ca9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
