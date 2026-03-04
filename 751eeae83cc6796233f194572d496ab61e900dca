@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4400f9f_09ea7934",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:54:31Z",
+      "side": 1,
+      "message": "FYI, a pattern like this would avoid doing an index look up inside the loop (which is particularly (tiny bit) expensive on Rust with bounds check). Same pattern can be used with function entry points, and then `DeclaredVarTracker::new()` wouldn\u0027t have to create the two empty sets.\n\n```suggestion\n        let mut global_vars \u003d HashSet::new();\n        for global_var in ir_meta_global_vars {\n            global_vars.insert(global_var.id);\n        }\n        self.declared_vars_in_current_scope.push(global_vars);\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "751eeae83cc6796233f194572d496ab61e900dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
