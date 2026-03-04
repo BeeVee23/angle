@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac3b25e_8d2a06ca",
+        "filename": "extensions/ANGLE_shader_pixel_local_storage.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-04T18:59:34Z",
+      "side": 0,
+      "message": "Why is this section being removed?",
+      "revId": "c880f15d1668303be17183fd24d87d82f18ca9f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
