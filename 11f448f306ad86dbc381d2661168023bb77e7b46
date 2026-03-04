@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4fc781_7d9c5567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-04T03:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f79deee1_d33dfb32",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "11f448f306ad86dbc381d2661168023bb77e7b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a0e0dd1_f6deac56",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-03-04T01:48:56Z",
       "side": 1,
       "message": "I feel the code is easier to read if we check `mIsTimestampQueryAvailable` in it\u0027s own if statement, instead of in an else branch of a complicated if condition:\n\n```\nif (mTestParams.trackGpuTime)\n{\n   mIsTimestampQueryAvailable \u003d EnsureGLExtensionEnabled(\"GL_EXT_disjoint_timer_query\");\n\n   if (!mIsTimestampQueryAvailable) {\n     skipTest(\n                \"Tracking GPU time is not supported due to the absence of \"\n                \"GL_EXT_disjoint_timer_query.\");\n   }\n   \n   if (IsAndroid() \u0026\u0026 mIsTimestampQueryAvailable \u0026\u0026\n            mTestParams.driver \u003d\u003d GLESDriverType::SystemEGL)\n   {\n            // It was observed that on Native GLES drivers (both Adreno and Mali) the query was\n            // inserted before previous draw commands if there is no flush right before the\n            // glQueryCounterEXT() call. Adreno is known to respect glFlush() call, while Mali\n            // ignores it and requires a glFenceSync() hack.\n            mEndQueryFlushPolicy \u003d (mTestParams.majorVersion \u003e\u003d 3 \u0026\u0026 !IsAdreno())\n                                       ? EndQueryFlushPolicy::FenceSync\n                                       : EndQueryFlushPolicy::Flush;\n   }\n}\n```",
+      "revId": "11f448f306ad86dbc381d2661168023bb77e7b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c1e9a9_feece0f0",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-04T03:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0e0dd1_f6deac56",
       "revId": "11f448f306ad86dbc381d2661168023bb77e7b46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
