@@ -46,6 +46,30 @@
       },
       "revId": "f044eeadbfe6474cec9ff553c77de348e052b1d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb16b80_0002db84",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-04T01:15:30Z",
+      "side": 1,
+      "message": "Updated the CL per our offline discussions. The ANGLE should not report GL_EXT_disjoint_timer_query is available for GL context version less than 2.0.",
+      "parentUuid": "12ddfc3f_17d0b29e",
+      "range": {
+        "startLine": 972,
+        "startChar": 20,
+        "endLine": 972,
+        "endChar": 46
+      },
+      "revId": "f044eeadbfe6474cec9ff553c77de348e052b1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
