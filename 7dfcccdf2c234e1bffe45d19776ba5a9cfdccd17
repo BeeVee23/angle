@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22252293_19635314",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:46:32Z",
+      "side": 1,
+      "message": "The impl of `floatToNormalized` has `std::is_unsigned\u003cT\u003e`, and we have tests for it too, like see `FloatToNormalizedSnorm8` in `mathutil_unittest.cpp`\n\nProbably [the author of `ToPackedSnorm8`](https://chromium-review.git.corp.google.com/c/angle/angle/+/434170) didn\u0027t realize `floatToNormalized` exists",
+      "parentUuid": "ec6bd5a1_ffbcef74",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59ca9fa5_5fb40b7d",
         "filename": "src/libANGLE/cl_types.h",
         "patchSetId": 1
