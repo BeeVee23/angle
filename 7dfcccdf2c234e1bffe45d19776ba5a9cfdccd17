@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7e96fba_44c02760",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-04T17:38:47Z",
+      "side": 1,
+      "message": "Ah I see, thanks for the rundown. Updated.",
+      "parentUuid": "22252293_19635314",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59ca9fa5_5fb40b7d",
         "filename": "src/libANGLE/cl_types.h",
         "patchSetId": 1
