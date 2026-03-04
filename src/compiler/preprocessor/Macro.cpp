@@ -34,10 +34,24 @@ void PredefineMacro(MacroSet *macroSet, const char *name, int value)
     std::shared_ptr<Macro> macro = std::make_shared<Macro>();
     macro->predefined            = true;
     macro->type                  = Macro::kTypeObj;
-    macro->name                  = name;
     macro->replacements.push_back(token);
 
-    (*macroSet)[name] = macro;
+    // First try to find the macro and update it in-place.
+    auto it = macroSet->find(name);
+    if (it != macroSet->end())
+    {
+        // To avoid creating a temporary string for the macro name, use the string that's already
+        // in the map as the key.
+        macro->name = it->first;
+        it->second  = macro;
+    }
+    else
+    {
+        // The macro was not found, so a new string for the name must be created.
+        std::string nameStr(name);
+        macro->name       = nameStr;
+        (*macroSet)[nameStr] = macro;
+    }
 }
 
 }  // namespace pp
