@@ -39,6 +39,30 @@
       },
       "revId": "3e6282f12182669d000b97769c87ff32b5394598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216c86c6_00703be2",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-04T21:14:07Z",
+      "side": 1,
+      "message": "We discussed it.  I think we decided it was a clearer signal to drop the `--track-gpu-time` from your flags if the test is skipped.  Reporting zero would be better if you are doing a run with everything turned on.  We were in the mindset of multi-pass testing, each run focused on a metric.",
+      "parentUuid": "4645c5b7_ac2cd986",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 20
+      },
+      "revId": "3e6282f12182669d000b97769c87ff32b5394598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
