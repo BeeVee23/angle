@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0b6df8_209fa8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-04T17:54:40Z",
+      "side": 1,
+      "message": "Of course not! I appreciate you providing inputs to improve the change :)",
+      "parentUuid": "72fd005b_a8a71312",
+      "revId": "8f734bb3d026ffecf590ba1a81204a280d5eb71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2c43e6_645cdbd1",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33df5e3a_aa701f99",
+        "filename": "doc/DebuggingTips.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-04T17:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2c43e6_645cdbd1",
+      "revId": "8f734bb3d026ffecf590ba1a81204a280d5eb71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1edaf450_b3f67146",
@@ -65,6 +101,30 @@
       "writtenOn": "2026-03-04T03:50:10Z",
       "side": 1,
       "message": "More conveniently copy-pastable:\n\n```suggestion\nadb shell settings put global enable_gpu_debug_layers 1\nadb shell settings put global gpu_debug_app com.example.app\nadb shell settings put global gpu_debug_layers VK_LAYER_LUNARG_api_dump\nadb shell settings put global gpu_debug_layer_app org.chromium.angle\n```",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 68
+      },
+      "revId": "8f734bb3d026ffecf590ba1a81204a280d5eb71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3765c41_1b8cb962",
+        "filename": "doc/DebuggingTips.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-04T17:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1edaf450_b3f67146",
       "range": {
         "startLine": 191,
         "startChar": 0,
