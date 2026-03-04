@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fd005b_a8a71312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:50:10Z",
+      "side": 1,
+      "message": "Drive by nits, I hope you don\u0027t mind",
+      "revId": "8f734bb3d026ffecf590ba1a81204a280d5eb71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2c43e6_645cdbd1",
+        "filename": "doc/DebuggingTips.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:50:10Z",
+      "side": 1,
+      "message": "```suggestion\n2. If we are [sideloading ANGLE debuggable apk](DevSetupAndroid.md#selecting-angle-as-the-opengl-es-driver) for another app, for example, `com.example.app`, the app `com.example.app` itself does not contain `libVkLayer_lunarg_api_dump.so` inside its\u0027 `lib/` directory, then we need to run the following commands to tell Android platform to find `libVkLayer_lunarg_api_dump.so` in the ANGLE debuggable apk `org.chromium.angle`:\n```",
+      "revId": "8f734bb3d026ffecf590ba1a81204a280d5eb71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edaf450_b3f67146",
+        "filename": "doc/DebuggingTips.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:50:10Z",
+      "side": 1,
+      "message": "More conveniently copy-pastable:\n\n```suggestion\nadb shell settings put global enable_gpu_debug_layers 1\nadb shell settings put global gpu_debug_app com.example.app\nadb shell settings put global gpu_debug_layers VK_LAYER_LUNARG_api_dump\nadb shell settings put global gpu_debug_layer_app org.chromium.angle\n```",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 68
+      },
+      "revId": "8f734bb3d026ffecf590ba1a81204a280d5eb71d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
