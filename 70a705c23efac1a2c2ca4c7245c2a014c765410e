@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318c0ead_7a892bfe",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-04T17:56:22Z",
+      "side": 1,
+      "message": "What if there are already some commands already recorded in the current primary command buffer that meant for other protection type? You will need at least issue a glFlush equivalent here (or ContextVk.cpp line 5630).",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 5
+      },
+      "revId": "70a705c23efac1a2c2ca4c7245c2a014c765410e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db32cca_9fa2c6d5",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-04T17:56:22Z",
+      "side": 1,
+      "message": "is the check necessary or could be ASSERT?",
+      "range": {
+        "startLine": 1872,
+        "startChar": 0,
+        "endLine": 1872,
+        "endChar": 55
+      },
+      "revId": "70a705c23efac1a2c2ca4c7245c2a014c765410e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
