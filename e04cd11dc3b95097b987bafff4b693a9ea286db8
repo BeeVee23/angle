@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e967f994_9758a47f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:16:11Z",
+      "side": 1,
+      "message": "I added some test suggestions. I suspect the implementation might need to get more complicated when protected draws and unprotected other commands get mixed.\n\nAnother test that would be interesting is issuing a draw to the protected surface, then a call to glCopyTexImage2D to copy it into an unprotected texture. I suspect this should fail validation though. Same with glBlitFramebuffer with the protected surface as source. And what happens if protected surface is the destination of glBlitFramebuffer?",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a684a0f_56981a41",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:16:11Z",
+      "side": 1,
+      "message": "This should also dirty the graphics pipeline. It probably works now because changing the protection mode is paired with changing the render pass, but better be explicit.",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fb94df_72368162",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:16:11Z",
+      "side": 1,
+      "message": "Clear is very specially handled by the Vulkan backend. Could you please add a variant of these tests that issues a draw call instead? I\u0027d like to make sure we cover the case where there\u0027s an open render pass that\u0027s unprotected, and then we switch to a protected surface.\n\nPlease also add a variant where there\u0027s non-render-pass command recorded before drawing to protected surface, like a dispatch call that will definitely need a command buffer.",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1656ec0a_0a0d350c",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:16:11Z",
+      "side": 1,
+      "message": "For completeness, please add opposite tests to the above variants too; where a draw is issued to the protected surface, then switch to unprotected fbo and draw. In another variant, issue a dispatch call after the protected draw. They are both important; the first exercises switching to an unprotected render pass, the second makes sure reordering of commands (dispatch is moved before render pass) works too.",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d3f109_d317fb37",
+        "filename": "src/tests/egl_tests/EGLProtectedContentTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-04T03:16:11Z",
+      "side": 1,
+      "message": "Please bind `fbo` and verify it\u0027s great",
+      "revId": "e04cd11dc3b95097b987bafff4b693a9ea286db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
