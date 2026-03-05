@@ -34,6 +34,24 @@
       "parentUuid": "5809fd3d_375e1355",
       "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f9e276_60cdb36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-03-05T18:37:08Z",
+      "side": 1,
+      "message": "Here are the details of the size diff:\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket/8688230544966980417/+/u/Write_size_results/compile_size_deltas.txt",
+      "parentUuid": "47693f76_6fcf7dee",
+      "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
