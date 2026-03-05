@@ -70,6 +70,24 @@
       "parentUuid": "91f9e276_60cdb36f",
       "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacfce73_e0b56793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-05T20:50:37Z",
+      "side": 1,
+      "message": "\u003e re-organize ANGLE include files, so that xxhash is included only where it\u0027s used\n\nwill do, thanks",
+      "parentUuid": "45a9ff3e_573ddf98",
+      "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
