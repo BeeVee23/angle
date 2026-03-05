@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5809fd3d_375e1355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-03-05T18:08:35Z",
+      "side": 1,
+      "message": "PS.\nEven if the size increase can be justified, I still needed to revert this, because it was preventing me from landing this revert https://chromium-review.googlesource.com/c/angle/angle/+/7638372.\nE.g.\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/712/overview",
+      "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
