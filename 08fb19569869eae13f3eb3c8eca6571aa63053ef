@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fe0404_c14789c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-05T20:18:11Z",
+      "side": 1,
+      "message": "@cclao@google.com, fyi - we ran into such a requirement a while back as well and we added 2 end2end tests that do precisely this -\n1. `EGLPrintFeaturesVulkanExtensionsInfoTest.LogEnabledFeatures` - logs all enabled features\n2. `EGLPrintFeaturesVulkanExtensionsInfoTest.LogEnabledVulkanExtensions` - logs all enabled vulkan extensions",
+      "revId": "08fb19569869eae13f3eb3c8eca6571aa63053ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
