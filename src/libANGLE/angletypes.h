@@ -995,6 +995,8 @@ constexpr ComponentType GLenumToComponentType(GLenum componentType)
     switch (componentType)
     {
         case GL_FLOAT:
+        case GL_UNSIGNED_NORMALIZED:
+        case GL_SIGNED_NORMALIZED:
             return ComponentType::Float;
         case GL_INT:
             return ComponentType::Int;

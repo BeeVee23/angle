@@ -3710,6 +3710,12 @@ TEST_P(PixelLocalStorageTest, ClearWithActivePLS)
         }
         glDrawBuffers(2, drawBuffers);
 
+        if (drawBuffers[0] == GL_NONE && numColorAttachments >= 1)
+        {
+            // PLS doesn't allow a colorAttachment0 with a disabled draw buffer.
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, 0, 0);
+        }
+
         glFramebufferPixelLocalClearValuefvANGLE(0, ClearF(0, 0, 1, 1));
         glFramebufferPixelLocalClearValuefvANGLE(1, ClearF(0, 1, 1, 1));
         glBeginPixelLocalStorageANGLE(
@@ -3730,6 +3736,14 @@ TEST_P(PixelLocalStorageTest, ClearWithActivePLS)
 
         glEndPixelLocalStorageANGLE(
             NUM_PLANES, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE}));
+
+        if (numColorAttachments >= 1)
+        {
+            // Restore colorAttachment0 since PLS doesn't allow a colorAttachment0 with a disabled
+            // draw buffer.
+            glFramebufferTexture2D(GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                                   colorAttachment0, 0);
+        }
 
         // Make sure glClear worked on the enabled color attachments, and did not clear the disabled
         // ones.
@@ -3824,25 +3838,19 @@ TEST_P(PixelLocalStorageTest, ColorAttachment0Workaround)
     glFramebufferTexturePixelLocalStorageANGLE(0, pls, 0, 0, GL_NONE);
     glFramebufferPixelLocalClearValuefvANGLE(0, ClearF(1, 0, 0, 1));
 
-    GLTexture attachment0;
-    glBindTexture(GL_TEXTURE_2D_ARRAY, attachment0);
-    glTexStorage3D(GL_TEXTURE_2D_ARRAY, 2, GL_RGBA8, W * 2, H * 2, 3);
-
     // Use PLS with:
-    //   1) GL_COLOR_ATTACHMENT0 attached.
-    //   2) drawbuffer 0 disabled.
-    glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, attachment0, 1, 2);
-    glDrawBuffers(1, GLenumArray({GL_NONE}));
+    //   1) GL_COLOR_ATTACHMENT0 not attached.
+    //   2) drawbuffer 0 enabled.
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, 0, 0);
+    glDrawBuffers(1, GLenumArray({GL_COLOR_ATTACHMENT0}));
     glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
     mProgram.drawBoxes({{{FULLSCREEN}}});
     glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
     EXPECT_GL_NO_ERROR();
 
-    // Ensure our workaround didn't change the COLOR_ATTACHMENT0 binding.
-    EXPECT_FRAMEBUFFER_ATTACHMENT_TYPE(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE);
-    EXPECT_FRAMEBUFFER_ATTACHMENT_NAME(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, attachment0);
-    EXPECT_FRAMEBUFFER_ATTACHMENT_LEVEL(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 1);
-    EXPECT_FRAMEBUFFER_ATTACHMENT_LAYER(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 2);
+    // Ensure our workaround didn't change the COLOR_ATTACHMENT0 binding or draw buffer.
+    EXPECT_FRAMEBUFFER_ATTACHMENT_TYPE(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_NONE);
+    EXPECT_GL_INTEGER(GL_DRAW_BUFFER0, GL_COLOR_ATTACHMENT0);
     EXPECT_GL_NO_ERROR();
 
     attachTexture2DToScratchFBO(pls);
@@ -6533,6 +6541,132 @@ TEST_P(PixelLocalStorageValidationTest, BeginPixelLocalStorageANGLE_pls_collisio
     glBeginPixelLocalStorageANGLE(2, GLenumArray({GL_LOAD_OP_ZERO_ANGLE, GL_LOAD_OP_ZERO_ANGLE}));
     EXPECT_GL_NO_ERROR();
     glEndPixelLocalStorageANGLE(2, GLenumArray({GL_STORE_OP_STORE_ANGLE, GL_STORE_OP_STORE_ANGLE}));
+    ASSERT_GL_NO_ERROR();
+}
+
+// Check that glBeginPixelLocalStorageANGLE validates the Mac/AMD workaround as specified:
+//
+// INVALID_OPERATION is generated if color attachment zero is present, but draw buffer zero is
+// disabled.
+TEST_P(PixelLocalStorageValidationTest, BeginPixelLocalStorageANGLE_color_attachment_0_workaround)
+{
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    PLSTestTexture pls(GL_RGBA8);
+    glFramebufferTexturePixelLocalStorageANGLE(0, pls, 0, 0, GL_NONE);
+    glFramebufferPixelLocalClearValuefvANGLE(0, ClearF(1, 0, 0, 1));
+
+    GLTexture attachment0;
+    glBindTexture(GL_TEXTURE_2D_ARRAY, attachment0);
+    glTexStorage3D(GL_TEXTURE_2D_ARRAY, 2, GL_RGBA8, W * 2, H * 2, 3);
+
+    // Use PLS with:
+    //   1) GL_COLOR_ATTACHMENT0 attached.
+    //   2) drawbuffer 0 disabled.
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTextureLayer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, attachment0, 1, 2);
+    glDrawBuffers(1, GLenumArray({GL_NONE}));
+    glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
+    EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+    EXPECT_GL_SINGLE_ERROR_MSG(
+        "Color attachment zero is present, but draw buffer zero is disabled.");
+
+    // Ensure PLS didn't change the COLOR_ATTACHMENT0 binding.
+    EXPECT_FRAMEBUFFER_ATTACHMENT_TYPE(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE);
+    EXPECT_FRAMEBUFFER_ATTACHMENT_NAME(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, attachment0);
+    EXPECT_FRAMEBUFFER_ATTACHMENT_LEVEL(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 1);
+    EXPECT_FRAMEBUFFER_ATTACHMENT_LAYER(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 2);
+
+    // INVALID_OPERATION is generated if a draw is issued with a fragment shader that declares index
+    // zero output, but color attachment zero is not present or has an incompatible numeric type.
+    PLSProgram programImplicitLocation0;
+    programImplicitLocation0.compile(R"(
+        layout(binding=0, rgba8) uniform lowp pixelLocalANGLE tex;
+        out lowp vec4 out0;
+        void main() { out0 = vec4(0); })");
+
+    PLSProgram programExplicitLocation0;
+    programExplicitLocation0.compile(R"(
+        layout(binding=0, rgba8) uniform lowp pixelLocalANGLE tex;
+        layout(location=0) out lowp vec4 out0;
+        void main() { out0 = vec4(0); })");
+
+    PLSProgram programMultipleOutputs;
+    programMultipleOutputs.compile(R"(
+        layout(binding=0, rgba8) uniform lowp pixelLocalANGLE tex;
+        layout(location=1) out lowp vec4 out1;
+        layout(location=0) out lowp vec4 out0;
+        void main()
+        {
+            out0 = vec4(0);
+            out1 = vec4(1);
+        })");
+
+    PLSProgram programNoLocation0;
+    programNoLocation0.compile(R"(
+        layout(binding=0, rgba8) uniform lowp pixelLocalANGLE tex;
+        layout(location=1) out lowp vec4 out1;
+        void main() { out1 = vec4(1); })");
+
+    PLSTestTexture texIncompatible(GL_RGBA8UI);
+    for (bool hasAttachment0 : {false, true})
+    {
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
+                               hasAttachment0 ? texIncompatible.id() : 0, 0);
+        glDrawBuffers(hasAttachment0 ? 1 : 0, GLenumArray({GL_COLOR_ATTACHMENT0}));
+
+        {
+            programImplicitLocation0.bind();
+            glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+            programImplicitLocation0.drawBoxes({{{FULLSCREEN}}});
+            EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+            EXPECT_GL_SINGLE_ERROR_MSG(
+                "Fragment shader declares index zero output, but color attachment zero is not "
+                "present or of incompatible numeric type.");
+            glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+        }
+
+        {
+            programExplicitLocation0.bind();
+            glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+            programExplicitLocation0.drawBoxes({{{FULLSCREEN}}});
+            EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+            EXPECT_GL_SINGLE_ERROR_MSG(
+                "Fragment shader declares index zero output, but color attachment zero is not "
+                "present or of incompatible numeric type.");
+            glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+        }
+
+        {
+            programMultipleOutputs.bind();
+            glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+            programMultipleOutputs.drawBoxes({{{FULLSCREEN}}});
+            EXPECT_GL_SINGLE_ERROR(GL_INVALID_OPERATION);
+            EXPECT_GL_SINGLE_ERROR_MSG(
+                "Fragment shader declares index zero output, but color attachment zero is not "
+                "present or of incompatible numeric type.");
+            glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+        }
+
+        {
+            programNoLocation0.bind();
+            glBeginPixelLocalStorageANGLE(1, GLenumArray({GL_LOAD_OP_CLEAR_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+            programNoLocation0.drawBoxes({{{FULLSCREEN}}});
+            // Location 1 doesn't care if the color attachment is disabled.
+            EXPECT_GL_NO_ERROR();
+            glEndPixelLocalStorageANGLE(1, GLenumArray({GL_STORE_OP_STORE_ANGLE}));
+            EXPECT_GL_NO_ERROR();
+        }
+    }
+
     ASSERT_GL_NO_ERROR();
 }
 
