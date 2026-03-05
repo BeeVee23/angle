@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46667768_aa3775fd",
+        "filename": "src/libANGLE/CLImage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-05T03:08:13Z",
+      "side": 1,
+      "message": "👍 (resolving)",
+      "parentUuid": "e7e96fba_44c02760",
+      "revId": "7dfcccdf2c234e1bffe45d19776ba5a9cfdccd17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59ca9fa5_5fb40b7d",
