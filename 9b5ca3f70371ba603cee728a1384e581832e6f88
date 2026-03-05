@@ -16,6 +16,24 @@
       "message": "PS.\nEven if the size increase can be justified, I still needed to revert this, because it was preventing me from landing this revert https://chromium-review.googlesource.com/c/angle/angle/+/7638372.\nE.g.\nhttps://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/712/overview",
       "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47693f76_6fcf7dee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-05T18:32:49Z",
+      "side": 1,
+      "message": "\u003e Even if the size increase can be justified\n\ni dont know if there is a difference in build toolchain but i confirmed on a local and stand alone angle build that the lib size increases by about 2k, i have no idea where this ~800MB number is coming from\n\n\u003e because it was preventing me from landing this revert https://chromium-review.googlesource.com/c/angle/angle/+/7638372\n\nthere is no angle bot that runs that libfuzzer test so i guess it wasn\u0027t caught locally but it would have been resolved with this change i uploaded recently -\u003e https://chromium-review.googlesource.com/c/angle/angle/+/7639249/1/src/common/third_party/xxhash/xxhash_fuzzer.cpp\n\nanyways, will re-land this once the reverts are merged",
+      "parentUuid": "5809fd3d_375e1355",
+      "revId": "9b5ca3f70371ba603cee728a1384e581832e6f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
