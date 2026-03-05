@@ -105,10 +105,7 @@ libangle_common_cl_sources = [
   "src/libANGLE/CLBitField.h",
 ]
 
-xxhash_sources = [
-  "src/common/third_party/xxhash/xxhash.c",
-  "src/common/third_party/xxhash/xxhash.h",
-]
+xxhash_sources = [ "src/common/third_party/xxhash/xxhash.h" ]
 
 if (is_android && angle_enable_unwind_backtrace_support) {
   libangle_common_sources += [ "src/common/backtrace_utils_android.cpp" ]
