@@ -39,6 +39,30 @@
       },
       "revId": "ce4c1611334f7adbc216934a36a8c1914adcc56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56379933_77e3e180",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-05T11:58:20Z",
+      "side": 1,
+      "message": "The combined swizzle parameter name only exists on desktop GL (with either 3.3+ or `GL_EXT_texture_swizzle`). It\u0027s a good catch that this function used it without asserting context support.\n\nI think, let\u0027s leave this with four separate calls for now just to make it simpler. Please add a comment above them like:\n\u003e Using per-channel swizzles because this workaround may be used with OpenGL ES backend.",
+      "parentUuid": "dd347b23_c5f13945",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 404,
+        "endChar": 93
+      },
+      "revId": "ce4c1611334f7adbc216934a36a8c1914adcc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

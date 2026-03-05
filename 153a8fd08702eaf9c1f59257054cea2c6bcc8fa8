@@ -16,6 +16,46 @@
       "message": "Updated the CL. Thank you very much!",
       "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c9393e_5e52cb21",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-05T11:58:20Z",
+      "side": 1,
+      "message": "Is there any chance that `forceLumaWorkaroundForSameTextureCopyTexImage2D` is enabled on an OpenGL ES 2.0 driver?\n\nIf the highlighted condition is always true, it should be an assertion inside the block below.",
+      "range": {
+        "startLine": 806,
+        "startChar": 12,
+        "endLine": 806,
+        "endChar": 55
+      },
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f5dfc8_4777898e",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-05T11:58:20Z",
+      "side": 1,
+      "message": "Looks like these are just generic Vulkan failures now, not Maleoon-specific.",
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
