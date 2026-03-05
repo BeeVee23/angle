@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478fd4c5_5bdf9b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-05T04:35:03Z",
+      "side": 1,
+      "message": "Handing off to Geoff now that he\u0027s back.",
+      "revId": "fc44970f0961ee24943b227aba24b1ef56bb0ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1e2dfe_fb4addc9",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-05T04:35:03Z",
+      "side": 1,
+      "message": "nit: we try to use `R\"(..)\"` in new code:\n\n```suggestion\n    constexpr char kCubeSampleFS[] \u003d R\"(#version 300 es\nprecision mediump float;\nuniform mediump samplerCube texCube;\nout vec4 fragColor;\nvoid main()\n{\n    fragColor \u003d texture(texCube, vec3(-1.0, 0.0, 0.0));\n})\";\n\n```",
+      "range": {
+        "startLine": 1770,
+        "startChar": 0,
+        "endLine": 1778,
+        "endChar": 14
+      },
+      "revId": "fc44970f0961ee24943b227aba24b1ef56bb0ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
