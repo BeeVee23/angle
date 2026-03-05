@@ -63,6 +63,30 @@
       },
       "revId": "ce4c1611334f7adbc216934a36a8c1914adcc56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0497166_b02bb578",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-05T14:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56379933_77e3e180",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 404,
+        "endChar": 93
+      },
+      "revId": "ce4c1611334f7adbc216934a36a8c1914adcc56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

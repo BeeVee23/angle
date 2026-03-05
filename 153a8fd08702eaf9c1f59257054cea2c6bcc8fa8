@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d3354a_adde44e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-05T14:11:44Z",
+      "side": 1,
+      "message": "Updated code comments. Thanks.",
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c9393e_5e52cb21",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "129d7d7c_bd93cf92",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-05T14:11:44Z",
+      "side": 1,
+      "message": "Added a comment: \"This workaround uses ES3 red/rg texture formats, so it is only enabled on GLES 3.0+.\"\n\nSince the feature flag is enabled solely based on the GL_VENDOR/RENDERER string (Huawei Maleoon), it can be enabled on an ES 2.0 driver context.\nIt should be safe to keep the version check as part of the if condition, to prevent the workaround from firing on ES 2.0 and causing a crash or fail due to invalid enums.",
+      "parentUuid": "02c9393e_5e52cb21",
+      "range": {
+        "startLine": 806,
+        "startChar": 12,
+        "endLine": 806,
+        "endChar": 55
+      },
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18f5dfc8_4777898e",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 11
@@ -54,6 +95,24 @@
       "writtenOn": "2026-03-05T11:58:20Z",
       "side": 1,
       "message": "Looks like these are just generic Vulkan failures now, not Maleoon-specific.",
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74fd645_381e1d0d",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-05T14:11:44Z",
+      "side": 1,
+      "message": "Vulkan tests are passed on GooglePixel/Mali-G715 device.\nFailed on Samsung Galaxy/Adreno (TM) 619, Huawei Maleoon 910",
+      "parentUuid": "18f5dfc8_4777898e",
       "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
