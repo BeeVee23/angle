@@ -193,6 +193,31 @@ impl DeclaredRegisterTracker {
     }
 }
 
+#[derive(Copy, Clone)]
+enum BlockKind {
+    Entry,
+    IfTrue,
+    IfFalse,
+    LoopBody,
+    LoopCondition,
+    LoopContinue,
+    Case(u32),
+    Merge,
+}
+
+fn block1_kind(parent_op: &OpCode) -> BlockKind {
+    match parent_op {
+        OpCode::If(_) => BlockKind::IfTrue,
+        _ => BlockKind::LoopBody,
+    }
+}
+fn block2_kind(parent_op: &OpCode) -> BlockKind {
+    match parent_op {
+        OpCode::If(_) => BlockKind::IfFalse,
+        _ => BlockKind::LoopCondition,
+    }
+}
+
 // Validator takes a reference of IR object, and its' lifetime is the same as the lifetime of IR
 // object
 struct Validator<'a> {
@@ -220,6 +245,7 @@ impl<'a> Validator<'a> {
         self.validate_all_ids_are_present();
         self.validate_all_variables_are_declared_in_scope();
         self.validate_all_registers_are_declared_in_scope();
+        self.validate_all_branch_instructions_have_valid_target();
     }
 
     fn validate_all_ids_are_present(&self) {
@@ -877,5 +903,252 @@ impl<'a> Validator<'a> {
         });
 
         registers_declared_map.remove_scope();
+    }
+
+    fn validate_all_branch_instructions_have_valid_target(&self) {
+        let mut parent_blocks_tracker = Vec::<&Block>::new();
+        for entry in &self.ir.function_entries {
+            if entry.is_none() {
+                // Skip over functions that have been dead-code eliminated.
+                continue;
+            }
+            self.validate_block_branch_instruction_have_valid_target(
+                entry.as_ref().unwrap(),
+                &mut parent_blocks_tracker,
+                BlockKind::Entry,
+            );
+        }
+    }
+
+    fn validate_block_branch_instruction_have_valid_target<'b>(
+        &self,
+        block: &'b Block,
+        parent_blocks_tracker: &mut Vec<&'b Block>,
+        current_block_type: BlockKind,
+    ) {
+        // validate current block's branch instruction
+        let block_branch_op_code = block.get_terminating_op();
+        self.validate_branch_opcode_have_valid_target(
+            block_branch_op_code,
+            parent_blocks_tracker,
+            current_block_type,
+            block,
+        );
+
+        // push current block and type to the tracker
+        parent_blocks_tracker.push(block);
+
+        // validate child block's branch instruction
+        block.loop_condition.as_ref().inspect(|loop_condition| {
+            self.validate_block_branch_instruction_have_valid_target(
+                loop_condition,
+                parent_blocks_tracker,
+                BlockKind::LoopCondition,
+            )
+        });
+        block.block1.as_ref().inspect(|block1| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block1,
+                parent_blocks_tracker,
+                block1_kind(block_branch_op_code),
+            )
+        });
+        block.block2.as_ref().inspect(|block2| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block2,
+                parent_blocks_tracker,
+                block2_kind(block_branch_op_code),
+            )
+        });
+        if let OpCode::Switch(_, _) = block_branch_op_code {
+            for (case_block_index, case_block) in block.case_blocks.iter().enumerate() {
+                self.validate_block_branch_instruction_have_valid_target(
+                    case_block,
+                    parent_blocks_tracker,
+                    BlockKind::Case(case_block_index.try_into().unwrap()),
+                );
+            }
+        }
+
+        parent_blocks_tracker.pop().unwrap();
+        block.merge_block.as_ref().inspect(|merge| {
+            self.validate_block_branch_instruction_have_valid_target(
+                merge,
+                parent_blocks_tracker,
+                BlockKind::Merge,
+            )
+        });
+    }
+
+    fn validate_branch_opcode_have_valid_target(
+        &self,
+        op_code: &OpCode,
+        parent_blocks_tracker: &mut Vec<&Block>,
+        current_block_type: BlockKind,
+        current_block: &Block,
+    ) -> bool {
+        match op_code {
+            OpCode::Discard | OpCode::Return(_)
+                if (current_block.merge_block.is_some()
+                    || current_block.loop_condition.is_some()
+                    || current_block.block1.is_some()
+                    || current_block.block2.is_some()
+                    || !current_block.case_blocks.is_empty()) =>
+            {
+                self.on_error(format_args!(
+                    "Discard/Return should not have any child/target blocks"
+                ));
+                return false;
+            }
+
+            OpCode::Break => {
+                let p_block = parent_blocks_tracker.last().unwrap();
+
+                match p_block.get_terminating_op() {
+                    OpCode::Loop | OpCode::DoLoop | OpCode::Switch(_, _) => {
+                        if p_block.merge_block.is_none() {
+                            self.on_error(format_args!(
+                                "Innermost loop or switch block has no merge_block"
+                            ));
+                        }
+                    }
+                    _ => {
+                        self.on_error(format_args!(
+                            "Break not immediately within a Loop, DoLoop, or Switch"
+                        ));
+                    }
+                }
+            }
+            OpCode::Continue => {
+                let p_block = parent_blocks_tracker.last().unwrap();
+
+                match p_block.get_terminating_op() {
+                    OpCode::Loop => match current_block_type {
+                        BlockKind::LoopBody => {
+                            if p_block.block2.is_none() && p_block.loop_condition.is_none() {
+                                self.on_error(format_args!(
+                                    "Continue in LoopBody needs a continue block or loop condition"
+                                ));
+                            }
+                        }
+                        BlockKind::LoopContinue => {
+                            if p_block.loop_condition.is_none() {
+                                self.on_error(format_args!(
+                                    "Continue in Continue block needs a loop condition"
+                                ));
+                            }
+                        }
+                        _ => {
+                            self.on_error(format_args!(
+                                "Continue in unexpected block kind within Loop"
+                            ));
+                        }
+                    },
+                    OpCode::DoLoop => {
+                        if p_block.loop_condition.is_none() {
+                            self.on_error(format_args!(
+                                "Continue in DoLoop needs a loop condition"
+                            ));
+                        }
+                    }
+                    _ => {
+                        self.on_error(format_args!("Continue not within a Loop or DoLoop"));
+                    }
+                }
+            }
+            OpCode::Passthrough => {
+                if let BlockKind::Case(case_block_index) = current_block_type {
+                    let p_block = parent_blocks_tracker.last().unwrap();
+                    if let OpCode::Switch(_, _) = p_block.get_terminating_op() {
+                        if case_block_index + 1 >= p_block.case_blocks.len().try_into().unwrap() {
+                            self.on_error(format_args!("Passthrough on the last case block"));
+                        }
+                    } else {
+                        self.on_error(format_args!("Passthrough not within a Switch"));
+                    }
+                } else {
+                    self.on_error(format_args!("Passthrough not in a Case block"));
+                }
+            }
+            OpCode::NextBlock if current_block.merge_block.is_none() => {
+                self.on_error(format_args!("NextBlock requires a merge_block"));
+            }
+            OpCode::Merge(_) => {
+                let p_block = parent_blocks_tracker.last().unwrap();
+                if p_block.merge_block.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::Merge instruction is missing a target merge block"
+                    ));
+                }
+            }
+            OpCode::If(_) => {
+                if current_block.block1.is_none() {
+                    self.on_error(format_args!("If requires a true block (block1)"));
+                }
+                if current_block.block2.is_none() {
+                    self.on_error(format_args!("If requires a merge_block"));
+                }
+            }
+            OpCode::Loop => {
+                if current_block.loop_condition.is_none() {
+                    self.on_error(format_args!("Loop requires a loop_condition"));
+                }
+                if current_block.block1.is_none() {
+                    self.on_error(format_args!("Loop requires a body block (block1)"));
+                }
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!("Loop requires a merge_block"));
+                }
+            }
+            OpCode::DoLoop => {
+                if current_block.block1.is_none() {
+                    self.on_error(format_args!("DoLoop requires a body block (block1)"));
+                }
+                if current_block.loop_condition.is_none() {
+                    self.on_error(format_args!("DoLoop requires a loop_condition"));
+                }
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!("DoLoop requires a merge_block"));
+                }
+            }
+            OpCode::Switch(_, case_ids) => {
+                if current_block.case_blocks.len() != case_ids.len() {
+                    self.on_error(format_args!(
+                        "Switch case_blocks length mismatch with case_ids length"
+                    ));
+                }
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!("Switch requires a merge_block"));
+                }
+            }
+            OpCode::LoopIf(_) => {
+                if let BlockKind::LoopCondition = current_block_type {
+                    let p_block = parent_blocks_tracker.last().unwrap();
+                    match p_block.get_terminating_op() {
+                        OpCode::Loop | OpCode::DoLoop => {
+                            if p_block.block1.is_none() {
+                                self.on_error(format_args!(
+                                    "LoopIf parent requires a loop body (block1)"
+                                ));
+                            }
+                            if p_block.merge_block.is_none() {
+                                self.on_error(format_args!("LoopIf parent requires a merge_block"));
+                            }
+                        }
+                        _ => {
+                            self.on_error(format_args!("LoopIf not within a Loop or DoLoop"));
+                        }
+                    }
+                } else {
+                    self.on_error(format_args!("LoopIf not in a LoopCondition block"));
+                }
+            }
+            // Other opcodes are not branch instructions and they should not be the last
+            // Block.instructions
+            _ => {
+                self.on_error(format_args!("Invalid branch instruction OpCode"));
+            }
+        }
+        true
     }
 }
