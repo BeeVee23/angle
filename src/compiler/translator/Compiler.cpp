@@ -1227,13 +1227,13 @@ bool TCompiler::checkAndSimplifyAST(TIntermBlock *root,
                 return false;
             }
         }
-    }
 
-    if (getShaderType() == GL_FRAGMENT_SHADER && compileOptions.clampFragDepth)
-    {
-        if (!ClampFragDepth(this, root, &getSymbolTable()))
+        if (compileOptions.clampFragDepth)
         {
-            return false;
+            if (!ClampFragDepth(this, root, &getSymbolTable()))
+            {
+                return false;
+            }
         }
     }
 
@@ -1284,6 +1284,10 @@ ShCompileOptions TCompiler::adjustOptions(const ShCompileOptions &compileOptions
         // Note: technically clamping gl_PointSize should be done in the last pre-rasterization
         // stage, but is currently only done in the vertex shader.
         compileOptions.clampPointSize = false;
+    }
+    if (mShaderType != GL_FRAGMENT_SHADER)
+    {
+        compileOptions.clampFragDepth = false;
     }
 
     // gl_Position should always be written in GLSL compatibility output mode.
