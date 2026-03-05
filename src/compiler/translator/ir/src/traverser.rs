@@ -73,13 +73,13 @@ pub mod visitor {
         }
     }
 
-    fn block1_kind(parent_op: &OpCode) -> BlockKind {
+    pub fn block1_kind(parent_op: &OpCode) -> BlockKind {
         match parent_op {
             OpCode::If(_) => BlockKind::True,
             _ => BlockKind::LoopBody,
         }
     }
-    fn block2_kind(parent_op: &OpCode) -> BlockKind {
+    pub fn block2_kind(parent_op: &OpCode) -> BlockKind {
         match parent_op {
             OpCode::If(_) => BlockKind::False,
             _ => BlockKind::Continue,
@@ -124,6 +124,86 @@ pub mod visitor {
                 .merge_block
                 .as_ref()
                 .inspect(|merge| visit(state, merge, BlockKind::Merge, block_visit, depth));
+        }
+    }
+
+    pub fn visit_with_pre_merge_block_handle<State, BlockVisit, PreMergeBlockVisit>(
+        state: &mut State,
+        block: &Block,
+        kind: BlockKind,
+        block_visit: &BlockVisit,
+        case_block_index: i32,
+        pre_merge_block_visit: &PreMergeBlockVisit,
+    ) where
+        BlockVisit: Fn(&mut State, &Block, BlockKind, i32) -> VisitAfter,
+        PreMergeBlockVisit: Fn(&mut State),
+    {
+        let visit_after = block_visit(state, block, kind, case_block_index);
+
+        let visit_sub_blocks = visit_after == VISIT_SUB_BLOCKS;
+        let visit_merge_block = visit_after != STOP;
+        let parent_op = block.get_terminating_op();
+
+        if visit_sub_blocks {
+            block.loop_condition.as_ref().inspect(|block| {
+                visit_with_pre_merge_block_handle(
+                    state,
+                    block,
+                    BlockKind::LoopCondition,
+                    block_visit,
+                    case_block_index,
+                    pre_merge_block_visit,
+                )
+            });
+            block.block1.as_ref().inspect(|block| {
+                visit_with_pre_merge_block_handle(
+                    state,
+                    block,
+                    block1_kind(parent_op),
+                    block_visit,
+                    case_block_index,
+                    pre_merge_block_visit,
+                )
+            });
+            block.block2.as_ref().inspect(|block| {
+                visit_with_pre_merge_block_handle(
+                    state,
+                    block,
+                    block2_kind(parent_op),
+                    block_visit,
+                    case_block_index,
+                    pre_merge_block_visit,
+                )
+            });
+            if let OpCode::Switch(_, case_ids) = parent_op {
+                block.case_blocks.iter().zip(case_ids).enumerate().for_each(
+                    |(case_index, (case, &case_id))| {
+                        visit_with_pre_merge_block_handle(
+                            state,
+                            case,
+                            BlockKind::Case(case_id),
+                            block_visit,
+                            case_index.try_into().unwrap(),
+                            pre_merge_block_visit,
+                        )
+                    },
+                );
+            }
+        }
+
+        pre_merge_block_visit(state);
+
+        if visit_merge_block {
+            block.merge_block.as_ref().inspect(|merge| {
+                visit_with_pre_merge_block_handle(
+                    state,
+                    merge,
+                    BlockKind::Merge,
+                    block_visit,
+                    case_block_index,
+                    pre_merge_block_visit,
+                )
+            });
         }
     }
 
