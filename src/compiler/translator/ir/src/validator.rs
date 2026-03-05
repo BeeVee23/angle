@@ -13,9 +13,10 @@
 //     validate_all_variables_are_declared_in_scope()
 //   - Every accessed register must be declared in an accessible block:
 //     validate_all_registers_are_declared_in_scope()
+//   - Branches must have the appropriate targets set (merge, trueblock for if, etc):
+//     validate_all_branch_instructions_have_valid_target()
 
 // TODO(http://anglebug.com/349994211): to validate:
-//   - Branches must have the appropriate targets set (merge, trueblock for if, etc).
 //   - No branches inside a block, every block ends in branch. (i.e. no dead code)
 //   - For merge blocks that have an input, the branch instruction of blocks that jump to it have an
 //     output.
@@ -220,6 +221,7 @@ impl<'a> Validator<'a> {
         self.validate_all_ids_are_present();
         self.validate_all_variables_are_declared_in_scope();
         self.validate_all_registers_are_declared_in_scope();
+        self.validate_all_branch_instructions_have_valid_target();
     }
 
     fn validate_all_ids_are_present(&self) {
@@ -877,5 +879,375 @@ impl<'a> Validator<'a> {
         });
 
         registers_declared_map.remove_scope();
+    }
+
+    fn validate_all_branch_instructions_have_valid_target(&self) {
+        let mut parent_blocks_tracker = Vec::<&Block>::new();
+        let current_case_block_index = -1;
+        for entry in &self.ir.function_entries {
+            if entry.is_none() {
+                // Skip over functions that have been dead-code eliminated.
+                continue;
+            }
+            self.validate_block_branch_instruction_have_valid_target(
+                entry.as_ref().unwrap(),
+                &mut parent_blocks_tracker,
+                current_case_block_index,
+            );
+        }
+    }
+
+    fn validate_block_branch_instruction_have_valid_target<'b>(
+        &self,
+        current_block: &'b Block,
+        parent_blocks_tracker: &mut Vec<&'b Block>,
+        current_case_block_index: i32,
+    ) {
+        // validate current block's branch instruction
+        let block_branch_op_code = current_block.get_terminating_op();
+        if !block_branch_op_code.is_branch() {
+            self.on_error(format_args!(
+                "block does not end with a branch OpCode {:?}",
+                block_branch_op_code
+            ));
+        }
+
+        self.validate_branch_opcode_have_valid_target(
+            block_branch_op_code,
+            current_block,
+            parent_blocks_tracker,
+            current_case_block_index,
+        );
+
+        // push current block to the parent_blocks_tracker
+        parent_blocks_tracker.push(current_block);
+
+        // validate child block's branch instruction
+        current_block.loop_condition.as_ref().inspect(|loop_condition| {
+            self.validate_block_branch_instruction_have_valid_target(
+                loop_condition,
+                parent_blocks_tracker,
+                current_case_block_index,
+            )
+        });
+        current_block.block1.as_ref().inspect(|block1| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block1,
+                parent_blocks_tracker,
+                current_case_block_index,
+            )
+        });
+        current_block.block2.as_ref().inspect(|block2| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block2,
+                parent_blocks_tracker,
+                current_case_block_index,
+            )
+        });
+        if let OpCode::Switch(_, _) = block_branch_op_code {
+            for (case_block_index, case_block) in current_block.case_blocks.iter().enumerate() {
+                self.validate_block_branch_instruction_have_valid_target(
+                    case_block,
+                    parent_blocks_tracker,
+                    case_block_index.try_into().unwrap(),
+                );
+            }
+        }
+
+        // Since merge_block is a continuation of the current_block, we should use the parents of
+        // current_block as the parent of merge_block. Remove the current_block from the
+        // parent_blocks_tracker
+        parent_blocks_tracker.pop().unwrap();
+
+        current_block.merge_block.as_ref().inspect(|merge| {
+            self.validate_block_branch_instruction_have_valid_target(
+                merge,
+                parent_blocks_tracker,
+                current_case_block_index,
+            )
+        });
+    }
+
+    fn validate_branch_opcode_have_valid_target(
+        &self,
+        op_code: &OpCode,
+        current_block: &Block,
+        parent_blocks_tracker: &mut Vec<&Block>,
+        current_case_block_index: i32,
+    ) -> bool {
+        match op_code {
+            OpCode::Discard | OpCode::Return(_) => {
+                // No enforcement on target blocks for Discard and Return
+            }
+            OpCode::Break => {
+                // The innermost loop or switch block should have a merge block
+                let mut find_target_for_break = false;
+                for parent_block in parent_blocks_tracker.iter().rev() {
+                    match parent_block.get_terminating_op() {
+                        // OpCode::Break is allowed in the if branch inside the loop or switch
+                        // for (int i = 0; i < 10; ++i)
+                        // {
+                        //    if (condition_is_true) {
+                        //      break;
+                        //    }
+                        // }
+                        OpCode::If(_) => {
+                            continue;
+                        }
+                        OpCode::Loop | OpCode::DoLoop | OpCode::Switch(_, _) => {
+                            if parent_block.merge_block.is_none() {
+                                self.on_error(format_args!(
+                                    "OpCode::Break is missing a valid target. The innermost loop \
+                                     or switch block should contain a merge_block"
+                                ));
+                            } else {
+                                find_target_for_break = true;
+                                break;
+                            }
+                        }
+                        _ => self.on_error(format_args!(
+                            "OpCode::Break is not within a Loop, DoLoop, or Switch"
+                        )),
+                    }
+                }
+
+                if !find_target_for_break {
+                    self.on_error(format_args!(
+                        "OpCode::Break is not within a Loop, DoLoop, or Switch"
+                    ));
+                }
+            }
+            OpCode::Continue => {
+                // The innermost Loop block should have a Loop Condition Block
+                // The innermost DoLoop block should have a Loop Body Block
+                let mut continue_has_valid_target = false;
+                for parent_block in parent_blocks_tracker.iter().rev() {
+                    match parent_block.get_terminating_op() {
+                        // OpCode::Continue is allowed in the if branch inside the loop
+                        // for (int i = 0; i < 6; i++)
+                        // {
+                        //   if (i == 4)
+                        //       continue;
+                        //   a = -a;
+                        // }
+                        OpCode::If(_) => {
+                            continue;
+                        }
+                        // OpCode::Continue is allowed in the switch case branch inside the loop
+                        // do
+                        // {
+                        //   switch (i)
+                        //   {
+                        //     case 0:
+                        //       ++i;
+                        //       continue;
+                        //   }
+                        // }
+                        OpCode::Switch(_, _) => {
+                            continue;
+                        }
+                        OpCode::Loop => {
+                            if parent_block.loop_condition.is_none() {
+                                self.on_error(format_args!(
+                                    "OpCode::Continue inside Loop is missing a valid target, the \
+                                     Loop should have at least a loop condition Block"
+                                ));
+                            } else {
+                                // Found the innermost loop, stop searching the parent chain
+                                continue_has_valid_target = true;
+                                break;
+                            }
+                        }
+                        OpCode::DoLoop => {
+                            if parent_block.block1.is_none() {
+                                self.on_error(format_args!(
+                                    "OpCode::Continue inside DoLoop is missing a valid target, \
+                                     the DoLoop should have at least a loop body Block"
+                                ));
+                            } else {
+                                // Found the innermost loop, stop searching the parent chain
+                                continue_has_valid_target = true;
+                                break;
+                            }
+                        }
+                        _ => self.on_error(format_args!(
+                            "OpCode::Continue is not within Loop or DoLoop"
+                        )),
+                    }
+                }
+                if !continue_has_valid_target {
+                    self.on_error(format_args!("OpCode::Continue is not within Loop or DoLoop"))
+                }
+            }
+            OpCode::Passthrough => {
+                // First check the Passthrough OpCode is inside a switch case block
+                let mut passthrough_has_valid_target = false;
+                let mut switch_case_count = 0;
+                for parent_block in parent_blocks_tracker.iter().rev() {
+                    match parent_block.get_terminating_op() {
+                        // OpCode Passthrough is allowed in the if branch inside the switch case
+                        // block switch (condition) {
+                        //     case 0:
+                        //       if (case_condition) {
+                        //         break;
+                        //       }
+                        //       // Passthrough
+                        //     case 1:
+                        // }
+                        OpCode::If(_) => {
+                            continue;
+                        }
+                        OpCode::Switch(_, _) => {
+                            switch_case_count = parent_block.case_blocks.len().try_into().unwrap();
+                            passthrough_has_valid_target = true;
+                            break;
+                        }
+                        _ => {
+                            self.on_error(format_args!(
+                                "OpCode::Passthrough not within a Switch Case Block"
+                            ));
+                        }
+                    }
+                }
+                if !passthrough_has_valid_target {
+                    self.on_error(format_args!(
+                        "OpCode::Passthrough not within a Switch Case Block"
+                    ));
+                }
+                // Then check the Passthrough OpCode is not in the last case block
+                if current_case_block_index + 1 >= switch_case_count {
+                    self.on_error(format_args!(
+                        "OpCode::Passthrough is not allowed on the last Switch Case Block"
+                    ));
+                }
+            }
+            OpCode::NextBlock => {
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::NextBlock is missing a valid target. Current block should \
+                         contain a merge_block"
+                    ));
+                } else {
+                    // This is a valid case
+                }
+            }
+            OpCode::Merge(_) => {
+                let parent_block = parent_blocks_tracker.last().unwrap();
+                if parent_block.merge_block.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::Merge is missing a valid target. The parent block should contain \
+                         a merge block"
+                    ));
+                }
+            }
+            OpCode::If(_) => {
+                if current_block.block1.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::If is a missing a valid target. Current block should contain a \
+                         true block (block1)"
+                    ));
+                }
+            }
+            OpCode::Loop => {
+                if current_block.loop_condition.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::Loop is a missing a valid target. Current block should contain a \
+                         loop_condition block"
+                    ));
+                }
+                if current_block.block1.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::Loop is missing a valid target. Current block should contain a \
+                         loop body block (block1)"
+                    ));
+                }
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::Loop is missing a valid target. Current block should contain a \
+                         merge_block"
+                    ));
+                }
+            }
+            OpCode::DoLoop => {
+                if current_block.block1.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::DoLoop is missing a valid target. Current block should contain a \
+                         loop body block (block1)"
+                    ));
+                }
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::DoLoop is missing a valid target. Current block should contain a \
+                         merge_block"
+                    ));
+                }
+            }
+            OpCode::Switch(_, case_ids) => {
+                if current_block.case_blocks.len() != case_ids.len() {
+                    self.on_error(format_args!(
+                        "OpCode::Switch case_blocks length mismatches with case_ids length"
+                    ));
+                }
+                if current_block.case_blocks.is_empty() {
+                    self.on_error(format_args!(
+                        "OpCode::Switch is missing a valid target. Current block should contain \
+                         at lease 1 case_block"
+                    ));
+                }
+                if current_block.merge_block.is_none() {
+                    self.on_error(format_args!(
+                        "OpCode::Switch is missing a valid target. Current block should contain a \
+                         merge_block"
+                    ));
+                }
+            }
+            OpCode::LoopIf(_) => {
+                let mut loop_if_has_valid_target = false;
+                for parent_block in parent_blocks_tracker.iter().rev() {
+                    match parent_block.get_terminating_op() {
+                        // OpCode LoopIf is allowed in the if branch inside the loop condition block
+                        // for(int x = 0; x == 0 && ubo.m2[x = 1][1][1] == 5.0;)
+                        // {
+                        //     result = true;
+                        // }
+                        OpCode::If(_) => {
+                            continue;
+                        }
+                        OpCode::Loop | OpCode::DoLoop => {
+                            if parent_block.block1.is_none() {
+                                self.on_error(format_args!(
+                                    "OpCode::LoopIf is missing a valid target. Inner most loop \
+                                     should contain a loop body block (block1)"
+                                ));
+                            }
+                            if parent_block.merge_block.is_none() {
+                                self.on_error(format_args!(
+                                    "OpCode::LoopIf is missing a valid target. Inner most loop \
+                                     should contain a merge_block"
+                                ));
+                            }
+                            loop_if_has_valid_target = true;
+                            break;
+                        }
+                        _ => {
+                            self.on_error(format_args!(
+                                "OpCode::LoopIf is not within Loop Block or DoLoop Block"
+                            ));
+                        }
+                    }
+                }
+                if !loop_if_has_valid_target {
+                    self.on_error(format_args!(
+                        "OpCode::LoopIf is not within Loop Block or DoLoop Block"
+                    ));
+                }
+            }
+            // Other opcodes are not branch instructions and they should not be the last
+            // Block.instructions
+            _ => {
+                self.on_error(format_args!("Invalid branch instruction OpCode {:?}", op_code));
+            }
+        }
+        true
     }
 }
