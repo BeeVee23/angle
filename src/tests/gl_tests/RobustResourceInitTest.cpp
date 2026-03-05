@@ -2039,6 +2039,33 @@ TEST_P(RobustResourceInitTestES3, CompressedSubImage)
     }
 }
 
+// Test that using TexStorage3D with a 2D array texture followed by CompressedTexSubImage allocates
+// the proper amount of memory and does not crash by trying to copy beyond its bounds.
+TEST_P(RobustResourceInitTestES3, CompressedImage3DMemory)
+{
+    ANGLE_SKIP_TEST_IF(!hasGLExtension());
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_compression_dxt1"));
+
+    constexpr int kWidth  = 1024;
+    constexpr int kHeight = 1024;
+    constexpr int kDepth  = 32;
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D_ARRAY, tex);
+    glTexStorage3D(GL_TEXTURE_2D_ARRAY, 1, GL_COMPRESSED_RGB_S3TC_DXT1_EXT, kWidth, kHeight,
+                   kDepth);
+    ASSERT_GL_NO_ERROR();
+
+    // The bounds of the subimage copy should not cover the entire image so the robust resource
+    // clear is applied.
+    std::vector<uint8_t> subData(kWidth * kHeight * kDepth, 0);
+    glCompressedTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, 0, kWidth / 2, kHeight / 2, kDepth,
+                              GL_COMPRESSED_RGB_S3TC_DXT1_EXT, kWidth * kHeight * kDepth / 8,
+                              subData.data());
+    glFinish();
+    ASSERT_GL_NO_ERROR();
+}
+
 // Test drawing to a framebuffer with not all draw buffers enabled
 TEST_P(RobustResourceInitTestES3, SparseDrawBuffers)
 {
