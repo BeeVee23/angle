@@ -813,7 +813,14 @@ void DisplayGLX::setSwapInterval(glx::Drawable drawable, SwapControlData *data)
         if (data->maxSwapInterval < 0)
         {
             unsigned int maxSwapInterval = 0;
+            // Ignore X11 errors from this call since it is possible for the window to be
+            // destroyed by another thread, which would cause a BadDrawable error. The default
+            // error handler exits on all errors.
+            auto oldErrorHandler = XSetErrorHandler(IgnoreX11Errors);
             mGLX.queryDrawable(drawable, GLX_MAX_SWAP_INTERVAL_EXT, &maxSwapInterval);
+            XSync(mGLX.getDisplay(), False);
+            XSetErrorHandler(oldErrorHandler);
+
             data->maxSwapInterval = static_cast<int>(maxSwapInterval);
         }
 
