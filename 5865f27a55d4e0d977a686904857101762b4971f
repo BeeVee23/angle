@@ -46,6 +46,30 @@
       },
       "revId": "5865f27a55d4e0d977a686904857101762b4971f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13865516_8d723e26",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7902,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-05T03:24:22Z",
+      "side": 1,
+      "message": "Speaking of logcat, to filter this more easily you can prefix this with something, like:\n\n```\nFeature foo true\nFeature bar false\n```\n\nYou can then `adb logcat | grep ANGLE.*Feature` to get the list regardless of interleaved messages.",
+      "parentUuid": "8a077176_db6e6001",
+      "range": {
+        "startLine": 7902,
+        "startChar": 18,
+        "endLine": 7902,
+        "endChar": 80
+      },
+      "revId": "5865f27a55d4e0d977a686904857101762b4971f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
