@@ -776,6 +776,20 @@ ANGLE_INLINE const char *ValidateProgramDrawStates(const Context *context,
                 return gl::err::kPLSDrawProgramNoncoherentMismatch;
             }
         }
+
+        // INVALID_OPERATION is generated if a draw is issued with a fragment shader that declares
+        // index zero output, but color attachment zero is not present or has an
+        // incompatible numeric type.
+        if (activePLSCount > 0 && executable.getActiveOutputVariablesMask().test(0))
+        {
+            const FramebufferAttachment *colorAttachment0 = framebuffer->getColorAttachment(0);
+            if (colorAttachment0 == nullptr ||
+                GLenumToComponentType(colorAttachment0->getComponentType()) !=
+                    GetComponentTypeMask(executable.getFragmentOutputsTypeMask(), 0))
+            {
+                return kPLSDrawProgramColorAttachment0WorkaroundViolation;
+            }
+        }
     }
 
     // Enabled blend equation validation
@@ -4638,7 +4652,7 @@ bool ValidateSizedGetUniform(const Context *context,
     // sized queries -- ensure the provided buffer is large enough
     const LinkedUniform &uniform =
         programObject->getExecutable().getUniformByLocation(locationPacked);
-    size_t requiredBytes         = VariableExternalSize(uniform.getType());
+    size_t requiredBytes = VariableExternalSize(uniform.getType());
     if (ANGLE_UNLIKELY(static_cast<size_t>(bufSize) < requiredBytes))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kInsufficientBufferSize);
