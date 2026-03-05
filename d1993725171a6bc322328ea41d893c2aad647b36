@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9b0211_506a7984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-03-05T19:28:48Z",
+      "side": 1,
+      "message": "All the bots passed, except https://ci.chromium.org/ui/p/angle/builders/try/angle-cq-linux-x64-rel/714/overview, which had a flaky failure,\nand https://ci.chromium.org/ui/p/angle/builders/try/presubmit/67343/overview, which wants to format some comments:\n```\ndiff --git a/src/common/third_party/xxhash/xxhash.h b/src/common/third_party/xxhash/xxhash.h\nindex 0de203c947..d26bfb8a04 100644\n--- a/src/common/third_party/xxhash/xxhash.h\n+++ b/src/common/third_party/xxhash/xxhash.h\n@@ -283,7 +283,7 @@ struct XXH32_state_s\n     uint32_t mem32[4];\n     uint32_t memsize;\n     uint32_t reserved; /* never read nor write, might be removed in a future version */\n-};                     /* typedef\u0027d to XXH32_state_t */\n+}; /* typedef\u0027d to XXH32_state_t */\n \n struct XXH64_state_s\n {\n@@ -295,7 +295,7 @@ struct XXH64_state_s\n     uint64_t mem64[4];\n     uint32_t memsize;\n     uint32_t reserved[2]; /* never read nor write, might be removed in a future version */\n-};                        /* typedef\u0027d to XXH64_state_t */\n+}; /* typedef\u0027d to XXH64_state_t */\n \n #    else\n \n@@ -310,7 +310,7 @@ struct XXH32_state_s\n     unsigned mem32[4];\n     unsigned memsize;\n     unsigned reserved; /* never read nor write, might be removed in a future version */\n-};                     /* typedef\u0027d to XXH32_state_t */\n+}; /* typedef\u0027d to XXH32_state_t */\n \n #        ifndef XXH_NO_LONG_LONG /* remove 64-bit support */\n struct XXH64_state_s\n@@ -323,7 +323,7 @@ struct XXH64_state_s\n     unsigned long long mem64[4];\n     unsigned memsize;\n     unsigned reserved[2]; /* never read nor write, might be removed in a future version */\n-};                        /* typedef\u0027d to XXH64_state_t */\n+}; /* typedef\u0027d to XXH64_state_t */\n #        endif\n \n #    endif\n```\n\nI\u0027m going to force-submit this to unblock the roller.\n\n@m.maiya@samsung.com, please tell me when the reland is ready, I can help testing it on linux-libfuzzer-asan-rel before the roll.",
+      "revId": "d1993725171a6bc322328ea41d893c2aad647b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
