@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c73d154c_e541ea12",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7902,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-03-05T00:21:13Z",
+      "side": 1,
+      "message": "Nit suggestions:\n* Add indent for log readability + separator\n* Use `std::stringstream` to aggregate the feature name/values and then `INFO()` all of it after the loop.",
+      "range": {
+        "startLine": 7902,
+        "startChar": 18,
+        "endLine": 7902,
+        "endChar": 80
+      },
+      "revId": "5865f27a55d4e0d977a686904857101762b4971f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
