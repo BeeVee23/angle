@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d5164357b84d3402852f50a5c1742fd4e55b3e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cdfa34d_949caa46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-03-05T21:45:24Z",
+      "side": 1,
+      "message": "AMD tester is paused and [Intel tester](https://ci.chromium.org/ui/p/angle/builders/ci/angle-mac-x64-intel-uhd630-exp-rel/3/infra) seems to be running tests as expected.",
+      "revId": "d5164357b84d3402852f50a5c1742fd4e55b3e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
