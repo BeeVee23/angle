@@ -73,13 +73,13 @@ pub mod visitor {
         }
     }
 
-    fn block1_kind(parent_op: &OpCode) -> BlockKind {
+    pub fn block1_kind(parent_op: &OpCode) -> BlockKind {
         match parent_op {
             OpCode::If(_) => BlockKind::True,
             _ => BlockKind::LoopBody,
         }
     }
-    fn block2_kind(parent_op: &OpCode) -> BlockKind {
+    pub fn block2_kind(parent_op: &OpCode) -> BlockKind {
         match parent_op {
             OpCode::If(_) => BlockKind::False,
             _ => BlockKind::Continue,
