@@ -34,6 +34,24 @@
       "parentUuid": "7bfe958f_87ac6e0b",
       "revId": "dc1fc16ebb70eb665b5aa27ed2ad9bc8cb2626c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0176f3_6b061e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-05T11:25:29Z",
+      "side": 1,
+      "message": "Yes, with this change all the tests (CopyTexImageLumaWorkaroundTestES3.*) passed on Mate60/Maleoon. Vulkan tests are disabled/skipped anyway.",
+      "parentUuid": "ce8d01f8_11e35ba4",
+      "revId": "dc1fc16ebb70eb665b5aa27ed2ad9bc8cb2626c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
