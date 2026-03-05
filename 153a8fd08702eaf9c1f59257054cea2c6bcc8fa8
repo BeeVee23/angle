@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2febb91d_422dc786",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-05T15:34:53Z",
+      "side": 1,
+      "message": "Would it make sense to move the condition to the `ANGLE_FEATURE_CONDITION` then?\n\nThe GL backend surely has such `isAtLeast*` checks in arbitrary places but they generally should be kept in `renderergl_utils.cpp`.",
+      "parentUuid": "129d7d7c_bd93cf92",
+      "range": {
+        "startLine": 806,
+        "startChar": 12,
+        "endLine": 806,
+        "endChar": 55
+      },
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18f5dfc8_4777898e",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 11
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "Vulkan tests are passed on GooglePixel/Mali-G715 device.\nFailed on Samsung Galaxy/Adreno (TM) 619, Huawei Maleoon 910",
       "parentUuid": "18f5dfc8_4777898e",
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e17a48_8a920557",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-05T15:34:53Z",
+      "side": 1,
+      "message": "Could we restrict these expectations to Qualcomm then? Not specifying any vendor leads to the tests being skipped on all Vulkan bots even if they pass.",
+      "parentUuid": "b74fd645_381e1d0d",
       "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
