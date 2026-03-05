@@ -187,6 +187,60 @@ impl DeclaredRegisterTracker {
     }
 }
 
+#[derive(Copy, Clone)]
+enum BlockKind {
+    Entry,
+    IfTrue,
+    IfFalse,
+    LoopBody,
+    LoopCondition,
+    LoopContinue,
+    Case(Option<ConstantId>),
+    Merge,
+}
+
+fn block1_kind(parent_op: &OpCode) -> BlockKind {
+    match parent_op {
+        OpCode::If(_) => BlockKind::IfTrue,
+        _ => BlockKind::LoopBody,
+    }
+}
+fn block2_kind(parent_op: &OpCode) -> BlockKind {
+    match parent_op {
+        OpCode::If(_) => BlockKind::IfFalse,
+        _ => BlockKind::LoopCondition,
+    }
+}
+
+struct BlockAndKind<'a> {
+    block: &'a Block,
+    kind: BlockKind,
+}
+
+impl<'a> BlockAndKind<'a> {
+    fn new(block: &'a Block, kind: BlockKind) -> BlockAndKind<'a> {
+        BlockAndKind { block, kind }
+    }
+}
+
+struct BlockAndKindTracker<'a> {
+    parent_block_and_kind_list: Vec<BlockAndKind<'a>>,
+}
+
+impl<'a> BlockAndKindTracker<'a> {
+    fn new() -> BlockAndKindTracker<'a> {
+        BlockAndKindTracker { parent_block_and_kind_list: Vec::new() }
+    }
+
+    fn add_current_block_and_kind(&mut self, block: &'a Block, current_block_type: BlockKind) {
+        self.parent_block_and_kind_list.push(BlockAndKind::new(block, current_block_type));
+    }
+
+    fn remove_current_block_and_kind(&mut self) {
+        self.parent_block_and_kind_list.pop();
+    }
+}
+
 // Validator takes a reference of IR object, and its' lifetime is the same as the lifetime of IR
 // object
 struct Validator<'a> {
@@ -214,6 +268,7 @@ impl<'a> Validator<'a> {
         self.validate_all_ids_are_present();
         self.validate_all_variables_are_declared_in_scope();
         self.validate_all_registers_are_declared_in_scope();
+        self.validate_all_branch_instructions_have_valid_target();
     }
 
     fn validate_all_ids_are_present(&self) {
@@ -871,5 +926,88 @@ impl<'a> Validator<'a> {
         });
 
         registers_declared_map.remove_scope();
+    }
+
+    fn validate_all_branch_instructions_have_valid_target(&self) {
+        let mut parent_block_and_kind_tracker = BlockAndKindTracker::new();
+        for entry in &self.ir.function_entries {
+            if entry.is_none() {
+                // Skip over functions that have been dead-code eliminated.
+                continue;
+            }
+            self.validate_block_branch_instruction_have_valid_target(
+                entry.as_ref().unwrap(),
+                &mut parent_block_and_kind_tracker,
+                BlockKind::Entry,
+            );
+        }
+    }
+
+    fn validate_block_branch_instruction_have_valid_target<'b>(
+        &self,
+        block: &'b Block,
+        parent_block_and_kind_tracker: &mut BlockAndKindTracker<'b>,
+        current_block_type: BlockKind,
+    ) {
+        // validate curret block's branch instruction
+        let block_branch_op_code = block.get_terminating_op();
+        self.validate_branch_opcode_have_valid_target(
+            block_branch_op_code,
+            parent_block_and_kind_tracker,
+            current_block_type,
+        );
+
+        // push current block and type to the tracker
+        parent_block_and_kind_tracker.add_current_block_and_kind(block, current_block_type);
+
+        // validate child block's branch instruction
+        block.loop_condition.as_ref().inspect(|block| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block,
+                parent_block_and_kind_tracker,
+                BlockKind::LoopCondition,
+            )
+        });
+        block.block1.as_ref().inspect(|block| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block,
+                parent_block_and_kind_tracker,
+                block1_kind(block_branch_op_code),
+            )
+        });
+        block.block2.as_ref().inspect(|block| {
+            self.validate_block_branch_instruction_have_valid_target(
+                block,
+                parent_block_and_kind_tracker,
+                block2_kind(block_branch_op_code),
+            )
+        });
+        if let OpCode::Switch(_, case_ids) = block_branch_op_code {
+            block.case_blocks.iter().zip(case_ids).for_each(|(case, &case_id)| {
+                self.validate_block_branch_instruction_have_valid_target(
+                    case,
+                    parent_block_and_kind_tracker,
+                    BlockKind::Case(case_id),
+                )
+            });
+        }
+
+        parent_block_and_kind_tracker.remove_current_block_and_kind();
+        block.merge_block.as_ref().inspect(|merge| {
+            self.validate_block_branch_instruction_have_valid_target(
+                merge,
+                parent_block_and_kind_tracker,
+                BlockKind::Merge,
+            )
+        });
+    }
+
+    fn validate_branch_opcode_have_valid_target(
+        &self,
+        _op_code: &OpCode,
+        _parent_block_and_kind: &mut BlockAndKindTracker,
+        _current_block_type: BlockKind,
+    ) -> bool {
+        true
     }
 }
