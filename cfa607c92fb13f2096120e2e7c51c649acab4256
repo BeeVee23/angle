@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653a33e1_2eb1f9f5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 9560,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-06T04:10:58Z",
+      "side": 1,
+      "message": "Do we need a similar change for non-block formats? Maybe you can duplicate the test for a non-block texture and make sure that passes too?",
+      "revId": "cfa607c92fb13f2096120e2e7c51c649acab4256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b5c733_6ede294e",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2071,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-06T04:10:58Z",
+      "side": 1,
+      "message": "For completeness, ideally you\u0027d sample from the texture inside and outside the upload region, expecting cleared value on the outside.",
+      "revId": "cfa607c92fb13f2096120e2e7c51c649acab4256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
