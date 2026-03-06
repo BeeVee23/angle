@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6ef1d8e_c8bdac5d",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-06T08:50:50Z",
+      "side": 1,
+      "message": "Could this be simplified with `framebuffer-\u003egetDrawBufferTypeMask()`?",
+      "range": {
+        "startLine": 785,
+        "startChar": 12,
+        "endLine": 788,
+        "endChar": 85
+      },
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dc3c98a_24c86ba1",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 2
