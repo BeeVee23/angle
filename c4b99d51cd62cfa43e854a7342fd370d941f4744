@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926869db_7637e1b1",
+        "filename": "src/compiler/translator/ir/src/transform.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-06T01:45:04Z",
+      "side": 1,
+      "message": "Is this change needed?",
+      "revId": "c4b99d51cd62cfa43e854a7342fd370d941f4744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
