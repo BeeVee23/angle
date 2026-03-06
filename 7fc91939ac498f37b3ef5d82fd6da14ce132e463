@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59651f16_0e7a1612",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-03-06T23:21:12Z",
+      "side": 1,
+      "message": "It can! I was looking into this earlier and thought it couldn\u0027t because that appears to also mask it by the drawbuffers mask. However, it\u0027s already an error if the drop buffer is disabled, but the color attachment is present. So by the time we make it here it\u0027s just fine.",
+      "parentUuid": "c6ef1d8e_c8bdac5d",
+      "range": {
+        "startLine": 785,
+        "startChar": 12,
+        "endLine": 788,
+        "endChar": 85
+      },
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dc3c98a_24c86ba1",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-03-06T02:11:19Z",
       "side": 1,
       "message": "Sorry, I\u0027m confused. Is this supposed to generate GL_INVALID_OPERATION?",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b769832_353f160a",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-03-06T23:21:12Z",
+      "side": 1,
+      "message": "Not anymore because I changed the test. Now it forces the workaround in various scenarios and make sure it doesn\u0027t break anything.",
+      "parentUuid": "3dc3c98a_24c86ba1",
       "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e9da514_c65baf42",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3851,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-03-06T23:21:12Z",
+      "side": 1,
+      "message": "We need the workaround. The point of the extra validation is to not put us into a scenario where the workaround would be unreasonably difficult to implement.",
+      "parentUuid": "ffbe98a8_d45ae150",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "915c28df_1fd6a364",
         "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
         "patchSetId": 2
@@ -88,6 +148,24 @@
       "writtenOn": "2026-03-06T02:11:19Z",
       "side": 1,
       "message": "Should this perhaps say \"constraint\" instead of \"workaround\"? Maybe I\u0027m confused about the state of things right now.",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380a8fe7_c3b7990c",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1543967
+      },
+      "writtenOn": "2026-03-06T23:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "915c28df_1fd6a364",
       "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
