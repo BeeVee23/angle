@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15734b7_3d32f2b6",
+        "filename": "src/tests/gl_tests/RequestExtensionTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-06T18:02:44Z",
+      "side": 1,
+      "message": "Pardon the stupid questions but:\n\nIIUC, if `GL_OES_vertex_array_object` was already enabled, then the `glRequestExtensionANGLE` becomes a NOOP?\n\nWouldn\u0027t capture and replay have the same environments in automated tests, i.e. extensions enabled is the default state?  Does this test fail in `capture_replay_tests.py` without your change?\n\nIs `mExtensionsEnabled` true if *any* extension was enabled?  If so, it would be true if *only* `GL_OES_vertex_array_object` was enabled and this would still fail.\n\nMaybe traceinfo needs to contain which extensions were enabled?  It would be `All` most of the time, but if we detected something else, we could enable the matching set on replay?",
+      "range": {
+        "startLine": 85,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 74
+      },
+      "revId": "0836c3d428e5edadeeb453f7753c8120954ba28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
