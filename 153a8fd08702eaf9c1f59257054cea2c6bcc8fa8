@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "923aa843_cd73988f",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-06T08:20:33Z",
+      "side": 1,
+      "message": "Done. Version gating now lives in renderergl_utils.cpp and Assert in the runtime path.",
+      "parentUuid": "2febb91d_422dc786",
+      "range": {
+        "startLine": 806,
+        "startChar": 12,
+        "endLine": 806,
+        "endChar": 55
+      },
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f5dfc8_4777898e",
@@ -155,6 +179,24 @@
       "side": 1,
       "message": "Could we restrict these expectations to Qualcomm then? Not specifying any vendor leads to the tests being skipped on all Vulkan bots even if they pass.",
       "parentUuid": "b74fd645_381e1d0d",
+      "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419a5703_67fd3a3e",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1247638
+      },
+      "writtenOn": "2026-03-06T08:20:33Z",
+      "side": 1,
+      "message": "Done. Restricted to QUALCOMM for now.",
+      "parentUuid": "b0e17a48_8a920557",
       "revId": "153a8fd08702eaf9c1f59257054cea2c6bcc8fa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
