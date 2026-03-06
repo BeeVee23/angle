@@ -46,6 +46,30 @@
       },
       "revId": "abf77c2d7f32155100da6b0e661b37d1068d212e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4030453_a2e2220f",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-06T22:12:18Z",
+      "side": 1,
+      "message": "Limited to arm64. Hopefully this time it will happy.",
+      "parentUuid": "f9353540_88de1c1f",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "abf77c2d7f32155100da6b0e661b37d1068d212e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
