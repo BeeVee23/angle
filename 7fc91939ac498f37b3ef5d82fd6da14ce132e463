@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77af1ee0_90b6a87c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-06T02:11:19Z",
+      "side": 1,
+      "message": "Thanks for picking this up. A few questions, apologies if I\u0027m misunderstanding.",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc3c98a_24c86ba1",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-06T02:11:19Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m confused. Is this supposed to generate GL_INVALID_OPERATION?",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbe98a8_d45ae150",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3851,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-06T02:11:19Z",
+      "side": 1,
+      "message": "Is this comment still accurate? Is there still a workaround being done? I thought the point of the extra validation was to be able to remove the workaround.",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915c28df_1fd6a364",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6547,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-06T02:11:19Z",
+      "side": 1,
+      "message": "Should this perhaps say \"constraint\" instead of \"workaround\"? Maybe I\u0027m confused about the state of things right now.",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
