@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bed4721_c36410ee",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-06T18:33:57Z",
+      "side": 1,
+      "message": "Ah I see. Sorry I missed the exclamation mark. I added a check inside `declare_register()` to verify the same register is not declared before: https://chromium-review.git.corp.google.com/c/angle/angle/+/7622627/5..7/src/compiler/translator/ir/src/validator.rs#176.",
+      "parentUuid": "a4c42144_fe721a88",
+      "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9425ad0_e3830fcc",
@@ -84,6 +102,24 @@
       "writtenOn": "2026-03-05T09:38:20Z",
       "side": 1,
       "message": "Rust\u0027s style is to shadow variables instead of contorting names just to find new ways of referring to the same thing. In this case:\n\n```suggestion\n            if let Some(result) \u003d result {\n```\n\nFWIW, there\u0027s also `result.inspect(|result| foo(result))` which you can choose based on which you find more readable.",
+      "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98fc86f_f1648821",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-06T18:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9425ad0_e3830fcc",
       "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "Same thing, the idea is to validate first that it\u0027s _not_ in the map, then add it.\n\nI guess an alternative is to add the check in `declare_register`. `HashSet::insert()` returns a bool, you could check that, validate that it returns true",
       "parentUuid": "f3a6e484_0a38b750",
+      "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d6ba3d_faeea768",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-06T18:33:57Z",
+      "side": 1,
+      "message": "The `declare_register` only inserts in the last HashSet, but I think we want to check the same register does not exist among all HashSets, is that right? I added a check `debug_assert!(!self.is_declared(register_id));` in function `declare_register`: https://chromium-review.git.corp.google.com/c/angle/angle/+/7622627/5..7/src/compiler/translator/ir/src/validator.rs#178",
+      "parentUuid": "27df737a_e3bf90f2",
       "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
