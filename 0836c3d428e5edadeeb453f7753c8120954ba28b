@@ -22,6 +22,30 @@
       },
       "revId": "0836c3d428e5edadeeb453f7753c8120954ba28b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bb1a36_0bf67cb8",
+        "filename": "src/tests/gl_tests/RequestExtensionTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-06T18:14:38Z",
+      "side": 1,
+      "message": "\u003e If `GL_OES_vertex_array_object` was already enabled, then the `glRequestExtensionANGLE` becomes a NOOP?\n\nYes. \n\n\u003e Wouldn\u0027t capture and replay have the same environments in automated tests, i.e. extensions enabled is the default state?\n\nThat state may be controlled by EGL attributes.\n\n\u003e Does this test fail in `capture_replay_tests.py` without your change?\n\nYes.\n\n\u003e Is `mExtensionsEnabled` true if _any_ extension was enabled?\n\nNo. It\u0027s true by default and controlled by `EGL_EXTENSIONS_ENABLED_ANGLE`.\n\n---\n\nNote that this test suite is initialized with `setExtensionsEnabled(false)`. That sets the corresponding EGL attribute to false. The same should be done in the replay context.",
+      "parentUuid": "b15734b7_3d32f2b6",
+      "range": {
+        "startLine": 85,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 74
+      },
+      "revId": "0836c3d428e5edadeeb453f7753c8120954ba28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
