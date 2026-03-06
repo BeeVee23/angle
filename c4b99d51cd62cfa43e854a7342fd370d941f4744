@@ -16,6 +16,24 @@
       "message": "Is this change needed?",
       "revId": "c4b99d51cd62cfa43e854a7342fd370d941f4744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f2467b_075597bf",
+        "filename": "src/compiler/translator/ir/src/transform.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-06T03:37:57Z",
+      "side": 1,
+      "message": "It\u0027s cosmetic. I noticed Rust formatter adds an ending `,` to arguments when broken in multiple lines like:\n\n```\nfoo(\n  a,\n  b,\n  c,\n);\n```\n\nThis makes it possible to do the same with macros for consistency (https://chromium-review.googlesource.com/c/angle/angle/+/7634421/2/src/compiler/translator/ir/src/compile.rs#449)",
+      "parentUuid": "926869db_7637e1b1",
+      "revId": "c4b99d51cd62cfa43e854a7342fd370d941f4744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
