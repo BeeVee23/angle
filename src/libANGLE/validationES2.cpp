@@ -1677,8 +1677,26 @@ bool ValidateES2TexImageParametersBase(const Context *context,
 
         if (context->isWebGL())
         {
-            if (GetInternalFormatInfo(format, type).sizedInternalFormat !=
-                textureInternalFormat.sizedInternalFormat)
+            const GLenum textureSizedInternalFormat = textureInternalFormat.sizedInternalFormat;
+            const GLenum InternalSizedInternalFormatInfo =
+                GetInternalFormatInfo(format, type).sizedInternalFormat;
+            auto isValid = false;
+
+            if (textureSizedInternalFormat == GL_RGBX8_ANGLE)
+            {
+                // Special case: As per extension ANGLE_rgbx_internal_format,
+                // ANGLE_rgbx_internal_format allows GL_RGB/GL_UNSIGNED_BYTE and
+                // GL_RGBA/GL_UNSIGNED_BYTE to be uploaded to GL_RGBX8_ANGLE textures even if sized
+                // internal formats mismatch.
+                isValid =
+                    (type == GL_UNSIGNED_BYTE && (InternalSizedInternalFormatInfo == GL_RGB ||
+                                                  InternalSizedInternalFormatInfo == GL_RGBA));
+            }
+            else
+            {
+                isValid = (InternalSizedInternalFormatInfo == textureSizedInternalFormat);
+            }
+            if (!isValid)
             {
                 ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureTypeMismatch);
                 return false;
