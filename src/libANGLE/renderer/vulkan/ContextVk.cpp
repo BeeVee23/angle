@@ -747,8 +747,6 @@ ANGLE_INLINE void ContextVk::onRenderPassFinished(RenderPassClosureReason reason
 ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Renderer *renderer)
     : ContextImpl(state, errorSet),
       vk::Context(renderer),
-      mGraphicsDirtyBitHandlers{},
-      mComputeDirtyBitHandlers{},
       mRenderPassCommandBuffer(nullptr),
       mCurrentGraphicsPipeline(nullptr),
       mCurrentGraphicsPipelineShaders(nullptr),
@@ -894,117 +892,6 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
     }
 
     mNewGraphicsCommandBufferDirtyBits |= mDynamicStateDirtyBits;
-
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_MEMORY_BARRIER] =
-        &ContextVk::handleDirtyGraphicsMemoryBarrier;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DEFAULT_ATTRIBS] =
-        &ContextVk::handleDirtyGraphicsDefaultAttribs;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_PIPELINE_DESC] =
-        &ContextVk::handleDirtyGraphicsPipelineDesc;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_READ_ONLY_DEPTH_FEEDBACK_LOOP_MODE] =
-        &ContextVk::handleDirtyGraphicsReadOnlyDepthFeedbackLoopMode;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_ANY_SAMPLE_PASSED_QUERY_END] =
-        &ContextVk::handleDirtyAnySamplePassedQueryEnd;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_RENDER_PASS]  = &ContextVk::handleDirtyGraphicsRenderPass;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_EVENT_LOG]    = &ContextVk::handleDirtyGraphicsEventLog;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_COLOR_ACCESS] = &ContextVk::handleDirtyGraphicsColorAccess;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DEPTH_STENCIL_ACCESS] =
-        &ContextVk::handleDirtyGraphicsDepthStencilAccess;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_PIPELINE_BINDING] =
-        &ContextVk::handleDirtyGraphicsPipelineBinding;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_TEXTURES] = &ContextVk::handleDirtyGraphicsTextures;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_VERTEX_BUFFERS] =
-        getFeatures().supportsVertexInputDynamicState.enabled
-            ? &ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicStateEnabled
-            : &ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicStateDisabled;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_INDEX_BUFFER] = &ContextVk::handleDirtyGraphicsIndexBuffer;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_UNIFORMS]     = &ContextVk::handleDirtyGraphicsUniforms;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_SHADER_RESOURCES] =
-        &ContextVk::handleDirtyGraphicsShaderResources;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_UNIFORM_BUFFERS] =
-        &ContextVk::handleDirtyGraphicsUniformBuffers;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_FRAMEBUFFER_FETCH_BARRIER] =
-        &ContextVk::handleDirtyGraphicsFramebufferFetchBarrier;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_BLEND_BARRIER] =
-        &ContextVk::handleDirtyGraphicsBlendBarrier;
-
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DRIVER_UNIFORMS] =
-        &ContextVk::handleDirtyGraphicsDriverUniforms;
-    if (getFeatures().emulateTransformFeedback.enabled)
-    {
-        mGraphicsDirtyBitHandlers[DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS] =
-            &ContextVk::handleDirtyGraphicsTransformFeedbackBuffersEmulation;
-    }
-    else
-    {
-        mGraphicsDirtyBitHandlers[DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS] =
-            &ContextVk::handleDirtyGraphicsTransformFeedbackBuffersExtension;
-        mGraphicsDirtyBitHandlers[DIRTY_BIT_TRANSFORM_FEEDBACK_RESUME] =
-            &ContextVk::handleDirtyGraphicsTransformFeedbackResume;
-    }
-
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DESCRIPTOR_SETS] =
-        &ContextVk::handleDirtyGraphicsDescriptorSets;
-
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_VIEWPORT] =
-        &ContextVk::handleDirtyGraphicsDynamicViewport;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_SCISSOR] =
-        &ContextVk::handleDirtyGraphicsDynamicScissor;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_LINE_WIDTH] =
-        &ContextVk::handleDirtyGraphicsDynamicLineWidth;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_DEPTH_BIAS] =
-        &ContextVk::handleDirtyGraphicsDynamicDepthBias;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_BLEND_CONSTANTS] =
-        &ContextVk::handleDirtyGraphicsDynamicBlendConstants;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_STENCIL_COMPARE_MASK] =
-        &ContextVk::handleDirtyGraphicsDynamicStencilCompareMask;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK] =
-        &ContextVk::handleDirtyGraphicsDynamicStencilWriteMask;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_STENCIL_REFERENCE] =
-        &ContextVk::handleDirtyGraphicsDynamicStencilReference;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_CULL_MODE] =
-        &ContextVk::handleDirtyGraphicsDynamicCullMode;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_FRONT_FACE] =
-        &ContextVk::handleDirtyGraphicsDynamicFrontFace;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_PRIMITIVE_TOPOLOGY] =
-        &ContextVk::handleDirtyGraphicsDynamicPrimitiveTopology;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_DEPTH_TEST_ENABLE] =
-        &ContextVk::handleDirtyGraphicsDynamicDepthTestEnable;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_DEPTH_WRITE_ENABLE] =
-        &ContextVk::handleDirtyGraphicsDynamicDepthWriteEnable;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_DEPTH_COMPARE_OP] =
-        &ContextVk::handleDirtyGraphicsDynamicDepthCompareOp;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_STENCIL_TEST_ENABLE] =
-        &ContextVk::handleDirtyGraphicsDynamicStencilTestEnable;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_STENCIL_OP] =
-        &ContextVk::handleDirtyGraphicsDynamicStencilOp;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_RASTERIZER_DISCARD_ENABLE] =
-        &ContextVk::handleDirtyGraphicsDynamicRasterizerDiscardEnable;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_DEPTH_BIAS_ENABLE] =
-        &ContextVk::handleDirtyGraphicsDynamicDepthBiasEnable;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_LOGIC_OP] =
-        &ContextVk::handleDirtyGraphicsDynamicLogicOp;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_PRIMITIVE_RESTART_ENABLE] =
-        &ContextVk::handleDirtyGraphicsDynamicPrimitiveRestartEnable;
-    mGraphicsDirtyBitHandlers[DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE] =
-        &ContextVk::handleDirtyGraphicsDynamicFragmentShadingRate;
-
-    mComputeDirtyBitHandlers[DIRTY_BIT_MEMORY_BARRIER] =
-        &ContextVk::handleDirtyComputeMemoryBarrier;
-    mComputeDirtyBitHandlers[DIRTY_BIT_EVENT_LOG]     = &ContextVk::handleDirtyComputeEventLog;
-    mComputeDirtyBitHandlers[DIRTY_BIT_PIPELINE_DESC] = &ContextVk::handleDirtyComputePipelineDesc;
-    mComputeDirtyBitHandlers[DIRTY_BIT_PIPELINE_BINDING] =
-        &ContextVk::handleDirtyComputePipelineBinding;
-    mComputeDirtyBitHandlers[DIRTY_BIT_TEXTURES] = &ContextVk::handleDirtyComputeTextures;
-    mComputeDirtyBitHandlers[DIRTY_BIT_UNIFORMS] = &ContextVk::handleDirtyComputeUniforms;
-    mComputeDirtyBitHandlers[DIRTY_BIT_DRIVER_UNIFORMS] =
-        &ContextVk::handleDirtyComputeDriverUniforms;
-    mComputeDirtyBitHandlers[DIRTY_BIT_SHADER_RESOURCES] =
-        &ContextVk::handleDirtyComputeShaderResources;
-    mComputeDirtyBitHandlers[DIRTY_BIT_UNIFORM_BUFFERS] =
-        &ContextVk::handleDirtyComputeUniformBuffers;
-    mComputeDirtyBitHandlers[DIRTY_BIT_DESCRIPTOR_SETS] =
-        &ContextVk::handleDirtyComputeDescriptorSets;
 
     mGraphicsDirtyBits = mNewGraphicsCommandBufferDirtyBits;
     mComputeDirtyBits  = mNewComputeCommandBufferDirtyBits;
@@ -1576,9 +1463,178 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
         for (DirtyBits::Iterator dirtyBitIter = dirtyBits.begin(); dirtyBitIter != dirtyBits.end();
              ++dirtyBitIter)
         {
-            ASSERT(mGraphicsDirtyBitHandlers[*dirtyBitIter]);
-            ANGLE_TRY(
-                (this->*mGraphicsDirtyBitHandlers[*dirtyBitIter])(&dirtyBitIter, dirtyBitMask));
+            switch (*dirtyBitIter)
+            {
+                case DIRTY_BIT_MEMORY_BARRIER:
+                    ANGLE_TRY(handleDirtyGraphicsMemoryBarrier(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DEFAULT_ATTRIBS:
+                    ANGLE_TRY(handleDirtyGraphicsDefaultAttribs(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_PIPELINE_DESC:
+                    ANGLE_TRY(handleDirtyGraphicsPipelineDesc(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_READ_ONLY_DEPTH_FEEDBACK_LOOP_MODE:
+                    ANGLE_TRY(handleDirtyGraphicsReadOnlyDepthFeedbackLoopMode(&dirtyBitIter,
+                                                                               dirtyBitMask));
+                    break;
+                case DIRTY_BIT_ANY_SAMPLE_PASSED_QUERY_END:
+                    ANGLE_TRY(handleDirtyAnySamplePassedQueryEnd(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_RENDER_PASS:
+                    ANGLE_TRY(handleDirtyGraphicsRenderPass(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_EVENT_LOG:
+                    ANGLE_TRY(handleDirtyGraphicsEventLog(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_COLOR_ACCESS:
+                    ANGLE_TRY(handleDirtyGraphicsColorAccess(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DEPTH_STENCIL_ACCESS:
+                    ANGLE_TRY(handleDirtyGraphicsDepthStencilAccess(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_PIPELINE_BINDING:
+                    ANGLE_TRY(handleDirtyGraphicsPipelineBinding(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_TEXTURES:
+                    ANGLE_TRY(handleDirtyGraphicsTextures(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_VERTEX_BUFFERS:
+                    if (getFeatures().supportsVertexInputDynamicState.enabled)
+                    {
+                        ANGLE_TRY(handleDirtyGraphicsVertexBuffersVertexInputDynamicStateEnabled(
+                            &dirtyBitIter, dirtyBitMask));
+                    }
+                    else
+                    {
+                        ANGLE_TRY(handleDirtyGraphicsVertexBuffersVertexInputDynamicStateDisabled(
+                            &dirtyBitIter, dirtyBitMask));
+                    }
+                    break;
+                case DIRTY_BIT_INDEX_BUFFER:
+                    ANGLE_TRY(handleDirtyGraphicsIndexBuffer(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_UNIFORMS:
+                    ANGLE_TRY(handleDirtyGraphicsUniforms(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_SHADER_RESOURCES:
+                    ANGLE_TRY(handleDirtyGraphicsShaderResources(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_UNIFORM_BUFFERS:
+                    ANGLE_TRY(handleDirtyGraphicsUniformBuffers(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_FRAMEBUFFER_FETCH_BARRIER:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsFramebufferFetchBarrier(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_BLEND_BARRIER:
+                    ANGLE_TRY(handleDirtyGraphicsBlendBarrier(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DRIVER_UNIFORMS:
+                    ANGLE_TRY(handleDirtyGraphicsDriverUniforms(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_TRANSFORM_FEEDBACK_BUFFERS:
+                    if (getFeatures().emulateTransformFeedback.enabled)
+                    {
+                        ANGLE_TRY(handleDirtyGraphicsTransformFeedbackBuffersEmulation(
+                            &dirtyBitIter, dirtyBitMask));
+                    }
+                    else
+                    {
+                        ANGLE_TRY(handleDirtyGraphicsTransformFeedbackBuffersExtension(
+                            &dirtyBitIter, dirtyBitMask));
+                    }
+                    break;
+                case DIRTY_BIT_TRANSFORM_FEEDBACK_RESUME:
+                    if (!getFeatures().emulateTransformFeedback.enabled)
+                    {
+                        ANGLE_TRY(handleDirtyGraphicsTransformFeedbackResume(&dirtyBitIter,
+                                                                             dirtyBitMask));
+                    }
+                    break;
+                case DIRTY_BIT_DESCRIPTOR_SETS:
+                    ANGLE_TRY(handleDirtyGraphicsDescriptorSets(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_VIEWPORT:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicViewport(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_SCISSOR:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicScissor(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_LINE_WIDTH:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicLineWidth(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_DEPTH_BIAS:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicDepthBias(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_BLEND_CONSTANTS:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicBlendConstants(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_STENCIL_COMPARE_MASK:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicStencilCompareMask(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_STENCIL_WRITE_MASK:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicStencilWriteMask(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_STENCIL_REFERENCE:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicStencilReference(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_CULL_MODE:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicCullMode(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_FRONT_FACE:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicFrontFace(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_PRIMITIVE_TOPOLOGY:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicPrimitiveTopology(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_DEPTH_TEST_ENABLE:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicDepthTestEnable(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_DEPTH_WRITE_ENABLE:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicDepthWriteEnable(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_DEPTH_COMPARE_OP:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicDepthCompareOp(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_STENCIL_TEST_ENABLE:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicStencilTestEnable(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_STENCIL_OP:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicStencilOp(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_RASTERIZER_DISCARD_ENABLE:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicRasterizerDiscardEnable(&dirtyBitIter,
+                                                                                dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_DEPTH_BIAS_ENABLE:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicDepthBiasEnable(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_LOGIC_OP:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicLogicOp(&dirtyBitIter, dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_PRIMITIVE_RESTART_ENABLE:
+                    ANGLE_TRY(handleDirtyGraphicsDynamicPrimitiveRestartEnable(&dirtyBitIter,
+                                                                               dirtyBitMask));
+                    break;
+                case DIRTY_BIT_DYNAMIC_FRAGMENT_SHADING_RATE:
+                    ANGLE_TRY(
+                        handleDirtyGraphicsDynamicFragmentShadingRate(&dirtyBitIter, dirtyBitMask));
+                    break;
+                default:
+                    UNREACHABLE();
+                    break;
+            }
         }
 
         // Reset the processed dirty bits, except for those that are expected to persist between
@@ -1834,8 +1890,42 @@ angle::Result ContextVk::setupDispatch(const gl::Context *context)
     for (DirtyBits::Iterator dirtyBitIter = dirtyBits.begin(); dirtyBitIter != dirtyBits.end();
          ++dirtyBitIter)
     {
-        ASSERT(mComputeDirtyBitHandlers[*dirtyBitIter]);
-        ANGLE_TRY((this->*mComputeDirtyBitHandlers[*dirtyBitIter])(&dirtyBitIter));
+        switch (*dirtyBitIter)
+        {
+            case DIRTY_BIT_MEMORY_BARRIER:
+                ANGLE_TRY(handleDirtyComputeMemoryBarrier(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_EVENT_LOG:
+                ANGLE_TRY(handleDirtyComputeEventLog(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_PIPELINE_DESC:
+                ANGLE_TRY(handleDirtyComputePipelineDesc(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_PIPELINE_BINDING:
+                ANGLE_TRY(handleDirtyComputePipelineBinding(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_TEXTURES:
+                ANGLE_TRY(handleDirtyComputeTextures(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_UNIFORMS:
+                ANGLE_TRY(handleDirtyComputeUniforms(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_DRIVER_UNIFORMS:
+                ANGLE_TRY(handleDirtyComputeDriverUniforms(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_SHADER_RESOURCES:
+                ANGLE_TRY(handleDirtyComputeShaderResources(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_UNIFORM_BUFFERS:
+                ANGLE_TRY(handleDirtyComputeUniformBuffers(&dirtyBitIter));
+                break;
+            case DIRTY_BIT_DESCRIPTOR_SETS:
+                ANGLE_TRY(handleDirtyComputeDescriptorSets(&dirtyBitIter));
+                break;
+            default:
+                UNREACHABLE();
+                break;
+        }
     }
 
     mComputeDirtyBits.reset();

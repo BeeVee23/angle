@@ -1093,13 +1093,6 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     using DirtyBits = angle::BitSet<DIRTY_BIT_MAX>;
 
-    using GraphicsDirtyBitHandler = angle::Result (
-        ContextVk::*)(DirtyBits::Iterator *dirtyBitsIterator, DirtyBits dirtyBitMask);
-    using ComputeDirtyBitHandler =
-        angle::Result (ContextVk::*)(DirtyBits::Iterator *dirtyBitsIterator);
-
-    class ScopedDescriptorSetUpdates;
-
     bool isSingleBufferedWindowCurrent() const;
     bool hasSomethingToFlush() const;
 
@@ -1440,9 +1433,6 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     angle::Result finalizeImagesWithTileMemory();
 
     angle::ImageLoadContext mImageLoadContext;
-
-    std::array<GraphicsDirtyBitHandler, DIRTY_BIT_MAX> mGraphicsDirtyBitHandlers;
-    std::array<ComputeDirtyBitHandler, DIRTY_BIT_MAX> mComputeDirtyBitHandlers;
 
     vk::RenderPassCommandBuffer *mRenderPassCommandBuffer;
 
