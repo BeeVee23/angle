@@ -22,6 +22,30 @@
       },
       "revId": "abf77c2d7f32155100da6b0e661b37d1068d212e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9353540_88de1c1f",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-06T18:11:42Z",
+      "side": 1,
+      "message": "Right. There is also another issue that I need to limit arm_control_flow_integrity to arm64 target",
+      "parentUuid": "8c36dc87_af5144b4",
+      "range": {
+        "startLine": 83,
+        "startChar": 42,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "abf77c2d7f32155100da6b0e661b37d1068d212e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
