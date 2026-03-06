@@ -16,6 +16,24 @@
       "message": "The bug is public:\n\n```suggestion\nBug: angleproject:447633563\n```",
       "revId": "d24f6e10817924fafe0e6bbf104b6587187d9ec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2868250_6749f4f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 55
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-06T19:52:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce627490_e26c2678",
+      "revId": "d24f6e10817924fafe0e6bbf104b6587187d9ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
