@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1b7cf5_c081e1d5",
+        "filename": "src/tests/capture_replay_tests/CaptureReplayTests.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-06T21:24:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df4b79b_7dd96b1b",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 76
+      },
+      "revId": "0836c3d428e5edadeeb453f7753c8120954ba28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b15734b7_3d32f2b6",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d95cd53_272db040",
+        "filename": "src/tests/gl_tests/RequestExtensionTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-06T21:24:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3c8f22e_c04c48d9",
+      "range": {
+        "startLine": 85,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 74
+      },
+      "revId": "0836c3d428e5edadeeb453f7753c8120954ba28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb08545_1d4a05a9",
@@ -108,6 +156,30 @@
       "writtenOn": "2026-03-06T20:53:28Z",
       "side": 1,
       "message": "Can you add a blurb here that tags the bug, something like:\n```\n// Whether `EGL_EXTENSIONS_ENABLED_ANGLE` was true or false in EGL attribs\n// https://anglebug.com/490319975\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "0836c3d428e5edadeeb453f7753c8120954ba28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89affa01_238ab0bb",
+        "filename": "util/capture/trace_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-06T21:24:49Z",
+      "side": 1,
+      "message": "The bug itself does not contain much info. Added all ANGLE-specific attribute names for reference.",
+      "parentUuid": "acb08545_1d4a05a9",
       "range": {
         "startLine": 58,
         "startChar": 0,
