@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "348621b6_773f95e0",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-06T00:45:46Z",
+      "side": 1,
+      "message": "In this example: https://chromium.googlesource.com/angle/angle/+/HEAD/src/compiler/translator/ir/doc/#debug-output, I am reading that we should treat the input of the block (r16) as a register declaration:\n\n```\n Input: r16 (t9) [mediump]\n                   Store v0 r16\n                   Return\n```\n\nMy understanding is we should add the block input register r16 to the `registers_declared_map`, instead of verifying if r16 is already in the `registers_declared_map`.",
+      "parentUuid": "c4d10cc6_5dc6a684",
+      "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9425ad0_e3830fcc",
         "filename": "src/compiler/translator/ir/src/validator.rs",
         "patchSetId": 5
@@ -65,6 +83,24 @@
       "writtenOn": "2026-03-05T09:38:20Z",
       "side": 1,
       "message": "Also here, we can validate that `!declared_register_tracker.is_declared(res.id)`?",
+      "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a6e484_0a38b750",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-06T00:45:46Z",
+      "side": 1,
+      "message": "My understanding is that if the register is the result of an instruction, we should add it to the `registers_declared_map`. For example:\n\n```\nr2   (t3) \u003d    Load v2                                       [highp]\nr3   (t3) \u003d    Add r2 c7[highp]                              [highp]\n\n```\n\nWhen processing the first instruction, we should add r2 to the `registers_declared_map`, instead of checking if r2 is already in the `registers_declared_map`.",
+      "parentUuid": "b3e9a9fd_ae2fb6bb",
       "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
