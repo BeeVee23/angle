@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c28e8661_47aeb60e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-06T21:48:36Z",
+      "side": 1,
+      "message": "Can you add a tiny test to `WebGLCompatibilityTest.cpp` which just checks the extension string, creates a texture and tries to use these format enums?",
+      "revId": "a5ebd8447f9ebb2bd0d8fe6e2356e22303923004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "615c0611_6d01a800",
         "filename": "src/libANGLE/validationES2.cpp",
         "patchSetId": 1
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e419c38_ac771f55",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-06T21:48:36Z",
+      "side": 1,
+      "message": "I recommend: `sizedInteralFormatFromParameters`",
+      "parentUuid": "615c0611_6d01a800",
+      "range": {
+        "startLine": 1681,
+        "startChar": 25,
+        "endLine": 1681,
+        "endChar": 56
+      },
+      "revId": "a5ebd8447f9ebb2bd0d8fe6e2356e22303923004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b5516ee_e2c9de48",
         "filename": "src/libANGLE/validationES2.cpp",
         "patchSetId": 1
@@ -54,6 +95,30 @@
       "writtenOn": "2026-03-06T21:43:24Z",
       "side": 1,
       "message": "Shouldn\u0027t this (and the next line) be just `format`?",
+      "range": {
+        "startLine": 1692,
+        "startChar": 50,
+        "endLine": 1692,
+        "endChar": 81
+      },
+      "revId": "a5ebd8447f9ebb2bd0d8fe6e2356e22303923004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba12beb9_27ac7ce8",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-06T21:48:36Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7b5516ee_e2c9de48",
       "range": {
         "startLine": 1692,
         "startChar": 50,
