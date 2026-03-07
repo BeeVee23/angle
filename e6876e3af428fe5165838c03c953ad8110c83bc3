@@ -16,6 +16,23 @@
       "message": "Thanks",
       "revId": "e6876e3af428fe5165838c03c953ad8110c83bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8285fc_e5a3a9f9",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-07T03:54:26Z",
+      "side": 1,
+      "message": "Couple of `EXPECT_PIXEL_RECT_EQ`s would be more readable?",
+      "revId": "e6876e3af428fe5165838c03c953ad8110c83bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
