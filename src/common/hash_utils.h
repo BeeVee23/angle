@@ -46,6 +46,77 @@ inline size_t HashMultiple(const T &hashableObject, Rest... rest)
     return seed;
 }
 
+// A streaming hasher utility that can hash blobs without alignment requirements
+// based on the streaming variant of the XXH3 128 bit hasher. It produces a hash
+// with a size of 16 bytes. Example usage -
+//
+//      StreamingHasher hasher(0xABCDEF);
+//      hasher.Update(const uint8_t *, size);
+//      hasher.Update(const unsigned char *, size);
+//      hasher.Update(&shortVal, sizeof(uint16_t));
+//      hasher.Update(&uintVal, sizeof(uint32_t));
+//      // A 16-byte uint8_t array containing the hash
+//      const uint8_t *hash = nullptr;
+//      hash = hasher.Digest();
+//      // Hasher can be reused without re-initialization
+//      hasher.Update(&sizeVal, sizeof(size_t));
+//      hash = hasher.Digest();
+//      hasher.Update(&floatVal, sizeof(float));
+//      hash = hasher.Digest();
+constexpr size_t kStreamingHashSize = 16;
+class StreamingHasher final : angle::NonCopyable
+{
+  public:
+    StreamingHasher(size_t seed = 0) : mSeed(seed), mState(nullptr), mHash(0)
+    {
+        mState = XXH3_createState();
+        ASSERT(valid());
+        reset();
+    }
+
+    ~StreamingHasher()
+    {
+        XXH3_freeState(mState);
+        mState = nullptr;
+    }
+
+    void Update(const void *data, size_t size)
+    {
+        ASSERT(valid());
+        ASSERT(data != nullptr && size > 0);
+        XXH3_128bits_update(mState, data, size);
+    }
+
+    const unsigned char *Digest()
+    {
+        ASSERT(valid());
+        mHash = XXH3_128bits_digest(mState);
+        return mDigest.data();
+    }
+
+    // Only used in perf tests
+    void Init() {}
+    void Final() {}
+
+  private:
+    bool valid() { return mState != nullptr; }
+
+    void reset()
+    {
+        ASSERT(valid());
+        XXH3_128bits_reset_withSeed(mState, mSeed);
+    }
+
+    XXH64_hash_t mSeed;
+    XXH3_state_t *mState;
+
+    union
+    {
+        XXH128_hash_t mHash;
+        std::array<uint8_t, kStreamingHashSize> mDigest;
+    };
+};
+
 }  // namespace angle
 
 #endif  // COMMON_HASHUTILS_H_
