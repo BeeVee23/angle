@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4c4fca_6e00693b",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-07T03:23:40Z",
+      "side": 1,
+      "message": "FWIW since this is the validator, it\u0027s probably more appropriate to fail validation when there\u0027s an error 😊",
+      "revId": "7c2f664218d961e5e3cddc45a6dd041dd2633e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

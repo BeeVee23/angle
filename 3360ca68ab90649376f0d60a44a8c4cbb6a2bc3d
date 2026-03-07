@@ -193,6 +193,24 @@
       "parentUuid": "27df737a_e3bf90f2",
       "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64351bb4_df540d28",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-07T03:23:40Z",
+      "side": 1,
+      "message": "Yes, good call!",
+      "parentUuid": "f3d6ba3d_faeea768",
+      "revId": "3360ca68ab90649376f0d60a44a8c4cbb6a2bc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
