@@ -46,6 +46,86 @@ inline size_t HashMultiple(const T &hashableObject, Rest... rest)
     return seed;
 }
 
+// A streaming hasher utility that can hash blobs without alignment requirements
+// based on the streaming variant of the XXH3 128 bit hasher. It produces a hash
+// with a size of 16 bytes. Example usage -
+//
+//      StreamingHasher hasher(0x5EED);
+//      hasher.update(const uint8_t *data, size_t size);
+//      hasher.update(const unsigned char *data, size_t size);
+//      hasher.append(shortVal);
+//      hasher.append(uintVal);
+//      // A 16-byte uint8_t array containing the hash
+//      const uint8_t *hash = nullptr;
+//      hash = hasher.digest();
+//      // Hasher can be reused without re-initialization
+//      hasher.append(sizeVal);
+//      hash = hasher.digest();
+//      hasher.append(floatVal);
+//      hash = hasher.digest();
+constexpr size_t kStreamingHashSize = 16;
+class StreamingHasher final : angle::NonCopyable
+{
+  public:
+    StreamingHasher(size_t seed = 0) : mSeed(seed), mState(nullptr), mHash(0)
+    {
+        mState = XXH3_createState();
+        ASSERT(valid());
+        reset();
+    }
+
+    ~StreamingHasher()
+    {
+        XXH3_freeState(mState);
+        mState = nullptr;
+    }
+
+    void update(const void *data, size_t size)
+    {
+        ASSERT(valid());
+        ASSERT(size == 0 || data != nullptr);
+        XXH3_128bits_update(mState, data, size);
+    }
+
+    const unsigned char *digest()
+    {
+        ASSERT(valid());
+        mHash = XXH3_128bits_digest(mState);
+        return mDigest.data();
+    }
+
+    template <typename T>
+    ANGLE_INLINE void append(T value)
+    {
+        static_assert(std::is_fundamental<T>::value || std::is_enum<T>::value);
+        update(&value, sizeof(T));
+    }
+
+    // Only used in perf tests
+    ANGLE_INLINE void Init() {}
+    ANGLE_INLINE void Update(const void *data, size_t size) { update(data, size); }
+    ANGLE_INLINE const unsigned char *Digest() { return digest(); }
+    ANGLE_INLINE void Final() {}
+
+  private:
+    bool valid() { return mState != nullptr; }
+
+    void reset()
+    {
+        ASSERT(valid());
+        XXH3_128bits_reset_withSeed(mState, mSeed);
+    }
+
+    XXH64_hash_t mSeed;
+    XXH3_state_t *mState;
+
+    union
+    {
+        XXH128_hash_t mHash;
+        std::array<uint8_t, kStreamingHashSize> mDigest;
+    };
+};
+
 }  // namespace angle
 
 #endif  // COMMON_HASHUTILS_H_
