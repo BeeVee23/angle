@@ -576,6 +576,21 @@ TEST_P(GLSLTest_ES3, ShaderSelectingFieldOfVectorIndexedFromArray)
     ASSERT_GL_NO_ERROR();
 }
 
+TEST_P(GLSLTest_ES31, MemoryCorruptionChrome)
+{
+    constexpr char kVS[] = R"(#version 310 es
+        layout(std140) uniform MyBlock { float x; } blocks[2];
+        void main() { gl_Position = vec4(blocks[1].x); })";
+
+    GLuint vs                  = glCreateShader(GL_VERTEX_SHADER);
+    const char *sourceArray[1] = {kVS};
+    glShaderSource(vs, 1, sourceArray, NULL);
+    glCompileShader(vs);
+    GLuint prog = glCreateProgram();
+    glAttachShader(prog, vs);
+    glLinkProgram(prog);
+}
+
 // Passing an array into a function and then passing a value from that array into another function
 // should work. This is a regression test for a bug where the mangled name of a TType was not
 // properly updated when determining the type resulting from array indexing.
