@@ -218,8 +218,8 @@ using HistogramBooleanFunc = void (*)(PlatformMethods *platform, const char *nam
 inline void DefaultHistogramBoolean(PlatformMethods *platform, const char *name, bool sample) {}
 
 // Callback on a successful program link with the program binary. Can be used to store
-// shaders to disk. Keys are a 160-bit SHA-1 hash.
-using ProgramKeyType   = std::array<uint8_t, 20>;
+// shaders to disk. Keys are a 128-bit XXH3 hash.
+using ProgramKeyType   = std::array<uint8_t, 16>;
 using CacheProgramFunc = void (*)(PlatformMethods *platform,
                                   const ProgramKeyType &key,
                                   size_t programSize,
