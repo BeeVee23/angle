@@ -1348,9 +1348,8 @@ struct FeatureOverrides
     bool allDisabled = false;
 };
 
-// 160-bit SHA-1 hash key used for hasing a program.  BlobCache opts in using fixed keys for
-// simplicity and efficiency.
-static constexpr size_t kBlobCacheKeyLength = angle::base::kSHA1Length;
+// 128-bit hash used as the key for a blob. Using fixed keys for simplicity and efficiency.
+static constexpr size_t kBlobCacheKeyLength = angle::kStreamingHashSize;
 using BlobCacheKey                          = std::array<uint8_t, kBlobCacheKeyLength>;
 class BlobCacheValue  // To be replaced with std::span when C++20 is required
 {
