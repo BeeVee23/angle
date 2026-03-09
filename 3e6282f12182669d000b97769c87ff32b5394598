@@ -135,6 +135,30 @@
       },
       "revId": "3e6282f12182669d000b97769c87ff32b5394598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981c872e_42469ef3",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-09T20:36:04Z",
+      "side": 1,
+      "message": "I still think to suggest what user should do by simply add \" Try again without --track-gpu-time\" to the skip test message.",
+      "parentUuid": "b3756353_aa124369",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 20
+      },
+      "revId": "3e6282f12182669d000b97769c87ff32b5394598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
