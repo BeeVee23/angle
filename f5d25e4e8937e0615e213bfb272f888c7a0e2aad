@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3533ec_ef29daf8",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-09T17:40:50Z",
+      "side": 1,
+      "message": "Could you please follow up with a functional test here that verifies the upload actually works correctly? If this was disallowed before, it\u0027s possible the backend implementation does not work as expected.\n\nTo that end, please increase the texture size to something bigger than 1x1 (so that wrong strides (3 vs 4)) in the source data leads to errors. And since this is RGBX, please change the upload alpha to something other than 255, on read-back we should still read 255 anyway, right?",
+      "revId": "f5d25e4e8937e0615e213bfb272f888c7a0e2aad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
