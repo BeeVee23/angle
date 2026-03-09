@@ -5461,7 +5461,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // outweigh framebuffer compression on sampled textures on the following GPUs:
     //
     // - ARM
-    ANGLE_FEATURE_CONDITION(&mFeatures, forceHostImageCopyForLuma, isARM);
+    ANGLE_FEATURE_CONDITION(&mFeatures, forceHostImageCopyForLuma, isARM || isQualcomm);
 
     // VK_EXT_pipeline_creation_feedback is promoted to core in Vulkan 1.3.
     ANGLE_FEATURE_CONDITION(
@@ -5593,7 +5593,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsShaderStencilExport,
         ExtensionFound(VK_EXT_SHADER_STENCIL_EXPORT_EXTENSION_NAME, deviceExtensionNames) &&
-            !isSwiftShader);
+            false && !isSwiftShader);
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsRenderPassLoadStoreOpNone,
@@ -5608,7 +5608,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
             ExtensionFound(VK_QCOM_RENDER_PASS_STORE_OPS_EXTENSION_NAME, deviceExtensionNames));
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsDepthClipControl,
-                            mDepthClipControlFeatures.depthClipControl == VK_TRUE);
+                            /*mDepthClipControlFeatures.depthClipControl == VK_TRUE*/ false);
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsPrimitiveTopologyListRestart,
@@ -5616,7 +5616,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsBlendOperationAdvanced,
-        ExtensionFound(VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME, deviceExtensionNames));
+        /*ExtensionFound(VK_EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME, deviceExtensionNames)*/
+        false);
 
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsFormatFeatureFlags2,
@@ -5741,7 +5742,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // (if applicable) into account.
     mMaxBufferMemorySizeLimit = mMaxMemoryAllocationSize - mMaxVertexAttribStride;
 
-    ANGLE_FEATURE_CONDITION(&mFeatures, forceD16TexFilter, IsAndroid() && isQualcommProprietary);
+    ANGLE_FEATURE_CONDITION(&mFeatures, forceD16TexFilter,
+                            IsAndroid() /*&& isQualcommProprietary*/);
 
     // Allocation sanitization disabled by default because of a heavyweight implementation
     // that can cause OOM and timeouts.
@@ -5757,7 +5759,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                             isARMProprietary || isQualcommProprietary || isPowerVR);
 
     // Prefer GPU for glCopyBufferSubData dirty region buffer update on ARM devices.
-    ANGLE_FEATURE_CONDITION(&mFeatures, preferGPUForCopyBufferSubData, isARMProprietary);
+    ANGLE_FEATURE_CONDITION(&mFeatures, preferGPUForCopyBufferSubData,
+                            isARMProprietary || isQualcommProprietary);
 
     // On android, we usually are GPU limited, we try to use CPU to do data copy when other
     // conditions are the same. Set to zero will use GPU to do copy. This is subject to further
@@ -5807,8 +5810,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // reset sometimes gets blocked by mutex lock inside vulkan driver and runs in small core while
     // main thread gets blocked by command pool lock. FOr now dont call reset in garbage clean up
     // thread on ARM proprietary driver.
-    ANGLE_FEATURE_CONDITION(&mFeatures, asyncCommandBufferReset,
-                            mFeatures.asyncGarbageCleanup.enabled && !isARMProprietary);
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, asyncCommandBufferReset,
+        mFeatures.asyncGarbageCleanup.enabled && !isARMProprietary && !isQualcommProprietary);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsYUVSamplerConversion,
                             mSamplerYcbcrConversionFeatures.samplerYcbcrConversion != VK_FALSE);
@@ -5876,8 +5880,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // - Old ARM proprietary drivers on Android fail multiple tests, though newer drivers don't
     //   (although they support MSRTSS and emulation is unnecessary)
     //
-    ANGLE_FEATURE_CONDITION(&mFeatures, allowMultisampledRenderToTextureEmulation,
-                            (isTileBasedRenderer && !isARMProprietary) || isSamsung);
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, allowMultisampledRenderToTextureEmulation,
+        (isTileBasedRenderer && !isARMProprietary && !isQualcommProprietary) || isSamsung);
     ANGLE_FEATURE_CONDITION(&mFeatures, enableMultisampledRenderToTexture,
                             mFeatures.supportsMultisampledRenderToSingleSampled.enabled ||
                                 (mFeatures.supportsDepthStencilResolve.enabled &&
@@ -5889,11 +5894,11 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                             mPhysicalDeviceFeatures.imageCubeArray == VK_TRUE);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsPipelineStatisticsQuery,
-                            mPhysicalDeviceFeatures.pipelineStatisticsQuery == VK_TRUE);
+                            /*mPhysicalDeviceFeatures.pipelineStatisticsQuery == VK_TRUE*/ false);
 
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, allowPipelineStatisticsForPrimitivesGeneratedQuery,
-        mFeatures.supportsPipelineStatisticsQuery.enabled && (isSamsung || isQualcommProprietary));
+    ANGLE_FEATURE_CONDITION(&mFeatures, allowPipelineStatisticsForPrimitivesGeneratedQuery,
+                            mFeatures.supportsPipelineStatisticsQuery.enabled &&
+                                (isSamsung /*|| isQualcommProprietary*/));
 
     ANGLE_FEATURE_CONDITION(&mFeatures, destroyOldSwapchainInSharedPresentMode, IsAndroid());
 
@@ -5972,7 +5977,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // https://issuetracker.google.com/issues/255837430
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsRasterizationOrderAttachmentAccess,
-        !isQualcomm &&
+        !isQualcomm && false &&
             mRasterizationOrderAttachmentAccessFeatures.rasterizationOrderColorAttachmentAccess ==
                 VK_TRUE);
 
@@ -6084,10 +6089,10 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
                                 kAllocationCountThresholdForDynamicVertexDataSize);
 
     // Some platforms perform better using BGR565 than RGB565.
-    bool isBGR565Renderable = hasImageFormatFeatureBits(angle::FormatID::B5G6R5_UNORM,
-                                                        VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT);
+    /*bool isBGR565Renderable = hasImageFormatFeatureBits(angle::FormatID::B5G6R5_UNORM,
+                                                        VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT);*/
     ANGLE_FEATURE_CONDITION(&mFeatures, preferBGR565ToRGB565,
-                            isBGR565Renderable && isQualcomm && !isPixel4);
+                            /*isBGR565Renderable && isQualcomm && !isPixel4*/ false);
 
     // Emit SPIR-V 1.4 when supported.  The following old drivers have various bugs with SPIR-V 1.4:
     //
@@ -6153,7 +6158,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
         mVertexInputDynamicStateFeatures.vertexInputDynamicState == VK_TRUE &&
             !(IsWindows() && isIntel) &&
             !(isARMProprietary && driverVersion < angle::VersionTriple(48, 0, 0)) &&
-            !isQualcommProprietary && !isPowerVR);
+            /*!isQualcommProprietary && */ !isPowerVR);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsExtendedDynamicState,
                             mExtendedDynamicStateFeatures.extendedDynamicState == VK_TRUE &&
@@ -6190,9 +6195,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // not disabled because primitive restart is not disabled outside tests.
     //
     // Also seeing rendering issues on PowerVR (http://b/472763050)
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, usePrimitiveTopologyDynamicState,
-        mFeatures.supportsExtendedDynamicState.enabled && !isARMProprietary && !isPowerVR);
+    ANGLE_FEATURE_CONDITION(&mFeatures, usePrimitiveTopologyDynamicState,
+                            mFeatures.supportsExtendedDynamicState.enabled && !isARMProprietary &&
+                                !isPowerVR && !isQualcommProprietary);
     ANGLE_FEATURE_CONDITION(&mFeatures, useStencilOpDynamicState,
                             mFeatures.supportsExtendedDynamicState.enabled);
     ANGLE_FEATURE_CONDITION(&mFeatures, useStencilTestEnableDynamicState,
@@ -6225,7 +6230,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(
         &mFeatures, supportsLogicOpDynamicState,
         mFeatures.supportsExtendedDynamicState2.enabled &&
-            mExtendedDynamicState2Features.extendedDynamicState2LogicOp == VK_TRUE &&
+            mExtendedDynamicState2Features.extendedDynamicState2LogicOp == VK_TRUE && false &&
             !(IsLinux() && isIntel && driverVersion < angle::VersionTriple(22, 2, 0)) &&
             !(IsAndroid() && isGalaxyS23));
 
@@ -6309,7 +6314,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsGraphicsPipelineLibrary,
                             mGraphicsPipelineLibraryFeatures.graphicsPipelineLibrary == VK_TRUE &&
                                 (!isNvidia || driverVersion >= angle::VersionTriple(531, 0, 0)) &&
-                                !isRADV && !isARMProprietary && !isPowerVR);
+                                !isRADV && !isARMProprietary && !isPowerVR &&
+                                !isQualcommProprietary);
 
     // When VK_EXT_graphics_pipeline_library is not used:
     //
@@ -6334,7 +6340,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     //
     // When VK_EXT_graphics_pipeline_library is used, warm up is always enabled as the chances of
     // blobs being reused is very high.
-    const bool libraryBlobsAreReusedByMonolithicPipelines = !isARMProprietary && !isPowerVR;
+    const bool libraryBlobsAreReusedByMonolithicPipelines =
+        !isARMProprietary && !isPowerVR && !isQualcommProprietary;
     ANGLE_FEATURE_CONDITION(
         &mFeatures, warmUpPipelineCacheAtLink,
         mFeatures.supportsGraphicsPipelineLibrary.enabled ||
@@ -6369,8 +6376,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
 
     // To avoid memory bloating due to using pipeline caches per program, the pipeline cache in the
     // renderer can be used.
-    ANGLE_FEATURE_CONDITION(&mFeatures, preferGlobalPipelineCache,
-                            isNvidia || (isAMD && !isRADV) || isSamsung || isQualcommProprietary);
+    ANGLE_FEATURE_CONDITION(
+        &mFeatures, preferGlobalPipelineCache,
+        isNvidia || (isAMD && !isRADV) || isSamsung /*|| isQualcommProprietary*/);
 
     // Whether the pipeline caches should merge into the global pipeline cache.  This should only be
     // enabled on platforms if:
@@ -6381,7 +6389,7 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // - VK_EXT_graphics_pipeline_library is supported, monolithic pipelines are preferred, and the
     //   driver is able to reuse blobs from partial pipelines when creating monolithic pipelines.
     ANGLE_FEATURE_CONDITION(&mFeatures, mergeProgramPipelineCachesToGlobalCache,
-                            !mFeatures.preferGlobalPipelineCache.enabled &&
+                            !mFeatures.preferGlobalPipelineCache.enabled && false &&
                                 (!mFeatures.supportsGraphicsPipelineLibrary.enabled ||
                                  (mFeatures.preferMonolithicPipelinesOverLibraries.enabled &&
                                   libraryBlobsAreReusedByMonolithicPipelines)));
@@ -6527,9 +6535,10 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // Workaround for nvidia earlier version driver which appears having a bug that On older nvidia
     // driver, vkGetQueryPoolResult() with VK_QUERY_RESULT_WAIT_BIT may result in incorrect result.
     // In that case we force into CPU wait for submission to complete. http://anglebug.com/42265186
-    ANGLE_FEATURE_CONDITION(
-        &mFeatures, forceWaitForSubmissionToCompleteForQueryResult,
-        isARMProprietary || (isNvidia && driverVersion < angle::VersionTriple(470, 0, 0)));
+    ANGLE_FEATURE_CONDITION(&mFeatures, forceWaitForSubmissionToCompleteForQueryResult,
+                            isARMProprietary ||
+                                (isNvidia && driverVersion < angle::VersionTriple(470, 0, 0)) ||
+                                isQualcommProprietary);
 
     // Some ARM proprietary drivers may not free memory in "vkFreeCommandBuffers()" without
     // VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT flag.
@@ -7141,7 +7150,7 @@ angle::Result Renderer::getLockedPipelineCacheDataIfNew(vk::ErrorContext *contex
 angle::Result Renderer::syncPipelineCacheVk(const gl::Context *contextGL)
 {
     // Skip syncing until pipeline cache is initialized.
-    if (!mPipelineCacheInitialized)
+    if (!mPipelineCacheInitialized || true)
     {
         return angle::Result::Continue;
     }
