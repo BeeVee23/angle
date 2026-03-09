@@ -45,6 +45,15 @@
 #include "libANGLE/renderer/vulkan/TextureVk.h"
 #include "libANGLE/renderer/vulkan/TransformFeedbackVk.h"
 #include "libANGLE/renderer/vulkan/VertexArrayVk.h"
+
+#if defined(ANGLE_PLATFORM_ANDROID)
+#    include <sys/performance.h>
+#elif defined(ANGLE_PLATFORM_LINUX)
+#    include <asm/unistd.h>
+#    include <linux/perf_event.h>
+#    include <sys/ioctl.h>
+#    include <unistd.h>
+#endif
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 
 #include <fstream>
@@ -712,6 +721,69 @@ GLenum ConvertImageAccessToGLImageLayout(vk::Renderer *renderer, vk::ImageAccess
     UNREACHABLE();
     return GL_NONE;
 }
+
+#if defined(ANGLE_PLATFORM_ANDROID)
+uint64_t GetCpuInstructions()
+{
+    return perf_get_cpu_insns();
+}
+#elif defined(ANGLE_PLATFORM_LINUX)
+static int perf_event_fd = -1;
+
+void InitPerfEvent()
+{
+    if (perf_event_fd != -1)
+    {
+        return;
+    }
+
+    struct perf_event_attr pe;
+    memset(&pe, 0, sizeof(struct perf_event_attr));
+    pe.type           = PERF_TYPE_HARDWARE;
+    pe.size           = sizeof(struct perf_event_attr);
+    pe.config         = PERF_COUNT_HW_INSTRUCTIONS;
+    pe.disabled       = 1;
+    pe.exclude_kernel = 1;
+    pe.exclude_hv     = 1;
+
+    perf_event_fd = static_cast<int>(syscall(__NR_perf_event_open, &pe, 0, -1, -1, 0));
+    if (perf_event_fd == -1)
+    {
+        fprintf(stderr, "Error opening perf event\\n");
+        return;
+    }
+    ioctl(perf_event_fd, PERF_EVENT_IOC_RESET, 0);
+    ioctl(perf_event_fd, PERF_EVENT_IOC_ENABLE, 0);
+}
+
+void ClosePerfEvent()
+{
+    if (perf_event_fd != -1)
+    {
+        ioctl(perf_event_fd, PERF_EVENT_IOC_DISABLE, 0);
+        close(perf_event_fd);
+        perf_event_fd = -1;
+    }
+}
+
+uint64_t GetCpuInstructions()
+{
+    if (perf_event_fd == -1)
+    {
+        return 0;
+    }
+
+    uint64_t count;
+    read(perf_event_fd, &count, sizeof(uint64_t));
+    return count;
+}
+#else
+uint64_t GetCpuInstructions()
+{
+    return 0;
+}
+#endif
+
 }  // anonymous namespace
 
 void ContextVk::flushDescriptorSetUpdates()
@@ -790,7 +862,10 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mRenderPassCountSinceSubmit(0),
       mShareGroupVk(vk::GetImpl(state.getShareGroup())),
       mCommandsPendingSubmissionCount(0),
-      mGraphicsDriverUniforms(renderer)
+      mGraphicsDriverUniforms(renderer),
+      mTotalCpuInstructions(0),
+      mFrameCount(0),
+      mSetupDrawCallCount(0)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::ContextVk");
     memset(&mClearColorValue, 0, sizeof(mClearColorValue));
@@ -1227,6 +1302,20 @@ void ContextVk::onDestroy(const gl::Context *context)
         releaseQueueSerialIndex();
     }
 
+    if (mFrameCount > 0)
+    {
+        INFO() << "Average CPU instructions per frame: " << mTotalCpuInstructions / mFrameCount;
+    }
+    if (mSetupDrawCallCount > 0)
+    {
+        INFO() << "Average CPU instructions per setupDraw call: "
+               << mTotalCpuInstructions / mSetupDrawCallCount;
+    }
+
+#if defined(ANGLE_PLATFORM_LINUX)
+    ClosePerfEvent();
+#endif
+
     mImageLoadContext = {};
 }
 
@@ -1366,6 +1455,10 @@ angle::Result ContextVk::initialize(const angle::ImageLoadContext &imageLoadCont
         mImagesWithTileMemory.reserve(4);
     }
 
+#if defined(ANGLE_PLATFORM_LINUX)
+    InitPerfEvent();
+#endif
+
     return angle::Result::Continue;
 }
 
@@ -1499,6 +1592,8 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
                                    const void *indices,
                                    DirtyBits dirtyBitMask)
 {
+    uint64_t startInstructions = GetCpuInstructions();
+
     // Set any dirty bits that depend on draw call parameters or other objects.
     if (mode != mCurrentDrawMode)
     {
@@ -1591,6 +1686,9 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
     ASSERT(hasActiveRenderPass());
 
     ASSERT(mState.getAndResetDirtyUniformBlocks().none());
+
+    mTotalCpuInstructions += GetCpuInstructions() - startInstructions;
+    mSetupDrawCallCount++;
 
     return angle::Result::Continue;
 }
