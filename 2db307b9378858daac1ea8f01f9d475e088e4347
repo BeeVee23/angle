@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e129279_054943f3",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-09T18:19:15Z",
+      "side": 1,
+      "message": "The old algorithm was copied from Chromium and conformed to its style. Since this is internal to ANGLE now, it should conform to ours:\n\n```suggestion\n    void update(const void *data, size_t size)\n```\n\n(and similarly below)",
+      "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ef50c9_03e2217f",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-09T18:19:15Z",
+      "side": 1,
+      "message": "This can be a member function of `StreamingHasher` to avoid polluting the global scope, perhaps just called `append` or `appendValue`.",
+      "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
