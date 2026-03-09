@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4453e40c_a0ba1633",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-09T19:03:43Z",
+      "side": 1,
+      "message": "Thanks, I think I see - the INVALID_OPERATION I was thinking of is in the converse case, where there\u0027s a color attachment but draw buffer 0 is disabled.",
+      "parentUuid": "5b769832_353f160a",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffbe98a8_d45ae150",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "We need the workaround. The point of the extra validation is to not put us into a scenario where the workaround would be unreasonably difficult to implement.",
       "parentUuid": "ffbe98a8_d45ae150",
+      "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b1ac63_77aa521c",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 3851,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-09T19:03:43Z",
+      "side": 1,
+      "message": "Thanks, I understand after rereading your spec changes.",
+      "parentUuid": "9e9da514_c65baf42",
       "revId": "7fc91939ac498f37b3ef5d82fd6da14ce132e463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
