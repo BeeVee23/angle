@@ -16,6 +16,23 @@
       "message": "PTAL again with tests and updated fix.",
       "revId": "f7d3d9c1ede5139047c682c8e0e22402390ad394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73d239b_f1d60e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-09T15:27:31Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "f7d3d9c1ede5139047c682c8e0e22402390ad394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
