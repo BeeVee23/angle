@@ -2102,7 +2102,6 @@ angle::Result ContextVk::createGraphicsPipeline()
     ANGLE_TRY(executableVk->getGraphicsPipeline(this, vk::GraphicsPipelineSubset::Complete,
                                                 *mGraphicsPipelineDesc, &descPtr,
                                                 &mCurrentGraphicsPipeline));
-
     // If no such pipeline exists:
     //
     // - If VK_EXT_graphics_pipeline_library is not supported, create a new monolithic pipeline

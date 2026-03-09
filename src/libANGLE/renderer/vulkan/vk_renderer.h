@@ -774,6 +774,8 @@ class Renderer : angle::NonCopyable
                       angle::NativeWindowSystem nativeWindowSystem);
     void initOpenCLFeatures(const vk::ExtensionNameList &extensions,
                             const angle::FeatureOverrides &featureOverrides);
+    void logFeatures() const;
+
     void appBasedFeatureOverrides(const vk::ExtensionNameList &extensions);
     angle::Result initPipelineCache(vk::ErrorContext *context,
                                     vk::PipelineCache *pipelineCache,
