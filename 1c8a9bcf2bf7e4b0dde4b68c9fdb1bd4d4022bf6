@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1c8a9bcf2bf7e4b0dde4b68c9fdb1bd4d4022bf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3835ffc9_9cf4072f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-03-09T22:57:56Z",
+      "side": 1,
+      "message": "Got green builds on all relevant CI builders, so submitting this.",
+      "revId": "1c8a9bcf2bf7e4b0dde4b68c9fdb1bd4d4022bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
