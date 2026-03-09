@@ -158,6 +158,10 @@ class ShareGroupVk : public ShareGroupImpl
 
     // Holds RefCountedEvent that are free and ready to reuse
     vk::RefCountedEventsGarbageRecycler mRefCountedEventsGarbageRecycler;
+
+    // Performance counters for setupDraw
+    uint64_t mTotalSetupDrawInstructionCount;
+    uint64_t mTotalFrames;
 };
 }  // namespace rx
 

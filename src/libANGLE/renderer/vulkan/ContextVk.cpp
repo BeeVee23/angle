@@ -45,6 +45,8 @@
 #include "libANGLE/renderer/vulkan/TextureVk.h"
 #include "libANGLE/renderer/vulkan/TransformFeedbackVk.h"
 #include "libANGLE/renderer/vulkan/VertexArrayVk.h"
+
+#include "libANGLE/Platform.h"
 #include "libANGLE/renderer/vulkan/vk_renderer.h"
 
 #include <fstream>
@@ -790,7 +792,9 @@ ContextVk::ContextVk(const gl::State &state, gl::ErrorSet *errorSet, vk::Rendere
       mRenderPassCountSinceSubmit(0),
       mShareGroupVk(vk::GetImpl(state.getShareGroup())),
       mCommandsPendingSubmissionCount(0),
-      mGraphicsDriverUniforms(renderer)
+      mGraphicsDriverUniforms(renderer),
+      mSetupDrawInstructionCount(0),
+      mTotalSetupDrawInstructionCount(0)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::ContextVk");
     memset(&mClearColorValue, 0, sizeof(mClearColorValue));
@@ -1499,6 +1503,10 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
                                    const void *indices,
                                    DirtyBits dirtyBitMask)
 {
+    // Start performance counter
+    angle::PlatformMethods *platform = ANGLEPlatformCurrent();
+    uint64_t startInstructions       = platform->getCpuInstructions(platform);
+
     // Set any dirty bits that depend on draw call parameters or other objects.
     if (mode != mCurrentDrawMode)
     {
@@ -1592,10 +1600,15 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
 
     ASSERT(mState.getAndResetDirtyUniformBlocks().none());
 
+    // Stop performance counter and accumulate
+    uint64_t endInstructions = platform->getCpuInstructions(platform);
+    mSetupDrawInstructionCount += (endInstructions - startInstructions);
+
     return angle::Result::Continue;
 }
 
 angle::Result ContextVk::setupIndexedDraw(const gl::Context *context,
+
                                           gl::PrimitiveMode mode,
                                           GLsizei indexCount,
                                           GLsizei instanceCount,

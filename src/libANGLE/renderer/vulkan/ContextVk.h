@@ -1696,9 +1696,14 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     uint32_t mCommandsPendingSubmissionCount;
 
     GraphicsDriverUniforms mGraphicsDriverUniforms;
+
+    // Performance counters for setupDraw
+    uint64_t mSetupDrawInstructionCount;
+    uint64_t mTotalSetupDrawInstructionCount;
 };
 
 ANGLE_INLINE angle::Result ContextVk::endRenderPassIfTransformFeedbackBuffer(
+
     const vk::BufferHelper *buffer)
 {
     if (!mCurrentTransformFeedbackQueueSerial.valid() || !buffer ||

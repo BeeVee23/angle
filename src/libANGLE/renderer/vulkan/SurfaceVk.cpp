@@ -3045,6 +3045,11 @@ angle::Result WindowSurfaceVk::swapImpl(ContextVk *contextVk,
                                         const void *pNextChain,
                                         SurfaceSwapFeedback *feedback)
 {
+    contextVk->mShareGroupVk->mTotalSetupDrawInstructionCount +=
+        contextVk->mSetupDrawInstructionCount;
+    contextVk->mSetupDrawInstructionCount = 0;
+    contextVk->mShareGroupVk->mTotalFrames++;
+
     ANGLE_TRACE_EVENT0("gpu.angle", "WindowSurfaceVk::swapImpl");
 
     // prepareSwap() has already called vkAcquireNextImageKHR if necessary, but its results need to

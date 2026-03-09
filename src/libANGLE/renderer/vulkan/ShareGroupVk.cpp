@@ -62,13 +62,14 @@ bool ValidateIdenticalPriority(const egl::ContextMap &contexts, egl::ContextPrio
 
 ShareGroupVk::ShareGroupVk(const egl::ShareGroupState &state, vk::Renderer *renderer)
     : ShareGroupImpl(state),
+
       mRenderer(renderer),
       mCurrentFrameCount(0),
       mContextsPriority(egl::ContextPriority::InvalidEnum),
       mIsContextsPriorityLocked(false),
-      mLastMonolithicPipelineJobTime(0)
-{
-    mLastPruneTime = angle::GetCurrentSystemTime();
+      mLastMonolithicPipelineJobTime(0),
+      mTotalSetupDrawInstructionCount(0),
+      mTotalFrames(0) mLastPruneTime = angle::GetCurrentSystemTime();
 }
 
 void ShareGroupVk::onContextAdd()
@@ -182,12 +183,18 @@ void ShareGroupVk::onDestroy(const egl::Display *display)
     mMetaDescriptorPools[DescriptorSetIndex::UniformsAndXfb].destroy(mRenderer);
     mMetaDescriptorPools[DescriptorSetIndex::Texture].destroy(mRenderer);
     mMetaDescriptorPools[DescriptorSetIndex::UniformBuffers].destroy(mRenderer);
+
     mMetaDescriptorPools[DescriptorSetIndex::ShaderResource].destroy(mRenderer);
 
     mFramebufferCache.destroy(mRenderer);
     resetPrevTexture();
-}
 
+    if (mTotalFrames > 0)
+    {
+        INFO() << "Average setupDraw instruction count per frame: "
+               << mTotalSetupDrawInstructionCount / mTotalFrames;
+    }
+}
 angle::Result ShareGroupVk::onMutableTextureUpload(ContextVk *contextVk, TextureVk *newTexture)
 {
     return mTextureUpload.onMutableTextureUpload(contextVk, newTexture);
