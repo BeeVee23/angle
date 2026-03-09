@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b42ed5e_c66b6fa2",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-09T23:20:19Z",
+      "side": 1,
+      "message": "Is there a way to have `mGPUTimeNs` naturally be zero when the extension is not supported, rather than add a new feature bool?",
+      "range": {
+        "startLine": 628,
+        "startChar": 8,
+        "endLine": 628,
+        "endChar": 21
+      },
+      "revId": "bd1bf89e2c02147ea61d1c548f45acb1eeb42ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
