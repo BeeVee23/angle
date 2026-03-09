@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d20c2da0_fc410455",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-09T20:45:04Z",
+      "side": 1,
+      "message": "the perf test i added relies on this so i can call the same methods irrespective of the hasher being used. I can instead add passthrough methods like -\n```\n... Update (...)\n{\n    return update(...);\n}\n```\nwhere the uppercase versions are only used by perf test\n\nWDYT?",
+      "parentUuid": "8e129279_054943f3",
+      "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67ef50c9_03e2217f",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 3
