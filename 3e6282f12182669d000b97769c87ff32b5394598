@@ -183,6 +183,30 @@
       },
       "revId": "3e6282f12182669d000b97769c87ff32b5394598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b474a2e_60bb5ee8",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-09T20:43:08Z",
+      "side": 1,
+      "message": "Thought about this a bit more: with the skip behavior, isn\u0027t that restricted_trace_perf.py will skip these GLES1 traces if you specify --track-gpu-time? I don\u0027t think that is desired behavior, since people still want other metrics gets collected. For a single trace, skip is fine. But when run it with all traces, I don\u0027t think skip is desired. And this leaves them no choice but skip. In this case, I think return 0 is desired thank skip.",
+      "parentUuid": "981c872e_42469ef3",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 20
+      },
+      "revId": "3e6282f12182669d000b97769c87ff32b5394598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
