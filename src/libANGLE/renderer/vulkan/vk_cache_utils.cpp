@@ -8241,6 +8241,8 @@ angle::Result ComputePipelineCache::createPipeline(vk::ErrorContext *context,
 template <typename Hash>
 void GraphicsPipelineCache<Hash>::destroy(vk::ErrorContext *context)
 {
+    INFO() << "mPayload.size = " << mPayload.size() << " hitCount:" << mCacheStats.getHitCount()
+           << " missCount:" << mCacheStats.getMissCount();
     if (vk::ShouldDumpPipelineCacheGraph(context) && !mPayload.empty())
     {
         vk::DumpPipelineCacheGraph<Hash>(context, mPayload);
@@ -8262,6 +8264,8 @@ void GraphicsPipelineCache<Hash>::destroy(vk::ErrorContext *context)
 template <typename Hash>
 void GraphicsPipelineCache<Hash>::release(vk::ErrorContext *context)
 {
+    INFO() << "mPayload.size = " << mPayload.size() << " hitCount:" << mCacheStats.getHitCount()
+           << " missCount:" << mCacheStats.getMissCount();
     if (vk::ShouldDumpPipelineCacheGraph(context) && !mPayload.empty())
     {
         vk::DumpPipelineCacheGraph<Hash>(context, mPayload);

@@ -1088,6 +1088,7 @@ void ApplyPipelineCreationFeedback(ErrorContext *context,
         (feedback.flags & VK_PIPELINE_CREATION_FEEDBACK_APPLICATION_PIPELINE_CACHE_HIT_BIT) != 0;
 
     angle::VulkanPerfCounters &perfCounters = context->getPerfCounters();
+    INFO() << " cacheHit:" << cacheHit;
 
     if (cacheHit)
     {

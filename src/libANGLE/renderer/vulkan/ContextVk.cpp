@@ -1647,6 +1647,7 @@ angle::Result ContextVk::setupIndexedDraw(const gl::Context *context,
 
         if (shouldConvertUint8VkIndexType(indexType) && mGraphicsDirtyBits[DIRTY_BIT_INDEX_BUFFER])
         {
+            WARN() << "shouldConvertUint8VkIndexType ";
             ANGLE_VK_PERF_WARNING(this, GL_DEBUG_SEVERITY_LOW,
                                   "Potential inefficiency emulating uint8 vertex attributes due to "
                                   "lack of hardware support");
@@ -2102,7 +2103,7 @@ angle::Result ContextVk::createGraphicsPipeline()
     ANGLE_TRY(executableVk->getGraphicsPipeline(this, vk::GraphicsPipelineSubset::Complete,
                                                 *mGraphicsPipelineDesc, &descPtr,
                                                 &mCurrentGraphicsPipeline));
-
+    WARN() << " cacheHit:" << (mCurrentGraphicsPipeline != nullptr);
     // If no such pipeline exists:
     //
     // - If VK_EXT_graphics_pipeline_library is not supported, create a new monolithic pipeline
@@ -7115,6 +7116,7 @@ angle::Result ContextVk::initBufferForVertexConversion(ConversionBuffer *convers
                                                        size_t size,
                                                        vk::MemoryHostVisibility hostVisibility)
 {
+    WARN() << " size:" << size;
     vk::BufferHelper *bufferHelper = conversionBuffer->getBuffer();
     if (bufferHelper->valid())
     {

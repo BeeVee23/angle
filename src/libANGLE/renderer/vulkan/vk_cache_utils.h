@@ -2828,7 +2828,12 @@ class GraphicsPipelineCache final : public HasCacheStats<VulkanCacheType::Graphi
                                  vk::PipelineHelper **pipelineOut);
 
     // Helper for VulkanPipelineCachePerf that resets the object without destroying any object.
-    void reset() { mPayload.clear(); }
+    void reset()
+    {
+        INFO() << "mPayload.size=" << mPayload.size();
+
+        mPayload.clear();
+    }
 
   private:
     void addToCache(PipelineSource source,

@@ -637,6 +637,7 @@ angle::Result VertexArrayVk::convertIndexBufferCPU(ContextVk *contextVk,
     vk::Renderer *renderer = contextVk->getRenderer();
     size_t elementSize     = contextVk->getVkIndexTypeSize(indexType);
     const size_t amount    = elementSize * indexCount;
+    WARN() << "indexType:" << indexType << " indexCount:" << indexCount;
 
     // Applications often time draw a quad with two triangles. This is try to catch all the
     // common used element array buffer with pre-created BufferHelper objects to improve
