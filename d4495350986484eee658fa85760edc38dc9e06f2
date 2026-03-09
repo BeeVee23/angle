@@ -16,6 +16,23 @@
       "message": "lgtm\n\nThank you for taking this change!",
       "revId": "d4495350986484eee658fa85760edc38dc9e06f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a863dc_1663a2a5",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-09T19:18:43Z",
+      "side": 1,
+      "message": "Please undo this change as it\u0027s no longer needed.",
+      "revId": "d4495350986484eee658fa85760edc38dc9e06f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
