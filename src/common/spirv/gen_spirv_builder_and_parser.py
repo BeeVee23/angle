@@ -192,7 +192,9 @@ class Writer:
         self.grammar = load_grammar(self.path_prefix + SPIRV_GRAMMAR_FILE)
 
         # List of extensions needed by ANGLE
-        cherry_picked_extensions = {'SPV_EXT_fragment_shader_interlock'}
+        cherry_picked_extensions = {
+            'SPV_EXT_fragment_shader_interlock', 'SPV_EXT_demote_to_helper_invocation'
+        }
 
         # If an instruction has a parameter of these types, the instruction is ignored
         self.unsupported_kinds = set(['LiteralSpecConstantOpInteger'])
