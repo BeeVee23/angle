@@ -97,6 +97,9 @@ struct AccessChain
     // Whether all indices are literal.  Avoids looping through indices to determine this
     // information.
     bool areAllIndicesLiteral = true;
+    // Whether accessing gl_HelperInvocation.  With SPV_EXT_demote_to_helper_invocation, it's
+    // replaced with OpIsHelperInvocationEXT instead of OpLoad.
+    bool isHelperInvocation = false;
     // The number of components in the vector, if vector and swizzle is used.  This is cached to
     // avoid a type look up when handling swizzles.
     uint8_t swizzledVectorComponentCount = 0;
@@ -1031,6 +1034,15 @@ spirv::IdRef OutputSPIRVTraverser::accessChainLoad(NodeData *data,
                                  accessChain.preSwizzleTypeId, loadResult, accessChainId, nullptr);
             }
         }
+    }
+    else if (accessChain.isHelperInvocation)
+    {
+        // Special case for SPV_EXT_demote_to_helper_invocation, where the HelperInvocation built-in
+        // is ignored.  Once SPIR-V 1.6 is generated, OpIsHelperInvocationEXT should be removed and
+        // the HelperInvocation variable declared as Volatile instead.
+        loadResult = mBuilder.getNewId(decorations);
+        spirv::WriteIsHelperInvocationEXT(mBuilder.getSpirvCurrentFunctionBlock(),
+                                          accessChain.preSwizzleTypeId, loadResult);
     }
     else
     {
@@ -5052,6 +5064,16 @@ void OutputSPIRVTraverser::visitSymbol(TIntermSymbol *node)
         case EvqCullDistance:
             mBuilder.addCapability(spv::CapabilityCullDistance);
             break;
+        case EvqHelperInvocation:
+            if (mCompileOptions.useDemoteToHelperInvocation)
+            {
+                // When SPV_EXT_demote_to_helper_invocation is used, reads from HelperInvocation are
+                // replaced by OpIsHelperInvocationEXT.
+                mNodeData.back().accessChain.isHelperInvocation = true;
+                mBuilder.addCapability(spv::CapabilityDemoteToHelperInvocationEXT);
+                mBuilder.addExtension(SPIRVExtensions::DemoteToHelperInvocation);
+            }
+            break;
         default:
             break;
     }
@@ -6648,8 +6670,18 @@ bool OutputSPIRVTraverser::visitBranch(Visit visit, TIntermBranch *node)
     switch (node->getFlowOp())
     {
         case EOpKill:
-            spirv::WriteKill(mBuilder.getSpirvCurrentFunctionBlock());
-            mBuilder.terminateCurrentFunctionBlock();
+            if (mCompileOptions.useDemoteToHelperInvocation)
+            {
+                spirv::WriteDemoteToHelperInvocation(mBuilder.getSpirvCurrentFunctionBlock());
+                mBuilder.addCapability(spv::CapabilityDemoteToHelperInvocationEXT);
+                mBuilder.addExtension(SPIRVExtensions::DemoteToHelperInvocation);
+                // Note: this is not a branch instruction
+            }
+            else
+            {
+                spirv::WriteKill(mBuilder.getSpirvCurrentFunctionBlock());
+                mBuilder.terminateCurrentFunctionBlock();
+            }
             break;
         case EOpBreak:
             spirv::WriteBranch(mBuilder.getSpirvCurrentFunctionBlock(),
