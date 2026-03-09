@@ -16,6 +16,24 @@
       "message": "This seems to be a noop - I don\u0027t see any Android.bp changes in ag/38795431.",
       "revId": "3b562ae1e64574df3896d88db05c0a25794be1e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d033538f_478dbfd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-09T16:54:34Z",
+      "side": 1,
+      "message": "I also noticed that. I believe the last step in roller_aosp is actually only merging the common compiler flags of all architectures. Since this cfi flag is only for arm64, it never gets merged in. This means we never really have a problem in aosp, which is good thing. This change is still important, mainly the change in documentation so that when someone try to build ANGLE and compare to native GLES, we will not at disadvantage.",
+      "parentUuid": "7fafffc4_35ecd01a",
+      "revId": "3b562ae1e64574df3896d88db05c0a25794be1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
