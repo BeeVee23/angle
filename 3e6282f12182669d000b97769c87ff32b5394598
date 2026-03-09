@@ -207,6 +207,30 @@
       },
       "revId": "3e6282f12182669d000b97769c87ff32b5394598",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ef441a_65c02ab5",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-09T20:53:30Z",
+      "side": 1,
+      "message": "Hi @cnorthrop@google.com and @cclao@google.com,\n\nNot sure if we want to split this CL into two CLs:\n\n1. ANGLE to report GL_EXT_disjoint_timer_query, if GL ver. \u003e\u003d 2.0\n\n2. ANGLEPerTest -\u003e either reports 0 or skips the test, if GL_EXT_disjoint_timer_query is not available.\n\nWDYT?",
+      "parentUuid": "0b474a2e_60bb5ee8",
+      "range": {
+        "startLine": 1086,
+        "startChar": 12,
+        "endLine": 1086,
+        "endChar": 20
+      },
+      "revId": "3e6282f12182669d000b97769c87ff32b5394598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
