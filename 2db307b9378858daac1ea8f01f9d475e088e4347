@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37669f72_48f070fd",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-09T21:17:38Z",
+      "side": 1,
+      "message": "Done, let me know if it needs to be changed",
+      "parentUuid": "d20c2da0_fc410455",
+      "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ef50c9_03e2217f",
@@ -66,6 +84,24 @@
       "writtenOn": "2026-03-09T18:19:15Z",
       "side": 1,
       "message": "This can be a member function of `StreamingHasher` to avoid polluting the global scope, perhaps just called `append` or `appendValue`.",
+      "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e53f129_a9cc0fdd",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-09T21:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ef50c9_03e2217f",
       "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
