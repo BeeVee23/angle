@@ -22,6 +22,30 @@
       },
       "revId": "bd1bf89e2c02147ea61d1c548f45acb1eeb42ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889655d3_e29eb0f1",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-09T23:52:36Z",
+      "side": 1,
+      "message": "Thanks for the feedback, I tested it further, and you\u0027re right on this.\n\nThe mGPUTimeNs is naturally 0 per Trail, so there\u0027s no need to add new or change the logic in the ANGLE trace harness. The GPU time has been 0 all the way till the end of the test.\n\nTherefore, I reverted the change in the ANGLE test harness, and left the change only in the ANGLE driver to report the extension if ver. \u003e\u003d 2.0.",
+      "parentUuid": "7b42ed5e_c66b6fa2",
+      "range": {
+        "startLine": 628,
+        "startChar": 8,
+        "endLine": 628,
+        "endChar": 21
+      },
+      "revId": "bd1bf89e2c02147ea61d1c548f45acb1eeb42ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
