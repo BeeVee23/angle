@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4011d36_9f8475b4",
+        "filename": "src/libANGLE/MemoryProgramCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-09T21:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b63481a_9a3a832f",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "1b12de606e9470d66a93d7cc2e4e22c3e69e1644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39a9d9bc_22d7642c",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-09T21:22:23Z",
       "side": 1,
       "message": "`update`",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "1b12de606e9470d66a93d7cc2e4e22c3e69e1644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fef79f2_797a5088",
+        "filename": "src/libANGLE/MemoryProgramCache.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-09T21:40:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a9d9bc_22d7642c",
       "range": {
         "startLine": 59,
         "startChar": 15,
