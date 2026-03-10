@@ -311,6 +311,9 @@ config("internal_config") {
   if (angle_trace_events_ignore_timestamp) {
     defines += [ "ANGLE_TRACE_EVENTS_IGNORE_TIMESTAMP" ]
   }
+  if (build_with_chromium) {
+    defines += [ "ANGLE_REQUIRES_CRYPTO_HASHER=1" ]
+  }
 }
 
 config("constructor_and_destructor_warnings") {
