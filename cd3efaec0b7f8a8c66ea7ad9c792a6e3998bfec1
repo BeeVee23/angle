@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9db1312_0da5a5a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-10T23:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de4677ce_17ac7301",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "cd3efaec0b7f8a8c66ea7ad9c792a6e3998bfec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc4c1956_d662478b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-10T23:08:43Z",
       "side": 1,
       "message": "Can we keep three as they were?  I\u0027d prefer we get script errors if data is incorrect, vs silenting converting it.",
+      "range": {
+        "startLine": 1310,
+        "startChar": 42,
+        "endLine": 1310,
+        "endChar": 89
+      },
+      "revId": "cd3efaec0b7f8a8c66ea7ad9c792a6e3998bfec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1593df83_ba1f3e6b",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-10T23:40:52Z",
+      "side": 1,
+      "message": "This is much worse experience though, it just errors and you have no clue why, versus gemini generated code is nicely runs. But anyway, I am keeping it the way it was as you requested.",
+      "parentUuid": "f472aa9a_c996f580",
       "range": {
         "startLine": 1310,
         "startChar": 42,
