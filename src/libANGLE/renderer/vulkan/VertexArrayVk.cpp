@@ -1520,6 +1520,27 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             vertexDataBuffer = attribBufferHelper[mergedAttribIdx];
             startOffset      = (uintptr_t)attrib.pointer - range.startAddr;
         }
+        else if (!vertexFormat.getVertexLoadRequiresConversion() &&
+                 ClientBindingAligned(attrib, binding.getStride(),
+                                      vertexFormat.getVertexInputAlignment()))
+        {
+            ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
+            // Allocate space for startVertex + vertexCount so indexing will work.  If we don't
+            // start at zero all the indices will be off.
+            // Only vertexCount vertices will be used by the upcoming draw so that is all we copy.
+            stride = binding.getStride();
+            src += startVertex * stride;
+            size_t destOffset      = startVertex * stride;
+            size_t bytesToAllocate = (startVertex + vertexCount) * stride;
+
+            // Allocate buffer for results
+            ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
+                                                              &vertexDataBuffer));
+
+            ANGLE_TRY(StreamVertexData(contextVk, vertexDataBuffer, src, bytesToAllocate,
+                                       destOffset, vertexCount, stride, nullptr));
+            startOffset = 0;
+        }
         else
         {
             ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
