@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4677ce_17ac7301",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T23:08:43Z",
+      "side": 1,
+      "message": "Can you break this up to be more readable?\n```\n--power Include CPU/GPU power used per trace\n--cpu-inst Include cpu instruction count of gpu user mode driver per trace\n--memory Include CPU/GPU memory used per trace\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "cd3efaec0b7f8a8c66ea7ad9c792a6e3998bfec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4c1956_d662478b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T23:08:43Z",
+      "side": 1,
+      "message": "Looks good Charlie, just a couple of requests.",
+      "revId": "cd3efaec0b7f8a8c66ea7ad9c792a6e3998bfec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f472aa9a_c996f580",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T23:08:43Z",
+      "side": 1,
+      "message": "Can we keep three as they were?  I\u0027d prefer we get script errors if data is incorrect, vs silenting converting it.",
+      "range": {
+        "startLine": 1310,
+        "startChar": 42,
+        "endLine": 1310,
+        "endChar": 89
+      },
+      "revId": "cd3efaec0b7f8a8c66ea7ad9c792a6e3998bfec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
