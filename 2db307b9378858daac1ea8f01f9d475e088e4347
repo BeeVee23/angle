@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2c07508_2ca9ce6b",
+        "filename": "src/common/hash_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-10T03:54:54Z",
+      "side": 1,
+      "message": "Eh no, there\u0027s no use in duplicating them. Actually with the need to make it be used or not based on a build option, you\u0027d have to keep the interface compatible with the old hasher.\n\nSorry about that, please revert!",
+      "parentUuid": "37669f72_48f070fd",
+      "revId": "2db307b9378858daac1ea8f01f9d475e088e4347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67ef50c9_03e2217f",
         "filename": "src/common/hash_utils.h",
         "patchSetId": 3
