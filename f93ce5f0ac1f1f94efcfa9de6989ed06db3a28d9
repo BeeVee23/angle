@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ff8bcd_b98b2c41",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-10T21:19:13Z",
+      "side": 1,
+      "message": "\u003e angle_use_crypto_hash_for_program_blobs\n\nits not just program blobs, even shader blobs and pipeline cache blobs as well. Going with the more general `angle_use_crypto_hasher` instead",
+      "parentUuid": "3f3521b0_b9d07ced",
+      "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d5fd02_93fe521b",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181a72d5_dade48f9",
+        "filename": "src/libANGLE/MemoryProgramCache.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-10T21:19:13Z",
+      "side": 1,
+      "message": "no longer needed",
+      "parentUuid": "34d8dfe5_4b461ad9",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 75
+      },
+      "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a8ae782_82c7f967",
@@ -95,6 +137,24 @@
       "writtenOn": "2026-03-10T19:40:01Z",
       "side": 1,
       "message": "Please flip the true and false to avoid the easy-to-miss `!`.",
+      "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfb97e8_94d640cc",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-10T21:19:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8ae782_82c7f967",
       "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
