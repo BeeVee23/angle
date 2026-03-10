@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c4ac3f_dd5f4094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T23:13:00Z",
+      "side": 1,
+      "message": "Might be worth squashing this series so this becomes the default behavior with the first CL.",
+      "revId": "4159d7eca072e7e25915566c7931cbe1f922a02a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
