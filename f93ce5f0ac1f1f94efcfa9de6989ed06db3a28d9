@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f3521b0_b9d07ced",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-10T19:40:01Z",
+      "side": 1,
+      "message": "It\u0027s best to add a new gn arg, like `angle_use_crypto_hasher` (or maybe even more specific, like `angle_use_crypto_hash_for_program_blobs`), and initialize it with `build_with_chromium`.\n\nThen one could override it to true e.g. outside chromium builds if needed (like for testing)",
+      "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0d5fd02_93fe521b",
         "filename": "src/libANGLE/MemoryProgramCache.cpp",
         "patchSetId": 1
@@ -37,6 +54,47 @@
         "endLine": 226,
         "endChar": 75
       },
+      "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d8dfe5_4b461ad9",
+        "filename": "src/libANGLE/MemoryProgramCache.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-10T19:40:01Z",
+      "side": 1,
+      "message": "No big deal IMO",
+      "parentUuid": "c0d5fd02_93fe521b",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 75
+      },
+      "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8ae782_82c7f967",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-10T19:40:01Z",
+      "side": 1,
+      "message": "Please flip the true and false to avoid the easy-to-miss `!`.",
       "revId": "f93ce5f0ac1f1f94efcfa9de6989ed06db3a28d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
