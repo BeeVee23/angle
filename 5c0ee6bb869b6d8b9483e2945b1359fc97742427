@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74a2d94a_2f5024c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-10T17:55:16Z",
+      "side": 1,
+      "message": "If there is such needs to keep zeros, sure. I am not aware of the need to keep zeros right now. What I heard is opposite, people was \"resort to hiding columns in sheets\".",
+      "parentUuid": "676e8535_efd5c0af",
+      "revId": "5c0ee6bb869b6d8b9483e2945b1359fc97742427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13b2d688_f8307e42",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-10T02:28:35Z",
       "side": 1,
       "message": "`if args.cpu_inst`?",
+      "revId": "5c0ee6bb869b6d8b9483e2945b1359fc97742427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2006e63e_46d6b776",
+        "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-10T17:55:16Z",
+      "side": 1,
+      "message": "Lets do in the separate CL",
+      "parentUuid": "13b2d688_f8307e42",
       "revId": "5c0ee6bb869b6d8b9483e2945b1359fc97742427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
