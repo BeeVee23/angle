@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c464dd7_2377e65e",
+        "filename": "src/libANGLE/MemoryProgramCache.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-10T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848abf55_ff175e4e",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "d257ac8bf21b23cf891ebd515b8b31265e645f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4612d17_586410a3",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-03-10T19:33:05Z",
       "side": 1,
       "message": "How about not creating a `std::string` for this and use C string instead?",
+      "revId": "d257ac8bf21b23cf891ebd515b8b31265e645f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5dbacd2_57cbc89d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-10T21:17:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4612d17_586410a3",
       "revId": "d257ac8bf21b23cf891ebd515b8b31265e645f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
