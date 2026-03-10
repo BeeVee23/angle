@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "676e8535_efd5c0af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-10T03:59:13Z",
+      "side": 1,
+      "message": "Driving by: Someone\u0027s spreadsheet might have things set up to take these 17 columns as-is regardless of what data is gathered. I suggest adding an `--output-all-metrics` or something to output those zeros anyway.",
+      "revId": "5c0ee6bb869b6d8b9483e2945b1359fc97742427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13b2d688_f8307e42",
         "filename": "src/tests/restricted_traces/restricted_trace_perf.py",
         "patchSetId": 1
