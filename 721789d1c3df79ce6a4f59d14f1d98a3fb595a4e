@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a523e9_17bfd348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "Some minor nits and questions, LGTM though.",
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64726c99_ba927a99",
+        "filename": "src/common/spirv/gen_spirv_builder_and_parser.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "Possibly worth a quick comment saying these are exposed in Vulkan with:\n```\nVK_EXT_fragment_shader_interlock\nVK_EXT_shader_demote_to_helper_invocation\n```\nUnless you want this to be API agnostic.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 44
+      },
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e36cd2b_d993beac",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "Would be cleaner as `IsAccssChainHelperInvocation` to match `IsAccessChainRValue`, which is similarly a one liner, maybe with an assert to ensure they can\u0027t both be true.",
+      "range": {
+        "startLine": 1038,
+        "startChar": 13,
+        "endLine": 1038,
+        "endChar": 44
+      },
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ef189a_f955aea8",
+        "filename": "src/compiler/translator/spirv/OutputSPIRV.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6678,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "suggsted addtion: `\"so, no need to terminate the block\"`",
+      "range": {
+        "startLine": 6678,
+        "startChar": 25,
+        "endLine": 6678,
+        "endChar": 57
+      },
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a137d5a7_b597ca47",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 22566,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "typo: an",
+      "range": {
+        "startLine": 22566,
+        "startChar": 50,
+        "endLine": 22566,
+        "endChar": 53
+      },
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d65aab1_4b2f2cc9",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 22605,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "Can you add a comment clarifying when `gl_HelperInvocation` will be true/false?",
+      "range": {
+        "startLine": 22605,
+        "startChar": 65,
+        "endLine": 22605,
+        "endChar": 84
+      },
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c32c471_ad29d517",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 22709,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-10T20:22:36Z",
+      "side": 1,
+      "message": "Not clear what these values refer to.",
+      "range": {
+        "startLine": 22709,
+        "startChar": 41,
+        "endLine": 22709,
+        "endChar": 54
+      },
+      "revId": "721789d1c3df79ce6a4f59d14f1d98a3fb595a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
