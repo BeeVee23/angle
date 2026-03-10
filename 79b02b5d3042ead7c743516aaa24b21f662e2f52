@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11c5e13_fb0912b2",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-10T19:21:47Z",
+      "side": 1,
+      "message": "We tend to not use `auto` except for iterators and the like. You can `using` the `vector\u003cdeque\u003c...\u003e\u003e` type in the class and use that here, which is more easily `grep`pable.",
+      "revId": "79b02b5d3042ead7c743516aaa24b21f662e2f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
