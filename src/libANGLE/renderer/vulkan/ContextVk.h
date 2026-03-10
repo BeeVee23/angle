@@ -1105,7 +1105,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     angle::Result setupDraw(const gl::Context *context,
                             gl::PrimitiveMode mode,
-                            GLint firstVertexOrInvalid,
+                            GLint *firstVertexOrInvalid,
                             GLsizei vertexOrIndexCount,
                             GLsizei instanceCount,
                             gl::DrawElementsType indexTypeOrInvalid,

@@ -1502,7 +1502,7 @@ angle::Result ContextVk::onFrameBoundary(const gl::Context *contextGL)
 
 angle::Result ContextVk::setupDraw(const gl::Context *context,
                                    gl::PrimitiveMode mode,
-                                   GLint firstVertexOrInvalid,
+                                   GLint *firstVertexOrInvalid,
                                    GLsizei vertexOrIndexCount,
                                    GLsizei instanceCount,
                                    gl::DrawElementsType indexTypeOrInvalid,
@@ -1567,13 +1567,13 @@ angle::Result ContextVk::setupDraw(const gl::Context *context,
     if (getFeatures().emulateTransformFeedback.enabled &&
         mState.isTransformFeedbackActiveUnpaused())
     {
-        ASSERT(firstVertexOrInvalid != -1);
+        ASSERT(*firstVertexOrInvalid != -1);
         TransformFeedbackVk *transformFeedbackVk =
             vk::GetImpl(mState.getCurrentTransformFeedback());
         std::array<int32_t, 4> &bufferOffsets = mGraphicsDriverUniforms.updateTransformFeedbackData(
             static_cast<int32_t>(vertexOrIndexCount));
 
-        transformFeedbackVk->getBufferOffsets(this, firstVertexOrInvalid, bufferOffsets.data(),
+        transformFeedbackVk->getBufferOffsets(this, *firstVertexOrInvalid, bufferOffsets.data(),
                                               bufferOffsets.size());
         mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
     }
@@ -1688,8 +1688,9 @@ angle::Result ContextVk::setupIndexedDraw(const gl::Context *context,
     }
 
     mCurrentIndexBuffer = vertexArrayVk->getCurrentElementArrayBuffer();
-    return setupDraw(context, mode, 0, indexCount, instanceCount, indexType, indices,
-                     mIndexedDirtyBitsMask);
+    GLint firstVertexOrInvalid = 0;
+    return setupDraw(context, mode, &firstVertexOrInvalid, indexCount, instanceCount, indexType,
+                     indices, mIndexedDirtyBitsMask);
 }
 
 angle::Result ContextVk::setupIndirectDraw(const gl::Context *context,
@@ -1710,7 +1711,7 @@ angle::Result ContextVk::setupIndirectDraw(const gl::Context *context,
             flushCommandsAndEndRenderPass(RenderPassClosureReason::XfbWriteThenIndirectDrawBuffer));
     }
 
-    ANGLE_TRY(setupDraw(context, mode, firstVertex, vertexCount, instanceCount,
+    ANGLE_TRY(setupDraw(context, mode, &firstVertex, vertexCount, instanceCount,
                         gl::DrawElementsType::InvalidEnum, nullptr, dirtyBitMask));
 
     // Process indirect buffer after render pass has started.
@@ -1821,8 +1822,8 @@ angle::Result ContextVk::setupLineLoopDraw(const gl::Context *context,
     mCurrentDrawElementsType = indexTypeOrInvalid != gl::DrawElementsType::InvalidEnum
                                    ? indexTypeOrInvalid
                                    : gl::DrawElementsType::UnsignedInt;
-    return setupDraw(context, mode, firstVertex, vertexOrIndexCount, 1, indexTypeOrInvalid, indices,
-                     mIndexedDirtyBitsMask);
+    return setupDraw(context, mode, &firstVertex, vertexOrIndexCount, 1, indexTypeOrInvalid,
+                     indices, mIndexedDirtyBitsMask);
 }
 
 angle::Result ContextVk::setupDispatch(const gl::Context *context)
@@ -3847,7 +3848,7 @@ angle::Result ContextVk::drawArrays(const gl::Context *context,
     }
     else
     {
-        ANGLE_TRY(setupDraw(context, mode, first, count, 1, gl::DrawElementsType::InvalidEnum,
+        ANGLE_TRY(setupDraw(context, mode, &first, count, 1, gl::DrawElementsType::InvalidEnum,
                             nullptr, mNonIndexedDirtyBitsMask));
         mRenderPassCommandBuffer->draw(clampedVertexCount, first);
     }
@@ -3871,7 +3872,7 @@ angle::Result ContextVk::drawArraysInstanced(const gl::Context *context,
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(setupDraw(context, mode, first, count, instances, gl::DrawElementsType::InvalidEnum,
+    ANGLE_TRY(setupDraw(context, mode, &first, count, instances, gl::DrawElementsType::InvalidEnum,
                         nullptr, mNonIndexedDirtyBitsMask));
     mRenderPassCommandBuffer->drawInstanced(gl::GetClampedVertexCount<uint32_t>(count), instances,
                                             first);
@@ -3896,7 +3897,7 @@ angle::Result ContextVk::drawArraysInstancedBaseInstance(const gl::Context *cont
         return angle::Result::Continue;
     }
 
-    ANGLE_TRY(setupDraw(context, mode, first, count, instances, gl::DrawElementsType::InvalidEnum,
+    ANGLE_TRY(setupDraw(context, mode, &first, count, instances, gl::DrawElementsType::InvalidEnum,
                         nullptr, mNonIndexedDirtyBitsMask));
     mRenderPassCommandBuffer->drawInstancedBaseInstance(gl::GetClampedVertexCount<uint32_t>(count),
                                                         instances, first, baseInstance);

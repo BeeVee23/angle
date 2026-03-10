@@ -45,7 +45,7 @@ class VertexArrayVk : public VertexArrayImpl
     angle::Result updateDefaultAttrib(ContextVk *contextVk, size_t attribIndex);
 
     angle::Result updateStreamedAttribs(const gl::Context *context,
-                                        GLint firstVertex,
+                                        GLint *firstVertex,
                                         GLsizei vertexOrIndexCount,
                                         GLsizei instanceCount,
                                         gl::DrawElementsType indexTypeOrInvalid,

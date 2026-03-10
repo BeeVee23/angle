@@ -1361,7 +1361,7 @@ angle::Result VertexArrayVk::syncNeedsConversionAttrib(ContextVk *contextVk,
 // Handle copying client attribs and/or expanding attrib buffer in case where attribute
 // divisor value has to be emulated.
 angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
-                                                   GLint firstVertex,
+                                                   GLint *firstVertex,
                                                    GLsizei vertexOrIndexCount,
                                                    GLsizei instanceCount,
                                                    gl::DrawElementsType indexTypeOrInvalid,
@@ -1383,7 +1383,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
 
     GLint startVertex;
     size_t vertexCount;
-    ANGLE_TRY(GetVertexRangeInfo(context, firstVertex, vertexOrIndexCount, indexTypeOrInvalid,
+    ANGLE_TRY(GetVertexRangeInfo(context, *firstVertex, vertexOrIndexCount, indexTypeOrInvalid,
                                  indices, 0, &startVertex, &vertexCount));
 
     ASSERT(vertexCount > 0);
@@ -1417,7 +1417,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         const uint8_t *src                 = static_cast<const uint8_t *>(attrib.pointer);
         uint32_t divisor                   = binding.getDivisor();
 
-        GLuint stride            = pixelBytes;
+        GLuint dstStride         = pixelBytes;
         VkDeviceSize startOffset = 0;
         if (divisor > 0)
         {
@@ -1427,7 +1427,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                 // Divisor will be set to 1 & so update buffer to have 1 attrib per instance. Make
                 // sure we do multiplication with uint64_t in case the result is more than 32 bit.
                 // We will let buffer allocation code handle the failure if needed.
-                size_t bytesToAllocate = static_cast<size_t>(instanceCount) * stride;
+                size_t bytesToAllocate = static_cast<size_t>(instanceCount) * dstStride;
 
                 // Allocate buffer for results
                 ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
@@ -1452,7 +1452,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
 
                         ANGLE_TRY(StreamVertexDataWithDivisor(
                             contextVk, vertexDataBuffer, src, bytesToAllocate, binding.getStride(),
-                            stride, vertexFormat.getVertexLoadFunction(), divisor, numVertices));
+                            dstStride, vertexFormat.getVertexLoadFunction(), divisor, numVertices));
 
                         ANGLE_TRY(bufferVk->unmapReadAccessOnly(contextVk));
                     }
@@ -1468,7 +1468,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                     size_t numVertices = instanceCount;
                     ANGLE_TRY(StreamVertexDataWithDivisor(
                         contextVk, vertexDataBuffer, src, bytesToAllocate, binding.getStride(),
-                        stride, vertexFormat.getVertexLoadFunction(), divisor, numVertices));
+                        dstStride, vertexFormat.getVertexLoadFunction(), divisor, numVertices));
                 }
 
                 divisor = 1;
@@ -1477,7 +1477,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             {
                 ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
                 size_t count           = UnsignedCeilDivide(instanceCount, divisor);
-                size_t bytesToAllocate = count * stride;
+                size_t bytesToAllocate = count * dstStride;
 
                 // Allocate buffer for results
                 ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
@@ -1505,7 +1505,7 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
             size_t mergedAttribIdx      = mergedIndexes[attribIndex];
             const AttributeRange &range = mergedRanges[mergedAttribIdx];
-            stride                      = binding.getStride();
+            dstStride                   = binding.getStride();
             if (attribBufferHelper[mergedAttribIdx] == nullptr)
             {
                 size_t destOffset      = range.copyStartAddr - range.startAddr;
@@ -1515,10 +1515,37 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
                 ANGLE_TRY(StreamVertexData(contextVk, attribBufferHelper[mergedAttribIdx],
                                            (const uint8_t *)range.copyStartAddr,
                                            bytesToAllocate - destOffset, destOffset, vertexCount,
-                                           stride, nullptr));
+                                           dstStride, nullptr));
             }
             vertexDataBuffer = attribBufferHelper[mergedAttribIdx];
             startOffset      = (uintptr_t)attrib.pointer - range.startAddr;
+        }
+        else if (!vertexFormat.getVertexLoadRequiresConversion() &&
+                 ClientBindingAligned(attrib, binding.getStride(),
+                                      vertexFormat.getVertexInputAlignment()))
+        {
+            ASSERT(getVertexArrayBuffer(attrib.bindingIndex) == nullptr);
+            // Allocate space for startVertex + vertexCount so indexing will work.  If we don't
+            // start at zero all the indices will be off.
+            // Only vertexCount vertices will be used by the upcoming draw so that is all we copy.
+            dstStride = binding.getStride();
+            src += startVertex * dstStride;
+            size_t bytesToAllocate = vertexCount * dstStride;
+
+            // Allocate buffer for results
+            ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
+                                                              &vertexDataBuffer));
+
+            if (src == nullptr)
+            {
+                return angle::Result::Continue;
+            }
+            uint8_t *dst = vertexDataBuffer->getMappedMemory();
+            memcpy(dst, src, bytesToAllocate);
+            ANGLE_TRY(vertexDataBuffer->flush(renderer));
+
+            *firstVertex = 0;
+            startOffset  = 0;
         }
         else
         {
@@ -1527,8 +1554,8 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
             // start at zero all the indices will be off.
             // Only vertexCount vertices will be used by the upcoming draw so that is all we copy.
             src += startVertex * binding.getStride();
-            size_t destOffset      = startVertex * stride;
-            size_t bytesToAllocate = (startVertex + vertexCount) * stride;
+            size_t destOffset      = startVertex * dstStride;
+            size_t bytesToAllocate = (startVertex + vertexCount) * dstStride;
 
             // Allocate buffer for results
             ANGLE_TRY(contextVk->allocateStreamedVertexBuffer(attribIndex, bytesToAllocate,
@@ -1558,9 +1585,9 @@ angle::Result VertexArrayVk::updateStreamedAttribs(const gl::Context *context,
         }
         mCurrentArrayBufferOffsets[attribIndex]  = bufferOffset + startOffset;
         mCurrentArrayBufferSizes[attribIndex]       = bufferSize - startOffset;
-        if (mVertexInputBindingDescs[attribIndex].stride != stride)
+        if (mVertexInputBindingDescs[attribIndex].stride != dstStride)
         {
-            mVertexInputBindingDescs[attribIndex].stride = stride;
+            mVertexInputBindingDescs[attribIndex].stride = dstStride;
             strideDirtyAttribMaskOut->set(attribIndex);
         }
         setVertexInputBindingDescDivisor(renderer, attribIndex, divisor);
