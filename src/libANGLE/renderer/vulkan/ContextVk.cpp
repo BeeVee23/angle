@@ -2376,6 +2376,7 @@ angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirt
         return angle::Result::Continue;
     }
 
+    uint64_t prevSubmitCommandCount = mSubmitCommandsCount;
     // If the render pass needs to be recreated, close it using the special mid-dirty-bit-handling
     // function, so later dirty bits can be set.
     if (mRenderPassCommands->started())
@@ -2384,7 +2385,13 @@ angle::Result ContextVk::handleDirtyGraphicsRenderPass(DirtyBits::Iterator *dirt
                                                dirtyBitMask & ~DirtyBits{DIRTY_BIT_RENDER_PASS},
                                                RenderPassClosureReason::AlreadySpecifiedElsewhere));
     }
-    else if (mState.getDrawFramebuffer()->getState().isMultiview())
+
+    // If we are using vulkan secondary command buffer, or flushDirtyGraphicsRenderPass end up did
+    // command buffer submission, or multiview is enabled, we have to process
+    // DIRTY_BIT_DRIVER_UNIFORMS on the dirty bits iterator that's being processed right now.
+    if (!vk::RenderPassCommandBuffer::ExecutesInline() ||
+        prevSubmitCommandCount != mSubmitCommandsCount ||
+        mState.getDrawFramebuffer()->getState().isMultiview())
     {
         // Spec: When multiview is enabled, ... push constants must be set before they are used.
         mGraphicsDriverUniforms.setAllDirtyBits();
@@ -7841,15 +7848,6 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     // Set dirty bits if render pass was open (and thus will be closed).
     mGraphicsDirtyBits |= mNewRenderPassDirtyBits;
 
-    // If we are using vulkan renderPass command buffer, or when multiview is enabled, push
-    // constants must be set before they are used.
-    if (!vk::RenderPassCommandBuffer::ExecutesInline() ||
-        (mState.getDrawFramebuffer() != nullptr &&
-         mState.getDrawFramebuffer()->getState().isMultiview()))
-    {
-        invalidateGraphicsDriverUniforms();
-    }
-
     mCurrentTransformFeedbackQueueSerial = QueueSerial();
 
     onRenderPassFinished(reason);
@@ -7970,17 +7968,6 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
     // Set dirty bits that need processing on new render pass on the dirty bits iterator that's
     // being processed right now.
     dirtyBitsIterator->setLaterBits(mNewRenderPassDirtyBits & dirtyBitMask);
-
-    // If we are using vulkan secondary command buffer, or flushCommandsAndEndRenderPass end up did
-    // command buffer submission, or multiview is enabled, we have to process
-    // DIRTY_BIT_DRIVER_UNIFORMS on the dirty bits iterator that's being processed right now.
-    if (!vk::RenderPassCommandBuffer::ExecutesInline() ||
-        prevSubmitCommandCount != mSubmitCommandsCount ||
-        mState.getDrawFramebuffer()->getState().isMultiview())
-    {
-        mGraphicsDriverUniforms.setAllDirtyBits();
-        dirtyBitsIterator->setLaterBit(DIRTY_BIT_DRIVER_UNIFORMS);
-    }
 
     // Additionally, make sure any dirty bits not included in the mask are left for future
     // processing.  Note that |dirtyBitMask| is removed from |mNewGraphicsCommandBufferDirtyBits|
