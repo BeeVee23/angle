@@ -16,6 +16,24 @@
       "message": "Chatted offline. If we move all the logic for setting dirty bits here (where the render pass starts), the CL becomes more straightforward.\n\nBoth `flushDirtyGraphicsRenderPass()` and `flushCommandsAndEndRenderPassWithoutSubmit()` are at the end of a render pass, and they are making decisions about future render passes (but we don\u0027t know if the future render passes are going to be multiview). And removing multiview from the conditions of those functions leaves only the `ExecutesInline()` check, which can be moved here, right?",
       "revId": "d579d0b2eada7092c958af275b0933858493a4b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b8fe2c_b7a9faeb",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 33
+      },
+      "lineNbr": 2387,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-10T23:53:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ac5974b8_399b52e2",
+      "revId": "d579d0b2eada7092c958af275b0933858493a4b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
