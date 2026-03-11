@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d5eeb6_b19e6c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-11T17:36:26Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "5add991a69029a7e63c7426e62057b0704c1aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09f2e38_053d290c",
+        "filename": "src/libANGLE/renderer/wgpu/FramebufferWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-11T17:36:26Z",
+      "side": 1,
+      "message": "Instead of passing both source and dest, can you just pass one and call this function twice?\n\nAlso how about `getBlitImageAndSize`?",
+      "range": {
+        "startLine": 1004,
+        "startChar": 41,
+        "endLine": 1010,
+        "endChar": 70
+      },
+      "revId": "5add991a69029a7e63c7426e62057b0704c1aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9469aaa_b4c401c9",
+        "filename": "src/libANGLE/renderer/wgpu/TextureWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-11T17:36:26Z",
+      "side": 1,
+      "message": "nit: can be `RenderTargetLevels`",
+      "range": {
+        "startLine": 650,
+        "startChar": 8,
+        "endLine": 650,
+        "endChar": 50
+      },
+      "revId": "5add991a69029a7e63c7426e62057b0704c1aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75031dfe_a50fe3cd",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-11T17:36:26Z",
+      "side": 1,
+      "message": "nit: switch?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "5add991a69029a7e63c7426e62057b0704c1aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9edf98_304785b6",
+        "filename": "src/libANGLE/renderer/wgpu/UtilsWgpu.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-11T17:36:26Z",
+      "side": 1,
+      "message": "This might need to be something like: \n```\n{ WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT, WGPU_BIND_GROUP_LAYOUT_ENTRY_INIT },\n```",
+      "range": {
+        "startLine": 292,
+        "startChar": 45,
+        "endLine": 292,
+        "endChar": 47
+      },
+      "revId": "5add991a69029a7e63c7426e62057b0704c1aaad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
