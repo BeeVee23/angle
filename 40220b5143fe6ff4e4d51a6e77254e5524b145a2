@@ -51,6 +51,41 @@
       "parentUuid": "7e0a8657_f356c6a1",
       "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21878e3d_61e12e3c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T17:09:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "88f4995e_a2061d1e",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcf5e39_68c7b9ce",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T17:09:06Z",
+      "side": 1,
+      "message": "Any reason this is dynamically allocated?\n\n```suggestion\n    GraphicsDriverUniforms mGraphicsDriverUniforms;\n```",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
