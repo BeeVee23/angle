@@ -33,6 +33,24 @@
       "message": "Hmm I don\u0027t love this. This file is our public interface, there shouldn\u0027t be such an `ifdef` here (imagine someone building and shipping angle and headers, then apps use it with a mismatching `#define` and can\u0027t link, like how `libfoo` and `libfoo-dev` packages ship on Debian).\n\nInstead, you can adjust the comment to explain the difference in the hash based on build flag, but make the public interface always use the existing 20-byte key. Where in the code we call `PlatformMethods::cacheProgram`, it can add the 4-byte padding just to make it compile; that path won\u0027t be used outside Chrome anyway, and Chrome uses 20-byte keys so there\u0027s no overhead either way.",
       "revId": "859d74000e14a4b29fd864d80f610f8b63e8d486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce43835_8bdd7062",
+        "filename": "include/platform/PlatformMethods.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-11T12:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56403497_ed4bf3fe",
+      "revId": "859d74000e14a4b29fd864d80f610f8b63e8d486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
