@@ -33,6 +33,24 @@
       "message": "Alternatively, `flushCommandsAndEndRenderPass` could return a bool that says whether submission happened (it\u0027s simply true except for the early return case). Then `flushDirtyGraphicsRenderPass` can `setLaterBits` itself. It\u0027s probably a little cleaner that way because `flushDirtyGraphicsRenderPass` is already responsible for dealing with `dirtyBitsIterator`",
       "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f4995e_a2061d1e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-11T16:44:23Z",
+      "side": 1,
+      "message": "That was PS33 does, which means you will have multi-places adding DIRTY_BIT_DRIVER_UNIFORMS. This PS makes it one place dealing with this, which I think is better as we discussed off Gerrit.",
+      "parentUuid": "7e0a8657_f356c6a1",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
