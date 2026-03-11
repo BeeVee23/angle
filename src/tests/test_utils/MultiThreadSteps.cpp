@@ -32,7 +32,27 @@ void RunLockStepThreadsWithSize(EGLWindow *window,
                                 LockStepThreadFunc threadFuncs[])
 {
     EGLDisplay dpy   = window->getDisplay();
-    EGLConfig config = window->getConfig();
+    EGLConfig config = EGL_NO_CONFIG_KHR;
+    EGLint renderableType;
+    EXPECT_TRUE(eglGetConfigAttrib(dpy, window->getConfig(), EGL_RENDERABLE_TYPE, &renderableType));
+
+    EGLint count     = 0;
+    EGLint attribs[] = {EGL_RED_SIZE,
+                        8,
+                        EGL_GREEN_SIZE,
+                        8,
+                        EGL_BLUE_SIZE,
+                        8,
+                        EGL_ALPHA_SIZE,
+                        8,
+                        EGL_RENDERABLE_TYPE,
+                        renderableType,
+                        EGL_SURFACE_TYPE,
+                        EGL_PBUFFER_BIT,
+                        EGL_NONE};
+
+    EXPECT_TRUE(eglChooseConfig(dpy, attribs, &config, 1, &count));
+    EXPECT_TRUE(count > 0);
 
     // Initialize the pbuffer and context
     EGLint pbufferAttributes[] = {

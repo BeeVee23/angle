@@ -50,6 +50,31 @@ class MultithreadingTest : public ANGLETest<>
     }
     bool hasGLSyncExtension() const { return IsGLExtensionEnabled("GL_OES_EGL_sync"); }
 
+    bool chooseConfig(EGLConfig *config) const
+    {
+        bool result  = false;
+        EGLint count = 0;
+        EGLint clientVersion =
+            GetParam().majorVersion == 3 ? EGL_OPENGL_ES3_BIT : EGL_OPENGL_ES2_BIT;
+        EGLint attribs[] = {EGL_RED_SIZE,
+                            8,
+                            EGL_GREEN_SIZE,
+                            8,
+                            EGL_BLUE_SIZE,
+                            8,
+                            EGL_ALPHA_SIZE,
+                            8,
+                            EGL_RENDERABLE_TYPE,
+                            clientVersion,
+                            EGL_SURFACE_TYPE,
+                            EGL_PBUFFER_BIT,
+                            EGL_NONE};
+
+        result = eglChooseConfig(getEGLWindow()->getDisplay(), attribs, config, 1, &count);
+        EXPECT_EGL_TRUE(result && (count > 0));
+        return result;
+    }
+
     EGLContext createMultithreadedContext(EGLWindow *window, EGLContext shareCtx)
     {
         EGLint attribs[] = {EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE, mVirtualizationGroup++,
@@ -71,7 +96,8 @@ class MultithreadingTest : public ANGLETest<>
 
         EGLWindow *window = getEGLWindow();
         EGLDisplay dpy    = window->getDisplay();
-        EGLConfig config  = window->getConfig();
+        EGLConfig config  = EGL_NO_CONFIG_KHR;
+        EXPECT_TRUE(chooseConfig(&config));
 
         constexpr EGLint kPBufferSize = 256;
 
@@ -272,7 +298,8 @@ TEST_P(MultithreadingTest, MultiContextDeleteDraw)
 
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
-    EGLConfig config  = window->getConfig();
+    EGLConfig config  = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
 
     std::thread t1 = std::thread([&]() {
         // 5000 is chosen here as it reliably reproduces the former crash.
@@ -601,8 +628,9 @@ TEST_P(MultithreadingTest, CreateMultiSharedContextAndDraw)
     ANGLE_SKIP_TEST_IF(!(IsWindows() || IsLinux() || IsMac()) || IsOzone());
     EGLWindow *window             = getEGLWindow();
     EGLDisplay dpy                = window->getDisplay();
-    EGLConfig config              = window->getConfig();
+    EGLConfig config              = EGL_NO_CONFIG_KHR;
     constexpr EGLint kPBufferSize = 256;
+    EXPECT_TRUE(chooseConfig(&config));
 
     // Initialize the pbuffer and context
     EGLint pbufferAttributes[] = {
@@ -934,9 +962,10 @@ void MultithreadingTestES3::textureThreadFunction(bool useDraw)
 {
     EGLWindow *window  = getEGLWindow();
     EGLDisplay dpy     = window->getDisplay();
-    EGLConfig config   = window->getConfig();
+    EGLConfig config   = EGL_NO_CONFIG_KHR;
     EGLSurface surface = EGL_NO_SURFACE;
     EGLContext ctx     = EGL_NO_CONTEXT;
+    EXPECT_TRUE(chooseConfig(&config));
 
     // Initialize the pbuffer and context
     EGLint pbufferAttributes[] = {
@@ -2199,7 +2228,8 @@ TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriority)
     // Initialize contexts
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
-    EGLConfig config  = window->getConfig();
+    EGLConfig config  = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
 
     // Large enough texture to catch timing problems.
     constexpr GLsizei kTexSize       = 1024;
@@ -2399,7 +2429,8 @@ TEST_P(MultithreadingTestES3, RenderThenSampleInNewContextWithDifferentPriority)
     // Initialize contexts
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
-    EGLConfig config  = window->getConfig();
+    EGLConfig config  = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
 
     // Large enough texture to catch timing problems.
     constexpr GLsizei kTexSize       = 1024;
@@ -2604,7 +2635,8 @@ TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriorityUsingEGLIm
     // Initialize contexts
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
-    EGLConfig config  = window->getConfig();
+    EGLConfig config  = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
 
     ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(dpy, "EGL_KHR_image_base"));
     ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(dpy, "EGL_KHR_gl_texture_2D_image"));
@@ -2822,7 +2854,8 @@ TEST_P(MultithreadingTestES3, ContextPriorityMixing)
     // Initialize contexts
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
-    EGLConfig config  = window->getConfig();
+    EGLConfig config  = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(&config));
 
     // Large enough texture to catch timing problems.
     constexpr GLsizei kTexSize       = 1024;
