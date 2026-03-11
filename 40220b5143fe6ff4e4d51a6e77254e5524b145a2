@@ -122,6 +122,24 @@
       "parentUuid": "9caab4af_3197b1ec",
       "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d38a32_878c6445",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-11T17:25:46Z",
+      "side": 1,
+      "message": "I think better way to fix it is to have vk_renderer.h not include vk_helpers.h. renderer.h is used by so many classes, it ought to be lower level object in the ladder.",
+      "parentUuid": "ea96574c_a33403e3",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
