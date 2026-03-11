@@ -60,6 +60,29 @@ class EGLContextSharingTest : public ANGLETest<>
         getEGLWindow()->makeCurrent();
     }
 
+    bool chooseConfig(EGLDisplay dpy, EGLConfig *config) const
+    {
+        bool result  = false;
+        EGLint count = 0;
+        EGLint clientVersion =
+            GetParam().majorVersion == 3 ? EGL_OPENGL_ES3_BIT : EGL_OPENGL_ES2_BIT;
+        EGLint attribs[] = {EGL_RED_SIZE,
+                            8,
+                            EGL_GREEN_SIZE,
+                            8,
+                            EGL_BLUE_SIZE,
+                            8,
+                            EGL_RENDERABLE_TYPE,
+                            clientVersion,
+                            EGL_SURFACE_TYPE,
+                            EGL_WINDOW_BIT | EGL_PBUFFER_BIT,
+                            EGL_NONE};
+
+        result = eglChooseConfig(dpy, attribs, config, 1, &count);
+        EXPECT_EGL_TRUE(result && (count > 0));
+        return result;
+    }
+
     EGLContext mContexts[2] = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
     GLuint mTexture;
 };
@@ -103,30 +126,6 @@ class EGLContextSharingTestNoFixture : public EGLContextSharingTest
         mOsWindow->destroy();
         OSWindow::Delete(&mOsWindow);
         ASSERT_EGL_SUCCESS() << "Error during test TearDown";
-    }
-
-    bool chooseConfig(EGLConfig *config) const
-    {
-        bool result          = false;
-        EGLint count         = 0;
-        EGLint clientVersion = mMajorVersion == 3 ? EGL_OPENGL_ES3_BIT : EGL_OPENGL_ES2_BIT;
-        EGLint attribs[]     = {EGL_RED_SIZE,
-                                8,
-                                EGL_GREEN_SIZE,
-                                8,
-                                EGL_BLUE_SIZE,
-                                8,
-                                EGL_ALPHA_SIZE,
-                                8,
-                                EGL_RENDERABLE_TYPE,
-                                clientVersion,
-                                EGL_SURFACE_TYPE,
-                                EGL_WINDOW_BIT | EGL_PBUFFER_BIT,
-                                EGL_NONE};
-
-        result = eglChooseConfig(mDisplay, attribs, config, 1, &count);
-        EXPECT_EGL_TRUE(result && (count > 0));
-        return result;
     }
 
     bool createContext(EGLConfig config,
@@ -601,7 +600,8 @@ TEST_P(EGLContextSharingTest, DeleteReaderOfSharedTexture)
     // Initialize contexts
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
-    EGLConfig config  = window->getConfig();
+    EGLConfig config  = EGL_NO_CONFIG_KHR;
+    EXPECT_TRUE(chooseConfig(dpy, &config));
 
     constexpr size_t kThreadCount    = 2;
     EGLSurface surface[kThreadCount] = {EGL_NO_SURFACE, EGL_NO_SURFACE};
@@ -609,12 +609,20 @@ TEST_P(EGLContextSharingTest, DeleteReaderOfSharedTexture)
 
     EGLint pbufferAttributes[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE, EGL_NONE};
 
+    EGLint virtualizationGroup = 0;
+
     for (size_t t = 0; t < kThreadCount; ++t)
     {
         surface[t] = eglCreatePbufferSurface(dpy, config, pbufferAttributes);
         EXPECT_EGL_SUCCESS();
+        EGLint attribs[] = {EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE, virtualizationGroup++,
+                            EGL_NONE};
+        if (!IsEGLDisplayExtensionEnabled(dpy, "EGL_ANGLE_context_virtualization"))
+        {
+            attribs[0] = EGL_NONE;
+        }
 
-        ctx[t] = window->createContext(t == 0 ? EGL_NO_CONTEXT : ctx[0], nullptr);
+        ctx[t] = window->createContext(t == 0 ? EGL_NO_CONTEXT : ctx[0], attribs);
         EXPECT_NE(EGL_NO_CONTEXT, ctx[t]);
     }
 
@@ -944,7 +952,7 @@ TEST_P(EGLContextSharingTestNoFixture, InactiveThreadDoesntPreventCleanup)
         EGLContext ctx;
         EGLSurface srf;
         EGLConfig config = EGL_NO_CONFIG_KHR;
-        EXPECT_TRUE(chooseConfig(&config));
+        EXPECT_TRUE(chooseConfig(mDisplay, &config));
         EXPECT_TRUE(createContext(config, &ctx));
 
         EXPECT_TRUE(createPbufferSurface(mDisplay, config, 1280, 720, &srf));
@@ -972,7 +980,7 @@ TEST_P(EGLContextSharingTestNoFixture, InactiveThreadDoesntPreventCleanup)
         EGLContext ctx;
         EGLSurface srf;
         EGLConfig config = EGL_NO_CONFIG_KHR;
-        EXPECT_TRUE(chooseConfig(&config));
+        EXPECT_TRUE(chooseConfig(mDisplay, &config));
         EXPECT_TRUE(createContext(config, &ctx));
 
         EXPECT_TRUE(createPbufferSurface(mDisplay, config, 1280, 720, &srf));
@@ -1019,7 +1027,7 @@ TEST_P(EGLContextSharingTestNoFixture, EglTerminateMultiThreaded)
     EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
-    EXPECT_TRUE(chooseConfig(&config));
+    EXPECT_TRUE(chooseConfig(mDisplay, &config));
 
     mOsWindow->initialize("EGLContextSharingTestNoFixture", kWidth, kHeight);
     EXPECT_TRUE(createWindowSurface(config, mOsWindow->getNativeWindow(), &mSurface));
@@ -1072,7 +1080,7 @@ TEST_P(EGLContextSharingTestNoFixture, EglTerminateMultiThreaded)
         EXPECT_TRUE(mDisplay != EGL_NO_DISPLAY);
         EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
         config = EGL_NO_CONFIG_KHR;
-        EXPECT_TRUE(chooseConfig(&config));
+        EXPECT_TRUE(chooseConfig(mDisplay, &config));
         EXPECT_TRUE(createContext(config, &mContexts[1]));
 
         // Thread1's terminate call will make mSurface an invalid handle, recreate a new surface
@@ -1137,7 +1145,7 @@ TEST_P(EGLContextSharingTestNoFixture, EglDestoryContextManyTimesSameContext)
     EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
-    EXPECT_TRUE(chooseConfig(&config));
+    EXPECT_TRUE(chooseConfig(mDisplay, &config));
 
     mOsWindow->initialize("EGLContextSharingTestNoFixture", kWidth, kHeight);
     EXPECT_TRUE(createWindowSurface(config, mOsWindow->getNativeWindow(), &mSurface));
@@ -1190,7 +1198,7 @@ TEST_P(EGLContextSharingTestNoFixture, EglDestoryContextManyTimesSameContext)
         EXPECT_TRUE(mDisplay != EGL_NO_DISPLAY);
         EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
         config = EGL_NO_CONFIG_KHR;
-        EXPECT_TRUE(chooseConfig(&config));
+        EXPECT_TRUE(chooseConfig(mDisplay, &config));
         EXPECT_TRUE(createContext(config, &mContexts[1]));
 
         // Thread1's terminate call will make mSurface an invalid handle, recreate a new surface
@@ -1273,7 +1281,7 @@ TEST_P(EGLContextSharingTestNoFixture, EglTerminateMultipleTimes)
     EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
-    EXPECT_TRUE(chooseConfig(&config));
+    EXPECT_TRUE(chooseConfig(mDisplay, &config));
 
     mOsWindow->initialize("EGLContextSharingTestNoFixture", kWidth, kHeight);
     EXPECT_TRUE(createWindowSurface(config, mOsWindow->getNativeWindow(), &mSurface));
@@ -1316,7 +1324,7 @@ TEST_P(EGLContextSharingTestNoFixture, SwapBuffersShared)
     EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
-    EXPECT_TRUE(chooseConfig(&config));
+    EXPECT_TRUE(chooseConfig(mDisplay, &config));
 
     mOsWindow->initialize("EGLContextSharingTestNoFixture", kWidth, kHeight);
     EXPECT_TRUE(createWindowSurface(config, mOsWindow->getNativeWindow(), &mSurface));
@@ -1586,7 +1594,7 @@ TEST_P(EGLContextSharingTestNoFixture, ImmediateContextDestroyAfterCreation)
     EXPECT_EGL_TRUE(eglInitialize(mDisplay, nullptr, nullptr));
 
     EGLConfig config = EGL_NO_CONFIG_KHR;
-    EXPECT_TRUE(chooseConfig(&config));
+    EXPECT_TRUE(chooseConfig(mDisplay, &config));
 
     // Create a context and immediately destroy it.  Note that no window surface should be created
     // for this test.  Regression test for platforms that expose multiple queue families in Vulkan,
