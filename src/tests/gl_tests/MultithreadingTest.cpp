@@ -63,6 +63,16 @@ class MultithreadingTest : public ANGLETest<>
         return window->createContext(shareCtx, attribs);
     }
 
+    bool windowConfigHasPbufferSupport()
+    {
+        EGLint surfaceType;
+        auto window = getEGLWindow();
+        eglGetConfigAttrib(window->getDisplay(), window->getConfig(), EGL_SURFACE_TYPE,
+                           &surfaceType);
+
+        return (surfaceType & EGL_PBUFFER_BIT) != 0;
+    }
+
     void runMultithreadedGLTest(
         std::function<void(EGLSurface surface, size_t threadIndex)> testBody,
         size_t threadCount)
@@ -238,6 +248,7 @@ TEST_P(MultithreadingTest, MakeCurrentSingleContext)
 TEST_P(MultithreadingTest, MultiContextClear)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     auto testBody = [](EGLSurface surface, size_t thread) {
         constexpr size_t kIterationsPerThread = 32;
@@ -345,6 +356,7 @@ TEST_P(MultithreadingTest, MultiContextDeleteDraw)
 TEST_P(MultithreadingTest, MultiContextDraw)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     ANGLE_SKIP_TEST_IF(isSwiftshader());
 
@@ -392,6 +404,7 @@ TEST_P(MultithreadingTest, MultiContextDraw)
 TEST_P(MultithreadingTest, MultiContextDrawWithSwapBuffers)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     // http://anglebug.com/42263666
     ANGLE_SKIP_TEST_IF(IsAndroid() && IsOpenGLES());
@@ -446,6 +459,7 @@ TEST_P(MultithreadingTest, MultiContextDrawWithSwapBuffers)
 TEST_P(MultithreadingTest, MultiContextCreateAndDeleteResources)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     EGLWindow *window = getEGLWindow();
     EGLDisplay dpy    = window->getDisplay();
@@ -499,6 +513,7 @@ TEST_P(MultithreadingTest, MultiContextCreateAndDeleteResources)
 TEST_P(MultithreadingTestES3, MultiContextTextureSampleParameters)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr size_t kThreadCount = 16;
     std::atomic<uint32_t> barrier(0);
@@ -1144,6 +1159,7 @@ void MultithreadingTestES3::mainThreadDraw(bool useDraw)
 TEST_P(MultithreadingTestES3, MultithreadFenceDraw)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     // Have the secondary thread use glDrawArrays()
     mainThreadDraw(true);
@@ -1154,6 +1170,7 @@ TEST_P(MultithreadingTestES3, MultithreadFenceDraw)
 TEST_P(MultithreadingTestES3, MultithreadFenceTexImage)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     // Have the secondary thread use glTexImage2D()
     mainThreadDraw(false);
@@ -1202,6 +1219,7 @@ TEST_P(MultithreadingTest, CreateFenceThreadAClientWaitSyncThreadBDelayedFlush)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasGLSyncExtension());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     EGLSyncKHR sync = EGL_NO_SYNC_KHR;
 
@@ -1291,6 +1309,7 @@ void MultithreadingTestES3::testFenceWithOpenRenderPass(FenceTest test, FlushMet
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasGLSyncExtension());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr uint32_t kWidth  = 100;
     constexpr uint32_t kHeight = 200;
@@ -1480,6 +1499,7 @@ TEST_P(MultithreadingTestES3, ThreadCWaitBeforeThreadBSyncFinish)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasGLSyncExtension());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr uint32_t kWidth  = 100;
     constexpr uint32_t kHeight = 200;
@@ -1617,6 +1637,7 @@ TEST_P(MultithreadingTestES3, UnsynchronizedTextureReads)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasGLSyncExtension());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     GLsync sync    = 0;
     GLuint texture = 0;
@@ -1720,6 +1741,7 @@ TEST_P(MultithreadingTestES3, UnsynchronizedTextureReads2)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!hasFenceSyncExtension() || !hasGLSyncExtension());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     GLsync sync    = 0;
     GLuint texture = 0;
@@ -1829,6 +1851,7 @@ TEST_P(MultithreadingTestES3, UnsynchronizedTextureReads2)
 TEST_P(MultithreadingTestES3, UnsynchronizedTextureReads3)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr GLubyte kInitialData[4] = {127, 63, 191, 255};
 
@@ -1951,6 +1974,7 @@ void MultithreadingTestES3::testFramebufferFetch(DrawOrder drawOrder)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_shader_framebuffer_fetch_non_coherent"));
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     GLProgram framebufferFetchProgram;
 
@@ -2081,6 +2105,7 @@ TEST_P(MultithreadingTestES3, CreateFramebufferFetchMidRenderPass)
 TEST_P(MultithreadingTestES3, ProgramUseAndDestroyInTwoContexts)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     GLProgram programs[6];
 
@@ -2189,6 +2214,7 @@ TEST_P(MultithreadingTestES3, ProgramUseAndDestroyInTwoContexts)
 TEST_P(MultithreadingTestES3, RenderThenSampleDifferentContextPriority)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr size_t kIterationCountMax = 10;
 
@@ -2392,6 +2418,7 @@ TEST_P(MultithreadingTestES3, RenderThenSampleInNewContextWithDifferentPriority)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_disjoint_timer_query"));
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     const bool reduceLoad       = isSwiftshader();
     const size_t heavyDrawCount = reduceLoad ? 75 : 1000;
@@ -2812,6 +2839,7 @@ TEST_P(MultithreadingTestES3, ContextPriorityMixing)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_disjoint_timer_query"));
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr size_t kIterationCountMax = 10;
 
@@ -3015,6 +3043,7 @@ TEST_P(MultithreadingTestES3, ContextPriorityMixing)
 TEST_P(MultithreadingTestES3, MultithreadedTextureUploadAndDraw)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr size_t kTexSize = 4;
     GLTexture texture1;
@@ -3250,6 +3279,7 @@ TEST_P(MultithreadingTestES3, CreateNewContextAfterTextureUploadOnMainThread)
 TEST_P(MultithreadingTestES3, SimultaneousUploadAndDraw)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     // The following shader is used to create busy work while the worker thread is doing something.
     // It intentionally spreads its uniforms and inputs so the main thread has to make many GL
@@ -3539,6 +3569,7 @@ void main()
 TEST_P(MultithreadingTestES3, UniformBlockBinding)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr char kVS[] = R"(#version 300 es
 void main()
@@ -3700,6 +3731,7 @@ TEST_P(MultithreadingTestES3, SharedFoveatedTexture)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_QCOM_texture_foveated"));
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     // Shared texture
     GLTexture texture;
@@ -3830,6 +3862,7 @@ TEST_P(MultithreadingTestES3, SharedSrgbTextureMultipleContexts)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_sRGB_write_control"));
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr angle::GLColor encodedToSrgbColor(64, 127, 191, 255);
     constexpr angle::GLColor inputColor(13, 54, 133, 255);
@@ -3963,6 +3996,7 @@ TEST_P(MultithreadingTestES3, SharedSrgbTextureMultipleContexts)
 TEST_P(MultithreadingTest, ProgramLinkAndBind)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     GLuint vs;
     GLuint redfs;
@@ -4072,6 +4106,7 @@ TEST_P(MultithreadingTest, ProgramLinkAndBind)
 TEST_P(MultithreadingTestES3, SimultaneousBufferBindAndGen)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr char kFS[] = R"(#version 300 es
 precision mediump float;
@@ -4206,6 +4241,7 @@ void main()
 TEST_P(MultithreadingTestES3, SimultaneousBufferBind)
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    ANGLE_SKIP_TEST_IF(!windowConfigHasPbufferSupport());
 
     constexpr char kFS[] = R"(#version 300 es
 precision mediump float;
