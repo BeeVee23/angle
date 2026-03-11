@@ -566,12 +566,8 @@ angle::Result BufferMtl::setDataImpl(const gl::Context *context,
 
     // Ensures no validation layer issues in std140 with data types like vec3 being 12 bytes vs 16
     // in MSL.
-    if (target == gl::BufferBinding::Uniform)
-    {
-        // This doesn't work! A buffer can be allocated on ARRAY_BUFFER and used in UNIFORM_BUFFER
-        // TODO(anglebug.com/42266052)
-        adjustedSize = roundUpPow2(adjustedSize, (size_t)16);
-    }
+    // Many buffer types can be rebound as uniform buffers which have a 16-byte size alignment requirement.
+    adjustedSize = roundUpPow2(adjustedSize, (size_t)16);
 
     // Re-create the buffer
     auto storageMode = mtl::Buffer::getStorageModeForUsage(contextMtl, usage);
