@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627f9df0_93c9a0e3",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "nit: I think the type would be automatically deduced\n\n```suggestion\n        let mut parent_blocks_tracker \u003d Vec::new();\n```",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b32c04_0b891424",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "I suspect this pattern of visiting the IR blocks is going to be useful elsewhere. It\u0027s very similar to `traverser::visitor::visit()` already, how about making that function take a second callback to be called before visiting the merge blocks (I think under `if visit_sub_blocks`, because otherwise what\u0027s the point?). You can make `visitor::for_each_block` also take that second callback and use that directly in `validate_all_branch_instructions_have_valid_target`.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6b20ad_bd5570eb",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "This should verify that there is no merge block",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0e34f9_62086649",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "I think there is some redundancy here we can remove to simplify the code. There are two validations being done here really:\n\n* If there is break/continue, there is a loop/switch in scope\n* The blocks have the right subblocks\n\nThe code is verifying below that `Loop` has the condition, body and merge blocks. So when we notice `Break` here and found the parent loop, we don\u0027t need to check again that there\u0027s a merge block.\n\nSo my suggestion is to have this function call two helpers. One only includes the part that checks if `Loop`/etc have the right subblocks.\n\nThe other helper would have the stack and all it does is to make sure e.g. `Continue` is nested under a loop.",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 1018,
+        "endChar": 17
+      },
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2ab91f_86a5d7f1",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "This should also verify that there is no merge block",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289460d2_c0a34989",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "Combined with removing the checks done on the parent block (per the suggestion in the other comment), I have an idea how to make this simpler.\n\nInstead of a stack of \u0026Block, first let\u0027s say you have a stack of this struct:\n\n```\nstruct BlockMetadata {\n    can_break: bool,\n    can_continue: bool,\n}\n```\n\nThen you can walk back the stack and do a bool check to know if break/continue is allowed, right?\n\nNow let\u0027s _integrate_ that, and have the block metadata contain whether _any_ of the parent blocks can break/continue. Now we don\u0027t actually need the count since we have a stack of these blocks, and the members can remain a `bool`. Then in places like this, we can simply check the top of the stack, if `can_continue` is true, then there is _some_ parent that accepts it and that\u0027s all the info we need.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd960f2_58b30f63",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "The fact that I reused `block1` for multiple purposes was a judgement call which I don\u0027t regret, but it does make the code less clear. There is already helper for the continue block which can be optional, `has_loop_continue_block`, how about adding similar helpers like `has_loop_body_block` etc that hide how `block1` and `block2` are assigned inside `impl Block`? There are already helpers like `set_loop_condition_block`, the `has_` variant could go next to them.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6149d351_73a51695",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "This should also verify that there is no merge block",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf21281_ee7793c1",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T14:52:38Z",
+      "side": 1,
+      "message": "I recently thought of another validation. If we have `LoopIf`, it must be right under the loop block. Like this is not allowed:\n\n```\nLoop\n  If\n    If\n      LoopIf\n    Else\n      Break\n```\n\nIt should always be:\n\n```\nLoop\n  Foo\n    ...\n  Bar\n    ...\n  LoopIf\n```\n\nOne addition to `BlockMetadata` that can let us do that validation is to simply add an `is_loop: bool` member. Then under `LoopIf` we can verify that the top of stack has `is_loop \u003d\u003d true`.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
