@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884ff0c2_1b8f61d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T15:34:56Z",
+      "side": 1,
+      "message": "Thanks, looks much better now 😊",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0a8657_f356c6a1",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T15:34:56Z",
+      "side": 1,
+      "message": "Alternatively, `flushCommandsAndEndRenderPass` could return a bool that says whether submission happened (it\u0027s simply true except for the early return case). Then `flushDirtyGraphicsRenderPass` can `setLaterBits` itself. It\u0027s probably a little cleaner that way because `flushDirtyGraphicsRenderPass` is already responsible for dealing with `dirtyBitsIterator`",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
