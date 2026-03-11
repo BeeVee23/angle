@@ -104,6 +104,24 @@
       "parentUuid": "9fcf5e39_68c7b9ce",
       "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea96574c_a33403e3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-11T17:23:00Z",
+      "side": 1,
+      "message": "Ah ok, that looks easy to fix, practically all uses of renderer actually get something that could have been directly passed in instead. I might follow up with something mostly out of my own curiosity.",
+      "parentUuid": "9caab4af_3197b1ec",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
