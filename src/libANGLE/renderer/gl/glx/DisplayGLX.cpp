@@ -20,7 +20,6 @@
 #include "libANGLE/Context.h"
 #include "libANGLE/Display.h"
 #include "libANGLE/Surface.h"
-#include "libANGLE/renderer/gl/ContextGL.h"
 #include "libANGLE/renderer/gl/RendererGL.h"
 #include "libANGLE/renderer/gl/renderergl_utils.h"
 
@@ -28,6 +27,7 @@
 
 #include <EGL/eglext.h>
 
+#include "libANGLE/renderer/gl/glx/ContextGLX.h"
 #include "libANGLE/renderer/gl/glx/DisplayGLX_api.h"
 #include "libANGLE/renderer/gl/glx/PbufferSurfaceGLX.h"
 #include "libANGLE/renderer/gl/glx/PixmapSurfaceGLX.h"
@@ -73,9 +73,7 @@ DisplayGLX::DisplayGLX(const egl::DisplayState &state)
     : DisplayGL(state),
       mRequestedVisual(-1),
       mContextConfig(nullptr),
-      mContext(nullptr),
       mCurrentNativeContexts(),
-      mInitPbuffer(0),
       mUsesNewXDisplay(false),
       mIsMesa(false),
       mHasMultisample(false),
@@ -88,7 +86,6 @@ DisplayGLX::DisplayGLX(const egl::DisplayState &state)
       mMinSwapInterval(0),
       mMaxSwapInterval(0),
       mCurrentSwapInterval(-1),
-      mCurrentDrawable(0),
       mXDisplay(nullptr),
       mEGLDisplay(nullptr)
 {}
@@ -224,10 +221,25 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
         XFree(candidates);
     }
 
-    const auto &eglAttributes = display->getAttributeMap();
+    ANGLE_TRY(createRenderer(&mRenderer));
+    ASSERT(mRenderer);
+    const gl::Version &maxVersion = mRenderer->getMaxSupportedESVersion();
+    if (maxVersion < gl::Version(2, 0))
+    {
+        return egl::Error(EGL_NOT_INITIALIZED, "OpenGL ES 2.0 is not supportable.");
+    }
+
+    return DisplayGL::initialize(display);
+}
+
+egl::Error DisplayGLX::createRenderer(std::shared_ptr<RendererGLX> *outRenderer)
+{
+    glx::Context context = 0;
+
+    const auto &eglAttributes = mEGLDisplay->getAttributeMap();
     if (mHasARBCreateContext)
     {
-        egl::Error error = initializeContext(mContextConfig, eglAttributes, &mContext);
+        egl::Error error = initializeContext(mContextConfig, eglAttributes, &context);
         if (error.isError())
         {
             return error;
@@ -257,17 +269,15 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
         }
         ASSERT(numVisuals == 1);
 
-        mContext = mGLX.createContext(&visuals[0], nullptr, true);
+        context = mGLX.createContext(&visuals[0], nullptr, true);
         XFree(visuals);
 
-        if (!mContext)
+        if (!context)
         {
             return egl::Error(EGL_NOT_INITIALIZED, "Could not create GL context.");
         }
     }
-    ASSERT(mContext);
-
-    mCurrentNativeContexts[angle::GetCurrentThreadUniqueId()] = mContext;
+    ASSERT(context);
 
     // FunctionsGL and DisplayGL need to make a few GL calls, for example to
     // query the version of the context so we need to make the context current.
@@ -282,17 +292,19 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
     int initPbufferAttribs[] = {
         GLX_PBUFFER_WIDTH, 1, GLX_PBUFFER_HEIGHT, 1, None,
     };
-    mInitPbuffer = mGLX.createPbuffer(mContextConfig, initPbufferAttribs);
-    if (!mInitPbuffer)
+    glx::Pbuffer pbuffer = mGLX.createPbuffer(mContextConfig, initPbufferAttribs);
+    if (!pbuffer)
     {
         return egl::Error(EGL_NOT_INITIALIZED, "Could not create the initialization pbuffer.");
     }
 
-    if (!mGLX.makeCurrent(mInitPbuffer, mContext))
+    if (!mGLX.makeCurrent(pbuffer, context))
     {
         return egl::Error(EGL_NOT_INITIALIZED,
                           "Could not make the initialization pbuffer current.");
     }
+
+    mCurrentNativeContexts[angle::GetCurrentThreadUniqueId()] = {context, pbuffer};
 
     std::unique_ptr<FunctionsGL> functionsGL(new FunctionsGLGLX(mGLX.getProc));
     functionsGL->initialize(eglAttributes);
@@ -320,33 +332,16 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
 
     syncXCommands(false);
 
-    mRenderer.reset(new RendererGL(std::move(functionsGL), eglAttributes, this));
-    const gl::Version &maxVersion = mRenderer->getMaxSupportedESVersion();
-    if (maxVersion < gl::Version(2, 0))
-    {
-        return egl::Error(EGL_NOT_INITIALIZED, "OpenGL ES 2.0 is not supportable.");
-    }
-
-    return DisplayGL::initialize(display);
+    outRenderer->reset(
+        new RendererGLX(std::move(functionsGL), eglAttributes, mGLX, this, context, pbuffer));
+    return egl::NoError();
 }
 
 void DisplayGLX::terminate()
 {
     DisplayGL::terminate();
 
-    if (mInitPbuffer)
-    {
-        mGLX.destroyPbuffer(mInitPbuffer);
-        mInitPbuffer = 0;
-    }
-
     mCurrentNativeContexts.clear();
-
-    if (mContext)
-    {
-        mGLX.destroyContext(mContext);
-        mContext = nullptr;
-    }
 
     mGLX.terminate();
 
@@ -363,25 +358,29 @@ egl::Error DisplayGLX::makeCurrent(egl::Display *display,
                                    egl::Surface *readSurface,
                                    gl::Context *context)
 {
-    glx::Drawable newDrawable =
-        (drawSurface ? GetImplAs<SurfaceGLX>(drawSurface)->getDrawable() : mInitPbuffer);
-    glx::Context newContext = mContext;
-    // If the thread calling makeCurrent does not have the correct context current (either mContext
-    // or 0), we need to set it current.
-    if (!context)
+    NativeContext &currentContext = mCurrentNativeContexts[angle::GetCurrentThreadUniqueId()];
+    glx::Context newContext       = 0;
+    glx::Drawable newDrawable     = 0;
+    if (context)
     {
-        newDrawable = 0;
-        newContext  = 0;
+        ContextGLX *newContextGLX = GetImplAs<ContextGLX>(context);
+        newContext                = newContextGLX->getContext();
+        if (drawSurface)
+        {
+            newDrawable = GetImplAs<SurfaceGLX>(drawSurface)->getDrawable();
+        }
+        else
+        {
+            newDrawable = newContextGLX->getPbuffer();
+        }
     }
-    if (newDrawable != mCurrentDrawable ||
-        newContext != mCurrentNativeContexts[angle::GetCurrentThreadUniqueId()])
+    if (newDrawable != currentContext.drawable || newContext != currentContext.context)
     {
         if (mGLX.makeCurrent(newDrawable, newContext) != True)
         {
             return egl::Error(EGL_CONTEXT_LOST, "Failed to make the GLX context current");
         }
-        mCurrentNativeContexts[angle::GetCurrentThreadUniqueId()] = newContext;
-        mCurrentDrawable                                          = newDrawable;
+        currentContext = {newContext, newDrawable};
     }
 
     return DisplayGL::makeCurrent(display, drawSurface, readSurface, context);
@@ -458,7 +457,28 @@ ContextImpl *DisplayGLX::createContext(const gl::State &state,
 {
     RobustnessVideoMemoryPurgeStatus robustnessVideoMemoryPurgeStatus =
         GetRobustnessVideoMemoryPurge(attribs);
-    return new ContextGL(state, errorSet, mRenderer, robustnessVideoMemoryPurgeStatus);
+    EGLAttrib virtualizationGroup =
+        attribs.get(EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE, EGL_DONT_CARE);
+
+    std::shared_ptr<RendererGLX> renderer = mRenderer;
+
+    if (virtualizationGroup != EGL_DONT_CARE)
+    {
+        renderer = mVirtualizationGroups[virtualizationGroup].lock();
+        if (!renderer)
+        {
+            // Create a new renderer for this context.
+            egl::Error error = createRenderer(&renderer);
+            if (error.isError())
+            {
+                ERR() << "Failed to create a shared renderer: " << error.getMessage();
+                return nullptr;
+            }
+
+            mVirtualizationGroups[virtualizationGroup] = renderer;
+        }
+    }
+    return new ContextGLX(state, errorSet, renderer, robustnessVideoMemoryPurgeStatus);
 }
 
 egl::Error DisplayGLX::initializeContext(glx::FBConfig config,
@@ -874,6 +894,8 @@ void DisplayGLX::generateExtensions(egl::DisplayExtensions *outExtensions) const
     outExtensions->textureFromPixmapNOK = mGLX.hasExtension("GLX_EXT_texture_from_pixmap");
 
     outExtensions->robustnessVideoMemoryPurgeNV = mHasNVRobustnessVideoMemoryPurge;
+
+    outExtensions->contextVirtualizationANGLE = true;
 
     DisplayGL::generateExtensions(outExtensions);
 }
