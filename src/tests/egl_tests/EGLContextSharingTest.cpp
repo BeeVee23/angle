@@ -40,7 +40,10 @@ EGLBoolean SafeDestroyContext(EGLDisplay display, EGLContext &context)
 class EGLContextSharingTest : public ANGLETest<>
 {
   public:
-    EGLContextSharingTest() : mContexts{EGL_NO_CONTEXT, EGL_NO_CONTEXT}, mTexture(0) {}
+    EGLContextSharingTest() : mContexts{EGL_NO_CONTEXT, EGL_NO_CONTEXT}, mTexture(0)
+    {
+        setPbuffer(true);
+    }
 
     void testTearDown() override
     {

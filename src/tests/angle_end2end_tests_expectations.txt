@@ -1587,10 +1587,28 @@
 42265964 OpenGL : EGLContextSharingTestNoFixture.InactiveThreadDoesntPreventCleanup/* = SKIP
 42265964 WIN GLES : EGLContextSharingTestNoFixture.InactiveThreadDoesntPreventCleanup/* = SKIP
 
+// Virtualized contexts on multiple contexts not supported on Win (wgl)
+491346041 WIN OpenGL : EGLContextStateTest.MultipleThreads/* = SKIP
+491346041 WIN GLES : EGLContextStateTest.MultipleThreads/* = SKIP
+
 // GL, GLES seem to ignore mapped texture buffer updates
 42266575 WIN OpenGL : RGBTextureBufferTestES31.*/* = SKIP
 42266575 WIN GLES : RGBTextureBufferTestES31.*/* = SKIP
 42266575 LINUX NVIDIA OpenGL : RGBTextureBufferTestES31.*/* = SKIP
+
+// GL fails texture binding on multi contexts when contexts are devirtualized
+40096700 Linux OpenGL : MultithreadingTestES3.SharedSrgbTextureMultipleContexts/* = SKIP
+40096700 Linux OpenGL : MultithreadingTestES3.SimultaneousUploadAndDraw/* = SKIP
+40096700 Linux OpenGL : MultithreadingTestES3.SimultaneousBufferBind/* = SKIP
+40096700 Linux OpenGL : MultithreadingTestES3.SimultaneousBufferBindAndGen/* = SKIP
+40096700 Linux OpenGL : MultithreadingTestES3.UniformBlockBinding/* = SKIP
+
+40096700 Linux OpenGL : EGLMultiContextTest.ThreadBClientWaitBeforeThreadASyncFlush/* = SKIP
+40096700 Linux OpenGL : EGLMultiContextTest.ThreadBServerWaitBeforeThreadASyncFlush/* = SKIP
+40096700 Linux OpenGL : EGLMultiContextTest.ThreadBGetStatusBeforeThreadASyncFlush/* = SKIP
+40096700 Linux OpenGL : EGLMultiContextTest.ThreadBClientWaitBeforeThreadASyncFinish/* = SKIP
+40096700 Linux OpenGL : EGLMultiContextTest.ThreadBServerWaitBeforeThreadASyncFinish/* = SKIP
+40096700 Linux OpenGL : EGLMultiContextTest.ThreadBGetStatusBeforeThreadASyncFinish/* = SKIP
 
 42266091 WIN INTEL : *EmulateCopyTexImage2DFromRenderbuffers* = SKIP
 
