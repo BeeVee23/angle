@@ -86,6 +86,24 @@
       "message": "Any reason this is dynamically allocated?\n\n```suggestion\n    GraphicsDriverUniforms mGraphicsDriverUniforms;\n```",
       "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caab4af_3197b1ec",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 2060,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-11T17:16:07Z",
+      "side": 1,
+      "message": "Its because the header include order. DriverUniforms.h includes vk_renderer.h, which includes vk_helpers.h. So I can only use a pointer instead of GraphicsDriverUniforms.",
+      "parentUuid": "9fcf5e39_68c7b9ce",
+      "revId": "40220b5143fe6ff4e4d51a6e77254e5524b145a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
