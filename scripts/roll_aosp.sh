@@ -91,10 +91,13 @@ function generate_Android_bp_file() {
             )
         fi
 
+        # For CPU instruction count reduction
         if [[ "$abi" == "arm64" ]]; then
             gn_args=(
                 "${gn_args[@]}"
                 "arm_control_flow_integrity = \"none\""
+                "use_thin_lto = true"
+                "thin_lto_enable_optimizations = true"
             )
         fi
 
