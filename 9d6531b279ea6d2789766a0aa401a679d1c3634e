@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c813fdd4_9d3609b6",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T21:40:27Z",
+      "side": 1,
+      "message": "I refactored the code and add a new `visit_with_pre_merge_block_handle()` traverser function that can be applied to `validate_all_branch_instructions_have_valid_target()`. The latest change in patchset 26. Can you please re-review this code again? Thank you.",
+      "parentUuid": "62bfca80_ff8057a5",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6b20ad_bd5570eb",
@@ -236,6 +254,24 @@
       "writtenOn": "2026-03-11T14:52:38Z",
       "side": 1,
       "message": "The fact that I reused `block1` for multiple purposes was a judgement call which I don\u0027t regret, but it does make the code less clear. There is already helper for the continue block which can be optional, `has_loop_continue_block`, how about adding similar helpers like `has_loop_body_block` etc that hide how `block1` and `block2` are assigned inside `impl Block`? There are already helpers like `set_loop_condition_block`, the `has_` variant could go next to them.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade6630c_236e8c90",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T21:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd960f2_58b30f63",
       "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
