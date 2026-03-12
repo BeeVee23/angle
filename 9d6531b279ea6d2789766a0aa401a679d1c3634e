@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62bfca80_ff8057a5",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:50:16Z",
+      "side": 1,
+      "message": "I implemented the idea (https://chromium-review.git.corp.google.com/c/angle/angle/+/7632653/comment/289460d2_c0a34989/) in patchset 23, and I realize for different sub_block types, we need different values for BlockMetaData fields.\n\n```\nfn validate_block_branch_instruction_have_valid_target(current_block: \u0026Block) {\n  // validate current block\n  \n  \n  current_block.loop_condition.as_ref().inspect(|loop_condition| {\n    // set BlockMetaData fields before checking loop_condition\n    // push BlockMetaData to block_meta_data_tracker\n    self.validate_block_branch_instruction_have_valid_target(loop_condition);\n    // block_meta_data_tracker.pop().unwrap();\n  });\n  \n  current_block.block1.as_ref().inspect(|block1| {\n      // set BlockMetaData fields before checking block1\n      // push BlockMetaData to block_meta_data_tracker\n      self.validate_block_branch_instruction_have_valid_target(block1);\n      // block_meta_data_tracker.pop().unwrap();\n  });\n  current_block.block2.as_ref().inspect(|block2| {\n      // set BlockMetaData fields before checking block2\n      // push BlockMetaData to block_meta_data_tracker\n      self.validate_block_branch_instruction_have_valid_target(block2);\n      // block_meta_data_tracker.pop().unwrap();\n   });\n   if let OpCode::Switch(_, _) \u003d block_branch_op_code {\n      // set BlockMetaData fields before checking each case block\n      // push BlockMetaData to block_meta_data_tracker\n      for (case_block_index, case_block) in current_block.case_blocks.iter().enumerate() {\n                self.validate_block_branch_instruction_have_valid_target(\n                    case_block,\n                );\n      }\n      // block_meta_data_tracker.pop().unwrap();\n   }\n   \n   // check merge_block\n}\n``` \n\nIt means we can\u0027t use the same previsit  each sub_block. The existing `transformer::for_each_block()` and `visitor::visit()` can\u0027t handle per sub_block previsit, and we can\u0027t solve this problem by just adding another single call_back. We would need a call_back for each sub_block type. Is that the path we want to go?",
+      "parentUuid": "87b32c04_0b891424",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c6b20ad_bd5570eb",
         "filename": "src/compiler/translator/ir/src/validator.rs",
         "patchSetId": 19
