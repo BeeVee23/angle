@@ -79,6 +79,10 @@ function generate_Android_bp_file() {
             "build_angle_end2end_tests_library = true"
             "build_angle_trace_tests = false"
 
+            # Enable link time optimization
+            "use_thin_lto = true"
+            "thin_lto_enable_optimizations = true"
+
             # Uncomment when we are ready to test IR in Android
             # "angle_ir = true"
         )
@@ -91,6 +95,7 @@ function generate_Android_bp_file() {
             )
         fi
 
+        # For CPU instruction count reduction
         if [[ "$abi" == "arm64" ]]; then
             gn_args=(
                 "${gn_args[@]}"

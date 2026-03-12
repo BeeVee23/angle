@@ -423,7 +423,11 @@ def gn_cflags_to_blueprint_cflags(target_info):
     cflag_allowlist = [
         r'^-Wno-.*$',  # forward cflags that disable warnings
         r'^-fvisibility.*$',  # forward visibility (https://gcc.gnu.org/wiki/Visibility) flags for better perf on x86
-        r'-mpclmul'  # forward "-mpclmul" (used by zlib)
+        r'-mpclmul',  # forward "-mpclmul" (used by zlib)
+        r'^-flto.*$',  # forward all LTO related flags
+        r'^--lto-.*$',  # Specific flags like --lto-O2
+        r'^-fwhole-program-vtables$',  # <--- often used with LTO
+        r'^-fsanitize=cfi.*$'  # Keep CFI (often used with LTO)
     ]
 
     for cflag_type in ['cflags', 'cflags_c', 'cflags_cc']:
