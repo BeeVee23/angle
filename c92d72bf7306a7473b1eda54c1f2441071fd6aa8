@@ -33,6 +33,24 @@
       "message": "Did this previously actually produce a GL error? Or some sort of more internal error in the Metal backend?",
       "revId": "c92d72bf7306a7473b1eda54c1f2441071fd6aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e24456_5419d108",
+        "filename": "src/tests/gl_tests/UniformBufferTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4813,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-12T17:41:09Z",
+      "side": 1,
+      "message": "It produces ASAN errors when converting the uniform buffer data.",
+      "parentUuid": "9780bf5a_d704f943",
+      "revId": "c92d72bf7306a7473b1eda54c1f2441071fd6aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
