@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70378575_2c13f50a",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-12T19:01:07Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org Hi Geoff, These flags appears not getting into Android.bp (due to we filter out the per architecture compiler flags?) How do I make them into Android.bp?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "a67f8218a381338e9c861d298811e54c0cd1dc0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
