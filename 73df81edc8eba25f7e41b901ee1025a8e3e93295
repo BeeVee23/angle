@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58fb31c0_bfecfa5a",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-03-12T17:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a38bc1a_430f0b6f",
+      "range": {
+        "startLine": 535,
+        "startChar": 12,
+        "endLine": 535,
+        "endChar": 46
+      },
+      "revId": "73df81edc8eba25f7e41b901ee1025a8e3e93295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10dfdce7_b85b02d0",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37051742_01dc1073",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-03-12T17:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10dfdce7_b85b02d0",
+      "range": {
+        "startLine": 356,
+        "startChar": 12,
+        "endLine": 356,
+        "endChar": 50
+      },
+      "revId": "73df81edc8eba25f7e41b901ee1025a8e3e93295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3cef39e_873bdf2f",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-03-12T17:38:56Z",
       "side": 1,
       "message": "It\u0027s actually fully qualified, but was on experimental bot, because ANGLE didn\u0027t have a convenient way to set up CI-only bots before this change, and experimental bots are CI-only.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 0
+      },
+      "revId": "73df81edc8eba25f7e41b901ee1025a8e3e93295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4c8db6_554574d3",
+        "filename": "infra/specs/waterfalls.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-03-12T17:58:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cef39e_873bdf2f",
       "range": {
         "startLine": 481,
         "startChar": 0,
