@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e2eb0f_829a7e3a",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1714,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-12T21:26:19Z",
+      "side": 1,
+      "message": "This sounds like backend bugs. The test should expect correct results.",
+      "revId": "8971ab6d76fd73e7450d22274c85e20e0d316dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c516379b_36e03690",
+        "filename": "src/tests/gl_tests/CopyTexImageTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-12T21:26:19Z",
+      "side": 1,
+      "message": "New tests should not be skipped with such conditions; skips should be added to the expectations file instead.\n\nThat said, the OpenGL spec says the following for the `glCopyTexImage2D` command:\n\u003e An `INVALID_FRAMEBUFFER_OPERATION` error is generated if the object bound to `READ_FRAMEBUFFER_BINDING` (see section 9) is not framebuffer complete (as defined in section 9.4.2).\n\nLooks like this condition should be taken into account.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 0,
+        "endLine": 1719,
+        "endChar": 42
+      },
+      "revId": "8971ab6d76fd73e7450d22274c85e20e0d316dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
