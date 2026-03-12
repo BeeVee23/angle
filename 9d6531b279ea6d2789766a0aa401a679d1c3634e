@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbe42a1_b760bf0c",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "627f9df0_93c9a0e3",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b32c04_0b891424",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-11T14:52:38Z",
       "side": 1,
       "message": "This should verify that there is no merge block",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5a7e44_7023185f",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6b20ad_bd5570eb",
       "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30785869_29631f51",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2ab91f_86a5d7f1",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289460d2_c0a34989",
@@ -105,6 +159,24 @@
       "writtenOn": "2026-03-11T14:52:38Z",
       "side": 1,
       "message": "Combined with removing the checks done on the parent block (per the suggestion in the other comment), I have an idea how to make this simpler.\n\nInstead of a stack of \u0026Block, first let\u0027s say you have a stack of this struct:\n\n```\nstruct BlockMetadata {\n    can_break: bool,\n    can_continue: bool,\n}\n```\n\nThen you can walk back the stack and do a bool check to know if break/continue is allowed, right?\n\nNow let\u0027s _integrate_ that, and have the block metadata contain whether _any_ of the parent blocks can break/continue. Now we don\u0027t actually need the count since we have a stack of these blocks, and the members can remain a `bool`. Then in places like this, we can simply check the top of the stack, if `can_continue` is true, then there is _some_ parent that accepts it and that\u0027s all the info we need.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abb9e8e_d52a8e88",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289460d2_c0a34989",
       "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +215,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1571f1fc_b1137f23",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6149d351_73a51695",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf21281_ee7793c1",
@@ -156,6 +246,24 @@
       "writtenOn": "2026-03-11T14:52:38Z",
       "side": 1,
       "message": "I recently thought of another validation. If we have `LoopIf`, it must be right under the loop block. Like this is not allowed:\n\n```\nLoop\n  If\n    If\n      LoopIf\n    Else\n      Break\n```\n\nIt should always be:\n\n```\nLoop\n  Foo\n    ...\n  Bar\n    ...\n  LoopIf\n```\n\nOne addition to `BlockMetadata` that can let us do that validation is to simply add an `is_loop: bool` member. Then under `LoopIf` we can verify that the top of stack has `is_loop \u003d\u003d true`.",
+      "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f1077d_626ff944",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-12T04:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf21281_ee7793c1",
       "revId": "9d6531b279ea6d2789766a0aa401a679d1c3634e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
