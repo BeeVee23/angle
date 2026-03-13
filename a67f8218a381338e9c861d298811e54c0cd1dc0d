@@ -46,6 +46,30 @@
       },
       "revId": "a67f8218a381338e9c861d298811e54c0cd1dc0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd5a98a_259724e2",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-13T22:10:02Z",
+      "side": 1,
+      "message": "I changed to explict setting for AOSP.",
+      "parentUuid": "23e6beaf_dd5bcff3",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "a67f8218a381338e9c861d298811e54c0cd1dc0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8a697e_f8d9e925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-13T22:10:02Z",
+      "side": 1,
+      "message": "I split the change into two CL, so that AOSP will controls AOSP independently. That way, if we have to disable or modify aosp setting, it will not affect chromium, and vice versa.",
+      "revId": "5a706652bfc16f9a407bcfab940e124228f60645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
