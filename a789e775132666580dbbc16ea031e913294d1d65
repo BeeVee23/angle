@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e722ee7_1222233d",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T18:41:56Z",
+      "side": 1,
+      "message": "I\u0027m starting to see more patterns like this (this CL itself has 2 uses), so I\u0027ll probably follow up with some other changes after your CL lands. Like `for_each_function` could just call the callback once for the entry point, and fold the pre and post visits (and avoid the awkwardness of `current_function` here).\n\nThen what `for_each_function` does now, we could maybe call it `for_each_block` or something.",
+      "revId": "a789e775132666580dbbc16ea031e913294d1d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
