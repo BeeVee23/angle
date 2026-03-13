@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64af56e6_83cf65a4",
+        "filename": "src/compiler/translator/ir/src/traverser.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T22:18:38Z",
+      "side": 1,
+      "message": "I added the `case_block_index` to the `BlockMetaData` and removed the `case_block_index` from the caller.",
+      "parentUuid": "2df80f1f_34ead50f",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "715efe24_0cafeceb",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-13T18:36:09Z",
       "side": 1,
       "message": "How about adding this to `visit()` directly? A few places might need to pass in a no-op lambda, but it should be fine, apparently Rust heavily inlines this stuff.",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "742e0f2e_e33e01cf",
+        "filename": "src/compiler/translator/ir/src/traverser.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T22:18:38Z",
+      "side": 1,
+      "message": "Discussed offline, we will not use generic `visit()` traverser for `validate_block_branch_instruction_have_valid_target`, see https://chromium-review.git.corp.google.com/c/angle/angle/+/7632653/comment/0b7841f8_d5d19b87/. I removed the function `visit_with_pre_merge_block_handle()`.",
+      "parentUuid": "715efe24_0cafeceb",
       "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
