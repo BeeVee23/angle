@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "451a51c8_6dadb974",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T22:16:08Z",
+      "side": 1,
+      "message": "Yes that\u0027s right! I added the check under the same match arm at line 980. The previous match is for category of \"what current block should **not** have\", but in this case we are enforcing current block should have a merge_block, so I place the check in the category that enforces what current block **should** have.",
+      "parentUuid": "ce60a03c_fd169caa",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4dd99dc_4a72e7d0",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a733117b_ea7460ab",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T22:16:08Z",
+      "side": 1,
+      "message": "I see! Thanks for the English grammar lesson : D",
+      "parentUuid": "c4dd99dc_4a72e7d0",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b7841f8_d5d19b87",
@@ -82,6 +118,30 @@
       "writtenOn": "2026-03-13T18:36:09Z",
       "side": 1,
       "message": "I think you can simplify this by moving it after the match below (or merge with it). Right now, the parent pushes something that\u0027s not complete, like a `Loop` block pushes `can_break \u003d false`, then the child block adjusts it.\n\nHow about this instead:\n\n* Take `meta_data \u003d block_meta_data_tracker.last().unwrap().clone();` right here\n* In the match below, validate Break/Continue/Passthrough against `meta_data`. For `LoopIf`, set `meta_data.can_break`/etc to false after the checks. For `Loop`/`Switch`/etc, same thing.\n* The `if`s after the match can also be folded in (like, setting `is_loop \u003d true`).\n* Push `meta_data` for the children to see\n\nTL;DR is taking parent\u0027s metadata, we can validate against it first, then adjust it corresponding to _this block_, i.e. what the children should see.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 1,
+        "endLine": 1098,
+        "endChar": 9
+      },
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7b928d_7e6e267b",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T22:16:08Z",
+      "side": 1,
+      "message": "Discussed offline. We agree it is cleaner to adjust the current block meta data before passing to the children, so the child block should not need to adjust the meta data passed from parent block. With that, we won\u0027t use the generic traverser for now, because the generic traverser doesn\u0027t support per-subblock previsit and postvisit handlers.",
+      "parentUuid": "0b7841f8_d5d19b87",
       "range": {
         "startLine": 1078,
         "startChar": 1,
