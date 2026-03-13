@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df80f1f_34ead50f",
+        "filename": "src/compiler/translator/ir/src/traverser.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T18:36:09Z",
+      "side": 1,
+      "message": "It\u0027s probably best to move this to `BlockVisit::Case`, that would encapsulate it better.",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715efe24_0cafeceb",
+        "filename": "src/compiler/translator/ir/src/traverser.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T18:36:09Z",
+      "side": 1,
+      "message": "How about adding this to `visit()` directly? A few places might need to pass in a no-op lambda, but it should be fine, apparently Rust heavily inlines this stuff.",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce60a03c_fd169caa",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T18:36:09Z",
+      "side": 1,
+      "message": "I think `If` also needs to have a merge block right? We should be able to move the `merge_block` check to the `_` part in the previous `match`",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4dd99dc_4a72e7d0",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T18:36:09Z",
+      "side": 1,
+      "message": "Grammar lesson: `\u0027` is a placeholder for omitted characters: `i` in `it\u0027s`, `a` in `you\u0027re`, `h` in `\u0027ello`, `mar` in `\u0027shmallow`, `s` in `trees\u0027 branches`. `its` doesn\u0027t have any omitted characters:\n\n```suggestion\n        // If the block branch_op_code requires its parent block to satisfy certain requirements,\n```",
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7841f8_d5d19b87",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 27
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T18:36:09Z",
+      "side": 1,
+      "message": "I think you can simplify this by moving it after the match below (or merge with it). Right now, the parent pushes something that\u0027s not complete, like a `Loop` block pushes `can_break \u003d false`, then the child block adjusts it.\n\nHow about this instead:\n\n* Take `meta_data \u003d block_meta_data_tracker.last().unwrap().clone();` right here\n* In the match below, validate Break/Continue/Passthrough against `meta_data`. For `LoopIf`, set `meta_data.can_break`/etc to false after the checks. For `Loop`/`Switch`/etc, same thing.\n* The `if`s after the match can also be folded in (like, setting `is_loop \u003d true`).\n* Push `meta_data` for the children to see\n\nTL;DR is taking parent\u0027s metadata, we can validate against it first, then adjust it corresponding to _this block_, i.e. what the children should see.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 1,
+        "endLine": 1098,
+        "endChar": 9
+      },
+      "revId": "e542bb7b4f8342e27285785e9c9a29914382c013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
