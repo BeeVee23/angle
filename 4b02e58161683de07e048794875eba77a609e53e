@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808966b8_212bcb7f",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T23:22:06Z",
+      "side": 1,
+      "message": "Are these 2 lines needed? I tested locally that if I remove these 2 lines, the Android.bp generated is the same as if I keep these 2 lines.\n\nThis is how I tested:\n```\n./scripts/roll_aosp.sh --genAndroidBp\n```",
+      "revId": "4b02e58161683de07e048794875eba77a609e53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
