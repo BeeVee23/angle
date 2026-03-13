@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d5ccd0_8cf7e6a5",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T19:38:15Z",
+      "side": 1,
+      "message": "I think this whole thing is doing nothing different from the two-liner that it replaces.  `nextFormatSpecPos` always points to a `%`, right (see next comment)? So if `partEnd \u003d\u003d partStart + 1`, then `partFormatString` is just \"%\". That means `prtinfOutput +\u003d \"%\"` was fine, and the `if (find(\"%\")` also always passes, so `nextFormatSpecPos \u003d partEnd + 1` was also correct.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 13
+      },
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3aa238_b220b5fd",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T19:38:15Z",
+      "side": 1,
+      "message": "Instead of this (and the `else if` below), I think the better option is to _not_ break the invariant that `nextFormatSpecPos` always points to a `%`. Instead of handling a single character here and more characters in line 290, you can do `find_first_of(%)` here, append everything after `%%` until the next `%`, and set `nextFormatSpecPos` to it.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 13
+      },
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef0e160_425eec92",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T19:38:15Z",
+      "side": 1,
+      "message": "What if the format string is `\"%s\"` but there are many args? It looks like this code is trying to stop `ProcessPrintfStatement` from getting called a second time when there are no format specifiers and `buffer` doesn\u0027t reach `dataEnd` (i.e. there are extra args, right?). However, it doesn\u0027t protect against there being _some_ format specifiers, but there still being extra args.\n\nWhat exactly is causing a warning?",
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32539a0c_d5c95fc7",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T19:38:15Z",
+      "side": 1,
+      "message": "AFAICT, `ProcessPrintfStatement` picks up new format strings every call from `buffer`, so like `buffer` could contain multiple format specifiers, is that correct? (I mean, why else was there a `while` loop?)\n\nIn that case, this check itself seems wrong, if the first format string doesn\u0027t have a format specifier, we don\u0027t look at the rest of the format strings either?",
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
