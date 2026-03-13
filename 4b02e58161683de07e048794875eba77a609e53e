@@ -16,6 +16,24 @@
       "message": "Are these 2 lines needed? I tested locally that if I remove these 2 lines, the Android.bp generated is the same as if I keep these 2 lines.\n\nThis is how I tested:\n```\n./scripts/roll_aosp.sh --genAndroidBp\n```",
       "revId": "4b02e58161683de07e048794875eba77a609e53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86dce6a_955131e4",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-13T23:55:54Z",
+      "side": 1,
+      "message": "No, these are not really needed, because what it generates are not in the `cflag_allowlist`, so the lto flags generated from chromium are filtered out. That is why I adding these flags explicitly in scripts/generate_android_bp.py. The only reason I added here simply because I want it to serve as an indication that the roll to aops will have lto enabled.",
+      "parentUuid": "808966b8_212bcb7f",
+      "revId": "4b02e58161683de07e048794875eba77a609e53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
