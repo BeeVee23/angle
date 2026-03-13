@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2dbe8b8_245f2263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T19:53:14Z",
+      "side": 1,
+      "message": "FYI Mohan",
+      "revId": "6ec56721111e461bb2594f49d0f6647855d586ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f88e373_8eace87f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-13T19:53:14Z",
+      "side": 1,
+      "message": "Ugh, somebody should span-ify `FormatReinterpretationSupported`",
+      "revId": "6ec56721111e461bb2594f49d0f6647855d586ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
