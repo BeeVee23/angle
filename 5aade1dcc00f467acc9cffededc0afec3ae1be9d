@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38dd60d1_bea82dfb",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-13T23:00:16Z",
+      "side": 1,
+      "message": "do you mean `get_decoration_value` here?",
+      "revId": "5aade1dcc00f467acc9cffededc0afec3ae1be9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
