@@ -16,6 +16,24 @@
       "message": "do you mean `get_decoration_value` here?",
       "revId": "5aade1dcc00f467acc9cffededc0afec3ae1be9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d49909_82591d7b",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-14T02:44:22Z",
+      "side": 1,
+      "message": "Eep, yes",
+      "parentUuid": "38dd60d1_bea82dfb",
+      "revId": "5aade1dcc00f467acc9cffededc0afec3ae1be9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
