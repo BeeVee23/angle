@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bbf201_60bec782",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-14T19:12:45Z",
+      "side": 1,
+      "message": "we dont support `textureCompressionBC` but we do support `VK_FORMAT_BC3_SRGB_BLOCK`\nbut after this change we wont be able to expose support for `GL_COMPRESSED_SRGB_ALPHA_S3TC_DXT5_EXT` even though our vulkan driver can do so\n\ni dont quite understand this all-or-nothing requirement, where is it coming from?",
+      "range": {
+        "startLine": 342,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 97
+      },
+      "revId": "276b753455fe24d1b2166e6b78b16bd6c2d6e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
