@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba130290_9454e332",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 31
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-14T02:40:20Z",
+      "side": 1,
+      "message": "This has a shortcut:\n\n```suggestion\n        current_block_meta_data.is_loop \u003d matches!(block_branch_op_code, OpCode::Loop | OpCode::DoLoop);\n```",
+      "range": {
+        "startLine": 1097,
+        "startChar": 0,
+        "endLine": 1104,
+        "endChar": 9
+      },
+      "revId": "a2757e3c1b3ba80f69d2e444ff26763ba0f38184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
