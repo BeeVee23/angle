@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beb3e9a8_2732aba6",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-14T02:48:45Z",
+      "side": 1,
+      "message": "Editorial nit\n\n```suggestion\n        # Explicitly disable general Control Flow Integrity (CFI)\n        bp[\u0027sanitize\u0027] \u003d {\n            \u0027cfi\u0027: False,\n        }\n\n        # Explicitly enable LTO and add aggressive LTO optimizations\n        bp[\u0027lto\u0027] \u003d {\n            \u0027thin\u0027: True,\n        }\n```",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 9
+      },
+      "revId": "4b02e58161683de07e048794875eba77a609e53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "808966b8_212bcb7f",
         "filename": "scripts/roll_aosp.sh",
         "patchSetId": 7
