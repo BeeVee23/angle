@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b52766_12deee58",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-14T19:06:34Z",
+      "side": 1,
+      "message": "could you provide some info as to where in the vulkan spec this all-or-nothing guarantee is stated?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 65
+      },
+      "revId": "455477231ca690a7bfeaaec12570a571d1c532ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
