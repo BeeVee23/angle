@@ -22,6 +22,30 @@
       },
       "revId": "455477231ca690a7bfeaaec12570a571d1c532ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88062211_2d496263",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-14T22:33:33Z",
+      "side": 1,
+      "message": "The comment is actually a bit misleading but the logic still stands.\n\nIn particular:\n- In OpenGL ES, all ASTC formats come from the same extension. To use any ASTC format, the extension must be enabled. For the extension to be enabled, the backend must support all of its formats. Therefore, we don\u0027t need to check ASTC formats here.\n- In OpenGL ES, all ETC2 formats come from the core spec. To use any ETC2 format, the OpenGL ES 3.0+ context version must be supported. For the context to have that version, the backend must support all ETC2 formats. Therefore, we don\u0027t need to check ETC2 formats here.\n- In OpenGL ES, all BPTC formats come from the same extension. To use any BPTC format, the extension must be enabled. For the extension to be enabled, the backend must support all of its formats. Therefore, we don\u0027t need to check BPTC formats here.\n\nThe situation is a bit more complicated for S3TC formats.\n- In OpenGL ES, the S3TC (BC1-BC3) formats come from a few separate extensions. However, we can safely enforce the all-or-nothing condition for them because all supported Vulkan drivers either don\u0027t support them at all or support both sRGB and non-sRGB variants at the same time.\n\nA follow up CL will adjust the comments.",
+      "parentUuid": "06b52766_12deee58",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 65
+      },
+      "revId": "455477231ca690a7bfeaaec12570a571d1c532ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
