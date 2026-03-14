@@ -22,6 +22,30 @@
       },
       "revId": "276b753455fe24d1b2166e6b78b16bd6c2d6e6d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4eb8fb_b7471930",
+        "filename": "src/libANGLE/renderer/vulkan/vk_caps_utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-14T21:40:39Z",
+      "side": 1,
+      "message": "The intended requirement here is that sRGB and non-sRGB variants of the same BC formats have the same support. The easiest way to guarantee that is to gate all BC formats based on the dedicated Vulkan feature.\n\nAdmittedly, I didn\u0027t realize that Samsung GPUs only support BC1-BC3 formats. Fortunately, they do support both linear and sRGB variants of BC1-BC3, so this condition can be trivially refined to keep them enabled while preserving the consistency. A follow up CL will fix this.",
+      "parentUuid": "85bbf201_60bec782",
+      "range": {
+        "startLine": 342,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 97
+      },
+      "revId": "276b753455fe24d1b2166e6b78b16bd6c2d6e6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
