@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b89f5051_739bfe9b",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-15T21:14:42Z",
+      "side": 1,
+      "message": "It\u0027s considered as MIT, used by Khronos. So it\u0027s included in the MIT section in the commit message.",
+      "parentUuid": "94326b46_ed406004",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 121
+      },
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "186fe392_1cf63905",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-15T17:07:04Z",
       "side": 1,
       "message": "nit: There are a few items that are stated in the commit message, but not here?",
+      "range": {
+        "startLine": 310,
+        "startChar": 7,
+        "endLine": 310,
+        "endChar": 122
+      },
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee80550_29d55335",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-15T21:14:42Z",
+      "side": 1,
+      "message": "Some of them come from \"Copyright 2013-2018 The Khronos Group Inc.\", the rest of them come from \"Copyright 2020 The Khronos Group Inc\". But they are both using the MIT license.",
+      "parentUuid": "186fe392_1cf63905",
       "range": {
         "startLine": 310,
         "startChar": 7,
