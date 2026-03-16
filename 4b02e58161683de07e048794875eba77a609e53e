@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76185c39_10ec1255",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-16T20:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb3e9a8_2732aba6",
+      "range": {
+        "startLine": 551,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 9
+      },
+      "revId": "4b02e58161683de07e048794875eba77a609e53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "808966b8_212bcb7f",
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "Thank you for the explanations. In that case, can we add a comment here to clarify that these gn args won\u0027t actually change Android.bp result:\n\n```\n# Enable link time optimization\n# Below 2 gn args won\u0027t directly change the Android.bp lto build flags. The generate_android_bp.py will output the necessary lto flags in Android.bp. The gn args here serve as an indicator that we need to enable lto-O2 when compiling ANGLE inside Android.\n\"use_thin_lto \u003d true\"\n\"thin_lto_enable_optimizations \u003d true\"\n```",
       "parentUuid": "c86dce6a_955131e4",
+      "revId": "4b02e58161683de07e048794875eba77a609e53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35eeef0_f348a2b0",
+        "filename": "scripts/roll_aosp.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-16T20:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066916a1_4215b963",
       "revId": "4b02e58161683de07e048794875eba77a609e53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
