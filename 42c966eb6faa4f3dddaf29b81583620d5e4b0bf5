@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e75c902_ffac42c6",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why is `third_party/spirv-headers/*` listed 3 times? at line 36, line 221, and line 2149?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94326b46_ed406004",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -85,6 +102,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8592764_fa5e1456",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why is `src/third_party/libXNVCtrl/*` listed twice? Once at line 221, the other time at line 310",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063df23d_f9f4149c",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why is `third_party/glslang/*` listed 3 times? At line 246, 291, 310?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "186fe392_1cf63905",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -126,6 +177,74 @@
         "endLine": 310,
         "endChar": 122
       },
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b654b8a_49abdff3",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why is `tools/flex-bison/third_party/m4sugar/*` listed twice? At line 327 and line 975.",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14a148b_f2ad2c9e",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why is `tools/flex-bison/third_party/skeletons/*` listed twice? At line 327 and line 955?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c607a3_c59c2e08",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why this `GNU GENERAL PUBLIC LICENSE` license is listed twice? Once at line 982, and once at line 333.",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616dff10_31adaf8d",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T21:11:35Z",
+      "side": 1,
+      "message": "Why is `third_party/rapidjson/*` listed 3 times? At line 246, 310, and 2130?",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
