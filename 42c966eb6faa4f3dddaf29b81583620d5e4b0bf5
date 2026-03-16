@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be9cb8f4_88af972c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-16T18:06:40Z",
+      "side": 1,
+      "message": "I do not really know much about LICENSE, and this sounds like a important change. The AI review agent found \"quite some areas that could be problematic\". Could you try to find someone that knows the LICENSE process well enough to reviewer?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94326b46_ed406004",
         "filename": "LICENSE",
         "patchSetId": 2
