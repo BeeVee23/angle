@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "556d8e21_21cb49fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2026-03-16T16:11:01Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "33ac8e68_57bdd408",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 45
+      },
+      "revId": "e6e33c30ca4e510df870b7bae915cc896cf1dde3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95d9ed0a_170af264",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
