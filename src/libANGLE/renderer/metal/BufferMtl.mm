@@ -335,7 +335,9 @@ void BufferMtl::ensureShadowCopySyncedFromGPU(ContextMtl *contextMtl)
     if (mBuffer->isCPUReadMemDirty())
     {
         const uint8_t *ptr = mBuffer->mapReadOnly(contextMtl);
-        memcpy(mShadowCopy.data(), ptr, size());
+        ASSERT(mShadowCopy.size() == mBuffer->size());
+        // Copy based on the shadow buffer's size, don't copy the extra padding bytes.
+        memcpy(mShadowCopy.data(), ptr, mBuffer->size());
         mBuffer->unmap(contextMtl);
 
         mBuffer->resetCPUReadMemDirty();
@@ -520,6 +522,10 @@ angle::Result BufferMtl::allocateNewMetalBuffer(ContextMtl *contextMtl,
                                                 bool returnOldBufferImmediately,
                                                 BufferFeedback *feedback)
 {
+    // Ensures no validation layer issues in std140 with data types like vec3 being 12 bytes vs 16
+    // in MSL. Many buffer types can be bound as a uniform buffer, so align all buffer sizes.
+    const size_t adjustedSize = roundUpPow2(std::max<size_t>(1, size), size_t(16));
+
     mtl::BufferManager &bufferManager = contextMtl->getBufferManager();
     if (returnOldBufferImmediately && mBuffer)
     {
@@ -528,7 +534,7 @@ angle::Result BufferMtl::allocateNewMetalBuffer(ContextMtl *contextMtl,
         bufferManager.returnBuffer(contextMtl, mBuffer);
         mBuffer = nullptr;
     }
-    ANGLE_TRY(bufferManager.getBuffer(contextMtl, storageMode, size, mBuffer));
+    ANGLE_TRY(bufferManager.getBuffer(contextMtl, storageMode, adjustedSize, mBuffer));
 
     feedback->internalMemoryAllocationChanged = true;
 
@@ -557,6 +563,7 @@ angle::Result BufferMtl::setDataImpl(const gl::Context *context,
 
     mUsage              = usage;
     mGLSize             = intendedSize;
+<<<<<<< HEAD   (2d08a9518d40ae1f84a7ab670a4c2703dd7efc08 [M138-LTS] Reorder structs entirely made of samplers to the )
     size_t adjustedSize = std::max<size_t>(1, intendedSize);
 
     // Ensures no validation layer issues in std140 with data types like vec3 being 12 bytes vs 16
@@ -567,10 +574,18 @@ angle::Result BufferMtl::setDataImpl(const gl::Context *context,
         // TODO(anglebug.com/42266052)
         adjustedSize = roundUpPow2(adjustedSize, (size_t)16);
     }
+||||||| BASE   (ae7f7cc9a531e0cd810dc47ff01ba2e1dc09b462 Revert "Suppress regressed dEQP-GLES2 test on Pixel 10 and G)
+    size_t adjustedSize = std::max<size_t>(1, intendedSize);
+
+    // Ensures no validation layer issues in std140 with data types like vec3 being 12 bytes vs 16
+    // in MSL. Many buffer types can be bound as a uniform buffer, so align all buffer sizes.
+    adjustedSize = roundUpPow2(adjustedSize, (size_t)16);
+=======
+>>>>>>> CHANGE (74b9ebf704200aeec307b729ae396764638730c9 Reland "Metal: Use the mtl::Buffer's size when syncing shado)
 
     // Re-create the buffer
     auto storageMode = mtl::Buffer::getStorageModeForUsage(contextMtl, usage);
-    ANGLE_TRY(allocateNewMetalBuffer(contextMtl, storageMode, adjustedSize,
+    ANGLE_TRY(allocateNewMetalBuffer(contextMtl, storageMode, intendedSize,
                                      /*returnOldBufferImmediately=*/true, feedback));
 
 #ifndef NDEBUG
@@ -583,8 +598,8 @@ angle::Result BufferMtl::setDataImpl(const gl::Context *context,
     // We may use shadow copy to maintain consistent data between buffers in pool
     size_t shadowSize = (!features.preferCpuForBuffersubdata.enabled &&
                          features.useShadowBuffersWhenAppropriate.enabled &&
-                         adjustedSize <= mtl::kSharedMemBufferMaxBufSizeHint)
-                            ? adjustedSize
+                         mBuffer->size() <= mtl::kSharedMemBufferMaxBufSizeHint)
+                            ? mBuffer->size()
                             : 0;
     ANGLE_CHECK_GL_ALLOC(contextMtl, mShadowCopy.resize(shadowSize));
 
