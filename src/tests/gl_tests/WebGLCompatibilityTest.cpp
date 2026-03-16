@@ -1226,6 +1226,39 @@ TEST_P(WebGLCompatibilityTest, ANGLE_rgbx_internal_format)
     EXPECT_GL_ERROR(GL_INVALID_OPERATION);
 }
 
+// Test that glTexSubImage2D works with GL_BGRA_EXT on a texture created with GL_BGRA8_EXT.
+TEST_P(WebGLCompatibilityTest, TexSubImage2DBGRA)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_format_BGRA8888") &&
+                       !IsGLExtensionEnabled("GL_APPLE_texture_format_BGRA8888"));
+
+    if (IsGLExtensionRequestable("GL_EXT_texture_storage"))
+    {
+        glRequestExtensionANGLE("GL_EXT_texture_storage");
+    }
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_storage"));
+
+    // Create a texture with GL_BGRA8_EXT using glTexStorage2DEXT
+    GLTexture texture;
+    glBindTexture(GL_TEXTURE_2D, texture);
+    GLubyte pixelData[4] = {255, 0, 0, 255};
+
+    if (getClientMajorVersion() >= 3)
+    {
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_BGRA8_EXT, 1, 1);
+    }
+    else
+    {
+        glTexStorage2DEXT(GL_TEXTURE_2D, 1, GL_BGRA8_EXT, 1, 1);
+    }
+    EXPECT_GL_NO_ERROR();
+
+    // Test that updating with format = GL_BGRA_EXT, type = GL_UNSIGNED_BYTE succeeds.
+    // This previously failed because of strict WebGL validation in ANGLE.
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 1, 1, GL_BGRA_EXT, GL_UNSIGNED_BYTE, pixelData);
+    EXPECT_GL_NO_ERROR();
+}
+
 // Test enabling the GL_ANGLE_framebuffer_blit extension
 TEST_P(WebGLCompatibilityTest, EnableFramebufferBlitExtension)
 {
