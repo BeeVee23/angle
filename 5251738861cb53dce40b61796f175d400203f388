@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f436916_0980a14a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460807
+      },
+      "writtenOn": "2026-03-16T18:07:35Z",
+      "side": 1,
+      "message": "Added a 1-liner comment. Ptal, thanks!",
+      "revId": "5251738861cb53dce40b61796f175d400203f388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
