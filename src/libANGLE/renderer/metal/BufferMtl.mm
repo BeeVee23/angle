@@ -339,7 +339,11 @@ void BufferMtl::ensureShadowCopySyncedFromGPU(ContextMtl *contextMtl)
     if (mBuffer->isCPUReadMemDirty())
     {
         const uint8_t *ptr = mBuffer->mapReadOnly(contextMtl);
-        memcpy(mShadowCopy.data(), ptr, size());
+        // The buffer's actual size is padded up to 16 byte alignment. Verify that it is the
+        // expected size.
+        ASSERT(roundUpPow2(mShadowCopy.size(), size_t(16)) == mBuffer->size());
+        // Copy based on the shadow buffer's size, don't copy the extra padding bytes.
+        memcpy(mShadowCopy.data(), ptr, mShadowCopy.size());
         mBuffer->unmap(contextMtl);
 
         mBuffer->resetCPUReadMemDirty();
