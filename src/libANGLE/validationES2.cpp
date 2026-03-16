@@ -1698,8 +1698,21 @@ bool ValidateES2TexImageParametersBase(const Context *context,
             }
             else
             {
-                isValid = (GetInternalFormatInfo(format, type).sizedInternalFormat ==
-                           textureSizedInternalFormat);
+                const GLenum inputSizedInternalFormat =
+                    GetInternalFormatInfo(format, type).sizedInternalFormat;
+                if (inputSizedInternalFormat == textureSizedInternalFormat)
+                {
+                    isValid = true;
+                }
+                else
+                {
+                    // GL_BGRA_EXT is registered as a sized format in ANGLE, which can cause
+                    // GetInternalFormatInfo to return it as an alias for GL_BGRA8_EXT, or
+                    // miss other BGRA variants (BGRA4, BGR5_A1, etc.) because it skips the
+                    // type check. We check GetSizedFormatInternal directly to handle these
+                    // cases.
+                    isValid = (GetSizedFormatInternal(format, type) == textureSizedInternalFormat);
+                }
             }
             if (!isValid)
             {
