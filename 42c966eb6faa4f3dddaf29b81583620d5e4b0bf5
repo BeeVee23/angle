@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b257b2ca_84fecb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-16T18:09:04Z",
+      "side": 1,
+      "message": "https://g3doc.corp.google.com/company/teams/opensource/using/license-review-automation.md?cl\u003dhead\n\nAlso adding a few chroium folks here.",
+      "parentUuid": "be9cb8f4_88af972c",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94326b46_ed406004",
         "filename": "LICENSE",
         "patchSetId": 2
