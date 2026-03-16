@@ -268,8 +268,17 @@ unsafe fn generate_ast(
     transform::dealias::run(&mut ir);
     transform::astify::run(&mut ir);
 
-    let mut ast_gen = output::legacy::Generator::new(compiler, options);
+    println!("IR before WGSL generation: ");
+    debug::dump(&ir);
+
     let mut generator = ast::Generator::new(*ir);
+
+    let mut wgsl_gen = output::wgsl::Generator::new();
+    let wgsl_output = generator.generate(&mut wgsl_gen);
+    println!("WGSL output:");
+    println!("{}", wgsl_output);
+
+    let mut ast_gen = output::legacy::Generator::new(compiler, options);
     let ast = generator.generate(&mut ast_gen);
 
     ffi::Output { ast, variables: vec![] }

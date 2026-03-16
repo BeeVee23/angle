@@ -271,68 +271,6 @@ impl Generator {
         result
     }
 
-    fn built_in_str(built_in: BuiltIn, shader_type: ShaderType) -> String {
-        (match built_in {
-            BuiltIn::InstanceID => "gl_InstanceID",
-            BuiltIn::VertexID => "gl_VertexID",
-            BuiltIn::Position => "gl_Position",
-            BuiltIn::PointSize => "gl_PointSize",
-            BuiltIn::BaseVertex => "gl_BaseVertex",
-            BuiltIn::BaseInstance => "gl_BaseInstance",
-            BuiltIn::DrawID => "gl_DrawID",
-            BuiltIn::FragCoord => "gl_FragCoord",
-            BuiltIn::FrontFacing => "gl_FrontFacing",
-            BuiltIn::PointCoord => "gl_PointCoord",
-            BuiltIn::HelperInvocation => "gl_HelperInvocation",
-            BuiltIn::FragColor => "gl_FragColor",
-            BuiltIn::FragData => "gl_FragData",
-            BuiltIn::FragDepth => "gl_FragDepth",
-            BuiltIn::SecondaryFragColorEXT => "gl_SecondaryFragColorEXT",
-            BuiltIn::SecondaryFragDataEXT => "gl_SecondaryFragDataEXT",
-            BuiltIn::DepthRange => "gl_DepthRange",
-            BuiltIn::ViewIDOVR => "gl_ViewID_OVR",
-            BuiltIn::ClipDistance => "gl_ClipDistance",
-            BuiltIn::CullDistance => "gl_CullDistance",
-            BuiltIn::LastFragColor => "gl_LastFragColorARM",
-            BuiltIn::LastFragData => "gl_LastFragData",
-            BuiltIn::LastFragDepthARM => "gl_LastFragDepthARM",
-            BuiltIn::LastFragStencilARM => "gl_LastFragStencilARM",
-            BuiltIn::ShadingRateEXT => "gl_ShadingRateEXT",
-            BuiltIn::PrimitiveShadingRateEXT => "gl_PrimitiveShadingRateEXT",
-            BuiltIn::SampleID => "gl_SampleID",
-            BuiltIn::SamplePosition => "gl_SamplePosition",
-            BuiltIn::SampleMaskIn => "gl_SampleMaskIn",
-            BuiltIn::SampleMask => "gl_SampleMask",
-            BuiltIn::NumSamples => "gl_NumSamples",
-            BuiltIn::NumWorkGroups => "gl_NumWorkGroups",
-            BuiltIn::WorkGroupSize => "gl_WorkGroupSize",
-            BuiltIn::WorkGroupID => "gl_WorkGroupID",
-            BuiltIn::LocalInvocationID => "gl_LocalInvocationID",
-            BuiltIn::GlobalInvocationID => "gl_GlobalInvocationID",
-            BuiltIn::LocalInvocationIndex => "gl_LocalInvocationIndex",
-            BuiltIn::PerVertexIn => "gl_in",
-            BuiltIn::PerVertexOut => {
-                if shader_type == ShaderType::Geometry {
-                    ""
-                } else {
-                    "gl_out"
-                }
-            }
-            BuiltIn::PrimitiveIDIn => "gl_PrimitiveIDIn",
-            BuiltIn::InvocationID => "gl_InvocationID",
-            BuiltIn::PrimitiveID => "gl_PrimitiveID",
-            BuiltIn::LayerOut => "gl_Layer",
-            BuiltIn::LayerIn => "gl_Layer",
-            BuiltIn::PatchVerticesIn => "gl_PatchVerticesIn",
-            BuiltIn::TessLevelOuter => "gl_TessLevelOuter",
-            BuiltIn::TessLevelInner => "gl_TessLevelInner",
-            BuiltIn::TessCoord => "gl_TessCoord",
-            BuiltIn::BoundingBoxOES => "gl_BoundingBoxOES",
-            BuiltIn::PixelLocalEXT => "gl_PixelLocalEXT",
-        })
-        .to_string()
-    }
-
     fn name_str(name: &Name, temp_prefix: &'static str, id: u32) -> String {
         format!(
             "{}{}{}",
@@ -367,7 +305,7 @@ impl Generator {
         let type_info = &self.types[&type_id];
         let qualifiers = Self::qualifiers_str(precision, decorations);
         let var_name = if let Some(built_in) = built_in {
-            Self::built_in_str(built_in, ir_meta.get_shader_type())
+            built_in.glsl_name(ir_meta.get_shader_type()).to_string()
         } else {
             Self::name_str(name, temp_prefix, id)
         };

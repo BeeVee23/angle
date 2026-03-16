@@ -560,9 +560,14 @@ TIntermBlock *TCompiler::compileTreeImpl(angle::Span<const char *const> shaderSt
     }
 
     TIntermBlock *root = parseContext.getTreeRoot();
+    ANGLE_LOG(INFO) << "TCompiler::compileTreeImpl in CPP" << std::endl;
 #ifdef ANGLE_IR
+    ANGLE_LOG(INFO) << "TCompiler::compileTreeImpl in CPP with IR build flag enabled" << std::endl;
     if (compileOptions.useIR)
     {
+        ANGLE_LOG(INFO)
+            << "TCompiler::compileTreeImpl in CPP with IR build flag enabled and useIR is true"
+            << std::endl;
         ASSERT(root == nullptr);
         ir::IR ir = parseContext.getIR();
 

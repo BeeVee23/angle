@@ -113,6 +113,8 @@ MatchOutputCodeTest::MatchOutputCodeTest(GLenum shaderType, ShShaderOutput outpu
 {
     sh::InitBuiltInResources(&mResources);
     mOutputCode[outputType]          = std::string();
+    // TODO XXX remove
+    mDefaultCompileOptions.useIR = true;
 }
 
 void MatchOutputCodeTest::setDefaultCompileOptions(const ShCompileOptions &defaultCompileOptions)
@@ -147,6 +149,9 @@ void MatchOutputCodeTest::compile(const std::string &shaderString,
         {
             options.removeInactiveVariables = true;
         }
+
+        // TODO XXX remove
+        options.useIR = true;
 
         bool compilationSuccess =
             compileWithSettings(output, shaderString, options, &code.second, &infoLog);

@@ -1543,6 +1543,110 @@ pub enum BuiltIn {
     PixelLocalEXT,
 }
 
+impl BuiltIn {
+    pub fn is_output(&self, shader_type: ShaderType) -> bool {
+        // gl_PrimitiveID is an output in geometry shaders, but input in tessellation and fragment
+        // shaders.  gl_Layer is an output in geometry shaders, but input in vertex shaders (for
+        // multiview).
+        //
+        // gl_ClipDistance and gl_CullDistance are inputs in fragment shader, output otherwise.
+        //
+        // gl_TessLevelOuter and gl_TessLevelInner are outputs in tessellation control shaders, but
+        // input in tessellation evaluation shaders.
+        match *self {
+            BuiltIn::FragColor
+            | BuiltIn::FragData
+            | BuiltIn::FragDepth
+            | BuiltIn::SecondaryFragColorEXT
+            | BuiltIn::SecondaryFragDataEXT
+            | BuiltIn::SampleMask
+            | BuiltIn::Position
+            | BuiltIn::PointSize
+            | BuiltIn::PrimitiveShadingRateEXT
+            | BuiltIn::BoundingBoxOES
+            | BuiltIn::PerVertexOut => true,
+            BuiltIn::PrimitiveID | BuiltIn::LayerOut => {
+                shader_type == ShaderType::Geometry
+            }
+            BuiltIn::ClipDistance | BuiltIn::CullDistance => {
+                shader_type != ShaderType::Fragment
+            }
+            BuiltIn::TessLevelOuter | BuiltIn::TessLevelInner => {
+                shader_type == ShaderType::TessellationControl
+            }
+            _ => false,
+        }
+    }
+
+    pub fn is_input(&self, shader_type: ShaderType) -> bool {
+        if *self == BuiltIn::DepthRange {
+            return false; // DepthRange is a uniform
+        }
+        !self.is_output(shader_type)
+    }
+
+    pub fn glsl_name(&self, shader_type: ShaderType) -> &'static str {
+        match *self {
+            BuiltIn::InstanceID => "gl_InstanceID",
+            BuiltIn::VertexID => "gl_VertexID",
+            BuiltIn::Position => "gl_Position",
+            BuiltIn::PointSize => "gl_PointSize",
+            BuiltIn::BaseVertex => "gl_BaseVertex",
+            BuiltIn::BaseInstance => "gl_BaseInstance",
+            BuiltIn::DrawID => "gl_DrawID",
+            BuiltIn::FragCoord => "gl_FragCoord",
+            BuiltIn::FrontFacing => "gl_FrontFacing",
+            BuiltIn::PointCoord => "gl_PointCoord",
+            BuiltIn::HelperInvocation => "gl_HelperInvocation",
+            BuiltIn::FragColor => "gl_FragColor",
+            BuiltIn::FragData => "gl_FragData",
+            BuiltIn::FragDepth => "gl_FragDepth",
+            BuiltIn::SecondaryFragColorEXT => "gl_SecondaryFragColorEXT",
+            BuiltIn::SecondaryFragDataEXT => "gl_SecondaryFragDataEXT",
+            BuiltIn::DepthRange => "gl_DepthRange",
+            BuiltIn::ViewIDOVR => "gl_ViewID_OVR",
+            BuiltIn::ClipDistance => "gl_ClipDistance",
+            BuiltIn::CullDistance => "gl_CullDistance",
+            BuiltIn::LastFragColor => "gl_LastFragColorARM",
+            BuiltIn::LastFragData => "gl_LastFragData",
+            BuiltIn::LastFragDepthARM => "gl_LastFragDepthARM",
+            BuiltIn::LastFragStencilARM => "gl_LastFragStencilARM",
+            BuiltIn::ShadingRateEXT => "gl_ShadingRateEXT",
+            BuiltIn::PrimitiveShadingRateEXT => "gl_PrimitiveShadingRateEXT",
+            BuiltIn::SampleID => "gl_SampleID",
+            BuiltIn::SamplePosition => "gl_SamplePosition",
+            BuiltIn::SampleMaskIn => "gl_SampleMaskIn",
+            BuiltIn::SampleMask => "gl_SampleMask",
+            BuiltIn::NumSamples => "gl_NumSamples",
+            BuiltIn::NumWorkGroups => "gl_NumWorkGroups",
+            BuiltIn::WorkGroupSize => "gl_WorkGroupSize",
+            BuiltIn::WorkGroupID => "gl_WorkGroupID",
+            BuiltIn::LocalInvocationID => "gl_LocalInvocationID",
+            BuiltIn::GlobalInvocationID => "gl_GlobalInvocationID",
+            BuiltIn::LocalInvocationIndex => "gl_LocalInvocationIndex",
+            BuiltIn::PerVertexIn => "gl_in",
+            BuiltIn::PerVertexOut => {
+                if shader_type == ShaderType::Geometry {
+                    ""
+                } else {
+                    "gl_out"
+                }
+            }
+            BuiltIn::PrimitiveIDIn => "gl_PrimitiveIDIn",
+            BuiltIn::InvocationID => "gl_InvocationID",
+            BuiltIn::PrimitiveID => "gl_PrimitiveID",
+            BuiltIn::LayerOut => "gl_Layer",
+            BuiltIn::LayerIn => "gl_Layer",
+            BuiltIn::PatchVerticesIn => "gl_PatchVerticesIn",
+            BuiltIn::TessLevelOuter => "gl_TessLevelOuter",
+            BuiltIn::TessLevelInner => "gl_TessLevelInner",
+            BuiltIn::TessCoord => "gl_TessCoord",
+            BuiltIn::BoundingBoxOES => "gl_BoundingBoxOES",
+            BuiltIn::PixelLocalEXT => "gl_PixelLocalEXT",
+        }
+    }
+}
+
 // Whether a function parameter is `in`, `out` or `inout`.
 #[derive(Copy, Clone, PartialEq)]
 #[cfg_attr(debug_assertions, derive(Debug))]
