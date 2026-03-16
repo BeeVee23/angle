@@ -41,6 +41,8 @@ namespace gl
 {
 using namespace err;
 
+GLenum GetSizedFormatInternal(GLenum format, GLenum type);
+
 void RecordVersionErrorES20(const Context *context, angle::EntryPoint entryPoint)
 {
     ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kEntryPointRequiresES20);
@@ -1698,8 +1700,18 @@ bool ValidateES2TexImageParametersBase(const Context *context,
             }
             else
             {
-                isValid = (GetInternalFormatInfo(format, type).sizedInternalFormat ==
-                           textureSizedInternalFormat);
+                if (GetInternalFormatInfo(format, type).sizedInternalFormat ==
+                    textureSizedInternalFormat)
+                {
+                    isValid = true;
+                }
+                else
+                {
+                    // GL_BGRA_EXT is registered as a sized format in ANGLE, which can cause
+                    // GetInternalFormatInfo to return it as an alias for GL_BGRA8_EXT. We
+                    // check GetSizedFormatInternal directly to handle these cases.
+                    isValid = (GetSizedFormatInternal(format, type) == textureSizedInternalFormat);
+                }
             }
             if (!isValid)
             {
