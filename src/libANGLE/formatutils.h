@@ -327,6 +327,7 @@ struct Format
 
 const InternalFormat &GetSizedInternalFormatInfo(GLenum internalFormat);
 const InternalFormat &GetInternalFormatInfo(GLenum internalFormat, GLenum type);
+GLenum GetSizedFormatInternal(GLenum format, GLenum type);
 
 // Strip sizing information from an internal format.  Doesn't necessarily validate that the internal
 // format is valid.
