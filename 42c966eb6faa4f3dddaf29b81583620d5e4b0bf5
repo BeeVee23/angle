@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e6d483_3cf04880",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T23:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a048384f_13f92bb4",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94326b46_ed406004",
@@ -202,6 +220,24 @@
       "side": 1,
       "message": "third_party/glslang/* mixes uses of 5 LICENSEs\n\n```\nthird_party/glslang/LICENSE: MIT\nthird_party/glslang/src/LICENSE.txt:\n  1. 3-Clause BSD License\n  2. 2-Clause BSD License\n  3. The MIT License\n  4. APACHE LICENSE, VERSION 2.0\n  5. GPL 3 with special bison exception\n  6. nVIDIA\n```",
       "parentUuid": "063df23d_f9f4149c",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b5b83c_c8867fa7",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T23:55:53Z",
+      "side": 1,
+      "message": "Then it seems it should be listed more than 3 times. Does it need to be listed for 6 difference licenses instead?",
+      "parentUuid": "610ca132_8a4659ef",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -325,6 +361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7771350f_dec3fa5b",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T23:55:53Z",
+      "side": 1,
+      "message": "Then should it be listed under 3 licenses? Also it seems clearer if we specify the more precise path that each license applies to:\n\n```\nFiles: tools/flex-bison/third_party/m4sugar/*:\n--------------------------------------------------------------------------------\nGPL-2.0\n\n```\n\n```\nFiles: tools/flex-bison/third_party/m4sugar/m4sugar.m4:\n--------------------------------------------------------------------------------\nGPL-3.0\n\n```\n\n```\nFiles: tools/flex-bison/third_party/m4sugar/foreach.m4:\n--------------------------------------------------------------------------------\nGPL-3.0-with-autoconf-exception\n```",
+      "parentUuid": "0532270d_93dcba94",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33c607a3_c59c2e08",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -354,6 +408,24 @@
       "side": 1,
       "message": "The one at 982 is `GPL-3.0-with-autoconf-exception`, the other one at 333 is `GPL-3.0`. They are both in `GPL family`, but slightly different in their texts.",
       "parentUuid": "33c607a3_c59c2e08",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e71baf_5cb5fce4",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T23:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf1e5691_6992d9f7",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -389,6 +461,24 @@
       "side": 1,
       "message": "third_party/rapidjson/* mixes uses of 3 LICENSEs:\n\n```\nthird_party/rapidjson/src/license.txt: JSON, MIT, BSD\n```",
       "parentUuid": "616dff10_31adaf8d",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb0a06a_69320ee1",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-16T23:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34733359_2e649e1c",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
