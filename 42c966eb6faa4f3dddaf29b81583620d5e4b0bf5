@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46d1ba46_7f11a499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "I will try to find someone else to review.\n\nSo this file is just to collect/aggregate all the LICENSEs used in the ANGLE source tree (including 3rd parties) for compliance check (which has been failing in Android presubmit), but not to change or modify ANGLE\u0027s license (over ANGLE source code, i.e. src/libANGLE/*).\n\nFor what it\u0027s worth, the Android Gerrit\u0027s ComplianceLint CI (ag/38933370) kept reporting error until this version. So this version looks fine to ComplianceLint on collecting used LICENSEs in this single file at the root directory of project.",
+      "parentUuid": "b257b2ca_84fecb15",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e75c902_ffac42c6",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -49,6 +67,24 @@
       "writtenOn": "2026-03-16T21:11:35Z",
       "side": 1,
       "message": "Why is `third_party/spirv-headers/*` listed 3 times? at line 36, line 221, and line 2149?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a048384f_13f92bb4",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "The source code uses 3 LICENSEs:\n```\nspirv-headers/LICENSE: Apache License 2.0\nspirv-headers/src/LICENSE: MIT License, CC-BY-4.0\n\nmerckhung@merckhung0:~/Code/nvme/android-main/external/angle/third_party/spirv-headers/src/LICENSES$ ls\nCC-BY-4.0.txt  MIT.txt\n```",
+      "parentUuid": "1e75c902_ffac42c6",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -119,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cf0f23d_f2e395ca",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "So they\u0027re both MITs. I think this might be a mistake (should be in NVIDIA\u0027s MIT), I will check and then update the CL if needed.",
+      "parentUuid": "c8592764_fa5e1456",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "063df23d_f9f4149c",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -130,6 +184,24 @@
       "writtenOn": "2026-03-16T21:11:35Z",
       "side": 1,
       "message": "Why is `third_party/glslang/*` listed 3 times? At line 246, 291, 310?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610ca132_8a4659ef",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "third_party/glslang/* mixes uses of 5 LICENSEs\n\n```\nthird_party/glslang/LICENSE: MIT\nthird_party/glslang/src/LICENSE.txt:\n  1. 3-Clause BSD License\n  2. 2-Clause BSD License\n  3. The MIT License\n  4. APACHE LICENSE, VERSION 2.0\n  5. GPL 3 with special bison exception\n  6. nVIDIA\n```",
+      "parentUuid": "063df23d_f9f4149c",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +289,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33e8e453_6dd7cd21",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "tools/flex-bison/third_party/skeletons/* mixes uses of 2 LICENSEs:\n\n```\ntools/flex-bison/third_party/skeletons/LICENSE: GPL-3.0\ntools/flex-bison/third_party/skeletons/*.m4/*.cc/*.hh/*.c/*.java\n```",
+      "parentUuid": "c14a148b_f2ad2c9e",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0532270d_93dcba94",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "tools/flex-bison/third_party/m4sugar/* mixes uses of 3 LICENSEs:\n\n```\ntools/flex-bison/third_party/m4sugar/LICENSE: GPL-2.0\ntools/flex-bison/third_party/m4sugar/m4sugar.m4/foreach.m4: GPL-3.0 and GPL-3.0-with-autoconf-exception\n```",
+      "parentUuid": "4b654b8a_49abdff3",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33c607a3_c59c2e08",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -234,6 +342,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf1e5691_6992d9f7",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "The one at 982 is `GPL-3.0-with-autoconf-exception`, the other one at 333 is `GPL-3.0`. They are both in `GPL family`, but slightly different in their texts.",
+      "parentUuid": "33c607a3_c59c2e08",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "616dff10_31adaf8d",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -245,6 +371,24 @@
       "writtenOn": "2026-03-16T21:11:35Z",
       "side": 1,
       "message": "Why is `third_party/rapidjson/*` listed 3 times? At line 246, 310, and 2130?",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34733359_2e649e1c",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-16T23:04:56Z",
+      "side": 1,
+      "message": "third_party/rapidjson/* mixes uses of 3 LICENSEs:\n\n```\nthird_party/rapidjson/src/license.txt: JSON, MIT, BSD\n```",
+      "parentUuid": "616dff10_31adaf8d",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
