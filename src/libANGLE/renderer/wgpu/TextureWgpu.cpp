@@ -733,10 +733,16 @@ angle::Result TextureWgpu::setSubImageImpl(const gl::Context *context,
                                                                inputRowPitch, &inputDepthPitch));
 
     const angle::Format &actualFormat = webgpuFormat.getActualImageFormat();
-    uint32_t outputRowPitch           = roundUp(actualFormat.pixelBytes * glExtents.width,
-                                                static_cast<uint32_t>(webgpu::kTextureRowSizeAlignment));
-    uint32_t outputDepthPitch         = outputRowPitch * glExtents.height;
-    uint32_t allocationSize           = outputDepthPitch * glExtents.depth;
+    uint32_t outputRowPitch           = 0;
+    uint32_t allocationSize           = 0;
+    if (webgpu::GetCheckedAllocationSizeAndRowPitch(
+            actualFormat.pixelBytes, glExtents.width, glExtents.height * glExtents.depth,
+            &outputRowPitch, &allocationSize) != angle::Result::Continue)
+    {
+        return angle::Result::Stop;
+    }
+
+    uint32_t outputDepthPitch = outputRowPitch * glExtents.height;
 
     // TODO(anglebug.com/389145696): ignores area.x|y|z
     ANGLE_TRY(mImage->stageTextureUpload(contextWgpu, webgpuFormat, type, glExtents, inputRowPitch,

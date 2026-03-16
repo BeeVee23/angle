@@ -69,30 +69,6 @@ const uint8_t *AdjustMapPointerForOffset(const uint8_t *mapPtr, size_t offset)
     return AdjustMapPointerForOffset(const_cast<uint8_t *>(mapPtr), offset);
 }
 
-angle::Result GetCheckedAllocationSizeAndRowPitch(uint32_t rowBytes,
-                                                  uint32_t width,
-                                                  uint32_t height,
-                                                  uint32_t *outputRowPitchOut,
-                                                  uint32_t *allocationSizeOut)
-{
-    angle::CheckedNumeric<uint32_t> checkedOutputRowPitch = rx::CheckedRoundUp(
-        static_cast<uint32_t>(angle::base::CheckMul(rowBytes, width).ValueOrDie()),
-        static_cast<uint32_t>(webgpu::kTextureRowSizeAlignment));
-
-    angle::CheckedNumeric<uint32_t> checkedAllocationSize = rx::CheckedRoundUpPow2(
-        static_cast<uint32_t>(angle::base::CheckMul(checkedOutputRowPitch, height).ValueOrDie()),
-        static_cast<uint32_t>(kBufferSizeAlignment));
-
-    if (!checkedAllocationSize.AssignIfValid(allocationSizeOut) ||
-        !checkedOutputRowPitch.AssignIfValid(outputRowPitchOut))
-    {
-        ERR() << "Calculating allocation size and output row pitch for an image copy failed.";
-        return angle::Result::Stop;
-    }
-
-    return angle::Result::Continue;
-}
-
 WGPUTextureFormat GetDepthOnlyFormat(WGPUTextureFormat format)
 {
     if (format == WGPUTextureFormat_Depth24PlusStencil8)
@@ -951,6 +927,31 @@ angle::Result BufferHelper::readDataImmediate(ContextWgpu *context,
     // Read back from the staging buffer and compute the index range
     ANGLE_TRY(result->buffer.mapImmediate(context, WGPUMapMode_Read, offsetAdjustment, size));
     result->data = result->buffer.getMapReadPointer(offsetAdjustment, size);
+
+    return angle::Result::Continue;
+}
+
+angle::Result GetCheckedAllocationSizeAndRowPitch(uint32_t rowBytes,
+                                                  uint32_t width,
+                                                  uint32_t height,
+                                                  uint32_t *outputRowPitchOut,
+                                                  uint32_t *allocationSizeOut)
+{
+    angle::CheckedNumeric<uint32_t> checkedRowPitch = rx::CheckedRoundUp(
+        static_cast<uint32_t>(angle::base::CheckMul(rowBytes, width).ValueOrDefault(UINT32_MAX)),
+        static_cast<uint32_t>(webgpu::kTextureRowSizeAlignment));
+
+    angle::CheckedNumeric<uint32_t> checkedAllocationSize = rx::CheckedRoundUpPow2(
+        static_cast<uint32_t>(
+            angle::base::CheckMul(checkedRowPitch.ValueOrDefault(UINT32_MAX), height)
+                .ValueOrDefault(UINT32_MAX)),
+        static_cast<uint32_t>(kBufferSizeAlignment));
+
+    if (!checkedAllocationSize.AssignIfValid(allocationSizeOut) ||
+        !checkedRowPitch.AssignIfValid(outputRowPitchOut))
+    {
+        return angle::Result::Stop;
+    }
 
     return angle::Result::Continue;
 }
