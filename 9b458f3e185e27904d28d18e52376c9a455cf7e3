@@ -16,6 +16,57 @@
       "message": "came across another validation issue. PTAL. \nsending for early review before test run finishes",
       "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac29878_157caad3",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T19:13:25Z",
+      "side": 1,
+      "message": "Per https://chromium-review.git.corp.google.com/c/angle/angle/+/7644293/comment/ec3533ec_ef29daf8/, please use a different alpha from 255",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36744340_446c1167",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T19:13:25Z",
+      "side": 1,
+      "message": "Per https://chromium-review.git.corp.google.com/c/angle/angle/+/7644293/comment/ec3533ec_ef29daf8/, please use a different size than 1x1, so wrong stride has a side effect",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55640811_91d3498d",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T19:13:25Z",
+      "side": 1,
+      "message": "Per https://chromium-review.git.corp.google.com/c/angle/angle/+/7644293/comment/ec3533ec_ef29daf8/, please use a draw call that samples from this texture and verify the result is red.",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
