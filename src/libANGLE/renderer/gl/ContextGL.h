@@ -313,7 +313,10 @@ class ContextGL : public ContextImpl
                                        GLsizei instanceCount,
                                        const void **outIndices);
 
-    gl::AttributesMask updateAttributesForBaseInstance(GLuint baseInstance);
+    angle::Result updateAttributesForBaseInstance(const gl::Context *context,
+                                                  angle::EntryPoint entryPoint,
+                                                  GLuint baseInstance,
+                                                  gl::AttributesMask *attribToResetMask);
     void resetUpdatedAttributes(gl::AttributesMask attribMask);
 
   protected:

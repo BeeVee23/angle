@@ -15,6 +15,7 @@
 
 #include "libANGLE/Context.h"
 #include "libANGLE/Context.inl.h"
+#include "libANGLE/ErrorStrings.h"
 #include "libANGLE/PixelLocalStorage.h"
 #include "libANGLE/renderer/OverlayImpl.h"
 #include "libANGLE/renderer/gl/BufferGL.h"
@@ -383,51 +384,96 @@ angle::Result ContextGL::drawArraysInstanced(const gl::Context *context,
     return angle::Result::Continue;
 }
 
-gl::AttributesMask ContextGL::updateAttributesForBaseInstance(GLuint baseInstance)
+angle::Result ContextGL::updateAttributesForBaseInstance(const gl::Context *context,
+                                                         angle::EntryPoint entryPoint,
+                                                         GLuint baseInstance,
+                                                         gl::AttributesMask *attribToResetMask)
 {
     const gl::ProgramExecutable *executable = getState().getProgramExecutable();
-    gl::AttributesMask attribToUpdateMask;
+    *attribToResetMask                      = gl::AttributesMask();
 
-    if (baseInstance != 0)
+    if (baseInstance == 0)
     {
-        const FunctionsGL *functions = getFunctions();
-        const auto &attribs          = mState.getVertexArray()->getVertexAttributes();
-        const auto &bindings         = mState.getVertexArray()->getVertexBindings();
-        for (GLuint attribIndex = 0; attribIndex < attribs.size(); attribIndex++)
+        return angle::Result::Continue;
+    }
+
+    const auto &attribs  = mState.getVertexArray()->getVertexAttributes();
+    const auto &bindings = mState.getVertexArray()->getVertexBindings();
+
+    // First pass: validation
+    for (GLuint attribIndex = 0; attribIndex < attribs.size(); attribIndex++)
+    {
+        const gl::VertexAttribute &attrib = attribs[attribIndex];
+        const gl::VertexBinding &binding  = bindings[attrib.bindingIndex];
+        if (executable->isAttribLocationActive(attribIndex) && binding.getDivisor() != 0)
         {
-            const gl::VertexAttribute &attrib = attribs[attribIndex];
-            const gl::VertexBinding &binding  = bindings[attrib.bindingIndex];
-            if (executable->isAttribLocationActive(attribIndex) && binding.getDivisor() != 0)
+            const gl::Buffer *bufferObject =
+                mState.getVertexArray()->getVertexArrayBuffer(attrib.bindingIndex);
+            // We often stream data from scratch buffers when client side data is being used
+            // and that information is in VertexArrayGL.
+            // If we are here, we expect a buffer.
+            if (!bufferObject)
             {
-                attribToUpdateMask.set(attribIndex);
-                const char *p             = static_cast<const char *>(attrib.pointer);
-                const size_t sourceStride = gl::ComputeVertexAttributeStride(attrib, binding);
-                const void *newPointer    = p + sourceStride * baseInstance;
-                const BufferGL *buffer    = GetImplAs<BufferGL>(
-                    mState.getVertexArray()->getVertexArrayBuffer(attrib.bindingIndex));
-                // We often stream data from scratch buffers when client side data is being used
-                // and that information is in VertexArrayGL.
-                // Assert that the buffer is non-null because this case isn't handled.
-                ASSERT(buffer);
-                getStateManager()->bindBuffer(gl::BufferBinding::Array, buffer->getBufferID());
-                if (attrib.format->isPureInt())
-                {
-                    functions->vertexAttribIPointer(attribIndex, attrib.format->channelCount,
-                                                    gl::ToGLenum(attrib.format->vertexAttribType),
-                                                    attrib.vertexAttribArrayStride, newPointer);
-                }
-                else
-                {
-                    functions->vertexAttribPointer(attribIndex, attrib.format->channelCount,
-                                                   gl::ToGLenum(attrib.format->vertexAttribType),
-                                                   attrib.format->isNorm(),
-                                                   attrib.vertexAttribArrayStride, newPointer);
-                }
+                continue;
+            }
+
+            const BufferGL *buffer    = GetImplAs<BufferGL>(bufferObject);
+            const size_t sourceStride = gl::ComputeVertexAttributeStride(attrib, binding);
+
+            angle::CheckedNumeric<size_t> offset = baseInstance;
+            offset *= sourceStride;
+            offset += reinterpret_cast<size_t>(attrib.pointer);
+
+            if (!offset.IsValid() || offset.ValueOrDie() > buffer->getBufferSize())
+            {
+                context->getMutableErrorSetForValidation()->validationError(
+                    entryPoint, GL_INVALID_OPERATION, gl::err::kBufferOffsetOverflow);
+                return angle::Result::Stop;
             }
         }
     }
 
-    return attribToUpdateMask;
+    // Second pass: update
+    const FunctionsGL *functions = getFunctions();
+    for (GLuint attribIndex = 0; attribIndex < attribs.size(); attribIndex++)
+    {
+        const gl::VertexAttribute &attrib = attribs[attribIndex];
+        const gl::VertexBinding &binding  = bindings[attrib.bindingIndex];
+        if (executable->isAttribLocationActive(attribIndex) && binding.getDivisor() != 0)
+        {
+            const gl::Buffer *bufferObject =
+                mState.getVertexArray()->getVertexArrayBuffer(attrib.bindingIndex);
+            if (!bufferObject)
+            {
+                continue;
+            }
+
+            const BufferGL *buffer    = GetImplAs<BufferGL>(bufferObject);
+            const size_t sourceStride = gl::ComputeVertexAttributeStride(attrib, binding);
+
+            size_t offset = static_cast<size_t>(baseInstance) * sourceStride +
+                            reinterpret_cast<size_t>(attrib.pointer);
+            const void *newPointer = reinterpret_cast<const void *>(static_cast<uintptr_t>(offset));
+
+            attribToResetMask->set(attribIndex);
+            getStateManager()->bindBuffer(gl::BufferBinding::Array, buffer->getBufferID());
+            if (attrib.format->isPureInt())
+            {
+                functions->vertexAttribIPointer(attribIndex, attrib.format->channelCount,
+                                                gl::ToGLenum(attrib.format->vertexAttribType),
+                                                attrib.vertexAttribArrayStride, newPointer);
+            }
+            else
+            {
+                functions->vertexAttribPointer(attribIndex, attrib.format->channelCount,
+                                               gl::ToGLenum(attrib.format->vertexAttribType),
+                                               attrib.format->isNorm(),
+                                               attrib.vertexAttribArrayStride, newPointer);
+            }
+        }
+    }
+
+    return angle::Result::Continue;
 }
 
 void ContextGL::resetUpdatedAttributes(gl::AttributesMask attribMask)
@@ -487,7 +533,10 @@ angle::Result ContextGL::drawArraysInstancedBaseInstance(const gl::Context *cont
         // pointer offset calling vertexAttribPointer Will refactor stateCache and pass baseInstance
         // to setDrawArraysState to set pointer offset
 
-        gl::AttributesMask attribToResetMask = updateAttributesForBaseInstance(baseInstance);
+        gl::AttributesMask attribToResetMask;
+        ANGLE_TRY(updateAttributesForBaseInstance(
+            context, angle::EntryPoint::GLDrawArraysInstancedBaseInstanceANGLE, baseInstance,
+            &attribToResetMask));
 
         ANGLE_GL_TRY(context, functions->drawArraysInstanced(ToGLenum(mode), first, count,
                                                              adjustedInstanceCount));
@@ -638,7 +687,10 @@ angle::Result ContextGL::drawElementsInstancedBaseVertexBaseInstance(const gl::C
     {
         // GL 3.3+ or GLES 3.2+
         // TODO(http://anglebug.com/42262554): same as above
-        gl::AttributesMask attribToResetMask = updateAttributesForBaseInstance(baseInstance);
+        gl::AttributesMask attribToResetMask;
+        ANGLE_TRY(updateAttributesForBaseInstance(
+            context, angle::EntryPoint::GLDrawElementsInstancedBaseVertexBaseInstanceANGLE,
+            baseInstance, &attribToResetMask));
 
         ANGLE_GL_TRY(context, functions->drawElementsInstancedBaseVertex(
                                   ToGLenum(mode), count, ToGLenum(type), drawIndexPointer,
