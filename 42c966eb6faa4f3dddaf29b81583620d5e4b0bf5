@@ -466,6 +466,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "341a924b_0d34b3f1",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-17T20:31:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "33e8e453_6dd7cd21",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33c607a3_c59c2e08",
