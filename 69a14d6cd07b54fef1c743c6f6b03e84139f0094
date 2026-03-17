@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764ecdd5_9ec8cc81",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T01:27:26Z",
+      "side": 1,
+      "message": "I think there\u0027s a shortcut for this, something like `for instruction in block.instruction[0..block.instruction.len() - 1]`",
+      "range": {
+        "startLine": 1215,
+        "startChar": 0,
+        "endLine": 1216,
+        "endChar": 69
+      },
+      "revId": "69a14d6cd07b54fef1c743c6f6b03e84139f0094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
