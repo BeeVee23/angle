@@ -54,6 +54,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b9c72f_93858c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-03-17T16:55:49Z",
+      "side": 1,
+      "message": "Is it possible to use a different file for this?\nOr move the original license to a different file and point `README.chromium` to it?\nThis license will appear in about:credits in Chrome, and:\n1. I think this is a bit lengthy, and redundant, since each dependency would be listed both here and have it\u0027s own entry\n2. `README.chromium` has a way to exclude listing non-shipped dependencies via `Shipped: no`, but here all dependencies are listed, like `m4sugar`.",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e75c902_ffac42c6",
