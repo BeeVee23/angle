@@ -244,6 +244,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15e1c464_a7ebd805",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-17T00:10:59Z",
+      "side": 1,
+      "message": "It has been listed for 4 times\n```\n$ cat LICENSE | grep glslang\nFiles: third_party/glslang/* third_party/rapidjson/*\nBSD-3-Clause\n\nFiles: third_party/glslang/*\nBSD-2-Clause\n\nFiles: third_party/glslang/* third_party/rapidjson/* src/third_party/libXNVCtrl/* third_party/spirv-tools/src/source/val/*\nMIT\n\nFiles: third_party/glslang/src/glslang/MachineIndependent/preprocessor/*\nNVIDIA License\n```\n\n`APACHE LICENSE` and `VERSION 2.0, GPL 3 with special bison exception` were mentioned in the LICENSE.txt. Let me try to add it to `Apache-2.0` and `GPL-3.0-with-bison-exception`, and run it through AG\u0027s ComplianceLint CI presubmit to see if it complains anything.",
+      "parentUuid": "22b5b83c_c8867fa7",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "186fe392_1cf63905",
         "filename": "LICENSE",
         "patchSetId": 2
@@ -373,6 +391,24 @@
       "side": 1,
       "message": "Then should it be listed under 3 licenses? Also it seems clearer if we specify the more precise path that each license applies to:\n\n```\nFiles: tools/flex-bison/third_party/m4sugar/*:\n--------------------------------------------------------------------------------\nGPL-2.0\n\n```\n\n```\nFiles: tools/flex-bison/third_party/m4sugar/m4sugar.m4:\n--------------------------------------------------------------------------------\nGPL-3.0\n\n```\n\n```\nFiles: tools/flex-bison/third_party/m4sugar/foreach.m4:\n--------------------------------------------------------------------------------\nGPL-3.0-with-autoconf-exception\n```",
       "parentUuid": "0532270d_93dcba94",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfce5a2c_94af26c2",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-17T00:10:59Z",
+      "side": 1,
+      "message": "Okay, let me try.\n\nI think the problem is that Android Gerrit\u0027s ComplianceLint presubmit CI may complain, it may not be up to us to decide how to display it in our knowledge.",
+      "parentUuid": "7771350f_dec3fa5b",
       "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
