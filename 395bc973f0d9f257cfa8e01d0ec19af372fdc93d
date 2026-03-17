@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16baa36b_8a380279",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-17T14:07:23Z",
+      "side": 1,
+      "message": "I suggest removing regionCount and use `regions.size()` here. It\u0027s fragile to track the size separately.",
+      "range": {
+        "startLine": 317,
+        "startChar": 49,
+        "endLine": 317,
+        "endChar": 60
+      },
+      "revId": "395bc973f0d9f257cfa8e01d0ec19af372fdc93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ccf0ae_54893ef0",
+        "filename": "src/libANGLE/cl_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-17T14:07:23Z",
+      "side": 1,
+      "message": "Same for this.",
+      "range": {
+        "startLine": 349,
+        "startChar": 53,
+        "endLine": 349,
+        "endChar": 69
+      },
+      "revId": "395bc973f0d9f257cfa8e01d0ec19af372fdc93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
