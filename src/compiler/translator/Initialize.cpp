@@ -265,6 +265,10 @@ void ResetExtensionBehavior(const ShBuiltInResources &resources,
     {
         extBehavior.erase(TExtension::ANGLE_base_vertex_base_instance_shader_builtin);
     }
+    if (resources.ANGLE_texture_multisample)
+    {
+        extBehavior[TExtension::ANGLE_texture_multisample] = EBhEnable;
+    }
 }
 
 }  // namespace sh
