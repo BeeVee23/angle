@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e8b7e2_8ccc317a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T20:56:41Z",
+      "side": 1,
+      "message": "CollectVariables port in particular needed to call the same function regardless of access",
+      "revId": "24b46c17a63250c4912b52c2309a48163a8ea3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
