@@ -450,6 +450,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1063e2e_af15dcac",
+        "filename": "LICENSE",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-17T20:28:22Z",
+      "side": 1,
+      "message": "Just as an FYI. I asked GEMINI CLI to help explain if a GPL-3.0-with-autoconf-exception license can be used alone and being applied to `foreach.m4`. The answer is NO, the `foreach.m4` is licensed in GPL-3.0 and with an exception under `GPL-3.0-with-autoconf-exception`. So it\u0027s both, instead of one or the other.\n\nAnyway, I am not a paralegal, let me reach out to the compliance team to learn more.",
+      "parentUuid": "cfce5a2c_94af26c2",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33c607a3_c59c2e08",
         "filename": "LICENSE",
         "patchSetId": 2
