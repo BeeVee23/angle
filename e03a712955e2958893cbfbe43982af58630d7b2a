@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ff0c56a_227874c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-03-17T17:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc4827ea_47f2a426",
+      "revId": "e03a712955e2958893cbfbe43982af58630d7b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ccf84757_3c30be60",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2026-03-17T16:16:05Z",
       "side": 1,
       "message": "This makes Intel/Android override the other checks, like `mProtectedMemoryFeatures.protectedMemory`. `\u0026\u0026` is still preferred:\n\n```suggestion\n                 mPipelineProtectedAccessFeatures.pipelineProtectedAccess \u003d\u003d VK_TRUE) \u0026\u0026\n            (!isIntel || IsAndroid()));\n```",
+      "range": {
+        "startLine": 5470,
+        "startChar": 0,
+        "endLine": 5471,
+        "endChar": 38
+      },
+      "revId": "e03a712955e2958893cbfbe43982af58630d7b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237cc8a2_bea9e5d5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5471,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-03-17T17:29:52Z",
+      "side": 1,
+      "message": "Ah, yup. Good catch.",
+      "parentUuid": "3fff3fb8_292606a6",
       "range": {
         "startLine": 5470,
         "startChar": 0,
