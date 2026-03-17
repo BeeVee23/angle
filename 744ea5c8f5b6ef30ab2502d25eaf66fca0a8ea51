@@ -16,6 +16,24 @@
       "message": "Is the patch still planed to be submitted?",
       "revId": "744ea5c8f5b6ef30ab2502d25eaf66fca0a8ea51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a020d79b_982d3154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-17T20:28:44Z",
+      "side": 1,
+      "message": "@huanchen@qti.qualcomm.com, apologized I missed this comment earlier. This change does not conform to the spec: https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf, page 19:\n\n```\nThe following are the keywords reserved for future use. Using them will result in an error:\n\nsampler2DMS\n```\n\nThis change also causes the this unit test failed: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/compiler_tests/SamplerMultisample_test.cpp;l\u003d259;drc\u003da46bf2a68130aac726017ce429ed25385dd0ae0f.\n\nThe right approach is to ask app developers to fix the shader code. Do you think we can do that? If that is not possible we will need to add a workaround for this app specifically.",
+      "parentUuid": "16eef693_6376cb25",
+      "revId": "744ea5c8f5b6ef30ab2502d25eaf66fca0a8ea51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
