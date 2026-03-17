@@ -250,5 +250,6 @@ angle_end2end_tests_win_sources = [
   "egl_tests/EGLStreamTest.cpp",
   "egl_tests/EGLSyncControlTest.cpp",
   "egl_tests/media/yuvtest.inl",
+  "gl_tests/D3D11OverflowTest.cpp",
   "gl_tests/D3DImageFormatConversionTest.cpp",
 ]
