@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bd8306_8f599bd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-17T17:05:12Z",
+      "side": 1,
+      "message": "Hi @ynovikov@chromium.org,\n\nUnderstood, let me check it further with Android team (for the downstream ANGLE in AOSP). To see if we can meet the compliance check in a different way that is more succinct.\n\nThe compliance lint (informative) failures come from Android source tree side, I don\u0027t know how flexible we can adjust the way they were collected to pass the compliance lint yet.\n\nBut I will find out. Before that is done, let\u0027s pause the review on the CL for the time being.",
+      "parentUuid": "05b9c72f_93858c49",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e75c902_ffac42c6",
