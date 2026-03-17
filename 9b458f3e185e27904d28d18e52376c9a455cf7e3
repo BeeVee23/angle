@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42da0d0_75b2d8bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-17T17:57:57Z",
+      "side": 1,
+      "message": "came across another validation issue. PTAL. \nsending for early review before test run finishes",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
