@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d0b2337_b3c27d29",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T21:01:51Z",
+      "side": 1,
+      "message": "Sorry I missed that this is for BGRA, not a follow up to that comment for RGBX.\n\nWould you mind please adding a similar test to the new `TexSubImage2DBGRASampled` test for RGBX as a follow up to that change too? I\u0027m a little worried the other change lets the calls through but we aren\u0027t verifying that it\u0027s actually working as intended.",
+      "parentUuid": "2ac29878_157caad3",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36744340_446c1167",
         "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
         "patchSetId": 1

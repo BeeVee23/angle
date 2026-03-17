@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bf6305_ad573da8",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T21:01:51Z",
+      "side": 1,
+      "message": "TBH you could also just replace the other test with this one given it\u0027s a superset",
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e75282a_48769cf7",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T21:01:51Z",
+      "side": 1,
+      "message": "FYI we have helpers for this.\n\n```suggestion\n        ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Texture2D(), essl1_shaders::fs::Texture2D());\n\n```",
+      "range": {
+        "startLine": 1297,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 40
+      },
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b555828_0de72214",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T21:01:51Z",
+      "side": 1,
+      "message": "```suggestion\n    GLint textureLoc \u003d glGetUniformLocation(program, essl1_shaders::Texture2DUniform());\n```",
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e75bb4_f432fc2a",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-17T21:01:51Z",
+      "side": 1,
+      "message": "```suggestion\n    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);\n```",
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
