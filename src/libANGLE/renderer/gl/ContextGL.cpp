@@ -15,6 +15,7 @@
 
 #include "libANGLE/Context.h"
 #include "libANGLE/Context.inl.h"
+#include "libANGLE/ErrorStrings.h"
 #include "libANGLE/PixelLocalStorage.h"
 #include "libANGLE/renderer/OverlayImpl.h"
 #include "libANGLE/renderer/gl/BufferGL.h"
@@ -400,15 +401,32 @@ gl::AttributesMask ContextGL::updateAttributesForBaseInstance(GLuint baseInstanc
             if (executable->isAttribLocationActive(attribIndex) && binding.getDivisor() != 0)
             {
                 attribToUpdateMask.set(attribIndex);
-                const char *p             = static_cast<const char *>(attrib.pointer);
-                const size_t sourceStride = gl::ComputeVertexAttributeStride(attrib, binding);
-                const void *newPointer    = p + sourceStride * baseInstance;
-                const BufferGL *buffer    = GetImplAs<BufferGL>(
+
+                const BufferGL *buffer = GetImplAs<BufferGL>(
                     mState.getVertexArray()->getVertexArrayBuffer(attrib.bindingIndex));
                 // We often stream data from scratch buffers when client side data is being used
                 // and that information is in VertexArrayGL.
                 // Assert that the buffer is non-null because this case isn't handled.
                 ASSERT(buffer);
+
+                const size_t sourceStride = gl::ComputeVertexAttributeStride(attrib, binding);
+
+                // Check for integer overflow in pointer calculation
+                angle::CheckedNumeric<size_t> offset = baseInstance;
+                offset *= sourceStride;
+                offset += reinterpret_cast<size_t>(attrib.pointer);
+
+                if (!offset.IsValid() || offset.ValueOrDie() > buffer->getBufferSize())
+                {
+                    // This will be caught by the caller as a GL error if we could return
+                    // angle::Result. Since this function returns gl::AttributesMask, we can't
+                    // easily return an error. However, we can at least avoid passing a huge pointer
+                    // to the driver.
+                    continue;
+                }
+
+                const void *newPointer =
+                    reinterpret_cast<const void *>(static_cast<uintptr_t>(offset.ValueOrDie()));
                 getStateManager()->bindBuffer(gl::BufferBinding::Array, buffer->getBufferID());
                 if (attrib.format->isPureInt())
                 {
@@ -488,6 +506,18 @@ angle::Result ContextGL::drawArraysInstancedBaseInstance(const gl::Context *cont
         // to setDrawArraysState to set pointer offset
 
         gl::AttributesMask attribToResetMask = updateAttributesForBaseInstance(baseInstance);
+
+        if (attribToResetMask != (executable->getActiveAttribLocationsMask() &
+                                  mState.getVertexArray()->getAttributesMask()))
+        {
+            // updateAttributesForBaseInstance will skip attributes that would result in
+            // out-of-bounds access.
+            context->getMutableErrorSetForValidation()->validationError(
+                angle::EntryPoint::GLDrawArraysInstancedBaseInstanceANGLE, GL_INVALID_OPERATION,
+                gl::err::kBufferOffsetOverflow);
+            resetUpdatedAttributes(attribToResetMask);
+            return angle::Result::Stop;
+        }
 
         ANGLE_GL_TRY(context, functions->drawArraysInstanced(ToGLenum(mode), first, count,
                                                              adjustedInstanceCount));
