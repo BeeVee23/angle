@@ -2255,6 +2255,12 @@
 42266974 WGPU : Texture2DTest.*Superseding* = SKIP
 42266974 WGPU : Texture2DTest.*Copy* = SKIP
 42266974 WGPU : Texture2DTest.*Mutable* = SKIP
+476134798 WGPU : Texture2DArrayTestES3.TextureArrayPruneSupersededUpdates/* = SKIP
+476134798 WGPU : Texture2DArrayTestES3.TextureArrayUseThenRedefineThenUse/* = SKIP
+476134798 WGPU : Texture2DArrayTestES3.RedefineLevelData/* = SKIP
+476134798 WGPU : Texture2DArrayTestES3.ClearThenTexSubImageWithOverlappingLayersThenRead/* = SKIP
+476134798 WGPU : Texture2DArrayTestES3.ClearThenOverwriteWithTexSubImageThenRead/* = SKIP
+476134798 WGPU : Texture2DArrayTestES3.ClearThenTexSubImageWithOverlappingLayersThenDrawAndRead/* = SKIP
 // Can't generate mipmaps at the moment
 389145696 WGPU : MipmapTestES3.*Generate* = SKIP
 389145696 WGPU : MipmapTestES3.*TextureArray* = SKIP

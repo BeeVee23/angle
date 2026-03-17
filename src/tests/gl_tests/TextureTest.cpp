@@ -8588,6 +8588,43 @@ TEST_P(Texture2DArrayTestES3, RedefineInittableArray)
     ASSERT_GL_NO_ERROR();
 }
 
+// Test that mandatory WebGPU row alignment doesn't cause an integer overflow
+// in staging buffer allocation when the frontend thinks the data is much smaller.
+TEST_P(Texture2DArrayTestES3, AlignmentInducedAllocationOverflow2DArray)
+{
+    // Skip if not WebGPU
+    ANGLE_SKIP_TEST_IF(!IsWebGPU());
+
+    GLint maxSize;
+    glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxSize);
+    GLint maxLayers;
+    glGetIntegerv(GL_MAX_ARRAY_TEXTURE_LAYERS, &maxLayers);
+
+    if (maxSize < 8192 || maxLayers < 256)
+    {
+        GTEST_SKIP() << "Texture limits too small for 4GB overflow test. Need 8192x256, have "
+                     << maxSize << "x" << maxLayers;
+    }
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D_ARRAY, tex);
+
+    glTexStorage3D(GL_TEXTURE_2D_ARRAY, 1, GL_RGBA8, 512, 8192, 256);
+    if (glGetError() != GL_NO_ERROR)
+    {
+        GTEST_SKIP() << "Failed to allocate large texture storage (likely out of VRAM)";
+    }
+
+    std::vector<GLColor> data(1024, GLColor::red);
+
+    // This should not crash.
+    // It might or might not set a GL error depending on how angle::Result::Stop is handled.
+    glTexSubImage3D(GL_TEXTURE_2D_ARRAY, 0, 0, 0, 0, 512, 8192, 256, GL_RGBA, GL_UNSIGNED_BYTE,
+                    data.data());
+
+    glFinish();
+}
+
 // Test shadow sampler and regular non-shadow sampler coexisting in the same shader.
 // This test is needed especially to confirm that sampler registers get assigned correctly on
 // the HLSL backend even when there's a mix of different HLSL sampler and texture types.
@@ -19149,7 +19186,7 @@ GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(SamplerTypeMixTestES3);
 ANGLE_INSTANTIATE_TEST_ES3(SamplerTypeMixTestES3);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(Texture2DArrayTestES3);
-ANGLE_INSTANTIATE_TEST_ES3(Texture2DArrayTestES3);
+ANGLE_INSTANTIATE_TEST_ES3_AND(Texture2DArrayTestES3, ES3_WEBGPU());
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(TextureSizeTextureArrayTest);
 ANGLE_INSTANTIATE_TEST_ES3(TextureSizeTextureArrayTest);
