@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d23df03_ea93562b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-03-18T16:03:58Z",
+      "side": 1,
+      "message": "It should be OK to have 2 license files, I think, one for Android and one for Chromium.\nChromium should be using the one referenced here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/README.chromium;l\u003d7",
+      "parentUuid": "99bd8306_8f599bd7",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e75c902_ffac42c6",
