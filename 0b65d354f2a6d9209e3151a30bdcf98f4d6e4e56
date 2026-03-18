@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c94c5db_f04b9d00",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T17:24:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21cdab8_bb2f4464",
+      "revId": "0b65d354f2a6d9209e3151a30bdcf98f4d6e4e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a735d7c8_19d22477",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-18T17:05:04Z",
       "side": 1,
       "message": "Deferring to others to verify if this is correct. Is it unintentionally allowing other formats, or is BGRA_EXT the only exceptional case?",
+      "revId": "0b65d354f2a6d9209e3151a30bdcf98f4d6e4e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f154b299_879d3ba6",
+        "filename": "src/libANGLE/validationES2.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T17:24:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a735d7c8_19d22477",
       "revId": "0b65d354f2a6d9209e3151a30bdcf98f4d6e4e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
