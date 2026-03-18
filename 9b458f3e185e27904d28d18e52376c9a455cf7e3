@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b21cd1_a1aa4fd9",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T14:59:33Z",
+      "side": 1,
+      "message": "sure will add that also as a seperate CL.",
+      "parentUuid": "4d0b2337_b3c27d29",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36744340_446c1167",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb244ce_428685c3",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T14:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36744340_446c1167",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55640811_91d3498d",
@@ -83,6 +119,24 @@
       "writtenOn": "2026-03-17T19:13:25Z",
       "side": 1,
       "message": "Per https://chromium-review.git.corp.google.com/c/angle/angle/+/7644293/comment/ec3533ec_ef29daf8/, please use a draw call that samples from this texture and verify the result is red.",
+      "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f94810e_21ea7d7f",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T14:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55640811_91d3498d",
       "revId": "9b458f3e185e27904d28d18e52376c9a455cf7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

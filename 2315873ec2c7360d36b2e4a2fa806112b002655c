@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52892025_041ab397",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T14:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e75282a_48769cf7",
+      "range": {
+        "startLine": 1297,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 40
+      },
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b555828_0de72214",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "001f840f_7cc28926",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T14:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b555828_0de72214",
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3e75bb4_f432fc2a",
@@ -71,6 +113,24 @@
       "writtenOn": "2026-03-17T21:01:51Z",
       "side": 1,
       "message": "```suggestion\n    drawQuad(program, essl1_shaders::PositionAttrib(), 0.0f);\n```",
+      "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef7aff9_bd075f5e",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1267026
+      },
+      "writtenOn": "2026-03-18T14:59:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e75bb4_f432fc2a",
       "revId": "2315873ec2c7360d36b2e4a2fa806112b002655c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
