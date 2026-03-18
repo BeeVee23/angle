@@ -140,6 +140,30 @@
       },
       "revId": "cc8686389b15a9ad09982dbdd7664c12ac178bb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1800daf8_52a2df22",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-18T21:10:56Z",
+      "side": 1,
+      "message": "Correction, you\u0027re right it wasn\u0027t needed",
+      "parentUuid": "63e7cf7c_d7271f1b",
+      "range": {
+        "startLine": 619,
+        "startChar": 30,
+        "endLine": 619,
+        "endChar": 94
+      },
+      "revId": "cc8686389b15a9ad09982dbdd7664c12ac178bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
