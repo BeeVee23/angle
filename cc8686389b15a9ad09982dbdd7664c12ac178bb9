@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef698b1_d20d851b",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-03-18T18:44:50Z",
+      "side": 1,
+      "message": "Based on the color values above, wouldn\u0027t this always become 255?",
+      "range": {
+        "startLine": 557,
+        "startChar": 30,
+        "endLine": 557,
+        "endChar": 83
+      },
+      "revId": "cc8686389b15a9ad09982dbdd7664c12ac178bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e3ca14_3186026e",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-03-18T18:44:50Z",
+      "side": 1,
+      "message": "nit: `(...may not happen)`?",
+      "range": {
+        "startLine": 565,
+        "startChar": 3,
+        "endLine": 565,
+        "endChar": 71
+      },
+      "revId": "cc8686389b15a9ad09982dbdd7664c12ac178bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed86e4d_2235db20",
+        "filename": "src/tests/gl_tests/SRGBTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-03-18T18:44:50Z",
+      "side": 1,
+      "message": "Is the `min` needed?",
+      "range": {
+        "startLine": 619,
+        "startChar": 30,
+        "endLine": 619,
+        "endChar": 94
+      },
+      "revId": "cc8686389b15a9ad09982dbdd7664c12ac178bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
