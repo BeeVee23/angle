@@ -16,6 +16,46 @@
       "message": "thanks.",
       "revId": "ee92c23070149c96f52c259a5ae29a06f9595572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cca00c_97a4b5ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-18T18:12:07Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "ee92c23070149c96f52c259a5ae29a06f9595572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979e4fbf_3f517976",
+        "filename": "src/tests/gl_tests/WebGLCompatibilityTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-18T18:12:07Z",
+      "side": 1,
+      "message": "nit: This can be: `ANGLE_SKIP_TEST_IF(!EnsureGLExtensionEnabled(\"GL_EXT_texture_storage\"));`",
+      "range": {
+        "startLine": 1236,
+        "startChar": 0,
+        "endLine": 1240,
+        "endChar": 72
+      },
+      "revId": "ee92c23070149c96f52c259a5ae29a06f9595572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
