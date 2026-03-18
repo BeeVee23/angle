@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2633cbb4_cce59e1c",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-18T21:54:21Z",
+      "side": 1,
+      "message": "This is redundant now.",
+      "range": {
+        "startLine": 829,
+        "startChar": 8,
+        "endLine": 829,
+        "endChar": 60
+      },
+      "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1466f76f_2f345e8f",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-18T21:54:21Z",
+      "side": 1,
+      "message": "This is redundant now.",
+      "range": {
+        "startLine": 842,
+        "startChar": 8,
+        "endLine": 842,
+        "endChar": 63
+      },
+      "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558c891d_e8dc0c89",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-18T21:54:21Z",
+      "side": 1,
+      "message": "This is redundant now.",
+      "range": {
+        "startLine": 853,
+        "startChar": 8,
+        "endLine": 853,
+        "endChar": 65
+      },
+      "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1693ae2a_c6c29a4b",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-18T21:54:21Z",
+      "side": 1,
+      "message": "Please consider confirming whether this is always true now for non-ES contexts. If so, this group of conditions may need to be revised.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 63
+      },
+      "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
