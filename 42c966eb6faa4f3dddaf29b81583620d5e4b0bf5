@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7297b0_8634465e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-03-18T20:40:51Z",
+      "side": 1,
+      "message": "Thanks for the information. I\u0027ve learned the principle we try to follow for the both worlds now. Allow me some time to consult with Android teams and I will get back to this thread.",
+      "parentUuid": "5d23df03_ea93562b",
+      "revId": "42c966eb6faa4f3dddaf29b81583620d5e4b0bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e75c902_ffac42c6",
