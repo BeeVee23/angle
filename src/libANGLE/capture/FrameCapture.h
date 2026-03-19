@@ -1044,6 +1044,8 @@ class FrameCaptureShared final : angle::NonCopyable
     void scanSetupCalls(std::vector<CallCapture> &setupCalls);
 
     std::vector<CallCapture> mFrameCalls;
+    std::vector<size_t> mVAPFrameCallIndices;
+    gl::AttributesMask mVAPCallAttrMask;
 
     // We save one large buffer of binary data for the whole CPP replay.
     // This simplifies a lot of file management.
