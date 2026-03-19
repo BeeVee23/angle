@@ -187,6 +187,30 @@
       },
       "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f178a3_8eef5ec6",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T19:42:24Z",
+      "side": 1,
+      "message": "Thanks, working on that in this follow up: http://crrev.com/c/7684711",
+      "parentUuid": "f06f4821_84c685b2",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 63
+      },
+      "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
