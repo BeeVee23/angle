@@ -443,6 +443,28 @@ void MultiFrame::frame5()
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, indices);
     EXPECT_PIXEL_EQ(108, 108, 0, 0, 255, 255);
 
+    // Repeat the same draw, but with extra pointer assignments for the vertex attributes that will
+    // be overridden with their final values.
+    GLfloat unusedData[] = {
+        10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f, 10.0f,
+    };
+    glDisableVertexAttribArray(positionLoc);
+    glDisableVertexAttribArray(texCoordLoc);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glVertexAttribPointer(positionLoc, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), unusedData + 6);
+    glEnableVertexAttribArray(positionLoc);
+    glVertexAttribPointer(positionLoc, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), vertices + 2);
+    glVertexAttribPointer(positionLoc, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), vertices);
+
+    glVertexAttribPointer(texCoordLoc, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), vertices + 5);
+    glVertexAttribPointer(texCoordLoc, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), unusedData + 7);
+    glVertexAttribPointer(texCoordLoc, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(GLfloat), vertices + 3);
+    glEnableVertexAttribArray(texCoordLoc);
+
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, indices);
+    EXPECT_PIXEL_EQ(108, 108, 0, 0, 255, 255);
+
     // Add an invalid call so it shows up in capture as a comment.
     // This is unrelated to the rest of the frame, but needs a home.
     GLuint nonExistentBinding = 666;
