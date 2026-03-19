@@ -828,6 +828,83 @@
                 "Some ES2 Mali drivers are unable to query enough information from a linked program to use passthrough shaders."
             ],
             "issue": "https://crbug.com/451796659"
+<<<<<<< HEAD   (a4490148bd3d1b0cb235d9978a52878bd626280f M144: Vulkan: Avoid overflow in texture size calculation)
+||||||| BASE   (9bbe9ce189115e468aea2d06001b1eddbb772958 Vulkan: Remove inactive I/O blocks as well)
+        },
+        {
+            "name": "disable_clear_tex_image_for_robust_init",
+            "category": "Workarounds",
+            "description": [
+                "IMG drivers are unable to handle glClearTexImage with various format combinations."
+            ],
+            "issue": "https://crbug.com/465918231"
+        },
+        {
+            "name": "multiview_via_viewport_array",
+            "category": "Features",
+            "description": [
+                "Use ARB_shader_viewport_layer_array or NV_viewport_array2 to implement multiview"
+            ],
+            "issue": "http://anglebug.com/42260809"
+        },
+        {
+            "name": "validate_max_per_stage_uniform_blocks_at_compile_time",
+            "category": "Workarounds",
+            "description": [
+                "Validate GL_MAX_*_UNIFORM_BLOCKS at compile time instead of link time to work around compiler bugs."
+            ],
+            "issue": "http://crbug.com/475877320"
+        },
+        {
+            "name": "limit_max_buffer_size_to_1gb",
+            "category": "Workarounds",
+            "description": [
+                "Some drivers have internal failures when attempting to allocate and initialize buffers larger than 1gb."
+            ],
+            "issue": "http://crbug.com/475877320"
+=======
+        },
+        {
+            "name": "disable_clear_tex_image_for_robust_init",
+            "category": "Workarounds",
+            "description": [
+                "IMG drivers are unable to handle glClearTexImage with various format combinations."
+            ],
+            "issue": "https://crbug.com/465918231"
+        },
+        {
+            "name": "multiview_via_viewport_array",
+            "category": "Features",
+            "description": [
+                "Use ARB_shader_viewport_layer_array or NV_viewport_array2 to implement multiview"
+            ],
+            "issue": "http://anglebug.com/42260809"
+        },
+        {
+            "name": "validate_max_per_stage_uniform_blocks_at_compile_time",
+            "category": "Workarounds",
+            "description": [
+                "Validate GL_MAX_*_UNIFORM_BLOCKS at compile time instead of link time to work around compiler bugs."
+            ],
+            "issue": "http://crbug.com/475877320"
+        },
+        {
+            "name": "recreate_mipmap_levels_before_generate",
+            "category": "Workarounds",
+            "description": [
+                "Before calling glGenerateMipmap on a mutable texture, recreate levels that the driver is ",
+                "supposed to recreate to work around driver bugs."
+            ],
+            "issue": "http://crbug.com/491732188"
+        },
+        {
+            "name": "limit_max_buffer_size_to_1gb",
+            "category": "Workarounds",
+            "description": [
+                "Some drivers have internal failures when attempting to allocate and initialize buffers larger than 1gb."
+            ],
+            "issue": "http://crbug.com/475877320"
+>>>>>>> CHANGE (c7ac96e8c6704de4b0376ef9e802144a5d6560eb GL: Workaround mesa bug with glGenerateMipmap)
         }
     ]
 }

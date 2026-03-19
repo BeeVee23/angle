@@ -638,6 +638,64 @@ struct FeaturesGL : FeatureSetBase
         &members,
     };
 
+<<<<<<< HEAD   (a4490148bd3d1b0cb235d9978a52878bd626280f M144: Vulkan: Avoid overflow in texture size calculation)
+||||||| BASE   (9bbe9ce189115e468aea2d06001b1eddbb772958 Vulkan: Remove inactive I/O blocks as well)
+    FeatureInfo disableClearTexImageForRobustInit = {
+        "disableClearTexImageForRobustInit",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo multiviewViaViewportArray = {
+        "multiviewViaViewportArray",
+        FeatureCategory::OpenGLFeatures,
+        &members,
+    };
+
+    FeatureInfo validateMaxPerStageUniformBlocksAtCompileTime = {
+        "validateMaxPerStageUniformBlocksAtCompileTime",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo limitMaxBufferSizeTo1gb = {
+        "limitMaxBufferSizeTo1gb",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+=======
+    FeatureInfo disableClearTexImageForRobustInit = {
+        "disableClearTexImageForRobustInit",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo multiviewViaViewportArray = {
+        "multiviewViaViewportArray",
+        FeatureCategory::OpenGLFeatures,
+        &members,
+    };
+
+    FeatureInfo validateMaxPerStageUniformBlocksAtCompileTime = {
+        "validateMaxPerStageUniformBlocksAtCompileTime",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo recreateMipmapLevelsBeforeGenerate = {
+        "recreateMipmapLevelsBeforeGenerate",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo limitMaxBufferSizeTo1gb = {
+        "limitMaxBufferSizeTo1gb",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+>>>>>>> CHANGE (c7ac96e8c6704de4b0376ef9e802144a5d6560eb GL: Workaround mesa bug with glGenerateMipmap)
 };
 
 inline FeaturesGL::FeaturesGL()  = default;
