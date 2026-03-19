@@ -163,6 +163,30 @@
       },
       "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06f4821_84c685b2",
+        "filename": "src/libANGLE/renderer/gl/renderergl_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-19T12:23:25Z",
+      "side": 1,
+      "message": "This block seems broken enough to be fixed in a dedicated CL.\n\n- `GL_MAX_VERTEX_OUTPUT_COMPONENTS` is available on OpenGL 3.2 (profile seems irrelevant) and on OpenGL ES 3.0.\n- `GL_MAX_VARYING_COMPONENTS` is available on OpenGL 3.0 and on OpenGL ES 3.0. But it is (or was) broken on macOS hence the first condition. Note that the code below may incorrectly try to query it on ES 2.0.\n- `GL_MAX_VARYING_FLOATS` enum value is equal to `GL_MAX_VARYING_COMPONENTS`.\n- The only related value supported on ES 2.0 is `GL_MAX_VARYING_VECTORS` but it\u0027s not quite the same.",
+      "parentUuid": "1693ae2a_c6c29a4b",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 63
+      },
+      "revId": "35115a7d91e9d037ec1f300c74df24ac4e0f4c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
