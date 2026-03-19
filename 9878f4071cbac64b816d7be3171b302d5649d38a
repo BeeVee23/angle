@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd84d06_57ffaf3f",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T02:44:02Z",
+      "side": 1,
+      "message": "Might be simpler to have an `if block.block1.is_none() { same failure as line 1276 }`, and then you can remove `merge_block_input_set`.\n\nFYI, merge inputs are currently only support for `if`, so you could validate that too (if there\u0027s a merge block with input, terminating op must be `If`), and also that `if`s always have a true block, which you can also validate separately.",
+      "revId": "9878f4071cbac64b816d7be3171b302d5649d38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
