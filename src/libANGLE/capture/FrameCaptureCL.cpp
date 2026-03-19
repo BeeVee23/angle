@@ -156,6 +156,10 @@ void WriteCppReplayForCallCL(const CallCapture &call,
         if (param.arrayClientPointerIndex != -1 && param.value.voidConstPointerVal != nullptr)
         {
             callOut << "gClientArrays[" << param.arrayClientPointerIndex << "]";
+            if (param.arrayClientPointerOffset != 0)
+            {
+                callOut << " + " << param.arrayClientPointerOffset;
+            }
         }
         else if (param.readBufferSizeBytes > 0)
         {
