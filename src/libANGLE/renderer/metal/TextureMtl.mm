@@ -2054,6 +2054,9 @@ angle::Result TextureMtl::redefineImage(const gl::Context *context,
             // Keep other images
             deallocateNativeStorage(/*keepImages=*/true);
         }
+
+        // Update the cached format only when the native storage changes.
+        mFormat = mtlFormat;
     }
 
     // Early-out on empty textures, don't create a zero-sized storage.
@@ -2063,8 +2066,6 @@ angle::Result TextureMtl::redefineImage(const gl::Context *context,
     }
 
     ContextMtl *contextMtl = mtl::GetImpl(context);
-    // Cache last defined image format:
-    mFormat                      = mtlFormat;
     ImageDefinitionMtl &imageDef = getImageDefinition(index);
 
     // If native texture still exists, it means the size hasn't been changed, no need to create new
@@ -2078,7 +2079,7 @@ angle::Result TextureMtl::redefineImage(const gl::Context *context,
     else
     {
         imageDef.formatID    = mtlFormat.intendedFormatId;
-        bool allowFormatView = mFormat.hasDepthAndStencilBits() ||
+        bool allowFormatView = mtlFormat.hasDepthAndStencilBits() ||
                                needsFormatViewForPixelLocalStorage(
                                    contextMtl->getDisplay()->getNativePixelLocalStorageOptions());
         // Create image to hold texture's data at this level & slice:
