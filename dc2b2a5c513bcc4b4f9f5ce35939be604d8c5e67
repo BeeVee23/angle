@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77f64bc_db915a09",
+        "filename": "src/tests/gl_tests/MipmapTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-19T20:43:57Z",
+      "side": 1,
+      "message": "Filling all data with `FF` would have the same effect.",
+      "range": {
+        "startLine": 2492,
+        "startChar": 0,
+        "endLine": 2495,
+        "endChar": 5
+      },
+      "revId": "dc2b2a5c513bcc4b4f9f5ce35939be604d8c5e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
