@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148dab34_c7dab362",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T17:31:32Z",
+      "side": 1,
+      "message": "Super nit: Every change in the ANGLE repo is an ANGLE change 😊\n\n```suggestion\nFix WebGL validation for BGRA texture updates.\n```",
+      "revId": "e13958e808e87ba62e9b5af530c7091d3bbe554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
