@@ -298,6 +298,10 @@ void WriteCppReplayForCall(const CallCapture &call,
         if (param.arrayClientPointerIndex != -1 && param.value.voidConstPointerVal != nullptr)
         {
             callOut << "gClientArrays[" << param.arrayClientPointerIndex << "]";
+            if (param.arrayClientPointerOffset != 0)
+            {
+                callOut << " + " << param.arrayClientPointerOffset;
+            }
         }
         else if (param.readBufferSizeBytes > 0)
         {
@@ -8159,41 +8163,156 @@ void FrameCaptureShared::captureClientArraySnapshot(const gl::Context *context,
 
     const gl::VertexArray *vao = context->getState().getVertexArray();
 
-    // Capture client array data.
+    // Capture client array data. If the address ranges for the vertex attribute pointers overlap,
+    // they should use a single memory space with different offsets.
+    // TODO: Make into a struct?
+    std::array<uintptr_t, gl::MAX_VERTEX_ATTRIBS> startAddr;
+    std::array<uintptr_t, gl::MAX_VERTEX_ATTRIBS> endAddr;
+    std::array<size_t, gl::MAX_VERTEX_ATTRIBS> addrOffset;
+    std::array<size_t, gl::MAX_VERTEX_ATTRIBS> mergeIndices;
+    std::array<size_t, gl::MAX_VERTEX_ATTRIBS> sortedIndices;
+    size_t sortedCount = 0;
     for (size_t attribIndex : context->getActiveClientAttribsMask())
     {
         const gl::VertexAttribute &attrib = vao->getVertexAttribute(attribIndex);
         const gl::VertexBinding &binding  = vao->getVertexBinding(attrib.bindingIndex);
 
         const void *clientSideAddress = mClientVertexArrayData[attribIndex];
-
-        if (clientSideAddress)
+        if (clientSideAddress == nullptr)
         {
-            size_t count = vertexCount;
+            continue;
+        }
 
-            if (binding.getDivisor() > 0)
+        size_t count = vertexCount;
+        if (binding.getDivisor() > 0)
+        {
+            count =
+                rx::UnsignedCeilDivide(static_cast<uint32_t>(instanceCount), binding.getDivisor());
+        }
+
+        // The last capture element doesn't take up the full stride.
+        size_t bytesToCapture = (count - 1) * binding.getStride() + attrib.format->pixelBytes;
+
+        // Set the addresses for potential merge
+        startAddr[attribIndex] = reinterpret_cast<uintptr_t>(clientSideAddress);
+        endAddr[attribIndex]   = reinterpret_cast<uintptr_t>(clientSideAddress) + bytesToCapture;
+
+        mergeIndices[attribIndex]    = attribIndex;
+        sortedIndices[sortedCount++] = attribIndex;
+        addrOffset[attribIndex]      = 0;
+    }
+
+    auto compareRanges = [&startAddr, &endAddr](size_t a, size_t b) -> bool {
+        return startAddr[a] == startAddr[b] ? endAddr[a] < endAddr[b] : startAddr[a] < startAddr[b];
+    };
+    std::sort(sortedIndices.begin(), sortedIndices.begin() + sortedCount, compareRanges);
+
+    gl::AttributesMask mergeIndexMask;
+    size_t currentMergeIndex = 0;
+    if (sortedCount > 0)
+    {
+        currentMergeIndex               = sortedIndices[0];
+        mergeIndices[currentMergeIndex] = currentMergeIndex;
+        mergeIndexMask.set(currentMergeIndex);
+    }
+    for (size_t sortedAttribIndex = 1; sortedAttribIndex < sortedCount; sortedAttribIndex++)
+    {
+        size_t attribIndex = sortedIndices[sortedAttribIndex];
+
+        if (endAddr[currentMergeIndex] >= startAddr[attribIndex])
+        {
+            endAddr[currentMergeIndex]      = endAddr[attribIndex];
+            addrOffset[attribIndex]         = startAddr[attribIndex] - startAddr[currentMergeIndex];
+            mergeIndices[currentMergeIndex] = currentMergeIndex;
+            mergeIndices[attribIndex]       = currentMergeIndex;
+        }
+        else
+        {
+            currentMergeIndex = attribIndex;
+        }
+        mergeIndexMask.set(currentMergeIndex);
+    }
+
+    // Capture the data used by the vertex attribute pointers.
+    for (size_t attribIndex : mergeIndexMask)
+    {
+        const void *clientSideAddress = mClientVertexArrayData[attribIndex];
+        if (clientSideAddress == nullptr)
+        {
+            continue;
+        }
+
+        size_t bytesToCapture = endAddr[attribIndex] - startAddr[attribIndex];
+        ParamBuffer updateParamBuffer;
+        updateParamBuffer.addValueParam<GLint>("arrayIndex", ParamType::TGLint,
+                                               static_cast<uint32_t>(attribIndex));
+
+        ParamCapture updateMemory("pointer", ParamType::TvoidConstPointer);
+        CaptureMemory(reinterpret_cast<const void *>(startAddr[attribIndex]), bytesToCapture,
+                      &updateMemory);
+        updateParamBuffer.addParam(std::move(updateMemory));
+
+        updateParamBuffer.addValueParam<GLuint64>("size", ParamType::TGLuint64, bytesToCapture);
+
+        mFrameCalls.emplace_back("UpdateClientArrayPointer", std::move(updateParamBuffer));
+        mClientArraySizes[attribIndex] = std::max(mClientArraySizes[attribIndex], bytesToCapture);
+    }
+
+    // Update the merged pointers for the corresponding VertexAttribPointer() calls.
+    for (size_t attribIndex : context->getActiveClientAttribsMask())
+    {
+        const void *clientSideAddress = mClientVertexArrayData[attribIndex];
+
+        if (clientSideAddress == nullptr)
+        {
+            continue;
+        }
+
+        size_t mergeIndex = mergeIndices[attribIndex];
+        size_t offset     = addrOffset[attribIndex];
+
+        for (auto framecall = mFrameCalls.rbegin(); framecall != mFrameCalls.rend(); ++framecall)
+        {
+            // TODO: We should probably stop when we hit a draw call as well? (To reduce the loop
+            // time)
+            //            const bool isDrawCall =
+            //                framecall->entryPoint == EntryPoint::GLDrawArrays ||
+            //                framecall->entryPoint == EntryPoint::GLDrawArraysInstanced ||
+            //                framecall->entryPoint == EntryPoint::GLDrawArraysInstancedANGLE ||
+            //                framecall->entryPoint == EntryPoint::GLDrawArraysInstancedEXT ||
+            //                framecall->entryPoint == EntryPoint::GLDrawElements ||
+            //                framecall->entryPoint == EntryPoint::GLDrawElementsInstanced ||
+            //                framecall->entryPoint == EntryPoint::GLDrawElementsInstancedANGLE ||
+            //                framecall->entryPoint == EntryPoint::GLDrawElementsInstancedEXT;
+            //            if (isDrawCall)
+            //            {
+            //                break;
+            //            }
+
+            // Calls without client array data should not be affected.
+            if (!framecall->params.hasClientArrayData())
             {
-                count = rx::UnsignedCeilDivide(static_cast<uint32_t>(instanceCount),
-                                               binding.getDivisor());
+                continue;
             }
 
-            // The last capture element doesn't take up the full stride.
-            size_t bytesToCapture = (count - 1) * binding.getStride() + attrib.format->pixelBytes;
+            // No need to change if the attribute is already using the correct memory space with no
+            // offset.
+            if (attribIndex == mergeIndex && offset == 0)
+            {
+                continue;
+            }
 
-            ParamBuffer updateParamBuffer;
-            updateParamBuffer.addValueParam<GLint>("arrayIndex", ParamType::TGLint,
-                                                   static_cast<uint32_t>(attribIndex));
-
-            ParamCapture updateMemory("pointer", ParamType::TvoidConstPointer);
-            CaptureMemory(clientSideAddress, bytesToCapture, &updateMemory);
-            updateParamBuffer.addParam(std::move(updateMemory));
-
-            updateParamBuffer.addValueParam<GLuint64>("size", ParamType::TGLuint64, bytesToCapture);
-
-            mFrameCalls.emplace_back("UpdateClientArrayPointer", std::move(updateParamBuffer));
-
-            mClientArraySizes[attribIndex] =
-                std::max(mClientArraySizes[attribIndex], bytesToCapture);
+            // The client pointer index is originally set to the attribute index. It should now be
+            // changed to the merged index with an offset.
+            if (framecall->params.getClientArrayPointerParameter().arrayClientPointerIndex ==
+                static_cast<int>(attribIndex))
+            {
+                framecall->params.getClientArrayPointerParameter().arrayClientPointerIndex =
+                    static_cast<int>(mergeIndex);
+                framecall->params.getClientArrayPointerParameter().arrayClientPointerOffset =
+                    static_cast<int>(offset);
+                break;
+            }
         }
     }
 }
