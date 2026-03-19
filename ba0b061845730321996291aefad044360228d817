@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685fdcf1_0ca736b8",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T02:48:31Z",
+      "side": 1,
+      "message": "```suggestion\nGTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BaseInstanceOverflowTest);\nANGLE_INSTANTIATE_TEST_ES3(BaseInstanceOverflowTest);\n```",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 93
+      },
+      "revId": "ba0b061845730321996291aefad044360228d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c0f863_63461328",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T02:48:31Z",
+      "side": 1,
+      "message": "You could also consider just putting the test in an existing test suite.",
+      "revId": "ba0b061845730321996291aefad044360228d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

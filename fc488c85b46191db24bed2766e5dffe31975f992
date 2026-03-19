@@ -86,6 +86,24 @@
       "parentUuid": "0c182311_fe463434",
       "revId": "fc488c85b46191db24bed2766e5dffe31975f992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2612fa51_27ff2ebc",
+        "filename": "src/tests/gl_tests/D3D11OverflowTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T02:48:31Z",
+      "side": 1,
+      "message": "Yes please, it\u0027s ok to suppress the test for other backends for now",
+      "parentUuid": "aaea82e6_4bbb5adf",
+      "revId": "fc488c85b46191db24bed2766e5dffe31975f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
