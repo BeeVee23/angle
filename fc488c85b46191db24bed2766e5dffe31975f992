@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8298661d_c9546bba",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-03-19T00:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78a8e50_f542fd5f",
+      "revId": "fc488c85b46191db24bed2766e5dffe31975f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c182311_fe463434",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-03-18T22:18:32Z",
       "side": 1,
       "message": "There is little about this that\u0027s not just generic OpenGL code. Could you please move this to a test suite that runs everywhere, not just on d3d11?\n\nChances are, it might uncover bugs in other backends.",
+      "revId": "fc488c85b46191db24bed2766e5dffe31975f992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaea82e6_4bbb5adf",
+        "filename": "src/tests/gl_tests/D3D11OverflowTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-03-19T00:18:53Z",
+      "side": 1,
+      "message": "Add other backends to the test. This exposes failure on mac GL.\nThe update to ContextGL is end-of-day vibe coded and not the same changing to 64 bit integer fix like D3D11. It\u0027s looks like refactoring to do a validation pass first for the basinstance and then actually update the attribute in the second pass. This however seems conflict with expected WebGL behavior WebGL2CompatibilityTest.DrawWithInstancedAndNonInstancedAttributes\n\nSo this feels getting complex. My thought: revert the ContextGL change, suppress the OpenGL failure. Land the D3D11 fix for the security bug. Then see how we want to fix the OpenGL issue, maybe hand-off to angle folks. WDYT?",
+      "parentUuid": "0c182311_fe463434",
       "revId": "fc488c85b46191db24bed2766e5dffe31975f992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
