@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77b194d_d0df48ab",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-19T18:26:00Z",
+      "side": 1,
+      "message": "Sorry for the continuous nits. Please move this suppression to `angle_end2end_tests_expectations.txt` instead.",
+      "revId": "77823881007e1c943afe4ab44edae95ecf2f8f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
