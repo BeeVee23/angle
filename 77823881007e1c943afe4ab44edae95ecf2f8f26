@@ -16,6 +16,24 @@
       "message": "Sorry for the continuous nits. Please move this suppression to `angle_end2end_tests_expectations.txt` instead.",
       "revId": "77823881007e1c943afe4ab44edae95ecf2f8f26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6aaaca_98304fea",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-03-19T23:33:03Z",
+      "side": 1,
+      "message": "Done (Thanks for early point out)",
+      "parentUuid": "b77b194d_d0df48ab",
+      "revId": "77823881007e1c943afe4ab44edae95ecf2f8f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

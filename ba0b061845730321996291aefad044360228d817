@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9db074a2_a6977306",
+        "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-03-19T23:33:03Z",
+      "side": 1,
+      "message": "Done (Add the GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST, keep the `.enable(Feature::AlwaysEnableEmulatedMultidrawExtensions)` to actually test the code path)",
+      "parentUuid": "685fdcf1_0ca736b8",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 93
+      },
+      "revId": "ba0b061845730321996291aefad044360228d817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1c0f863_63461328",
         "filename": "src/tests/gl_tests/BaseInstanceOverflowTest.cpp",
         "patchSetId": 7
