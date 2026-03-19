@@ -16,6 +16,24 @@
       "message": "Please add your name for easier tracking.",
       "revId": "237db9d2865fc25cd85373909cd2fd61a869daa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc747f0_5e0d4291",
+        "filename": "extensions/ANGLE_request_extension.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-19T15:36:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cbca63be_5f0ccfae",
+      "revId": "237db9d2865fc25cd85373909cd2fd61a869daa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
