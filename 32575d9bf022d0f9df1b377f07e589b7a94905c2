@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "32575d9bf022d0f9df1b377f07e589b7a94905c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a988816_fd8674f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328182
+      },
+      "writtenOn": "2026-03-19T23:35:13Z",
+      "side": 1,
+      "message": "Looks like I\u0027m not ANGLE committer now and need a another +2",
+      "revId": "32575d9bf022d0f9df1b377f07e589b7a94905c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
