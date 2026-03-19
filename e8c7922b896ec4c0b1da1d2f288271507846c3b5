@@ -33,6 +33,46 @@
       "message": "PTAL",
       "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b80b928_0e439832",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2387,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-19T21:07:34Z",
+      "side": 1,
+      "message": "nit: For consistency with other messages here, this should say:\n\u003e Negative width or height\n\nThe idea is that error messages should \"answer\" an imaginary question: \"What\u0027s wrong with the input?\"\n\nA few similar cases exist below.",
+      "range": {
+        "startLine": 2387,
+        "startChar": 50,
+        "endLine": 2387,
+        "endChar": 80
+      },
+      "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952c85de_ae3a3b49",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5464,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-19T21:07:34Z",
+      "side": 1,
+      "message": "nit: Applying the reasoning above; please also consider using `\u003c...\u003e` formatting for referring to command parameter names:\n\u003e \u003cbuffer\u003e is not EGL_BACK_BUFFER",
+      "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
