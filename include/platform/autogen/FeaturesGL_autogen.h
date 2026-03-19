@@ -662,6 +662,76 @@ struct FeaturesGL : FeatureSetBase
         &members,
     };
 
+<<<<<<< HEAD   (2d08a9518d40ae1f84a7ab670a4c2703dd7efc08 [M138-LTS] Reorder structs entirely made of samplers to the )
+||||||| BASE   (9bbe9ce189115e468aea2d06001b1eddbb772958 Vulkan: Remove inactive I/O blocks as well)
+    FeatureInfo disablePassthroughShaders = {
+        "disablePassthroughShaders",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo disableClearTexImageForRobustInit = {
+        "disableClearTexImageForRobustInit",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo multiviewViaViewportArray = {
+        "multiviewViaViewportArray",
+        FeatureCategory::OpenGLFeatures,
+        &members,
+    };
+
+    FeatureInfo validateMaxPerStageUniformBlocksAtCompileTime = {
+        "validateMaxPerStageUniformBlocksAtCompileTime",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo limitMaxBufferSizeTo1gb = {
+        "limitMaxBufferSizeTo1gb",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+=======
+    FeatureInfo disablePassthroughShaders = {
+        "disablePassthroughShaders",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo disableClearTexImageForRobustInit = {
+        "disableClearTexImageForRobustInit",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo multiviewViaViewportArray = {
+        "multiviewViaViewportArray",
+        FeatureCategory::OpenGLFeatures,
+        &members,
+    };
+
+    FeatureInfo validateMaxPerStageUniformBlocksAtCompileTime = {
+        "validateMaxPerStageUniformBlocksAtCompileTime",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo recreateMipmapLevelsBeforeGenerate = {
+        "recreateMipmapLevelsBeforeGenerate",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+    FeatureInfo limitMaxBufferSizeTo1gb = {
+        "limitMaxBufferSizeTo1gb",
+        FeatureCategory::OpenGLWorkarounds,
+        &members,
+    };
+
+>>>>>>> CHANGE (c7ac96e8c6704de4b0376ef9e802144a5d6560eb GL: Workaround mesa bug with glGenerateMipmap)
 };
 
 inline FeaturesGL::FeaturesGL()  = default;
