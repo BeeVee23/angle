@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ea6477_94ef47da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-19T22:15:27Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b80b928_0e439832",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a45d33f_7a89cd68",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2387,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-19T22:15:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b80b928_0e439832",
+      "range": {
+        "startLine": 2387,
+        "startChar": 50,
+        "endLine": 2387,
+        "endChar": 80
+      },
+      "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952c85de_ae3a3b49",
@@ -71,6 +112,24 @@
       "writtenOn": "2026-03-19T21:07:34Z",
       "side": 1,
       "message": "nit: Applying the reasoning above; please also consider using `\u003c...\u003e` formatting for referring to command parameter names:\n\u003e \u003cbuffer\u003e is not EGL_BACK_BUFFER",
+      "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5190326_9235bd46",
+        "filename": "src/libANGLE/validationEGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5464,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-19T22:15:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "952c85de_ae3a3b49",
       "revId": "e8c7922b896ec4c0b1da1d2f288271507846c3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
