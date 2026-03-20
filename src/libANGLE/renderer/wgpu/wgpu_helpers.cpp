@@ -69,30 +69,6 @@ const uint8_t *AdjustMapPointerForOffset(const uint8_t *mapPtr, size_t offset)
     return AdjustMapPointerForOffset(const_cast<uint8_t *>(mapPtr), offset);
 }
 
-angle::Result GetCheckedAllocationSizeAndRowPitch(uint32_t rowBytes,
-                                                  uint32_t width,
-                                                  uint32_t height,
-                                                  uint32_t *outputRowPitchOut,
-                                                  uint32_t *allocationSizeOut)
-{
-    angle::CheckedNumeric<uint32_t> checkedOutputRowPitch = rx::CheckedRoundUp(
-        static_cast<uint32_t>(angle::base::CheckMul(rowBytes, width).ValueOrDie()),
-        static_cast<uint32_t>(webgpu::kTextureRowSizeAlignment));
-
-    angle::CheckedNumeric<uint32_t> checkedAllocationSize = rx::CheckedRoundUpPow2(
-        static_cast<uint32_t>(angle::base::CheckMul(checkedOutputRowPitch, height).ValueOrDie()),
-        static_cast<uint32_t>(kBufferSizeAlignment));
-
-    if (!checkedAllocationSize.AssignIfValid(allocationSizeOut) ||
-        !checkedOutputRowPitch.AssignIfValid(outputRowPitchOut))
-    {
-        ERR() << "Calculating allocation size and output row pitch for an image copy failed.";
-        return angle::Result::Stop;
-    }
-
-    return angle::Result::Continue;
-}
-
 WGPUTextureFormat GetDepthOnlyFormat(WGPUTextureFormat format)
 {
     if (format == WGPUTextureFormat_Depth24PlusStencil8)
@@ -223,8 +199,6 @@ angle::Result ImageHelper::flushSingleLevelUpdates(ContextWgpu *contextWgpu,
                 // TODO(anglebug.com/389145696): copyExtent just always copies to the whole level.
                 // Should support smaller regions.
                 dst.origin = WGPUOrigin3D{0, 0, srcUpdate.layerIndex};
-                // Updating multiple layers at once maybe not currently supported.
-                ASSERT(srcUpdate.layerCount == 1);
                 copyExtent.depthOrArrayLayers = srcUpdate.layerCount;
 
                 if (!encoder.has_value())
@@ -342,8 +316,8 @@ angle::Result ImageHelper::stageTextureUpload(ContextWgpu *contextWgpu,
     ANGLE_TRY(bufferHelper.unmap());
 
     WGPUTexelCopyBufferLayout textureDataLayout = WGPU_TEXEL_COPY_BUFFER_LAYOUT_INIT;
-    textureDataLayout.bytesPerRow             = outputRowPitch;
-    textureDataLayout.rowsPerImage            = outputDepthPitch;
+    textureDataLayout.bytesPerRow               = outputRowPitch;
+    textureDataLayout.rowsPerImage              = glExtents.height;
 
     GLint layerIndex = index.hasLayer() ? index.getLayerIndex() : 0;
 
@@ -647,10 +621,12 @@ angle::Result ImageHelper::createTextureView(
     }
     WGPUTextureViewDescriptor textureViewDesc = WGPU_TEXTURE_VIEW_DESCRIPTOR_INIT;
     textureViewDesc.aspect                    = aspect;
-    textureViewDesc.baseArrayLayer  = layerIndex;
-    textureViewDesc.arrayLayerCount = arrayLayerCount;
-    textureViewDesc.baseMipLevel    = toWgpuLevel(targetLevel).get();
-    textureViewDesc.mipLevelCount   = levelCount;
+    textureViewDesc.baseArrayLayer =
+        (mTextureDescriptor.dimension == WGPUTextureDimension_3D) ? 0 : layerIndex;
+    textureViewDesc.arrayLayerCount =
+        (mTextureDescriptor.dimension == WGPUTextureDimension_3D) ? 1 : arrayLayerCount;
+    textureViewDesc.baseMipLevel  = toWgpuLevel(targetLevel).get();
+    textureViewDesc.mipLevelCount = levelCount;
     if (!desiredViewDimension.valid())
     {
         switch (mTextureDescriptor.dimension)
@@ -951,6 +927,31 @@ angle::Result BufferHelper::readDataImmediate(ContextWgpu *context,
     // Read back from the staging buffer and compute the index range
     ANGLE_TRY(result->buffer.mapImmediate(context, WGPUMapMode_Read, offsetAdjustment, size));
     result->data = result->buffer.getMapReadPointer(offsetAdjustment, size);
+
+    return angle::Result::Continue;
+}
+
+angle::Result GetCheckedAllocationSizeAndRowPitch(uint32_t rowBytes,
+                                                  uint32_t width,
+                                                  uint32_t height,
+                                                  uint32_t *outputRowPitchOut,
+                                                  uint32_t *allocationSizeOut)
+{
+    angle::CheckedNumeric<uint32_t> checkedRowPitch = rx::CheckedRoundUp(
+        static_cast<uint32_t>(angle::base::CheckMul(rowBytes, width).ValueOrDefault(UINT32_MAX)),
+        static_cast<uint32_t>(webgpu::kTextureRowSizeAlignment));
+
+    angle::CheckedNumeric<uint32_t> checkedAllocationSize = rx::CheckedRoundUpPow2(
+        static_cast<uint32_t>(
+            angle::base::CheckMul(checkedRowPitch.ValueOrDefault(UINT32_MAX), height)
+                .ValueOrDefault(UINT32_MAX)),
+        static_cast<uint32_t>(kBufferSizeAlignment));
+
+    if (!checkedAllocationSize.AssignIfValid(allocationSizeOut) ||
+        !checkedRowPitch.AssignIfValid(outputRowPitchOut))
+    {
+        return angle::Result::Stop;
+    }
 
     return angle::Result::Continue;
 }

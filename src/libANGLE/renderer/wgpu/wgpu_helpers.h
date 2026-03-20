@@ -29,6 +29,12 @@ namespace webgpu
 // https://www.w3.org/TR/webgpu/#abstract-opdef-validating-gputexelcopybufferinfo
 static const GLuint kCopyBufferAlignment = 256;
 
+angle::Result GetCheckedAllocationSizeAndRowPitch(uint32_t rowBytes,
+                                                  uint32_t width,
+                                                  uint32_t height,
+                                                  uint32_t *outputRowPitchOut,
+                                                  uint32_t *allocationSizeOut);
+
 enum class UpdateSource
 {
     Clear,
