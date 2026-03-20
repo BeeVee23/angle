@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0aade8b_7100da17",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-20T17:21:53Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "0a38b446_1ec77e7d",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 24
+      },
+      "revId": "cea6bd31c8c969ab92f7595dce5a1915563d7486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44c34983_3138b0f3",
         "filename": "scripts/generate_android_bp.py",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-20T17:18:30Z",
       "side": 1,
       "message": "@cclao@google.com - for standalone builds, will the effect be the same if we add the following to our `args.gn` -\n```\nuse_thin_lto \u003d true\nthin_lto_enable_optimizations \u003d true\n```",
+      "range": {
+        "startLine": 557,
+        "startChar": 8,
+        "endLine": 558,
+        "endChar": 46
+      },
+      "revId": "cea6bd31c8c969ab92f7595dce5a1915563d7486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f897e40_6b536257",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-20T17:21:53Z",
+      "side": 1,
+      "message": "Yes. See DevSetupAndroid.md update in \nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7667288",
+      "parentUuid": "44c34983_3138b0f3",
       "range": {
         "startLine": 557,
         "startChar": 8,
