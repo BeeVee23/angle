@@ -1396,7 +1396,7 @@ impl Constant {
 }
 
 // Where a name came from.  This affects how it is output.
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum NameSource {
     // A name in the shader itself, which corresponds to an interface variable (input, output,
@@ -1413,7 +1413,7 @@ pub enum NameSource {
 }
 
 // A name associated with a variable, struct, struct field etc.
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub struct Name {
     // This is a slice into the shader source, a static name, or otherwise an empty string.  Either
@@ -1634,7 +1634,7 @@ pub enum ShaderType {
     Compute,
 }
 
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum Precision {
     NotApplicable,
@@ -1643,7 +1643,7 @@ pub enum Precision {
     High,
 }
 
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum BlockStorage {
     Shared,
@@ -1652,14 +1652,14 @@ pub enum BlockStorage {
     Std430,
 }
 
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum MatrixPacking {
     ColumnMajor,
     RowMajor,
 }
 
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum Depth {
     Any,
@@ -1668,7 +1668,7 @@ pub enum Depth {
     Unchanged,
 }
 
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum ImageInternalFormat {
     RGBA32F,
@@ -1725,7 +1725,7 @@ pub enum TessellationOrdering {
     Ccw,
 }
 
-#[derive(Copy, Clone, PartialEq)]
+#[derive(Copy, Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum Decoration {
     // Corresponding to GLSL qualifiers with the same name
@@ -1787,7 +1787,7 @@ pub enum Decoration {
 
 // A set of decorations that only affect variables.  They are placed in a vector that's expected to
 // always be very short.
-#[derive(Clone)]
+#[derive(Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub struct Decorations {
     pub decorations: Vec<Decoration>,
@@ -1907,6 +1907,7 @@ pub struct ImageType {
 }
 
 // A field of a struct or interface block.
+#[derive(Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub struct Field {
     pub name: Name,
@@ -1926,7 +1927,7 @@ impl Field {
     }
 }
 
-#[derive(PartialEq, Copy, Clone)]
+#[derive(Eq, PartialEq, Hash, Copy, Clone)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum StructSpecialization {
     Struct,
@@ -1935,6 +1936,7 @@ pub enum StructSpecialization {
 
 // The type of an expression.  Types can be recursive, for example a vector, matrix or array of
 // another type.
+#[derive(Clone, Eq, PartialEq, Hash)]
 #[cfg_attr(debug_assertions, derive(Debug))]
 pub enum Type {
     // Representing Void, Float, Int, Uint, Bool, YuvCscStandard and AtomicCounter
