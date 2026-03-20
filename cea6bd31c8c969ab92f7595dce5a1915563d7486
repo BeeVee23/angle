@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90683a72_6424774b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-20T17:26:19Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "cea6bd31c8c969ab92f7595dce5a1915563d7486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a38b446_1ec77e7d",
@@ -48,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f059fa5e_c2fd31c8",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-20T17:26:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e0aade8b_7100da17",
+      "range": {
+        "startLine": 553,
+        "startChar": 12,
+        "endLine": 553,
+        "endChar": 24
+      },
+      "revId": "cea6bd31c8c969ab92f7595dce5a1915563d7486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c34983_3138b0f3",
@@ -85,6 +126,30 @@
       "side": 1,
       "message": "Yes. See DevSetupAndroid.md update in \nhttps://chromium-review.git.corp.google.com/c/angle/angle/+/7667288",
       "parentUuid": "44c34983_3138b0f3",
+      "range": {
+        "startLine": 557,
+        "startChar": 8,
+        "endLine": 558,
+        "endChar": 46
+      },
+      "revId": "cea6bd31c8c969ab92f7595dce5a1915563d7486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6a83d8_4334105d",
+        "filename": "scripts/generate_android_bp.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-03-20T17:26:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f897e40_6b536257",
       "range": {
         "startLine": 557,
         "startChar": 8,
