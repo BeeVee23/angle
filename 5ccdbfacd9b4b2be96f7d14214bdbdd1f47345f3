@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612ea340_5b43ba44",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-20T18:45:42Z",
+      "side": 1,
+      "message": "naming nit: `validate_foo_is_correct` is the same as `validate_foo`.\n\n```suggestion\n                self.validate_merge_block_input(block, block_kind);\n```\n\nOr if you really want to be pedantic:\n\n```suggestion\n                self.validate_merge_block_input_prerequisites(block, block_kind);\n```",
+      "revId": "5ccdbfacd9b4b2be96f7d14214bdbdd1f47345f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
