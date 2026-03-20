@@ -9636,6 +9636,195 @@ TEST_P(VulkanPerformanceCounterTest_TileMemory,
     EXPECT_PIXEL_RECT_EQ(0, 0, getWindowWidth(), getWindowHeight(), GLColor::green);
 }
 
+static void FillWithGrid2D(GLColor *textureData,
+                           int width,
+                           int height,
+                           int cellSize,
+                           const angle::Vector4 &colorA,
+                           const angle::Vector4 &colorB)
+{
+    for (int y = 0; y < height; y++)
+    {
+        for (int x = 0; x < width; x++)
+        {
+            int mx = (x / cellSize) % 2;
+            int my = (y / cellSize) % 2;
+
+            if (mx ^ my)
+            {
+                textureData[y * width + x] = GLColor(colorB);
+            }
+            else
+            {
+                textureData[y * width + x] = GLColor(colorA);
+            }
+        }
+    }
+}
+/*
+static void PrintGrid2D(GLColor *colorData, int width, int height)
+{
+    for (int y = 0; y < height; y++)
+    {
+        std::ostringstream os;
+        os << "[" << y << "] ={" << std::hex;
+        for (int x = 0; x < width; x++)
+        {
+            os << colorData[y * width + x].asUint() << " , ";
+        }
+        os << "}";
+        INFO() << os.str().c_str();
+    }
+}*/
+
+// Port dEQP-GLES3.functional.fbo.blit.depth_stencil.depth32_basic
+TEST_P(VulkanPerformanceCounterTest_TileMemory, FBOBlit)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    ANGLE_SKIP_TEST_IF(!isFeatureEnabled(Feature::SimulateTileMemoryForTesting) &&
+                       !isFeatureEnabled(Feature::SupportsTileMemoryHeap));
+
+    ANGLE_GL_PROGRAM(flatShader, essl1_shaders::vs::Simple(), essl1_shaders::fs::UniformColor());
+    const GLint colorUniformLocation =
+        glGetUniformLocation(flatShader, angle::essl1_shaders::ColorUniform());
+    ASSERT_NE(colorUniformLocation, -1);
+
+    ANGLE_GL_PROGRAM(texShader, essl1_shaders::vs::Texture2D(), essl1_shaders::fs::Texture2D());
+
+    constexpr char kTexShaderVS[] = R"(#version 300 es
+in highp vec4 a_position;
+in highp vec2 a_coord;
+out highp vec2 v_coord;
+void main(void)
+{
+    gl_Position = a_position;
+    v_coord = a_coord;
+})";
+
+    constexpr char kGradShaderFS[] = R"(#version 300 es
+in highp vec2 v_coord;
+uniform highp vec4 u_gradientMin;
+uniform highp vec4 u_gradientMax;
+layout(location = 0) out highp vec4 o_color;
+void main (void)
+{
+    highp float x = v_coord.x;
+    highp float y = v_coord.y;
+    highp float f0 = (x + y) * 0.5;
+    highp float f1 = 0.5 + (x - y) * 0.5;
+    highp vec4 fv = vec4(f0, f1, 1.0f-f0, 1.0f-f1);
+    o_color = vec4(u_gradientMin + (u_gradientMax-u_gradientMin)*fv);
+})";
+    ANGLE_GL_PROGRAM(gradShader, kTexShaderVS, kGradShaderFS);
+
+    // setup shaders
+    const GLint gradientMinUniformLocation = glGetUniformLocation(gradShader, "u_gradientMin");
+    ASSERT_NE(gradientMinUniformLocation, -1);
+    glUniform4f(gradientMinUniformLocation, 0.0f, 0.0f, 0.0f, 0.0f);
+    const GLint gradientMaxUniformLocation = glGetUniformLocation(gradShader, "u_gradientMax");
+    ASSERT_NE(gradientMaxUniformLocation, -1);
+    glUniform4f(gradientMaxUniformLocation, 1.0f, 1.0f, 1.0f, 1.0f);
+
+    constexpr GLsizei kWidth  = 128;
+    constexpr GLsizei kHeight = 128;
+
+    GLTexture srcColorTexture, dstColorTexture;
+    GLRenderbuffer srcDepthStencil, dstDepthStencil;
+    setupColorTexturesAndDepthBuffer(srcColorTexture, dstColorTexture, srcDepthStencil,
+                                     GL_DEPTH_COMPONENT32F, kWidth, kHeight);
+    glBindRenderbuffer(GL_RENDERBUFFER, dstDepthStencil);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT32F, kWidth, kHeight);
+
+    // Create framebuffers.
+    GLFramebuffer srcFbo, dstFbo;
+    setupFBO(srcColorTexture, srcDepthStencil, 0, srcFbo, kWidth, kHeight);
+    // Clear depth to 1 and stencil to 0.
+    glClearBufferfi(GL_DEPTH_STENCIL, 0, 1.0f, 0);
+    setupFBO(dstColorTexture, dstDepthStencil, 0, dstFbo, kWidth, kHeight);
+    // Clear depth to 1 and stencil to 0.
+    glClearBufferfi(GL_DEPTH_STENCIL, 0, 1.0f, 0);
+
+    // Fill source with gradient, depth = [-1..1], stencil = 7
+    glBindFramebuffer(GL_FRAMEBUFFER, srcFbo);
+    glViewport(0, 0, kWidth, kHeight);
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_STENCIL_TEST);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+    glStencilFunc(GL_ALWAYS, 7, 0xffu);
+    glUseProgram(gradShader);
+    const float position[]   = {-1, -1, -1, 1, -1, 1, 0, 1, 1, -1, 0, 1, 1, 1, 1, 1};
+    const float coord[]      = {0, 0, 0, 1, 1, 0, 1, 1};
+    const uint16_t indices[] = {0, 1, 2, 2, 1, 3};
+    int32_t posLoc           = glGetAttribLocation(gradShader, "a_position");
+    int32_t coordLoc         = glGetAttribLocation(gradShader, "a_coord");
+    glEnableVertexAttribArray(posLoc);
+    glVertexAttribPointer(posLoc, 4, GL_FLOAT, GL_FALSE, 0, &position[0]);
+    glEnableVertexAttribArray(coordLoc);
+    glVertexAttribPointer(coordLoc, 2, GL_FLOAT, GL_FALSE, 0, &coord[0]);
+    glDrawElements(GL_TRIANGLES, sizeof(indices) / sizeof(indices[0]), GL_UNSIGNED_SHORT,
+                   &indices[0]);
+
+    // Fill destination with grid pattern, depth = 0 and stencil = 1
+    std::vector<GLColor> textureData;
+    textureData.resize(kWidth * kHeight);
+    FillWithGrid2D(textureData.data(), kWidth, kHeight, 8, angle::Vector4(0.2f, 0.7f, 0.1f, 1.0f),
+                   angle::Vector4(0.7f, 0.1f, 0.5f, 0.8f));
+    // INFO() << "textureData";
+    // PrintGrid2D(textureData.data(), kWidth, kHeight);
+
+    GLTexture gridTex;
+    glBindTexture(GL_TEXTURE_2D, gridTex);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                 textureData.data());
+
+    glBindFramebuffer(GL_FRAMEBUFFER, dstFbo);
+    glViewport(0, 0, kWidth, kHeight);
+    glStencilFunc(GL_ALWAYS, 1, 0xffu);
+    glUseProgram(texShader);
+    drawQuad(texShader, essl1_shaders::PositionAttrib(), 0.0f);
+
+    // Perform copy.
+    glBindFramebuffer(GL_READ_FRAMEBUFFER, srcFbo);
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, dstFbo);
+    glBlitFramebuffer(0, 0, kWidth, kHeight, 0, 0, kWidth, kHeight, GL_DEPTH_BUFFER_BIT,
+                      GL_NEAREST);
+
+    // Render blue color where depth < 0, decrement on depth failure.
+    glBindFramebuffer(GL_FRAMEBUFFER, dstFbo);
+    glViewport(0, 0, kWidth, kHeight);
+    glStencilOp(GL_KEEP, GL_DECR, GL_KEEP);
+    glStencilFunc(GL_ALWAYS, 0, 0xffu);
+
+    glUseProgram(flatShader);
+    glUniform4f(colorUniformLocation, 0.0f, 0.0f, 1.0f, 1.0f);
+    drawQuad(flatShader, essl1_shaders::PositionAttrib(), 0.0f);
+
+    std::vector<GLColor> dst;
+    dst.resize(kWidth * kHeight);
+    glReadPixels(0, 0, kWidth, kHeight, GL_RGBA, GL_UNSIGNED_BYTE, dst.data());
+    // INFO() << "Result";
+    // PrintGrid2D(dst.data(), kWidth, kHeight);
+
+    for (int y = 0; y < kHeight; y++)
+    {
+        for (int x = 0; x < kWidth; x++)
+        {
+            if (x < (kWidth - y))
+            {
+                EXPECT_EQ(dst[y * kWidth + x], textureData[y * kWidth + x]);
+            }
+            else
+            {
+                EXPECT_EQ(dst[y * kWidth + x], GLColor::blue);
+            }
+        }
+    }
+}
+
 class VulkanPerformanceCounterTest_Dither : public VulkanPerformanceCounterTest
 {};
 
