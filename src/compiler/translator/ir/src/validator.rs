@@ -69,6 +69,7 @@
 
 use crate::ir::*;
 use crate::*;
+use std::collections::HashSet;
 use std::fmt;
 
 pub fn validate(ir: &IR) {
@@ -252,6 +253,7 @@ impl<'a> Validator<'a> {
         self.validate_all_ids_are_present();
         self.validate_all_variables_are_declared_in_scope();
         self.validate_all_registers_are_declared_in_scope();
+        self.validate_no_identical_types_with_different_ids();
         self.validate_no_dead_code();
         self.validate_all_branch_instructions_have_valid_target();
         self.validate_merge_block_with_input();
@@ -926,6 +928,18 @@ impl<'a> Validator<'a> {
         });
 
         registers_declared_map.remove_scope();
+    }
+
+    fn validate_no_identical_types_with_different_ids(&self) {
+        let mut seen_types = HashSet::new();
+        for ir_type in self.ir.meta.all_types() {
+            if !seen_types.insert(ir_type.clone()) {
+                self.on_error(format_args!(
+                    "Identical type {:?} found with different IDs",
+                    ir_type
+                ));
+            }
+        }
     }
 
     fn validate_all_branch_instructions_have_valid_target(&self) {
