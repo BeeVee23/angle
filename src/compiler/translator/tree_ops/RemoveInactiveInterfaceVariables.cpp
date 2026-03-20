@@ -75,6 +75,19 @@ bool IsVariableActive(const std::vector<Variable> &mVars, const ImmutableString 
     return true;
 }
 
+bool IsIoBlockVariableActive(const std::vector<ShaderVariable> &mVars, const ImmutableString &name)
+{
+    for (const ShaderVariable &var : mVars)
+    {
+        if (name == var.structOrBlockName)
+        {
+            return var.active;
+        }
+    }
+    ASSERT(false);
+    return true;
+}
+
 bool RemoveInactiveInterfaceVariablesTraverser::visitDeclaration(Visit visit,
                                                                  TIntermDeclaration *node)
 {
@@ -104,17 +117,9 @@ bool RemoveInactiveInterfaceVariablesTraverser::visitDeclaration(Visit visit,
     bool removeDeclaration     = false;
     const TQualifier qualifier = type.getQualifier();
 
-    if (type.isInterfaceBlock())
+    if (type.isInterfaceBlock() && !IsShaderIoBlock(type.getQualifier()))
     {
-        // When a member has an explicit location, interface block should not be removed.
-        // If the member or interface would be removed, GetProgramResource could not return the
-        // location.
-        if (!IsShaderIoBlock(type.getQualifier()) && type.getQualifier() != EvqPatchIn &&
-            type.getQualifier() != EvqPatchOut)
-        {
-            removeDeclaration =
-                !IsVariableActive(mInterfaceBlocks, type.getInterfaceBlock()->name());
-        }
+        removeDeclaration = !IsVariableActive(mInterfaceBlocks, type.getInterfaceBlock()->name());
     }
     else if (qualifier == EvqUniform)
     {
@@ -126,7 +131,15 @@ bool RemoveInactiveInterfaceVariablesTraverser::visitDeclaration(Visit visit,
     }
     else if (IsShaderIn(qualifier))
     {
-        removeDeclaration = !IsVariableActive(mInputVaryings, asSymbol->getName());
+        if (type.getInterfaceBlock() != nullptr)
+        {
+            removeDeclaration =
+                !IsIoBlockVariableActive(mInputVaryings, type.getInterfaceBlock()->name());
+        }
+        else
+        {
+            removeDeclaration = !IsVariableActive(mInputVaryings, asSymbol->getName());
+        }
     }
     else if (qualifier == EvqFragmentOut || qualifier == EvqFragmentInOut)
     {
