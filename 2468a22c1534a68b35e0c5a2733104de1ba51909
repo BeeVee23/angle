@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157b4fdb_5355700d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-20T01:09:22Z",
+      "side": 1,
+      "message": "lgtm+2\n\nThanks for thinking this through and implementing it.",
+      "revId": "2468a22c1534a68b35e0c5a2733104de1ba51909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
