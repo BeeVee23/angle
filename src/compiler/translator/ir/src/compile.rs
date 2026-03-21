@@ -334,6 +334,10 @@ unsafe fn generate_ast(
         _ => panic!("Internal error: Invalid generator"),
     };
 
+    // Run dead-code elimination again before generating output, so that any stray instructions the
+    // transformations might have left around are removed.
+    transform::run!(dead_code_eliminate, &mut ir);
+
     // Passes required before AST can be generated:
     transform::run!(dealias, &mut ir);
     let uncached_registers_with_side_effect = transform::run!(astify, &mut ir);
@@ -428,7 +432,7 @@ fn common_pre_variable_collection_transforms(ir: &mut IR, options: &Options) {
 fn common_post_variable_collection_transforms(ir: &mut IR, options: &Options) {
     // Basic dead-code-elimination to avoid outputting variables, constants and types that are not
     // used by the shader.
-    transform::run!(prune_unused_variables, ir);
+    transform::run!(dead_code_eliminate, ir);
 
     // Run after unused variables are removed, initialize local and output variables if necessary.
     if options.initialize_uninitialized_variables {
