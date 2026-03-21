@@ -16,6 +16,24 @@
       "message": "I wonder why this is not handled at line 120 above",
       "revId": "31b8ae705fbe70ff1a22b94e90920ee425e4b8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78520f23_cf1c200e",
+        "filename": "src/compiler/translator/tree_ops/RemoveInactiveInterfaceVariables.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-21T01:40:12Z",
+      "side": 1,
+      "message": "Because of the new ` \u0026\u0026 !IsShaderIoBlock(type.getQualifier())`. I/O blocks are both interface blocks and shader inputs and outputs.",
+      "parentUuid": "57af3ede_1cac6015",
+      "revId": "31b8ae705fbe70ff1a22b94e90920ee425e4b8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
