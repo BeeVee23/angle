@@ -759,7 +759,9 @@ fn new_common_shader_variable(
     };
 
     let type_info = get_base_type(ir_meta, type_id);
-    let interface_block_fields = if let Type::Struct(struct_name, fields, specialization) = type_info {
+    let interface_block_fields = if let Type::Struct(struct_name, fields, specialization) =
+        type_info
+    {
         var.struct_or_block_name = struct_name.name.to_string();
         // Mapped name is only used for interface blocks
         if *specialization == StructSpecialization::InterfaceBlock {
