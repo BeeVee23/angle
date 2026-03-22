@@ -22,6 +22,30 @@
       },
       "revId": "2267623efdb5fde73d6f763fbc4b8db2cd680f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d226fa2d_d7d65e19",
+        "filename": "include/platform/gl_features.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-22T01:22:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "c517a1ed_55e27038",
+      "range": {
+        "startLine": 884,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 2
+      },
+      "revId": "2267623efdb5fde73d6f763fbc4b8db2cd680f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
