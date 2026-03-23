@@ -34,6 +34,24 @@
       "parentUuid": "2b23576e_04a2dd95",
       "revId": "f0b39c9ea4aa2d403a656131c3f3bfb885307fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71781e8c_6279afa5",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-23T22:08:27Z",
+      "side": 1,
+      "message": "Yes I think that project is still functional.\n\nLet\u0027s suppress the VVL complaints to land the roll, and we can contact Fuchsia graphics people (whoever they are these days) and see why they use device layers and whether they can get rid of them.",
+      "parentUuid": "a11bc402_c8b9f0a7",
+      "revId": "f0b39c9ea4aa2d403a656131c3f3bfb885307fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
