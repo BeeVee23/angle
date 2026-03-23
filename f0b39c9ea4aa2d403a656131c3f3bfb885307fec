@@ -52,6 +52,24 @@
       "parentUuid": "a11bc402_c8b9f0a7",
       "revId": "f0b39c9ea4aa2d403a656131c3f3bfb885307fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4240269e_9dba1c09",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-23T23:30:54Z",
+      "side": 1,
+      "message": "If Vulkan Validation Layer is enabled, we add them to the `VkDeviceCreateInfo.ppEnabledLayerNames`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d4543;drc\u003d5cfe525024bc42f5433fff03ee62998590268c2b, so I think this change actually affect all platforms where VVL is enabled?\n\nFor fushia specific layer VK_LAYER_FUCHSIA_imagepipe_swapchain, I see we add it to the `VkInstanceCreateInfo.ppEnabledLayerNames`: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d2502;drc\u003d5cfe525024bc42f5433fff03ee62998590268c2b. According to https://docs.vulkan.org/spec/latest/appendices/legacy.html#legacy-devicelayers: \"Layers are enabled during instance creation, and are able to intercept all commands operating on that instance or any of its child objects\". This makes me think we are fine with removing `VK_LAYER_FUCHSIA_imagepipe_swapchain` and validation layer from VkDeviceCreateInfo because they are already enabled in VkInstanceCreateInfo.\n\nI will suppress the VVL complaints for now and we can do more investigations and experiments to remove the `VkDeviceCreateInfo.enabledLayerCount` and `VkDeviceCreateInfo.ppEnabledLayerNames`.",
+      "parentUuid": "71781e8c_6279afa5",
+      "revId": "f0b39c9ea4aa2d403a656131c3f3bfb885307fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
