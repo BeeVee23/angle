@@ -20,9 +20,9 @@
 //     output: validate_merge_block_with_input()
 //   - For block that has a merge block with an input, the branch instruction must be If, and the
 //     block must contains block1: validate_merge_block_with_input()
+//   - No identical types with different IDs: validate_no_identical_types_with_different_ids()
 
 // TODO(http://anglebug.com/349994211): to validate:
-//   - No identical types with different IDs.
 //   - If there's a cached "has side effect", that it's correct.
 //   - Validate that ImageType fields are valid in combination with ImageDimension
 //   - No operations should have entirely constant arguments, that should be folded (and
@@ -252,6 +252,7 @@ impl<'a> Validator<'a> {
         self.validate_all_ids_are_present();
         self.validate_all_variables_are_declared_in_scope();
         self.validate_all_registers_are_declared_in_scope();
+        self.validate_no_identical_types_with_different_ids();
         self.validate_no_dead_code();
         self.validate_all_branch_instructions_have_valid_target();
         self.validate_merge_block_with_input();
@@ -926,6 +927,23 @@ impl<'a> Validator<'a> {
         });
 
         registers_declared_map.remove_scope();
+    }
+
+    fn validate_no_identical_types_with_different_ids(&self) {
+        let mut seen_types: HashSet<&ir::Type> = HashSet::new();
+        for ir_type in self.ir.meta.all_types() {
+            // Some Type will be marked as dead code eliminated during transform, they won't be
+            // included in final IR, skip them.
+            if ir_type.is_dead_code_eliminated() {
+                continue;
+            }
+            if !seen_types.insert(ir_type) {
+                self.on_error(format_args!(
+                    "Identical type {:?} found with different IDs",
+                    ir_type
+                ));
+            }
+        }
     }
 
     fn validate_all_branch_instructions_have_valid_target(&self) {
