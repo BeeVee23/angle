@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0335e2eb_934ed56f",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8309,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-23T23:13:37Z",
+      "side": 1,
+      "message": "Started with this fix, then had to improve PruneEmptyCases to pass unit tests, and ended up fixing the functional bug with `default` too, so here we are.",
+      "revId": "d9cad9d0b6923a6ddc64002cb62c18b53747ef8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
