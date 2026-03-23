@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41045f40_cf4861aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-03-23T22:31:51Z",
+      "side": 1,
+      "message": "Geoff: PTAL. Thanks!\n\nThere are known issues with share groups + (de) virtualized contexts, but I\u0027d prefer to address those in a followup CL.",
+      "revId": "11cee0ff19db998b4526248664445d0aca3fc176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
