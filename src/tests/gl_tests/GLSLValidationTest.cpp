@@ -3863,6 +3863,21 @@ TEST_P(GLSLValidationTest, LoopBodyEndingInBranch6)
     validateSuccess(GL_FRAGMENT_SHADER, kFS);
 }
 
+// Test that using only a type and no variable in the loop init expression compiles
+TEST_P(GLSLValidationTest, LoopInitOnlyInt)
+{
+    constexpr char kFS[] = R"(void main(){for(int;;){}})";
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
+// Test that using only a struct type (i.e. a symbol, and not a keyword) and no variable in the loop
+// init expression compiles
+TEST_P(GLSLValidationTest, LoopInitOnlyStructName)
+{
+    constexpr char kFS[] = R"(struct S { int a; }; void main(){for(S;;){}})";
+    validateSuccess(GL_FRAGMENT_SHADER, kFS);
+}
+
 // Fuzzer test involving struct samplers and comma operator
 TEST_P(GLSLValidationTest, StructSamplerVsComma)
 {
