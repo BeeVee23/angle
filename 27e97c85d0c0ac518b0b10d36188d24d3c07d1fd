@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5a23db_c0d74476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-23T17:57:15Z",
+      "side": 1,
+      "message": "This change breaks the chromium build: https://chromium-review.git.corp.google.com/c/chromium/src/+/7692122?tab\u003dchecks. Can we have another change in Chromium to remove the use of SH_GLSL_COMPATIBILITY_OUTPUT in this test: https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/service/shader_translator_unittest.cc;l\u003d447;drc\u003d3a8173fa38359f4a1336ba0282775e8fc3cb0109?",
+      "revId": "27e97c85d0c0ac518b0b10d36188d24d3c07d1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
