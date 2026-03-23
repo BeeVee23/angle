@@ -21,7 +21,8 @@ namespace
 {
 constexpr size_t kInitialIndexBufferSize = 0xFFFF;  // Initial 64k pool.
 }
-static inline uint primCountForIndexCount(const uint fixIndexBufferKey, const uint indexCount)
+static inline uint64_t primCountForIndexCount(const uint fixIndexBufferKey,
+                                              const uint64_t indexCount)
 {
     const uint fixIndexBufferMode =
         (fixIndexBufferKey >> MtlFixIndexBufferKeyModeShift) & MtlFixIndexBufferKeyModeMask;
@@ -33,22 +34,23 @@ static inline uint primCountForIndexCount(const uint fixIndexBufferKey, const ui
         case MtlFixIndexBufferKeyLines:
             return indexCount / 2;
         case MtlFixIndexBufferKeyLineStrip:
-            return (uint)MAX(0, (int)indexCount - 1);
+            return (uint64_t)MAX(0, (int64_t)indexCount - 1);
         case MtlFixIndexBufferKeyLineLoop:
-            return (uint)MAX(0, (int)indexCount);
+            return (uint64_t)MAX(0, (int64_t)indexCount);
         case MtlFixIndexBufferKeyTriangles:
             return indexCount / 3;
         case MtlFixIndexBufferKeyTriangleStrip:
-            return (uint)MAX(0, (int)indexCount - 2);
+            return (uint64_t)MAX(0, (int64_t)indexCount - 2);
         case MtlFixIndexBufferKeyTriangleFan:
-            return (uint)MAX(0, (int)indexCount - 2);
+            return (uint64_t)MAX(0, (int64_t)indexCount - 2);
         default:
             ASSERT(false);
             return 0;
     }
 }
 
-static inline uint indexCountForPrimCount(const uint fixIndexBufferKey, const uint primCount)
+static inline uint64_t indexCountForPrimCount(const uint fixIndexBufferKey,
+                                              const uint64_t primCount)
 {
     const uint fixIndexBufferMode =
         (fixIndexBufferKey >> MtlFixIndexBufferKeyModeShift) & MtlFixIndexBufferKeyModeMask;
@@ -176,12 +178,12 @@ angle::Result ProvokingVertexHelper::prepareCommandEncoderForFunction(
 
 angle::Result ProvokingVertexHelper::preconditionIndexBuffer(ContextMtl *context,
                                                              mtl::BufferRef indexBuffer,
-                                                             size_t indexCount,
+                                                             GLsizei indexCount,
                                                              size_t indexOffset,
                                                              bool primitiveRestartEnabled,
                                                              gl::PrimitiveMode primitiveMode,
                                                              gl::DrawElementsType elementsType,
-                                                             size_t &outIndexCount,
+                                                             uint32_t &outIndexCount,
                                                              size_t &outIndexOffset,
                                                              gl::PrimitiveMode &outPrimitiveMode,
                                                              mtl::BufferRef &outNewBuffer)
@@ -190,13 +192,23 @@ angle::Result ProvokingVertexHelper::preconditionIndexBuffer(ContextMtl *context
     // Upload index buffer
     // dispatch per-primitive?
     uint indexBufferKey = buildIndexBufferKey(elementsType, primitiveRestartEnabled, primitiveMode);
-    uint primCount      = primCountForIndexCount(indexBufferKey, (uint32_t)indexCount);
-    uint newIndexCount = indexCountForPrimCount(indexBufferKey, primCount);
+    uint64_t primCount  = primCountForIndexCount(indexBufferKey, static_cast<uint64_t>(indexCount));
+    uint64_t newIndexCount = indexCountForPrimCount(indexBufferKey, primCount);
+
+    // uint32_t is used to represent the index count for draw commands
+    ANGLE_CHECK_GL_MATH(context, newIndexCount <= std::numeric_limits<uint32_t>::max());
+
     size_t indexSize   = gl::GetDrawElementsTypeSize(elementsType);
     size_t newOffset   = 0;
     mtl::BufferRef newBuffer;
-    ANGLE_TRY(mIndexBuffers.allocate(context, newIndexCount * indexSize + indexOffset, nullptr,
-                                     &newBuffer, &newOffset));
+
+    angle::CheckedNumeric<size_t> checkedBufferSize(newIndexCount);
+    checkedBufferSize *= indexSize;
+    checkedBufferSize += indexOffset;
+
+    ANGLE_CHECK_GL_MATH(context, checkedBufferSize.IsValid());
+    ANGLE_TRY(mIndexBuffers.allocate(context, checkedBufferSize.ValueOrDie(), nullptr, &newBuffer,
+                                     &newOffset));
     auto threadsPerThreadgroup = MTLSizeMake(MIN(primCount, 64u), 1, 1);
 
     mtl::ComputeCommandEncoder *encoder =
@@ -213,7 +225,7 @@ angle::Result ProvokingVertexHelper::preconditionIndexBuffer(ContextMtl *context
         MTLSizeMake((primCount + threadsPerThreadgroup.width - 1) / threadsPerThreadgroup.width, 1,
                     1),
         threadsPerThreadgroup);
-    outIndexCount    = newIndexCount;
+    outIndexCount    = static_cast<uint32_t>(newIndexCount);
     outIndexOffset   = newOffset;
     outPrimitiveMode = getNewPrimitiveMode(indexBufferKey);
     outNewBuffer     = newBuffer;
@@ -222,10 +234,10 @@ angle::Result ProvokingVertexHelper::preconditionIndexBuffer(ContextMtl *context
 
 angle::Result ProvokingVertexHelper::generateIndexBuffer(ContextMtl *context,
                                                          size_t first,
-                                                         size_t indexCount,
+                                                         GLsizei indexCount,
                                                          gl::PrimitiveMode primitiveMode,
                                                          gl::DrawElementsType elementsType,
-                                                         size_t &outIndexCount,
+                                                         uint32_t &outIndexCount,
                                                          size_t &outIndexOffset,
                                                          gl::PrimitiveMode &outPrimitiveMode,
                                                          mtl::BufferRef &outNewBuffer)
@@ -235,12 +247,21 @@ angle::Result ProvokingVertexHelper::generateIndexBuffer(ContextMtl *context,
     // dispatch per-primitive?
     const bool primitiveRestartEnabled = false;
     uint indexBufferKey = buildIndexBufferKey(elementsType, primitiveRestartEnabled, primitiveMode);
-    uint primCount      = primCountForIndexCount(indexBufferKey, (uint32_t)indexCount);
-    uint newIndexCount    = indexCountForPrimCount(indexBufferKey, primCount);
+    uint64_t primCount  = primCountForIndexCount(indexBufferKey, static_cast<uint64_t>(indexCount));
+    uint64_t newIndexCount = indexCountForPrimCount(indexBufferKey, primCount);
+
+    // uint32_t is used to represent the index count for draw commands
+    ANGLE_CHECK_GL_MATH(context, newIndexCount <= std::numeric_limits<uint32_t>::max());
+
     size_t indexSize      = gl::GetDrawElementsTypeSize(elementsType);
     size_t newIndexOffset = 0;
     mtl::BufferRef newBuffer;
-    ANGLE_TRY(mIndexBuffers.allocate(context, newIndexCount * indexSize, nullptr, &newBuffer,
+
+    angle::CheckedNumeric<size_t> checkedBufferSize = newIndexCount;
+    checkedBufferSize *= indexSize;
+
+    ANGLE_CHECK_GL_MATH(context, checkedBufferSize.IsValid());
+    ANGLE_TRY(mIndexBuffers.allocate(context, checkedBufferSize.ValueOrDie(), nullptr, &newBuffer,
                                      &newIndexOffset));
     auto threadsPerThreadgroup = MTLSizeMake(MIN(primCount, 64u), 1, 1);
 
@@ -257,7 +278,7 @@ angle::Result ProvokingVertexHelper::generateIndexBuffer(ContextMtl *context,
         MTLSizeMake((primCount + threadsPerThreadgroup.width - 1) / threadsPerThreadgroup.width, 1,
                     1),
         threadsPerThreadgroup);
-    outIndexCount    = newIndexCount;
+    outIndexCount    = static_cast<uint32_t>(newIndexCount);
     outIndexOffset   = newIndexOffset;
     outPrimitiveMode = getNewPrimitiveMode(indexBufferKey);
     outNewBuffer     = newBuffer;
