@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09679205_7273a0ff",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-24T16:58:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8629e42_4c103b18",
+      "range": {
+        "startLine": 2758,
+        "startChar": 32,
+        "endLine": 2758,
+        "endChar": 58
+      },
+      "revId": "74d03d6e11f44179a2de611f024d6f0f20264dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a9a0ca3_9f2c3156",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-17T14:08:50Z",
       "side": 1,
       "message": "same nit",
+      "range": {
+        "startLine": 3856,
+        "startChar": 36,
+        "endLine": 3856,
+        "endChar": 62
+      },
+      "revId": "74d03d6e11f44179a2de611f024d6f0f20264dce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77c1ae0_933aeee1",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3856,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-24T16:58:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a9a0ca3_9f2c3156",
       "range": {
         "startLine": 3856,
         "startChar": 36,
