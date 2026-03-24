@@ -16,6 +16,46 @@
       "message": "Do we need to check `merge_block_stats` here? Is the code at line 384 not taking care of checking if merge_block contains a \"continue\"?\n\n```\nlet ends_in_continue \u003d\n        matches!(block.get_merge_chain_last_block().get_terminating_op(), OpCode::Continue);\n```",
       "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f6a203_00878f0d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17964,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-24T23:55:52Z",
+      "side": 1,
+      "message": "Is it because this change itself only detects if the loop continue block is dead code, but has not eliminated the dead loop continue block?",
+      "range": {
+        "startLine": 17963,
+        "startChar": 76,
+        "endLine": 17964,
+        "endChar": 22
+      },
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52f5acb_e7a80b21",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18050,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-24T23:55:52Z",
+      "side": 1,
+      "message": "Do you mean: a +\u003d **u5** + 64 is never executed?",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
