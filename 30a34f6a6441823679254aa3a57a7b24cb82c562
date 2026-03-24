@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a078663_c93b48aa",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-24T23:38:26Z",
+      "side": 1,
+      "message": "Do we need to check `merge_block_stats` here? Is the code at line 384 not taking care of checking if merge_block contains a \"continue\"?\n\n```\nlet ends_in_continue \u003d\n        matches!(block.get_merge_chain_last_block().get_terminating_op(), OpCode::Continue);\n```",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
