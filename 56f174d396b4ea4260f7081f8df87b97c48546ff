@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5827995_568db720",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-24T14:25:05Z",
+      "side": 0,
+      "message": "FYI, in a similar change in Vulkan, we cast this to `size_t` instead of `CheckedNumeric`\n\nWe also added a limit to stop creating textures whose size is \u003e 1GB (inspired by mesa), so these wouldn\u0027t overflow with `int` either.",
+      "revId": "56f174d396b4ea4260f7081f8df87b97c48546ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
