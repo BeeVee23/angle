@@ -70,6 +70,24 @@
       "parentUuid": "71781e8c_6279afa5",
       "revId": "f0b39c9ea4aa2d403a656131c3f3bfb885307fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737a0d82_3557b9b4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-24T02:10:48Z",
+      "side": 1,
+      "message": "I think even if we\u0027re almost sure, better decouple the roll from fixing the bug and go with suppression first.\n\nIn terms of the bug itself, yes, if these layers are enabled at the instance level, it looks like this was just a bug for us to enable them again as device layers.",
+      "parentUuid": "4240269e_9dba1c09",
+      "revId": "f0b39c9ea4aa2d403a656131c3f3bfb885307fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
