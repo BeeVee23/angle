@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242304b4_7cf95ce6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-24T04:17:26Z",
+      "side": 1,
+      "message": "do you mean \"right **before** variable collection\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "191c8a5b25d63e64caed638e7edb3bbadad5e371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875fe59f_6950fc2d",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-24T04:17:26Z",
+      "side": 1,
+      "message": "do you mean: see comment in **transform_block**?",
+      "revId": "191c8a5b25d63e64caed638e7edb3bbadad5e371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
