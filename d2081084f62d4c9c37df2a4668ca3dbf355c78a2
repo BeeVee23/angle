@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c84db8_a0829741",
+        "filename": "src/compiler/translator/CollectVariables.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-24T04:21:22Z",
+      "side": 1,
+      "message": "can you add in the comment in which function was their final size determined?",
+      "revId": "d2081084f62d4c9c37df2a4668ca3dbf355c78a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
