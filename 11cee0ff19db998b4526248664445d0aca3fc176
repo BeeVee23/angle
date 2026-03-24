@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b52e815_f6b706bc",
+        "filename": "src/libANGLE/renderer/gl/glx/DisplayGLX.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-03-24T20:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ecb833d_b0077ee4",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 72
+      },
+      "revId": "11cee0ff19db998b4526248664445d0aca3fc176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "df0b1e43_fa33bbaf",
         "filename": "src/libANGLE/renderer/gl/glx/DisplayGLX.cpp",
         "patchSetId": 5
@@ -71,6 +95,30 @@
       "writtenOn": "2026-03-24T19:07:09Z",
       "side": 1,
       "message": "The current drawable is also per-thread now. It should go in a small struct with the glx::Context in `mCurrentNativeContexts`.",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 35
+      },
+      "revId": "11cee0ff19db998b4526248664445d0aca3fc176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a8a010_8c1dea49",
+        "filename": "src/libANGLE/renderer/gl/glx/DisplayGLX.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-03-24T20:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e76bdd7_3ec74f13",
       "range": {
         "startLine": 148,
         "startChar": 4,
