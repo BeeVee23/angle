@@ -222,7 +222,7 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
         XFree(candidates);
     }
 
-    ANGLE_TRY(createRenderer(&mRenderer));
+    ANGLE_TRY(createRenderer(0, &mRenderer));
     ASSERT(mRenderer);
     const gl::Version &maxVersion = mRenderer->getMaxSupportedESVersion();
     if (maxVersion < gl::Version(2, 0))
@@ -233,14 +233,15 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
     return DisplayGL::initialize(display);
 }
 
-egl::Error DisplayGLX::createRenderer(std::shared_ptr<RendererGLX> *outRenderer)
+egl::Error DisplayGLX::createRenderer(glx::Context shareContext,
+                                      std::shared_ptr<RendererGLX> *outRenderer)
 {
     glx::Context context = 0;
 
     const auto &eglAttributes = mEGLDisplay->getAttributeMap();
     if (mHasARBCreateContext)
     {
-        egl::Error error = initializeContext(mContextConfig, eglAttributes, &context);
+        egl::Error error = initializeContext(shareContext, mContextConfig, eglAttributes, &context);
         if (error.isError())
         {
             return error;
@@ -270,7 +271,7 @@ egl::Error DisplayGLX::createRenderer(std::shared_ptr<RendererGLX> *outRenderer)
         }
         ASSERT(numVisuals == 1);
 
-        context = mGLX.createContext(&visuals[0], nullptr, true);
+        context = mGLX.createContext(&visuals[0], shareContext, true);
         XFree(visuals);
 
         if (!context)
@@ -461,6 +462,8 @@ ContextImpl *DisplayGLX::createContext(const gl::State &state,
         GetRobustnessVideoMemoryPurge(attribs);
     EGLAttrib virtualizationGroup =
         attribs.get(EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE, EGL_DONT_CARE);
+    bool globalTextureShareGroup =
+        attribs.get(EGL_DISPLAY_TEXTURE_SHARE_GROUP_ANGLE, EGL_FALSE) == EGL_TRUE;
 
     std::shared_ptr<RendererGLX> renderer = mRenderer;
 
@@ -469,8 +472,18 @@ ContextImpl *DisplayGLX::createContext(const gl::State &state,
         renderer = mVirtualizationGroups[virtualizationGroup].lock();
         if (!renderer)
         {
+            glx::Context nativeShareContext = 0;
+            if (globalTextureShareGroup)
+            {
+                nativeShareContext = mRenderer->getContext();
+            }
+            else if (shareContext)
+            {
+                ContextGLX *shareContextGLX = GetImplAs<ContextGLX>(shareContext);
+                nativeShareContext          = shareContextGLX->getContext();
+            }
             // Create a new renderer for this context.
-            egl::Error error = createRenderer(&renderer);
+            egl::Error error = createRenderer(nativeShareContext, &renderer);
             if (error.isError())
             {
                 ERR() << "Failed to create a shared renderer: " << error.getMessage();
@@ -483,7 +496,8 @@ ContextImpl *DisplayGLX::createContext(const gl::State &state,
     return new ContextGLX(state, errorSet, renderer, robustnessVideoMemoryPurgeStatus);
 }
 
-egl::Error DisplayGLX::initializeContext(glx::FBConfig config,
+egl::Error DisplayGLX::initializeContext(glx::Context shareContext,
+                                         glx::FBConfig config,
                                          const egl::AttributeMap &eglAttributes,
                                          glx::Context *context)
 {
@@ -518,7 +532,7 @@ egl::Error DisplayGLX::initializeContext(glx::FBConfig config,
         {
             profileMask |= GLX_CONTEXT_CORE_PROFILE_BIT_ARB;
         }
-        return createContextAttribs(config, requestedVersion, profileMask, context);
+        return createContextAttribs(shareContext, config, requestedVersion, profileMask, context);
     }
 
     // The only way to get a core profile context of the highest version using
@@ -545,7 +559,8 @@ egl::Error DisplayGLX::initializeContext(glx::FBConfig config,
             profileFlag |= GLX_CONTEXT_ES2_PROFILE_BIT_EXT;
         }
 
-        egl::Error error = createContextAttribs(config, info.version, profileFlag, context);
+        egl::Error error =
+            createContextAttribs(shareContext, config, info.version, profileFlag, context);
         if (!error.isError())
         {
             return error;
@@ -921,7 +936,8 @@ int DisplayGLX::getGLXFBConfigAttrib(glx::FBConfig config, int attrib) const
     return result;
 }
 
-egl::Error DisplayGLX::createContextAttribs(glx::FBConfig,
+egl::Error DisplayGLX::createContextAttribs(glx::Context shareContext,
+                                            glx::FBConfig,
                                             const Optional<gl::Version> &version,
                                             int profileMask,
                                             glx::Context *context) const
@@ -965,7 +981,7 @@ egl::Error DisplayGLX::createContextAttribs(glx::FBConfig,
     // (the error handler is NOT per-display).
     XSync(mXDisplay, False);
     auto oldErrorHandler = XSetErrorHandler(IgnoreX11Errors);
-    *context = mGLX.createContextAttribsARB(mContextConfig, nullptr, True, attribs.data());
+    *context = mGLX.createContextAttribsARB(mContextConfig, shareContext, True, attribs.data());
     XSetErrorHandler(oldErrorHandler);
 
     if (!*context)

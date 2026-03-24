@@ -1563,10 +1563,6 @@
 42266575 WIN GLES : RGBTextureBufferTestES31.*/* = SKIP
 42266575 LINUX NVIDIA OpenGL : RGBTextureBufferTestES31.*/* = SKIP
 
-// GL fails texture binding on multi contexts when contexts are devirtualized
-495458800 Linux OpenGL : MultithreadingTestES3.CreateNewContextAfterTextureUploadOnMainThread/* = SKIP
-495458800 Linux OpenGL : MultithreadingTestES3.CreateNewContextAfterTextureUploadOnNewThread/* = SKIP
-
 42266091 WIN INTEL : *EmulateCopyTexImage2DFromRenderbuffers* = SKIP
 
 42266092 WIN SWIFTSHADER : VulkanPerformanceCounterTest.EndXfbAfterRenderPassClosed/* = SKIP

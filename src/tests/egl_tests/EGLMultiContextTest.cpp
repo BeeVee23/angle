@@ -460,13 +460,6 @@ void EGLMultiContextTest::testFenceWithOpenRenderPass(FenceTest test, FlushMetho
 {
     ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
 
-    EGLint surfaceType;
-    auto window = getEGLWindow();
-    eglGetConfigAttrib(window->getDisplay(), window->getConfig(), EGL_SURFACE_TYPE, &surfaceType);
-    ASSERT_EGL_SUCCESS();
-
-    ANGLE_SKIP_TEST_IF((surfaceType & EGL_PBUFFER_BIT) == 0);
-
     constexpr uint32_t kWidth  = 100;
     constexpr uint32_t kHeight = 200;
 

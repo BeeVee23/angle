@@ -95,13 +95,14 @@ class DisplayGLX : public DisplayGL
 
     void populateFeatureList(angle::FeatureList *features) override;
 
-    egl::Error createRenderer(std::shared_ptr<RendererGLX> *outRenderer);
+    egl::Error createRenderer(glx::Context shareContext, std::shared_ptr<RendererGLX> *outRenderer);
     RendererGL *getRenderer() const override;
 
     angle::NativeWindowSystem getWindowSystem() const override;
 
   private:
-    egl::Error initializeContext(glx::FBConfig config,
+    egl::Error initializeContext(glx::Context shareContext,
+                                 glx::FBConfig config,
                                  const egl::AttributeMap &eglAttributes,
                                  glx::Context *context);
 
@@ -111,7 +112,8 @@ class DisplayGLX : public DisplayGL
     egl::Error makeCurrentSurfaceless(gl::Context *context) override;
 
     int getGLXFBConfigAttrib(glx::FBConfig config, int attrib) const;
-    egl::Error createContextAttribs(glx::FBConfig,
+    egl::Error createContextAttribs(glx::Context shareContext,
+                                    glx::FBConfig,
                                     const Optional<gl::Version> &version,
                                     int profileMask,
                                     glx::Context *context) const;

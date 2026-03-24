@@ -603,12 +603,6 @@ TEST_P(EGLContextSharingTest, DeleteReaderOfSharedTexture)
     EGLDisplay dpy    = window->getDisplay();
     EGLConfig config  = window->getConfig();
 
-    EGLint surfaceType;
-    eglGetConfigAttrib(dpy, config, EGL_SURFACE_TYPE, &surfaceType);
-    ASSERT_EGL_SUCCESS();
-
-    ANGLE_SKIP_TEST_IF((surfaceType & EGL_PBUFFER_BIT) == 0);
-
     constexpr size_t kThreadCount    = 2;
     EGLSurface surface[kThreadCount] = {EGL_NO_SURFACE, EGL_NO_SURFACE};
     EGLContext ctx[kThreadCount]     = {EGL_NO_CONTEXT, EGL_NO_CONTEXT};
