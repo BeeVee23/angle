@@ -345,13 +345,9 @@ fn transform_blocks_in_reverse_order(state: &mut State, block: &mut Block) -> Bl
     }
 
     let is_loop = matches!(block.get_terminating_op(), OpCode::Loop | OpCode::DoLoop);
+    let is_do_loop = matches!(block.get_terminating_op(), OpCode::DoLoop);
 
     // Then, every sub-block.
-    let loop_condition_stats = block
-        .loop_condition
-        .as_mut()
-        .map(|sub_block| transform_blocks_in_reverse_order(state, sub_block))
-        .unwrap_or(BlockStats::new());
     let block1_stats = block
         .block1
         .as_mut()
@@ -359,12 +355,37 @@ fn transform_blocks_in_reverse_order(state: &mut State, block: &mut Block) -> Bl
         .unwrap_or(BlockStats::new());
     // Before visiting the continue block of a loop, check to see if its
     // body has any `continue` instructions at all.  If it doesn't, the continue block is dead code
-    // and can be removed.
-    if is_loop && !block1_stats.has_continue {
-        block.block2.take();
+    // and can be removed.  For example:
+    //
+    //     for (...; ++i)
+    //     {
+    //         // no continue, then:
+    //         break;
+    //     }
+    //
+    // Similarly, before visiting the condition block of a do-loop, check to see if its body has any
+    // `continue` instructions.  If it doesn't, the continue block is dead code.  For example:
+    //
+    //     do
+    //     {
+    //         // no continue, then:
+    //         break;
+    //     } while (condition)
+    if !block1_stats.has_continue {
+        if is_loop {
+            block.block2.take();
+        }
+        if is_do_loop {
+            block.loop_condition.take();
+        }
     }
     let block2_stats = block
         .block2
+        .as_mut()
+        .map(|sub_block| transform_blocks_in_reverse_order(state, sub_block))
+        .unwrap_or(BlockStats::new());
+    let loop_condition_stats = block
+        .loop_condition
         .as_mut()
         .map(|sub_block| transform_blocks_in_reverse_order(state, sub_block))
         .unwrap_or(BlockStats::new());
