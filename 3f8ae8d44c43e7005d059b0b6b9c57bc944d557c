@@ -16,6 +16,24 @@
       "message": "Could we at least check uniqueness if the names are not `\"\"`?",
       "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d366a23_51b58668",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-25T21:37:27Z",
+      "side": 1,
+      "message": "If we have below struct declarations in the shader code:\n\n```\nin Vertex\n{\n    ivec4 iv;\n    vec4  fv;\n} inVertex[];\n\nlayout(vertices \u003d 2) out;\n\nout Vertex\n{\n    ivec4 iv;\n    vec4  fv;\n} outVertex[];\n```\n\nThey end up with the same `ir::Type::Struct({\"Vertex\", NameSource::ShaderInterface}, fields, StructSpecialization::InterfaceBlock)`. Their names are not empty, and they would fail the type uniqueness check.\n\nShould I also skip the struct uniqueness check if the StructSpecialization is InterfaceBlock? Is it a more appropriate fix if we give more granularity to the StructSpecialization:\n\n```\npub enum StructSpecialization {\n    Struct,\n    InterfaceBlockInput,\n    InterfaceBlockOutput\n}\n```",
+      "parentUuid": "31a98ffe_96d63763",
+      "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
