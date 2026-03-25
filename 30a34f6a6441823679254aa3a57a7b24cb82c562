@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9f7c65_4524d0aa",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T01:56:14Z",
+      "side": 1,
+      "message": "It _is_ checked:\n\n```\nhas_continue: ends_in_continue\n            || merge_block_stats.has_continue\n            || ...\n```\n\nMeaning \"either this block itself ends in Continue or somewhere in the merge chain there\u0027s a Continue.\"",
+      "parentUuid": "1a078663_c93b48aa",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f6a203_00878f0d",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "599b61b3_0f238785",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17964,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T01:56:14Z",
+      "side": 1,
+      "message": "It does remove the dead code... maybe this already works for the IR path. I thought I should wait for the next change (Port CollectVariables) for this to work correctly, but it should already do.\n\nFixed",
+      "parentUuid": "56f6a203_00878f0d",
+      "range": {
+        "startLine": 17963,
+        "startChar": 76,
+        "endLine": 17964,
+        "endChar": 22
+      },
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c52f5acb_e7a80b21",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-03-24T23:55:52Z",
       "side": 1,
       "message": "Do you mean: a +\u003d **u5** + 64 is never executed?",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed49587_b3a10d02",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18050,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T01:56:14Z",
+      "side": 1,
+      "message": "Yes, fixed",
+      "parentUuid": "c52f5acb_e7a80b21",
       "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
