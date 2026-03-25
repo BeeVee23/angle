@@ -16,6 +16,24 @@
       "message": "FYI, in a similar change in Vulkan, we cast this to `size_t` instead of `CheckedNumeric`\n\nWe also added a limit to stop creating textures whose size is \u003e 1GB (inspired by mesa), so these wouldn\u0027t overflow with `int` either.",
       "revId": "56f174d396b4ea4260f7081f8df87b97c48546ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc75c0cf_2bc05d1c",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1322871
+      },
+      "writtenOn": "2026-03-25T04:46:14Z",
+      "side": 0,
+      "message": "Makes sense as a longer term fix, but sorry but I need a reviewer and looks like you have owners 😄\n\nI\u0027ll CC you on the bug, and I\u0027ve updated the CL description to link to go/code-terracotta-reviewer-explainer to give context on this phase (1) fix.",
+      "parentUuid": "e5827995_568db720",
+      "revId": "56f174d396b4ea4260f7081f8df87b97c48546ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
