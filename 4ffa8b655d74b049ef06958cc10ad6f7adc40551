@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e189565_7d099b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2026-03-25T23:23:31Z",
+      "side": 1,
+      "message": "Hm it looks like I don\u0027t have vote powers to submit this to CQ. @geofflang@chromium.org could you please trigger this for me? Thanks in advance",
+      "revId": "4ffa8b655d74b049ef06958cc10ad6f7adc40551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
