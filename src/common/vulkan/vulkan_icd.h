@@ -59,6 +59,8 @@ class [[nodiscard]] ScopedVkLoaderEnvironment : angle::NonCopyable
     Optional<std::string> mPreviousCustomExtensionsEnv;
     bool mChangedNoDeviceSelect;
     Optional<std::string> mPreviousNoDeviceSelectEnv;
+    bool mChangedInstanceLayersEnv;
+    Optional<std::string> mPreviousInstanceLayersEnv;
 };
 
 void ChoosePhysicalDevice(PFN_vkGetPhysicalDeviceProperties2 pGetPhysicalDeviceProperties2,

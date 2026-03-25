@@ -64,6 +64,7 @@ namespace
 [[maybe_unused]] constexpr char kLoaderLayersPathEnv[] = "VK_LAYER_PATH";
 [[maybe_unused]] constexpr char kLayerEnablesEnv[]     = "VK_LAYER_ENABLES";
 
+constexpr char kLoaderInstanceLayersEnv[]            = "VK_INSTANCE_LAYERS";
 constexpr char kLoaderICDFilenamesEnv[]              = "VK_ICD_FILENAMES";
 constexpr char kANGLEPreferredDeviceEnv[]            = "ANGLE_PREFERRED_DEVICE";
 constexpr char kValidationLayersCustomSTypeListEnv[] = "VK_LAYER_CUSTOM_STYPE_LIST";
@@ -115,7 +116,8 @@ ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment(bool enableDebugLayers, vk:
       mICD(icd),
       mChangedCWD(false),
       mChangedICDEnv(false),
-      mChangedNoDeviceSelect(false)
+      mChangedNoDeviceSelect(false),
+      mChangedInstanceLayersEnv(false)
 {
 // Changing CWD and setting environment variables makes no sense on Android,
 // since this code is a part of Java application there.
@@ -174,6 +176,15 @@ ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment(bool enableDebugLayers, vk:
         }
 #    endif  // defined(ANGLE_VK_LAYERS_DIR)
     }
+    else // If debug layers are NOT enabled, explicitly disable all layers.
+    {
+        // Temporarily unset VK_INSTANCE_LAYERS to prevent external layers (like MangoHud)
+        // from being loaded during this GPU info probe.
+        mPreviousInstanceLayersEnv = angle::GetEnvironmentVar(kLoaderInstanceLayersEnv);
+        if (mPreviousInstanceLayersEnv.valid()) {
+            mChangedInstanceLayersEnv = angle::UnsetEnvironmentVar(kLoaderInstanceLayersEnv);
+        }
+    }
 #endif  // !defined(ANGLE_PLATFORM_ANDROID)
 
     if (IsMSan() || IsASan())
@@ -205,6 +216,11 @@ ScopedVkLoaderEnvironment::~ScopedVkLoaderEnvironment()
     if (mChangedNoDeviceSelect)
     {
         ResetEnvironmentVar(kNoDeviceSelect, mPreviousNoDeviceSelectEnv);
+    }
+
+    if (mChangedInstanceLayersEnv)
+    {
+        ResetEnvironmentVar(kLoaderInstanceLayersEnv, mPreviousInstanceLayersEnv);
     }
 }
 
