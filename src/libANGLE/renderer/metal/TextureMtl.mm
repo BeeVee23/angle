@@ -2471,7 +2471,19 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
                                                      ? imageFormat.textureLoadFunctions(type)
                                                      : LoadImageFunctionInfo();
         const angle::Format &dstFormat         = angle::Format::Get(imageFormat.actualFormatId);
-        const size_t dstRowPitch               = dstFormat.pixelBytes * mtlArea.size.width;
+        const gl::InternalFormat &dstIntFormat = imageFormat.actualInternalFormat();
+
+        GLuint dstRowPitchGLuint = 0;
+        ANGLE_CHECK_GL_MATH(
+            contextMtl, dstIntFormat.computeRowPitch(type, static_cast<GLsizei>(mtlArea.size.width),
+                                                     1, 0, &dstRowPitchGLuint));
+        const size_t dstRowPitch = dstRowPitchGLuint;
+
+        GLuint dstDepthPitchGLuint = 0;
+        ANGLE_CHECK_GL_MATH(
+            contextMtl, dstIntFormat.computeDepthPitch(static_cast<GLsizei>(mtlArea.size.height), 0,
+                                                       dstRowPitchGLuint, &dstDepthPitchGLuint));
+        const size_t dstDepthPitch = dstDepthPitchGLuint;
 
         // It is very important to avoid allocating a new buffer for each row during these
         // uploads.
@@ -2485,7 +2497,6 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
                 ASSERT(loadFunctionInfo.loadFunction);
 
                 // Need to create a buffer to hold entire decompressed image.
-                const size_t dstDepthPitch = dstRowPitch * mtlArea.size.height;
                 angle::MemoryBuffer decompressBuf;
                 ANGLE_CHECK_GL_ALLOC(contextMtl,
                                      decompressBuf.resize(dstDepthPitch * mtlArea.size.depth));
@@ -2509,7 +2520,6 @@ angle::Result TextureMtl::convertAndSetPerSliceSubImage(const gl::Context *conte
                        static_cast<unsigned int>(imageDef.image->sizeAt0().width));
                 ASSERT(mtlArea.size.height ==
                        static_cast<unsigned int>(imageDef.image->sizeAt0().height));
-                const size_t dstDepthPitch = dstRowPitch * mtlArea.size.height;
                 ANGLE_TRY(UploadTextureContents(
                     context, dstFormat, mtlArea, mtl::kZeroNativeMipLevel, slice, pixels,
                     dstRowPitch, dstDepthPitch, kAvoidStagingBuffers, imageDef.image));
