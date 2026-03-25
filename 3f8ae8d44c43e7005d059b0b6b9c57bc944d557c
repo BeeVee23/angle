@@ -34,6 +34,24 @@
       "parentUuid": "31a98ffe_96d63763",
       "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392ff1e3_a6feddf6",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T23:06:47Z",
+      "side": 1,
+      "message": "Interesting, didn\u0027t realize that\u0027s possible. I\u0027m hesitant to put that information in `StructSpecialization`; it kinda makes sense, but at the same time `in` and `out` are properties of `inVertex` and `outVertex` really.\n\nLet\u0027s ignore interface blocks for now to unblock your work.\n\nTo validate this later, we could think of validating interface blocks by iterating the global variables instead and looking at their types. Then we can keep separate sets of interface block types based on the variable\u0027s decorations.",
+      "parentUuid": "2d366a23_51b58668",
+      "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
