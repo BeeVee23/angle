@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b88dcd2_3115c518",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-25T04:19:35Z",
+      "side": 1,
+      "message": "Thank you. What I intend to ask is: isn\u0027t `ends_in_continue` covers the `merge_block_stats.has_continue`? Can we remove the below code snippet?\n\n```\n    // First visit the merge block\n    if let Some(merge_block) \u003d block.merge_block.as_mut() {\n        merge_block_stats \u003d transform_blocks_in_reverse_order(state, merge_block);\n    }\n```",
+      "parentUuid": "fa9f7c65_4524d0aa",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56f6a203_00878f0d",
         "filename": "src/tests/gl_tests/GLSLTest.cpp",
         "patchSetId": 1
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "It does remove the dead code... maybe this already works for the IR path. I thought I should wait for the next change (Port CollectVariables) for this to work correctly, but it should already do.\n\nFixed",
       "parentUuid": "56f6a203_00878f0d",
+      "range": {
+        "startLine": 17963,
+        "startChar": 76,
+        "endLine": 17964,
+        "endChar": 22
+      },
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e348be_5e52f48f",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17964,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-25T04:19:35Z",
+      "side": 1,
+      "message": "Should we do the same for the code at line 18103?\n\n```\n    if (getEGLWindow()-\u003eisFeatureEnabled(Feature::UseIr))\n    {\n        GLuint index \u003d glGetProgramResourceIndex(program, GL_UNIFORM, \"u5\");\n    \tEXPECT_EQ(index, GL_INVALID_INDEX);\n    }\n```",
+      "parentUuid": "599b61b3_0f238785",
       "range": {
         "startLine": 17963,
         "startChar": 76,
