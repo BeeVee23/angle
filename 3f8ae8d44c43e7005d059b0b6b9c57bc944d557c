@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a98ffe_96d63763",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:30:06Z",
+      "side": 1,
+      "message": "Could we at least check uniqueness if the names are not `\"\"`?",
+      "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
