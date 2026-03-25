@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c872bab_d95de513",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T13:59:46Z",
+      "side": 1,
+      "message": "Oh, no it doesn\u0027t cover it. If the block has no merge block, it can still end in a `Continue`, right? Like imagine if the loop body is like `{ foo(); continue; }`, there is no merge block.",
+      "parentUuid": "3b88dcd2_3115c518",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f6a203_00878f0d",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "Should we do the same for the code at line 18103?\n\n```\n    if (getEGLWindow()-\u003eisFeatureEnabled(Feature::UseIr))\n    {\n        GLuint index \u003d glGetProgramResourceIndex(program, GL_UNIFORM, \"u5\");\n    \tEXPECT_EQ(index, GL_INVALID_INDEX);\n    }\n```",
       "parentUuid": "599b61b3_0f238785",
+      "range": {
+        "startLine": 17963,
+        "startChar": 76,
+        "endLine": 17964,
+        "endChar": 22
+      },
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47978803_63b22bf1",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17964,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T13:59:46Z",
+      "side": 1,
+      "message": "`u5` is always active, even with the IR. The compiler can\u0027t eliminate it because whether it\u0027s accessed depends on runtime values of the other uniforms.",
+      "parentUuid": "87e348be_5e52f48f",
       "range": {
         "startLine": 17963,
         "startChar": 76,
