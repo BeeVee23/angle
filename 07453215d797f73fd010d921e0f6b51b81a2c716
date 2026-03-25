@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027f0cc1_973865d9",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T20:17:56Z",
+      "side": 1,
+      "message": "Drive by: 👍 to the fix, but this really needs a regression test in `src/tests/gl_tests/ImageTest.cpp` otherwise there\u0027s no guarantee it wouldn\u0027t break tomorrow.",
+      "revId": "07453215d797f73fd010d921e0f6b51b81a2c716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
