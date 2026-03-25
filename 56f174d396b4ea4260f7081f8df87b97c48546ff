@@ -34,6 +34,24 @@
       "parentUuid": "e5827995_568db720",
       "revId": "56f174d396b4ea4260f7081f8df87b97c48546ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc48dda4_fe0b4cf9",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1322871
+      },
+      "writtenOn": "2026-03-25T04:48:18Z",
+      "side": 0,
+      "message": "Wait did you mean that angle has a similar \"base::checked_cast\u003csize_t\u003e\" that would work for this? And I should use that instead?\n\nOr that in Vulkan you refactored everything to be size_t to avoid having to do the checked math (this is how I originally read your comment).",
+      "parentUuid": "dc75c0cf_2bc05d1c",
+      "revId": "56f174d396b4ea4260f7081f8df87b97c48546ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
