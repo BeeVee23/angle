@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c499fe1_3d6b9800",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-25T00:45:11Z",
+      "side": 1,
+      "message": "Geoff: how does this look to you? Gemini provided this as the fix for the bug; I verified locally that it fixes the ASAN errors.\n\nKimmo, Alexey: any feedback welcome.",
+      "revId": "e048ddf1324ce060041787dea303926794f7b18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
