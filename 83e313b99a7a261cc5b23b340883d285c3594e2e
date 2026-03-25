@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1843927_4b494de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:57:59Z",
+      "side": 1,
+      "message": "And some tests where the user does redeclare `gl_PerVertex`, again assuming equivalent tests don\u0027t already exist:\n\n6. Re-declare `gl_in` with only `gl_Position` and `gl_CullDistance`, another test with only `gl_PointSize` and `gl_ClipDistance` (no `gl_Position`), etc. The no-`gl_Position` case in particular may be problematic.\n7. Similarly for TCS `gl_out`",
+      "parentUuid": "d2b87709_69a653ef",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5deaef96_9ed5cb28",
         "filename": "src/compiler/translator/ParseContext.cpp",
         "patchSetId": 2
