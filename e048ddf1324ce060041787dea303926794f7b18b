@@ -33,6 +33,24 @@
       "message": "It looks like this breaks all packed texture formats. Would appreciate some expert guidance.",
       "revId": "e048ddf1324ce060041787dea303926794f7b18b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674f0127_1e4a4ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-25T13:25:55Z",
+      "side": 1,
+      "message": "You could perhaps prompt it to\n- convert the test case ETCTextureTest.cpp\n- take inspiration from vk_helpers.cpp ImageHelper::stageSubresourceUpdateImpl\n- the row pitch sizes computation chan5ge should only apply to .isBlock part, since the stencil part doesn\u0027t seem to compute the correct size",
+      "parentUuid": "37c30cc1_e115659c",
+      "revId": "e048ddf1324ce060041787dea303926794f7b18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
