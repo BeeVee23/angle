@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3eeeb3_5b519e8b",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T18:46:17Z",
+      "side": 1,
+      "message": "Fixed a typo, `ends_in_continue` didn\u0027t mean to go to the end of the merge chain (even though functionally the code still worked correct)",
+      "parentUuid": "1c872bab_d95de513",
+      "revId": "30a34f6a6441823679254aa3a57a7b24cb82c562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f6a203_00878f0d",
