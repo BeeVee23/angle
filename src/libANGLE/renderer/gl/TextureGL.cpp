@@ -512,7 +512,7 @@ angle::Result TextureGL::setSubImagePaddingWorkaround(const gl::Context *context
                                                       const gl::Buffer *unpackBuffer,
                                                       const uint8_t *pixels)
 {
-    ContextGL *contextGL         = GetImplAs<ContextGL>(context);
+    // ContextGL *contextGL         = GetImplAs<ContextGL>(context);
     const FunctionsGL *functions = GetFunctionsGL(context);
     StateManagerGL *stateManager = GetStateManagerGL(context);
 
@@ -1174,7 +1174,7 @@ angle::Result TextureGL::setStorage(const gl::Context *context,
                                     GLenum internalFormat,
                                     const gl::Extents &size)
 {
-    ContextGL *contextGL              = GetImplAs<ContextGL>(context);
+    // ContextGL *contextGL              = GetImplAs<ContextGL>(context);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     const angle::FeaturesGL &features = GetFeaturesGL(context);

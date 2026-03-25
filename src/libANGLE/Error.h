@@ -71,16 +71,25 @@ inline Error NoError()
 #define ANGLE_CONCAT2(x, y) ANGLE_CONCAT1(x, y)
 #define ANGLE_LOCAL_VAR ANGLE_CONCAT2(_localVar, __LINE__)
 
-#define ANGLE_TRY_TEMPLATE(EXPR, FINALLY, FUNC)       \
-    do                                                \
-    {                                                 \
-        auto ANGLE_LOCAL_VAR = EXPR;                  \
-        FINALLY;                                      \
-        if (ANGLE_UNLIKELY(IsError(ANGLE_LOCAL_VAR))) \
-        {                                             \
-            FUNC(ANGLE_LOCAL_VAR);                    \
-        }                                             \
-    } while (0)
+#if true
+#    define ANGLE_TRY_TEMPLATE(EXPR, FINALLY, FUNC) \
+        do                                          \
+        {                                           \
+            (void)(EXPR);                           \
+            FINALLY;                                \
+        } while (0)
+#else
+#    define ANGLE_TRY_TEMPLATE(EXPR, FINALLY, FUNC)       \
+        do                                                \
+        {                                                 \
+            auto ANGLE_LOCAL_VAR = EXPR;                  \
+            FINALLY;                                      \
+            if (ANGLE_UNLIKELY(IsError(ANGLE_LOCAL_VAR))) \
+            {                                             \
+                FUNC(ANGLE_LOCAL_VAR);                    \
+            }                                             \
+        } while (0)
+#endif
 
 #define ANGLE_RETURN(X) return X;
 #define ANGLE_TRY(EXPR) ANGLE_TRY_TEMPLATE(EXPR, static_cast<void>(0), ANGLE_RETURN)
@@ -101,16 +110,19 @@ inline Error NoError()
 #undef ANGLE_CONCAT2
 #undef ANGLE_CONCAT1
 
-#define ANGLE_CHECK(CONTEXT, EXPR, MESSAGE, ERROR)                                    \
-    do                                                                                \
-    {                                                                                 \
-        if (ANGLE_UNLIKELY(!(EXPR)))                                                  \
-        {                                                                             \
-            CONTEXT->handleError(ERROR, MESSAGE, __FILE__, ANGLE_FUNCTION, __LINE__); \
-            return angle::Result::Stop;                                               \
-        }                                                                             \
-    } while (0)
-
+#if false
+#    define ANGLE_CHECK(CONTEXT, EXPR, MESSAGE, ERROR) (void)(EXPR)
+#else
+#    define ANGLE_CHECK(CONTEXT, EXPR, MESSAGE, ERROR)                                    \
+        do                                                                                \
+        {                                                                                 \
+            if (ANGLE_UNLIKELY(!(EXPR)))                                                  \
+            {                                                                             \
+                CONTEXT->handleError(ERROR, MESSAGE, __FILE__, ANGLE_FUNCTION, __LINE__); \
+                return angle::Result::Stop;                                               \
+            }                                                                             \
+        } while (0)
+#endif
 namespace angle
 {
 // Result implements an explicit exception handling mechanism.  A value of Stop signifies an

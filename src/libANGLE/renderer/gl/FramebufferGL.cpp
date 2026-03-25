@@ -308,7 +308,7 @@ class [[nodiscard]] ScopedEXTTextureNorm16ReadbackWorkaround
         ASSERT(tmpPixels == nullptr);
         ASSERT(clientPixels == nullptr);
 
-        ContextGL *contextGL              = GetImplAs<ContextGL>(context);
+        // ContextGL *contextGL              = GetImplAs<ContextGL>(context);
         const angle::FeaturesGL &features = GetFeaturesGL(context);
 
         enabled = features.readPixelsUsingImplementationColorReadFormatForNorm16.enabled &&
@@ -368,7 +368,7 @@ angle::Result RearrangeEXTTextureNorm16Pixels(const gl::Context *context,
     ASSERT(format == GL_RED_EXT || format == GL_RG_EXT);
     ASSERT(type == GL_UNSIGNED_SHORT);
 
-    ContextGL *contextGL = GetImplAs<ContextGL>(context);
+    // ContextGL *contextGL = GetImplAs<ContextGL>(context);
 
     const gl::InternalFormat &glFormatOriginal =
         gl::GetInternalFormatInfo(originalReadFormat, type);
@@ -1599,7 +1599,7 @@ angle::Result FramebufferGL::readPixelsRowByRow(const gl::Context *context,
                                                 const gl::PixelPackState &pack,
                                                 GLubyte *pixels) const
 {
-    ContextGL *contextGL              = GetImplAs<ContextGL>(context);
+    // ContextGL *contextGL              = GetImplAs<ContextGL>(context);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     GLubyte *originalReadFormatPixels = pixels;
@@ -1654,7 +1654,7 @@ angle::Result FramebufferGL::readPixelsAllAtOnce(const gl::Context *context,
                                                  GLubyte *pixels,
                                                  bool readLastRowSeparately) const
 {
-    ContextGL *contextGL              = GetImplAs<ContextGL>(context);
+    // ContextGL *contextGL              = GetImplAs<ContextGL>(context);
     const FunctionsGL *functions      = GetFunctionsGL(context);
     StateManagerGL *stateManager      = GetStateManagerGL(context);
     GLubyte *originalReadFormatPixels = pixels;

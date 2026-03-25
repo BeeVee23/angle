@@ -120,7 +120,7 @@ angle::Result FramebufferNULL::readPixels(const gl::Context *context,
     // Compute size of unclipped rows and initial skip
     const gl::InternalFormat &glFormat = gl::GetInternalFormatInfo(format, type);
 
-    ContextNULL *contextNull = GetImplAs<ContextNULL>(context);
+    // ContextNULL *contextNull = GetImplAs<ContextNULL>(context);
 
     GLuint rowBytes = 0;
     ANGLE_CHECK_GL_MATH(contextNull, glFormat.computeRowPitch(type, origArea.width, pack.alignment,

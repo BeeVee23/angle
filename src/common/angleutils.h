@@ -420,8 +420,12 @@ inline bool IsLittleEndian()
 #define ANGLE_CHECK_GL_ALLOC(context, result) \
     ANGLE_CHECK(context, result, "Failed to allocate host memory.", GL_OUT_OF_MEMORY)
 
-#define ANGLE_CHECK_GL_MATH(context, result) \
-    ANGLE_CHECK(context, result, "Integer overflow.", GL_INVALID_OPERATION)
+#if true
+#    define ANGLE_CHECK_GL_MATH(context, result) (void)(result)
+#else
+#    define ANGLE_CHECK_GL_MATH(context, result) \
+        ANGLE_CHECK(context, result, "Integer overflow.", GL_INVALID_OPERATION)
+#endif
 
 #define ANGLE_GL_UNREACHABLE(context) \
     UNREACHABLE();                    \

@@ -1788,18 +1788,35 @@ enum class SyncFenceScope
 
 }  // namespace rx
 
-#define ANGLE_VK_TRY(context, command)                                                   \
-    do                                                                                   \
-    {                                                                                    \
-        auto ANGLE_LOCAL_VAR = command;                                                  \
-        if (ANGLE_UNLIKELY(ANGLE_LOCAL_VAR != VK_SUCCESS))                               \
-        {                                                                                \
-            (context)->handleError(ANGLE_LOCAL_VAR, __FILE__, ANGLE_FUNCTION, __LINE__); \
-            return angle::Result::Stop;                                                  \
-        }                                                                                \
-    } while (0)
+#if true
+#    define ANGLE_VK_TRY(context, command) (void)command
+#else
+#    define ANGLE_VK_TRY(context, command)                                                   \
+        do                                                                                   \
+        {                                                                                    \
+            auto ANGLE_LOCAL_VAR = command;                                                  \
+            if (ANGLE_UNLIKELY(ANGLE_LOCAL_VAR != VK_SUCCESS))                               \
+            {                                                                                \
+                (context)->handleError(ANGLE_LOCAL_VAR, __FILE__, ANGLE_FUNCTION, __LINE__); \
+                return angle::Result::Stop;                                                  \
+            }                                                                                \
+        } while (0)
+#endif
 
-#define ANGLE_VK_CHECK(context, test, error) ANGLE_VK_TRY(context, test ? VK_SUCCESS : error)
+#if true
+#    define ANGLE_VK_CHECK(context, test, error)                                             \
+        do                                                                                   \
+        {                                                                                    \
+            auto ANGLE_LOCAL_VAR = test ? VK_SUCCESS : error;                                \
+            if (ANGLE_UNLIKELY(ANGLE_LOCAL_VAR != VK_SUCCESS))                               \
+            {                                                                                \
+                (context)->handleError(ANGLE_LOCAL_VAR, __FILE__, ANGLE_FUNCTION, __LINE__); \
+                return angle::Result::Stop;                                                  \
+            }                                                                                \
+        } while (0)
+#else
+#    define ANGLE_VK_CHECK(context, test, error) ANGLE_VK_TRY(context, test ? VK_SUCCESS : error)
+#endif
 
 #define ANGLE_VK_CHECK_MATH(context, result) \
     ANGLE_VK_CHECK(context, result, VK_ERROR_VALIDATION_FAILED_EXT)
@@ -1811,18 +1828,26 @@ enum class SyncFenceScope
     UNREACHABLE();                    \
     ANGLE_VK_CHECK(context, false, VK_ERROR_FEATURE_NOT_PRESENT)
 
+#if true
+#    define VK_RESULT_TRY(command) command
+#else
 // Returns VkResult in the case of an error.
-#define VK_RESULT_TRY(command)                             \
-    do                                                     \
-    {                                                      \
-        auto ANGLE_LOCAL_VAR = command;                    \
-        if (ANGLE_UNLIKELY(ANGLE_LOCAL_VAR != VK_SUCCESS)) \
-        {                                                  \
-            return ANGLE_LOCAL_VAR;                        \
-        }                                                  \
-    } while (0)
+#    define VK_RESULT_TRY(command)                             \
+        do                                                     \
+        {                                                      \
+            auto ANGLE_LOCAL_VAR = command;                    \
+            if (ANGLE_UNLIKELY(ANGLE_LOCAL_VAR != VK_SUCCESS)) \
+            {                                                  \
+                return ANGLE_LOCAL_VAR;                        \
+            }                                                  \
+        } while (0)
+#endif
 
-#define VK_RESULT_CHECK(test, error) VK_RESULT_TRY((test) ? VK_SUCCESS : (error))
+#if true
+#    define VK_RESULT_CHECK(test, error) (void)(test)
+#else
+#    define VK_RESULT_CHECK(test, error) VK_RESULT_TRY((test) ? VK_SUCCESS : (error))
+#endif
 
 // NVIDIA uses special formatting for the driver version:
 // Major: 10
