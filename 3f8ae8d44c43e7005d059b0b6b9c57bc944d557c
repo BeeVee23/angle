@@ -52,6 +52,24 @@
       "parentUuid": "2d366a23_51b58668",
       "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970f3231_a65cd082",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-25T23:47:20Z",
+      "side": 1,
+      "message": "Another case where we could have the same `ir::Type::Struct`, is when re-declaring gl_PerVertex. The IR derived from the Geometry shader code in test [GeometryShaderTest.RedeclareGlOut](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/gl_tests/GeometryShaderTest.cpp;l\u003d337;drc\u003d24a83dbcf958e48b0b9fb26a032b95e3f6e12f0d) ends up having the type of gl_PerVertex twice:\n\n```\n t28: Interface Block \u0027gl_PerVertex\u0027:\n    \u0027gl_Position\u0027: t9 [highp]\n t30: Interface Block \u0027gl_PerVertex\u0027:\n    \u0027gl_Position\u0027: t9 [highp]\n```\n\nI will skip the check on interface blocks for now. Thanks for the advice.",
+      "parentUuid": "392ff1e3_a6feddf6",
+      "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

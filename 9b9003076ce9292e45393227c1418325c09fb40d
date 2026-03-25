@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bedc110c_bf93eb6c",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-25T23:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bb167d_325ac2bb",
+      "revId": "9b9003076ce9292e45393227c1418325c09fb40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e138fc20_cfb59695",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-25T20:11:47Z",
       "side": 1,
       "message": "```suggestion\n            if ir_type.is_struct_with_empty_name() {\n```",
+      "revId": "9b9003076ce9292e45393227c1418325c09fb40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac5ed65_298a30a9",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 9
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-25T23:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e138fc20_cfb59695",
       "revId": "9b9003076ce9292e45393227c1418325c09fb40d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
