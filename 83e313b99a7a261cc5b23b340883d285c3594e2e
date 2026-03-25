@@ -16,6 +16,155 @@
       "message": "@syoussefi@chromium.org This isn\u0027t complete yet but would appreciate some initial feedback.",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b87709_69a653ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "Thanks, I left some comments. I\u0027m a little scared of this extension, it\u0027s been the source of many many bugs 😞\n\nTo that end, could you please get some tricky situations tested? That is, if there aren\u0027t tests for it already\n\n1. geom or tess shader reads from `gl_in[i].gl_ClipDistance[N]` without declaring `gl_in` itself. Sizing `gl_ClipDistance` automatically should work.  Same test with `gl_CullDistance`\n2. TCS writes to `gl_out[i].gl_ClipDistance[N]` without declaring `gl_out` itself. Again, sizing automatically should work, and same test with `gl_CullDistance`\n3. Read/write `gl_Clip/CullDistance` between multiple stages without explicit declaration.  Should the program succeed to link if the automatic sizes that are derived are different? Like what if VS writes to indices 0, 1 and 2, but GS only reads from indices 0 and 1?\n4. Have one test where GS reads from all members of `gl_PerVertex` except `gl_PointSize`.\n5. Have one test where GS reads from all members of `gl_PerVertex` _including_ `gl_PointSize`.",
+      "parentUuid": "3a32ffa9_a208e9d2",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5deaef96_9ed5cb28",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "I think if the user declares `gl_PerVertex`, they have to size it too, can\u0027t leave it automatically sized.",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f46fb0f_183b496c",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "At the end of this file, these two already exist for `NOT COMPUTE`, this looks redundant.\n\nAlso for tessellation, TCS output is arrayed and that `NOT COMPUTE` declaration wouldn\u0027t work; it would need to be replicated in each shader stage.",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425016b5_8f70de3f",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "A complication here is that according to GLSL ES spec, `gl_PerVertex` only has `gl_PointSize` in the vertex shader output. It doesn\u0027t have it in geom/tess input or output.\n\nI understand for Vulkan we need to fake gl_PointSize in, but to users it shouldn\u0027t be apparent (i.e not leak into CollectVariables).\n\nMaybe the solution to this (and the comment below) is to strip the unused members at the end of parse?",
+      "range": {
+        "startLine": 1309,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 22
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06e1c67_d7037129",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure what happens if EXT_clip_cull_distance is not supported but we have these here; we may not have any means to deal with that currently.",
+      "range": {
+        "startLine": 1314,
+        "startChar": 0,
+        "endLine": 1325,
+        "endChar": 21
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af622fd3_3fc9f34e",
+        "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "I find this very odd, what is exceptional about `gl_PointSize` that isn\u0027t exceptional for `gl_ClipDistance` or `gl_Position` even?",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1db13b_b9c59f73",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6722,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "The changes to `builtin_variables` only add clip/cull for geometry, but tessellation should also be supported before this can be turned on.",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8848119b_91187e61",
+        "filename": "src/tests/compiler_tests/CollectVariables_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-25T14:56:09Z",
+      "side": 1,
+      "message": "This is where my comment in `builtin_variables.cpp` becomes problematic. Since clip/cull distance is not enabled, then this should really be `1`",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
