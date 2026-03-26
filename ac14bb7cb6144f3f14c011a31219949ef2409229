@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500055ca_70a8fe9b",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T00:52:27Z",
+      "side": 1,
+      "message": "Do you mean the spec says nameless interface blocks fields are statically used?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b55528_80e93597",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T00:52:27Z",
+      "side": 1,
+      "message": "Do you mean: so the transformation reports the set of **inactive** interface variables without removing them.",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bb0dad_861b5285",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 3351,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T00:52:27Z",
+      "side": 1,
+      "message": "Aren\u0027t we supposed to collect both active and inactive interface variables? The comment in src/compiler/translator/ir/src/compile.rs says:\n```\n// However, reflection info for inactive variables must\n// also be collected\n```",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33b7327_b8f44c2d",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T00:52:27Z",
+      "side": 1,
+      "message": "Should this comment be removed?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
