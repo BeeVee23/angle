@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d168db34_340bb2c6",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:40:36Z",
+      "side": 1,
+      "message": "This could be\nsize_t primCountForIndexCount(uint fixIndexBufferKey, GLsizei count) (to signify it comes from gl)",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f78b82_a3a6f639",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:40:36Z",
+      "side": 1,
+      "message": "since you modify the line, this could be GLsizei count to signify it comes from gl.",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b8366d_537d1590",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:40:36Z",
+      "side": 1,
+      "message": "This never overflows. It should stay uint32_t, because that\u0027s what the shader expects.",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38af788_44060063",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:40:36Z",
+      "side": 1,
+      "message": "I\u0027d prefer size_t, since that\u0027s what\u0027s used everywhere in the code.",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840adcb6_0e7dab7f",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:40:36Z",
+      "side": 1,
+      "message": "here you put it to the shader data, writing uint32_t (if you modify, you would write uint64_t).",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e09990_d77adb01",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:40:36Z",
+      "side": 1,
+      "message": "when prim count stays uint32_t, here you have overflow unless you static_cast\u003cNSUInteger\u003e (which guarnatees no overflow)",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
