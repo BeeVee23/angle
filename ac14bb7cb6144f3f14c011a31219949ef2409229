@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47323c0e_4f7177f0",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T19:32:04Z",
+      "side": 1,
+      "message": "Double checked, and the BaseVertex/etc are really not captured on the AST side. I opened an issue and left it at that.",
+      "parentUuid": "39a16c21_2dda201e",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20f34c2_655f5e92",
@@ -154,6 +172,24 @@
       "writtenOn": "2026-03-26T18:56:44Z",
       "side": 1,
       "message": "Is it true that for `Type::UnsizedArray`, the array_size we store is 0?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33004d17_d1fe852b",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T19:32:04Z",
+      "side": 1,
+      "message": "Yes, it\u0027s zero from parse, and kinda used as sentinel for unsized. See [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/glslang.y;l\u003d998;drc\u003d5311e1fef94fe44b3f739c968373a2d70433b905) where it\u0027s set to zero, or [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/spirv/BuildSPIRV.cpp;l\u003d1165;drc\u003d41b52b41316963eb589e86a78e02b3dbac87fc8c) where we build the SPIR-V based on that.\n\nIn CollectVariables(), array sizes are just copied to output.",
+      "parentUuid": "f20f34c2_655f5e92",
       "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -175,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ee86d7_98559aa0",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T19:32:04Z",
+      "side": 1,
+      "message": "Right under it, if pointer or unsized array, I get the element type.\n\nMaybe skip was not the right word, rephrased.",
+      "parentUuid": "2701161a_4df0c374",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e260761_b2743626",
@@ -192,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6057bbce_076a76bb",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T19:32:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e260761_b2743626",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1da8ca_f15e2b26",
@@ -205,6 +277,24 @@
       "writtenOn": "2026-03-26T18:56:44Z",
       "side": 1,
       "message": "Do you mean: Mapped name is only **used** for interface blocks?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09563e77_e0bb1507",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T19:32:04Z",
+      "side": 1,
+      "message": "Yes, fixed",
+      "parentUuid": "8d1da8ca_f15e2b26",
       "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
