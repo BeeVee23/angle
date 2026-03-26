@@ -34,6 +34,24 @@
       "parentUuid": "027f0cc1_973865d9",
       "revId": "07453215d797f73fd010d921e0f6b51b81a2c716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36eb7207_b2880c35",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 3482177
+      },
+      "writtenOn": "2026-03-26T12:26:58Z",
+      "side": 1,
+      "message": "Added test. It fails on both Pixel 9 and 10 before the fix (due to VVL errors, hope that\u0027s ok as the only failure condition), and passes after the fix.\n\nNot too happy with the approach to allocate a BT709 buffer, but as far as I can tell there is no way to explicitly set the dataspace of an AHB.",
+      "parentUuid": "fe8c1ec9_3c1b5651",
+      "revId": "07453215d797f73fd010d921e0f6b51b81a2c716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
