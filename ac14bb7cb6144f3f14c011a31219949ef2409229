@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c462cad_93877756",
+        "filename": "src/compiler/translator/ir/src/builder.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T02:40:44Z",
+      "side": 1,
+      "message": "Clarified. If you have a named interface block, the app has to query `name.field` to get information. But for nameless interface blocks, the app directly queries `field`, as in we create `ShaderVariable`\u0027s for the fields directly, so the static use info is associated with the fields themselves.",
+      "parentUuid": "500055ca_70a8fe9b",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b55528_80e93597",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-26T00:52:27Z",
       "side": 1,
       "message": "Do you mean: so the transformation reports the set of **inactive** interface variables without removing them.",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd07d88c_62c3ee4d",
+        "filename": "src/compiler/translator/ir/src/compile.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T02:40:44Z",
+      "side": 1,
+      "message": "Fixed, `them` was confusingly referring to inactive variables in the previous sentence.",
+      "parentUuid": "79b55528_80e93597",
       "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc27a8b_1d0ebd9f",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 3351,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T02:40:44Z",
+      "side": 1,
+      "message": "Yes, and we do. This just contains the set of active variables so we can tell which ones are active.",
+      "parentUuid": "09bb0dad_861b5285",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33b7327_b8f44c2d",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-03-26T00:52:27Z",
       "side": 1,
       "message": "Should this comment be removed?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a16c21_2dda201e",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T02:40:44Z",
+      "side": 1,
+      "message": "Oops, forgot to clean these TODOs. Done\n\nGonna leave this open to look at the BaseVertex etc situation tomorrow.",
+      "parentUuid": "b33b7327_b8f44c2d",
       "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
