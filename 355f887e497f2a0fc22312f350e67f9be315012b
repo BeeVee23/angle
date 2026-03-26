@@ -16,6 +16,24 @@
       "message": "This is similar to the one in CLMemory, perhaps you could refactor into a templated helper e.g. in cl_utils?",
       "revId": "355f887e497f2a0fc22312f350e67f9be315012b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895566bc_8f2f3864",
+        "filename": "src/libANGLE/CLContext.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-03-26T16:53:19Z",
+      "side": 1,
+      "message": "Agreed - made a ticket for this to come back to.\n\nDone.",
+      "parentUuid": "03a7945d_847ac22d",
+      "revId": "355f887e497f2a0fc22312f350e67f9be315012b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
