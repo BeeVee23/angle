@@ -139,6 +139,74 @@
       "parentUuid": "b33b7327_b8f44c2d",
       "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20f34c2_655f5e92",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T18:56:44Z",
+      "side": 1,
+      "message": "Is it true that for `Type::UnsizedArray`, the array_size we store is 0?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2701161a_4df0c374",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T18:56:44Z",
+      "side": 1,
+      "message": "Which part of the code skips the nested pointers and unsized arrays?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e260761_b2743626",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T18:56:44Z",
+      "side": 1,
+      "message": "Maybe it is better to name it `interface_block_fields`?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1da8ca_f15e2b26",
+        "filename": "src/compiler/translator/ir/src/reflection.rs",
+        "patchSetId": 23
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-26T18:56:44Z",
+      "side": 1,
+      "message": "Do you mean: Mapped name is only **used** for interface blocks?",
+      "revId": "ac14bb7cb6144f3f14c011a31219949ef2409229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
