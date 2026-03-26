@@ -275,15 +275,15 @@ angle::Result BufferManager::queueBlitCopyDataToBuffer(ContextMtl *contextMtl,
         // operation. This should be checked to see if this makes sense.
         auto storageMode = Buffer::getStorageModeForUsage(contextMtl, Buffer::Usage::DynamicDraw);
         ANGLE_TRY(getBuffer(contextMtl, storageMode, subSource.size(), bufferRef));
-
+        CHECK(bufferRef->size() >= subSource.size());  // FIXME:Remove if testsuite passes.
         // copy data to buffer
         angle::Span<uint8_t> data = bufferRef->mapNoSync(contextMtl, 0, subSource.size());
         std::copy(subSource.begin(), subSource.end(), data.begin());
-        bufferRef->unmapAndFlushSubset(contextMtl, 0, subSizeToCopy);
+        bufferRef->unmapAndFlushSubset(contextMtl, 0, subSource.size());
 
         // queue blit
         mtl::BlitCommandEncoder *blitEncoder = contextMtl->getBlitCommandEncoder();
-        blitEncoder->copyBuffer(bufferRef, 0, dstMetalBuffer, offset + srcOffset, subSizeToCopy);
+        blitEncoder->copyBuffer(bufferRef, 0, dstMetalBuffer, offset + srcOffset, subSource.size());
 
         returnBuffer(contextMtl, bufferRef);
     }
