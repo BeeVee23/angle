@@ -83,7 +83,7 @@ angle::Result CopyTextureSliceLevelToTempBuffer(const gl::Context *context,
 
     mtl::BufferRef tempBuffer;
     ANGLE_TRY(mtl::Buffer::MakeBufferWithStorageMode(
-        contextMtl, mtl::Buffer::getStorageModeForSharedBuffer(contextMtl), sizeInBytes, nullptr,
+        contextMtl, mtl::Buffer::getStorageModeForSharedBuffer(contextMtl), sizeInBytes,
         &tempBuffer));
 
     gl::Rectangle region(0, 0, width, height);
