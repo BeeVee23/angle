@@ -16,6 +16,24 @@
       "message": "Please add a `ANGLE_CHECK_GL_MATH(contextGL, checkedBufferSize.valid());` first. We would prefer to generate an error instead of crash.",
       "revId": "f7b7257d6c55200613e2ceb671bd6f85d59834e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254e5144_99948703",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1322871
+      },
+      "writtenOn": "2026-03-26T07:20:53Z",
+      "side": 1,
+      "message": "Done, looks like it returns inside the macro so left the ValueOrDie() since it should never die after",
+      "parentUuid": "dd55f71d_33fb6885",
+      "revId": "f7b7257d6c55200613e2ceb671bd6f85d59834e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
