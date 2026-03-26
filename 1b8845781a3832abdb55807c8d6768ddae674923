@@ -16,6 +16,24 @@
       "message": "Do you mean: the **condition** block is dead code?",
       "revId": "1b8845781a3832abdb55807c8d6768ddae674923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc8bf7f_24fa4028",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T02:40:40Z",
+      "side": 1,
+      "message": "Yes, fixed",
+      "parentUuid": "db1c42fc_bba86a79",
+      "revId": "1b8845781a3832abdb55807c8d6768ddae674923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
