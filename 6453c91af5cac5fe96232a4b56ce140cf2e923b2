@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda7167a_d2f99893",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2598,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T17:39:10Z",
+      "side": 1,
+      "message": "We never do that for value parameters, but ok done.",
+      "parentUuid": "ff75d4ae_12d8a3ff",
+      "range": {
+        "startLine": 2598,
+        "startChar": 63,
+        "endLine": 2598,
+        "endChar": 81
+      },
+      "revId": "6453c91af5cac5fe96232a4b56ce140cf2e923b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9521e2cd_a1244a93",
@@ -54,6 +78,24 @@
       "writtenOn": "2026-03-26T14:32:26Z",
       "side": 1,
       "message": "A similar D/S test would also be great if possible",
+      "revId": "6453c91af5cac5fe96232a4b56ce140cf2e923b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c5a34b_f156a970",
+        "filename": "src/tests/gl_tests/RobustResourceInitTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T17:39:10Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion, glReadPixels for D/S is complicated so I added a variant that verifies it with a draw, which exposed a bug that\u0027s fixed in PS#4.",
+      "parentUuid": "9521e2cd_a1244a93",
       "revId": "6453c91af5cac5fe96232a4b56ce140cf2e923b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
