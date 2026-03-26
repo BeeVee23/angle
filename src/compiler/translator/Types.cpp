@@ -267,8 +267,19 @@ bool TType::canBeConstructed() const
         case EbtInt:
         case EbtUInt:
         case EbtBool:
-        case EbtStruct:
             return true;
+        case EbtStruct:
+        {
+            // Note: Structures with opaque types (i.e. samplers) cannot be constructed.
+            for (const TField *field : mStructure->fields())
+            {
+                if (!field->type()->canBeConstructed())
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
         default:
             return false;
     }
