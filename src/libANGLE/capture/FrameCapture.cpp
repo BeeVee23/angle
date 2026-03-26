@@ -1990,6 +1990,52 @@ bool IsVertexArrayUpdate(CallCapture &call)
     }
 }
 
+bool IsFramebufferUpdate(CallCapture &call)
+{
+    switch (call.entryPoint)
+    {
+        // Draw Calls
+        case EntryPoint::GLDrawArrays:
+        case EntryPoint::GLDrawArraysIndirect:
+        case EntryPoint::GLDrawArraysInstanced:
+        case EntryPoint::GLDrawArraysInstancedANGLE:
+        case EntryPoint::GLDrawArraysInstancedBaseInstanceANGLE:
+        case EntryPoint::GLDrawArraysInstancedEXT:
+        case EntryPoint::GLDrawElements:
+        case EntryPoint::GLDrawElementsBaseVertex:
+        case EntryPoint::GLDrawElementsBaseVertexEXT:
+        case EntryPoint::GLDrawElementsBaseVertexOES:
+        case EntryPoint::GLDrawElementsIndirect:
+        case EntryPoint::GLDrawElementsInstanced:
+        case EntryPoint::GLDrawElementsInstancedANGLE:
+        case EntryPoint::GLDrawElementsInstancedBaseVertexBaseInstanceANGLE:
+        case EntryPoint::GLDrawElementsInstancedBaseVertexEXT:
+        case EntryPoint::GLDrawElementsInstancedBaseVertexOES:
+        case EntryPoint::GLDrawElementsInstancedEXT:
+        case EntryPoint::GLDrawRangeElements:
+        case EntryPoint::GLDrawRangeElementsBaseVertex:
+        case EntryPoint::GLDrawRangeElementsBaseVertexEXT:
+        case EntryPoint::GLDrawRangeElementsBaseVertexOES:
+        case EntryPoint::GLDrawTexfOES:
+        case EntryPoint::GLDrawTexfvOES:
+        case EntryPoint::GLDrawTexiOES:
+        case EntryPoint::GLDrawTexivOES:
+        case EntryPoint::GLDrawTexsOES:
+        case EntryPoint::GLDrawTexsvOES:
+        case EntryPoint::GLDrawTexxOES:
+        case EntryPoint::GLDrawTexxvOES:
+        // Clear calls
+        case EntryPoint::GLClear:
+        case EntryPoint::GLClearBufferfi:
+        case EntryPoint::GLClearBufferfv:
+        case EntryPoint::GLClearBufferiv:
+        case EntryPoint::GLClearBufferuiv:
+            return true;
+        default:
+            return false;
+    }
+}
+
 bool IsSharedObjectResource(ResourceIDType type)
 {
     // This helper function informs us which objects are shared vs. per context
@@ -6570,6 +6616,38 @@ void FrameCaptureShared::trackTextureUpdate(const gl::Context *context, const Ca
         .setModifiedResource(id);
 }
 
+void FrameCaptureShared::trackFramebufferUpdate(const gl::Context *context)
+{
+    const gl::Framebuffer *drawFramebuffer = context->getState().getDrawFramebuffer();
+    if (drawFramebuffer->isDefault())
+    {
+        return;
+    }
+
+    const gl::FramebufferAttachment *depthBuffer = drawFramebuffer->getDepthAttachment();
+    if (depthBuffer && depthBuffer->type() == GL_TEXTURE)
+    {
+        mResourceTracker.getTrackedResource(context->id(), ResourceIDType::Texture)
+            .setModifiedResource(depthBuffer->getTexture()->id().value);
+    }
+
+    const gl::FramebufferAttachment *stencilBuffer = drawFramebuffer->getStencilAttachment();
+    if (stencilBuffer && stencilBuffer->type() == GL_TEXTURE)
+    {
+        mResourceTracker.getTrackedResource(context->id(), ResourceIDType::Texture)
+            .setModifiedResource(stencilBuffer->getTexture()->id().value);
+    }
+
+    for (const gl::FramebufferAttachment &colorBuffer : drawFramebuffer->getColorAttachments())
+    {
+        if (colorBuffer.isAttached() && colorBuffer.type() == GL_TEXTURE)
+        {
+            mResourceTracker.getTrackedResource(context->id(), ResourceIDType::Texture)
+                .setModifiedResource(colorBuffer.getTexture()->id().value);
+        }
+    }
+}
+
 // Identify and mark writeable shader image textures as modified
 void FrameCaptureShared::trackImageUpdate(const gl::Context *context, const CallCapture &call)
 {
@@ -7776,6 +7854,12 @@ void FrameCaptureShared::maybeCapturePreCallUpdates(
     {
         // If this call modified texture contents, track it for possible reset
         trackTextureUpdate(context, call);
+    }
+
+    if (IsFramebufferUpdate(call))
+    {
+        // If this call modified framebuffer contents, track it for possible reset
+        trackFramebufferUpdate(context);
     }
 
     if (IsImageUpdate(call))
