@@ -52,6 +52,24 @@
       "parentUuid": "fe8c1ec9_3c1b5651",
       "revId": "07453215d797f73fd010d921e0f6b51b81a2c716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6440ff29_aa5c868e",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2361,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T13:29:08Z",
+      "side": 1,
+      "message": "Thanks! Yes, relying on VVL to catch invalid usage works.",
+      "parentUuid": "36eb7207_b2880c35",
+      "revId": "07453215d797f73fd010d921e0f6b51b81a2c716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

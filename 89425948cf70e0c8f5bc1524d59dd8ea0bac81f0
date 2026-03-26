@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1775f776_ac1d8717",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T13:29:08Z",
+      "side": 1,
+      "message": "Not sure we even run tests on Pixel 2 anymore. If suppression is still needed, the new way of doing it is by adding an entry in `angle_end2end_tests_expectations.txt`\n\n```suggestion\n    EGLWindow *window \u003d getEGLWindow();\n```",
+      "range": {
+        "startLine": 3757,
+        "startChar": 0,
+        "endLine": 3760,
+        "endChar": 39
+      },
+      "revId": "89425948cf70e0c8f5bc1524d59dd8ea0bac81f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
