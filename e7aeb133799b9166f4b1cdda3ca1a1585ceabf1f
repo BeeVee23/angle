@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee55d7c_949dea39",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-26T14:13:49Z",
+      "side": 1,
+      "message": "So we don\u0027t need to preserve the format change?  To confirm, that\u0027s because it is external and we should only care about YUV handling?",
+      "range": {
+        "startLine": 2352,
+        "startChar": 9,
+        "endLine": 2352,
+        "endChar": 31
+      },
+      "revId": "e7aeb133799b9166f4b1cdda3ca1a1585ceabf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
