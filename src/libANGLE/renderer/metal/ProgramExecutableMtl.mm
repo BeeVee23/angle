@@ -1309,8 +1309,9 @@ angle::Result ProgramExecutableMtl::legalizeUniformBufferOffsets(ContextMtl *con
             // Has the content of the buffer has changed since last conversion?
             if (conversion->dirty)
             {
-                const uint8_t *srcBytes = bufferMtl->getBufferDataReadOnly(context);
-                srcBytes += conversion->initialSrcOffset();
+                const uint8_t *srcBytes =
+                    bufferMtl->getBufferDataReadOnly(context, conversion->initialSrcOffset())
+                        .data();
                 size_t sizeToCopy = bufferMtl->size() - conversion->initialSrcOffset();
 
                 ANGLE_TRY(ConvertUniformBufferData(
