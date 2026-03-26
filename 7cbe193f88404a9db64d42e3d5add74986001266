@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6f2d93f_5932818b",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:47:29Z",
+      "side": 1,
+      "message": "I mean, uint32_t",
+      "parentUuid": "d168db34_340bb2c6",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf54c5c0_df1b9ab6",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:47:29Z",
+      "side": 1,
+      "message": "and this could be \nstatic inline size_t indexCountForPrimCount(const uint fixIndexBufferKey, uint32_t primCount)\n\n(it\u0027s confusing to have size_t primCount, since the draws won\u0027t survive when you go past uint32_t prims)",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12f78b82_a3a6f639",
         "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
         "patchSetId": 3
