@@ -101,6 +101,29 @@
       "message": "when prim count stays uint32_t, here you have overflow unless you static_cast\u003cNSUInteger\u003e (which guarnatees no overflow)",
       "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874f41fd_730d17b1",
+        "filename": "src/tests/gl_tests/ProvokingVertexTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-26T17:44:52Z",
+      "side": 1,
+      "message": "The test could check no errors and valid result. (Which it would then fail if it hits the GL check (does it?, but at least it pretends to compute a value..)\nFWIW, I believe you can construct a valid buffer by nulling out the buffer and then subdataing values to the end..",
+      "range": {
+        "startLine": 767,
+        "startChar": 4,
+        "endLine": 767,
+        "endChar": 16
+      },
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
