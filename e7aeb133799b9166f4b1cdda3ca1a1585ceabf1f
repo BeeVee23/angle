@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d475d35_a67da6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-26T14:19:53Z",
+      "side": 1,
+      "message": "Thanks Mattias!",
+      "revId": "e7aeb133799b9166f4b1cdda3ca1a1585ceabf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dee55d7c_949dea39",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "if you mean the previous getExternalFormat() check, it is a part of the Ycbcr conversion desc so if it changes it will still trigger a sampler invalidation\n\n```\nuint64_t getExternalFormat() const { return mYcbcrConversionDesc.getExternalFormat(); }\n```",
       "parentUuid": "dee55d7c_949dea39",
+      "range": {
+        "startLine": 2352,
+        "startChar": 9,
+        "endLine": 2352,
+        "endChar": 31
+      },
+      "revId": "e7aeb133799b9166f4b1cdda3ca1a1585ceabf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3fca1f_56b109a3",
+        "filename": "src/libANGLE/renderer/vulkan/TextureVk.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-03-26T14:19:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e9e6c55_06ed815e",
       "range": {
         "startLine": 2352,
         "startChar": 9,
