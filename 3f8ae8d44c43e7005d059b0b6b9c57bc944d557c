@@ -70,6 +70,24 @@
       "parentUuid": "392ff1e3_a6feddf6",
       "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062ad1e3_7e5c97ae",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-26T02:43:17Z",
+      "side": 1,
+      "message": "That looks like a bug. When gl_PerVertex is redeclared, we should mark the built-in one as dead code. I didn\u0027t realize the built-in one even gets declared.\n\nOh, or maybe that\u0027s the input and output gl_PerVertex?",
+      "parentUuid": "970f3231_a65cd082",
+      "revId": "3f8ae8d44c43e7005d059b0b6b9c57bc944d557c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
