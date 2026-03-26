@@ -21,12 +21,13 @@
 //   - For block that has a merge block with an input, the branch instruction must be If, and the
 //     block must contains block1: validate_merge_block_with_input()
 //   - No identical types with different IDs: validate_no_identical_types_with_different_ids()
+//   - Validate that ImageType fields are valid in combination with ImageDimension:
+//     validate_image_types()
 
 // TODO(http://anglebug.com/349994211): to validate:
 //   - Referenced IDs are not dead-code-eliminated: Checking against max_*_count can be paird with a
 //     look up and checking that !is_dead_code_eliminated
 //   - If there's a cached "has side effect", that it's correct.
-//   - Validate that ImageType fields are valid in combination with ImageDimension
 //   - No operations should have entirely constant arguments, that should be folded (and
 //     transformations shouldn't retintroduce it)
 //   - Catch misuse of built-in names.
@@ -255,6 +256,7 @@ impl<'a> Validator<'a> {
         self.validate_all_variables_are_declared_in_scope();
         self.validate_all_registers_are_declared_in_scope();
         self.validate_no_identical_types_with_different_ids();
+        self.validate_image_types();
         self.validate_no_dead_code();
         self.validate_all_branch_instructions_have_valid_target();
         self.validate_merge_block_with_input();
@@ -989,6 +991,178 @@ impl<'a> Validator<'a> {
                     "Identical type {:?} found with different IDs",
                     ir_type
                 ));
+            }
+        }
+    }
+
+    fn validate_image_types(&self) {
+        for ir_type in self.ir.meta.all_types() {
+            if let Type::Image(basic_type, image_type) = ir_type {
+                match image_type.dimension {
+                    ImageDimension::D2 => {
+                        if *basic_type == ImageBasicType::Float
+                            && image_type.is_sampled
+                            && image_type.is_ms
+                            && image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, float type 2D multisampled shadow \
+                                 sampler is not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                        if (*basic_type == ImageBasicType::Int
+                            || *basic_type == ImageBasicType::Uint)
+                            && image_type.is_sampled
+                            && image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, int or uint 2D shadow sampler are not \
+                                 supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                        if !image_type.is_sampled && (image_type.is_ms || image_type.is_shadow) {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, 2D multisampled or shadow storage image \
+                                 are not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::D3 => {
+                        if image_type.is_array || image_type.is_ms || image_type.is_shadow {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, 3D array, multisampled or shadow image \
+                                 types are not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::Cube => {
+                        if image_type.is_ms {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, multisampled cube image is not \
+                                 supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                        if (*basic_type == ImageBasicType::Int
+                            || *basic_type == ImageBasicType::Uint)
+                            && image_type.is_sampled
+                            && image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, int or uint cube shadow sampler are not \
+                                 supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                        if !image_type.is_sampled && image_type.is_shadow {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, cube shadow storage image is not \
+                                 supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::External => {
+                        if *basic_type == ImageBasicType::Int
+                            || *basic_type == ImageBasicType::Uint
+                            || !image_type.is_sampled
+                            || image_type.is_array
+                            || image_type.is_ms
+                            || image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for external image, int, uint types, \
+                                 array, multismpled, shadow, storage image are not supported in \
+                                 GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::ExternalY2Y => {
+                        if *basic_type == ImageBasicType::Int
+                            || *basic_type == ImageBasicType::Uint
+                            || !image_type.is_sampled
+                            || image_type.is_array
+                            || image_type.is_ms
+                            || image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for external y2y image, int, uint \
+                                 types, array, multismpled, shadow, storage image are not \
+                                 supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::Rect => {
+                        if !image_type.is_sampled
+                            || image_type.is_array
+                            || image_type.is_ms
+                            || image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for rect image, array, multismpled, \
+                                 shadow, storage image are not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::Buffer => {
+                        if image_type.is_array || image_type.is_ms || image_type.is_shadow {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for buffer image, array, multismpled, \
+                                 shadow are not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::Video => {
+                        if *basic_type == ImageBasicType::Int
+                            || *basic_type == ImageBasicType::Uint
+                            || !image_type.is_sampled
+                            || image_type.is_array
+                            || image_type.is_ms
+                            || image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for video image, int, uint types, \
+                                 array, multismpled, shadow, storage image are not supported in \
+                                 GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::PixelLocal => {
+                        if image_type.is_sampled
+                            || image_type.is_array
+                            || image_type.is_ms
+                            || image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for pixel local image, array, \
+                                 multismpled, shadow, storage image are not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                    ImageDimension::Subpass => {
+                        if image_type.is_sampled
+                            || image_type.is_array
+                            || image_type.is_ms
+                            || image_type.is_shadow
+                        {
+                            self.on_error(format_args!(
+                                "invalid image type {:?}, for subpass image, array, multismpled, \
+                                 shadow, storage image are not supported in GLSL",
+                                ir_type
+                            ));
+                        }
+                    }
+                }
             }
         }
     }
