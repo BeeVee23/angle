@@ -706,8 +706,8 @@ angle::Result ReadTexturePerSliceBytes(const gl::Context *context,
 
     MTLRegion mtlRegion = MTLRegionMake3D(fromRegion.x, fromRegion.y, startDepth, fromRegion.width,
                                           fromRegion.height, 1);
-
-    texture->getBytes(contextMtl, bytesPerRow, 0, mtlRegion, mipLevel, layer, dataOut);
+    texture->getBytes(contextMtl, bytesPerRow, 0, mtlRegion, mipLevel, layer,
+                      angle::Span<uint8_t>(dataOut, bytesPerRow * mtlRegion.size.height));
 
     return angle::Result::Continue;
 }
