@@ -669,9 +669,23 @@ void Texture::getBytes(ContextMtl *context,
                        const MTLRegion &region,
                        const MipmapNativeLevel &mipmapLevel,
                        uint32_t slice,
-                       uint8_t *dataOut)
+                       angle::Span<uint8_t> dataOut)
 {
     ASSERT(isCPUAccessible());
+
+    // Verify that the span is correctly sized for the data being read
+    size_t expectedSize;
+    if (region.size.depth > 1)
+    {
+        // 3D texture region
+        expectedSize = bytesPer2DInage * region.size.depth;
+    }
+    else
+    {
+        // 2D texture region (depth == 1)
+        expectedSize = bytesPerRow * region.size.height;
+    }
+    ASSERT(dataOut.size() == expectedSize);
 
     CommandQueue &cmdQueue = context->cmdQueue();
 
@@ -685,7 +699,7 @@ void Texture::getBytes(ContextMtl *context,
 
     cmdQueue.ensureResourceReadyForCPU(this);
 
-    [get() getBytes:dataOut
+    [get() getBytes:dataOut.data()
           bytesPerRow:bytesPerRow
         bytesPerImage:bytesPer2DInage
            fromRegion:region

@@ -223,7 +223,7 @@ class Texture final : public Resource,
                   const MTLRegion &region,
                   const MipmapNativeLevel &mipmapLevel,
                   uint32_t slice,
-                  uint8_t *dataOut);
+                  angle::Span<uint8_t> dataOut);
 
     // Create 2d view of a cube face which full range of mip levels.
     TextureRef createCubeFaceView(uint32_t face);

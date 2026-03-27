@@ -707,7 +707,11 @@ angle::Result ReadTexturePerSliceBytes(const gl::Context *context,
     MTLRegion mtlRegion = MTLRegionMake3D(fromRegion.x, fromRegion.y, startDepth, fromRegion.width,
                                           fromRegion.height, 1);
 
-    texture->getBytes(contextMtl, bytesPerRow, 0, mtlRegion, mipLevel, layer, dataOut);
+    // SAFETY: The caller guarantees that dataOut points to a buffer of at least
+    // bytesPerRow * mtlRegion.size.height bytes.
+    size_t dataSize = bytesPerRow * mtlRegion.size.height;
+    texture->getBytes(contextMtl, bytesPerRow, 0, mtlRegion, mipLevel, layer,
+                      ANGLE_UNSAFE_BUFFERS(angle::Span<uint8_t>(dataOut, dataSize)));
 
     return angle::Result::Continue;
 }
