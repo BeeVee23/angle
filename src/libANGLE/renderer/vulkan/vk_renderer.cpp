@@ -6295,8 +6295,9 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     }
 
     // Support GL_QCOM_shading_rate extension
+    // Disabled on PowerVR - http://issuetracker.google.com/480161026
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsFragmentShadingRate,
-                            canSupportFragmentShadingRate());
+                            canSupportFragmentShadingRate() && !isPowerVR);
 
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsPrimitiveFragmentShadingRate,
                             mFragmentShadingRateFeatures.primitiveFragmentShadingRate == VK_TRUE);
