@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fe04f92_55c577e1",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-03-27T17:30:56Z",
+      "side": 1,
+      "message": "The spec wording is tricky here and not too clear\n```\n    The gl_ClipDistance array is predeclared as unsized and must be\n    explicitly sized by the shader either redeclaring it with a size\n    or implicitly sized by indexing it only with integral constant\n    expressions.\n```\nIt sounds like they can declare it as unsized as long as they do the indexing via integral constant expressions?",
+      "parentUuid": "5deaef96_9ed5cb28",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f46fb0f_183b496c",
         "filename": "src/compiler/translator/builtin_variables.json",
         "patchSetId": 2
@@ -90,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f02e4fd2_f7cc4bf0",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-03-27T17:30:56Z",
+      "side": 1,
+      "message": "I see, I think maybe we can remove the `NOT COMPUTE` and just do the appropriate definitions in the TCS and TES sections",
+      "parentUuid": "1f46fb0f_183b496c",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "425016b5_8f70de3f",
         "filename": "src/compiler/translator/builtin_variables.json",
         "patchSetId": 2
@@ -101,6 +137,30 @@
       "writtenOn": "2026-03-25T14:56:09Z",
       "side": 1,
       "message": "A complication here is that according to GLSL ES spec, `gl_PerVertex` only has `gl_PointSize` in the vertex shader output. It doesn\u0027t have it in geom/tess input or output.\n\nI understand for Vulkan we need to fake gl_PointSize in, but to users it shouldn\u0027t be apparent (i.e not leak into CollectVariables).\n\nMaybe the solution to this (and the comment below) is to strip the unused members at the end of parse?",
+      "range": {
+        "startLine": 1309,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 22
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a616948_4cb13353",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-03-27T17:30:56Z",
+      "side": 1,
+      "message": "Yes the wording in the spec has it so that if the user does use the `GL_EXT_geometry_point_size` : enabled in the shader, Angle needs to have it like this correct? But yes, I think your suggestion on stripping at the end of parse makes sense.",
+      "parentUuid": "425016b5_8f70de3f",
       "range": {
         "startLine": 1309,
         "startChar": 0,
@@ -136,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7983cba_ec4e12f0",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-03-27T17:30:56Z",
+      "side": 1,
+      "message": "It would be a shader compilation failure right? As in, Angle can detect for this usage if unsupported (during parse?) and error out there.",
+      "parentUuid": "d06e1c67_d7037129",
+      "range": {
+        "startLine": 1314,
+        "startChar": 0,
+        "endLine": 1325,
+        "endChar": 21
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af622fd3_3fc9f34e",
         "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
         "patchSetId": 2
@@ -153,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2be1a349_8f534c72",
+        "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-03-27T17:30:56Z",
+      "side": 1,
+      "message": "The assumption I was running with is that if the use has redeclared the `gl_PerVertex` structure and that redeclaration has `gl_PointSize`, that means they are using it. The assumption is that `gl_Position` will always be there but maybe that isn\u0027t always the case?",
+      "parentUuid": "af622fd3_3fc9f34e",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee1db13b_b9c59f73",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -164,6 +266,24 @@
       "writtenOn": "2026-03-25T14:56:09Z",
       "side": 1,
       "message": "The changes to `builtin_variables` only add clip/cull for geometry, but tessellation should also be supported before this can be turned on.",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8974ab7_bd70fb4e",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6722,
+      "author": {
+        "id": 1359667
+      },
+      "writtenOn": "2026-03-27T17:30:56Z",
+      "side": 1,
+      "message": "Ack, I plan to split this feature up to a GS and TS separately.",
+      "parentUuid": "ee1db13b_b9c59f73",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
