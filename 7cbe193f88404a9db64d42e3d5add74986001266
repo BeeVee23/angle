@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd6dbe2_ff21546f",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "I changed these to:\n\n - `const GLsizei indexCount` to match that this is coming from the GL API\n - `uint32_t` return value since this cant overflow.\n \nI also cleaned up some of the casts and `MAX` usage.",
+      "parentUuid": "d9853aa6_25e49521",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf54c5c0_df1b9ab6",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb281ef9_0aa65912",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "I changed this to return a bool and output a `uint32_t`. It does the checking internally now.",
+      "parentUuid": "fe45c49f_5f68189e",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12f78b82_a3a6f639",
@@ -106,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b850ca38_8b0f1291",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "Changed to `glCount`.",
+      "parentUuid": "12f78b82_a3a6f639",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b8366d_537d1590",
@@ -119,6 +173,24 @@
       "writtenOn": "2026-03-26T17:40:36Z",
       "side": 1,
       "message": "This never overflows. It should stay uint32_t, because that\u0027s what the shader expects.",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e106e0b9_024cdec3",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b8366d_537d1590",
       "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e948e58_d516261a",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "775864b0_7927dea1",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "840adcb6_0e7dab7f",
@@ -171,6 +261,24 @@
       "writtenOn": "2026-03-26T17:40:36Z",
       "side": 1,
       "message": "here you put it to the shader data, writing uint32_t (if you modify, you would write uint64_t).",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e51f10_18a09d21",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "With the other changes, primCount is uint32_t and it\u0027s safe.",
+      "parentUuid": "840adcb6_0e7dab7f",
       "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +300,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d75b91_7043e927",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "Good call, did the cast.",
+      "parentUuid": "79e09990_d77adb01",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "874f41fd_730d17b1",
@@ -205,6 +331,30 @@
       "writtenOn": "2026-03-26T17:44:52Z",
       "side": 1,
       "message": "The test could check no errors and valid result. (Which it would then fail if it hits the GL check (does it?, but at least it pretends to compute a value..)\nFWIW, I believe you can construct a valid buffer by nulling out the buffer and then subdataing values to the end..",
+      "range": {
+        "startLine": 767,
+        "startChar": 4,
+        "endLine": 767,
+        "endChar": 16
+      },
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4883d93_7d7bf00a",
+        "filename": "src/tests/gl_tests/ProvokingVertexTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-27T16:05:22Z",
+      "side": 1,
+      "message": "I wanted to avoid generating a 4gb gpu buffer in our end2end tests. \n\nI can assert an invalid operation though since this test only runs on Metal.",
+      "parentUuid": "874f41fd_730d17b1",
       "range": {
         "startLine": 767,
         "startChar": 4,
