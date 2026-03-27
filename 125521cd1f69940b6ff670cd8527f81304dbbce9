@@ -46,6 +46,30 @@
       },
       "revId": "125521cd1f69940b6ff670cd8527f81304dbbce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4efcc3_0773004b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4694,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-27T22:27:46Z",
+      "side": 1,
+      "message": "Also I removed the two lines as you suggested, since `\u003d {}` already sets `enabledLayerCount` to 0 and `ppEnabledLayerNames` to nullptr.",
+      "parentUuid": "cd26746c_f9a53d87",
+      "range": {
+        "startLine": 4692,
+        "startChar": 0,
+        "endLine": 4694,
+        "endChar": 94
+      },
+      "revId": "125521cd1f69940b6ff670cd8527f81304dbbce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
