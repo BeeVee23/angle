@@ -22,6 +22,29 @@
       },
       "revId": "2ab582f8ca2608ae01eaa295e1966b15b5bb2d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ac2eed_757eef32",
+        "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-27T17:37:48Z",
+      "side": 1,
+      "message": "I dont thunk this is needed. restageDeferredClears at line 2299 should already resetted mDeferredClears, so this can be an `ASSERT(mDeferredClears.none());`",
+      "range": {
+        "startLine": 2312,
+        "startChar": 4,
+        "endLine": 2323,
+        "endChar": 5
+      },
+      "revId": "2ab582f8ca2608ae01eaa295e1966b15b5bb2d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
