@@ -25,7 +25,15 @@ struct HandleAllocator::HandleRangeComparator
 };
 
 HandleAllocator::HandleAllocator(GLuint maximumHandleValue)
-    : mMaxValue(maximumHandleValue), mLoggingEnabled(false)
+    : mMaxValue(maximumHandleValue),
+      mAllocationStrategy(AllocationStrategy::PreferUnallocated),
+      mLoggingEnabled(false)
+{
+    mUnallocatedList.push_back(HandleRange(1, mMaxValue));
+}
+
+HandleAllocator::HandleAllocator(GLuint maximumHandleValue, AllocationStrategy strategy)
+    : mMaxValue(maximumHandleValue), mAllocationStrategy(strategy), mLoggingEnabled(false)
 {
     mUnallocatedList.push_back(HandleRange(1, mMaxValue));
 }
@@ -34,57 +42,128 @@ HandleAllocator::~HandleAllocator() {}
 
 bool HandleAllocator::allocate(GLuint *outId)
 {
-    // Allocate from released list, logarithmic time for pop_heap.
-    if (!mReleasedList.empty())
-    {
-        std::pop_heap(mReleasedList.begin(), mReleasedList.end(), std::greater<GLuint>());
-        GLuint reusedHandle = mReleasedList.back();
-        mReleasedList.pop_back();
+    return allocate(outId, mAllocationStrategy);
+}
 
-        if (mLoggingEnabled)
+bool HandleAllocator::allocate(GLuint *outId, AllocationStrategy strategy)
+{
+    // Allocate based on the specified strategy.
+    if (strategy == AllocationStrategy::PreferUnallocated)
+    {
+        // Allocate from unallocated list first, constant time.
+        // Prefer sequential allocation to avoid handle reuse.
+        if (!mUnallocatedList.empty())
         {
-            WARN() << "HandleAllocator::allocate reusing " << reusedHandle << std::endl;
+            auto listIt        = mUnallocatedList.begin();
+            HandleRange &range = *listIt;
+
+            GLuint freeListHandle = range.begin;
+            ASSERT(freeListHandle > 0);
+
+            if (range.begin == range.end)
+            {
+                mUnallocatedList.erase(listIt);
+            }
+            else
+            {
+                angle::CheckedNumeric<GLuint> checkedBegin = range.begin;
+                checkedBegin++;
+                range.begin = checkedBegin.ValueOrDie();
+            }
+
+            if (mLoggingEnabled)
+            {
+                WARN() << "HandleAllocator::allocate allocating " << freeListHandle << std::endl;
+            }
+
+            if (outId)
+            {
+                *outId = freeListHandle;
+            }
+            return true;
         }
 
-        if (outId)
+        // Fall back to released list, logarithmic time for pop_heap.
+        if (!mReleasedList.empty())
         {
-            *outId = reusedHandle;
+            std::pop_heap(mReleasedList.begin(), mReleasedList.end(), std::greater<GLuint>());
+            GLuint reusedHandle = mReleasedList.back();
+            mReleasedList.pop_back();
+
+            if (mLoggingEnabled)
+            {
+                WARN() << "HandleAllocator::allocate reusing " << reusedHandle << std::endl;
+            }
+
+            if (outId)
+            {
+                *outId = reusedHandle;
+            }
+            return true;
         }
-        return true;
-    }
-
-    if (mUnallocatedList.empty())
-    {
-        return false;
-    }
-
-    // Allocate from unallocated list, constant time.
-    auto listIt = mUnallocatedList.begin();
-
-    GLuint freeListHandle = listIt->begin;
-    ASSERT(freeListHandle > 0);
-
-    if (listIt->begin == listIt->end)
-    {
-        mUnallocatedList.erase(listIt);
     }
     else
     {
-        angle::CheckedNumeric<GLuint> checkedBegin = listIt->begin;
-        checkedBegin++;
-        listIt->begin = checkedBegin.ValueOrDie();
+        ASSERT(strategy == AllocationStrategy::PreferReleased);
+
+        // Allocate from released list first, logarithmic time for pop_heap.
+        if (!mReleasedList.empty())
+        {
+            std::pop_heap(mReleasedList.begin(), mReleasedList.end(), std::greater<GLuint>());
+            GLuint reusedHandle = mReleasedList.back();
+            mReleasedList.pop_back();
+
+            if (mLoggingEnabled)
+            {
+                WARN() << "HandleAllocator::allocate reusing " << reusedHandle << std::endl;
+            }
+
+            if (outId)
+            {
+                *outId = reusedHandle;
+            }
+            return true;
+        }
+
+        // Fall back to unallocated list, constant time.
+        if (!mUnallocatedList.empty())
+        {
+            auto listIt        = mUnallocatedList.begin();
+            HandleRange &range = *listIt;
+
+            GLuint freeListHandle = range.begin;
+            ASSERT(freeListHandle > 0);
+
+            if (range.begin == range.end)
+            {
+                mUnallocatedList.erase(listIt);
+            }
+            else
+            {
+                angle::CheckedNumeric<GLuint> checkedBegin = range.begin;
+                checkedBegin++;
+                range.begin = checkedBegin.ValueOrDie();
+            }
+
+            if (mLoggingEnabled)
+            {
+                WARN() << "HandleAllocator::allocate allocating " << freeListHandle << std::endl;
+            }
+
+            if (outId)
+            {
+                *outId = freeListHandle;
+            }
+            return true;
+        }
     }
 
-    if (mLoggingEnabled)
-    {
-        WARN() << "HandleAllocator::allocate allocating " << freeListHandle << std::endl;
-    }
-
+    // Both lists are empty, allocation failed.
     if (outId)
     {
-        *outId = freeListHandle;
+        *outId = 0;
     }
-    return true;
+    return false;
 }
 
 void HandleAllocator::release(GLuint handle)
@@ -200,6 +279,11 @@ bool HandleAllocator::anyHandleAvailableForAllocation() const
 void HandleAllocator::enableLogging(bool enabled)
 {
     mLoggingEnabled = enabled;
+}
+
+void HandleAllocator::setAllocationStrategy(AllocationStrategy strategy)
+{
+    mAllocationStrategy = strategy;
 }
 
 }  // namespace gl

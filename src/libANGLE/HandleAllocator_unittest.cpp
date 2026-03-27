@@ -80,26 +80,31 @@ TEST(HandleAllocatorTest, Reallocation)
     // Note: no current test for overflow
     gl::HandleAllocator limitedAllocator(10);
 
-    for (GLuint count = 1; count < 10; count++)
+    for (GLuint handleId = 1; handleId < 10; handleId++)
     {
         GLuint result = 0;
         EXPECT_TRUE(limitedAllocator.allocate(&result));
-        EXPECT_EQ(count, result);
+        EXPECT_EQ(handleId, result);
     }
 
-    for (GLuint count = 1; count < 10; count++)
+    for (GLuint handleId = 1; handleId < 10; handleId++)
     {
-        limitedAllocator.release(count);
+        limitedAllocator.release(handleId);
     }
 
-    for (GLuint count = 2; count < 10; count++)
+    for (GLuint handleId = 2; handleId < 10; handleId++)
     {
-        limitedAllocator.reserve(count);
+        limitedAllocator.reserve(handleId);
     }
 
-    GLuint finalResult = 0;
-    EXPECT_TRUE(limitedAllocator.allocate(&finalResult));
-    EXPECT_EQ(finalResult, 1u);
+    // Depending on allocation strategy, handle can either be 1 when handle reuse is preferred or 10
+    // otherwise
+    GLuint handle = 0;
+    EXPECT_TRUE(limitedAllocator.allocate(&handle));
+    GLuint lastHandle = 0;
+    EXPECT_TRUE(limitedAllocator.allocate(&lastHandle));
+    EXPECT_NE(handle, lastHandle);
+    EXPECT_TRUE((lastHandle == 1u) || (lastHandle == 10u));
 }
 
 // The following test covers reserving a handle with max uint value. See
@@ -293,6 +298,131 @@ TEST(HandleAllocatorTest, HandleExhaustion)
     // The allocator is full again, allocations should fail
     EXPECT_FALSE(allocator.allocate(nullptr));
     EXPECT_FALSE(allocator.anyHandleAvailableForAllocation());
+}
+
+// Tests the PreferUnallocated allocation strategy.
+TEST(HandleAllocatorTest, PreferUnallocatedStrategy)
+{
+    gl::HandleAllocator allocator(10, gl::HandleAllocator::AllocationStrategy::PreferUnallocated);
+
+    // Allocate handles 1-5
+    GLuint handles[5];
+    for (int i = 0; i < 5; ++i)
+    {
+        GLuint handle = 0;
+        allocator.allocate(&handle);
+        handles[i] = handle;
+        EXPECT_EQ(static_cast<GLuint>(i + 1), handles[i]);
+    }
+
+    // Release handles 2-4
+    allocator.release(handles[1]);
+    allocator.release(handles[2]);
+    allocator.release(handles[3]);
+
+    // With PreferUnallocated, we should get 6
+    GLuint nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(6u, nextHandle);
+
+    // Then 7
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(7u, nextHandle);
+
+    // Now unallocated handles (8,9,10) are available, the next allocate should get 8
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(8u, nextHandle);
+}
+
+// Tests the PreferReleased allocation strategy.
+TEST(HandleAllocatorTest, PreferReleasedStrategy)
+{
+    gl::HandleAllocator allocator(10);
+
+    // Allocate handles 1-5
+    GLuint handles[5];
+    for (int i = 0; i < 5; ++i)
+    {
+        GLuint handle = 0;
+        EXPECT_TRUE(allocator.allocate(&handle));
+        handles[i] = handle;
+        EXPECT_EQ(static_cast<GLuint>(i + 1), handles[i]);
+    }
+
+    // Release handles 2-4
+    allocator.release(handles[1]);
+    allocator.release(handles[2]);
+    allocator.release(handles[3]);
+
+    // Switch to PreferReleased strategy
+    allocator.setAllocationStrategy(gl::HandleAllocator::AllocationStrategy::PreferReleased);
+
+    // With PreferReleased, we should get 2
+    GLuint nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(2u, nextHandle);
+
+    // Then 3
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(3u, nextHandle);
+
+    // Then 4
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(4u, nextHandle);
+}
+
+// Tests switching allocation strategies dynamically.
+TEST(HandleAllocatorTest, DynamicStrategySwitch)
+{
+    gl::HandleAllocator allocator(10);
+
+    // Allocate handles 1-5
+    GLuint handles[5];
+    for (int i = 0; i < 5; ++i)
+    {
+        GLuint handle = 0;
+        EXPECT_TRUE(allocator.allocate(&handle));
+        handles[i] = handle;
+        EXPECT_EQ(static_cast<GLuint>(i + 1), handles[i]);
+    }
+
+    // Release handles 2-4
+    allocator.release(handles[1]);
+    allocator.release(handles[2]);
+    allocator.release(handles[3]);
+
+    // Default strategy is PreferUnallocated, so we get 6
+    GLuint nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(6u, nextHandle);
+
+    // Switch to PreferReleased strategy
+    allocator.setAllocationStrategy(gl::HandleAllocator::AllocationStrategy::PreferReleased);
+
+    // Now we should get 2
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(2u, nextHandle);
+
+    // Then 3
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(3u, nextHandle);
+
+    // Then 4
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(4u, nextHandle);
+
+    // Back to PreferUnallocated - should get 7
+    allocator.setAllocationStrategy(gl::HandleAllocator::AllocationStrategy::PreferUnallocated);
+    nextHandle = 0;
+    allocator.allocate(&nextHandle);
+    EXPECT_EQ(7u, nextHandle);
 }
 
 }  // anonymous namespace

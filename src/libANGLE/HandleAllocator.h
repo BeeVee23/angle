@@ -20,11 +20,21 @@ namespace gl
 class HandleAllocator final : angle::NonCopyable
 {
   public:
+    // Allocation strategy for handle allocation
+    enum class AllocationStrategy
+    {
+        PreferUnallocated,  // Prefer never-allocated handles over released handles.
+        PreferReleased,     // Prefer released handles over unallocated handles. Reuse first
+    };
+
     explicit HandleAllocator(GLuint maximumHandleValue);
+    // Specify maximum handle value and allocation strategy. Used for testing.
+    HandleAllocator(GLuint maximumHandleValue, AllocationStrategy strategy);
 
     ~HandleAllocator();
 
     bool allocate(GLuint *outId);
+    bool allocate(GLuint *outId, AllocationStrategy strategy);
     void release(GLuint handle);
     void reserve(GLuint handle);
     void reset();
@@ -32,8 +42,11 @@ class HandleAllocator final : angle::NonCopyable
 
     void enableLogging(bool enabled);
 
+    void setAllocationStrategy(AllocationStrategy strategy);
+
   private:
     const GLuint mMaxValue;
+    AllocationStrategy mAllocationStrategy;
 
     // Represents an inclusive range [begin, end]
     struct HandleRange
