@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddba8794_867bd215",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-27T17:34:54Z",
+      "side": 1,
+      "message": "To avoid repetition, this could be:\n\n```\nlet invalid_combo \u003d match ...\n```\n\nWhere the `if` / `else` cases evaluate to `Some(\"\u003cdescription of invalid combo\")` (the final `else` evaluating to `None`).\n\nThen later you could do:\n\n```\nif let Some(invalid_combo) \u003d invalid_combo {\n    self.on_error(format_args!(\n        \"invalid image type {:?}, {} is not supported in GLSL\",\n        invalid_combo, ir_type\n    ));\n}\n```",
+      "revId": "37e39b5e462975fa61b4457bc87cf465f9926eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
