@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5c2622_01b4cc9a",
+        "filename": "src/libANGLE/renderer/metal/mtl_resources.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T13:43:11Z",
+      "side": 1,
+      "message": "ANGLE code generally uses `ASSERT` instead of `CHECK`.",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 5
+      },
+      "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
