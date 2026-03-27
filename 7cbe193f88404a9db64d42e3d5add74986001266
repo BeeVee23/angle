@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9853aa6_25e49521",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-27T08:26:49Z",
+      "side": 1,
+      "message": "scratch the size_t, uint64_t seems more reasonable (reserve size_t for offsets and such)",
+      "parentUuid": "e6f2d93f_5932818b",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf54c5c0_df1b9ab6",
         "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "writtenOn": "2026-03-26T17:47:29Z",
       "side": 1,
       "message": "and this could be \nstatic inline size_t indexCountForPrimCount(const uint fixIndexBufferKey, uint32_t primCount)\n\n(it\u0027s confusing to have size_t primCount, since the draws won\u0027t survive when you go past uint32_t prims)",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe45c49f_5f68189e",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-27T08:26:49Z",
+      "side": 1,
+      "message": "catch the size_t, uint64_t seems more reasonable (reserve size_t for offsets and stuff)",
+      "parentUuid": "bf54c5c0_df1b9ab6",
       "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +136,24 @@
       "writtenOn": "2026-03-26T17:40:36Z",
       "side": 1,
       "message": "I\u0027d prefer size_t, since that\u0027s what\u0027s used everywhere in the code.",
+      "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775864b0_7927dea1",
+        "filename": "src/libANGLE/renderer/metal/ProvokingVertexHelper.mm",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-27T08:26:49Z",
+      "side": 1,
+      "message": "scatch the size_t, uint64_t seems more reasonable (reserve size_t for offsets and stuff)",
+      "parentUuid": "d38af788_44060063",
       "revId": "7cbe193f88404a9db64d42e3d5add74986001266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
