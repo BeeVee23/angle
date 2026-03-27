@@ -15,7 +15,10 @@
 #endif
 
 #ifndef CHECK
-#    define CHECK(X) ASSERT(X)
+#    define CHECK(expression)                                                                \
+        (expression ? static_cast<void>(0)                                                   \
+                    : (FATAL() << "\t! CHECK failed in " << __FUNCTION__ << " (" << __FILE__ \
+                               << ":" << __LINE__ << "): " << #expression))
 #endif
 
 // Unfortunately ANGLE relies on ASSERT being an empty statement, which these libs don't respect.
