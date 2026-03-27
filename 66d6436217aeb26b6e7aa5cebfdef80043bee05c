@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad2b1bc_a0cff220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-03-27T07:09:22Z",
+      "side": 1,
+      "message": "Thanks for the quick turnaround. I don\u0027t have commit rights, so just voting CQ+1 for now to get bot coverage. Would appreciate a CQ+2 when you get a chance.",
+      "revId": "66d6436217aeb26b6e7aa5cebfdef80043bee05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
