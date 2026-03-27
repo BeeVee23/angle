@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81cb24a_6ae84348",
+        "filename": "src/libANGLE/renderer/metal/BufferMtl.mm",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T13:56:08Z",
+      "side": 1,
+      "message": "Please use explicit conditions here.",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "ec9f0c86e79709e2e84c87e05f7a69c698b434f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb6f760_b35b6499",
+        "filename": "src/libANGLE/renderer/metal/BufferMtl.mm",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T13:56:08Z",
+      "side": 1,
+      "message": "This block seems unreachable. Maybe replace with an assertion?",
+      "revId": "ec9f0c86e79709e2e84c87e05f7a69c698b434f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
