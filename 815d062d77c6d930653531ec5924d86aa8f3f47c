@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdecb4c0_1bdde365",
+        "filename": "src/libANGLE/renderer/metal/BufferMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Please use full type as per style guide (also below).",
+      "range": {
+        "startLine": 261,
+        "startChar": 12,
+        "endLine": 261,
+        "endChar": 16
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01439a92_8c6bff36",
+        "filename": "src/libANGLE/renderer/metal/BufferMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `angle::Span`?",
+      "range": {
+        "startLine": 658,
+        "startChar": 4,
+        "endLine": 658,
+        "endChar": 13
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e08ee4_57e6c438",
+        "filename": "src/libANGLE/renderer/metal/BufferMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `angle::Span`?",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 13
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe97bc0_c2c7b4bd",
+        "filename": "src/libANGLE/renderer/metal/ProgramExecutableMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Please use full type as per style guide.",
+      "range": {
+        "startLine": 1312,
+        "startChar": 16,
+        "endLine": 1312,
+        "endChar": 20
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449607e4_40ebf6c1",
+        "filename": "src/libANGLE/renderer/metal/VertexArrayMtl.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "This macro checks that `srcBytes !\u003d nullptr`. Since the offset is now passed to `subspan`, this macro may not work in release builds if the offset is not zero and the underlying buffer pointer is null.",
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4499d833_ecb5a567",
+        "filename": "src/libANGLE/renderer/metal/mtl_buffer_manager.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `angle::Span`?",
+      "range": {
+        "startLine": 273,
+        "startChar": 8,
+        "endLine": 273,
+        "endChar": 17
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a41077_f6b93bc5",
+        "filename": "src/libANGLE/renderer/metal/mtl_buffer_manager.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Please use full type as per style guide.",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 12
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdaf7793_4ea29a57",
+        "filename": "src/libANGLE/renderer/metal/mtl_render_utils.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-27T12:53:58Z",
+      "side": 1,
+      "message": "Please use full type as per style guide.",
+      "range": {
+        "startLine": 2042,
+        "startChar": 4,
+        "endLine": 2042,
+        "endChar": 8
+      },
+      "revId": "815d062d77c6d930653531ec5924d86aa8f3f47c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
