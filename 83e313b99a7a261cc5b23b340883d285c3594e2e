@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37226bc4_198fa069",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-27T18:03:41Z",
+      "side": 1,
+      "message": "It\u0027s confusing, but it\u0027s really like you can either:\n\n* Just start using it without declaration, and it\u0027ll get sized automatically, or\n* You declare it, in which case you give the size\n\nSo no, we shouldn\u0027t accept an explicit declaration without a size. For the non-gl_PerVertex variants, you also can\u0027t do that. That\u0027s checked in `checkDeclarationIsValidArraySize`.\n\nSpeaking of `checkDeclarationIsValidArraySize`, I think it has a bug. It allows unsized array in geom/tess, but it\u0027s not like unsized array is accepted _everywhere_ in geom/tess. Only inputs and/or outputs based on which stage can have only its last array dimension be unsized. As an tangential fix, you could consider adding tests for this where unsized array is used in geom/tess incorrectly (like for a temp variable in a function, or multiple unsized dimensions, etc) and make sure they fail validation.",
+      "parentUuid": "9fe04f92_55c577e1",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f46fb0f_183b496c",
         "filename": "src/compiler/translator/builtin_variables.json",
         "patchSetId": 2
@@ -220,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2fb3bf3_909ff728",
+        "filename": "src/compiler/translator/builtin_variables.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-27T18:03:41Z",
+      "side": 1,
+      "message": "But the user never did that, we\u0027re adding clip/cull distance to gl_PerVertex even if the shader never asked for it.",
+      "parentUuid": "e7983cba_ec4e12f0",
+      "range": {
+        "startLine": 1314,
+        "startChar": 0,
+        "endLine": 1325,
+        "endChar": 21
+      },
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af622fd3_3fc9f34e",
         "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
         "patchSetId": 2
@@ -255,6 +297,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7236026_2b8a30be",
+        "filename": "src/compiler/translator/tree_ops/DeclarePerVertexBlocks.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-27T18:03:41Z",
+      "side": 1,
+      "message": "It isn\u0027t. You can write a test for it! Have a vertex shader that never writes to `gl_Position`, and a geometry shader that declares its input `gl_PerVertex` without it, and hallucinates positions of a triangle (to verify the draw with) in its output `gl_PerVertex` (which does have `gl_Position`).\n\nAnother test could be VS without `gl_Position`, GS also without `gl_Position` in either input or output. The GS would write to a storage buffer as output and there is no FS. People used to this very thing actually before compute shaders existed.",
+      "parentUuid": "2be1a349_8f534c72",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee1db13b_b9c59f73",
         "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
         "patchSetId": 2
@@ -284,6 +344,24 @@
       "side": 1,
       "message": "Ack, I plan to split this feature up to a GS and TS separately.",
       "parentUuid": "ee1db13b_b9c59f73",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48e573d_52f58ae9",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6722,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-27T18:03:41Z",
+      "side": 1,
+      "message": "As you wish. FWIW, I feel like if you do all the work for either of them in the translator, it\u0027s pretty much done for the other as well.",
+      "parentUuid": "d8974ab7_bd70fb4e",
       "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
