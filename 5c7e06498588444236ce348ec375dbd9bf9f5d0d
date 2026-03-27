@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ad335a_e157af92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-03-27T05:47:07Z",
+      "side": 1,
+      "message": "I see the `mac-dbg-compile` trybot passing, so flinging out for review. Accept Gerrit-suggested reviewer -\u003e Quyen to review, please.\n\nI\u0027ve CC\u0027d your Chromium account on the security bug. This is a nonexpert speculative fix; we\u0027ll come back to assses the \"realness\" of the bug later, unless you can immediately conclusively say \"no, this is impossible\" (in which case we can close it!).",
+      "revId": "5c7e06498588444236ce348ec375dbd9bf9f5d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
