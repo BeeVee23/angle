@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "209d352f_8c4403a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-27T17:42:12Z",
+      "side": 1,
+      "message": "It may be phrased like that, but the real goal is to avoid leaking uninitialized data.\n\n\u003e glInvalidateFB will not cause such leak\n\nThat\u0027s not true. Say I create a texture, and we stash a robust clear in it. Then I start a render pass (load op \u003d clear), and invalidate it (store op \u003d don\u0027t care). Now if the texture is read back, it was never initialized on a tiler, and leaks uninitialized contents.\n\nAnother way to deal with this is to always apply the robust clear outside the render pass, so even if store op is don\u0027t care, the image is cleared regardless... I\u0027m not sure that\u0027s entirely safe though, because on the next render pass, load op would be don\u0027t care and so the shader has access to whatever is on the tile which could be from a previous context.\n\nThis change makes sure that if invalidated, the next access always starts with a clear.",
+      "parentUuid": "829265c1_3e6342f0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "2ab582f8ca2608ae01eaa295e1966b15b5bb2d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11ac2eed_757eef32",
         "filename": "src/libANGLE/renderer/vulkan/FramebufferVk.cpp",
         "patchSetId": 5
