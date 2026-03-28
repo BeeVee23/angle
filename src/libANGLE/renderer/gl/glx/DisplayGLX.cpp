@@ -116,6 +116,17 @@ egl::Error DisplayGLX::initialize(egl::Display *display)
         }
     }
 
+    const Display *xDisplay = glXGetCurrentDisplay();
+    if (!xDisplay)
+    {
+        return egl::Error(EGL_NOT_INITIALIZED, "glXGetCurrentDisplay failed.");
+    }
+    const GLXContext context = glXGetCurrentContext();
+    if (!context)
+    {
+        return egl::Error(EGL_NOT_INITIALIZED, "glXGetCurrentContext failed.");
+    }
+
     std::string glxInitError;
     if (!mGLX.initialize(mXDisplay, DefaultScreen(mXDisplay), &glxInitError))
     {
