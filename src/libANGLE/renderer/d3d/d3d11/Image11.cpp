@@ -562,7 +562,7 @@ angle::Result Image11::createStagingTexture(const gl::Context *context)
             D3D11_TEXTURE3D_DESC desc;
             desc.Width          = width;
             desc.Height         = height;
-            desc.Depth          = mDepth;
+            desc.Depth          = mDepth << lodOffset;
             desc.MipLevels      = lodOffset + 1;
             desc.Format         = dxgiFormat;
             desc.Usage          = D3D11_USAGE_STAGING;
