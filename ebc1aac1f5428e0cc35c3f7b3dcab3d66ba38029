@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1070e9_01c55681",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-30T17:19:17Z",
+      "side": 1,
+      "message": "```suggestion\ncopySubTextureCPUReadback does both ReadPixels and TexImage calls and\n```",
+      "revId": "ebc1aac1f5428e0cc35c3f7b3dcab3d66ba38029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
