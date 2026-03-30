@@ -1376,6 +1376,58 @@ void main()
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::cyan);
 }
 
+// Tests unaligned vertex attribute pointer, which should get to convertVertexBufferCPU in vulkan
+// backend.
+TEST_P(BufferDataTest, UnalignedVertexAttribPointer)
+{
+    ANGLE_GL_PROGRAM(program, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+    glUseProgram(program);
+
+    GLint positionLocation = glGetAttribLocation(program, essl1_shaders::PositionAttrib());
+    ASSERT_NE(positionLocation, -1);
+    glEnableVertexAttribArray(positionLocation);
+
+    // Allocate 5MB buffer to force non sub-allocation path
+    constexpr GLsizeiptr kBufferSize = 5 * 1024 * 1024;
+    std::vector<uint8_t> initialData(kBufferSize);
+    memset(initialData.data(), 0, kBufferSize);
+
+    GLuint positionBuffer;
+    glGenBuffers(1, &positionBuffer);
+    glBindBuffer(GL_ARRAY_BUFFER, positionBuffer);
+    glBufferData(GL_ARRAY_BUFFER, kBufferSize, initialData.data(), GL_DYNAMIC_DRAW);
+
+    // Trigger CPU downgrade conversion with unaligned stride/offset
+    const GLsizei stride      = 13;
+    const GLintptr offset     = 1;
+    const GLint components    = 3;
+    const GLsizei typeSize    = 4;                      // sizeof(GLfloat)
+    const GLsizei elementSize = components * typeSize;  // 12
+
+    // Calculate vertexCount equivalent to Math.floor in JS
+    GLsizei vertexCount = ((kBufferSize - offset - elementSize) / stride) + 1;
+
+    glVertexAttribPointer(positionLocation, components, GL_FLOAT, GL_FALSE, stride,
+                          (const void *)offset);
+
+    // First draw: establishes the conversion buffer
+    glDrawArrays(GL_POINTS, 0, vertexCount);
+
+    // CRITICAL: glFinish() forces GPU pipeline flush, preventing buffer reallocation
+    glFinish();
+
+    // SubData near the end - must be >= 12 bytes to break ANGLE's dirty-range short-circuit
+    GLintptr lastVertexStart = offset + (vertexCount - 1) * stride;
+    uint8_t updateData[12]   = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
+    glBufferSubData(GL_ARRAY_BUFFER, lastVertexStart, sizeof(updateData), updateData);
+
+    // Trigger partial update - THIS IS THE OOB!
+    glDrawArrays(GL_POINTS, 0, vertexCount);
+
+    // Wait to ensure rendering completes / trigger crash
+    glFinish();
+}
+
 // Verify that previous draws are not affected when a buffer is respecified with null data
 // and updated by calling map.
 TEST_P(BufferDataTestES3, BufferDataWithNullFollowedByMap)
@@ -2435,8 +2487,11 @@ TEST_P(BufferDataTest1gbLimit, ErrorGeneratedOnLargeAllocation)
 
     if (EnsureGLExtensionEnabled("GL_EXT_buffer_storage"))
     {
-        glBufferStorageEXT(GL_ARRAY_BUFFER, (1 << 30) + 1, nullptr, 0);
-        EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        if (EnsureGLExtensionEnabled("GL_EXT_buffer_storage"))
+        {
+            glBufferStorageEXT(GL_ARRAY_BUFFER, (1 << 30) + 1, nullptr, 0);
+            EXPECT_GL_ERROR(GL_INVALID_OPERATION);
+        }
     }
 }
 
