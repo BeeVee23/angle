@@ -812,3 +812,7 @@ pub fn inspect_pointer_access<State, OnAccess>(
         _ => {}
     };
 }
+
+fn construct_matrix_from_matrix<Type: Copy>(ir_meta: &mut IRMeta, args: &mut impl Iterator<Item = Type>, result_type_id: TypeId,
+    zero: Type, one: Type) -> Type {
+}
