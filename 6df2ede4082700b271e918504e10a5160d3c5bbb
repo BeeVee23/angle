@@ -46,6 +46,30 @@
       },
       "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7caae999_de84f5dc",
+        "filename": "src/libANGLE/renderer/metal/mtl_resources.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-30T13:17:45Z",
+      "side": 1,
+      "message": "This might be a broader discussion but as of now:\n- Chromium uses `DCHECK` for debug-only runtime checks and `CHECK` for always-on runtime checks.\n- ANGLE maps both to `ASSERT` (see `src/common/base/anglebase/logging.h`) and there\u0027s barely any ANGLE code using them except that `angle::Span` class added recently.",
+      "parentUuid": "814352e0_56e6d6ce",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 5
+      },
+      "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
