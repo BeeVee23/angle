@@ -22,6 +22,30 @@
       },
       "revId": "40a067f086ab054799b3f65ee07fb6cdf17ec8b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cecae36_8bfc7819",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-30T18:34:02Z",
+      "side": 1,
+      "message": "Compute shader built-ins are collected as \"attributes\".  We don\u0027t have a dedicated set for them, and they are mutually exclusive with \"inputs\". I ended up using one vector for both. See also https://chromium-review.googlesource.com/c/angle/angle/+/7662549/4/src/compiler/translator/CollectVariables.cpp#1378\n\nAdded a comment to this effect.",
+      "parentUuid": "44d3e812_49e5c160",
+      "range": {
+        "startLine": 531,
+        "startChar": 47,
+        "endLine": 531,
+        "endChar": 79
+      },
+      "revId": "40a067f086ab054799b3f65ee07fb6cdf17ec8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
