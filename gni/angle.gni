@@ -413,6 +413,12 @@ set_defaults("angle_static_library") {
   suppressed_configs = angle_remove_configs
 }
 
+set_defaults("angle_static_library_dist") {
+  configs = angle_common_configs
+  public_configs = []
+  suppressed_configs = angle_remove_configs
+}
+
 set_defaults("angle_test") {
   # Gtest itself can't pass all the strict warning filters.
   configs = angle_common_configs - [
@@ -566,6 +572,20 @@ template("angle_static_library") {
       if (filter_include(configs, [ "//build/config/compiler:enable_arc" ]) !=
           []) {
         configs -= [ "//build/config/compiler:enable_arc" ]
+      }
+    }
+  }
+}
+
+template("angle_static_library_dist") {
+  angle_static_library(target_name) {
+    forward_variables_from(invoker, "*")
+
+    if (angle_standalone) {
+      complete_static_lib = true
+      if (filter_include(configs, [ "//build/config/compiler:thin_archive" ]) !=
+          []) {
+        configs -= [ "//build/config/compiler:thin_archive" ]
       }
     }
   }

@@ -1485,21 +1485,25 @@ if (angle_has_frame_capture) {
   }
 }
 
-angle_static_library("libGLESv2_thin_static") {
+angle_source_set("libGLESv2_thin") {
   sources = libglesv2_entry_point_sources
   if (angle_enable_cl) {
     sources += libglesv2_cl_sources
   }
   configs += [ ":debug_annotations_config" ]
-
-  public_configs += [ ":angle_static_config" ]
   deps = [ ":includes" ]
   public_deps = [ ":libANGLE" ]
 }
 
-angle_static_library("libGLESv2_static") {
+angle_static_library_dist("libGLESv2_thin_static") {
+  public_configs = [ ":angle_static_config" ]
+  public_deps = [ ":libGLESv2_thin" ]
+}
+
+angle_static_library_dist("libGLESv2_static") {
   sources = libglesv2_sources
-  public_deps = [ ":libGLESv2_thin_static" ]
+  public_configs = [ ":angle_static_config" ]
+  public_deps = [ ":libGLESv2_thin" ]
 }
 
 angle_shared_library("libGLESv1_CM") {
@@ -1615,7 +1619,7 @@ if (angle_enable_vulkan) {
 }
 
 libEGL_template("libEGL_static") {
-  target_type = "angle_static_library"
+  target_type = "angle_static_library_dist"
   public_configs = [ ":angle_static_config" ]
   deps = [ ":libGLESv2_static" ]
 }
