@@ -33,6 +33,24 @@
       "message": "Shouldn\u0027t this one remain as `angle_static_library`?",
       "revId": "b6848affbc2bb23327c8169137f5f2c7b8b3b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19827fdc_5787dc11",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2026-03-30T18:34:49Z",
+      "side": 1,
+      "message": "My application is actually using this static library to avoiding symbol collision with system GL.\n\nSince chromium is also using it as a final product I’d like to see this as a distributable.",
+      "parentUuid": "a1276842_10efbc6d",
+      "revId": "b6848affbc2bb23327c8169137f5f2c7b8b3b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
