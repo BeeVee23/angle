@@ -16,6 +16,23 @@
       "message": "Ressurecting this old patch. Need to suppress the webgl tests in Chrome before it can land though.",
       "revId": "2ab4988b4b79e089abdd39a1e9f5764e61319dc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61eb0da8_885744e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-30T23:04:01Z",
+      "side": 1,
+      "message": "You\u0027ve clearly given this a lot of thought so lgtm+2.\n\nIf I\u0027m understanding this limitation properly, it\u0027d be impossible to attach a slice of a 3D texture as a color attachment to the framebuffer, and simultaneously use a depth/stencil attachment. I wonder whether this will affect any real-world rendering algorithms and whether 2D texture arrays are a reasonable workaround.\n\nAlso think the WebGL 2 spec should be updated describing this limitation, and wonder whether it should be enforced across platforms.",
+      "revId": "2ab4988b4b79e089abdd39a1e9f5764e61319dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
