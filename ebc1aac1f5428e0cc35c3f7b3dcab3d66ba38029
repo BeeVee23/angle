@@ -16,6 +16,24 @@
       "message": "```suggestion\ncopySubTextureCPUReadback does both ReadPixels and TexImage calls and\n```",
       "revId": "ebc1aac1f5428e0cc35c3f7b3dcab3d66ba38029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d741af9_f3268489",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T17:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1070e9_01c55681",
+      "revId": "ebc1aac1f5428e0cc35c3f7b3dcab3d66ba38029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
