@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37e9f56_c90d0786",
+        "filename": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T16:55:13Z",
+      "side": 1,
+      "message": "Needs to be reverted?",
+      "range": {
+        "startLine": 1266,
+        "startChar": 72,
+        "endLine": 1266,
+        "endChar": 88
+      },
+      "revId": "ce4e3780286914536412428b70985340a3001625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dda6e8a_db5568e5",
+        "filename": "src/libANGLE/renderer/metal/mtl_buffer_manager.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T16:55:13Z",
+      "side": 1,
+      "message": "Needs to be removed?",
+      "revId": "ce4e3780286914536412428b70985340a3001625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
