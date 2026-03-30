@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d170ad4e_c998e9ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-30T18:22:48Z",
+      "side": 1,
+      "message": "Fixing the line length issue: If a line doesn\u0027t have spaces (or is prefixed by four spaces), we allow long lines.\n\nI also changed the language so it\u0027s written from the point of view of upstream itself.\n\n```suggestion\nA previous change [1] relies on the default conversion C++20 feature,\nbreaking C++17 builds.\n\nThis change implements the inequality operator explicitly.\n\nUpstreaming [2].\n\n[1]:https://chromium-review.googlesource.com/c/angle/angle/+/7702372\n[2]:https://googleplex-android-review.git.corp.google.com/c/platform/external/angle/+/39177844\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "6b5da790e6d0790fb543a07bbc64bef0618d48d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
