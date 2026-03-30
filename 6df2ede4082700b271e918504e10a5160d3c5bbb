@@ -70,6 +70,30 @@
       },
       "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203abd02_cb62c860",
+        "filename": "src/libANGLE/renderer/metal/mtl_resources.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T16:16:08Z",
+      "side": 1,
+      "message": "Yea, looks like `CHECK` is the same as `ASSERT` in ANGLE. It was probably added just for compatibility with some imported Chrome code.\n\nI don\u0027t mind having `CHECK` be always-on if you want to implement it.",
+      "parentUuid": "7caae999_de84f5dc",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 5
+      },
+      "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
