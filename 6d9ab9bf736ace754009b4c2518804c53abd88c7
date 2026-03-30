@@ -50,6 +50,24 @@
       "message": "What would you think about saying something like \"...non-3D texture attachments (including depth/stencil)...\"?",
       "revId": "6d9ab9bf736ace754009b4c2518804c53abd88c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bc10ad_47bb952b",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T16:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce58fda1_436db0da",
+      "revId": "6d9ab9bf736ace754009b4c2518804c53abd88c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

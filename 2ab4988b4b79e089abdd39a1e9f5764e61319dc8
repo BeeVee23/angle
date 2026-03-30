@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3098296_797b2837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T16:11:28Z",
+      "side": 1,
+      "message": "Ressurecting this old patch. Need to suppress the webgl tests in Chrome before it can land though.",
+      "revId": "2ab4988b4b79e089abdd39a1e9f5764e61319dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -166,6 +166,30 @@
       },
       "revId": "81ea95f559e09c5e17407f4be470bc8e409185ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2709af9_5551db64",
+        "filename": "src/libANGLE/renderer/d3d/FramebufferD3D.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T16:11:28Z",
+      "side": 1,
+      "message": "I found that doing the full validation that D3D11 would require breaks a bunch more tests. I feel that it removes even more use cases and we do have some test coverage in the WebGL conformance tests.",
+      "parentUuid": "1dfc4d74_572fd27e",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 62
+      },
+      "revId": "81ea95f559e09c5e17407f4be470bc8e409185ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
