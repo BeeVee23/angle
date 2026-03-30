@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d56a44_06ff8bf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2026-03-30T08:05:56Z",
+      "side": 1,
+      "message": "Would you review this patch? Disclaimer: I\u0027m not an Angle developer and just following the fix suggestion in the bug in order to mitigate the issue quickly.",
+      "revId": "26e08ce06906936444aaa05bf8af1466558d69bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
