@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f21763_a0aa2345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314732
+      },
+      "writtenOn": "2026-03-30T18:25:55Z",
+      "side": 1,
+      "message": "Need help with tryjob :-)",
+      "revId": "b6848affbc2bb23327c8169137f5f2c7b8b3b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
