@@ -22,6 +22,30 @@
       },
       "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "814352e0_56e6d6ce",
+        "filename": "src/libANGLE/renderer/metal/mtl_resources.mm",
+        "patchSetId": 5
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-03-30T11:28:43Z",
+      "side": 1,
+      "message": "Except intended buffer-safe runtime checks. see angle::Span.\nThe intention is that buffer safety is preserved.",
+      "parentUuid": "de5c2622_01b4cc9a",
+      "range": {
+        "startLine": 688,
+        "startChar": 0,
+        "endLine": 695,
+        "endChar": 5
+      },
+      "revId": "6df2ede4082700b271e918504e10a5160d3c5bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
