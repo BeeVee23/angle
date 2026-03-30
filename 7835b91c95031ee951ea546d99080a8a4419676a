@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea87d374_6edf4ae7",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-30T23:36:09Z",
+      "side": 1,
+      "message": "Even 1M also reproduce the bug, due to it allocates from a new buffer. But make it 8M probably is safer. Done.",
+      "parentUuid": "3b70ad5e_d626a7d7",
+      "range": {
+        "startLine": 1391,
+        "startChar": 39,
+        "endLine": 1391,
+        "endChar": 54
+      },
+      "revId": "7835b91c95031ee951ea546d99080a8a4419676a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "165b7549_a9c9cac9",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-30T23:17:42Z",
       "side": 1,
       "message": "nit: `sizeof(GLfloat)`?",
+      "range": {
+        "startLine": 1404,
+        "startChar": 32,
+        "endLine": 1404,
+        "endChar": 33
+      },
+      "revId": "7835b91c95031ee951ea546d99080a8a4419676a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41da78a9_bf937176",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-30T23:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "165b7549_a9c9cac9",
       "range": {
         "startLine": 1404,
         "startChar": 32,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec609f18_2d5346a4",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-30T23:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85ca120f_d927b4c4",
+      "range": {
+        "startLine": 1408,
+        "startChar": 72,
+        "endLine": 1408,
+        "endChar": 73
+      },
+      "revId": "7835b91c95031ee951ea546d99080a8a4419676a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "106e1b53_b5f3b921",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-03-30T23:17:42Z",
       "side": 1,
       "message": "nit: `reinterpret_cast\u003cconst void*\u003e`?",
+      "range": {
+        "startLine": 1411,
+        "startChar": 26,
+        "endLine": 1411,
+        "endChar": 40
+      },
+      "revId": "7835b91c95031ee951ea546d99080a8a4419676a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8efd32d_deca46b1",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-03-30T23:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "106e1b53_b5f3b921",
       "range": {
         "startLine": 1411,
         "startChar": 26,
