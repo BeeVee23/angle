@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d3e812_49e5c160",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 29
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-30T17:49:18Z",
+      "side": 1,
+      "message": "Why are compute shader inputs assigned to attributes? Could use a comment.",
+      "range": {
+        "startLine": 531,
+        "startChar": 47,
+        "endLine": 531,
+        "endChar": 79
+      },
+      "revId": "40a067f086ab054799b3f65ee07fb6cdf17ec8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
