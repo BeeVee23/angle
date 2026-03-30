@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cd5ebb3_b4891b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-30T18:39:17Z",
+      "side": 1,
+      "message": "Tried the build bots first, looks like Android build fails. Are you able to see the bot output?",
+      "parentUuid": "f7f21763_a0aa2345",
+      "revId": "b6848affbc2bb23327c8169137f5f2c7b8b3b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1276842_10efbc6d",
         "filename": "BUILD.gn",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "My application is actually using this static library to avoiding symbol collision with system GL.\n\nSince chromium is also using it as a final product I’d like to see this as a distributable.",
       "parentUuid": "a1276842_10efbc6d",
+      "revId": "b6848affbc2bb23327c8169137f5f2c7b8b3b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e32c34_118c483b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-30T18:39:17Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for the explanation. It should be fine given it\u0027s a new target",
+      "parentUuid": "19827fdc_5787dc11",
       "revId": "b6848affbc2bb23327c8169137f5f2c7b8b3b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
