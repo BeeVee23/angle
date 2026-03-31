@@ -2603,27 +2603,20 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
         (vertexArrayVk->getState().getVertexAttributesTypeMask() & enabledAttribsMask) |
         (mState.getCurrentValuesTypeMask() & ~enabledAttribsMask);
 
-    if (ANGLE_LIKELY((vertexAttributesTypeMask & programActiveAttribsTypeMask) ==
-                     programAttribsTypeMask))
-    {
-        const gl::AttribArray<VkVertexInputBindingDescription2EXT> &bindingDescs =
-            vertexArrayVk->getVertexInputBindingDescs();
-        const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &attributeDescs =
-            vertexArrayVk->getVertexInputAttribDescs();
+    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &bindingDescs =
+        vertexArrayVk->getVertexInputBindingDescs();
+    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &attributeDescs =
+        vertexArrayVk->getVertexInputAttribDescs();
 
-        mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
-                                                 attributeDescs.data());
-    }
-    else
-    {
-        // Make a local copy of descs and patch the mismatched attributes
-        gl::AttribArray<VkVertexInputBindingDescription2EXT> bindingDescs;
-        gl::AttribArray<VkVertexInputAttributeDescription2EXT> attributeDescs;
+    mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
+                                             attributeDescs.data());
 
-        memcpy(bindingDescs.data(), vertexArrayVk->getVertexInputBindingDescs().data(),
-               maxAttrib * sizeof(VkVertexInputBindingDescription2EXT));
-        memcpy(attributeDescs.data(), vertexArrayVk->getVertexInputAttribDescs().data(),
-               maxAttrib * sizeof(VkVertexInputAttributeDescription2EXT));
+    if (ANGLE_UNLIKELY((vertexAttributesTypeMask & programActiveAttribsTypeMask) !=
+                       programAttribsTypeMask))
+    {
+        ALOG("memcpy attributeDescs: vertexAttributesTypeMask=0x%lX, programAttribsTypeMask=0x%lX",
+             (vertexAttributesTypeMask & programActiveAttribsTypeMask).bits(),
+             programAttribsTypeMask.bits());
 
         for (size_t attribIndex : activeAttribLocations)
         {
@@ -2638,16 +2631,19 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
             const bool mismatchingType = attribType != programAttribType;
             if (mismatchingType)
             {
+                VkVertexInputBindingDescription2EXT bindingDesc     = bindingDescs[attribIndex];
+                VkVertexInputAttributeDescription2EXT attributeDesc = attributeDescs[attribIndex];
+
                 angle::FormatID originalFormatID =
                     vertexArrayVk->getCurrentArrayBufferFormatID(attribIndex);
 
                 if (programAttribType == gl::ComponentType::Float ||
                     attribType == gl::ComponentType::Float)
                 {
-                    bindingDescs[attribIndex].stride = 0;
+                    bindingDesc.stride = 0;
                     angle::FormatID patchFormatID =
                         vk::PatchVertexAttribComponentType(originalFormatID, programAttribType);
-                    attributeDescs[attribIndex].format =
+                    attributeDesc.format =
                         mRenderer->getFormat(patchFormatID).getActualBufferVkFormat(mRenderer);
                 }
                 else
@@ -2658,14 +2654,12 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
                     // match the bit width.
                     angle::FormatID convertedFormatID = gl::ConvertFormatSignedness(intendedFormat);
                     const vk::Format &convertedFormat = mRenderer->getFormat(convertedFormatID);
-                    attributeDescs[attribIndex].format =
-                        convertedFormat.getActualBufferVkFormat(mRenderer);
+                    attributeDesc.format = convertedFormat.getActualBufferVkFormat(mRenderer);
                 }
+
+                mRenderPassCommandBuffer->setVertexInput(1, &bindingDesc, 1, &attributeDesc);
             }
         }
-
-        mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
-                                                 attributeDescs.data());
     }
 
     if (maxAttrib > 0)
