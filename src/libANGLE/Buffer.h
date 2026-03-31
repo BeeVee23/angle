@@ -50,6 +50,12 @@ class VertexArrayBufferBindingMaskAndContext final
     void remove(const gl::Context *context, size_t bindingIndex);
     VertexArrayBufferBindingMask getBufferBindingMask(const gl::Context *context) const;
 
+    const std::vector<std::pair<const gl::Context *, VertexArrayBufferBindingMask>> &
+    getBufferBindingMasks() const
+    {
+        return mBufferBindingMask;
+    }
+
   private:
     // The expectation is that one buffer will only used in a very small number of shared contexts,
     // the cost of searching in a vector is negligible.

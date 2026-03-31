@@ -547,10 +547,13 @@ void Buffer::onStateChange(const Context *context, angle::SubjectMessage message
     // Pass message to other buffer observers such as XFB and Texture
     angle::Subject::onStateChange(message);
 
-    // Apply the change directly on current context's current vertex array. All other vertex arrays
-    // requires a buffer rebind in order to pick up the change.
-    context->onBufferChanged(this, message,
-                             mVertexArrayBufferBindingMaskAndContext.getBufferBindingMask(context));
+    // Apply the change directly to all contexts' current vertex arrays. All other vertex arrays
+    // require a buffer rebind in order to pick up the change.
+    for (const auto &contextAndMask :
+         mVertexArrayBufferBindingMaskAndContext.getBufferBindingMasks())
+    {
+        contextAndMask.first->onBufferChanged(this, message, contextAndMask.second);
+    }
 }
 
 void Buffer::onContentsChange(const Context *context)
@@ -561,8 +564,12 @@ void Buffer::onContentsChange(const Context *context)
         static_cast<Texture *>(contentsObserver.observer)->onBufferContentsChange();
     }
 
-    context->onBufferChanged(this, angle::SubjectMessage::ContentsChanged,
-                             mVertexArrayBufferBindingMaskAndContext.getBufferBindingMask(context));
+    for (const auto &contextAndMask :
+         mVertexArrayBufferBindingMaskAndContext.getBufferBindingMasks())
+    {
+        contextAndMask.first->onBufferChanged(this, angle::SubjectMessage::ContentsChanged,
+                                              contextAndMask.second);
+    }
 }
 
 void Buffer::applyImplFeedback(const gl::Context *context, const rx::BufferFeedback &feedback)
