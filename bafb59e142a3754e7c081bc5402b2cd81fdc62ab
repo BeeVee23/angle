@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edaff1d_6eb6c209",
+        "filename": "src/tests/egl_tests/EGLContextStateTest.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-03-31T15:13:47Z",
+      "side": 1,
+      "message": "With a bit of hacking around, it turns out that this test is the source of the revert. Disabling it (by commenting out the `ANGLE_INSTANTIATE_TEST`) allows the rest of the test end2end suite to pass.\n\nI haven\u0027t done any debugging of the test itself, but something it\u0027s doing is causing all tests afterward to fail with `eglCreateWindowSurface failed: 0x3003`:\n\n```\n[ RUN      ] MultithreadingTestES3.ProgramUseAndDestroyInTwoContexts/ES3_Vulkan\neglCreateWindowSurface failed: 0x3003\nexternal/angle/src/tests/test_utils/ANGLETest.cpp:848: Failure\nFailed\negl surface init failed.\n[  FAILED  ] MultithreadingTestES3.ProgramUseAndDestroyInTwoContexts/ES3_Vulkan, where GetParam() \u003d ES3_Vulkan (5 ms)\n```",
+      "revId": "bafb59e142a3754e7c081bc5402b2cd81fdc62ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
