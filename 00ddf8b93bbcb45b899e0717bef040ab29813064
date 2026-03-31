@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2275633_1e39920d",
+        "filename": "src/compiler/translator/ir/src/transform/scalarize_vec_and_mat_constructor_args.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-31T23:45:51Z",
+      "side": 1,
+      "message": "This part is confusing. Why would id.type_id be Vector? The function name says `construct_matrix_from_matrix()`, and I would expect arg type to be matrix only.",
+      "revId": "00ddf8b93bbcb45b899e0717bef040ab29813064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad41507_3764ef2f",
+        "filename": "src/compiler/translator/ir/src/util.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-31T23:45:51Z",
+      "side": 1,
+      "message": "Can we update the comment to: except the component at diagnol",
+      "revId": "00ddf8b93bbcb45b899e0717bef040ab29813064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
