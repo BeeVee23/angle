@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78f41d4_b33bf59f",
+        "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-31T21:07:18Z",
+      "side": 1,
+      "message": "Thanks for catching that - fixed.",
+      "parentUuid": "a1fcff59_dbd196b8",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 81
+      },
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d376d27_9e2ec33c",
