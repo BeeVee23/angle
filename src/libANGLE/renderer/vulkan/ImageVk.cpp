@@ -171,8 +171,8 @@ bool ImageVk::isFixedRatedCompression(const gl::Context *context)
     subresourceLayout.sType                   = VK_STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2_EXT;
     subresourceLayout.pNext                   = &compressionProperties;
 
-    vkGetImageSubresourceLayout2EXT(renderer->getDevice(), mImage->getImage().getHandle(),
-                                    &imageSubresource2, &subresourceLayout);
+    VK_CALL(vkGetImageSubresourceLayout2EXT, renderer->getDevice(), mImage->getImage().getHandle(),
+            &imageSubresource2, &subresourceLayout);
 
     return compressionProperties.imageCompressionFixedRateFlags >
                    VK_IMAGE_COMPRESSION_FIXED_RATE_NONE_EXT
