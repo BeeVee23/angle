@@ -362,7 +362,8 @@ MemoryProperties::MemoryProperties() : mMemoryProperties{} {}
 void MemoryProperties::init(VkPhysicalDevice physicalDevice)
 {
     ASSERT(mMemoryProperties.memoryTypeCount == 0);
-    vkGetPhysicalDeviceMemoryProperties(physicalDevice, &mMemoryProperties);
+    ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                  vkGetPhysicalDeviceMemoryProperties(physicalDevice, &mMemoryProperties));
     ASSERT(mMemoryProperties.memoryTypeCount > 0);
 }
 
@@ -743,8 +744,10 @@ angle::Result InitExternalSharedFDMemory(
     buffer->getMemoryRequirements(device, &externalMemoryRequirements);
 
     VkMemoryFdPropertiesKHR memoryFdProperties = {};
-    vkGetMemoryFdPropertiesKHR(device, externalMemoryHandleType, sharedBufferFD,
-                               &memoryFdProperties);
+    memoryFdProperties.sType                   = VK_STRUCTURE_TYPE_MEMORY_FD_PROPERTIES_KHR;
+    ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                  vkGetMemoryFdPropertiesKHR(device, externalMemoryHandleType, sharedBufferFD,
+                                             &memoryFdProperties));
     externalMemoryRequirements.memoryTypeBits = memoryFdProperties.memoryTypeBits;
 
     VkImportMemoryFdInfoKHR importMemoryFdInfo = {};
@@ -774,9 +777,10 @@ angle::Result GetHostPointerMemoryRequirements(ErrorContext *context,
     externalMemoryHostProperties.pNext = nullptr;
 
     // Get properties for external memory host pointer
-    vkGetMemoryHostPointerPropertiesEXT(device,
-                                        VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT,
-                                        hostPtr, &externalMemoryHostProperties);
+    ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                  vkGetMemoryHostPointerPropertiesEXT(
+                      device, VK_EXTERNAL_MEMORY_HANDLE_TYPE_HOST_ALLOCATION_BIT_EXT, hostPtr,
+                      &externalMemoryHostProperties));
 
     // Buffer memory type bits should be compatible with host pointer memory type bits
     memRequirements.memoryTypeBits =
@@ -894,63 +898,81 @@ void GarbageObject::destroy(Renderer *renderer)
     switch (mHandleType)
     {
         case HandleType::Semaphore:
-            vkDestroySemaphore(device, (VkSemaphore)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroySemaphore(device, (VkSemaphore)mHandle, nullptr));
             break;
         case HandleType::CommandBuffer:
             // Command buffers are pool allocated.
             UNREACHABLE();
             break;
         case HandleType::Event:
-            vkDestroyEvent(device, (VkEvent)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyEvent(device, (VkEvent)mHandle, nullptr));
             break;
         case HandleType::Fence:
-            vkDestroyFence(device, (VkFence)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyFence(device, (VkFence)mHandle, nullptr));
             break;
         case HandleType::DeviceMemory:
-            vkFreeMemory(device, (VkDeviceMemory)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkFreeMemory(device, (VkDeviceMemory)mHandle, nullptr));
             break;
         case HandleType::Buffer:
-            vkDestroyBuffer(device, (VkBuffer)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyBuffer(device, (VkBuffer)mHandle, nullptr));
             break;
         case HandleType::BufferView:
-            vkDestroyBufferView(device, (VkBufferView)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyBufferView(device, (VkBufferView)mHandle, nullptr));
             break;
         case HandleType::Image:
-            vkDestroyImage(device, (VkImage)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyImage(device, (VkImage)mHandle, nullptr));
             break;
         case HandleType::ImageView:
-            vkDestroyImageView(device, (VkImageView)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyImageView(device, (VkImageView)mHandle, nullptr));
             break;
         case HandleType::ShaderModule:
-            vkDestroyShaderModule(device, (VkShaderModule)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyShaderModule(device, (VkShaderModule)mHandle, nullptr));
             break;
         case HandleType::PipelineLayout:
-            vkDestroyPipelineLayout(device, (VkPipelineLayout)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyPipelineLayout(device, (VkPipelineLayout)mHandle, nullptr));
             break;
         case HandleType::RenderPass:
-            vkDestroyRenderPass(device, (VkRenderPass)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyRenderPass(device, (VkRenderPass)mHandle, nullptr));
             break;
         case HandleType::Pipeline:
-            vkDestroyPipeline(device, (VkPipeline)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyPipeline(device, (VkPipeline)mHandle, nullptr));
             break;
         case HandleType::DescriptorSetLayout:
-            vkDestroyDescriptorSetLayout(device, (VkDescriptorSetLayout)mHandle, nullptr);
+            ANGLE_VK_CALL(
+                angle::VulkanApiPerfCounterGroup::Other,
+                vkDestroyDescriptorSetLayout(device, (VkDescriptorSetLayout)mHandle, nullptr));
             break;
         case HandleType::Sampler:
             // Samplers are never garbage collected.
             UNREACHABLE();
             break;
         case HandleType::DescriptorPool:
-            vkDestroyDescriptorPool(device, (VkDescriptorPool)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyDescriptorPool(device, (VkDescriptorPool)mHandle, nullptr));
             break;
         case HandleType::Framebuffer:
-            vkDestroyFramebuffer(device, (VkFramebuffer)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyFramebuffer(device, (VkFramebuffer)mHandle, nullptr));
             break;
         case HandleType::CommandPool:
-            vkDestroyCommandPool(device, (VkCommandPool)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Command,
+                          vkDestroyCommandPool(device, (VkCommandPool)mHandle, nullptr));
             break;
         case HandleType::QueryPool:
-            vkDestroyQueryPool(device, (VkQueryPool)mHandle, nullptr);
+            ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                          vkDestroyQueryPool(device, (VkQueryPool)mHandle, nullptr));
             break;
         case HandleType::Allocation:
             vma::FreeMemory(renderer->getAllocator().getHandle(), (VmaAllocation)mHandle);
@@ -998,8 +1020,8 @@ angle::Result SetDebugUtilsObjectName(ContextVk *contextVk,
 
     if (vkSetDebugUtilsObjectNameEXT)
     {
-        ANGLE_VK_TRY(contextVk,
-                     vkSetDebugUtilsObjectNameEXT(renderer->getDevice(), &objectNameInfo));
+        ANGLE_VK_CALL_TRY(contextVk, angle::VulkanApiPerfCounterGroup::Other,
+                          vkSetDebugUtilsObjectNameEXT(renderer->getDevice(), &objectNameInfo));
     }
     return angle::Result::Continue;
 }
@@ -1194,18 +1216,21 @@ PFN_vkGetAndroidHardwareBufferPropertiesANDROID vkGetAndroidHardwareBufferProper
 PFN_vkGetMemoryAndroidHardwareBufferANDROID vkGetMemoryAndroidHardwareBufferANDROID = nullptr;
 #    endif
 
-#    define GET_INSTANCE_FUNC(vkName)                                                          \
-        do                                                                                     \
-        {                                                                                      \
-            vkName = reinterpret_cast<PFN_##vkName>(vkGetInstanceProcAddr(instance, #vkName)); \
-            ASSERT(vkName);                                                                    \
+#    define GET_INSTANCE_FUNC(vkName)                                     \
+        do                                                                \
+        {                                                                 \
+            vkName = reinterpret_cast<PFN_##vkName>(                      \
+                ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,    \
+                              vkGetInstanceProcAddr(instance, #vkName))); \
+            ASSERT(vkName);                                               \
         } while (0)
 
-#    define GET_DEVICE_FUNC(vkName)                                                        \
-        do                                                                                 \
-        {                                                                                  \
-            vkName = reinterpret_cast<PFN_##vkName>(vkGetDeviceProcAddr(device, #vkName)); \
-            ASSERT(vkName);                                                                \
+#    define GET_DEVICE_FUNC(vkName)                                                              \
+        do                                                                                       \
+        {                                                                                        \
+            vkName = reinterpret_cast<PFN_##vkName>(ANGLE_VK_CALL(                               \
+                angle::VulkanApiPerfCounterGroup::Other, vkGetDeviceProcAddr(device, #vkName))); \
+            ASSERT(vkName);                                                                      \
         } while (0)
 
 // VK_KHR_shared_presentable_image

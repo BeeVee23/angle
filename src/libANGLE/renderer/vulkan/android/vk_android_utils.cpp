@@ -57,8 +57,9 @@ angle::Result GetClientBufferMemoryRequirements(ErrorContext *context,
     bufferProperties.pNext = nullptr;
 
     VkDevice device = context->getRenderer()->getDevice();
-    ANGLE_VK_TRY(context, vkGetAndroidHardwareBufferPropertiesANDROID(device, hardwareBuffer,
-                                                                      &bufferProperties));
+    ANGLE_VK_CALL_TRY(
+        context, angle::VulkanApiPerfCounterGroup::Other,
+        vkGetAndroidHardwareBufferPropertiesANDROID(device, hardwareBuffer, &bufferProperties));
 
     memRequirements.size           = bufferProperties.allocationSize;
     memRequirements.alignment      = 0;
