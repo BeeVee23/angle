@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea4546d_808d63a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-03-31T14:43:47Z",
+      "side": 1,
+      "message": "CopyTextureTestES3.SRGBWithPackParameters/ES3_OpenGLES fails on Pixel 10\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-pixel10-test/1256/overview",
+      "revId": "b149a5c62d76ab536929afc5bba2b2774da46102",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
