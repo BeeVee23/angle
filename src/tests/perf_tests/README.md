@@ -117,6 +117,7 @@ Trace tests take command line arguments that pick the run configuration:
 * `--track-gpu-time` : Enables GPU frametime tracking if "GL_EXT_disjoint_timer_query" is available.
 * `--add-swap-into-gpu-time` : Normally, GPU time is only tracked for the replay frame commands while excluding swap (or blit calls in case of the offscreen test). This option includes swap/blit time into the GPU frametime tracking. Warning: this will also include screenshot capture code when it is enabled.
 * `--add-swap-into-frame-wall-time` : Similar to `--add-swap-into-gpu-time` but for the `frame_wall_time` (CPU time of the `replayFrame()` function).
+* `--track-vulkan-api-wall-time <mode>` : Enables ANGLE vulkan back-end `vk*()` calls wall time tracking (subset of `frame_wall_time`). Modes: `0` - disables tracking; `1` - enables tracking but only shows summary information; `2` - enables tracking and also shows information for different Vulkan API groups. The `*_api_samples` metric shows the number of time measurement samples that were made on average in each frame (which is not the same as the number of `vk*()` calls, since most `vkCmd*()` calls are tracked by single sample per secondary command buffer). **Requires:** using `angle_vulkan_api_perf_counters_mode` build option and both `angle_enable_custom_vulkan_outside_render_pass_cmd_buffers` and `angle_enable_custom_vulkan_render_pass_cmd_buffers` build options enabled, and is currently **NOT** supported on Apple platforms.
 
 For example, for an endless run with no warmup on swiftshader, run:
 

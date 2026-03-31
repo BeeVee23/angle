@@ -49,9 +49,9 @@ angle::Result WindowSurfaceVkWayland::createSurfaceVk(vk::ErrorContext *context)
         wl_proxy_get_display(reinterpret_cast<wl_proxy *>(eglWindow->surface)));
 
     ANGLE_VK_CHECK(context,
-                   vkGetPhysicalDeviceWaylandPresentationSupportKHR(
-                       context->getRenderer()->getPhysicalDevice(),
-                       context->getRenderer()->getQueueFamilyIndex(), surfaceDisplay),
+                   VK_CALL(vkGetPhysicalDeviceWaylandPresentationSupportKHR,
+                           context->getRenderer()->getPhysicalDevice(),
+                           context->getRenderer()->getQueueFamilyIndex(), surfaceDisplay),
                    VK_ERROR_INITIALIZATION_FAILED);
 
     VkWaylandSurfaceCreateInfoKHR createInfo = {};
@@ -60,8 +60,8 @@ angle::Result WindowSurfaceVkWayland::createSurfaceVk(vk::ErrorContext *context)
     createInfo.flags   = 0;
     createInfo.display = surfaceDisplay;
     createInfo.surface = eglWindow->surface;
-    ANGLE_VK_TRY(context, vkCreateWaylandSurfaceKHR(context->getRenderer()->getInstance(),
-                                                    &createInfo, nullptr, &mSurface));
+    ANGLE_VK_TRY(context, VK_CALL(vkCreateWaylandSurfaceKHR, context->getRenderer()->getInstance(),
+                                  &createInfo, nullptr, &mSurface));
 
     return angle::Result::Continue;
 }
