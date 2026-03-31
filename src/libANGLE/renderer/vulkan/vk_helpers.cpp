@@ -13,6 +13,7 @@
 #include "libANGLE/renderer/vulkan/vk_helpers.h"
 
 #include "common/aligned_memory.h"
+#include "common/base/anglebase/numerics/checked_math.h"
 #include "common/utilities.h"
 #include "common/vulkan/vk_headers.h"
 #include "image_util/loadimage.h"
@@ -8390,10 +8391,10 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
 
     size_t outputRowPitch;
     size_t outputDepthPitch;
-    size_t stencilAllocationSize = 0;
+    angle::base::CheckedNumeric<size_t> stencilAllocationSize = 0u;
     uint32_t bufferRowLength;
     uint32_t bufferImageHeight;
-    size_t allocationSize;
+    angle::base::CheckedNumeric<size_t> allocationSize = 0u;
 
     LoadImageFunctionInfo loadFunctionInfo = vkFormat.getTextureLoadFunction(formatSupport, type);
     LoadImageFunction stencilLoadFunction  = nullptr;
@@ -8494,7 +8495,9 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
         bufferRowLength   = glExtents.width;
         bufferImageHeight = glExtents.height;
 
-        allocationSize = outputDepthPitch * glExtents.depth;
+        allocationSize = outputDepthPitch;
+        allocationSize *= glExtents.depth;
+        ANGLE_VK_CHECK_MATH(contextVk, allocationSize.IsValid());
 
         // Note: because the LoadImageFunctionInfo functions are limited to copying a single
         // component, we have to special case packed depth/stencil use and send the stencil as a
@@ -8503,8 +8506,12 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
             formatInfo.stencilBits > 0)
         {
             // Note: Stencil is always one byte
-            stencilAllocationSize = glExtents.width * glExtents.height * glExtents.depth;
-            allocationSize += stencilAllocationSize;
+            stencilAllocationSize = glExtents.width;
+            stencilAllocationSize *= glExtents.height;
+            stencilAllocationSize *= glExtents.depth;
+            ANGLE_VK_CHECK_MATH(contextVk, stencilAllocationSize.IsValid());
+            allocationSize += stencilAllocationSize.ValueOrDie();
+            ANGLE_VK_CHECK_MATH(contextVk, allocationSize.IsValid());
         }
     }
 
@@ -8531,7 +8538,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
 
     uint8_t *stagingPointer;
     VkDeviceSize stagingOffset;
-    ANGLE_TRY(contextVk->initBufferForImageCopy(currentBuffer, allocationSize,
+    ANGLE_TRY(contextVk->initBufferForImageCopy(currentBuffer, allocationSize.ValueOrDie(),
                                                 MemoryCoherency::CachedNonCoherent,
                                                 storageFormat.id, &stagingOffset, &stagingPointer));
 
@@ -8597,7 +8604,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
         copy.imageSubresource.baseArrayLayer = index.hasLayer() ? index.getLayerIndex() : 0;
     }
 
-    if (stencilAllocationSize > 0)
+    if (stencilAllocationSize.ValueOrDie() > 0)
     {
         // Note: Stencil is always one byte
         ASSERT((aspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT) != 0);
