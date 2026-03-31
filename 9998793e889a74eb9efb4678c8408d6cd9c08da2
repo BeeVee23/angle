@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4a8673_5480a078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T18:50:05Z",
+      "side": 1,
+      "message": "The very first thing this change needs is a test that reproduces the bug. Without that, a regression could go in a day after it lands and it would go unnoticed.\n\nOnce the regression test is available, it\u0027ll be easier to understand what goes wrong and what fix would make more sense.",
+      "revId": "9998793e889a74eb9efb4678c8408d6cd9c08da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5a0464_d32e3e01",
+        "filename": "src/libANGLE/Buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T18:50:05Z",
+      "side": 1,
+      "message": "Not thrilled about this sort of cross-context message passing. We\u0027re guilty of having some of these, and they make threading very hard, and I\u0027d rather not pile on that anti-pattern.",
+      "revId": "9998793e889a74eb9efb4678c8408d6cd9c08da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
