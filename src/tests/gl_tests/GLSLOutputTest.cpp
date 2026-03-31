@@ -600,6 +600,48 @@ void main() {
         verifyIsInTranslation(GL_FRAGMENT_SHADER, "loopForwardProgress");
     }
 }
+
+// Test that too-complex expressions are broken up in the IR.  With AST, the shader fails
+// compilation instead.
+TEST_P(WebGLGLSLOutputGLSLTest, ComplexExpression)
+{
+    ANGLE_SKIP_TEST_IF(!getEGLWindow()->isFeatureEnabled(Feature::UseIr));
+
+    std::ostringstream fs;
+    fs << R"(precision mediump float;
+            uniform vec4 u_color;
+            void main()
+            {
+               gl_FragColor = u_color)";
+    for (uint32_t i = 0; i < 1000; ++i)
+    {
+        fs << "+ vec4(" << i << ")";
+    }
+    fs << "; }";
+    compileShader(GL_FRAGMENT_SHADER, fs.str().c_str());
+    // The output contains (with a lot of parenthesization not shown):
+    //
+    //     webgl_FragColor = vec4(0.0, 0.0, 0.0, 0.0)
+    //               temp1 = _uu_color + vec4(0.0, 0.0, 0.0, 0.0)
+    //                                 + vec4(1.0, 1.0, 1.0, 1.0)
+    //                                 + ...
+    //                                 + vec4(255.0, 255.0, 255.0, 255.0);
+    //               temp2 =     temp1 + vec4(256.0, 256.0, 256.0, 256.0)
+    //                                 + ...
+    //                                 + vec4(511.0, 511.0, 511.0, 511.0);
+    //               temp3 =     temp2 + vec4(512.0, 512.0, 512.0, 512.0)
+    //                                 + ...
+    //                                 + vec4(767.0, 767.0, 767.0, 767.0);
+    //     webgl_FragColor =     temp3 + vec4(513.0, 513.0, 513.0, 513.0)
+    //                                 + ...
+    //                                 + vec4(999.0, 999.0, 999.0, 999.0);
+    verifyCountInTranslation(GL_FRAGMENT_SHADER, "=", 5);
+    // Verify the expression breaks:
+    verifyIsInTranslation(GL_FRAGMENT_SHADER, "vec4(255.0, 255.0, 255.0, 255.0)));");
+    verifyIsInTranslation(GL_FRAGMENT_SHADER, "vec4(511.0, 511.0, 511.0, 511.0)));");
+    verifyIsInTranslation(GL_FRAGMENT_SHADER, "vec4(767.0, 767.0, 767.0, 767.0)));");
+    verifyIsInTranslation(GL_FRAGMENT_SHADER, "vec4(999.0, 999.0, 999.0, 999.0)));");
+}
 }  // namespace
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(GLSLOutputGLSLTest);
