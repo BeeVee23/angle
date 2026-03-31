@@ -62,11 +62,11 @@ void GetDeviceQueue(VkDevice device,
         queueInfo2.queueFamilyIndex   = queueFamilyIndex;
         queueInfo2.queueIndex         = queueIndex;
 
-        vkGetDeviceQueue2(device, &queueInfo2, queue);
+        ANGLE_VK_CALL(vkGetDeviceQueue2, device, &queueInfo2, queue);
     }
     else
     {
-        vkGetDeviceQueue(device, queueFamilyIndex, queueIndex, queue);
+        ANGLE_VK_CALL(vkGetDeviceQueue, device, queueFamilyIndex, queueIndex, queue);
     }
 }
 }  // namespace
@@ -1000,7 +1000,7 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
         {
             VkFence externalFenceHandle = batch.getExternalFence()->getHandle();
             ASSERT(externalFenceHandle != VK_NULL_HANDLE);
-            ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, externalFenceHandle));
+            ANGLE_VK_CALL_TRY(context, vkQueueSubmit, queue, 1, &submitInfo, externalFenceHandle);
 
             // If enabled, there will be an extra fence submitted after the primary commands.
             if (renderer->getFeatures().enableExtraSubmitFence.enabled)
@@ -1008,7 +1008,8 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
                 VkFence extraSubmitFence     = batch.getFenceHandle();
                 VkSubmitInfo fenceSubmitInfo = {};
                 fenceSubmitInfo.sType        = VK_STRUCTURE_TYPE_SUBMIT_INFO;
-                ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &fenceSubmitInfo, extraSubmitFence));
+                ANGLE_VK_CALL_TRY(context, vkQueueSubmit, queue, 1, &fenceSubmitInfo,
+                                  extraSubmitFence);
             }
 
             // exportFd is exporting VK_EXTERNAL_FENCE_HANDLE_TYPE_SYNC_FD_BIT_KHR type handle which
@@ -1026,7 +1027,7 @@ angle::Result CommandQueue::queueSubmitLocked(ErrorContext *context,
         {
             VkFence fence = batch.getFenceHandle();
             ASSERT(fence != VK_NULL_HANDLE);
-            ANGLE_VK_TRY(context, vkQueueSubmit(queue, 1, &submitInfo, fence));
+            ANGLE_VK_CALL_TRY(context, vkQueueSubmit, queue, 1, &submitInfo, fence);
         }
     }
 
@@ -1043,7 +1044,7 @@ VkResult CommandQueue::queuePresent(egl::ContextPriority contextPriority,
 {
     std::lock_guard<angle::SimpleMutex> lock(mQueueSubmitMutex);
     VkQueue queue = getQueue(contextPriority);
-    return vkQueuePresentKHR(queue, &presentInfo);
+    return ANGLE_VK_CALL(vkQueuePresentKHR, queue, &presentInfo);
 }
 
 const angle::VulkanPerfCounters CommandQueue::getPerfCounters() const
@@ -1252,7 +1253,7 @@ void DeviceQueueMap::waitAllQueuesIdle()
     {
         if (queueAndIndex.queue != VK_NULL_HANDLE)
         {
-            vkQueueWaitIdle(queueAndIndex.queue);
+            ANGLE_VK_CALL(vkQueueWaitIdle, queueAndIndex.queue);
         }
     }
 }

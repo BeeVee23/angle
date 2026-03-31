@@ -207,7 +207,8 @@ angle::Result SemaphoreVk::importOpaqueFd(ContextVk *contextVk, GLint fd)
     importSemaphoreFdInfo.handleType = VK_EXTERNAL_SEMAPHORE_HANDLE_TYPE_OPAQUE_FD_BIT;
     importSemaphoreFdInfo.fd         = fd;
 
-    ANGLE_VK_TRY(contextVk, vkImportSemaphoreFdKHR(renderer->getDevice(), &importSemaphoreFdInfo));
+    ANGLE_VK_CALL_TRY(contextVk, vkImportSemaphoreFdKHR, renderer->getDevice(),
+                      &importSemaphoreFdInfo);
 
     return angle::Result::Continue;
 }
@@ -235,10 +236,11 @@ angle::Result SemaphoreVk::importZirconEvent(ContextVk *contextVk, GLuint handle
     // TODO(spang): Add vkImportSemaphoreZirconHandleFUCHSIA to volk.
     static PFN_vkImportSemaphoreZirconHandleFUCHSIA vkImportSemaphoreZirconHandleFUCHSIA =
         reinterpret_cast<PFN_vkImportSemaphoreZirconHandleFUCHSIA>(
-            vkGetInstanceProcAddr(renderer->getInstance(), "vkImportSemaphoreZirconHandleFUCHSIA"));
+            ANGLE_VK_CALL(vkGetInstanceProcAddr, renderer->getInstance(),
+                          "vkImportSemaphoreZirconHandleFUCHSIA"));
 
-    ANGLE_VK_TRY(contextVk, vkImportSemaphoreZirconHandleFUCHSIA(renderer->getDevice(),
-                                                                 &importSemaphoreZirconHandleInfo));
+    ANGLE_VK_CALL_TRY(contextVk, vkImportSemaphoreZirconHandleFUCHSIA, renderer->getDevice(),
+                      &importSemaphoreZirconHandleInfo);
 
     return angle::Result::Continue;
 }
