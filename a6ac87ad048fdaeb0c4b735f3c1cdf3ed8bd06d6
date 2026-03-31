@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "897126d8_3953e1a5",
+        "filename": "src/libANGLE/HandleAllocator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-31T22:14:21Z",
+      "side": 1,
+      "message": "Since there is potential memory regression caused by https://b.corp.google.com/issues/468458566#comment20, what about adding a new frontend feature called \"prefer_unallocated_handles\" in file third_party/angle/include/platform/frontend_features.json, and enable it only for the specific app that needs the workaround? We can enable it for the specific app in `Renderer::appBasedFeatureOverrides()`. The default AllocationStrategy for all HandleAllocator is `PreferReleased`, and for the specific app that needs the workaround, set the AllocationStrategy to `PreferUnallocated` in `bool TextureManager::createTexture(TextureID *outTexture)`?",
+      "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49858244_18d26c26",
         "filename": "src/libANGLE/HandleAllocator.cpp",
         "patchSetId": 1
