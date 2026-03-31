@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4533690_95570a4f",
+        "filename": "src/libANGLE/renderer/vulkan/VertexArrayVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T14:53:30Z",
+      "side": 1,
+      "message": "Is `numVertices` always `\u003c\u003d maxNumVertices` then? Could we ASSERT that?",
+      "revId": "1c01ab0146053c3c8604a3296fb8477878029e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4757ccc_bc2f924b",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T14:53:30Z",
+      "side": 1,
+      "message": "Could you please turn this into a test that verifies the draws area correct (like use triangles instead of points or something with valid position data).\n\nAs is, the code may not crash, but conversion / update may be completely broken and we wouldn\u0027t now.",
+      "revId": "1c01ab0146053c3c8604a3296fb8477878029e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0af5483_4a2f0b27",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T14:53:30Z",
+      "side": 1,
+      "message": "```suggestion\n    // Allocate 8MB buffer to force non sub-allocation path\n```",
+      "revId": "1c01ab0146053c3c8604a3296fb8477878029e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e417175_23492834",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T14:53:30Z",
+      "side": 1,
+      "message": "```suggestion\n    std::vector\u003cuint8_t\u003e initialData(kBufferSize, 0);\n```",
+      "range": {
+        "startLine": 1392,
+        "startChar": 0,
+        "endLine": 1393,
+        "endChar": 47
+      },
+      "revId": "1c01ab0146053c3c8604a3296fb8477878029e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de87139_a627b3eb",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T14:53:30Z",
+      "side": 1,
+      "message": "```suggestion\n\n    GLBuffer positionBuffer;\n```",
+      "range": {
+        "startLine": 1394,
+        "startChar": 0,
+        "endLine": 1396,
+        "endChar": 37
+      },
+      "revId": "1c01ab0146053c3c8604a3296fb8477878029e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618b13d5_25a656f5",
+        "filename": "src/tests/gl_tests/BufferDataTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T14:53:30Z",
+      "side": 1,
+      "message": "```suggestion\n    // Trigger partial update, should not access out of bounds\n    glDrawArrays(GL_POINTS, 0, vertexCount);\n```",
+      "range": {
+        "startLine": 1424,
+        "startChar": 0,
+        "endLine": 1425,
+        "endChar": 44
+      },
+      "revId": "1c01ab0146053c3c8604a3296fb8477878029e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
