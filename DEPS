@@ -45,7 +45,7 @@ vars = {
   'checkout_angle_mesa': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': '449a858c3bccd303693222cb62847c0850c41202',
+  'chromium_revision': '39ddcdac8ae3ae04a4cfdc620b563f3c8bf91c53',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
@@ -534,7 +534,7 @@ vars = {
 deps = {
 
   'build': {
-    'url': Var('chromium_git') + '/chromium/src/build.git@c8d91cbe0e7468b4e37c3ad33695ea13018312db',
+    'url': Var('chromium_git') + '/chromium/src/build.git@ee954f30b7392d1c1bbaf84e5f4b1d427ea03dc9',
     'condition': 'not build_with_chromium',
   },
 
@@ -593,7 +593,7 @@ deps = {
   },
 
   'testing': {
-    'url': '{chromium_git}/chromium/src/testing@1e19f100f2ed78edc18268111d670684975196c8',
+    'url': '{chromium_git}/chromium/src/testing@8fdeff2a6d9876a4ea3114f704c2f5449737c932',
     'condition': 'not build_with_chromium',
   },
 
@@ -696,7 +696,7 @@ deps = {
   },
 
   'third_party/android_deps': {
-    'url': Var('chromium_git') + '/chromium/src/third_party/android_deps@835ff59106cfd33294fd9f8386efb9959203b20f',
+    'url': Var('chromium_git') + '/chromium/src/third_party/android_deps@b6a34c624eab593f74c7185b6996e0848aee9917',
     'condition': 'checkout_android and not build_with_chromium',
   },
 
@@ -925,7 +925,7 @@ deps = {
   },
 
   'third_party/llvm-libc/src': {
-    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libc.git@093cb8225d8b9cfb64bd284bf868cd5e02cc5e77',
+    'url': Var('chromium_git') + '/external/github.com/llvm/llvm-project/libc.git@408555ae3fe0e47e384fd0b2ad487cc01b68d922',
     'condition': 'not build_with_chromium',
   },
 
