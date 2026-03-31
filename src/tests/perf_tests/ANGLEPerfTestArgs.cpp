@@ -64,6 +64,7 @@ bool gIncludeInactiveResources     = false;
 bool gTrackGPUTime                 = false;
 bool gAddSwapIntoGPUTime           = false;
 bool gAddSwapIntoFrameWallTime     = false;
+int gTrackVulkanApiWallTime        = 0;
 
 namespace
 {
@@ -115,7 +116,9 @@ bool TraceTestArg(int *argc, char **argv, int argIndex)
            ParseFlag("--track-gpu-time", argc, argv, argIndex, &gTrackGPUTime) ||
            ParseFlag("--add-swap-into-gpu-time", argc, argv, argIndex, &gAddSwapIntoGPUTime) ||
            ParseFlag("--add-swap-into-frame-wall-time", argc, argv, argIndex,
-                     &gAddSwapIntoFrameWallTime);
+                     &gAddSwapIntoFrameWallTime) ||
+           ParseIntArg("--track-vulkan-api-wall-time", argc, argv, argIndex,
+                       &gTrackVulkanApiWallTime);
 }
 }  // namespace
 }  // namespace angle
