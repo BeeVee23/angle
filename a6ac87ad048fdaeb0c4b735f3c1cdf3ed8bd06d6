@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49858244_18d26c26",
+        "filename": "src/libANGLE/HandleAllocator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-03-31T18:57:10Z",
+      "side": 1,
+      "message": "If the released handle is merged back to first range in `mUnallocatedList`, then during `allocate()`, even the allocate strategy is `PreferUnallocated`, the same released handle could be returned, which runs into the same problem as: https://b.corp.google.com/issues/468458566#comment18.",
+      "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
