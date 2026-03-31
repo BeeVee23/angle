@@ -114,6 +114,14 @@ bool TranslatorGLSL::translate(TIntermBlock *root,
         }
     }
 
+    if (compileOptions.removeDynamicIndexingOfSwizzledVector)
+    {
+        if (!sh::RemoveDynamicIndexingOfSwizzledVector(this, root, &getSymbolTable(), nullptr))
+        {
+            return false;
+        }
+    }
+
     // Write emulated built-in functions if needed.
     BuiltInFunctionEmulator builtInFunctionEmulator;
     if (compileOptions.emulateAbsIntFunction)
