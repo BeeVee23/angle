@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb41a6b_dfbb2cd6",
+        "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-31T16:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16b7685_4c7b7f62",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 81
+      },
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d376d27_9e2ec33c",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-03-31T16:07:34Z",
       "side": 1,
       "message": "This is not true for native GLES. This block can be removed.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 91
+      },
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe4a425_be553ba8",
+        "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-31T16:38:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d376d27_9e2ec33c",
       "range": {
         "startLine": 340,
         "startChar": 0,
