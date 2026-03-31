@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c57fb51_56c2f7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-31T16:20:23Z",
+      "side": 1,
+      "message": "Going to abandon this based on discussion in the bug.",
+      "revId": "6943977a9863c9e45552f88798cd3ed7e74516c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
