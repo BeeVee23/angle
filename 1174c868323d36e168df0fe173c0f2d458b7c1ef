@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fcff59_dbd196b8",
+        "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-03-31T17:04:34Z",
+      "side": 1,
+      "message": "The third name is incorrect though. It should be `GL_ANGLE_compressed_texture_etc`.",
+      "parentUuid": "652515fc_1d245810",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 81
+      },
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d376d27_9e2ec33c",
         "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
         "patchSetId": 4
