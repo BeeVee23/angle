@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4aeea5_7131a8a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-03-31T01:18:13Z",
+      "side": 1,
+      "message": "Thank you Kimmo for the suggestion! I started the patch from scratch with your guidance and after a couple of rounds of back-and-forth, this seems to be the correct fix.\n\nSending this for a dry run - if it\u0027s green, please review. Thanks.",
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
