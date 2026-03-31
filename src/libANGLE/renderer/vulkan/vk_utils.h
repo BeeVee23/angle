@@ -1788,10 +1788,10 @@ enum class SyncFenceScope
 
 }  // namespace rx
 
-#define ANGLE_VK_TRY(context, command)                                                   \
+#define ANGLE_VK_TRY(context, result)                                                    \
     do                                                                                   \
     {                                                                                    \
-        auto ANGLE_LOCAL_VAR = command;                                                  \
+        auto ANGLE_LOCAL_VAR = result;                                                   \
         if (ANGLE_UNLIKELY(ANGLE_LOCAL_VAR != VK_SUCCESS))                               \
         {                                                                                \
             (context)->handleError(ANGLE_LOCAL_VAR, __FILE__, ANGLE_FUNCTION, __LINE__); \
@@ -1799,13 +1799,19 @@ enum class SyncFenceScope
         }                                                                                \
     } while (0)
 
+#define ANGLE_VK_CALL_TRY(context, perf_counter_group, result_command) \
+    ANGLE_VK_TRY(context, ANGLE_VK_CALL(perf_counter_group, result_command))
+
 #define ANGLE_VK_CHECK(context, test, error) ANGLE_VK_TRY(context, test ? VK_SUCCESS : error)
 
-#define ANGLE_VK_CHECK_MATH(context, result) \
-    ANGLE_VK_CHECK(context, result, VK_ERROR_VALIDATION_FAILED_EXT)
+#define ANGLE_VK_CALL_CHECK(context, perf_counter_group, test_command, error) \
+    ANGLE_VK_CHECK(context, ANGLE_VK_CALL(perf_counter_group, test_command), error)
 
-#define ANGLE_VK_CHECK_ALLOC(context, result) \
-    ANGLE_VK_CHECK(context, result, VK_ERROR_OUT_OF_HOST_MEMORY)
+#define ANGLE_VK_CHECK_MATH(context, test) \
+    ANGLE_VK_CHECK(context, test, VK_ERROR_VALIDATION_FAILED_EXT)
+
+#define ANGLE_VK_CHECK_ALLOC(context, test) \
+    ANGLE_VK_CHECK(context, test, VK_ERROR_OUT_OF_HOST_MEMORY)
 
 #define ANGLE_VK_UNREACHABLE(context) \
     UNREACHABLE();                    \

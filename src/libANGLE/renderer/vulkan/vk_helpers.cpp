@@ -4377,7 +4377,9 @@ void QueryHelper::resetQueryPoolImpl(ContextVk *contextVk,
     Renderer *renderer = contextVk->getRenderer();
     if (renderer->getFeatures().supportsHostQueryReset.enabled)
     {
-        vkResetQueryPoolEXT(contextVk->getDevice(), queryPool.getHandle(), mQuery, mQueryCount);
+        ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                      vkResetQueryPoolEXT(contextVk->getDevice(), queryPool.getHandle(), mQuery,
+                                          mQueryCount));
     }
     else
     {
@@ -5474,7 +5476,8 @@ VkDeviceAddress BufferHelper::getDeviceAddress(Context *context)
     info.pNext      = NULL;
     VkDevice device = context->getDevice();
 
-    return vkGetBufferDeviceAddressKHR(device, &info);
+    return ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                         vkGetBufferDeviceAddressKHR(device, &info));
 }
 
 // Used for ImageHelper non-zero memory allocation when useVmaForImageSuballocation is disabled.
@@ -5498,7 +5501,8 @@ angle::Result InitMappableDeviceMemory(ErrorContext *context,
         mappedRange.sType               = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE;
         mappedRange.memory              = deviceMemory->getHandle();
         mappedRange.size                = VK_WHOLE_SIZE;
-        ANGLE_VK_TRY(context, vkFlushMappedMemoryRanges(device, 1, &mappedRange));
+        ANGLE_VK_CALL_TRY(context, angle::VulkanApiPerfCounterGroup::Other,
+                          vkFlushMappedMemoryRanges(device, 1, &mappedRange));
     }
 
     deviceMemory->unmap(device);
@@ -6051,8 +6055,10 @@ bool ImageHelper::FormatSupportsUsage(const Renderer *renderer,
     imageFormatProperties2.sType                    = VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2;
     imageFormatProperties2.pNext                    = propertiesPNext;
 
-    VkResult result = vkGetPhysicalDeviceImageFormatProperties2(
-        renderer->getPhysicalDevice(), &imageFormatInfo, &imageFormatProperties2);
+    VkResult result = ANGLE_VK_CALL(
+        angle::VulkanApiPerfCounterGroup::Other,
+        vkGetPhysicalDeviceImageFormatProperties2(renderer->getPhysicalDevice(), &imageFormatInfo,
+                                                  &imageFormatProperties2));
 
     if (formatSupportCheck == FormatSupportCheck::RequireMultisampling)
     {
@@ -8727,7 +8733,8 @@ angle::Result ImageHelper::updateSubresourceOnHost(ContextVk *contextVk,
         transition.subresourceRange.baseArrayLayer = 0;
         transition.subresourceRange.layerCount     = mLayerCount;
 
-        ANGLE_VK_TRY(contextVk, vkTransitionImageLayoutEXT(renderer->getDevice(), 1, &transition));
+        ANGLE_VK_CALL_TRY(contextVk, angle::VulkanApiPerfCounterGroup::Other,
+                          vkTransitionImageLayoutEXT(renderer->getDevice(), 1, &transition));
         mCurrentAccess = ImageAccess::HostCopy;
     }
     else if (mCurrentAccess == ImageAccess::HostCopy)
@@ -8790,7 +8797,8 @@ angle::Result ImageHelper::updateSubresourceOnHost(ContextVk *contextVk,
         copyInfo.regionCount                = 1;
         copyInfo.pRegions                   = &copyRegion;
 
-        VkResult result = vkCopyMemoryToImageEXT(contextVk->getDevice(), &copyInfo);
+        VkResult result = ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,
+                                        vkCopyMemoryToImageEXT(contextVk->getDevice(), &copyInfo));
         if (result != VK_SUCCESS)
         {
             contextVk->handleError(result, __FILE__, ANGLE_FUNCTION, __LINE__);

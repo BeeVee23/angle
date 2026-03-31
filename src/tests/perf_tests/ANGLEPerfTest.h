@@ -60,6 +60,13 @@ struct TraceEvent final
     uint32_t tid             = 0;
 };
 
+enum class VulkanApiWallTimeTracking
+{
+    None,
+    Summary,
+    Detailed,
+};
+
 class ANGLEPerfTest : public testing::Test, angle::NonCopyable
 {
   public:
@@ -156,7 +163,23 @@ class ANGLEPerfTest : public testing::Test, angle::NonCopyable
         std::vector<GLuint64> samples;
     };
     std::map<GLuint, CounterInfo> mPerfCounterInfo;
+
+    struct VulkanApiCounterInfo
+    {
+        GLuint counterIndex;
+        std::string metricName;
+        uint64_t count;
+    };
+    template <typename T>
+    using VulkanApiCounterMap =
+        angle::PackedEnumMap<angle::VulkanApiPerfCounterType,
+                             angle::PackedEnumMap<angle::VulkanApiPerfCounterGroup, T>>;
+    VulkanApiCounterMap<VulkanApiCounterInfo> mVulkanApiCounterInfos;
+    VulkanApiWallTimeTracking mVulkanApiWallTimeTracking;
+
     GLuint mPerfMonitor;
+    bool mPerfMonitorReady;
+
     std::vector<uint64_t> mProcessMemoryUsageKBSamples;
 };
 
@@ -185,6 +208,8 @@ struct RenderTestParams : public angle::PlatformParameters
     bool multisample               = false;
     EGLint samples                 = -1;
     bool isCL                      = false;
+
+    VulkanApiWallTimeTracking vulkanApiWallTimeTracking = VulkanApiWallTimeTracking::None;
 };
 
 class ANGLERenderTest : public ANGLEPerfTest
@@ -233,6 +258,9 @@ class ANGLERenderTest : public ANGLEPerfTest
 
     void disableTestHarnessSwap() { mSwapEnabled = false; }
     void updatePerfCounters();
+
+    void startVulkanApiTimer();
+    void stopVulkanApiTimer();
 
     bool mIsTimestampQueryAvailable;
     bool mEnableDebugCallback = true;
@@ -285,6 +313,8 @@ class ANGLERenderTest : public ANGLEPerfTest
     GLuint mCurrentTimestampBeginQuery = 0;
     std::queue<TimestampSample> mTimestampQueries;
     EndQueryFlushPolicy mEndQueryFlushPolicy = EndQueryFlushPolicy::NoFlush;
+
+    VulkanApiCounterMap<uint64_t> mCurrentVulkanApiCounterBeginValues;
 
     // Trace event record that can be output.
     std::vector<TraceEvent> mTraceEventBuffer;

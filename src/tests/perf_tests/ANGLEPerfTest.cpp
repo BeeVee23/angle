@@ -319,7 +319,9 @@ ANGLEPerfTest::ANGLEPerfTest(const std::string &name,
       mTotalNumStepsPerformed(0),
       mIterationsPerStep(iterationsPerStep),
       mRunning(true),
-      mPerfMonitor(0)
+      mVulkanApiWallTimeTracking(VulkanApiWallTimeTracking::None),
+      mPerfMonitor(0),
+      mPerfMonitorReady(false)
 {
     if (mStory == "")
     {
@@ -434,6 +436,16 @@ void ANGLEPerfTest::runTrial(double maxRunTime, int maxStepsToRun, RunTrialPolic
     mGPUTimeNs              = 0;
     mFrameWallTimeSec       = 0.0;
     mBusyWaitCpuTimeSec     = 0.0;
+    if (mVulkanApiWallTimeTracking != VulkanApiWallTimeTracking::None)
+    {
+        for (VulkanApiPerfCounterType type : AllEnums<VulkanApiPerfCounterType>())
+        {
+            for (VulkanApiPerfCounterGroup group : AllEnums<VulkanApiPerfCounterGroup>())
+            {
+                mVulkanApiCounterInfos[type][group].count = 0;
+            }
+        }
+    }
     int stepAlignment       = getStepAlignment();
     mTrialTimer.start();
     startTest();
@@ -621,6 +633,55 @@ void ANGLEPerfTest::processResults()
     if (mFrameWallTimeSec > 0.0)
     {
         processClockResult(".frame_wall_time", mFrameWallTimeSec);
+    }
+    if (mVulkanApiWallTimeTracking != VulkanApiWallTimeTracking::None)
+    {
+        for (VulkanApiPerfCounterType type : AllEnums<VulkanApiPerfCounterType>())
+        {
+            const PackedEnumMap<VulkanApiPerfCounterGroup, VulkanApiCounterInfo> &infoMap =
+                mVulkanApiCounterInfos[type];
+            switch (type)
+            {
+                case VulkanApiPerfCounterType::WallTimeNs:
+                {
+                    double totalWallTimeSec = 0.0;
+                    for (VulkanApiPerfCounterGroup group : AllEnums<VulkanApiPerfCounterGroup>())
+                    {
+                        const double wallTimeSec = infoMap[group].count * 1e-9;
+                        if (mVulkanApiWallTimeTracking == VulkanApiWallTimeTracking::Detailed)
+                        {
+                            processClockResult(infoMap[group].metricName.c_str(), wallTimeSec);
+                        }
+                        totalWallTimeSec += wallTimeSec;
+                    }
+                    processClockResult(".vk_api_wall_time", totalWallTimeSec);
+                    break;
+                }
+                case VulkanApiPerfCounterType::Samples:
+                {
+                    double totalSamplesPerIteration = 0.0;
+                    for (VulkanApiPerfCounterGroup group : AllEnums<VulkanApiPerfCounterGroup>())
+                    {
+                        const double samplesPerIteration =
+                            static_cast<double>(infoMap[group].count) /
+                            (mTrialNumStepsPerformed * mIterationsPerStep);
+                        if (mVulkanApiWallTimeTracking == VulkanApiWallTimeTracking::Detailed)
+                        {
+                            const char *metricName = infoMap[group].metricName.c_str();
+                            recordDoubleMetric(metricName, samplesPerIteration, "count");
+                            addHistogramSample(metricName, samplesPerIteration, "count");
+                        }
+                        totalSamplesPerIteration += samplesPerIteration;
+                    }
+                    recordDoubleMetric(".vk_api_samples", totalSamplesPerIteration, "count");
+                    addHistogramSample(".vk_api_samples", totalSamplesPerIteration, "count");
+                    break;
+                }
+                case VulkanApiPerfCounterType::EnumCount:
+                    UNREACHABLE();
+                    break;
+            }
+        }
     }
     processClockResult(".wall_time", mTrialTimer.getElapsedWallClockTime());
 
@@ -1155,8 +1216,9 @@ void ANGLERenderTest::TearDown()
 {
     ASSERT(mTimestampQueries.empty());
 
-    if (!mPerfCounterInfo.empty())
+    if (mPerfMonitorReady)
     {
+        mPerfMonitorReady = false;
         glDeletePerfMonitorsAMD(1, &mPerfMonitor);
         mPerfMonitor = 0;
     }
@@ -1189,7 +1251,7 @@ void ANGLERenderTest::TearDown()
 
 void ANGLERenderTest::initPerfCounters()
 {
-    if (!gPerfCounters)
+    if (!gPerfCounters && mTestParams.vulkanApiWallTimeTracking == VulkanApiWallTimeTracking::None)
     {
         return;
     }
@@ -1203,9 +1265,13 @@ void ANGLERenderTest::initPerfCounters()
 
     CounterNameToIndexMap indexMap = BuildCounterNameToIndexMap();
 
-    std::vector<std::string> counters =
-        angle::SplitString(gPerfCounters, ":", angle::WhitespaceHandling::TRIM_WHITESPACE,
-                           angle::SplitResult::SPLIT_WANT_NONEMPTY);
+    std::vector<std::string> counters;
+    if (gPerfCounters)
+    {
+        counters =
+            angle::SplitString(gPerfCounters, ":", angle::WhitespaceHandling::TRIM_WHITESPACE,
+                               angle::SplitResult::SPLIT_WANT_NONEMPTY);
+    }
     for (const std::string &counter : counters)
     {
         bool found = false;
@@ -1249,9 +1315,81 @@ void ANGLERenderTest::initPerfCounters()
         }
     }
 
-    if (!mPerfCounterInfo.empty())
+    if (mTestParams.vulkanApiWallTimeTracking != VulkanApiWallTimeTracking::None)
+    {
+        // Assume all counters are present.
+        mVulkanApiWallTimeTracking = mTestParams.vulkanApiWallTimeTracking;
+
+        std::string wallTimeUnits = "ms";
+        perf_test::MetricInfo metricInfo;
+        if (mReporter->GetMetricInfo(".wall_time", &metricInfo))
+        {
+            wallTimeUnits = metricInfo.units;
+        }
+
+        for (VulkanApiPerfCounterType type : AllEnums<VulkanApiPerfCounterType>())
+        {
+            for (VulkanApiPerfCounterGroup group : AllEnums<VulkanApiPerfCounterGroup>())
+            {
+                const char *counterName = GetVulkanApiPerfCounterName(group, type);
+                const auto indexMapIter = indexMap.find(counterName);
+                if (indexMapIter == indexMap.end())
+                {
+                    fprintf(stderr,
+                            "Cannot found '%s' perf counter. "
+                            "Disabling Vulkan API counter tracking...\n",
+                            counterName);
+                    mVulkanApiWallTimeTracking = VulkanApiWallTimeTracking::None;
+                    continue;
+                }
+
+                VulkanApiCounterInfo &counterInfo = mVulkanApiCounterInfos[type][group];
+                counterInfo.counterIndex          = indexMapIter->second;
+
+                if (mVulkanApiWallTimeTracking == VulkanApiWallTimeTracking::Detailed)
+                {
+                    std::string metricName = GetVulkanApiPerfCounterGroupName(group);
+                    ToLower(&metricName);
+                    metricName = ".vk_" + metricName;
+
+                    switch (type)
+                    {
+                        case VulkanApiPerfCounterType::WallTimeNs:
+                            metricName += "_api_wall_time";
+                            mReporter->RegisterImportantMetric(metricName, wallTimeUnits);
+                            break;
+                        case VulkanApiPerfCounterType::Samples:
+                            metricName += "_api_samples";
+                            mReporter->RegisterFyiMetric(metricName, "count");
+                            break;
+                        case VulkanApiPerfCounterType::EnumCount:
+                            UNREACHABLE();
+                            break;
+                    }
+
+                    counterInfo.metricName = std::move(metricName);
+                }
+            }
+
+            switch (type)
+            {
+                case VulkanApiPerfCounterType::WallTimeNs:
+                    mReporter->RegisterImportantMetric(".vk_api_wall_time", wallTimeUnits);
+                    break;
+                case VulkanApiPerfCounterType::Samples:
+                    mReporter->RegisterFyiMetric(".vk_api_samples", "count");
+                    break;
+                case VulkanApiPerfCounterType::EnumCount:
+                    UNREACHABLE();
+                    break;
+            }
+        }
+    }
+
+    if (!mPerfCounterInfo.empty() || mVulkanApiWallTimeTracking != VulkanApiWallTimeTracking::None)
     {
         glGenPerfMonitorsAMD(1, &mPerfMonitor);
+        mPerfMonitorReady = true;
         // Note: technically, glSelectPerfMonitorCountersAMD should be used to select the counters,
         // but currently ANGLE always captures all counters.
     }
@@ -1271,9 +1409,55 @@ void ANGLERenderTest::updatePerfCounters()
     {
         uint32_t counter               = iter.first;
         std::vector<GLuint64> &samples = iter.second.samples;
+        ASSERT(perfData.size() > counter);
         ASSERT(perfData[counter].group == 0);
         ASSERT(perfData[counter].counter == counter);
         samples.push_back(perfData[counter].value);
+    }
+}
+
+void ANGLERenderTest::startVulkanApiTimer()
+{
+    if (mVulkanApiWallTimeTracking != VulkanApiWallTimeTracking::None)
+    {
+        std::vector<PerfMonitorTriplet> perfData = GetPerfMonitorTriplets();
+        ASSERT(!perfData.empty());
+
+        for (VulkanApiPerfCounterType type : AllEnums<VulkanApiPerfCounterType>())
+        {
+            for (VulkanApiPerfCounterGroup group : AllEnums<VulkanApiPerfCounterGroup>())
+            {
+                uint32_t counter = mVulkanApiCounterInfos[type][group].counterIndex;
+                ASSERT(perfData.size() > counter);
+                ASSERT(perfData[counter].group == 0);
+                ASSERT(perfData[counter].counter == counter);
+                mCurrentVulkanApiCounterBeginValues[type][group] = perfData[counter].value;
+            }
+        }
+    }
+}
+
+void ANGLERenderTest::stopVulkanApiTimer()
+{
+    if (mVulkanApiWallTimeTracking != VulkanApiWallTimeTracking::None)
+    {
+        std::vector<PerfMonitorTriplet> perfData = GetPerfMonitorTriplets();
+        ASSERT(!perfData.empty());
+
+        for (VulkanApiPerfCounterType type : AllEnums<VulkanApiPerfCounterType>())
+        {
+            for (VulkanApiPerfCounterGroup group : AllEnums<VulkanApiPerfCounterGroup>())
+            {
+                VulkanApiCounterInfo &counterInfo = mVulkanApiCounterInfos[type][group];
+                uint32_t counter                  = counterInfo.counterIndex;
+                ASSERT(perfData.size() > counter);
+                ASSERT(perfData[counter].group == 0);
+                ASSERT(perfData[counter].counter == counter);
+                uint64_t endValue = perfData[counter].value;
+                ASSERT(endValue >= mCurrentVulkanApiCounterBeginValues[type][group]);
+                counterInfo.count += (endValue - mCurrentVulkanApiCounterBeginValues[type][group]);
+            }
+        }
     }
 }
 
@@ -1441,7 +1625,7 @@ void ANGLERenderTest::computeGPUTime()
 
 void ANGLERenderTest::startTest()
 {
-    if (!mPerfCounterInfo.empty())
+    if (mPerfMonitorReady)
     {
         glBeginPerfMonitorAMD(mPerfMonitor);
     }
@@ -1455,7 +1639,7 @@ void ANGLERenderTest::finishTest()
         FinishAndCheckForContextLoss();
     }
 
-    if (!mPerfCounterInfo.empty())
+    if (mPerfMonitorReady)
     {
         glEndPerfMonitorAMD(mPerfMonitor);
     }
