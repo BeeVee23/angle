@@ -941,6 +941,7 @@ def run_traces(args):
     # Set some widths that allow easily reading the values, but fit on smaller monitors.
     column_width = {
         'trace': trace_width,
+        'frames': 10,
         'wall_time': 15,
         'gpu_time': 15,
         'frame_wall_time': 15,
@@ -962,6 +963,7 @@ def run_traces(args):
 
     headers_map = {
         'trace': 'trace',
+        'frames': 'frames',
         'wall_time': 'wall_time(ms)',
         'gpu_time': 'gpu_time(ms)',
         'frame_wall_time': 'frame_wall_time(ms)',
@@ -983,6 +985,8 @@ def run_traces(args):
 
     # Dynamically build the list of columns to output based on command line flags
     output_columns = ['trace']
+    if args.frame_count:
+        output_columns.append('frames')
     if args.walltimeonly:
         output_columns.append('wall_time')
     elif args.minimal_output:
@@ -1034,6 +1038,7 @@ def run_traces(args):
     else:
         renderers = ("native", "vulkan")
 
+    frames = defaultdict(dict)
     wall_times = defaultdict(dict)
     gpu_times = defaultdict(dict)
     frame_wall_times = defaultdict(dict)
@@ -1069,6 +1074,7 @@ def run_traces(args):
 
         # Start with clean data containers for each trace
         rows.clear()
+        frames.clear()
         wall_times.clear()
         gpu_times.clear()
         frame_wall_times.clear()
@@ -1229,6 +1235,8 @@ def run_traces(args):
 
                 cpu_time = get_cpu_time()
 
+                frame_count = get_frame_count()
+
                 gpu_mem_sustained, gpu_mem_peak = 0, 0
                 proc_mem_peak, proc_mem_median = 0, 0
                 if args.memory:
@@ -1240,6 +1248,10 @@ def run_traces(args):
                     proc_mem_peak, proc_mem_median = get_proc_memory()
 
                 trace_name = mode + renderer + '_' + test
+
+                if len(frames[test]) == 0:
+                    frames[test] = defaultdict(list)
+                frames[test][renderer].append(safe_cast_int(frame_count))
 
                 if len(wall_times[test]) == 0:
                     wall_times[test] = defaultdict(list)
@@ -1312,6 +1324,7 @@ def run_traces(args):
                 # Maps column names to formatting for output
                 val_map = {
                     'trace': trace_name,
+                    'frames': frame_count,
                     'wall_time': wall_time,
                     'gpu_time': gpu_time,
                     'frame_wall_time': frame_wall_time,
@@ -1334,6 +1347,7 @@ def run_traces(args):
                 # Maps column names to raw values for CSV
                 csv_val_map = {
                     'trace': trace_name,
+                    'frames': frame_count,
                     'wall_time': wall_time,
                     'gpu_time': gpu_time,
                     'frame_wall_time': frame_wall_time,
@@ -1389,6 +1403,7 @@ def run_traces(args):
 
 def generate_summary(raw_data_filename, summary_filename):
 
+    frames = defaultdict(lambda: defaultdict(list))
     wall_times = defaultdict(lambda: defaultdict(list))
     gpu_times = defaultdict(lambda: defaultdict(list))
     frame_wall_times = defaultdict(lambda: defaultdict(list))
@@ -1408,6 +1423,7 @@ def generate_summary(raw_data_filename, summary_filename):
     libc_cpuinsts = defaultdict(lambda: defaultdict(list))
 
     renderers = set()
+    has_frames = False
     has_gpu_time = False
     has_power = False
     has_memory = False
@@ -1425,6 +1441,8 @@ def generate_summary(raw_data_filename, summary_filename):
             reader = csv.DictReader(f, delimiter=',', skipinitialspace=True)
             fieldnames = reader.fieldnames or []
 
+            if 'frames' in fieldnames:
+                has_frames = True
             if 'gpu_time(ms)' in fieldnames:
                 has_gpu_time = True
             if 'gpu_power(W)' in fieldnames:
@@ -1440,6 +1458,7 @@ def generate_summary(raw_data_filename, summary_filename):
                 renderer = test.split('_')[0]  # potential issue if mode is present
                 renderers.add(renderer)
 
+                frames[trace][renderer].append(safe_cast_int(row.get('frames', '')))
                 wall_times[trace][renderer].append(safe_cast_float(row.get('wall_time(ms)', '')))
                 gpu_times[trace][renderer].append(safe_cast_float(row.get('gpu_time(ms)', '')))
                 frame_wall_times[trace][renderer].append(
@@ -1495,7 +1514,9 @@ def generate_summary(raw_data_filename, summary_filename):
     if (len(renderers) == 1) and "both" not in renderers:
         renderer_name = list(renderers)[0]
         header_row = [
-            "#", "\"Trace\"", f"\"{renderer_name}\nwall\ntime\nper\nframe\n(ms)\"",
+            "#", "\"Trace\"", f"\"{renderer_name}\nframes\"",
+            f"\"{renderer_name}\nframes\nvariance\"",
+            f"\"{renderer_name}\nwall\ntime\nper\nframe\n(ms)\"",
             f"\"{renderer_name}\nwall\ntime\nvariance\""
         ]
         if has_gpu_time:
@@ -1547,9 +1568,11 @@ def generate_summary(raw_data_filename, summary_filename):
         summary_writer.writerow(header_row)
     else:
         header_row = [
-            "#", "\"Trace\"", "\"Native\nwall\ntime\nper\nframe\n(ms)\"",
-            "\"Native\nwall\ntime\nvariance\"", "\"ANGLE\nwall\ntime\nper\nframe\n(ms)\"",
-            "\"ANGLE\nwall\ntime\nvariance\"", "\"wall\ntime\ncompare\""
+            "#", "\"Trace\"", "\"Native\nframes\"", "\"Native\nframes\nvariance\"",
+            "\"ANGLE\nframes\"", "\"ANGLE\nframes\nvariance\"", "\"frames\ncompare\"",
+            "\"Native\nwall\ntime\nper\nframe\n(ms)\"", "\"Native\nwall\ntime\nvariance\"",
+            "\"ANGLE\nwall\ntime\nper\nframe\n(ms)\"", "\"ANGLE\nwall\ntime\nvariance\"",
+            "\"wall\ntime\ncompare\""
         ]
         if has_gpu_time:
             header_row.extend([
@@ -1662,6 +1685,9 @@ def generate_summary(raw_data_filename, summary_filename):
     for name, results in libc_cpuinsts.items():
         populate_summary_row(rows, name, results)
 
+    for name, results in frames.items():
+        populate_summary_row(rows, name, results)
+
     if (len(renderers) == 1) and "both" not in renderers:
         renderer_name = list(renderers)[0]
         for name, data in rows.items():
@@ -1669,6 +1695,9 @@ def generate_summary(raw_data_filename, summary_filename):
             data_row = [
                 trace_number,
                 name,
+                # frames
+                "%d" % data[renderer_name][34],
+                percent(data[renderer_name][35]),
                 # wall_time
                 "%.3f" % data[renderer_name][0],
                 percent(data[renderer_name][1])
@@ -1740,6 +1769,12 @@ def generate_summary(raw_data_filename, summary_filename):
             data_row = [
                 trace_number,
                 name,
+                # frames
+                "%d" % data["native"][34],
+                percent(data["native"][35]),
+                "%d" % data["vulkan"][34],
+                percent(data["vulkan"][35]),
+                percent(safe_divide(data["native"][34], data["vulkan"][34])),
                 # wall_time
                 "%.3f" % data["native"][0],
                 percent(data["native"][1]),
@@ -1878,6 +1913,11 @@ def main():
     parser.add_argument(
         '--minimal-output',
         help='Only output the explicitly requested columns. Otherwise, all columns will be output.',
+        action='store_true',
+        default=False)
+    parser.add_argument(
+        '--frame-count',
+        help='Include the frame count in the output.',
         action='store_true',
         default=False)
     parser.add_argument(
