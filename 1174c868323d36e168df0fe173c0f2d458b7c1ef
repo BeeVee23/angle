@@ -16,6 +16,52 @@
       "message": "Thank you Kimmo for the suggestion! I started the patch from scratch with your guidance and after a couple of rounds of back-and-forth, this seems to be the correct fix.\n\nSending this for a dry run - if it\u0027s green, please review. Thanks.",
       "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16b7685_4c7b7f62",
+        "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-31T16:07:34Z",
+      "side": 1,
+      "message": "Some of these extensions do not exist so this test wont run. This condition is also strange with the \"and not\" pattern.\n\nThis can be removed, ES3 is all that\u0027s needed.",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 81
+      },
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d376d27_9e2ec33c",
+        "filename": "src/tests/gl_tests/ETCTextureTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-03-31T16:07:34Z",
+      "side": 1,
+      "message": "This is not true for native GLES. This block can be removed.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 91
+      },
+      "revId": "1174c868323d36e168df0fe173c0f2d458b7c1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
