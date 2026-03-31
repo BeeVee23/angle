@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581db22d_d8e7e528",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T15:59:39Z",
+      "side": 1,
+      "message": "While we\u0027re at it, do we want to add some more categories? Like memory allocation could be interesting, maybe also object creation, same with dealing with garbage as a separate category.\n\n---\n\nAnother point of discussion is, there\u0027s no cost to how many of these we have, right? So, why group them instead of being specific? Like we could have categories for buffer allocation separate from image allocation, or tracking specific objects that get created or destroyed. Is there a reason why we shouldn\u0027t do that?\n\nLike on that logic, we could have an `Init` category for all the device setup calls, but then why not `EnumerateExtensions`, `GetQueues` etc categories?",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396a9561_ccde85d2",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T15:59:39Z",
+      "side": 1,
+      "message": "The only wart I see with this CL is that this is global and not atomic. We typically avoid atomic by putting the counters in a \"context\". Unfortunately, the use of this in vk_wrapper.h makes it not trivial.\n\nHow bad would it be if the counters are made atomic?",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3143878e_a40b0ea1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-03-31T15:59:39Z",
+      "side": 1,
+      "message": "nit: We tend to avoid `auto` unless the type is heavily nested / templated.",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
