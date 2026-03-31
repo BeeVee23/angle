@@ -1667,9 +1667,11 @@ void TracePerfTest::drawBenchmark()
     startGpuTimer();
     atraceCounter("TraceFrameIndex", mCurrentFrame);
 
+    startVulkanApiTimer();
     const double beginReplayFrameTimeSec = mTrialTimer.getElapsedWallClockTime();
     mTraceReplay->replayFrame(mCurrentFrame);
     mFrameWallTimeSec += mTrialTimer.getElapsedWallClockTime() - beginReplayFrameTimeSec;
+    stopVulkanApiTimer();
 
     if (!gAddSwapIntoGPUTime)
     {
@@ -1681,6 +1683,10 @@ void TracePerfTest::drawBenchmark()
     // Need to exclude potentially expensive calls above from the Frame Time.
     const double beginSwapTimeSec =
         gAddSwapIntoFrameWallTime ? mTrialTimer.getElapsedWallClockTime() : 0.0;
+    if (gAddSwapIntoFrameWallTime)
+    {
+        startVulkanApiTimer();
+    }
 
     if (mParams->surfaceType == SurfaceType::Offscreen)
     {
@@ -1799,6 +1805,7 @@ void TracePerfTest::drawBenchmark()
     {
         const double endSwapTimeSec = mTrialTimer.getElapsedWallClockTime();
         mFrameWallTimeSec += endSwapTimeSec - beginSwapTimeSec;
+        stopVulkanApiTimer();
     }
 
     if (gAddSwapIntoGPUTime)

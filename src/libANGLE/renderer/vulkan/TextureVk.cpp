@@ -2315,8 +2315,8 @@ GLint TextureVk::getImageCompressionRate(const gl::Context *context)
     subresourceLayout.sType                   = VK_STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2_EXT;
     subresourceLayout.pNext                   = &compressionProperties;
 
-    vkGetImageSubresourceLayout2EXT(renderer->getDevice(), mImage->getImage().getHandle(),
-                                    &imageSubresource2, &subresourceLayout);
+    VK_CALL(vkGetImageSubresourceLayout2EXT, renderer->getDevice(), mImage->getImage().getHandle(),
+            &imageSubresource2, &subresourceLayout);
 
     GLint compressionRate;
     // For an existing image, should only report one compression rate
