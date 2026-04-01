@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18fa28bd_7f5bd51c",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T17:31:44Z",
+      "side": 1,
+      "message": "\u003e nextFormatSpecPos \u003d partEnd + 1 was also correct.\n\nactually, this is not correct (cause of the initial bug) if there are char(s) between the escaped format specifier and subsequent format specifier.\n\nas you alluded to below, we just need to check and handle it here.\n\n\u003e prtinfOutput +\u003d \"%\" was fine\n\nagreed.",
+      "parentUuid": "32d5ccd0_8cf7e6a5",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 13
+      },
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff3aa238_b220b5fd",
         "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2026-03-13T19:38:15Z",
       "side": 1,
       "message": "Instead of this (and the `else if` below), I think the better option is to _not_ break the invariant that `nextFormatSpecPos` always points to a `%`. Instead of handling a single character here and more characters in line 290, you can do `find_first_of(%)` here, append everything after `%%` until the next `%`, and set `nextFormatSpecPos` to it.",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 13
+      },
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab539a1_8053cb98",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T17:31:44Z",
+      "side": 1,
+      "message": "I think this is the crux of the bug:\n```\nnextFormatSpecPos always points to a %\n```\nthis is **not** true for the current code (before my indirect \"fixes\").\n\n`nextFormatSpecPos \u003d partEnd + 1;` does not point to the next format specifier here (at least in the case of `%%s%s`).\n\nwill push a fix for this.",
+      "parentUuid": "ff3aa238_b220b5fd",
       "range": {
         "startLine": 275,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c4fd59_616cc0c0",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T17:31:44Z",
+      "side": 1,
+      "message": "this comment is related to below, looks like a miss - unused variadic args should be handled internally.\n\nAck.",
+      "parentUuid": "3ef0e160_425eec92",
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32539a0c_d5c95fc7",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-03-13T19:38:15Z",
       "side": 1,
       "message": "AFAICT, `ProcessPrintfStatement` picks up new format strings every call from `buffer`, so like `buffer` could contain multiple format specifiers, is that correct? (I mean, why else was there a `while` loop?)\n\nIn that case, this check itself seems wrong, if the first format string doesn\u0027t have a format specifier, we don\u0027t look at the rest of the format strings either?",
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc3c7e9_99093f4b",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T17:31:44Z",
+      "side": 1,
+      "message": "oops... yep, `buffer` holds the ID for each printf invocation.\n\nthis is wrong, looks like proper fix is to handle in `ProcessPrintfStatement` and detect these edgecases of potential unused variadic args and such.",
+      "parentUuid": "32539a0c_d5c95fc7",
       "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
