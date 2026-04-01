@@ -869,6 +869,7 @@ angle::Result Buffer11::getConstantBufferRangeStorage(const gl::Context *context
 
         size_t sizeDelta = size - newStorage->getSize();
 
+        Context11 *context11 = GetImplAs<Context11>(context);
         while (mConstantBufferStorageAdditionalSize + sizeDelta > maximumAllowedAdditionalSize)
         {
             auto iter = std::min_element(
@@ -878,8 +879,11 @@ angle::Result Buffer11::getConstantBufferRangeStorage(const gl::Context *context
                     return a.second.lruCount < b.second.lruCount;
                 });
 
-            ASSERT(iter->second.storage != newStorage);
-            ASSERT(mConstantBufferStorageAdditionalSize >= iter->second.storage->getSize());
+            ANGLE_CHECK(context11, iter->second.storage != newStorage, "LRU count overflow",
+                        E_FAIL);
+            ANGLE_CHECK(context11,
+                        mConstantBufferStorageAdditionalSize >= iter->second.storage->getSize(),
+                        "Cache storage error", E_FAIL);
 
             mConstantBufferStorageAdditionalSize -= iter->second.storage->getSize();
             SafeDelete(iter->second.storage);
@@ -936,6 +940,7 @@ angle::Result Buffer11::getStructuredBufferRangeSRV(const gl::Context *context,
 
         size_t sizeDelta = static_cast<size_t>(size) - newStorage->getSize();
 
+        Context11 *context11 = GetImplAs<Context11>(context);
         while (mStructuredBufferStorageAdditionalSize + sizeDelta > maximumAllowedAdditionalSize)
         {
             auto iter = std::min_element(std::begin(mStructuredBufferRangeStoragesCache),
@@ -945,8 +950,11 @@ angle::Result Buffer11::getStructuredBufferRangeSRV(const gl::Context *context,
                                              return a.second.lruCount < b.second.lruCount;
                                          });
 
-            ASSERT(iter->second.storage != newStorage);
-            ASSERT(mStructuredBufferStorageAdditionalSize >= iter->second.storage->getSize());
+            ANGLE_CHECK(context11, iter->second.storage != newStorage, "LRU count overflow",
+                        E_FAIL);
+            ANGLE_CHECK(context11,
+                        mStructuredBufferStorageAdditionalSize >= iter->second.storage->getSize(),
+                        "Cache storage error", E_FAIL);
 
             mStructuredBufferStorageAdditionalSize -= iter->second.storage->getSize();
             SafeDelete(iter->second.storage);
