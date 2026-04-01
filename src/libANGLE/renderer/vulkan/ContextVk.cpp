@@ -9034,7 +9034,6 @@ void ContextVk::removeImageWithTileMemory(const vk::ImageHelper *imageToRemove)
 
 bool ContextVk::isImageWithTileMemoryFinalized(const vk::ImageHelper *image) const
 {
-    ASSERT(image->useTileMemory());
     return std::find(mImagesWithTileMemory.begin(), mImagesWithTileMemory.end(), image) ==
            mImagesWithTileMemory.end();
 }
