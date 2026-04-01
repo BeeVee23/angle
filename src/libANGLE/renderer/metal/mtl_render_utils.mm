@@ -418,18 +418,6 @@ size_t CopyLineLoopIndices(GLsizei indexCount,
     return indexCount + 1;
 }
 
-template <typename T>
-void GetFirstLastIndicesFromClientElements(GLsizei count,
-                                           const T *indices,
-                                           uint32_t *firstOut,
-                                           uint32_t *lastOut)
-{
-    *firstOut = 0;
-    *lastOut  = 0;
-    memcpy(firstOut, indices, sizeof(indices[0]));
-    memcpy(lastOut, indices + count - 1, sizeof(indices[0]));
-}
-
 int GetShaderTextureType(const TextureRef &texture)
 {
     if (!texture)
@@ -2119,28 +2107,10 @@ angle::Result IndexGeneratorUtils::generateLineLoopLastSegmentFromElementsArrayC
     const IndexGenerationParams &params)
 {
     ASSERT(!params.primitiveRestartEnabled);
-
-    uint32_t first, last;
-
-    switch (params.srcType)
-    {
-        case gl::DrawElementsType::UnsignedByte:
-            GetFirstLastIndicesFromClientElements(
-                params.indexCount, static_cast<const uint8_t *>(params.indices), &first, &last);
-            break;
-        case gl::DrawElementsType::UnsignedShort:
-            GetFirstLastIndicesFromClientElements(
-                params.indexCount, static_cast<const uint16_t *>(params.indices), &first, &last);
-            break;
-        case gl::DrawElementsType::UnsignedInt:
-            GetFirstLastIndicesFromClientElements(
-                params.indexCount, static_cast<const uint32_t *>(params.indices), &first, &last);
-            break;
-        default:
-            UNREACHABLE();
-            return angle::Result::Stop;
-    }
-
+    ANGLE_UNSAFE_BUFFERS(angle::Span<const uint8_t> data(
+        reinterpret_cast<const uint8_t *>(params.indices),
+        static_cast<size_t>(params.indexCount) << gl::GetDrawElementsTypeShift(params.srcType)));
+    auto [first, last] = BufferMtl::GetFirstLastIndicesFromClientData(params.srcType, data);
     return generateLineLoopLastSegment(contextMtl, first, last, params.dstBuffer, params.dstOffset);
 }
 

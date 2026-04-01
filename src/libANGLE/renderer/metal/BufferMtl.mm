@@ -30,19 +30,10 @@ namespace
 constexpr size_t kConvertedElementArrayBufferInitialSize = 1024 * 8;
 
 template <typename IndexType>
-angle::Result GetFirstLastIndices(const IndexType *indices,
-                                  size_t count,
-                                  std::pair<uint32_t, uint32_t> *outIndices)
+std::pair<uint32_t, uint32_t> GetFirstLastIndices(angle::Span<const uint8_t> data)
 {
-    IndexType first, last;
-    // Use memcpy to avoid unaligned memory access crash:
-    memcpy(&first, &indices[0], sizeof(first));
-    memcpy(&last, &indices[count - 1], sizeof(last));
-
-    outIndices->first  = first;
-    outIndices->second = last;
-
-    return angle::Result::Continue;
+    angle::Span<const IndexType> elements = angle::reinterpret_span<const IndexType>(data);
+    return {elements.front(), elements.back()};
 }
 
 bool isOffsetAndSizeMetalBlitCompatible(size_t offset, size_t size)
@@ -298,21 +289,27 @@ angle::Result BufferMtl::getFirstLastIndices(ContextMtl *contextMtl,
                                              size_t count,
                                              std::pair<uint32_t, uint32_t> *outIndices)
 {
-    const uint8_t *indices = getBufferDataReadOnly(contextMtl, offset).data();
+    angle::Span<const uint8_t> data = getBufferDataReadOnly(contextMtl, offset);
+    *outIndices                     = GetFirstLastIndicesFromClientData(
+        type, data.first(count << gl::GetDrawElementsTypeShift(type)));
+    return angle::Result::Continue;
+}
 
+std::pair<uint32_t, uint32_t> BufferMtl::GetFirstLastIndicesFromClientData(
+    gl::DrawElementsType type,
+    angle::Span<const uint8_t> data)
+{
     switch (type)
     {
         case gl::DrawElementsType::UnsignedByte:
-            return GetFirstLastIndices(static_cast<const GLubyte *>(indices), count, outIndices);
+            return GetFirstLastIndices<uint8_t>(data);
         case gl::DrawElementsType::UnsignedShort:
-            return GetFirstLastIndices(reinterpret_cast<const GLushort *>(indices), count,
-                                       outIndices);
+            return GetFirstLastIndices<uint16_t>(data);
         case gl::DrawElementsType::UnsignedInt:
-            return GetFirstLastIndices(reinterpret_cast<const GLuint *>(indices), count,
-                                       outIndices);
+            return GetFirstLastIndices<uint32_t>(data);
         default:
             UNREACHABLE();
-            return angle::Result::Stop;
+            return {0, 0};
     }
 }
 

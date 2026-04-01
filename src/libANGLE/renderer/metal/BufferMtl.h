@@ -193,6 +193,10 @@ class BufferMtl : public BufferImpl, public BufferHolderMtl
         gl::DrawElementsType indexType,
         const mtl::BufferRef clientBuffer);
 
+    static std::pair<uint32_t, uint32_t> GetFirstLastIndicesFromClientData(
+        gl::DrawElementsType type,
+        angle::Span<const uint8_t> data);
+
   private:
     angle::Result allocateNewMetalBuffer(ContextMtl *contextMtl,
                                          MTLStorageMode storageMode,
