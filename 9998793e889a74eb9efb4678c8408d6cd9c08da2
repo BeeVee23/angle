@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b78d9820_0010b048",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-01T10:20:04Z",
+      "side": 1,
+      "message": "I see Geoff closed this bug as wontfix, so I guess you can abandon this patch?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "9998793e889a74eb9efb4678c8408d6cd9c08da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd4a8673_5480a078",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
