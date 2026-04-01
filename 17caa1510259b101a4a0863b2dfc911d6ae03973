@@ -34,6 +34,24 @@
       "parentUuid": "3f77815b_54dbfef6",
       "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca974dd5_ed7716b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-01T12:13:54Z",
+      "side": 1,
+      "message": "We just need to know what is the CPU wall time % of Vulkan API calls compared to the `frame_wall_time`. We use this to compare with `frame_wall_time` when running traces on native GLES drivers. So the main goal is to know how much time ANGLE spends in Vulkan calls, so we can optimize our Vulkan drivers or ANGLE overhead. And since we compare `frame_wall_time` of GLES drivers to `frame_wall_time` and `vk_api_wall_time` of ANGLE, tracking Vulkan API time must not affect performance in any significant way.\n\nI personally did not use it yet for optimization purposes. I had a task to implement this feature. My goal was to make Vulkan API time tracking with minimum CPU overhead as possible. Unfortunately, this means that we can\u0027t track each individual call, so I decided to create categories. The first obvious category was `Commands`, since tracking each secondary `vkCmd` call increases `frame_wall_time` to 120% (need around 3000 samples per frame). If group all calls in `SecondaryCommandBuffer::executeCommands()` then `frame_wall_time` increases to around 100.5% (compared to disabled tracking `angle_enable_vulkan_api_perf_counters \u003d 0`) and only requires around 150 samples per frame.",
+      "parentUuid": "0a3fddc0_c99c83d9",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

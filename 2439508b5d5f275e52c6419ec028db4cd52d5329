@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfd31b48_47a62b81",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-01T12:13:54Z",
+      "side": 1,
+      "message": "\u003e While we\u0027re at it, do we want to add some more categories? Like memory allocation could be interesting, maybe also object creation, same with dealing with garbage as a separate category.\n\n\nCategories I used are not randomly chosen. They are separating most expensive calls, while moving everything else into the `Other` category.\n\nHere is the example running a **GPU bound** trace captured from UE5 SunTemple demo:\n```\nTracePerf_vulkan.cpu_time:\t\t\t15.038\tms\nTracePerf_vulkan.frame_wall_time:\t\t19.568\tms\nTracePerf_vulkan.vk_command_api_wall_time:\t0.249\tms ( 1.33%)\nTracePerf_vulkan.vk_submit_api_wall_time:\t0.088\tms ( 0.47%)\nTracePerf_vulkan.vk_surface_api_wall_time:\t5.496\tms (29.32%)\nTracePerf_vulkan.vk_wait_api_wall_time:\t\t12.870\tms (68.67%)\nTracePerf_vulkan.vk_other_api_wall_time:\t0.038\tms ( 0.20%)\nTracePerf_vulkan.vk_api_wall_time:\t\t18.743\tms\n```\n\nAnd this is same trace but with added `--fps-limit 30 --fps-limit-uses-busy-wait` to make it **CPU bound**:\n```\nTracePerf_vulkan.cpu_time:\t\t\t1.962\tms\nTracePerf_vulkan.frame_wall_time:\t\t1.186\tms\nTracePerf_vulkan.vk_command_api_wall_time:\t0.238\tms (49.79%)\nTracePerf_vulkan.vk_submit_api_wall_time:\t0.098\tms (20.50%)\nTracePerf_vulkan.vk_surface_api_wall_time:\t0.112\tms (23.43%)\nTracePerf_vulkan.vk_wait_api_wall_time:\t\t0.000\tms ( 0.00%)\nTracePerf_vulkan.vk_other_api_wall_time:\t0.030\tms ( 6.28%)\nTracePerf_vulkan.vk_api_wall_time:\t\t0.478\tms\n```\n\nSo during the replay `Other` category is already small.\n\nI was trying to add memory category, but it is hard since we are using VMA allocator and can\u0027t track individual Vulkan calls it makes. I briefly tried to track all `vma*(` calls as if they all Vulkan APIs, but the resulting number was very small so I decided to exclude these APIs. Also most of the time (I think) `vma*(` calls will not result in calls to Vulkan.\n\nRegarding object creation. During replay most objects are created at initialization and mostly not happen at actual replay.\n\nThe garbage may be destroyed from the garbage thread and will be also not visible, so we will only see part of the garbage that can be destroyed immediately.\n\nBecause all of this complications I decided to put everything else into the `Other` category.\n\nif in some tests`Other` category will be relatively big, then we may need to add other category...\n\n---\n\n\u003e Another point of discussion is, there\u0027s no cost to how many of these we have, right? So, why group them instead of being specific? \n\nIn theory it should not affect performance during capturing counters in any significant way. However it will require adding more performance counters into the `mPerfMonitorCounters`, which will increase time of `ContextVk::getPerfMonitorCounters()`, `ANGLERenderTest::startVulkanApiTimer()`, `ANGLERenderTest::stopVulkanApiTimer()`, and `ANGLEPerfTest::processResults()` calls during the trace test. I can try adding a bunch of unused `mPerfMonitorCounters` to check this.",
+      "parentUuid": "581db22d_d8e7e528",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "396a9561_ccde85d2",
         "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
         "patchSetId": 8
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67daaf47_d53c983b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-01T12:13:54Z",
+      "side": 1,
+      "message": "\u003e How bad would it be if the counters are made atomic?\n\nI think you mean in terms of performance?\n\nI can check, but the problem is different.\n\nThe goal is to track **CPU wall time** of Vulkan API calls, so it must be a subset of `frame_wall_time`. So it must not track any Vulkan calls made from other threads.\n\nThe real alternative is to store counters in \"context\" instead making them `thread_local`. But there are problems not only in `vk_wrapper.h`, but also that trace test may use multiple contexts and make context-less calls (where context is Display).\n\nActually, current `--perf-counters` option has a problem that it only captures counters from a single context (whichever is current during `ANGLERenderTest::updatePerfCounters()` call).\n\nSo `vk*Api*` performance monitor counters are different from the rest. They are tracked per-thread and not per-context, and they do not have entries in the `angle::VulkanPerfCounters` structure.",
+      "parentUuid": "396a9561_ccde85d2",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143878e_a40b0ea1",
         "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
         "patchSetId": 8
@@ -48,6 +84,24 @@
       "writtenOn": "2026-03-31T15:59:39Z",
       "side": 1,
       "message": "nit: We tend to avoid `auto` unless the type is heavily nested / templated.",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d7876d_5e6fcf77",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-01T12:13:54Z",
+      "side": 1,
+      "message": "The `groupCounters` type is `angle::PackedEnumMap\u003cangle::VulkanApiPerfCounterType, uint64_t\u003e`. I will add new alias to avoid `auto`.\n\nWill also remove use of `auto` in other cases.",
+      "parentUuid": "3143878e_a40b0ea1",
       "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
