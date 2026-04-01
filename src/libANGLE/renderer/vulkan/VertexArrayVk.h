@@ -89,12 +89,12 @@ class VertexArrayVk : public VertexArrayImpl
         return mCurrentArrayBufferSizes;
     }
 
-    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &getVertexInputBindingDescs() const
+    gl::AttribArray<VkVertexInputBindingDescription2EXT> &getVertexInputBindingDescs()
     {
         return mVertexInputBindingDescs;
     }
 
-    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &getVertexInputAttribDescs() const
+    gl::AttribArray<VkVertexInputAttributeDescription2EXT> &getVertexInputAttribDescs()
     {
         return mVertexInputAttribDescs;
     }
