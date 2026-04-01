@@ -582,6 +582,85 @@ TEST_P(BufferDataTestES3, BufferResizing)
     EXPECT_GL_NO_ERROR();
 }
 
+// Regression test for a bug in the Metal backend where resizing a buffer
+// (inflating then shrinking) could lead to a heap-buffer-overflow in the
+// shadow copy sync due to a stale size calculation.
+TEST_P(BufferDataTestES3, MetalShadowBufferStaleSize)
+{
+    // The bug specifically affects the Metal backend on Intel Macs with shadow buffers enabled.
+    // Shadow buffers are enabled for buffers below a certain size hint.
+    // mtl::kSharedMemBufferMaxBufSizeHint is usually 128KB or 512KB.
+    ANGLE_SKIP_TEST_IF(!IsMetal());
+
+    // Create many SMALL buffers to fill up the pool and increase chance of reuse.
+    constexpr GLsizeiptr kSmallSize = 1024;
+    constexpr int kCanaryCount      = 256;
+    std::vector<GLBuffer> canaryBufs(kCanaryCount);
+    std::vector<uint8_t> canaryData(kSmallSize, 0xBB);
+
+    for (int i = 0; i < kCanaryCount; ++i)
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, canaryBufs[i]);
+        glBufferData(GL_ARRAY_BUFFER, kSmallSize, canaryData.data(), GL_DYNAMIC_DRAW);
+    }
+
+    // Create pattern source buffer.
+    std::vector<uint8_t> patternData(kSmallSize, 0x41);
+    GLBuffer patternBuf;
+    glBindBuffer(GL_COPY_READ_BUFFER, patternBuf);
+    glBufferData(GL_COPY_READ_BUFFER, kSmallSize, patternData.data(), GL_STATIC_DRAW);
+
+    // Create attack buffer.
+    GLBuffer attackBuf;
+    glBindBuffer(GL_ARRAY_BUFFER, attackBuf);
+    glBufferData(GL_ARRAY_BUFFER, kSmallSize, patternData.data(), GL_DYNAMIC_DRAW);
+
+    // Ensure attack buffer is used by GPU.
+    glUseProgram(mProgram);
+    GLint positionLocation = glGetAttribLocation(mProgram, "position");
+    if (positionLocation != -1)
+    {
+        glVertexAttrib4f(positionLocation, 0.0f, 0.0f, 0.0f, 1.0f);
+    }
+    glBindBuffer(GL_ARRAY_BUFFER, attackBuf);
+    glVertexAttribPointer(mAttribLocation, 1, GL_UNSIGNED_BYTE, GL_FALSE, 0, nullptr);
+    glEnableVertexAttribArray(mAttribLocation);
+    glDrawArrays(GL_POINTS, 0, 1);
+
+    // copyBufferSubData to attack buffer, setting cpuReadMemDirty = true.
+    glBindBuffer(GL_COPY_WRITE_BUFFER, attackBuf);
+    glCopyBufferSubData(GL_COPY_READ_BUFFER, GL_COPY_WRITE_BUFFER, 0, 0, kSmallSize);
+
+    // Ensure GPU operations are finished.
+    glFinish();
+
+    // Inflate to LARGE - old SMALL Metal buffer returned to pool.
+    constexpr GLsizeiptr kLargeSize = 512 * 1024;
+    glBindBuffer(GL_ARRAY_BUFFER, attackBuf);
+    glBufferData(GL_ARRAY_BUFFER, kLargeSize, nullptr, GL_DYNAMIC_DRAW);
+
+    // Trigger overflow by shrinking back to SMALL.
+    // This will pick up the dirty SMALL buffer from the pool and try to sync it.
+    // If the backend uses the stale LARGE size during sync, it will overflow.
+    glBufferData(GL_ARRAY_BUFFER, kSmallSize, patternData.data(), GL_DYNAMIC_DRAW);
+
+    ASSERT_GL_NO_ERROR();
+
+    // Verify canaries haven't been corrupted.
+    for (int i = 0; i < kCanaryCount; ++i)
+    {
+        glBindBuffer(GL_ARRAY_BUFFER, canaryBufs[i]);
+        const uint8_t *ptr = static_cast<const uint8_t *>(
+            glMapBufferRange(GL_ARRAY_BUFFER, 0, kSmallSize, GL_MAP_READ_BIT));
+        ASSERT_GL_NO_ERROR();
+        for (GLsizeiptr j = 0; j < kSmallSize; ++j)
+        {
+            ASSERT_EQ(ptr[j], 0xBB) << "Canary " << i << " corrupted at byte " << j;
+        }
+        glUnmapBuffer(GL_ARRAY_BUFFER);
+    }
+}
+
 // Test to verify mapping a buffer after copying to it contains flushed/updated data
 TEST_P(BufferDataTestES3, CopyBufferSubDataMapReadTest)
 {
