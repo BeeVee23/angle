@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37a5bef5_813c3594",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "The ANGLE traces have multiple contexts, but execute sequentially in a single thread.  Real apps are definitely making GLES calls from multiple threads and contexts.\n\nI haven\u0027t been able to get any data out of the scripts yet (`vk_api_wall_time` is always zero) so I\u0027m still verifying the CL.",
+      "parentUuid": "07696c59_9e40aaf3",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143878e_a40b0ea1",
         "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
         "patchSetId": 8

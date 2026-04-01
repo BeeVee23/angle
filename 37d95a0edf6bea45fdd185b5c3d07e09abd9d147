@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3e1b62_0aac4e64",
+        "filename": "src/libANGLE/renderer/vulkan/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "This would be better as `angle_vulkan_api_perf_counter_mode` since it isn\u0027t boolean.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b44c2e_a95a55f0",
+        "filename": "src/libANGLE/renderer/vulkan/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "If there\u0027s way to add an error print or comment here that says \"Ensure you have set a mode here, not a bool\", that would be helpful.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35636441_6c3844ff",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "A better approach here might be to have a lookup table that ties calls to type?  Otherwise you\u0027re asking any future developer to infer the right type for the call they are making.",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e922752b_927370d7",
+        "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "We\u0027re also asking all future developers to remember to use this macro when they make a Vulkan call.  Do you have any ideas on how to force all direct Vulkan calls to use this?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1397bdf9_d837ab90",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "Can you move this and the larger blocks below to helpers?",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 9
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b72f252_e4017fdf",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "typo: find",
+      "range": {
+        "startLine": 1339,
+        "startChar": 36,
+        "endLine": 1339,
+        "endChar": 41
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48095b0b_f7e7f364",
+        "filename": "src/tests/perf_tests/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "I tried adding these locally with:\n```\nangle_enable_vulkan_api_perf_counters \u003d true\nangle_enable_custom_vulkan_outside_render_pass_cmd_buffers \u003d true\nangle_enable_custom_vulkan_render_pass_cmd_buffers \u003d true\n```\nand get the following failure:\n```\n$ gn args out/AndroidPerformance\n...\nGenerating files...\nERROR at //src/libANGLE/renderer/vulkan/BUILD.gn:119:18: Incompatible types for binary operator.\n    defines +\u003d [ \"ANGLE_ENABLE_VULKAN_API_PERF_COUNTERS\u003d\" +\n                 ^-----------------------------------------\nYou can\u0027t do \u003cstring\u003e + \u003cboolean\u003e.\nSee //src/libANGLE/renderer/vulkan/BUILD.gn:205:1: whence it was called.\nangle_vulkan_backend_template(\"angle_vulkan_backend\") {\n^------------------------------------------------------\nSee //BUILD.gn:998:18: which caused the file to be included.\n    configs +\u003d [ \"src/libANGLE/renderer/vulkan:angle_vulkan_backend_config\" ]\n                 ^---------------------------------------------------------\n```\n\nUpdate: Figured out my error setting `angle_enable_vulkan_api_perf_counters` to `true` instead of `1`.",
+      "range": {
+        "startLine": 120,
+        "startChar": 565,
+        "endLine": 120,
+        "endChar": 738
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

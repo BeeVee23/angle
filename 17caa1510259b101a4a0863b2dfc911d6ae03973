@@ -52,6 +52,24 @@
       "parentUuid": "0a3fddc0_c99c83d9",
       "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5356c412_e692664d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-01T15:24:19Z",
+      "side": 1,
+      "message": "Thanks for refershing this Igor.\n\nQuestion about `frame_wall_time` I\u0027ve been meaning to ask you about.  Since it doesn\u0027t include Swap time, and each driver will defer differing amounts of work to Swap, has it actually been a valuable metric for you?  I\u0027ve considered making it optional since we aren\u0027t using it at all.  And if you add in Swap with `--add-swap-into-frame-wall-time` does it end up just equivalent to `wall_time`?",
+      "parentUuid": "ca974dd5_ed7716b3",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
