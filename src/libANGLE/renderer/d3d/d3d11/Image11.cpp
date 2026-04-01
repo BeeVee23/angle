@@ -13,6 +13,7 @@
 
 #include "libANGLE/renderer/d3d/d3d11/Image11.h"
 
+#include "common/mathutil.h"
 #include "common/utilities.h"
 #include "image_util/loadimage.h"
 #include "libANGLE/Context.h"
@@ -411,11 +412,14 @@ angle::Result Image11::copyFromFramebuffer(const gl::Context *context,
 
     // determine the offset coordinate into the destination buffer
     const auto &dxgiFormatInfo = d3d11::GetDXGIFormatSizeInfo(mDXGIFormat);
-    GLsizei rowOffset          = dxgiFormatInfo.pixelBytes * destOffset.x;
+    angle::CheckedNumeric<size_t> checkedDataOffset =
+        angle::base::CheckMul(mappedImage.RowPitch, destOffset.y);
+    checkedDataOffset += angle::base::CheckMul(dxgiFormatInfo.pixelBytes, destOffset.x);
+    checkedDataOffset += angle::base::CheckMul(mappedImage.DepthPitch, destOffset.z);
+    ANGLE_CHECK_GL_MATH(context11, checkedDataOffset.IsValid());
 
-    uint8_t *dataOffset = static_cast<uint8_t *>(mappedImage.pData) +
-                          mappedImage.RowPitch * destOffset.y + rowOffset +
-                          destOffset.z * mappedImage.DepthPitch;
+    uint8_t *dataOffset =
+        static_cast<uint8_t *>(mappedImage.pData) + checkedDataOffset.ValueOrDie();
 
     const gl::InternalFormat &destFormatInfo = gl::GetSizedInternalFormatInfo(mInternalFormat);
     const auto &destD3D11Format =
@@ -425,13 +429,20 @@ angle::Result Image11::copyFromFramebuffer(const gl::Context *context,
     angle::Result result = angle::Result::Continue;
     if (loadFunction.requiresConversion)
     {
-        size_t bufferSize = destFormatInfo.pixelBytes * sourceArea.width * sourceArea.height;
+        angle::CheckedNumeric<size_t> checkedBufferSize = angle::base::CheckMul(
+            angle::base::CheckMul(sourceArea.width, sourceArea.height), destFormatInfo.pixelBytes);
+        ANGLE_CHECK_GL_MATH(context11, checkedBufferSize.IsValid());
+
+        size_t bufferSize                 = checkedBufferSize.ValueOrDie();
         angle::MemoryBuffer *memoryBuffer = nullptr;
         result = mRenderer->getScratchMemoryBuffer(context11, bufferSize, &memoryBuffer);
 
         if (result == angle::Result::Continue)
         {
-            GLuint memoryBufferRowPitch = destFormatInfo.pixelBytes * sourceArea.width;
+            angle::CheckedNumeric<GLuint> checkedRowPitch =
+                angle::base::CheckMul(destFormatInfo.pixelBytes, sourceArea.width);
+            ANGLE_CHECK_GL_MATH(context11, checkedRowPitch.IsValid());
+            GLuint memoryBufferRowPitch = checkedRowPitch.ValueOrDie();
 
             result = mRenderer->readFromAttachment(
                 context, *srcAttachment, sourceArea, destFormatInfo.format, destFormatInfo.type,

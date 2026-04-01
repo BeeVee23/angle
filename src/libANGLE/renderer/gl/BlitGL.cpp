@@ -13,6 +13,7 @@
 #include "libANGLE/renderer/gl/BlitGL.h"
 
 #include "common/FixedVector.h"
+#include "common/mathutil.h"
 #include "common/utilities.h"
 #include "common/vector_utils.h"
 #include "image_util/copyimage.h"
@@ -835,12 +836,20 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
 
     // Create a buffer for holding the source and destination memory
     const size_t sourcePixelSize = 4;
-    size_t sourceBufferSize      = readPixelsArea.width * readPixelsArea.height * sourcePixelSize;
-    size_t destBufferSize =
-        readPixelsArea.width * readPixelsArea.height * destInternalFormatInfo.pixelBytes;
+    angle::CheckedNumeric<size_t> checkedSourceBufferSize = angle::base::CheckMul(
+        angle::base::CheckMul(readPixelsArea.width, readPixelsArea.height), sourcePixelSize);
+    angle::CheckedNumeric<size_t> checkedDestBufferSize =
+        angle::base::CheckMul(angle::base::CheckMul(readPixelsArea.width, readPixelsArea.height),
+                              destInternalFormatInfo.pixelBytes);
+    angle::CheckedNumeric<size_t> checkedTotalBufferSize =
+        checkedSourceBufferSize + checkedDestBufferSize;
+
+    ANGLE_CHECK_GL_MATH(contextGL, checkedTotalBufferSize.IsValid());
+
+    size_t sourceBufferSize     = checkedSourceBufferSize.ValueOrDie();
     angle::MemoryBuffer *buffer = nullptr;
     ANGLE_CHECK_GL_ALLOC(contextGL,
-                         context->getScratchBuffer(sourceBufferSize + destBufferSize, &buffer));
+                         context->getScratchBuffer(checkedTotalBufferSize.ValueOrDie(), &buffer));
 
     uint8_t *sourceMemory = buffer->data();
     uint8_t *destMemory   = buffer->data() + sourceBufferSize;
