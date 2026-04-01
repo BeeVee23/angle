@@ -8903,6 +8903,40 @@ TEST_P(Texture2DTestES3, TextureRGBXDownload)
     ASSERT_GL_NO_ERROR();
 }
 
+// Regression test for a bug where D3D11 backend incorrectly computes the source row pitch
+// for GL_RGBX8_ANGLE textures during TexSubImage2D uploads from a PBO.
+TEST_P(Texture2DTestES3, TextureRGBXUploadPBO)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ANGLE_rgbx_internal_format"));
+
+    // The bug requires PBOs.
+    bool hasPBO = IsGLExtensionEnabled("GL_NV_pixel_buffer_object") || getClientMajorVersion() >= 3;
+    ANGLE_SKIP_TEST_IF(!hasPBO);
+
+    // GL_RGBX8_ANGLE is the internal format that triggers the bug.
+    constexpr GLint kWidth  = 256;
+    constexpr GLint kHeight = 256;
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBX8_ANGLE, kWidth, kHeight);
+    ASSERT_GL_NO_ERROR();
+
+    // Create a PBO with size matching GL_RGB (3 bytes per pixel).
+    // Validation expects kWidth * 3 * kHeight bytes.
+    // D3D11 backend will try to read kWidth * 4 * kHeight bytes.
+    GLsizeiptr pboSize = kWidth * 3 * kHeight;
+    GLBuffer pbo;
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, pbo);
+    glBufferData(GL_PIXEL_UNPACK_BUFFER, pboSize, nullptr, GL_STATIC_DRAW);
+
+    // This should trigger an OOB read in the D3D11 backend.
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kWidth, kHeight, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+
+    EXPECT_GL_NO_ERROR();
+}
+
 // When sampling a texture without an alpha channel, "1" is returned as the alpha value.
 // ES 3.0.4 table 3.24
 TEST_P(Texture2DTest, TextureLuminanceImplicitAlpha1)
