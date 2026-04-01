@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a9c6b1_6588860e",
+        "filename": "src/libANGLE/HandleAllocator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-01T05:02:17Z",
+      "side": 1,
+      "message": "Here is the example on how to enable the feature for the specific app: https://cs.android.com/android/platform/superproject/+/android-latest-release:external/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6525;drc\u003d315bd3ddc6611183701802cb610a903e5cf4120c",
+      "parentUuid": "897126d8_3953e1a5",
+      "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49858244_18d26c26",
         "filename": "src/libANGLE/HandleAllocator.cpp",
         "patchSetId": 1
