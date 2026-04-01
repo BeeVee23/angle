@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "877801d1_fc03898b",
+        "filename": "src/compiler/translator/ir/src/transform/scalarize_vec_and_mat_constructor_args.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-01T04:17:03Z",
+      "side": 1,
+      "message": "This callback is a \"getter\" for the components of a type, it could be called for matrices and vectors (columns of the matrix). I was divided between taking two callbacks, one for each, but they\u0027d have the same implementation in the `const_fold` case, so I opted for this.\n\nI added a comment to `util::construct_matrix_from_matrix` to clarify this.",
+      "parentUuid": "e2275633_1e39920d",
+      "revId": "00ddf8b93bbcb45b899e0717bef040ab29813064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad41507_3764ef2f",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-03-31T23:45:51Z",
       "side": 1,
       "message": "Can we update the comment to: except the component at diagnol",
+      "revId": "00ddf8b93bbcb45b899e0717bef040ab29813064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9e37c3_fc475129",
+        "filename": "src/compiler/translator/ir/src/util.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-01T04:17:03Z",
+      "side": 1,
+      "message": "Added a comment to all these functions at the top. I kept this one, but the comment above the function mentions the diagonal.",
+      "parentUuid": "7ad41507_3764ef2f",
       "revId": "00ddf8b93bbcb45b899e0717bef040ab29813064",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
