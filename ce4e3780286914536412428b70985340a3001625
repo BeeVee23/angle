@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25156254_1bd77214",
+        "filename": "src/libANGLE/renderer/metal/DisplayMtl.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-01T13:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f37e9f56_c90d0786",
+      "range": {
+        "startLine": 1266,
+        "startChar": 72,
+        "endLine": 1266,
+        "endChar": 88
+      },
+      "revId": "ce4e3780286914536412428b70985340a3001625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dda6e8a_db5568e5",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-03-30T16:55:13Z",
       "side": 1,
       "message": "Needs to be removed?",
+      "revId": "ce4e3780286914536412428b70985340a3001625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d221fb_cc3cc90a",
+        "filename": "src/libANGLE/renderer/metal/mtl_buffer_manager.mm",
+        "patchSetId": 11
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-01T13:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dda6e8a_db5568e5",
       "revId": "ce4e3780286914536412428b70985340a3001625",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
