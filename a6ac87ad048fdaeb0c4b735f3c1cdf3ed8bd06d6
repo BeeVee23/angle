@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a99696_8d5b37e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-01T23:46:15Z",
+      "side": 1,
+      "message": "Thanks for suggestion.\n\nAs we all agree, the best approach is for the app developer to make the necessary changes on app side. Thanks for making an effort to reach out to the app developer. I hope Google receives a positive response from the app when Google reaches out to them. \n\nIf we receive no positive response from the app side, I\u0027d like to consider a workaround using either the approach you suggested(which would require the other change) or featuring as Yuxin suggested. \n\nAlso, I didn\u0027t expect the potential memory problem when I created this patch. So I guess this patch doesn\u0027t need any further modification or additional work.\nI\u0027m going to resolve comments in this patch, if you don\u0027t mind. Thanks.",
+      "parentUuid": "02f52284_88d76c20",
+      "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897126d8_3953e1a5",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Here is the example on how to enable the feature for the specific app: https://cs.android.com/android/platform/superproject/+/android-latest-release:external/angle/src/libANGLE/renderer/vulkan/vk_renderer.cpp;l\u003d6525;drc\u003d315bd3ddc6611183701802cb610a903e5cf4120c",
       "parentUuid": "897126d8_3953e1a5",
+      "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d43ecda_243692af",
+        "filename": "src/libANGLE/HandleAllocator.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-01T23:46:15Z",
+      "side": 1,
+      "message": "Thanks for suggestion. As mentioned in the other comment, if we don\u0027t receive a positive response from the app side, it\u0027d better to revisit the suggestions.\nFor now, let me resolve this comment. Thanks.",
+      "parentUuid": "e7a9c6b1_6588860e",
       "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
