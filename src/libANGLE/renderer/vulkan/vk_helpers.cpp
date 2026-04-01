@@ -6122,26 +6122,29 @@ void ImageHelper::releaseImageFromShareContexts(Renderer *renderer,
                                                 ContextVk *contextVk,
                                                 UniqueSerial imageSiblingSerial)
 {
-    finalizeImageLayoutInShareContexts(renderer, contextVk, imageSiblingSerial);
+    finalizeImageLayoutInShareContexts(contextVk, imageSiblingSerial);
     contextVk->addToPendingImageGarbage(mUse, mAllocationSize);
     releaseImage(renderer);
 }
 
-void ImageHelper::finalizeImageLayoutInShareContexts(Renderer *renderer,
-                                                     ContextVk *contextVk,
+void ImageHelper::finalizeImageLayoutInShareContexts(ContextVk *contextVk,
                                                      UniqueSerial imageSiblingSerial)
 {
     if (contextVk && mImageSerial.valid())
     {
         for (auto context : contextVk->getShareGroup()->getContexts())
         {
-            vk::GetImpl(context.second)->finalizeImageLayout(this, imageSiblingSerial);
-        }
-        if (mUseTileMemory)
-        {
-            for (auto context : contextVk->getShareGroup()->getContexts())
+            ContextVk *sharedContextVk = vk::GetImpl(context.second);
+
+            sharedContextVk->finalizeImageLayout(this, imageSiblingSerial);
+
+            if (mUseTileMemory)
             {
-                vk::GetImpl(context.second)->removeImageWithTileMemory(this);
+                contextVk->removeImageWithTileMemory(this);
+            }
+            else
+            {
+                ASSERT(contextVk->isImageWithTileMemoryFinalized(this));
             }
         }
     }
@@ -11482,6 +11485,7 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
         ASSERT(src->useTileMemory());
         if (src->useTileMemory())
         {
+            contextVk->getShareGroup()->imageWillFallbackFromTileMemory(src);
             ANGLE_TRY(src->fallbackFromTileMemory(contextVk));
             ASSERT(src->canTransferFrom());
         }
