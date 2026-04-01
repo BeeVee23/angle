@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "769243e7_753358fe",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-01T13:42:24Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I agree that until a category\u0027s time becomes significant enough, splitting it doesn\u0027t provide much value",
+      "parentUuid": "dfd31b48_47a62b81",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396a9561_ccde85d2",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "\u003e How bad would it be if the counters are made atomic?\n\nI think you mean in terms of performance?\n\nI can check, but the problem is different.\n\nThe goal is to track **CPU wall time** of Vulkan API calls, so it must be a subset of `frame_wall_time`. So it must not track any Vulkan calls made from other threads.\n\nThe real alternative is to store counters in \"context\" instead making them `thread_local`. But there are problems not only in `vk_wrapper.h`, but also that trace test may use multiple contexts and make context-less calls (where context is Display).\n\nActually, current `--perf-counters` option has a problem that it only captures counters from a single context (whichever is current during `ANGLERenderTest::updatePerfCounters()` call).\n\nSo `vk*Api*` performance monitor counters are different from the rest. They are tracked per-thread and not per-context, and they do not have entries in the `angle::VulkanPerfCounters` structure.",
       "parentUuid": "396a9561_ccde85d2",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07696c59_9e40aaf3",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-01T13:42:24Z",
+      "side": 1,
+      "message": "Ack, I\u0027m not overly worried about it, especially since this tracking is normally disabled. I\u0027ll let Cody decide if any action is needed.",
+      "parentUuid": "67daaf47_d53c983b",
       "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
