@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dc4eb96_66ebcb1e",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T15:16:31Z",
+      "side": 1,
+      "message": "you mean in the above `if (devices !\u003d nullptr \u0026\u0026 found \u003c numEntries)` ?\n\nshould be correct as-is. the `++found` is outside the if to handle the query-case where devices is NULL, and driver returns device found count only.",
+      "parentUuid": "eaa57f78_0e769c2f",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 13
+      },
+      "revId": "8f6c34152c67e97598369abd2bc7b5cbbba789ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d337c5a_22ff1cdb",
         "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2026-03-13T19:13:23Z",
       "side": 1,
       "message": "```suggestion\n        if (requestForAll || requestForDefault)\n```",
+      "revId": "8f6c34152c67e97598369abd2bc7b5cbbba789ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3291ed_e9940dba",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T15:16:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d337c5a_22ff1cdb",
       "revId": "8f6c34152c67e97598369abd2bc7b5cbbba789ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2026-03-13T19:13:23Z",
       "side": 1,
       "message": "A little awkward, why not something like this?\n\n```\nif (requestForAll)\n    devices \u003d platformDevices;\nelse if (requestForDefault)\n    devices.push_back(platformDevices[0]); // maybe with a check if platformDevices.empty()?\nelse {\n    for (...) if (intersects()) push_back();\n}\n```",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 13
+      },
+      "revId": "8f6c34152c67e97598369abd2bc7b5cbbba789ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a12db67_4991b674",
+        "filename": "src/libANGLE/renderer/vulkan/CLPlatformVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-01T15:16:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84ca71ff_a43d80d2",
       "range": {
         "startLine": 188,
         "startChar": 0,
