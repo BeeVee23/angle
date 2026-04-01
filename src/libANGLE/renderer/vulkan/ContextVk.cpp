@@ -2603,20 +2603,25 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
         (vertexArrayVk->getState().getVertexAttributesTypeMask() & enabledAttribsMask) |
         (mState.getCurrentValuesTypeMask() & ~enabledAttribsMask);
 
-    const gl::AttribArray<VkVertexInputBindingDescription2EXT> &bindingDescs =
+    gl::AttribArray<VkVertexInputBindingDescription2EXT> &bindingDescs =
         vertexArrayVk->getVertexInputBindingDescs();
-    const gl::AttribArray<VkVertexInputAttributeDescription2EXT> &attributeDescs =
+    gl::AttribArray<VkVertexInputAttributeDescription2EXT> &attributeDescs =
         vertexArrayVk->getVertexInputAttribDescs();
 
-    mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
-                                             attributeDescs.data());
-
-    if (ANGLE_UNLIKELY((vertexAttributesTypeMask & programActiveAttribsTypeMask) !=
-                       programAttribsTypeMask))
+    if (ANGLE_LIKELY((vertexAttributesTypeMask & programActiveAttribsTypeMask) !=
+                     programAttribsTypeMask))
     {
-        ALOG("memcpy attributeDescs: vertexAttributesTypeMask=0x%lX, programAttribsTypeMask=0x%lX",
-             (vertexAttributesTypeMask & programActiveAttribsTypeMask).bits(),
-             programAttribsTypeMask.bits());
+        mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
+                                                 attributeDescs.data());
+    }
+    else
+    {
+        // Most real world usage rarely have mismatched types. If it does, typically only one
+        // mismatch. For performance reasons, we choose to simply modify vertexArrayVk's descs in
+        // place and then restore them instead of making a local copy. This way less data is copied.
+        gl::AttribArray<uint32_t> originalBindingStrides;
+        gl::AttribArray<VkFormat> originalAttribFormats;
+        gl::AttributesMask mismatchingTypeAttribMask;
 
         for (size_t attribIndex : activeAttribLocations)
         {
@@ -2626,13 +2631,15 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
                 gl::GetComponentTypeMask(programAttribsTypeMask, attribIndex);
 
             // Set stride to 0 for mismatching formats between the program's declared attribute and
-            // that which is specified in glVertexAttribPointer.  See comment in vk_cache_utils.cpp
+            // that which is specified in glVertexAttribPointer. See comment in vk_cache_utils.cpp
             // (initializePipeline) for more details.
             const bool mismatchingType = attribType != programAttribType;
             if (mismatchingType)
             {
-                VkVertexInputBindingDescription2EXT bindingDesc     = bindingDescs[attribIndex];
-                VkVertexInputAttributeDescription2EXT attributeDesc = attributeDescs[attribIndex];
+                // Save original vertex array attributes
+                mismatchingTypeAttribMask.set(attribIndex);
+                originalBindingStrides[attribIndex] = bindingDescs[attribIndex].stride;
+                originalAttribFormats[attribIndex]  = attributeDescs[attribIndex].format;
 
                 angle::FormatID originalFormatID =
                     vertexArrayVk->getCurrentArrayBufferFormatID(attribIndex);
@@ -2640,10 +2647,10 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
                 if (programAttribType == gl::ComponentType::Float ||
                     attribType == gl::ComponentType::Float)
                 {
-                    bindingDesc.stride = 0;
+                    bindingDescs[attribIndex].stride = 0;
                     angle::FormatID patchFormatID =
                         vk::PatchVertexAttribComponentType(originalFormatID, programAttribType);
-                    attributeDesc.format =
+                    attributeDescs[attribIndex].format =
                         mRenderer->getFormat(patchFormatID).getActualBufferVkFormat(mRenderer);
                 }
                 else
@@ -2654,11 +2661,20 @@ angle::Result ContextVk::handleDirtyGraphicsVertexBuffersVertexInputDynamicState
                     // match the bit width.
                     angle::FormatID convertedFormatID = gl::ConvertFormatSignedness(intendedFormat);
                     const vk::Format &convertedFormat = mRenderer->getFormat(convertedFormatID);
-                    attributeDesc.format = convertedFormat.getActualBufferVkFormat(mRenderer);
+                    attributeDescs[attribIndex].format =
+                        convertedFormat.getActualBufferVkFormat(mRenderer);
                 }
-
-                mRenderPassCommandBuffer->setVertexInput(1, &bindingDesc, 1, &attributeDesc);
             }
+        }
+
+        mRenderPassCommandBuffer->setVertexInput(maxAttrib, bindingDescs.data(), maxAttrib,
+                                                 attributeDescs.data());
+
+        // Restore vertex array attributes
+        for (size_t attribIndex : mismatchingTypeAttribMask)
+        {
+            bindingDescs[attribIndex].stride   = originalBindingStrides[attribIndex];
+            attributeDescs[attribIndex].format = originalAttribFormats[attribIndex];
         }
     }
 
