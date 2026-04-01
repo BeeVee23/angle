@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e4bdc7_0a932441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-01T14:03:40Z",
+      "side": 1,
+      "message": "Unaligned accèss is needed, will refine.",
+      "revId": "fe99d0e65c2044ed7a7d136803c18c27f390e459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
