@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02f52284_88d76c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-01T17:13:52Z",
+      "side": 1,
+      "message": "If you really have to workaround the app bug, my suggestion is at context start time, you just allocate lots of textures and then delete them, so that mReleasedList is filled with many released handles. With your other change https://chromium-review.git.corp.google.com/c/angle/angle/+/7712789, that should prevent the same object ID gets immediately reused. This way, the workaround will be simple and non-intrusive.",
+      "revId": "a6ac87ad048fdaeb0c4b735f3c1cdf3ed8bd06d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "897126d8_3953e1a5",
         "filename": "src/libANGLE/HandleAllocator.cpp",
         "patchSetId": 1
