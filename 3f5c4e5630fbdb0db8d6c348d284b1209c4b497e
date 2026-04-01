@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c98456_38c74035",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-01T03:30:56Z",
+      "side": 1,
+      "message": "Can we add some comment here explaining the bit operation here? Especially why we need the `mState.getCurrentValuesTypeMask() \u0026 ~enabledAttribsMask`.",
+      "revId": "3f5c4e5630fbdb0db8d6c348d284b1209c4b497e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
