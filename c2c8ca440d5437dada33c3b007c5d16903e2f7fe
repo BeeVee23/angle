@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35717a66_c806aaef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-01T05:36:14Z",
+      "side": 1,
+      "message": "Accept Gerrit-suggested reviewer -\u003e Shahbaz to review, please.",
+      "revId": "c2c8ca440d5437dada33c3b007c5d16903e2f7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
