@@ -245,7 +245,8 @@ angle::Result MemoryObjectVk::createImage(
 
     // TODO(jmadill, spang): Memory sub-allocation. http://anglebug.com/40096464
     ASSERT(offset == 0);
-    ASSERT(externalMemoryRequirements.size == mSize);
+    ANGLE_VK_CHECK(contextVk, externalMemoryRequirements.size == mSize,
+                   VK_ERROR_FORMAT_NOT_SUPPORTED);
 
     VkMemoryPropertyFlags flags = hasProtectedContent ? VK_MEMORY_PROPERTY_PROTECTED_BIT : 0;
     ANGLE_TRY(image->initExternalMemory(contextVk, renderer->getMemoryProperties(),
