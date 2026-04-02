@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0919f3c3_fdfee9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T20:36:14Z",
+      "side": 1,
+      "message": "I was thinking of implementing something, and my initial idea would have broken this so I went ahead and added the validation for it.\n\nI think a lot of the validation later can be done in the same pass, so I added a pass based on that. The next CL in the chain is a quick demo of that.",
+      "revId": "ff0e2bacebcf50c074f5f64ea536a8ad68a6f2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
