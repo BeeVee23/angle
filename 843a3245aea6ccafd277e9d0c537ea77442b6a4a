@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13be1790_29d613d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-02T17:20:44Z",
+      "side": 1,
+      "message": "Note this causes crashes in final_fantasy trace:\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-pixel4-perf/10446/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-pixel6-perf/6956/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/linux-intel-uhd630-perf/7711/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/linux-nvidia-gtx1660-perf/7770/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/win10-intel-uhd630-perf/7657/overview\nhttps://ci.chromium.org/ui/p/angle/builders/ci/win10-nvidia-gtx1660-perf/7692/overview\n```\n[ RUN      ] TraceTest.final_fantasy\nangle::PrintStackBacktrace() at crash_handler_posix.cpp:504\nangle::Handler(int) at crash_handler_posix.cpp:665\n__restore_rt at libc_sigaction.c:?\n__memcpy_avx_unaligned_erms at memmove-vec-unaligned-erms.S:592\nUpdateClientBufferData at trace_fixture.cpp:504\nReplayContext1Frame23() at final_fantasy_context1_003.cpp:3949\nReplayFrame at final_fantasy_context1.cpp:101\n(anonymous namespace)::TracePerfTest::drawBenchmark() at TracePerfTest.cpp:1672\nANGLERenderTest::step() at ANGLEPerfTest.cpp:1346\nANGLEPerfTest::runTrial(double, int, ANGLEPerfTest::RunTrialPolicy) at ANGLEPerfTest.cpp:?\nANGLEPerfTest::run() at ANGLEPerfTest.cpp:374\n```",
+      "revId": "843a3245aea6ccafd277e9d0c537ea77442b6a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
