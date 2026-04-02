@@ -2070,6 +2070,9 @@ angle::Result Texture::bindTexImageFromSurface(Context *context, egl::Surface *s
 {
     ASSERT(surface);
     ASSERT(!mBoundSurface);
+
+    ANGLE_TRY(mTexture->bindTexImage(context, surface));
+
     mBoundSurface = surface;
 
     // Set the image info to the size and format of the surface
@@ -2077,8 +2080,6 @@ angle::Result Texture::bindTexImageFromSurface(Context *context, egl::Surface *s
     ImageDesc desc(surface->getSize(), surface->getBindTexImageFormat(), InitState::Initialized);
     mState.setImageDesc(NonCubeTextureTypeToTarget(mState.mType), 0, desc);
     mState.mHasProtectedContent = surface->hasProtectedContent();
-
-    ANGLE_TRY(mTexture->bindTexImage(context, surface));
 
     signalDirtyStorage(InitState::Initialized);
     return angle::Result::Continue;
