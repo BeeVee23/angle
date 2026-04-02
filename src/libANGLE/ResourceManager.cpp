@@ -44,10 +44,8 @@ bool AllocateEmptyObject(HandleAllocator *handleAllocator,
 
 }  // anonymous namespace
 
-ResourceManagerBase::ResourceManagerBase()
-    : mHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES,
-                       gl::HandleAllocator::RecycleStrategy::kImmediate),
-      mRefCount(1)
+ResourceManagerBase::ResourceManagerBase(gl::HandleAllocator::RecycleStrategy recycleStrategy)
+    : mHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES, recycleStrategy), mRefCount(1)
 {}
 
 ResourceManagerBase::~ResourceManagerBase() = default;
@@ -145,7 +143,9 @@ Buffer *BufferManager::getBuffer(BufferID handle) const
 
 // ShaderProgramManager Implementation.
 
-ShaderProgramManager::ShaderProgramManager() {}
+ShaderProgramManager::ShaderProgramManager()
+    : ResourceManagerBase(gl::HandleAllocator::RecycleStrategy::kImmediate)
+{}
 
 ShaderProgramManager::~ShaderProgramManager()
 {
@@ -463,7 +463,9 @@ ProgramPipeline *ProgramPipelineManager::getProgramPipeline(ProgramPipelineID ha
 
 // MemoryObjectManager Implementation.
 
-MemoryObjectManager::MemoryObjectManager() {}
+MemoryObjectManager::MemoryObjectManager()
+    : ResourceManagerBase(gl::HandleAllocator::RecycleStrategy::kImmediate)
+{}
 
 MemoryObjectManager::~MemoryObjectManager()
 {
@@ -522,7 +524,9 @@ MemoryObject *MemoryObjectManager::getMemoryObject(MemoryObjectID handle) const
 
 // SemaphoreManager Implementation.
 
-SemaphoreManager::SemaphoreManager() {}
+SemaphoreManager::SemaphoreManager()
+    : ResourceManagerBase(gl::HandleAllocator::RecycleStrategy::kImmediate)
+{}
 
 SemaphoreManager::~SemaphoreManager()
 {
