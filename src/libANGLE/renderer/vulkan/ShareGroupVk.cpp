@@ -393,4 +393,69 @@ void ShareGroupVk::logBufferPools() const
         }
     }
 }
+<<<<<<< HEAD   (0fe2ac00168e8116a4d2f909326ab54bf1032ec4 Tests: Add Bingo Bash trace)
+||||||| BASE   (4e6cb88849869074588cc2e74ef7dec42a71f122 Remove win-x86-test infra/specs entries)
+
+void ShareGroupVk::imageWillFallbackFromTileMemory(vk::ImageHelper *image)
+{
+    ASSERT(image->useTileMemory());
+    for (auto context : mState.getContexts())
+    {
+        ContextVk *contextVk = vk::GetImpl(context.second);
+        contextVk->finalizeImageLayout(image, {});
+        contextVk->removeImageWithTileMemory(image);
+    }
+}
+=======
+
+void ShareGroupVk::imageWillFallbackFromTileMemory(vk::ImageHelper *image)
+{
+    ASSERT(image->useTileMemory());
+    ASSERT(!image->isForeignImage());
+
+    finalizeImageLayoutInAllSharedContexts(image);
+}
+
+void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image)
+{
+    if (image->useTileMemory())
+    {
+        for (auto context : mState.getContexts())
+        {
+            ContextVk *sharedContextVk = vk::GetImpl(context.second);
+            sharedContextVk->removeImageWithTileMemory(image);
+        }
+    }
+
+    vk::ImageRenderPassUsage &ImageRenderPassUsage = image->getRenderPassUsage();
+    if (ImageRenderPassUsage.hasAttachmentUsage() || image->isForeignImage())
+    {
+        for (auto context : mState.getContexts())
+        {
+            ContextVk *sharedContextVk = vk::GetImpl(context.second);
+            bool finalized             = sharedContextVk->finalizeImageLayout(image);
+
+            if ((finalized && ImageRenderPassUsage.hasAttachmentUsage()) ||
+                (image->isForeignImage() && !image->isReleasedToForeign()))
+            {
+                // Note: Foreign images may be shared between different textures. If another texture
+                // starts to use the image while the barrier-to-foreign is cached in the context, it
+                // will attempt to acquire the image from foreign while the release is still cached.
+                // A submission is made to finalize the queue family ownership transfer back to
+                // foreign.
+                //
+                // Similarly, if an image is used in two active render passes in two contexts. If we
+                // close one renderPass, the other renderPass may rely on previous renderPass's
+                // layout transition barrier. A submission will ensure previous barrier gets flushed
+                // out so that VVL will not complain. Note that one image used in two contexts
+                // simultaneously is a bit tricky, this is not rock solid to avoid image layout VVL,
+                // but should solve some usage cases at least.
+                (void)sharedContextVk->flushAndSubmitCommands(
+                    nullptr, nullptr, QueueSubmitReason::ForeignImageRelease);
+                ASSERT(!sharedContextVk->hasForeignImagesToTransition());
+            }
+        }
+    }
+}
+>>>>>>> CHANGE (7b35f701dad8e2c5a40016586dc56a1ecc9b954b Vulkan: Fix potential UAF with EGLImage sibling deletion)
 }  // namespace rx

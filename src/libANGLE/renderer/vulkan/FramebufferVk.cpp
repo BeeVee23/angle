@@ -472,6 +472,14 @@ void FramebufferVk::destroy(const gl::Context *context)
 
     if (mFragmentShadingRateImage.valid())
     {
+<<<<<<< HEAD   (0fe2ac00168e8116a4d2f909326ab54bf1032ec4 Tests: Add Bingo Bash trace)
+||||||| BASE   (4e6cb88849869074588cc2e74ef7dec42a71f122 Remove win-x86-test infra/specs entries)
+        contextVk->finalizeImageLayout(&mFragmentShadingRateImage, {});
+
+=======
+        contextVk->finalizeImageLayout(&mFragmentShadingRateImage);
+
+>>>>>>> CHANGE (7b35f701dad8e2c5a40016586dc56a1ecc9b954b Vulkan: Fix potential UAF with EGLImage sibling deletion)
         vk::Renderer *renderer = contextVk->getRenderer();
         mFragmentShadingRateImageView.release(renderer, mFragmentShadingRateImage.getResourceUse());
         mFragmentShadingRateImage.releaseImage(renderer);
@@ -3551,12 +3559,15 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
     // Go through deferred clears and add them to the list of attachments to clear.  If any
     // attachment is unused, skip the clear.  clearWithLoadOp will follow and move the remaining
     // clears up to loadOp.
+    //
+    // If attachment is already finalized, we can't use loadOp to do clear.
     vk::PackedAttachmentIndex colorIndexVk(0);
     for (size_t colorIndexGL : mState.getColorAttachmentsMask())
     {
         if (clears->getColorMask().test(colorIndexGL))
         {
             if (renderPassCommands->hasAnyColorAccess(colorIndexVk) ||
+                renderPassCommands->hasColorAttachmentFinalized(colorIndexVk) ||
                 renderPassCommands->getRenderPassDesc().hasColorUnresolveAttachment(colorIndexGL) ||
                 !optimizeWithLoadOp)
             {
@@ -3592,6 +3603,7 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
     dsClearValue.depthStencil.stencil = clears->getStencilValue();
     if (clears->testDepth() &&
         (renderPassCommands->hasAnyDepthAccess() ||
+         renderPassCommands->hasDepthAttachmentFinalized() ||
          renderPassCommands->getRenderPassDesc().hasDepthUnresolveAttachment() ||
          !optimizeWithLoadOp))
     {
@@ -3604,6 +3616,7 @@ void FramebufferVk::clearWithCommand(ContextVk *contextVk,
 
     if (clears->testStencil() &&
         (renderPassCommands->hasAnyStencilAccess() ||
+         renderPassCommands->hasStencilAttachmentFinalized() ||
          renderPassCommands->getRenderPassDesc().hasStencilUnresolveAttachment() ||
          !optimizeWithLoadOp))
     {

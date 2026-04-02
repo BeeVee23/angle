@@ -106,6 +106,15 @@ class ShareGroupVk : public ShareGroupImpl
     void onFrameBoundary();
     uint32_t getCurrentFrameCount() const { return mCurrentFrameCount; }
 
+<<<<<<< HEAD   (0fe2ac00168e8116a4d2f909326ab54bf1032ec4 Tests: Add Bingo Bash trace)
+||||||| BASE   (4e6cb88849869074588cc2e74ef7dec42a71f122 Remove win-x86-test infra/specs entries)
+    void imageWillFallbackFromTileMemory(vk::ImageHelper *image);
+
+=======
+    void imageWillFallbackFromTileMemory(vk::ImageHelper *image);
+    void finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image);
+
+>>>>>>> CHANGE (7b35f701dad8e2c5a40016586dc56a1ecc9b954b Vulkan: Fix potential UAF with EGLImage sibling deletion)
   private:
     angle::Result updateContextsPriority(ContextVk *contextVk, egl::ContextPriority newPriority);
 
