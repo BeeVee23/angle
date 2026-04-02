@@ -120,7 +120,7 @@ void TypedResourceManager<ResourceType, ImplT, IDType, RecycleStrategy>::deleteO
 template class TypedResourceManager<Buffer,
                                     BufferManager,
                                     BufferID,
-                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+                                    gl::HandleAllocator::RecycleStrategy::kDeferred>;
 template class TypedResourceManager<Texture,
                                     TextureManager,
                                     TextureID,
@@ -171,6 +171,11 @@ bool BufferManager::createBuffer(BufferID *outBuffer)
 Buffer *BufferManager::getBuffer(BufferID handle) const
 {
     return mObjectMap.query(handle);
+}
+
+void BufferManager::recycleBuffer(BufferID handle)
+{
+    mHandleAllocator.recycleHandle(handle.value);
 }
 
 // ShaderProgramManager Implementation.
