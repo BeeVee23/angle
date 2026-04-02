@@ -23,13 +23,13 @@
 //   - No identical types with different IDs: validate_no_identical_types_with_different_ids()
 //   - Validate that ImageType fields are valid in combination with ImageDimension:
 //     validate_image_types()
+//   - No operations should have entirely constant arguments, that should be folded (and
+//     transformations shouldn't retintroduce it): validate_no_constant_foldable_instructions()
 
 // TODO(http://anglebug.com/349994211): to validate:
 //   - Referenced IDs are not dead-code-eliminated: Checking against max_*_count can be paird with a
 //     look up and checking that !is_dead_code_eliminated
 //   - If there's a cached "has side effect", that it's correct.
-//   - No operations should have entirely constant arguments, that should be folded (and
-//     transformations shouldn't retintroduce it)
 //   - Catch misuse of built-in names.
 //   - Precision is not applied to types that don't are not applicable.  It _is_ applied to types
 //     that are applicable (including uniforms and samplers for example).  Needs to work to make
@@ -257,6 +257,7 @@ impl<'a> Validator<'a> {
         self.validate_all_registers_are_declared_in_scope();
         self.validate_no_identical_types_with_different_ids();
         self.validate_image_types();
+        self.validate_no_constant_foldable_instructions();
         self.validate_no_dead_code();
         self.validate_all_branch_instructions_have_valid_target();
         self.validate_merge_block_with_input();
@@ -1152,6 +1153,116 @@ impl<'a> Validator<'a> {
                     ));
                 }
             }
+        }
+    }
+
+    fn validate_no_constant_foldable_instructions(&self) {
+        traverser::visitor::for_each_instruction(
+            &mut (),
+            &self.ir.function_entries,
+            &|_, instruction| {
+                let (opcode, _result) = instruction.get_op_and_result(&self.ir.meta);
+                self.validate_no_constant_foldable_instruction(opcode);
+            },
+        );
+    }
+
+    fn validate_no_constant_foldable_instruction(&self, opcode: &OpCode) {
+        match opcode {
+            OpCode::Binary(_, lhs, rhs) => {
+                self.validate_not_all_args_are_constant(opcode, &[*lhs, *rhs]);
+            }
+            OpCode::Unary(_, param) => {
+                self.validate_not_all_args_are_constant(opcode, &[*param]);
+            }
+            OpCode::BuiltIn(built_in_opcode, params) if built_in_opcode.may_const_fold() => {
+                self.validate_not_all_args_are_constant(opcode, params);
+            }
+
+            OpCode::ConstructVectorFromMultiple(params)
+            | OpCode::ConstructMatrixFromMultiple(params)
+            | OpCode::ConstructStruct(params)
+            | OpCode::ConstructArray(params) => {
+                self.validate_not_all_args_are_constant(opcode, params);
+            }
+
+            OpCode::ConstructScalarFromScalar(param)
+            | OpCode::ConstructVectorFromScalar(param)
+            | OpCode::ConstructMatrixFromScalar(param)
+            | OpCode::ConstructMatrixFromMatrix(param) => {
+                self.validate_not_all_args_are_constant(opcode, &[*param]);
+            }
+
+            OpCode::ExtractVectorComponent(param, _)
+            | OpCode::ExtractVectorComponentMulti(param, _)
+            | OpCode::ExtractStructField(param, _) => {
+                self.validate_not_all_args_are_constant(opcode, &[*param]);
+            }
+
+            OpCode::ExtractVectorComponentDynamic(indexed, index)
+            | OpCode::ExtractMatrixColumn(indexed, index)
+            | OpCode::ExtractArrayElement(indexed, index) => {
+                self.validate_not_all_args_are_constant(opcode, &[*indexed, *index]);
+            }
+
+            OpCode::AccessVectorComponent(param, _)
+            | OpCode::AccessVectorComponentMulti(param, _)
+            | OpCode::AccessStructField(param, _) => {
+                self.validate_not_all_args_are_constant(opcode, &[*param]);
+            }
+
+            OpCode::AccessVectorComponentDynamic(indexed, index)
+            | OpCode::AccessMatrixColumn(indexed, index)
+            | OpCode::AccessArrayElement(indexed, index) => {
+                self.validate_not_all_args_are_constant(opcode, &[*indexed, *index]);
+            }
+
+            OpCode::If(if_condition) => {
+                self.validate_not_all_args_are_constant(opcode, &[*if_condition]);
+            }
+            OpCode::LoopIf(loopif_condition) => {
+                self.validate_not_all_args_are_constant(opcode, &[*loopif_condition]);
+            }
+
+            OpCode::Switch(switch_condition, case_values) => {
+                if case_values.is_empty() || case_values.iter().all(Option::is_none) {
+                    self.on_error(format_args!(
+                        "operation {:?} could be constant folded. Switch operation has no case \
+                         values, Switch instruction should be removed",
+                        opcode
+                    ));
+                }
+
+                if let Id::Constant(switch_condition_constant_id) = switch_condition.id {
+                    for case_value_id in case_values.iter().flatten() {
+                        if switch_condition_constant_id != *case_value_id {
+                            self.on_error(format_args!(
+                                "operation {:?} could be constant folded. Case value does not \
+                                 match with switch condition constant, case should be removed",
+                                opcode
+                            ));
+                        }
+                    }
+                }
+            }
+            // Other instructions can't be constant folded.
+            _ => {}
+        };
+    }
+
+    fn validate_not_all_args_are_constant(&self, opcode: &OpCode, instruction_args: &[TypedId]) {
+        let mut all_args_are_constant = true;
+        for arg in instruction_args {
+            if !matches!(arg.id, Id::Constant(_)) {
+                all_args_are_constant = false;
+                break;
+            }
+        }
+        if all_args_are_constant {
+            self.on_error(format_args!(
+                "operation {:?} contains only constant arguments, they should be constant folded",
+                opcode
+            ));
         }
     }
 
