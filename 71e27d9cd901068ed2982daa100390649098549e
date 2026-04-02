@@ -34,6 +34,24 @@
       "parentUuid": "49c37dc4_eb697df5",
       "revId": "71e27d9cd901068ed2982daa100390649098549e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7589ad63_a164b3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-02T04:25:52Z",
+      "side": 1,
+      "message": "Thanks!\n\nBy the way, I believe the test failure is not caused by this patch. Several tests including HandleAllocatorTest timed out. It seems that a shard didn\u0027t even start because the system was unstable(?) for some reason.",
+      "parentUuid": "f4336698_48f2d84c",
+      "revId": "71e27d9cd901068ed2982daa100390649098549e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
