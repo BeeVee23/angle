@@ -331,10 +331,6 @@ TIntermNode *EmitDitheringBlock(TCompiler *compiler,
     //     }
 
     TIntermTyped *ditherControl = specConst->getDither();
-    if (ditherControl == nullptr)
-    {
-        ditherControl = driverUniforms->getDither();
-    }
 
     // if (dither != 0)
     TIntermTyped *ifAnyDitherCondition =

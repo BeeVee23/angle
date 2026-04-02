@@ -613,12 +613,6 @@ struct PackedPreRasterizationAndFragmentStates final
         uint32_t padding : 1;
     } bits;
 
-    // Affecting specialization constants
-    static_assert(gl::IMPLEMENTATION_MAX_DRAW_BUFFERS <= 8,
-                  "2 bits per draw buffer is needed for dither emulation");
-    uint16_t emulatedDitherControl;
-    uint16_t padding;
-
     // Affecting VkPipelineDepthStencilStateCreateInfo
     // Dynamic in VK_EXT_extended_dynamic_state
     PackedStencilOpState front;
@@ -627,7 +621,7 @@ struct PackedPreRasterizationAndFragmentStates final
 
 constexpr size_t kPackedPreRasterizationAndFragmentStatesSize =
     sizeof(PackedPreRasterizationAndFragmentStates);
-static_assert(kPackedPreRasterizationAndFragmentStatesSize == 12, "Size check failed");
+static_assert(kPackedPreRasterizationAndFragmentStatesSize == 8, "Size check failed");
 
 struct PackedMultisampleAndSubpassState final
 {
@@ -778,11 +772,9 @@ struct GraphicsPipelineShadersVulkanStructs
     VkPipelineRasterizationLineStateCreateInfoEXT rasterLineState                 = {};
     VkPipelineRasterizationProvokingVertexStateCreateInfoEXT provokingVertexState = {};
     VkPipelineRasterizationStateStreamCreateInfoEXT rasterStreamState             = {};
-    VkSpecializationInfo specializationInfo                                       = {};
 
     // Support storage
     angle::FixedVector<VkPipelineShaderStageCreateInfo, 5> shaderStages;
-    SpecializationConstantMap<VkSpecializationMapEntry> specializationEntries;
 };
 
 struct GraphicsPipelineSharedNonVertexInputVulkanStructs
@@ -880,10 +872,7 @@ class PipelineHelper;
 struct GraphicsPipelineShadersInfo final
 {
   public:
-    GraphicsPipelineShadersInfo(const ShaderModuleMap *shaders,
-                                const SpecializationConstants *specConsts)
-        : mShaders(shaders), mSpecConsts(specConsts)
-    {}
+    GraphicsPipelineShadersInfo(const ShaderModuleMap *shaders) : mShaders(shaders) {}
     GraphicsPipelineShadersInfo(vk::PipelineHelper *pipelineLibrary)
         : mPipelineLibrary(pipelineLibrary)
     {}
@@ -894,7 +883,6 @@ struct GraphicsPipelineShadersInfo final
   private:
     // If the shaders state should be directly specified in the final pipeline.
     const ShaderModuleMap *mShaders            = nullptr;
-    const SpecializationConstants *mSpecConsts = nullptr;
 
     // If the shaders state is provided via a pipeline library.
     vk::PipelineHelper *mPipelineLibrary = nullptr;
@@ -1101,9 +1089,6 @@ class GraphicsPipelineDesc final
     void setSubpass(uint32_t subpass);
     uint32_t getSubpass() const;
 
-    void updateEmulatedDitherControl(GraphicsPipelineTransitionBits *transition, uint16_t value);
-    uint32_t getEmulatedDitherControl() const { return mShaders.shaders.emulatedDitherControl; }
-
     bool isLegacyDitherEnabled() const
     {
         return mSharedNonVertexInput.renderPass.isLegacyDitherEnabled();
@@ -1158,7 +1143,6 @@ class GraphicsPipelineDesc final
     void initializePipelineShadersState(
         ErrorContext *context,
         const ShaderModuleMap &shaders,
-        const SpecializationConstants &specConsts,
         GraphicsPipelineShadersVulkanStructs *stateOut,
         GraphicsPipelineDynamicStateList *dynamicStateListOut) const;
 
@@ -1548,7 +1532,6 @@ class CreateMonolithicPipelineTask : public ErrorContext, public angle::Closure
                                  const PipelineCacheAccess &pipelineCache,
                                  const PipelineLayout &pipelineLayout,
                                  const ShaderModuleMap &shaders,
-                                 const SpecializationConstants &specConsts,
                                  const GraphicsPipelineDesc &desc);
 
     // The compatible render pass is set only when the task is ready to run.  This is because the
@@ -1577,7 +1560,6 @@ class CreateMonolithicPipelineTask : public ErrorContext, public angle::Closure
     const RenderPass *mCompatibleRenderPass;
     const PipelineLayout &mPipelineLayout;
     const ShaderModuleMap &mShaders;
-    SpecializationConstants mSpecConsts;
     GraphicsPipelineDesc mDesc;
 
     // Results

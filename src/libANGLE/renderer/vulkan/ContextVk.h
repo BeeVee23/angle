@@ -472,6 +472,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     const VkClearValue &getClearDepthStencilValue() const;
     gl::BlendStateExt::ColorMaskStorage::Type getClearColorMasks() const;
     const VkRect2D &getScissor() const { return mScissor; }
+    uint16_t getEmulatedDitherControl() { return mEmulatedDitherControl; }
     angle::Result getIncompleteTexture(const gl::Context *context,
                                        gl::TextureType type,
                                        gl::SamplerFormat format,
@@ -1691,6 +1692,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     // Viewport and scissor are handled as dynamic state.
     VkViewport mViewport;
     VkRect2D mScissor;
+
+    // Used for dithering emulations
+    uint16_t mEmulatedDitherControl;
 
     VulkanCacheStats mVulkanCacheStats;
 

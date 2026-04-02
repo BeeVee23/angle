@@ -26,14 +26,14 @@ constexpr const char kDepthRange[]       = "depthRange";
 constexpr const char kRenderArea[]       = "renderArea";
 constexpr const char kFlipXY[]           = "flipXY";
 constexpr const char kMisc[]             = "misc";
-constexpr const char kDither[]           = "dither";
 constexpr const char kAcbBufferOffsets[] = "acbBufferOffsets";
+constexpr const char kUnused[]           = "unused";
 
 // Extended uniforms
 constexpr const char kXfbBufferOffsets[]       = "xfbBufferOffsets";
 constexpr const char kXfbVerticesPerInstance[] = "xfbVerticesPerInstance";
-constexpr const char kUnused[]                 = "unused";
-constexpr const char kUnused2[]                = "unused2";
+constexpr const char kXfbUnused[]              = "xfbUnused";
+constexpr const char kXfbUnused2[]             = "xfbUnused2";
 }  // anonymous namespace
 
 // Class DriverUniform
@@ -81,7 +81,7 @@ TFieldList *DriverUniform::createUniformFields(TSymbolTable *symbolTable)
         kRenderArea,
         kFlipXY,
         kMisc,
-        kDither,
+        kUnused,
         kAcbBufferOffsets,
     }};
 
@@ -97,7 +97,7 @@ TFieldList *DriverUniform::createUniformFields(TSymbolTable *symbolTable)
         new TType(EbtUInt, EbpHigh, EvqGlobal),
         // misc: Various bits of state
         new TType(EbtUInt, EbpHigh, EvqGlobal),
-        // emulated dither: ushort
+        // unused: uint
         new TType(EbtUInt, EbpHigh, EvqGlobal),
         // acbBufferOffsets: Packed ubyte8
         new TType(EbtUInt, EbpHigh, EvqGlobal, 2),
@@ -303,11 +303,6 @@ TIntermTyped *DriverUniform::getNegFlipXY(TSymbolTable *symbolTable, DriverUnifo
     return new TIntermBinary(EOpMul, flipXY, CreateVecNode(kMultiplier.data(), 2, EbpLow));
 }
 
-TIntermTyped *DriverUniform::getDither() const
-{
-    return createDriverUniformRef(kDither);
-}
-
 TIntermTyped *DriverUniform::getSwapXY() const
 {
     TIntermTyped *miscRef = createDriverUniformRef(kMisc);
@@ -411,7 +406,7 @@ TFieldList *DriverUniformExtended::createUniformFields(TSymbolTable *symbolTable
     constexpr size_t kNumGraphicsDriverUniformsExt = 4;
     constexpr std::array<const char *, kNumGraphicsDriverUniformsExt>
         kGraphicsDriverUniformNamesExt = {
-            {kXfbBufferOffsets, kXfbVerticesPerInstance, kUnused, kUnused2}};
+            {kXfbBufferOffsets, kXfbVerticesPerInstance, kXfbUnused, kXfbUnused2}};
 
     const std::array<TType *, kNumGraphicsDriverUniformsExt> kDriverUniformTypesExt = {{
         // xfbBufferOffsets: uvec4
