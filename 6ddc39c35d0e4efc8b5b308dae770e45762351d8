@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bdd44ab_4ec54030",
+        "filename": "src/compiler/translator/glsl/TranslatorESSL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T15:16:26Z",
+      "side": 1,
+      "message": "Done: https://chromium-review.googlesource.com/c/angle/angle/+/7726921",
+      "parentUuid": "1d5b3d0f_3b1be19c",
+      "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e15e9859_fc54c0b4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8e39e9_2cddd8f9",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5107,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T15:16:26Z",
+      "side": 1,
+      "message": "Yes. They are unrelated to this CL really, just came here because I was porting the compiler tests and they were in the same file.",
+      "parentUuid": "e15e9859_fc54c0b4",
+      "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f690557f_ba7dee90",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-04-02T06:01:40Z",
       "side": 1,
       "message": "Should this be `kMaxCallStackDepth + 10`?",
+      "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b93f65_525d43c2",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5483,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T15:16:26Z",
+      "side": 1,
+      "message": "Yes, thanks for catching it!",
+      "parentUuid": "f690557f_ba7dee90",
       "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "original code uses 1024 as the limit for backends other than vulkan and metal. Do we not want to keep using 1024 for those backends after the change?",
       "revId": "996be1a799bfc35fa5bd3d5bdb86585f56a102d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209b1bef_75068ab1",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T15:16:26Z",
+      "side": 0,
+      "message": "No I don\u0027t think that makes sense. 255 is already too many args, I think for consistency across the web it makes sense to just lower it everywhere to 255.\n\nI split this change too: https://chromium-review.googlesource.com/c/angle/angle/+/7726922",
+      "parentUuid": "3b5d79e1_b0c2d184",
+      "revId": "996be1a799bfc35fa5bd3d5bdb86585f56a102d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
