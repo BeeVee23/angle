@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9138d42c_b158fc8d",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T15:50:31Z",
+      "side": 1,
+      "message": "Ah ok, I think I misunderstood what that `if` was doing.",
+      "parentUuid": "6dc4eb96_66ebcb1e",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 13
+      },
+      "revId": "8f6c34152c67e97598369abd2bc7b5cbbba789ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d337c5a_22ff1cdb",
