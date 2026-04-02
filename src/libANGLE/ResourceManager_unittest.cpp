@@ -73,4 +73,32 @@ TEST_F(ResourceManagerTest, ReallocateBoundRenderbuffer)
     EXPECT_NE(1u, newRenderbuffer.value);
 }
 
+TEST_F(ResourceManagerTest, BufferIdDeferredReuse)
+{
+    EXPECT_CALL(mMockFactory, createBuffer(_)).Times(1).RetiresOnSaturation();
+
+    BufferID bufferID;
+    EXPECT_TRUE(mBufferManager->createBuffer(&bufferID));
+    Buffer *buffer = mBufferManager->checkBufferAllocation(&mMockFactory, bufferID);
+
+    EXPECT_EQ(1u, bufferID.value);
+
+    buffer->addRef();
+
+    mBufferManager->deleteObject(nullptr, bufferID);
+
+    BufferID newBufferID;
+    EXPECT_TRUE(mBufferManager->createBuffer(&newBufferID));
+    EXPECT_NE(bufferID, newBufferID);
+
+    mBufferManager->recycleBuffer(bufferID);
+
+    // With the buffer recycled, we should end up re-using the first ID again
+    BufferID recycledBufferID;
+    EXPECT_TRUE(mBufferManager->createBuffer(&recycledBufferID));
+    EXPECT_EQ(bufferID, recycledBufferID);
+
+    buffer->release(nullptr);
+}
+
 }  // anonymous namespace

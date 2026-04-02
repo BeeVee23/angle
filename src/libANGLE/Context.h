@@ -636,6 +636,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     bool createSemaphore(SemaphoreID *outSemaphore);
 
     void deleteBuffer(BufferID buffer);
+    void recycleBuffer(BufferID buffer) const;
     void deleteTexture(TextureID texture);
     void deleteRenderbuffer(RenderbufferID renderbuffer);
     void deleteProgramPipeline(ProgramPipelineID pipeline);
