@@ -88,6 +88,24 @@
       "parentUuid": "5356c412_e692664d",
       "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0cda5b2_3246bc66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-02T15:53:33Z",
+      "side": 1,
+      "message": "\u003e The frame_wall_time without --fps-limit is mostly useless, since it may include waiting for back buffer and for GPU. The Swap is 100% waits for the previous GPU frame on Android.\n\nWe could enforce this when parsing flags to ensure only sensible combinations are used.\n\n\u003e We also use --offscreen tests to remove the influence of the Swap call.\n\nWe\u0027re discouraging decision making with offscreen data because it is so artificial.  ANGLE jumps through hoops, allocating extra buffers if the previous frame is not complete, driving up cpu instruction counts.  Swap is important!\n\nGranted, it pulls in more than the graphics driver (display, etc), but we want those to be good too.  Depending on your goal with offscreen, we could modify it so it behaves the same way as onscreen, just without a display.  We have some partners rendering to a pbuffer when there is no display available.",
+      "parentUuid": "91deba45_c39792f1",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
