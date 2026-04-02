@@ -4325,6 +4325,279 @@ void main()
     ASSERT_NE(currentStep, Step::Abort);
 }
 
+// POC: Shared mRenderPassUsageFlags gate causes second-sibling cleanup miss -> UAF on
+// ImageHelper in endRenderPass after ImageVk::onDestroy SafeDelete.
+//
+// RenderPassCommandBufferHelper::finalizeImageLayout() gates the color-attachment cleanup walk
+// on image->hasRenderPassUsageFlag(RenderTargetAttachment). This flag lives in the SHARED
+// ImageHelper and is wholesale-reset by finalizeColorImageLayoutAndLoadStore(). When two
+// EGLImage siblings (same ImageHelper*, distinct serials S1/S2) are simultaneously attached
+// as color render targets to started render passes on two share-group contexts:
+//   1) Deleting sibling B (serial S1) walks the share group, cleans X1's slot, and RESETS the
+//      shared flag.
+//   2) Deleting sibling C (serial S2) hits the gate: flag=FALSE -> walk skipped -> X2's slot
+//      survives.
+//   3) The last egl::Image ref drops -> ImageVk::onDestroy -> SafeDelete(mImage). FREE.
+//   4) X2's render pass ends -> endRenderPass dereferences the dangling slot. UAF.
+//
+// Single-threaded reproduction is blocked by ContextVk::onUnMakeCurrent which flushes the RP.
+// This test holds each context current on its own thread for the entire sequence.
+TEST_P(MultithreadingTest, EGLImageSiblingDeleteSharedFlagUAF)
+{
+    ANGLE_SKIP_TEST_IF(!platformSupportsMultithreading());
+    // Bug is in ANGLE's Vulkan backend (vk_helpers.cpp).
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_OES_EGL_image"));
+
+    EGLWindow *window = getEGLWindow();
+    EGLDisplay dpy    = window->getDisplay();
+
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(dpy, "EGL_KHR_image_base"));
+    ANGLE_SKIP_TEST_IF(!IsEGLDisplayExtensionEnabled(dpy, "EGL_KHR_gl_texture_2D_image"));
+
+    // Release the test fixture's context: RunLockStepThreads spawns its own pair of
+    // share-group contexts and we don't want a third context muddying the iteration order.
+    EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+
+    constexpr GLsizei kTexSize = 64;
+
+    std::mutex mutex;
+    std::condition_variable condVar;
+
+    enum class Step
+    {
+        Start,
+        T0CreatedImage,
+        T1CreatedSibling,
+        T0StartedRP,
+        T1StartedRP,
+        T0DeletedSiblingB,
+        Finish,
+        Abort,
+    };
+    Step currentStep = Step::Start;
+
+    EGLImage eglImage = EGL_NO_IMAGE_KHR;
+
+    // Thread 0 (context X1): owns source A and sibling B (serial S1).
+    auto thread0 = [&](EGLDisplay dpy, EGLSurface surface, EGLContext context) {
+        ThreadSynchronization<Step> threadSynchronization(&currentStep, &mutex, &condVar);
+
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, surface, surface, context));
+        EXPECT_EGL_SUCCESS();
+
+        // ==== Step 1: Create source texture A and the EGLImage ====
+        GLuint sourceTex = 0;
+        glGenTextures(1, &sourceTex);
+        glBindTexture(GL_TEXTURE_2D, sourceTex);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kTexSize, kTexSize, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                     nullptr);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        ASSERT_GL_NO_ERROR();
+
+        eglImage = eglCreateImageKHR(
+            dpy, context, EGL_GL_TEXTURE_2D_KHR,
+            reinterpret_cast<EGLClientBuffer>(static_cast<uintptr_t>(sourceTex)), nullptr);
+        ASSERT_EGL_SUCCESS();
+        ASSERT_NE(eglImage, EGL_NO_IMAGE_KHR);
+
+        // ==== Step 2: Create sibling B (serial S1) on this context ====
+        GLuint siblingB = 0;
+        glGenTextures(1, &siblingB);
+        glBindTexture(GL_TEXTURE_2D, siblingB);
+        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, eglImage);
+        ASSERT_GL_NO_ERROR();
+
+        // ==== Step 3: Orphan source A -> ImageVk::mOwnsImage = true ====
+        // gl::Texture::onDestroy -> orphanImages -> ImageVk::orphan transfers vk::ImageHelper
+        // ownership from TextureVk to ImageVk. Source A's sibling-serial is INVALID, so the
+        // share-group walk in releaseOwnershipOfImage finds no matching render-pass slots
+        // (none are started yet anyway).
+        glDeleteTextures(1, &sourceTex);
+        ASSERT_GL_NO_ERROR();
+
+        // ==== Step 4: Drop the Display's egl::Image ref. Only siblings B & C now hold refs. ====
+        // This is allowed before C is created - eglImage is still a valid EGLImageKHR handle
+        // for glEGLImageTargetTexture2DOES on T1 because B still holds a refcount.
+        // Actually: eglDestroyImageKHR removes the handle from the Display's map; do this AFTER
+        // T1 has created its sibling so the EGLImageKHR handle stays resolvable.
+        threadSynchronization.nextStep(Step::T0CreatedImage);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::T1CreatedSibling));
+
+        // T1 has now created sibling C. egl::Image refcount = Display(1) + B(1) + C(1) = 3.
+        EXPECT_EGL_TRUE(eglDestroyImageKHR(dpy, eglImage));
+        eglImage = EGL_NO_IMAGE_KHR;
+        // egl::Image refcount = B(1) + C(1) = 2.
+
+        // ==== Step 5: Start render pass RP1 with sibling B as color attachment ====
+        ANGLE_GL_PROGRAM(redProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
+
+        GLuint fbo = 0;
+        glGenFramebuffers(1, &fbo);
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, siblingB, 0);
+        ASSERT_EQ(glCheckFramebufferStatus(GL_FRAMEBUFFER),
+                  static_cast<GLenum>(GL_FRAMEBUFFER_COMPLETE));
+        glViewport(0, 0, kTexSize, kTexSize);
+
+        // The draw call starts the render pass: ContextVk::startRenderPass ->
+        // RenderPassAttachment::init stores (imagePtr, S1) in X1.mColorAttachments[0]
+        // and SETS the shared RenderTargetAttachment bit.
+        drawQuad(redProgram, essl1_shaders::PositionAttrib(), 0.5f);
+        ASSERT_GL_NO_ERROR();
+        // RP1 is now started(). X1 holds (imagePtr, S1).
+
+        threadSynchronization.nextStep(Step::T0StartedRP);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::T1StartedRP));
+
+        // T1 has now started RP2 with (imagePtr, S2). Both render passes are open.
+        // The shared RenderTargetAttachment flag is set (was set twice, but it's a single bit).
+
+        // ==== Step 6: Delete sibling B - this is the SHARED-FLAG-RESET step ====
+        //
+        // glDeleteTextures(B) on this context (X1):
+        //   -> Context::deleteTexture: detachTexture auto-detaches B from X1's bound FBO
+        //     (per GL spec: only the current context's bound FBOs). FBO drops its ref.
+        //     Framebuffer::detachMatchingAttachment only sets dirty bits - does NOT end RP1.
+        //   -> TextureManager::deleteObject drops the manager's ref. Texture refcount -> 0.
+        //   -> gl::Texture::onDestroy(X1):
+        //       a. orphanImages: B is a target sibling. egl::Image::orphanSibling erases B from
+        //          targets, transfers the egl::Image ref into RAII releaser. Refcount = 2->1.
+        //       b. mTexture->onDestroy -> TextureVk::releaseImage(X1) [mOwnsImage=false] ->
+        //          finalizeImageLayoutInShareContexts(renderer, X1, S1).
+        //          Walks getShareGroup()->getContexts():
+        //            - For X1: started()=true; gate at vk_helpers.cpp:2018 = TRUE.
+        //              hasImage(ptr, S1) MATCHES X1.mColorAttachments[0].
+        //              -> finalizeColorImageLayoutAndLoadStore: line 2160 RESETS the shared
+        //                mRenderPassUsageFlags wholesale. mColorAttachments[0].reset() nulls
+        //                X1's slot.
+        //            - For X2: started()=true; gate at 2018 = NOW FALSE -> walk SKIPPED.
+        //              (Iteration order doesn't matter: if X2 visited first, hasImage(ptr,S1)
+        //               fails on serial mismatch since X2 holds S2.)
+        //       c. RAII releaser destructs at Texture.cpp:877 -> drops egl::Image ref to 1.
+        //
+        // POST-STATE: shared flag = FALSE. X1's slot = nullptr. X2's slot = (imagePtr, S2).
+        // egl::Image refcount = 1 (held by C). vk::ImageHelper still alive.
+        glDeleteTextures(1, &siblingB);
+        ASSERT_GL_NO_ERROR();
+
+        threadSynchronization.nextStep(Step::T0DeletedSiblingB);
+
+        // Clean up X1. Its render pass slot was nulled in step 6, so this flush is benign.
+        glDeleteFramebuffers(1, &fbo);
+        glFlush();
+
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::Finish));
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+    };
+
+    // Thread 1 (context X2): owns sibling C (serial S2). This is where the UAF triggers.
+    auto thread1 = [&](EGLDisplay dpy, EGLSurface surface, EGLContext context) {
+        ThreadSynchronization<Step> threadSynchronization(&currentStep, &mutex, &condVar);
+
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::T0CreatedImage));
+
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, surface, surface, context));
+        EXPECT_EGL_SUCCESS();
+
+        // ==== Step 7: Create sibling C (serial S2) on this context ====
+        // Each glEGLImageTargetTexture2DOES call invokes ImageVk::generateSiblingSerial(),
+        // producing a fresh UniqueSerial. C's serial (S2) is distinct from B's serial (S1).
+        GLuint siblingC = 0;
+        glGenTextures(1, &siblingC);
+        glBindTexture(GL_TEXTURE_2D, siblingC);
+        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, eglImage);
+        ASSERT_GL_NO_ERROR();
+
+        threadSynchronization.nextStep(Step::T1CreatedSibling);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::T0StartedRP));
+
+        // ==== Step 8: Start render pass RP2 with sibling C as color attachment ====
+        ANGLE_GL_PROGRAM(greenProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Green());
+
+        GLuint fbo = 0;
+        glGenFramebuffers(1, &fbo);
+        glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, siblingC, 0);
+        ASSERT_EQ(glCheckFramebufferStatus(GL_FRAMEBUFFER),
+                  static_cast<GLenum>(GL_FRAMEBUFFER_COMPLETE));
+        glViewport(0, 0, kTexSize, kTexSize);
+
+        // Start RP2: stores (imagePtr, S2) in X2.mColorAttachments[0].
+        // Re-SETS the shared RenderTargetAttachment bit (idempotent - already set by B).
+        drawQuad(greenProgram, essl1_shaders::PositionAttrib(), 0.5f);
+        ASSERT_GL_NO_ERROR();
+        // RP2 is now started(). X2 holds (imagePtr, S2).
+
+        threadSynchronization.nextStep(Step::T1StartedRP);
+        ASSERT_TRUE(threadSynchronization.waitForStep(Step::T0DeletedSiblingB));
+
+        // T0 has deleted B. Shared flag is now FALSE. egl::Image refcount = 1 (us).
+        // vk::ImageHelper is still alive. X2's render pass is still open.
+
+        // ==== Step 9: Delete sibling C - this is the FREE step ====
+        //
+        // glDeleteTextures(C) on this context (X2):
+        //   -> Context::deleteTexture: detachTexture auto-detaches C from X2's bound FBO.
+        //     Dirty bits set; RP2 STAYS OPEN.
+        //   -> TextureManager::deleteObject drops manager ref. Texture refcount -> 0.
+        //   -> gl::Texture::onDestroy(X2):
+        //       a. orphanImages: transfers egl::Image ref into RAII releaser. Refcount = 1->0
+        //          (deferred until releaser destructs).
+        //       b. TextureVk::releaseImage(X2) [mOwnsImage=false] ->
+        //          finalizeImageLayoutInShareContexts(renderer, X2, S2).
+        //          Gate at vk_helpers.cpp:6134: contextVk!=null && mImageSerial.valid()=TRUE.
+        //          Walks getShareGroup()->getContexts():
+        //            - For X1: started()=true (RP1 not yet ended); gate at 2018 = FALSE -> skip.
+        //            - For X2: started()=true; gate at 2018 = FALSE -> SKIP.
+        //               X2.mColorAttachments[0] = (imagePtr, S2) SURVIVES THE CLEANUP.
+        //       c. RAII releaser destructs -> ThreadSafeRefCountObject::release: refcount 0.
+        //          -> egl::Image::onDestroy -> ImageVk::onDestroy.
+        //            mImage != nullptr && mOwnsImage == true (set in Step 3's orphan).
+        //            -> mImage->releaseImage(renderer)  [no RP cleanup - only Vk garbage collect]
+        //            -> SafeDelete(mImage)              [*** FREE ***]
+        //
+        // POST-STATE: vk::ImageHelper is FREED. X2.mColorAttachments[0].mImage is DANGLING.
+        //             RP2 is still started().
+        glDeleteTextures(1, &siblingC);
+        ASSERT_GL_NO_ERROR();
+
+        // ==== Step 10: End RP2 - this is the USE-AFTER-FREE step ====
+        //
+        // glFinish -> flushAndSubmitCommands -> flushCommandsAndEndRenderPass -> endRenderPass.
+        // vk_helpers.cpp:2266: mColorAttachments[0].getImage() != nullptr - DANGLING ptr is
+        //                       non-null -> enter.
+        // vk_helpers.cpp:2268: finalizeColorImageLayoutAndLoadStore(contextVk, 0).
+        // vk_helpers.cpp:2156: passes dangling ptr to finalizeColorImageLayout.
+        // vk_helpers.cpp:1754: image->usedByCurrentRenderPassAsAttachmentAndSampler()
+        //                       -> reads freed mRenderPassUsageFlags. *** UAF READ ***
+        // vk_helpers.cpp:1778: image->getCurrentImageAccess() -> reads freed mCurrentAccess.
+        // vk_helpers.cpp:1785: updateImageLayoutAndBarrier -> reads mBarrierQueueSerial,
+        //                       mCurrentEvent, mCurrentDeviceQueueIndex.
+        // vk_helpers.cpp:2160: getImage()->resetRenderPassUsageFlags()
+        //                       -> WRITES 2 zero bytes into freed allocation. *** UAF WRITE ***
+        glFinish();
+
+        glDeleteFramebuffers(1, &fbo);
+        threadSynchronization.nextStep(Step::Finish);
+        EXPECT_EGL_TRUE(eglMakeCurrent(dpy, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT));
+    };
+
+    std::array<LockStepThreadFunc, 2> threadFuncs = {
+        std::move(thread0),
+        std::move(thread1),
+    };
+
+    RunLockStepThreads(getEGLWindow(), threadFuncs.size(), threadFuncs.data());
+
+    ASSERT_NE(currentStep, Step::Abort);
+
+    // Restore the fixture's context for teardown.
+    EXPECT_EGL_TRUE(
+        eglMakeCurrent(dpy, window->getSurface(), window->getSurface(), window->getContext()));
+}
+
 ANGLE_INSTANTIATE_TEST(
     MultithreadingTest,
     ES2_METAL(),
