@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f73ca60_03db20a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-02T15:51:17Z",
+      "side": 1,
+      "message": "Fails on Pixel 10 https://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-pixel10-test/1268/overview",
+      "revId": "0323970550b9e2b52d46b3e7bb3c776bbb3c5c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
