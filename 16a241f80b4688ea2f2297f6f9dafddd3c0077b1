@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedb0569_97a5dc02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-02T16:34:26Z",
+      "side": 1,
+      "message": "Do you mean: unconditionally to **255**?",
+      "revId": "16a241f80b4688ea2f2297f6f9dafddd3c0077b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
