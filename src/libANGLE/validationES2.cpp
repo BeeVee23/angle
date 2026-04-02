@@ -20,6 +20,8 @@
 #include "common/span.h"
 #include "common/string_utils.h"
 #include "common/utilities.h"
+
+#include "common/base/anglebase/logging.h"
 #include "libANGLE/Context.h"
 #include "libANGLE/ErrorStrings.h"
 #include "libANGLE/Fence.h"
@@ -269,7 +271,7 @@ bool IsValidCopyTextureDestinationLevel(const Context *context,
             return width <= (caps.max2DTextureSize >> level) &&
                    height <= (caps.max2DTextureSize >> level);
         case TextureType::Rectangle:
-            ASSERT(level == 0);
+            CHECK(level == 0);
             return width <= (caps.max2DTextureSize >> level) &&
                    height <= (caps.max2DTextureSize >> level);
 
@@ -3285,7 +3287,7 @@ bool ValidateCopyTextureCHROMIUM(const Context *context,
     }
 
     TextureType sourceType = source->getType();
-    ASSERT(sourceType != TextureType::CubeMap);
+    CHECK(sourceType != TextureType::CubeMap);
     TextureTarget sourceTarget = NonCubeTextureTypeToTarget(sourceType);
 
     if (!IsValidCopyTextureSourceLevel(context, sourceType, sourceLevel))
@@ -3401,7 +3403,7 @@ bool ValidateCopySubTextureCHROMIUM(const Context *context,
     }
 
     TextureType sourceType = source->getType();
-    ASSERT(sourceType != TextureType::CubeMap);
+    CHECK(sourceType != TextureType::CubeMap);
     TextureTarget sourceTarget = NonCubeTextureTypeToTarget(sourceType);
 
     if (!IsValidCopyTextureSourceLevel(context, sourceType, sourceLevel))

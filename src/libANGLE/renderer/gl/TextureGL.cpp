@@ -12,6 +12,7 @@
 
 #include "libANGLE/renderer/gl/TextureGL.h"
 
+#include "common/base/anglebase/logging.h"
 #include "common/bitset_utils.h"
 #include "common/debug.h"
 #include "common/utilities.h"
@@ -272,7 +273,7 @@ angle::Result TextureGL::setImageHelper(const gl::Context *context,
 
     if (nativegl::UseTexImage2D(getType()))
     {
-        ASSERT(size.depth == 1);
+        CHECK(size.depth == 1);
         ANGLE_GL_TRY_ALWAYS_CHECK(
             context, functions->texImage2D(nativegl::GetTextureBindingTarget(target),
                                            static_cast<GLint>(level), texImageFormat.internalFormat,
@@ -281,7 +282,7 @@ angle::Result TextureGL::setImageHelper(const gl::Context *context,
     }
     else
     {
-        ASSERT(nativegl::UseTexImage3D(getType()));
+        CHECK(nativegl::UseTexImage3D(getType()));
         ANGLE_GL_TRY_ALWAYS_CHECK(
             context, functions->texImage3D(ToGLenum(target), static_cast<GLint>(level),
                                            texImageFormat.internalFormat, size.width, size.height,
@@ -399,7 +400,7 @@ angle::Result TextureGL::setSubImage(const gl::Context *context,
 
     if (nativegl::UseTexImage2D(getType()))
     {
-        ASSERT(area.z == 0 && area.depth == 1);
+        CHECK(area.z == 0 && area.depth == 1);
         ANGLE_GL_TRY(context,
                      functions->texSubImage2D(nativegl::GetTextureBindingTarget(target),
                                               static_cast<GLint>(level), area.x, area.y, area.width,
