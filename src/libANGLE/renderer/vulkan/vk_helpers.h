@@ -1214,6 +1214,7 @@ class RenderPassAttachment final
 
     ImageHelper *getImage() { return mImage; }
 
+    bool hasImage(const ImageHelper *image) const { return mImage == image; }
     bool hasImage(const ImageHelper *image, UniqueSerial imageSiblingSerial) const
     {
         // Compare values because we do want that invalid serials compare equal.
@@ -1823,10 +1824,9 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
 
     bool started() const { return mRenderPassStarted; }
 
-    // Finalize the layout if image has any deferred layout transition.
-    void finalizeImageLayout(Context *context,
-                             const ImageHelper *image,
-                             UniqueSerial imageSiblingSerial);
+    // Finalize the layout if image has any deferred layout transition. Return true if it does end
+    // render pass.
+    bool finalizeImageLayout(Context *context, const ImageHelper *image);
 
     angle::Result beginRenderPass(ContextVk *contextVk,
                                   RenderPassFramebuffer &&framebuffer,
@@ -2337,12 +2337,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Release the underlying VkImage object for garbage collection.
     void releaseImage(Renderer *renderer);
-    // Similar to releaseImage, but also notify all contexts in the same share group to stop
-    // accessing to it.
-    void releaseImageFromShareContexts(Renderer *renderer,
-                                       ContextVk *contextVk,
-                                       UniqueSerial imageSiblingSerial);
-    void finalizeImageLayoutInShareContexts(ContextVk *contextVk, UniqueSerial imageSiblingSerial);
+    void releaseImage(ContextVk *contextVk);
 
     void releaseStagedUpdates(Renderer *renderer);
 
@@ -2448,12 +2443,14 @@ class ImageHelper final : public Resource, public angle::Subject
 
     bool isDepthOrStencil() const;
 
-    void setRenderPassUsageFlag(RenderPassUsage flag);
-    void clearRenderPassUsageFlag(RenderPassUsage flag);
-    void resetRenderPassUsageFlags();
-    bool hasRenderPassUsageFlag(RenderPassUsage flag) const;
+    void setRenderPassUsageFlag(const RenderPassCommandBufferHelper *renderPassCommands,
+                                RenderPassUsage flag);
+    void resetRenderPassUsageFlags(const RenderPassCommandBufferHelper *renderPassCommands);
     bool hasAnyRenderPassUsageFlags() const;
-    bool usedByCurrentRenderPassAsAttachmentAndSampler(RenderPassUsage textureSamplerUsage) const;
+    RenderPassUsageFlags &findRenderPassUsageFlags(
+        const RenderPassCommandBufferHelper *renderPassCommands);
+    const RenderPassUsageFlags getRenderPassUsageFlags(
+        const RenderPassCommandBufferHelper *renderPassCommands) const;
 
     static void Copy(Renderer *renderer,
                      ImageHelper *srcImage,
@@ -3347,8 +3344,15 @@ class ImageHelper final : public Resource, public angle::Subject
     // For optimizing transition between different shader readonly layouts
     ImageAccess mLastNonShaderReadOnlyAccess;
     VkPipelineStageFlags mCurrentShaderReadStageMask;
+
     // Track how it is being used by current open renderpass.
-    RenderPassUsageFlags mRenderPassUsageFlags;
+    struct RenderPassAndImageUsageFlags
+    {
+        const RenderPassCommandBufferHelper *renderPassCommands;
+        RenderPassUsageFlags usageFlags;
+    };
+    std::vector<RenderPassAndImageUsageFlags> mRenderPassUsageFlags;
+
     // The QueueSerial that associated with the last barrier.
     QueueSerial mBarrierQueueSerial;
 
@@ -3422,6 +3426,32 @@ class ImageHelper final : public Resource, public angle::Subject
     // See comment on kMaxParallelLayerWrites.
     gl::TexLevelArray<ImageLayerWriteMask> mSubresourcesWrittenSinceBarrier;
 };
+
+ANGLE_INLINE RenderPassUsageFlags &ImageHelper::findRenderPassUsageFlags(
+    const RenderPassCommandBufferHelper *renderPassCommands)
+{
+    for (auto &entry : mRenderPassUsageFlags)
+    {
+        if (entry.renderPassCommands == renderPassCommands)
+        {
+            return entry.usageFlags;
+        }
+    }
+    mRenderPassUsageFlags.emplace_back(renderPassCommands);
+    return mRenderPassUsageFlags.back().usageFlags;
+}
+ANGLE_INLINE const RenderPassUsageFlags
+ImageHelper::getRenderPassUsageFlags(const RenderPassCommandBufferHelper *renderPassCommands) const
+{
+    for (auto &entry : mRenderPassUsageFlags)
+    {
+        if (entry.renderPassCommands == renderPassCommands)
+        {
+            return entry.usageFlags;
+        }
+    }
+    return RenderPassUsageFlags();
+}
 
 ANGLE_INLINE bool RenderPassCommandBufferHelper::usesImage(const ImageHelper &image) const
 {

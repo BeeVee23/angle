@@ -31,8 +31,7 @@ namespace angle
 template <typename E>
 constexpr size_t EnumSize()
 {
-    using UnderlyingType = typename std::underlying_type<E>::type;
-    return static_cast<UnderlyingType>(E::EnumCount);
+    return static_cast<size_t>(E::EnumCount);
 }
 
 // Implementation of AllEnums which allows iterating over all the possible values for a packed enums

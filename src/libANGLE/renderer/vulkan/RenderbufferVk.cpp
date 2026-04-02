@@ -311,6 +311,8 @@ void RenderbufferVk::releaseAndDeleteImage(ContextVk *contextVk)
 void RenderbufferVk::releaseImage(ContextVk *contextVk)
 {
     vk::Renderer *renderer = contextVk->getRenderer();
+    ShareGroupVk *shareGroupVk = contextVk->getShareGroup();
+
     if (mImage == nullptr)
     {
         ASSERT(mImageViews.isImageViewGarbageEmpty() &&
@@ -325,14 +327,15 @@ void RenderbufferVk::releaseImage(ContextVk *contextVk)
 
     if (mImage && mOwnsImage)
     {
-        mImage->releaseImageFromShareContexts(renderer, contextVk, mImageSiblingSerial);
+        shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
+        mImage->releaseImage(contextVk);
         mImage->releaseStagedUpdates(renderer);
     }
     else
     {
         if (mImage)
         {
-            mImage->finalizeImageLayoutInShareContexts(contextVk, mImageSiblingSerial);
+            shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
         }
         mImage = nullptr;
         mImageObserverBinding.bind(nullptr);
@@ -340,7 +343,8 @@ void RenderbufferVk::releaseImage(ContextVk *contextVk)
 
     if (mMultisampledImage.valid())
     {
-        mMultisampledImage.releaseImageFromShareContexts(renderer, contextVk, mImageSiblingSerial);
+        shareGroupVk->finalizeImageLayoutInAllSharedContexts(&mMultisampledImage);
+        mMultisampledImage.releaseImage(contextVk);
     }
 }
 
