@@ -44,10 +44,8 @@ bool AllocateEmptyObject(HandleAllocator *handleAllocator,
 
 }  // anonymous namespace
 
-ResourceManagerBase::ResourceManagerBase()
-    : mHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES,
-                       gl::HandleAllocator::RecycleStrategy::kImmediate),
-      mRefCount(1)
+ResourceManagerBase::ResourceManagerBase(gl::HandleAllocator::RecycleStrategy recycleStrategy)
+    : mHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES, recycleStrategy), mRefCount(1)
 {}
 
 ResourceManagerBase::~ResourceManagerBase() = default;
@@ -66,15 +64,22 @@ void ResourceManagerBase::release(const Context *context)
     }
 }
 
-template <typename ResourceType, typename ImplT, typename IDType>
-TypedResourceManager<ResourceType, ImplT, IDType>::~TypedResourceManager()
+template <typename ResourceType,
+          typename ImplT,
+          typename IDType,
+          gl::HandleAllocator::RecycleStrategy RecycleStrategy>
+TypedResourceManager<ResourceType, ImplT, IDType, RecycleStrategy>::~TypedResourceManager()
 {
     using UnsafeResourceMapIterTyped = UnsafeResourceMapIter<ResourceType, IDType>;
     ASSERT(UnsafeResourceMapIterTyped(mObjectMap).empty());
 }
 
-template <typename ResourceType, typename ImplT, typename IDType>
-void TypedResourceManager<ResourceType, ImplT, IDType>::reset(const Context *context)
+template <typename ResourceType,
+          typename ImplT,
+          typename IDType,
+          gl::HandleAllocator::RecycleStrategy RecycleStrategy>
+void TypedResourceManager<ResourceType, ImplT, IDType, RecycleStrategy>::reset(
+    const Context *context)
 {
     // Note: this function is called when the last context in the share group is destroyed.  Thus
     // there are no thread safety concerns.
@@ -89,9 +94,13 @@ void TypedResourceManager<ResourceType, ImplT, IDType>::reset(const Context *con
     mObjectMap.clear();
 }
 
-template <typename ResourceType, typename ImplT, typename IDType>
-void TypedResourceManager<ResourceType, ImplT, IDType>::deleteObject(const Context *context,
-                                                                     IDType handle)
+template <typename ResourceType,
+          typename ImplT,
+          typename IDType,
+          gl::HandleAllocator::RecycleStrategy RecycleStrategy>
+void TypedResourceManager<ResourceType, ImplT, IDType, RecycleStrategy>::deleteObject(
+    const Context *context,
+    IDType handle)
 {
     ResourceType *resource = nullptr;
     if (!mObjectMap.erase(handle, &resource))
@@ -108,13 +117,34 @@ void TypedResourceManager<ResourceType, ImplT, IDType>::deleteObject(const Conte
     }
 }
 
-template class TypedResourceManager<Buffer, BufferManager, BufferID>;
-template class TypedResourceManager<Texture, TextureManager, TextureID>;
-template class TypedResourceManager<Renderbuffer, RenderbufferManager, RenderbufferID>;
-template class TypedResourceManager<Sampler, SamplerManager, SamplerID>;
-template class TypedResourceManager<Sync, SyncManager, SyncID>;
-template class TypedResourceManager<Framebuffer, FramebufferManager, FramebufferID>;
-template class TypedResourceManager<ProgramPipeline, ProgramPipelineManager, ProgramPipelineID>;
+template class TypedResourceManager<Buffer,
+                                    BufferManager,
+                                    BufferID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+template class TypedResourceManager<Texture,
+                                    TextureManager,
+                                    TextureID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+template class TypedResourceManager<Renderbuffer,
+                                    RenderbufferManager,
+                                    RenderbufferID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+template class TypedResourceManager<Sampler,
+                                    SamplerManager,
+                                    SamplerID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+template class TypedResourceManager<Sync,
+                                    SyncManager,
+                                    SyncID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+template class TypedResourceManager<Framebuffer,
+                                    FramebufferManager,
+                                    FramebufferID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
+template class TypedResourceManager<ProgramPipeline,
+                                    ProgramPipelineManager,
+                                    ProgramPipelineID,
+                                    gl::HandleAllocator::RecycleStrategy::kImmediate>;
 
 // BufferManager Implementation.
 BufferManager::~BufferManager() = default;
@@ -145,7 +175,9 @@ Buffer *BufferManager::getBuffer(BufferID handle) const
 
 // ShaderProgramManager Implementation.
 
-ShaderProgramManager::ShaderProgramManager() {}
+ShaderProgramManager::ShaderProgramManager()
+    : ResourceManagerBase(gl::HandleAllocator::RecycleStrategy::kImmediate)
+{}
 
 ShaderProgramManager::~ShaderProgramManager()
 {
@@ -463,7 +495,9 @@ ProgramPipeline *ProgramPipelineManager::getProgramPipeline(ProgramPipelineID ha
 
 // MemoryObjectManager Implementation.
 
-MemoryObjectManager::MemoryObjectManager() {}
+MemoryObjectManager::MemoryObjectManager()
+    : ResourceManagerBase(gl::HandleAllocator::RecycleStrategy::kImmediate)
+{}
 
 MemoryObjectManager::~MemoryObjectManager()
 {
@@ -522,7 +556,9 @@ MemoryObject *MemoryObjectManager::getMemoryObject(MemoryObjectID handle) const
 
 // SemaphoreManager Implementation.
 
-SemaphoreManager::SemaphoreManager() {}
+SemaphoreManager::SemaphoreManager()
+    : ResourceManagerBase(gl::HandleAllocator::RecycleStrategy::kImmediate)
+{}
 
 SemaphoreManager::~SemaphoreManager()
 {
