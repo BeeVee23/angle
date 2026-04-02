@@ -107,6 +107,11 @@ void Buffer::onDestroy(const Context *context)
 {
     mContentsObservers.clear();
 
+    if (context)
+    {
+        context->recycleBuffer(id());
+    }
+
     // In tests, mImpl might be null.
     if (mImpl)
         mImpl->destroy(context);

@@ -76,10 +76,11 @@ constexpr std::pair<BufferBinding, State::BufferBindingSetter> GetBufferBindingS
 template <typename T>
 using ContextStateMember = T *(State::*);
 
-template <typename T>
+template <typename T, typename... ARGS>
 T *AllocateOrGetSharedResourceManager(const State *shareContextState,
                                       ContextStateMember<T> member,
-                                      T *shareResources = nullptr)
+                                      T *shareResources = nullptr,
+                                      ARGS &&...args)
 {
     if (shareContextState)
     {
@@ -95,7 +96,7 @@ T *AllocateOrGetSharedResourceManager(const State *shareContextState,
     }
     else
     {
-        return new T();
+        return new T(std::forward<ARGS>(args)...);
     }
 }
 
@@ -2463,7 +2464,12 @@ State::State(const State *shareContextState,
       mPassthroughShaders(passthroughShaders),
       mShareGroup(shareGroup),
       mContextMutex(contextMutex),
-      mBufferManager(AllocateOrGetSharedResourceManager(shareContextState, &State::mBufferManager)),
+      mBufferManager(AllocateOrGetSharedResourceManager(
+          shareContextState,
+          &State::mBufferManager,
+          static_cast<BufferManager *>(nullptr),
+          bindGeneratesResourceCHROMIUM ? gl::HandleAllocator::RecycleStrategy::kDeferred
+                                        : gl::HandleAllocator::RecycleStrategy::kImmediate)),
       mShaderProgramManager(
           AllocateOrGetSharedResourceManager(shareContextState, &State::mShaderProgramManager)),
       mTextureManager(AllocateOrGetSharedResourceManager(shareContextState,
