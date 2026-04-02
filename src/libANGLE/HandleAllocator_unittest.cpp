@@ -24,7 +24,8 @@ constexpr GLuint kMaxHandleForTesting = std::numeric_limits<GLuint>::max();
 
 TEST(HandleAllocatorTest, ReservationsWithGaps)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     std::set<GLuint> allocationList;
     for (GLuint id = 2; id < 50; id += 2)
@@ -50,7 +51,8 @@ TEST(HandleAllocatorTest, ReservationsWithGaps)
 
 TEST(HandleAllocatorTest, Random)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     std::set<GLuint> allocationList;
     for (size_t iterationCount = 0; iterationCount < 40; ++iterationCount)
@@ -78,7 +80,7 @@ TEST(HandleAllocatorTest, Random)
 TEST(HandleAllocatorTest, Reallocation)
 {
     // Note: no current test for overflow
-    gl::HandleAllocator limitedAllocator(10);
+    gl::HandleAllocator limitedAllocator(10, gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     for (GLuint count = 1; count < 10; count++)
     {
@@ -106,7 +108,8 @@ TEST(HandleAllocatorTest, Reallocation)
 // http://anglebug.com/42260058
 TEST(HandleAllocatorTest, ReserveMaxUintHandle)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     GLuint maxUintHandle = std::numeric_limits<GLuint>::max();
     allocator.reserve(maxUintHandle);
@@ -119,7 +122,8 @@ TEST(HandleAllocatorTest, ReserveMaxUintHandle)
 // The following test covers reserving a handle with max uint value minus one then max uint value.
 TEST(HandleAllocatorTest, ReserveMaxUintHandle2)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     GLuint maxUintHandle = std::numeric_limits<GLuint>::max();
     allocator.reserve(maxUintHandle - 1);
@@ -133,7 +137,8 @@ TEST(HandleAllocatorTest, ReserveMaxUintHandle2)
 // To test if the allocator keep the handle in a sorted order.
 TEST(HandleAllocatorTest, SortedOrderHandle)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     allocator.reserve(3);
 
@@ -153,7 +158,8 @@ TEST(HandleAllocatorTest, SortedOrderHandle)
 // Tests the reset method.
 TEST(HandleAllocatorTest, Reset)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     for (int iteration = 0; iteration < 1; ++iteration)
     {
@@ -173,7 +179,7 @@ TEST(HandleAllocatorTest, Reset)
 TEST(HandleAllocatorTest, ResetAndReallocate)
 {
     // Allocates handles - [1, 3]
-    gl::HandleAllocator allocator(3);
+    gl::HandleAllocator allocator(3, gl::HandleAllocator::RecycleStrategy::kImmediate);
     const std::unordered_set<GLuint> expectedHandles = {1, 2, 3};
     std::unordered_set<GLuint> handles;
 
@@ -203,7 +209,8 @@ TEST(HandleAllocatorTest, ResetAndReallocate)
 // Covers a particular bug with reserving and allocating sub ranges.
 TEST(HandleAllocatorTest, ReserveAndAllocateIterated)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     for (int iteration = 0; iteration < 3; ++iteration)
     {
@@ -224,7 +231,8 @@ TEST(HandleAllocatorTest, ReserveAndAllocateIterated)
 // This test reproduces invalid heap bug when reserve resources after release.
 TEST(HandleAllocatorTest, ReserveAfterReleaseBug)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     for (int iteration = 1; iteration <= 16; ++iteration)
     {
@@ -247,7 +255,8 @@ TEST(HandleAllocatorTest, ReserveAfterReleaseBug)
 // This test is to verify that we consolidate handle ranges when releasing a handle.
 TEST(HandleAllocatorTest, ConsolidateRangeDuringRelease)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     // Reserve GLuint(-1)
     allocator.reserve(static_cast<GLuint>(-1));
@@ -270,7 +279,7 @@ TEST(HandleAllocatorTest, ConsolidateRangeDuringRelease)
 TEST(HandleAllocatorTest, HandleExhaustion)
 {
     constexpr size_t kCount = 16;
-    gl::HandleAllocator allocator(kCount);
+    gl::HandleAllocator allocator(kCount, gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     // Use all available handles
     std::vector<GLuint> handles;
@@ -298,7 +307,7 @@ TEST(HandleAllocatorTest, HandleExhaustion)
 // Verifies that released handles are reused in FIFO order.
 TEST(HandleAllocatorTest, ReleaseThenReuseInFIFO)
 {
-    gl::HandleAllocator allocator(1000);
+    gl::HandleAllocator allocator(1000, gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     // Allocate handles 1-11. The next unallocated index is 12.
     GLuint handles[11];
@@ -328,7 +337,7 @@ TEST(HandleAllocatorTest, ReleaseThenReuseInFIFO)
 // list has many entries.
 TEST(HandleAllocatorTest, ReserveFromLargeReleasedList)
 {
-    gl::HandleAllocator allocator(1000);
+    gl::HandleAllocator allocator(1000, gl::HandleAllocator::RecycleStrategy::kImmediate);
 
     // Need to allocate 101 to push the next unallocated index to 102, so it is no longer adjacent
     // to 1-100.
@@ -366,7 +375,8 @@ TEST(HandleAllocatorTest, ReserveFromLargeReleasedList)
 // Simulates handle usage patterns similar to real-world resource management.
 TEST(HandleAllocatorTest, InterleavedReleaseAllocate)
 {
-    gl::HandleAllocator allocator(kMaxHandleForTesting);
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
     constexpr GLuint kPoolSize = 16;
 
     // Allocate more handles than the pool to prevent consolidation.
@@ -412,6 +422,62 @@ TEST(HandleAllocatorTest, InterleavedReleaseAllocate)
         EXPECT_TRUE(allocator.allocate(&newHandle));
         EXPECT_EQ(handle, newHandle);
     }
+}
+
+// This test is to verify that we recycle immediately
+TEST(HandleAllocatorTest, HandleRecycleImmediate)
+{
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate);
+
+    GLuint handle = 5;
+    allocator.allocate(&handle);
+    EXPECT_EQ(handle, static_cast<GLuint>(1));
+
+    // Allocate a few others
+    EXPECT_TRUE(allocator.allocate(nullptr));
+    EXPECT_TRUE(allocator.allocate(nullptr));
+
+    // Release 1
+    allocator.release(handle);
+
+    // Allocate one more handle.
+    // Since we're immediately recycling we should get 1 back.
+    handle = 5;
+    EXPECT_TRUE(allocator.allocate(&handle));
+    EXPECT_EQ(handle, static_cast<GLuint>(1));
+}
+
+// This test is to verify that we defer recycling
+TEST(HandleAllocatorTest, HandleRecycleDefer)
+{
+    gl::HandleAllocator allocator(kMaxHandleForTesting,
+                                  gl::HandleAllocator::RecycleStrategy::kDeferred);
+
+    GLuint zeroHandle = 5;
+    allocator.allocate(&zeroHandle);
+    EXPECT_EQ(zeroHandle, static_cast<GLuint>(1));
+
+    // Allocate a few others
+    EXPECT_TRUE(allocator.allocate(nullptr));
+    EXPECT_TRUE(allocator.allocate(nullptr));
+
+    // Release 1
+    allocator.release(zeroHandle);
+
+    // Allocate one more handle.
+    // Since we're deferring recycling we should not get 0 back.
+    GLuint handle = 5;
+    EXPECT_TRUE(allocator.allocate(&handle));
+    EXPECT_NE(handle, static_cast<GLuint>(1));
+
+    // Recycle handle 0
+    allocator.recycleHandle(zeroHandle);
+
+    // We should now get the 1 handle back
+    handle = 5;
+    EXPECT_TRUE(allocator.allocate(&handle));
+    EXPECT_EQ(handle, static_cast<GLuint>(1));
 }
 
 }  // anonymous namespace
