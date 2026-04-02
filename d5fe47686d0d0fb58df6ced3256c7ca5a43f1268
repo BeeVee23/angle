@@ -22,6 +22,30 @@
       },
       "revId": "d5fe47686d0d0fb58df6ced3256c7ca5a43f1268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cb4ae6_a4746fda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-02T20:13:51Z",
+      "side": 1,
+      "message": "Added case in `CapturedTest.MultiFrame`",
+      "parentUuid": "def4c3bc_fe070cbe",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "d5fe47686d0d0fb58df6ced3256c7ca5a43f1268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
