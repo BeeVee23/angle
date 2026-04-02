@@ -3096,7 +3096,8 @@ angle::Result UtilsVk::colorBlitResolve(ContextVk *contextVk,
 
     if (srcImagelayout == vk::ImageAccess::ColorWriteFragmentShaderFeedback)
     {
-        srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::ColorTextureSampler);
+        srcImage->setRenderPassUsageFlag(&contextVk->getStartedRenderPassCommands(),
+                                         vk::RenderPassUsage::ColorTextureSampler);
     }
 
     ANGLE_TRY(setupBlitResolveGraphicsProgram(
@@ -3243,11 +3244,13 @@ angle::Result UtilsVk::depthStencilBlitResolve(
     {
         if (blitDepth)
         {
-            srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::DepthTextureSampler);
+            srcImage->setRenderPassUsageFlag(&contextVk->getStartedRenderPassCommands(),
+                                             vk::RenderPassUsage::DepthTextureSampler);
         }
         if (blitStencil)
         {
-            srcImage->setRenderPassUsageFlag(vk::RenderPassUsage::StencilTextureSampler);
+            srcImage->setRenderPassUsageFlag(&contextVk->getStartedRenderPassCommands(),
+                                             vk::RenderPassUsage::StencilTextureSampler);
         }
     }
 
@@ -5084,8 +5087,9 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
     if (contextVk->getFeatures().supportsPresentation.enabled &&
         !contextVk->getFeatures().preferDynamicRendering.enabled)
     {
-        contextVk->getStartedRenderPassCommands().setImageOptimizeForPresent(dst);
-        contextVk->finalizeImageLayout(dst, {});
+        vk::RenderPassCommandBufferHelper &renderPass = contextVk->getStartedRenderPassCommands();
+        renderPass.setImageOptimizeForPresent(dst);
+        renderPass.finalizeImageLayout(contextVk, dst, {});
     }
 
     // Close the render pass for this temporary framebuffer.
