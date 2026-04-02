@@ -23,13 +23,13 @@
 //   - No identical types with different IDs: validate_no_identical_types_with_different_ids()
 //   - Validate that ImageType fields are valid in combination with ImageDimension:
 //     validate_image_types()
+//   - No operations should have entirely constant arguments, that should be folded (and
+//     transformations shouldn't retintroduce it): validate_constant_folding()
 
 // TODO(http://anglebug.com/349994211): to validate:
 //   - Referenced IDs are not dead-code-eliminated: Checking against max_*_count can be paird with a
 //     look up and checking that !is_dead_code_eliminated
 //   - If there's a cached "has side effect", that it's correct.
-//   - No operations should have entirely constant arguments, that should be folded (and
-//     transformations shouldn't retintroduce it)
 //   - Catch misuse of built-in names.
 //   - Precision is not applied to types that don't are not applicable.  It _is_ applied to types
 //     that are applicable (including uniforms and samplers for example).  Needs to work to make
@@ -257,6 +257,7 @@ impl<'a> Validator<'a> {
         self.validate_all_registers_are_declared_in_scope();
         self.validate_no_identical_types_with_different_ids();
         self.validate_image_types();
+        self.validate_constant_folding();
         self.validate_no_dead_code();
         self.validate_all_branch_instructions_have_valid_target();
         self.validate_merge_block_with_input();
@@ -1152,6 +1153,49 @@ impl<'a> Validator<'a> {
                     ));
                 }
             }
+        }
+    }
+
+    fn validate_constant_folding(&self) {
+        traverser::visitor::for_each_instruction(
+            &mut (),
+            &self.ir.function_entries,
+            &|_, instruction| {
+                let (opcode, _result) = instruction.get_op_and_result(&self.ir.meta);
+                self.validate_constant_folding_in_instruction(opcode);
+            },
+        );
+    }
+
+    fn validate_constant_folding_in_instruction(&self, opcode: &OpCode) {
+        match opcode {
+            OpCode::Binary(_, lhs, rhs) => {
+                self.check_instruction_args_are_all_constant(opcode, &[*lhs, *rhs]);
+            }
+            OpCode::Unary(_, id) => {
+                self.check_instruction_args_are_all_constant(opcode, &[*id]);
+            }
+            _ => {}
+        };
+    }
+
+    fn check_instruction_args_are_all_constant(
+        &self,
+        opcode: &OpCode,
+        instruction_args: &[TypedId],
+    ) {
+        let mut all_args_are_constant = true;
+        for arg in instruction_args {
+            if !matches!(arg.id, Id::Constant(_)) {
+                all_args_are_constant = false;
+                break;
+            }
+        }
+        if all_args_are_constant {
+            self.on_error(format_args!(
+                "operation {:?} contains only constant arguments, they should be constant folded",
+                opcode
+            ));
         }
     }
 
