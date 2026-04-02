@@ -23,13 +23,13 @@
 //   - No identical types with different IDs: validate_no_identical_types_with_different_ids()
 //   - Validate that ImageType fields are valid in combination with ImageDimension:
 //     validate_image_types()
+//   - No operations should have entirely constant arguments, that should be folded (and
+//     transformations shouldn't retintroduce it): validate_constant_folding()
 
 // TODO(http://anglebug.com/349994211): to validate:
 //   - Referenced IDs are not dead-code-eliminated: Checking against max_*_count can be paird with a
 //     look up and checking that !is_dead_code_eliminated
 //   - If there's a cached "has side effect", that it's correct.
-//   - No operations should have entirely constant arguments, that should be folded (and
-//     transformations shouldn't retintroduce it)
 //   - Catch misuse of built-in names.
 //   - Precision is not applied to types that don't are not applicable.  It _is_ applied to types
 //     that are applicable (including uniforms and samplers for example).  Needs to work to make
@@ -257,6 +257,7 @@ impl<'a> Validator<'a> {
         self.validate_all_registers_are_declared_in_scope();
         self.validate_no_identical_types_with_different_ids();
         self.validate_image_types();
+        self.validate_constant_folding();
         self.validate_no_dead_code();
         self.validate_all_branch_instructions_have_valid_target();
         self.validate_merge_block_with_input();
@@ -1153,6 +1154,159 @@ impl<'a> Validator<'a> {
                 }
             }
         }
+    }
+
+    fn validate_constant_folding(&self) {
+        traverser::visitor::for_each_function(
+            &mut (), // no state to track while traversing all functions
+            &self.ir.function_entries,
+            |_, _| {}, // do nothing in pre_visit
+            |_, block, _, _| {
+                self.validate_constant_folding_in_block(block);
+                traverser::visitor::VISIT_SUB_BLOCKS
+            }, // validate ids in a block during visit
+            |_, _| {}, // do nothing in post_visit
+        );
+    }
+
+    fn validate_constant_folding_in_block(&self, block: &Block) {
+        for instruction in &block.instructions {
+            let (opcode, _) = instruction.get_op_and_result(&self.ir.meta);
+            self.validate_constant_folding_in_instruction(opcode);
+        }
+    }
+
+    fn check_instruction_args_are_all_constant(
+        &self,
+        opcode: &OpCode,
+        instruction_args: &[TypedId],
+    ) {
+        let mut all_args_are_constant = true;
+        for arg in instruction_args {
+            if !matches!(arg.id, Id::Constant(_)) {
+                all_args_are_constant = false;
+                break;
+            }
+        }
+        if all_args_are_constant {
+            self.on_error(format_args!(
+                "instruction {:?} contains only constant arguments, they should be constant folded",
+                opcode
+            ));
+        }
+    }
+
+    fn validate_constant_folding_in_instruction(&self, opcode: &OpCode) {
+        match opcode {
+            // OpCode that does not take any parameters: do nothing
+            OpCode::MergeInput
+            | OpCode::Discard
+            | OpCode::Break
+            | OpCode::Continue
+            | OpCode::Passthrough
+            | OpCode::NextBlock
+            | OpCode::Loop
+            | OpCode::DoLoop
+            | OpCode::Return(None)
+            | OpCode::Merge(None) => (),
+            // OpCode that takes in Vec<TypedId> params, verify Vec<TypedId> params
+            OpCode::Call(_, params)
+            | OpCode::ConstructVectorFromMultiple(params)
+            | OpCode::ConstructMatrixFromMultiple(params)
+            | OpCode::ConstructStruct(params)
+            | OpCode::ConstructArray(params)
+            | OpCode::BuiltIn(_, params) => {
+                self.check_instruction_args_are_all_constant(opcode, params);
+            }
+            // OpCode that takes in TypedId params, verify TypedId
+            OpCode::Return(Some(id))
+            | OpCode::Merge(Some(id))
+            | OpCode::If(id)
+            | OpCode::LoopIf(id)
+            | OpCode::Switch(id, _)
+            | OpCode::ExtractVectorComponent(id, _)
+            | OpCode::ExtractVectorComponentMulti(id, _)
+            | OpCode::ExtractStructField(id, _)
+            | OpCode::ConstructScalarFromScalar(id)
+            | OpCode::ConstructVectorFromScalar(id)
+            | OpCode::ConstructMatrixFromScalar(id)
+            | OpCode::ConstructMatrixFromMatrix(id)
+            | OpCode::AccessVectorComponent(id, _)
+            | OpCode::AccessVectorComponentMulti(id, _)
+            | OpCode::AccessStructField(id, _)
+            | OpCode::Load(id)
+            | OpCode::Alias(id)
+            | OpCode::Unary(_, id) => {
+                self.check_instruction_args_are_all_constant(opcode, &[*id]);
+            }
+            // OpCode that takes two TypedId, verify both TypedId
+            OpCode::ExtractVectorComponentDynamic(lhs, rhs)
+            | OpCode::ExtractMatrixColumn(lhs, rhs)
+            | OpCode::ExtractArrayElement(lhs, rhs)
+            | OpCode::AccessVectorComponentDynamic(lhs, rhs)
+            | OpCode::AccessMatrixColumn(lhs, rhs)
+            | OpCode::AccessArrayElement(lhs, rhs)
+            | OpCode::Store(lhs, rhs)
+            | OpCode::Binary(_, lhs, rhs) => {
+                self.check_instruction_args_are_all_constant(opcode, &[*lhs, *rhs]);
+            }
+            // OpCode that takes Another OpCode (texture_op) as Parameter
+            OpCode::Texture(texture_op, sampler, coord) => {
+                self.check_instruction_args_are_all_constant(opcode, &[*sampler, *coord]);
+                match texture_op {
+                    TextureOpCode::Implicit { is_proj: _, offset }
+                    | TextureOpCode::Gather { offset } => {
+                        if let Some(valid_offset) = offset {
+                            self.check_instruction_args_are_all_constant(opcode, &[*valid_offset]);
+                        }
+                    }
+                    TextureOpCode::Compare { compare } => {
+                        self.check_instruction_args_are_all_constant(opcode, &[*compare]);
+                    }
+                    TextureOpCode::Lod { is_proj: _, lod, offset } => match offset {
+                        Some(valid_offset) => self.check_instruction_args_are_all_constant(
+                            opcode,
+                            &[*lod, *valid_offset],
+                        ),
+                        None => self.check_instruction_args_are_all_constant(opcode, &[*lod]),
+                    },
+                    TextureOpCode::CompareLod { compare, lod } => {
+                        self.check_instruction_args_are_all_constant(opcode, &[*compare, *lod]);
+                    }
+                    TextureOpCode::Bias { is_proj: _, bias, offset } => match offset {
+                        Some(valid_offset) => self.check_instruction_args_are_all_constant(
+                            opcode,
+                            &[*bias, *valid_offset],
+                        ),
+                        None => self.check_instruction_args_are_all_constant(opcode, &[*bias]),
+                    },
+                    TextureOpCode::CompareBias { compare, bias } => {
+                        self.check_instruction_args_are_all_constant(opcode, &[*compare, *bias]);
+                    }
+                    TextureOpCode::Grad { is_proj: _, dx, dy, offset } => match offset {
+                        Some(valid_offset) => self.check_instruction_args_are_all_constant(
+                            opcode,
+                            &[*dx, *dy, *valid_offset],
+                        ),
+                        None => self.check_instruction_args_are_all_constant(opcode, &[*dx, *dy]),
+                    },
+                    TextureOpCode::GatherComponent { component, offset } => match offset {
+                        Some(valid_offset) => self.check_instruction_args_are_all_constant(
+                            opcode,
+                            &[*component, *valid_offset],
+                        ),
+                        None => self.check_instruction_args_are_all_constant(opcode, &[*component]),
+                    },
+                    TextureOpCode::GatherRef { refz, offset } => match offset {
+                        Some(valid_offset) => self.check_instruction_args_are_all_constant(
+                            opcode,
+                            &[*refz, *valid_offset],
+                        ),
+                        None => self.check_instruction_args_are_all_constant(opcode, &[*refz]),
+                    },
+                }
+            }
+        };
     }
 
     fn validate_all_branch_instructions_have_valid_target(&self) {
