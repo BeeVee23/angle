@@ -1280,6 +1280,14 @@ void Context::deleteBuffer(BufferID bufferName)
     mState.mBufferManager->deleteObject(this, bufferName);
 }
 
+void Context::recycleBuffer(BufferID buffer) const
+{
+    if (mState.isBindGeneratesResourceEnabled())
+    {
+        mState.mBufferManager->recycleBuffer(buffer);
+    }
+}
+
 void Context::deleteShader(ShaderProgramID shader)
 {
     mState.mShaderProgramManager->deleteShader(this, shader);
