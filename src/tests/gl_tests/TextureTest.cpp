@@ -12,7 +12,9 @@
 #include "test_utils/ANGLETest.h"
 #include "test_utils/gl_raii.h"
 
+#include <cstdint>
 #include <limits>
+#include <vector>
 
 using namespace angle;
 
@@ -8901,6 +8903,66 @@ TEST_P(Texture2DTestES3, TextureRGBXDownload)
         }
     }
     ASSERT_GL_NO_ERROR();
+}
+
+// Regression test for a bug where D3D11 backend incorrectly computes the source row pitch
+// for GL_RGBX8_ANGLE textures during TexSubImage2D uploads from a PBO.
+TEST_P(Texture2DTestES3, TextureRGBXUploadPBO)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_ANGLE_rgbx_internal_format"));
+
+    // The bug requires PBOs.
+    bool hasPBO = IsGLExtensionEnabled("GL_NV_pixel_buffer_object") || getClientMajorVersion() >= 3;
+    ANGLE_SKIP_TEST_IF(!hasPBO);
+
+    // GL_RGBX8_ANGLE is the internal format that triggers the bug.
+    constexpr GLint kWidth  = 16;
+    constexpr GLint kHeight = 16;
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_2D, tex);
+
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBX8_ANGLE, kWidth, kHeight);
+    ASSERT_GL_NO_ERROR();
+
+    // Create a PBO with size matching GL_RGB (3 bytes per pixel).
+    // Validation expects kWidth * 3 * kHeight bytes.
+    // D3D11 backend will try to read kWidth * 4 * kHeight bytes.
+    GLsizeiptr pboSize = kWidth * 3 * kHeight;
+    GLBuffer pbo;
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, pbo);
+
+    // Initialize the PBO with unique colors.
+    std::vector<uint8_t> rgbData(pboSize);
+    for (size_t i = 0; i < pboSize; i++)
+    {
+        rgbData[i] = static_cast<uint8_t>(i % 255);
+    }
+    glBufferData(GL_PIXEL_UNPACK_BUFFER, pboSize, rgbData.data(), GL_STATIC_DRAW);
+
+    // This should trigger an OOB read in the D3D11 backend if ASAN is enabled,
+    // or result in incorrect data if ASAN is not enabled.
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, kWidth, kHeight, GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+    ASSERT_GL_NO_ERROR();
+
+    // Read back the texture to verify the data.
+    std::vector<GLColor> readback(kWidth * kHeight);
+    glReadPixels(0, 0, kWidth, kHeight, GL_RGBX8_ANGLE, GL_UNSIGNED_BYTE, readback.data());
+    ASSERT_GL_NO_ERROR();
+
+    for (int y = 0; y < kHeight; y++)
+    {
+        for (int x = 0; x < kWidth; x++)
+        {
+            size_t pixelIndex = y * kWidth + x;
+            EXPECT_EQ(readback[pixelIndex].R, rgbData[pixelIndex * 3 + 0])
+                << "at " << x << ", " << y;
+            EXPECT_EQ(readback[pixelIndex].G, rgbData[pixelIndex * 3 + 1])
+                << "at " << x << ", " << y;
+            EXPECT_EQ(readback[pixelIndex].B, rgbData[pixelIndex * 3 + 2])
+                << "at " << x << ", " << y;
+        }
+    }
 }
 
 // When sampling a texture without an alpha channel, "1" is returned as the alpha value.
