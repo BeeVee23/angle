@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5b3d0f_3b1be19c",
+        "filename": "src/compiler/translator/glsl/TranslatorESSL.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-02T06:01:40Z",
+      "side": 1,
+      "message": "Do you intend to exclude this change from this CL? It seems not relevant to the \"breaking complex expressions\"",
+      "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15e9859_fc54c0b4",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5107,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-02T06:01:40Z",
+      "side": 1,
+      "message": "Are these tests here to ensure even when switching to IR, these shader code should not be compiled?",
+      "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f690557f_ba7dee90",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 5483,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-02T06:01:40Z",
+      "side": 1,
+      "message": "Should this be `kMaxCallStackDepth + 10`?",
+      "revId": "6ddc39c35d0e4efc8b5b308dae770e45762351d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

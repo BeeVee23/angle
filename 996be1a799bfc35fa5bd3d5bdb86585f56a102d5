@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5d79e1_b0c2d184",
+        "filename": "src/tests/gl_tests/GLSLValidationTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3494,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-02T06:01:40Z",
+      "side": 0,
+      "message": "original code uses 1024 as the limit for backends other than vulkan and metal. Do we not want to keep using 1024 for those backends after the change?",
+      "revId": "996be1a799bfc35fa5bd3d5bdb86585f56a102d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
