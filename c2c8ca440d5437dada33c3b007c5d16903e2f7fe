@@ -33,6 +33,24 @@
       "message": "Overflow cannot happen because of this: https://chromium-review.googlesource.com/c/angle/angle/+/7615650",
       "revId": "c2c8ca440d5437dada33c3b007c5d16903e2f7fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97225e85_d46b0c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-02T03:39:49Z",
+      "side": 1,
+      "message": "Thanks for the signpost!",
+      "parentUuid": "66a9a77e_ce6af83c",
+      "revId": "c2c8ca440d5437dada33c3b007c5d16903e2f7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
