@@ -12,7 +12,6 @@
 
 #include "libANGLE/renderer/gl/BlitGL.h"
 
-#include "common/base/anglebase/logging.h"
 #include "common/debug.h"
 #include "common/utilities.h"
 #include "common/vector_utils.h"
@@ -840,7 +839,7 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
                          readPixelsArea.height * sourcePixelSize;
     auto checkedDest = angle::CheckedNumeric<size_t>(readPixelsArea.width) * readPixelsArea.height *
                        destInternalFormatInfo.pixelBytes;
-    CHECK((checkedSource + checkedDest).IsValid());
+    ANGLE_CHECK_GL_MATH(contextGL, (checkedSource + checkedDest).IsValid());
 
     size_t sourceBufferSize = checkedSource.ValueOrDie();
     size_t destBufferSize   = checkedDest.ValueOrDie();
