@@ -47,7 +47,7 @@ class Texture;
 class ResourceManagerBase : angle::NonCopyable
 {
   public:
-    ResourceManagerBase();
+    ResourceManagerBase(gl::HandleAllocator::RecycleStrategy recycleStrategy);
 
     void addRef();
     void release(const Context *context);
@@ -66,7 +66,9 @@ template <typename ResourceType, typename ImplT, typename IDType>
 class TypedResourceManager : public ResourceManagerBase
 {
   public:
-    TypedResourceManager() {}
+    TypedResourceManager(gl::HandleAllocator::RecycleStrategy recycleStrategy)
+        : ResourceManagerBase(recycleStrategy)
+    {}
 
     void deleteObject(const Context *context, IDType handle);
     ANGLE_INLINE bool isHandleGenerated(IDType handle) const
@@ -127,6 +129,10 @@ class TypedResourceManagerWithTotalMemorySize
     : public TypedResourceManager<ResourceType, ImplT, IDType>
 {
   public:
+    TypedResourceManagerWithTotalMemorySize(gl::HandleAllocator::RecycleStrategy recycleStrategy)
+        : TypedResourceManager<ResourceType, ImplT, IDType>(recycleStrategy)
+    {}
+
     size_t getTotalMemorySize() const
     {
         size_t totalBytes = 0;
@@ -143,6 +149,10 @@ class BufferManager
     : public TypedResourceManagerWithTotalMemorySize<Buffer, BufferManager, BufferID>
 {
   public:
+    BufferManager()
+        : TypedResourceManagerWithTotalMemorySize(gl::HandleAllocator::RecycleStrategy::kImmediate)
+    {}
+
     bool createBuffer(BufferID *outBuffer);
     Buffer *getBuffer(BufferID handle) const;
 
@@ -204,6 +214,8 @@ class ShaderProgramManager : public ResourceManagerBase
 class TextureManager : public TypedResourceManager<Texture, TextureManager, TextureID>
 {
   public:
+    TextureManager() : TypedResourceManager(gl::HandleAllocator::RecycleStrategy::kImmediate) {}
+
     bool createTexture(TextureID *outTexture);
     ANGLE_INLINE Texture *getTexture(TextureID handle) const
     {
@@ -238,6 +250,10 @@ class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Rende
                                                                            RenderbufferID>
 {
   public:
+    RenderbufferManager()
+        : TypedResourceManagerWithTotalMemorySize(gl::HandleAllocator::RecycleStrategy::kImmediate)
+    {}
+
     bool createRenderbuffer(RenderbufferID *outRenderbuffer);
     Renderbuffer *getRenderbuffer(RenderbufferID handle) const;
 
@@ -256,6 +272,8 @@ class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Rende
 class SamplerManager : public TypedResourceManager<Sampler, SamplerManager, SamplerID>
 {
   public:
+    SamplerManager() : TypedResourceManager(gl::HandleAllocator::RecycleStrategy::kImmediate) {}
+
     bool createSampler(SamplerID *outSampler);
     Sampler *getSampler(SamplerID handle) const { return mObjectMap.query(handle); }
     bool isSampler(SamplerID sampler) const { return mObjectMap.contains(sampler); }
@@ -275,6 +293,8 @@ class SamplerManager : public TypedResourceManager<Sampler, SamplerManager, Samp
 class SyncManager : public TypedResourceManager<Sync, SyncManager, SyncID>
 {
   public:
+    SyncManager() : TypedResourceManager(gl::HandleAllocator::RecycleStrategy::kImmediate) {}
+
     bool createSync(rx::GLImplFactory *factory, SyncID *outSync);
     Sync *getSync(SyncID handle) const;
 
@@ -288,6 +308,8 @@ class FramebufferManager
     : public TypedResourceManager<Framebuffer, FramebufferManager, FramebufferID>
 {
   public:
+    FramebufferManager() : TypedResourceManager(gl::HandleAllocator::RecycleStrategy::kImmediate) {}
+
     bool createFramebuffer(FramebufferID *outFramebuffer);
     Framebuffer *getFramebuffer(FramebufferID handle) const;
     void setDefaultFramebuffer(Framebuffer *framebuffer);
@@ -315,6 +337,10 @@ class ProgramPipelineManager
     : public TypedResourceManager<ProgramPipeline, ProgramPipelineManager, ProgramPipelineID>
 {
   public:
+    ProgramPipelineManager()
+        : TypedResourceManager(gl::HandleAllocator::RecycleStrategy::kImmediate)
+    {}
+
     bool createProgramPipeline(ProgramPipelineID *outProgramPipeline);
     ProgramPipeline *getProgramPipeline(ProgramPipelineID handle) const;
 
