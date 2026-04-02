@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4c7b71e_fc4d6c03",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T13:37:22Z",
+      "side": 1,
+      "message": "I have checked locally and found a bug in `CommandBuffer::insertDebugUtilsLabelEXT()` it was using `ANGLE_VK_SECONDARY_CMD_CALL` while in the new code it is now also called from primary command buffer, so I replaced it with `ANGLE_VK_CALL` macro.\n\nOther than that, both `angle_trace_tests` and `restricted_trace_perf.py` are producing `vk_api_wall_time` metrics. For `restricted_trace_perf.py` you need to add `--vulkan-api-wall-time` argument.\n\nI planned to check if code works as expected after the review is finished to avoid wasting time now on change that may be potentially rejected/rewritten (because it was working before the rebase).",
+      "parentUuid": "a02e0f2d_e469d84f",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143878e_a40b0ea1",
         "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
         "patchSetId": 8
