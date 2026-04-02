@@ -45,7 +45,9 @@ bool AllocateEmptyObject(HandleAllocator *handleAllocator,
 }  // anonymous namespace
 
 ResourceManagerBase::ResourceManagerBase()
-    : mHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES), mRefCount(1)
+    : mHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES,
+                       gl::HandleAllocator::RecycleStrategy::kImmediate),
+      mRefCount(1)
 {}
 
 ResourceManagerBase::~ResourceManagerBase() = default;
