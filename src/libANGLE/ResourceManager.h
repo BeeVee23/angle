@@ -47,7 +47,7 @@ class Texture;
 class ResourceManagerBase : angle::NonCopyable
 {
   public:
-    ResourceManagerBase();
+    ResourceManagerBase(gl::HandleAllocator::RecycleStrategy recycleStrategy);
 
     void addRef();
     void release(const Context *context);
@@ -62,11 +62,14 @@ class ResourceManagerBase : angle::NonCopyable
     size_t mRefCount;
 };
 
-template <typename ResourceType, typename ImplT, typename IDType>
+template <typename ResourceType,
+          typename ImplT,
+          typename IDType,
+          gl::HandleAllocator::RecycleStrategy RecycleStrategy>
 class TypedResourceManager : public ResourceManagerBase
 {
   public:
-    TypedResourceManager() {}
+    TypedResourceManager() : ResourceManagerBase(RecycleStrategy) {}
 
     void deleteObject(const Context *context, IDType handle);
     ANGLE_INLINE bool isHandleGenerated(IDType handle) const
@@ -122,9 +125,12 @@ class TypedResourceManager : public ResourceManagerBase
     }
 };
 
-template <typename ResourceType, typename ImplT, typename IDType>
+template <typename ResourceType,
+          typename ImplT,
+          typename IDType,
+          gl::HandleAllocator::RecycleStrategy RecycleStrategy>
 class TypedResourceManagerWithTotalMemorySize
-    : public TypedResourceManager<ResourceType, ImplT, IDType>
+    : public TypedResourceManager<ResourceType, ImplT, IDType, RecycleStrategy>
 {
   public:
     size_t getTotalMemorySize() const
@@ -139,8 +145,11 @@ class TypedResourceManagerWithTotalMemorySize
     }
 };
 
-class BufferManager
-    : public TypedResourceManagerWithTotalMemorySize<Buffer, BufferManager, BufferID>
+class BufferManager : public TypedResourceManagerWithTotalMemorySize<
+                          Buffer,
+                          BufferManager,
+                          BufferID,
+                          gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createBuffer(BufferID *outBuffer);
@@ -201,7 +210,10 @@ class ShaderProgramManager : public ResourceManagerBase
     ResourceMap<Program, ShaderProgramID> mPrograms;
 };
 
-class TextureManager : public TypedResourceManager<Texture, TextureManager, TextureID>
+class TextureManager : public TypedResourceManager<Texture,
+                                                   TextureManager,
+                                                   TextureID,
+                                                   gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createTexture(TextureID *outTexture);
@@ -233,9 +245,11 @@ class TextureManager : public TypedResourceManager<Texture, TextureManager, Text
     ~TextureManager() override;
 };
 
-class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Renderbuffer,
-                                                                           RenderbufferManager,
-                                                                           RenderbufferID>
+class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<
+                                Renderbuffer,
+                                RenderbufferManager,
+                                RenderbufferID,
+                                gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createRenderbuffer(RenderbufferID *outRenderbuffer);
@@ -253,7 +267,10 @@ class RenderbufferManager : public TypedResourceManagerWithTotalMemorySize<Rende
     ~RenderbufferManager() override;
 };
 
-class SamplerManager : public TypedResourceManager<Sampler, SamplerManager, SamplerID>
+class SamplerManager : public TypedResourceManager<Sampler,
+                                                   SamplerManager,
+                                                   SamplerID,
+                                                   gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createSampler(SamplerID *outSampler);
@@ -272,7 +289,10 @@ class SamplerManager : public TypedResourceManager<Sampler, SamplerManager, Samp
     ~SamplerManager() override;
 };
 
-class SyncManager : public TypedResourceManager<Sync, SyncManager, SyncID>
+class SyncManager : public TypedResourceManager<Sync,
+                                                SyncManager,
+                                                SyncID,
+                                                gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createSync(rx::GLImplFactory *factory, SyncID *outSync);
@@ -285,7 +305,10 @@ class SyncManager : public TypedResourceManager<Sync, SyncManager, SyncID>
 };
 
 class FramebufferManager
-    : public TypedResourceManager<Framebuffer, FramebufferManager, FramebufferID>
+    : public TypedResourceManager<Framebuffer,
+                                  FramebufferManager,
+                                  FramebufferID,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createFramebuffer(FramebufferID *outFramebuffer);
@@ -312,7 +335,10 @@ class FramebufferManager
 };
 
 class ProgramPipelineManager
-    : public TypedResourceManager<ProgramPipeline, ProgramPipelineManager, ProgramPipelineID>
+    : public TypedResourceManager<ProgramPipeline,
+                                  ProgramPipelineManager,
+                                  ProgramPipelineID,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate>
 {
   public:
     bool createProgramPipeline(ProgramPipelineID *outProgramPipeline);
