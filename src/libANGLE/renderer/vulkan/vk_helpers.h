@@ -1189,7 +1189,6 @@ class RenderPassAttachment final
     ~RenderPassAttachment() = default;
 
     void init(ImageHelper *image,
-              UniqueSerial imageSiblingSerial,
               gl::LevelIndex levelIndex,
               uint32_t layerIndex,
               uint32_t layerCount,
@@ -1214,11 +1213,7 @@ class RenderPassAttachment final
 
     ImageHelper *getImage() { return mImage; }
 
-    bool hasImage(const ImageHelper *image, UniqueSerial imageSiblingSerial) const
-    {
-        // Compare values because we do want that invalid serials compare equal.
-        return mImage == image && mImageSiblingSerial.getValue() == imageSiblingSerial.getValue();
-    }
+    bool hasImage(const ImageHelper *image) const { return mImage == image; }
 
   private:
     bool hasWriteAfterInvalidate(uint32_t currentCmdCount) const;
@@ -1227,8 +1222,6 @@ class RenderPassAttachment final
 
     // The attachment image itself
     ImageHelper *mImage;
-    // Invalid or serial of EGLImage/Surface sibling target.
-    UniqueSerial mImageSiblingSerial;
     // The subresource used in the render pass
     gl::LevelIndex mLevelIndex;
     uint32_t mLayerIndex;
@@ -1318,6 +1311,63 @@ constexpr RenderPassUsageFlags kDepthStencilReadOnlyBits = RenderPassUsageFlags(
     {RenderPassUsage::DepthReadOnlyAttachment, RenderPassUsage::StencilReadOnlyAttachment});
 constexpr RenderPassUsageFlags kDepthStencilFeedbackModeBits = RenderPassUsageFlags(
     {RenderPassUsage::DepthFeedbackLoop, RenderPassUsage::StencilFeedbackLoop});
+
+class ImageRenderPassUsage
+{
+  public:
+    RenderPassUsageFlags &findRenderPassUsageFlags(const void *renderPassCommands)
+    {
+        for (auto &entry : mRenderPassUsageFlags)
+        {
+            if (entry.renderPassCommands == renderPassCommands)
+            {
+                return entry.usageFlags;
+            }
+        }
+        mRenderPassUsageFlags.emplace_back(renderPassCommands);
+        return mRenderPassUsageFlags.back().usageFlags;
+    }
+
+    const RenderPassUsageFlags getRenderPassUsageFlags(const void *renderPassCommands) const
+    {
+        for (auto &entry : mRenderPassUsageFlags)
+        {
+            if (entry.renderPassCommands == renderPassCommands)
+            {
+                return entry.usageFlags;
+            }
+        }
+        return RenderPassUsageFlags();
+    }
+
+    void resetRenderPassUsageFlags(const void *renderPassCommands)
+    {
+        for (auto iter = mRenderPassUsageFlags.begin(); iter != mRenderPassUsageFlags.end();)
+        {
+            if (iter->renderPassCommands == renderPassCommands)
+            {
+                mRenderPassUsageFlags.erase(iter);
+                return;
+            }
+            else
+            {
+                iter++;
+            }
+        }
+    }
+
+    bool hasAnyRenderPassUsageFlags() const { return !mRenderPassUsageFlags.empty(); }
+    void clear() { mRenderPassUsageFlags.clear(); }
+
+  private:
+    // Track how it is being used by current open renderPass.
+    struct RenderPassAndImageUsageFlags
+    {
+        const void *renderPassCommands;
+        RenderPassUsageFlags usageFlags;
+    };
+    std::vector<RenderPassAndImageUsageFlags> mRenderPassUsageFlags;
+};
 
 // The following are used to help track the state of an invalidated attachment.
 // This value indicates an "infinite" CmdCount that is not valid for comparing
@@ -1803,14 +1853,12 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                          uint32_t layerCount,
                          ImageHelper *image,
                          ImageHelper *resolveImage,
-                         UniqueSerial imageSiblingSerial,
                          PackedAttachmentIndex packedAttachmentIndex);
     void depthStencilImagesDraw(gl::LevelIndex level,
                                 uint32_t layerStart,
                                 uint32_t layerCount,
                                 ImageHelper *image,
-                                ImageHelper *resolveImage,
-                                UniqueSerial imageSiblingSerial);
+                                ImageHelper *resolveImage);
     void fragmentShadingRateImageRead(ImageHelper *image);
 
     bool usesImage(const ImageHelper &image) const;
@@ -1823,10 +1871,9 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
 
     bool started() const { return mRenderPassStarted; }
 
-    // Finalize the layout if image has any deferred layout transition.
-    void finalizeImageLayout(Context *context,
-                             const ImageHelper *image,
-                             UniqueSerial imageSiblingSerial);
+    // Finalize the layout if image has any deferred layout transition. Return true if it does end
+    // render pass.
+    bool finalizeImageLayout(Context *context, const ImageHelper *image);
 
     angle::Result beginRenderPass(ContextVk *contextVk,
                                   RenderPassFramebuffer &&framebuffer,
@@ -1903,15 +1950,13 @@ class RenderPassCommandBufferHelper final : public CommandBufferHelperCommon
                                    VkImageView view,
                                    gl::LevelIndex level,
                                    uint32_t layerStart,
-                                   uint32_t layerCount,
-                                   UniqueSerial imageSiblingSerial);
+                                   uint32_t layerCount);
     void addDepthStencilResolveAttachment(ImageHelper *image,
                                           VkImageView view,
                                           VkImageAspectFlags aspects,
                                           gl::LevelIndex level,
                                           uint32_t layerStart,
-                                          uint32_t layerCount,
-                                          UniqueSerial imageSiblingSerial);
+                                          uint32_t layerCount);
 
     bool hasDepthWriteOrClear() const
     {
@@ -2337,12 +2382,7 @@ class ImageHelper final : public Resource, public angle::Subject
 
     // Release the underlying VkImage object for garbage collection.
     void releaseImage(Renderer *renderer);
-    // Similar to releaseImage, but also notify all contexts in the same share group to stop
-    // accessing to it.
-    void releaseImageFromShareContexts(Renderer *renderer,
-                                       ContextVk *contextVk,
-                                       UniqueSerial imageSiblingSerial);
-    void finalizeImageLayoutInShareContexts(ContextVk *contextVk, UniqueSerial imageSiblingSerial);
+    void releaseImage(ContextVk *contextVk);
 
     void releaseStagedUpdates(Renderer *renderer);
 
@@ -2448,12 +2488,24 @@ class ImageHelper final : public Resource, public angle::Subject
 
     bool isDepthOrStencil() const;
 
-    void setRenderPassUsageFlag(RenderPassUsage flag);
-    void clearRenderPassUsageFlag(RenderPassUsage flag);
-    void resetRenderPassUsageFlags();
-    bool hasRenderPassUsageFlag(RenderPassUsage flag) const;
-    bool hasAnyRenderPassUsageFlags() const;
-    bool usedByCurrentRenderPassAsAttachmentAndSampler(RenderPassUsage textureSamplerUsage) const;
+    void resetRenderPassUsageFlags(const RenderPassCommandBufferHelper *renderPassCommands)
+    {
+        mRenderPassUsageFlags.resetRenderPassUsageFlags(renderPassCommands);
+    }
+    bool hasAnyRenderPassUsageFlags() const
+    {
+        return mRenderPassUsageFlags.hasAnyRenderPassUsageFlags();
+    }
+    RenderPassUsageFlags &findRenderPassUsageFlags(
+        const RenderPassCommandBufferHelper *renderPassCommands)
+    {
+        return mRenderPassUsageFlags.findRenderPassUsageFlags(renderPassCommands);
+    }
+    const RenderPassUsageFlags getRenderPassUsageFlags(
+        const RenderPassCommandBufferHelper *renderPassCommands) const
+    {
+        return mRenderPassUsageFlags.getRenderPassUsageFlags(renderPassCommands);
+    }
 
     static void Copy(Renderer *renderer,
                      ImageHelper *srcImage,
@@ -3347,8 +3399,9 @@ class ImageHelper final : public Resource, public angle::Subject
     // For optimizing transition between different shader readonly layouts
     ImageAccess mLastNonShaderReadOnlyAccess;
     VkPipelineStageFlags mCurrentShaderReadStageMask;
-    // Track how it is being used by current open renderpass.
-    RenderPassUsageFlags mRenderPassUsageFlags;
+
+    ImageRenderPassUsage mRenderPassUsageFlags;
+
     // The QueueSerial that associated with the last barrier.
     QueueSerial mBarrierQueueSerial;
 
