@@ -404,7 +404,8 @@ PrivateState::PrivateState(const Version &clientVersion,
       mProgramBinaryCacheEnabled(programBinaryCacheEnabled),
       mVertexArrayPrivate(nullptr),
       mDebug(debug),
-      mVertexArrayHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES)
+      mVertexArrayHandleAllocator(IMPLEMENTATION_MAX_OBJECT_HANDLES,
+                                  gl::HandleAllocator::RecycleStrategy::kImmediate)
 {}
 
 PrivateState::~PrivateState() = default;

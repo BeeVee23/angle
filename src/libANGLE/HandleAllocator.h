@@ -20,12 +20,19 @@ namespace gl
 class HandleAllocator final : angle::NonCopyable
 {
   public:
-    explicit HandleAllocator(GLuint maximumHandleValue);
+    enum class RecycleStrategy : uint8_t
+    {
+        kImmediate,
+        kDeferred,
+    };
+
+    explicit HandleAllocator(GLuint maximumHandleValue, RecycleStrategy recycleStrategy);
 
     ~HandleAllocator();
 
     bool allocate(GLuint *outId);
     void release(GLuint handle);
+    void recycleHandle(GLuint handle);
     void reserve(GLuint handle);
     void reset();
     bool anyHandleAvailableForAllocation() const;
@@ -34,6 +41,7 @@ class HandleAllocator final : angle::NonCopyable
 
   private:
     const GLuint mMaxValue;
+    const RecycleStrategy mRecycleStrategy;
 
     // Represents an inclusive range [begin, end]
     struct HandleRange

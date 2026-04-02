@@ -24,8 +24,9 @@ struct HandleAllocator::HandleRangeComparator
     bool operator()(const HandleRange &range, GLuint handle) const { return (range.end < handle); }
 };
 
-HandleAllocator::HandleAllocator(GLuint maximumHandleValue)
-    : mMaxValue(maximumHandleValue), mLoggingEnabled(false)
+HandleAllocator::HandleAllocator(GLuint maximumHandleValue,
+                                 HandleAllocator::RecycleStrategy recycleStrategy)
+    : mMaxValue(maximumHandleValue), mRecycleStrategy(recycleStrategy), mLoggingEnabled(false)
 {
     mUnallocatedList.push_back(HandleRange(1, mMaxValue));
 }
@@ -99,7 +100,16 @@ void HandleAllocator::release(GLuint handle)
         // Handle is outside the range of allocated handles, do not reclaim it.
         return;
     }
+    if (mRecycleStrategy == RecycleStrategy::kDeferred)
+    {
+        return;
+    }
 
+    recycleHandle(handle);
+}
+
+void HandleAllocator::recycleHandle(GLuint handle)
+{
     // Try consolidating the ranges first.
     for (HandleRange &handleRange : mUnallocatedList)
     {
