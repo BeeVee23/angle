@@ -70,6 +70,24 @@
       "parentUuid": "ca974dd5_ed7716b3",
       "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91deba45_c39792f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "The `frame_wall_time` need to be used with frame limiter (like `--fps-limit 30 --fps-limit-uses-busy-wait` for example) unless trace is already CPU-bound. We also use `--offscreen` tests to remove the influence of the Swap call.\n\nThe `frame_wall_time` without `--fps-limit` is mostly useless, since it may include waiting for back buffer and for GPU. The Swap is 100% waits for the previous GPU frame on Android.\n\nI added `--add-swap-into-frame-wall-time` argument to allow comparing `frame_wall_time` of different test runs with and without Swap included to estimate the Swap cost. I think maybe this argument should also add new `swap_wall_time` metric, so we can use a single test run (`frame_wall_time` will include Swap as before).\n\n\u003e I\u0027ve considered making it optional since we aren\u0027t using it at all.\n\nI agree. Since by default it is not very useful.\n\n\u003e And if you add in Swap with `--add-swap-into-frame-wall-time` does it end up just equivalent to `wall_time`?\n\nNo if use `--fps-limit`. Also it excludes code that collects different trace metrics.",
+      "parentUuid": "5356c412_e692664d",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

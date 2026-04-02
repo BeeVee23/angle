@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d307fe2a_aab854ac",
+        "filename": "src/libANGLE/renderer/vulkan/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "Agree. Renamed `angle_enable_vulkan_api_perf_counters` to `angle_vulkan_api_perf_counters_mode` to avoid confusion.",
+      "parentUuid": "1f3e1b62_0aac4e64",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16b44c2e_a95a55f0",
         "filename": "src/libANGLE/renderer/vulkan/BUILD.gn",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-01T15:24:19Z",
       "side": 1,
       "message": "If there\u0027s way to add an error print or comment here that says \"Ensure you have set a mode here, not a bool\", that would be helpful.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e288d0_9a0f0d8a",
+        "filename": "src/libANGLE/renderer/vulkan/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "I have added assert:\n```\nassert(angle_vulkan_api_perf_counters_mode \u003e\u003d 0 \u0026\u0026\n             angle_vulkan_api_perf_counters_mode \u003c\u003d 2,\n         \"angle_vulkan_api_perf_counters_mode must be 0, 1, or 2\")\n```\nI did not find a way to check if type is integer, so it will print `\"Comparison requires two integers\"` error if bool is attempted:\n```\nERROR at //src/libANGLE/renderer/vulkan/BUILD.gn:210:10: Comparison requires two integers.\n  assert(angle_vulkan_api_perf_counters_mode \u003e\u003d 0 \u0026\u0026\n         ^---------------------------------------\nThis operator can only compare two integers.\n```\nout of range mode will print meaningful error:\n```\nERROR at //src/libANGLE/renderer/vulkan/BUILD.gn:210:3: Assertion failed.\n  assert(angle_vulkan_api_perf_counters_mode \u003e\u003d 0 \u0026\u0026\n  ^-----\nangle_vulkan_api_perf_counters_mode must be 0, 1, or 2\n```",
+      "parentUuid": "16b44c2e_a95a55f0",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5988d574_1f137824",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "\u003e A better approach here might be to have a lookup table that ties calls to type?\n\nIt is a good idea. I will try to think something that will not impact performance and will be easier to maintain. But for special cases we may still need to specify `angle::VulkanApiPerfCounterGroup` explicitly.\n\n\u003e Otherwise you\u0027re asking any future developer to infer the right type for the call they are making.\n\nUnfortunately, this was the expected maintenance cost...",
+      "parentUuid": "35636441_6c3844ff",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e922752b_927370d7",
         "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2026-04-01T15:24:19Z",
       "side": 1,
       "message": "We\u0027re also asking all future developers to remember to use this macro when they make a Vulkan call.  Do you have any ideas on how to force all direct Vulkan calls to use this?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eebde86_b2330a10",
+        "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "\u003e Do you have any ideas on how to force all direct Vulkan calls to use this?\n\nI think this is possible, but it will impact performance. And the goal of this metrics is to try to minimize CPU overhead as much as possible.\n\nAlso not all calls need to be wrapped in `ANGLE_VK_CALL_TRY` (or similar). All calls in `SecondaryCommandBuffer::executeCommands()` a tracked explicitly with a single `ScopedVulkanApiPerfTimer` scope.\n\nAnother case is `vkUpdateDescriptorSets` call in `WriteDescriptorSetAllocator::updateDescriptorSets()`.\n\nThere are also cases when multiple `void` calls are grouped in a single `ANGLE_VK_CALL` macro to minimize CPU overhead:\n```\n    ANGLE_VK_CALL(angle::VulkanApiPerfCounterGroup::Other,\n                  (vkUpdateDescriptorSets(contextVk-\u003egetDevice(), writeInfoCount,\n                                          writeInfos + writeInfoOffset, 0, nullptr),\n                   vkUpdateDescriptorSets(contextVk-\u003egetDevice(), 1, \u0026writeInfos[2], 0, nullptr)));\n```\n\nIn this cases `angle::VulkanApiPerfCounterGroup` need to specified explicitly.\n\nSo unfortunately all Vulkan calls (direct and via the pointer) will require use of the `ANGLE_VK_CALL*()` macro.",
+      "parentUuid": "e922752b_927370d7",
       "range": {
         "startLine": 60,
         "startChar": 4,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bec3e28a_62e72d38",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "I have created `resetVulkanApiCounters()`, `processVulkanApiCounters()`, and `initVulkanApiCounters()` helper methods.",
+      "parentUuid": "1397bdf9_d837ab90",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 9
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b72f252_e4017fdf",
         "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
         "patchSetId": 9
@@ -129,6 +249,30 @@
       "writtenOn": "2026-04-01T15:24:19Z",
       "side": 1,
       "message": "typo: find",
+      "range": {
+        "startLine": 1339,
+        "startChar": 36,
+        "endLine": 1339,
+        "endChar": 41
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bb6735_8f3297bc",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "Thanks!\nFixed.",
+      "parentUuid": "6b72f252_e4017fdf",
       "range": {
         "startLine": 1339,
         "startChar": 36,
@@ -152,6 +296,30 @@
       "writtenOn": "2026-04-01T15:24:19Z",
       "side": 1,
       "message": "I tried adding these locally with:\n```\nangle_enable_vulkan_api_perf_counters \u003d true\nangle_enable_custom_vulkan_outside_render_pass_cmd_buffers \u003d true\nangle_enable_custom_vulkan_render_pass_cmd_buffers \u003d true\n```\nand get the following failure:\n```\n$ gn args out/AndroidPerformance\n...\nGenerating files...\nERROR at //src/libANGLE/renderer/vulkan/BUILD.gn:119:18: Incompatible types for binary operator.\n    defines +\u003d [ \"ANGLE_ENABLE_VULKAN_API_PERF_COUNTERS\u003d\" +\n                 ^-----------------------------------------\nYou can\u0027t do \u003cstring\u003e + \u003cboolean\u003e.\nSee //src/libANGLE/renderer/vulkan/BUILD.gn:205:1: whence it was called.\nangle_vulkan_backend_template(\"angle_vulkan_backend\") {\n^------------------------------------------------------\nSee //BUILD.gn:998:18: which caused the file to be included.\n    configs +\u003d [ \"src/libANGLE/renderer/vulkan:angle_vulkan_backend_config\" ]\n                 ^---------------------------------------------------------\n```\n\nUpdate: Figured out my error setting `angle_enable_vulkan_api_perf_counters` to `true` instead of `1`.",
+      "range": {
+        "startLine": 120,
+        "startChar": 565,
+        "endLine": 120,
+        "endChar": 738
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bc603a_7c164c5d",
+        "filename": "src/tests/perf_tests/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-02T11:28:46Z",
+      "side": 1,
+      "message": "I have renamed `angle_enable_vulkan_api_perf_counters` to `angle_vulkan_api_perf_counters_mode` to avoid confusion.",
+      "parentUuid": "48095b0b_f7e7f364",
       "range": {
         "startLine": 120,
         "startChar": 565,
