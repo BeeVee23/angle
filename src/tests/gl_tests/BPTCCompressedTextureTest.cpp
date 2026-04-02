@@ -451,4 +451,35 @@ TEST_P(BPTCCompressedTextureTestES3, CompressedTexSubImage3DValidation)
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(BPTCCompressedTextureTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(BPTCCompressedTextureTestES3);
+// Test that initializing a large 3D BPTC texture doesn't overflow the size calculation.
+// This is a regression test for a bug where the size was computed as (width/4 * 16) * height *
+// depth instead of (width/4 * 16) * (height/4) * depth.
+TEST_P(BPTCCompressedTextureTestES3, DeferredInit3DOverflow)
+{
+    ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled("GL_EXT_texture_compression_bptc"));
+
+    // The overflow happens in the D3D11 backend.
+    // The dimensions 2048x2048x320 were reported to trigger it.
+    // 2048/4 * 16 = 8192 (row pitch)
+    // 8192 * 2048 * 320 = 5,368,709,120, which wraps to 1,073,741,824 in 32-bit GLuint.
+    // The correct size is 1,342,177,280.
+    // Since the wrapped buggy size is smaller than the correct size, it triggers an OOB read.
+
+    GLTexture tex;
+    glBindTexture(GL_TEXTURE_3D, tex);
+    glTexStorage3D(GL_TEXTURE_3D, 1, GL_COMPRESSED_RGBA_BPTC_UNORM_EXT, 2048, 2048, 320);
+    GLenum err = glGetError();
+    ASSERT_TRUE(err == GL_NO_ERROR || err == GL_OUT_OF_MEMORY);
+
+    if (err != GL_OUT_OF_MEMORY)
+    {
+        // Trigger deferred initialization by updating a small sub-region.
+        std::vector<GLubyte> data(16, 0);
+        glCompressedTexSubImage3D(GL_TEXTURE_3D, 0, 0, 0, 0, 4, 4, 1,
+                                  GL_COMPRESSED_RGBA_BPTC_UNORM_EXT, 16, data.data());
+        err = glGetError();
+        EXPECT_TRUE(err == GL_NO_ERROR || err == GL_OUT_OF_MEMORY);
+    }
+}
+
 ANGLE_INSTANTIATE_TEST_ES3(BPTCCompressedTextureTestES3);
