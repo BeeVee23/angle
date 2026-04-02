@@ -16,6 +16,24 @@
       "message": "Do you mean: unconditionally to **255**?",
       "revId": "16a241f80b4688ea2f2297f6f9dafddd3c0077b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ac4411_9b126ccb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-02T17:00:22Z",
+      "side": 1,
+      "message": "Yes, fixed",
+      "parentUuid": "bedb0569_97a5dc02",
+      "revId": "16a241f80b4688ea2f2297f6f9dafddd3c0077b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
