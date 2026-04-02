@@ -149,10 +149,11 @@ class BufferManager : public TypedResourceManagerWithTotalMemorySize<
                           Buffer,
                           BufferManager,
                           BufferID,
-                          gl::HandleAllocator::RecycleStrategy::kImmediate>
+                          gl::HandleAllocator::RecycleStrategy::kDeferred>
 {
   public:
     bool createBuffer(BufferID *outBuffer);
+    void recycleBuffer(BufferID handle);
     Buffer *getBuffer(BufferID handle) const;
 
     ANGLE_INLINE Buffer *checkBufferAllocation(rx::GLImplFactory *factory, BufferID handle)
