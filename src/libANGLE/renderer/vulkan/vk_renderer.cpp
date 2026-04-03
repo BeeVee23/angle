@@ -6032,8 +6032,11 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
     // - Avoiding swapchain recreation when present modes change
     // - Amortizing the cost of memory allocation for swapchain creation over multiple frames
     //
+    // Swapchain creation displays VVL on Wayland due to compatible present mode FIFO_RELAXED_KHR.
+    // http://issuetracker.google.com/499347835
     ANGLE_FEATURE_CONDITION(&mFeatures, supportsSwapchainMaintenance1,
                             mSwapchainMaintenance1Features.swapchainMaintenance1 == VK_TRUE &&
+                                !(IsWayland() && isNvidia) &&
                                 useVulkanSwapchain == UseVulkanSwapchain::Yes);
 
     // The VK_EXT_legacy_dithering extension enables dithering support without emulation
