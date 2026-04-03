@@ -7708,19 +7708,11 @@ angle::Result ContextVk::onImageReleaseToExternal(const vk::ImageHelper &image)
     return angle::Result::Continue;
 }
 
-void ContextVk::finalizeImageLayout(vk::ImageHelper *image, UniqueSerial imageSiblingSerial)
+bool ContextVk::finalizeImageLayout(vk::ImageHelper *image)
 {
-    const vk::RenderPassUsageFlags renderPassUsageFlags =
-        image->getRenderPassUsageFlags(mRenderPassCommands);
-    bool layoutFinalized = false;
-    if (renderPassUsageFlags[vk::RenderPassUsage::RenderTargetAttachment])
-    {
-        ASSERT(mRenderPassCommands->started());
-        mRenderPassCommands->finalizeImageLayout(this, image, imageSiblingSerial);
-        layoutFinalized = true;
-    }
+    bool finalized = mRenderPassCommands->finalizeImageLayout(this, image);
 
-    if (layoutFinalized || (image->isForeignImage() && !image->isReleasedToForeign()))
+    if (image->isForeignImage() && !image->isReleasedToForeign())
     {
         // Note: Foreign images may be shared between different textures.  If another texture starts
         // to use the image while the barrier-to-foreign is cached in the context, it will attempt
@@ -7729,6 +7721,8 @@ void ContextVk::finalizeImageLayout(vk::ImageHelper *image, UniqueSerial imageSi
         (void)flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::ForeignImageRelease);
         ASSERT(!hasForeignImagesToTransition());
     }
+
+    return finalized;
 }
 
 angle::Result ContextVk::beginNewRenderPass(

@@ -2000,12 +2000,13 @@ void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Conte
     image->resetRenderPassUsageFlags(this);
 }
 
-void RenderPassCommandBufferHelper::finalizeImageLayout(Context *context,
-                                                        const ImageHelper *image,
-                                                        UniqueSerial imageSiblingSerial)
+bool RenderPassCommandBufferHelper::finalizeImageLayout(Context *context, const ImageHelper *image)
 {
     const RenderPassUsageFlags renderPassUsageFlags = image->getRenderPassUsageFlags(this);
-    ASSERT(renderPassUsageFlags[RenderPassUsage::RenderTargetAttachment]);
+    if (!renderPassUsageFlags[RenderPassUsage::RenderTargetAttachment])
+    {
+        return false;
+    }
 
     for (PackedAttachmentIndex index = kAttachmentIndexZero; index < mColorAttachmentsCount;
          ++index)
@@ -2042,6 +2043,8 @@ void RenderPassCommandBufferHelper::finalizeImageLayout(Context *context,
         finalizeFragmentShadingRateImageLayout(context);
         mFragmentShadingRateAtachment.reset();
     }
+
+    return true;
 }
 
 void RenderPassCommandBufferHelper::finalizeDepthStencilLoadStore(Context *context)
@@ -6114,35 +6117,10 @@ void ImageHelper::releaseImage(Renderer *renderer)
     setEntireContentUndefined();
 }
 
-void ImageHelper::releaseImageFromShareContexts(Renderer *renderer,
-                                                ContextVk *contextVk,
-                                                UniqueSerial imageSiblingSerial)
+void ImageHelper::releaseImage(ContextVk *contextVk)
 {
-    finalizeImageLayoutInShareContexts(contextVk, imageSiblingSerial);
     contextVk->addToPendingImageGarbage(mUse, mAllocationSize);
-    releaseImage(renderer);
-}
-
-void ImageHelper::finalizeImageLayoutInShareContexts(ContextVk *contextVk,
-                                                     UniqueSerial imageSiblingSerial)
-{
-    if (contextVk && mImageSerial.valid())
-    {
-        for (auto context : contextVk->getShareGroup()->getContexts())
-        {
-            ContextVk *sharedContextVk = vk::GetImpl(context.second);
-            sharedContextVk->finalizeImageLayout(this, imageSiblingSerial);
-
-            if (mUseTileMemory)
-            {
-                sharedContextVk->removeImageWithTileMemory(this);
-            }
-            else
-            {
-                ASSERT(sharedContextVk->isImageWithTileMemoryFinalized(this));
-            }
-        }
-    }
+    releaseImage(contextVk->getRenderer());
 }
 
 void ImageHelper::releaseStagedUpdates(Renderer *renderer)
@@ -9834,7 +9812,7 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
     // Because we are cloning this object to another object, we must finalize the layout if it is
     // being used by current renderpass as attachment. Otherwise we are copying the incorrect layout
     // since it is determined at endRenderPass time.
-    finalizeImageLayoutInShareContexts(contextVk, {});
+    contextVk->getShareGroup()->finalizeImageLayoutInAllSharedContexts(this);
 
     std::unique_ptr<RefCounted<ImageHelper>> prevImage =
         std::make_unique<RefCounted<ImageHelper>>();

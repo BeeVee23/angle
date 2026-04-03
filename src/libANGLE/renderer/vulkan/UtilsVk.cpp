@@ -5089,7 +5089,7 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
     {
         vk::RenderPassCommandBufferHelper &renderPass = contextVk->getStartedRenderPassCommands();
         renderPass.setImageOptimizeForPresent(dst);
-        renderPass.finalizeImageLayout(contextVk, dst, {});
+        renderPass.finalizeImageLayout(contextVk, dst);
     }
 
     // Close the render pass for this temporary framebuffer.

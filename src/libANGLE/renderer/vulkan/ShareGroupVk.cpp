@@ -400,8 +400,31 @@ void ShareGroupVk::imageWillFallbackFromTileMemory(vk::ImageHelper *image)
     for (auto context : mState.getContexts())
     {
         ContextVk *contextVk = vk::GetImpl(context.second);
-        contextVk->finalizeImageLayout(image, {});
+        contextVk->finalizeImageLayout(image);
         contextVk->removeImageWithTileMemory(image);
+    }
+}
+
+void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image)
+{
+    if (image->useTileMemory())
+    {
+        for (auto context : mState.getContexts())
+        {
+            ContextVk *sharedContextVk = vk::GetImpl(context.second);
+            sharedContextVk->removeImageWithTileMemory(image);
+        }
+    }
+
+    for (auto context : mState.getContexts())
+    {
+        ContextVk *sharedContextVk = vk::GetImpl(context.second);
+        bool finalized             = sharedContextVk->finalizeImageLayout(image);
+        if (finalized)
+        {
+            (void)sharedContextVk->flushAndSubmitCommands(nullptr, nullptr,
+                                                          QueueSubmitReason::ForeignImageRelease);
+        }
     }
 }
 }  // namespace rx
