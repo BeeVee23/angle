@@ -16,6 +16,23 @@
       "message": "Add Bingo Bash trace",
       "revId": "07a76354b2894c35280b04df97e2360146261ed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc054a6_27590711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-03T21:26:01Z",
+      "side": 1,
+      "message": "Thanks, Uday!",
+      "revId": "07a76354b2894c35280b04df97e2360146261ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
