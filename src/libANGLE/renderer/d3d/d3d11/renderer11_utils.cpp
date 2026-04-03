@@ -1544,6 +1544,9 @@ void GenerateCaps(ID3D11Device *device,
     // GL extension support
     extensions->setTextureExtensionSupport(*textureCapsMap);
 
+    // GL_ANGLE_rgbx_internal_format
+    extensions->rgbxInternalFormatANGLE = true;
+
     // Explicitly disable GL_OES_compressed_ETC1_RGB8_texture because it's emulated and never
     // becomes core. WebGL doesn't want to expose it unless there is native support.
     extensions->compressedETC1RGB8TextureOES    = false;

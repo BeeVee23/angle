@@ -131,6 +131,7 @@ class TextureD3D : public TextureImpl, public angle::ObserverInterface
   protected:
     angle::Result setImageImpl(const gl::Context *context,
                                const gl::ImageIndex &index,
+                               GLenum format,
                                GLenum type,
                                const gl::PixelUnpackState &unpack,
                                gl::Buffer *unpackBuffer,

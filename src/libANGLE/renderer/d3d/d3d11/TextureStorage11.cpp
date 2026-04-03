@@ -855,6 +855,7 @@ angle::Result TextureStorage11::setData(const gl::Context *context,
                                         const gl::ImageIndex &index,
                                         ImageD3D *image,
                                         const gl::Box *destBox,
+                                        GLenum format,
                                         GLenum type,
                                         const gl::PixelUnpackState &unpack,
                                         const uint8_t *pixelData)
@@ -872,6 +873,7 @@ angle::Result TextureStorage11::setData(const gl::Context *context,
 
     const gl::InternalFormat &internalFormatInfo =
         gl::GetInternalFormatInfo(image->getInternalFormat(), type);
+    const gl::InternalFormat &uploadFormatInfo = gl::GetInternalFormatInfo(format, type);
 
     gl::Box levelBox(0, 0, 0, getLevelWidth(index.getLevelIndex()),
                      getLevelHeight(index.getLevelIndex()), getLevelDepth(index.getLevelIndex()));
@@ -890,16 +892,16 @@ angle::Result TextureStorage11::setData(const gl::Context *context,
     const int height   = destBox ? destBox->height : static_cast<int>(image->getHeight());
     const int depth    = destBox ? destBox->depth : static_cast<int>(image->getDepth());
     GLuint srcRowPitch = 0;
-    ANGLE_CHECK_GL_MATH(context11,
-                        internalFormatInfo.computeRowPitch(type, width, unpack.alignment,
-                                                           unpack.rowLength, &srcRowPitch));
-    GLuint srcDepthPitch = 0;
-    ANGLE_CHECK_GL_MATH(context11, internalFormatInfo.computeDepthPitch(
-                                       height, unpack.imageHeight, srcRowPitch, &srcDepthPitch));
-    GLuint srcSkipBytes = 0;
     ANGLE_CHECK_GL_MATH(
-        context11, internalFormatInfo.computeSkipBytes(type, srcRowPitch, srcDepthPitch, unpack,
-                                                       index.usesTex3D(), &srcSkipBytes));
+        context11, uploadFormatInfo.computeRowPitch(type, width, unpack.alignment, unpack.rowLength,
+                                                    &srcRowPitch));
+    GLuint srcDepthPitch = 0;
+    ANGLE_CHECK_GL_MATH(context11, uploadFormatInfo.computeDepthPitch(height, unpack.imageHeight,
+                                                                      srcRowPitch, &srcDepthPitch));
+    GLuint srcSkipBytes = 0;
+    ANGLE_CHECK_GL_MATH(context11,
+                        uploadFormatInfo.computeSkipBytes(type, srcRowPitch, srcDepthPitch, unpack,
+                                                          index.usesTex3D(), &srcSkipBytes));
 
     const d3d11::Format &d3d11Format =
         d3d11::Format::Get(image->getInternalFormat(), mRenderer->getRenderer11DeviceCaps());
