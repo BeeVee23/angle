@@ -303,6 +303,16 @@ bool TextureD3D::shouldUseSetData(const ImageD3D *image) const
         return false;
     }
 
+    // Emulated RGBX formats must always use the slow path to ensure the alpha channel is set
+    // to 1.0.
+    if (internalFormat.sizedInternalFormat == GL_RGBX8_ANGLE ||
+        internalFormat.sizedInternalFormat == GL_RGBX8_SRGB_ANGLEX ||
+        internalFormat.sizedInternalFormat == GL_BGRX8_ANGLEX ||
+        internalFormat.sizedInternalFormat == GL_BGRX8_SRGB_ANGLEX)
+    {
+        return false;
+    }
+
     // TODO(jmadill): Handle compressed internal formats
     return (mTexStorage && !internalFormat.compressed);
 }
