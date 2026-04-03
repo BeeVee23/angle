@@ -165,6 +165,7 @@ constexpr PackedEnumMap<Feature, const char *> kFeatureNames = {{
     {Feature::EnablePrecisionQualifiers, "enablePrecisionQualifiers"},
     {Feature::EnableProgramBinaryForCapture, "enableProgramBinaryForCapture"},
     {Feature::EnableShaderSubstitution, "enableShaderSubstitution"},
+    {Feature::EnableSwapchainDeferredMemoryAllocation, "enableSwapchainDeferredMemoryAllocation"},
     {Feature::EnableTimestampQueries, "enableTimestampQueries"},
     {Feature::EnableTranslatedShaderSubstitution, "enableTranslatedShaderSubstitution"},
     {Feature::EnsureLoopForwardProgress, "ensureLoopForwardProgress"},

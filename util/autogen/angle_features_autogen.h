@@ -165,6 +165,7 @@ enum class Feature
     EnablePrecisionQualifiers,
     EnableProgramBinaryForCapture,
     EnableShaderSubstitution,
+    EnableSwapchainDeferredMemoryAllocation,
     EnableTimestampQueries,
     EnableTranslatedShaderSubstitution,
     EnsureLoopForwardProgress,
