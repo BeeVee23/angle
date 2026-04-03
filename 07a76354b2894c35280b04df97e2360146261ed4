@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559d1979_dd6b5ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573027
+      },
+      "writtenOn": "2026-04-03T18:37:27Z",
+      "side": 1,
+      "message": "Add Bingo Bash trace",
+      "revId": "07a76354b2894c35280b04df97e2360146261ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
