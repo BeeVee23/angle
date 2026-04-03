@@ -16,6 +16,29 @@
       "message": "I was thinking of implementing something, and my initial idea would have broken this so I went ahead and added the validation for it.\n\nI think a lot of the validation later can be done in the same pass, so I added a pass based on that. The next CL in the chain is a quick demo of that.",
       "revId": "ff0e2bacebcf50c074f5f64ea536a8ad68a6f2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0169b0_62bb0436",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-03T00:44:43Z",
+      "side": 1,
+      "message": "Can this curly brace be removed, so that this matching arm is consistent with the other 2 matching arms?\n\n```\nOpCode::ExtractStructField(struct_id, field_index) \u003d\u003e (\n  Some(self.ir.meta.get_type(struct_id.type_id)),\n  field_index,\n),\n```",
+      "range": {
+        "startLine": 1546,
+        "startChar": 66,
+        "endLine": 1546,
+        "endChar": 67
+      },
+      "revId": "ff0e2bacebcf50c074f5f64ea536a8ad68a6f2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
