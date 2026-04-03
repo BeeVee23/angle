@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2489453d_05a88c9b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6143,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-03T04:50:59Z",
+      "side": 1,
+      "message": "Do you intend to write: **sharedContextVk**-\u003eremoveImageWithTileMemory(this);",
+      "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af50efd_e642e45d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6147,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-03T04:50:59Z",
+      "side": 1,
+      "message": "Do you intend to write: **sharedContextVk**-\u003eisImageWithTileMemoryFinalized(this)?",
+      "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df0245e_639a5385",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9639,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-03T04:50:59Z",
+      "side": 1,
+      "message": "The comment does not seem to match with the test code: the verification of tile memory usage(line 9670) is before the call of invalidateFramebuffer(line 9685), it doesn\u0027t look like the tile memory usage is due to invalidateFramebuffer.",
+      "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
