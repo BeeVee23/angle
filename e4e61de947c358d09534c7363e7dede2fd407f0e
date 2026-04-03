@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbb172e_b8587e74",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6143,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-03T16:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2489453d_05a88c9b",
+      "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af50efd_e642e45d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e4d6ec_0176adde",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 6147,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-03T16:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2af50efd_e642e45d",
+      "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1df0245e_639a5385",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-04-03T04:50:59Z",
       "side": 1,
       "message": "The comment does not seem to match with the test code: the verification of tile memory usage(line 9670) is before the call of invalidateFramebuffer(line 9685), it doesn\u0027t look like the tile memory usage is due to invalidateFramebuffer.",
+      "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cbcc45_62a2a964",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 9639,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-03T16:36:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df0245e_639a5385",
       "revId": "e4e61de947c358d09534c7363e7dede2fd407f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
