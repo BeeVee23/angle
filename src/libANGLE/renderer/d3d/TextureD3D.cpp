@@ -303,12 +303,23 @@ bool TextureD3D::shouldUseSetData(const ImageD3D *image) const
         return false;
     }
 
+    // Emulated RGBX formats must always use the slow path to ensure the alpha channel is set
+    // to 1.0.
+    if (internalFormat.sizedInternalFormat == GL_RGBX8_ANGLE ||
+        internalFormat.sizedInternalFormat == GL_RGBX8_SRGB_ANGLEX ||
+        internalFormat.sizedInternalFormat == GL_BGRX8_ANGLEX ||
+        internalFormat.sizedInternalFormat == GL_BGRX8_SRGB_ANGLEX)
+    {
+        return false;
+    }
+
     // TODO(jmadill): Handle compressed internal formats
     return (mTexStorage && !internalFormat.compressed);
 }
 
 angle::Result TextureD3D::setImageImpl(const gl::Context *context,
                                        const gl::ImageIndex &index,
+                                       GLenum format,
                                        GLenum type,
                                        const gl::PixelUnpackState &unpack,
                                        gl::Buffer *unpackBuffer,
@@ -341,7 +352,7 @@ angle::Result TextureD3D::setImageImpl(const gl::Context *context,
         {
             gl::Box fullImageArea(0, 0, 0, image->getWidth(), image->getHeight(),
                                   image->getDepth());
-            ANGLE_TRY(image->loadData(context, fullImageArea, unpack, type, pixelData,
+            ANGLE_TRY(image->loadData(context, fullImageArea, unpack, format, type, pixelData,
                                       index.usesTex3D()));
         }
 
@@ -372,10 +383,12 @@ angle::Result TextureD3D::subImage(const gl::Context *context,
 
         if (shouldUseSetData(image) && !mTexStorage->isMultiplanar(context))
         {
-            return mTexStorage->setData(context, index, image, &area, type, unpack, pixelData);
+            return mTexStorage->setData(context, index, image, &area, format, type, unpack,
+                                        pixelData);
         }
 
-        ANGLE_TRY(image->loadData(context, area, unpack, type, pixelData, index.usesTex3D()));
+        ANGLE_TRY(
+            image->loadData(context, area, unpack, format, type, pixelData, index.usesTex3D()));
         ANGLE_TRY(commitRegion(context, index, area));
         mDirtyImages = true;
     }
@@ -965,8 +978,8 @@ angle::Result TextureD3D::initializeContents(const gl::Context *context,
     else
     {
         gl::Box fullImageArea(0, 0, 0, image->getWidth(), image->getHeight(), image->getDepth());
-        ANGLE_TRY(image->loadData(context, fullImageArea, zeroDataUnpackState, formatInfo.type,
-                                  zeroBuffer->data(), false));
+        ANGLE_TRY(image->loadData(context, fullImageArea, zeroDataUnpackState, formatInfo.format,
+                                  formatInfo.type, zeroBuffer->data(), false));
 
         // Force an update to the tex storage so we avoid problems with subImage and dirty regions.
         if (mTexStorage)
@@ -1113,7 +1126,7 @@ angle::Result TextureD3D_2D::setImage(const gl::Context *context,
 
     if (!fastUnpacked)
     {
-        ANGLE_TRY(setImageImpl(context, index, type, unpack, unpackBuffer, pixels, 0));
+        ANGLE_TRY(setImageImpl(context, index, format, type, unpack, unpackBuffer, pixels, 0));
     }
 
     return angle::Result::Continue;
@@ -1919,7 +1932,7 @@ angle::Result TextureD3D_Cube::setImage(const gl::Context *context,
     ANGLE_TRY(redefineImage(context, index.cubeMapFaceIndex(), index.getLevelIndex(),
                             internalFormatInfo.sizedInternalFormat, size, false));
 
-    return setImageImpl(context, index, type, unpack, unpackBuffer, pixels, 0);
+    return setImageImpl(context, index, format, type, unpack, unpackBuffer, pixels, 0);
 }
 
 angle::Result TextureD3D_Cube::setSubImage(const gl::Context *context,
@@ -2712,7 +2725,7 @@ angle::Result TextureD3D_3D::setImage(const gl::Context *context,
 
     if (!fastUnpacked)
     {
-        ANGLE_TRY(setImageImpl(context, index, type, unpack, unpackBuffer, pixels, 0));
+        ANGLE_TRY(setImageImpl(context, index, format, type, unpack, unpackBuffer, pixels, 0));
     }
 
     return angle::Result::Continue;
@@ -3379,8 +3392,8 @@ angle::Result TextureD3D_2DArray::setImage(const gl::Context *context,
     {
         const ptrdiff_t layerOffset = (inputDepthPitch * i);
         gl::ImageIndex layerIndex   = gl::ImageIndex::Make2DArray(index.getLevelIndex(), i);
-        ANGLE_TRY(
-            setImageImpl(context, layerIndex, type, unpack, unpackBuffer, pixels, layerOffset));
+        ANGLE_TRY(setImageImpl(context, layerIndex, format, type, unpack, unpackBuffer, pixels,
+                               layerOffset));
     }
 
     return angle::Result::Continue;

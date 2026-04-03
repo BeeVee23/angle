@@ -70,6 +70,7 @@ class TextureStorage : public angle::Subject
                                   const gl::ImageIndex &index,
                                   ImageD3D *image,
                                   const gl::Box *destBox,
+                                  GLenum format,
                                   GLenum type,
                                   const gl::PixelUnpackState &unpack,
                                   const uint8_t *pixelData)          = 0;
