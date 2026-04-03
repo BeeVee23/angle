@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81e7affe_683deb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-03T18:49:14Z",
+      "side": 1,
+      "message": "Thank you for reviewing this code :)\n\nThe allocation of `gClientArrays[]` are left as before. However, the merged attributes will use the same `gClientArrays` index.\n\nIn addition, for the interleaved attributes, fewer `CaptureMemory()` need to be used to capture the data for those attributes.\n\nThe replay will then use `UpdateClientArrayPointer()` to copy the captured content to the corresponding `gClientArrays` element before the draw. There will be fewer `UpdateClientArrayPointer()` calls as well.",
+      "parentUuid": "f1f8427e_61ee3932",
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a37464d_d4400492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-03T18:49:14Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa880c85_788b0102",
         "filename": "src/libANGLE/capture/FrameCapture.cpp",
         "patchSetId": 21
@@ -43,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e8c7acc_420299cb",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-03T18:49:14Z",
+      "side": 1,
+      "message": "The definition for `UnsignedCeilDivide()` is in `src/common/mathutil.h`. However, most use cases are indeed in the backends. Should it still be replaced with a local macro?",
+      "parentUuid": "fa880c85_788b0102",
+      "range": {
+        "startLine": 551,
+        "startChar": 33,
+        "endLine": 551,
+        "endChar": 56
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3017bf0_2a9737d3",
         "filename": "src/tests/capture_tests/CapturedTest.cpp",
         "patchSetId": 21
@@ -54,6 +113,30 @@
       "writtenOn": "2026-04-03T17:00:15Z",
       "side": 1,
       "message": "How are we ensure the captured trace preserves he relationship between interleaved attributes and only do one allocation for all interleaved attributes? It is not obvious to me from reading the code.",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 46
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da92a797_4c2290a7",
+        "filename": "src/tests/capture_tests/CapturedTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-03T18:49:14Z",
+      "side": 1,
+      "message": "These frames (parts of `CapturedTest.MultiFrame`) are captured when using `capture_tests.py`, transforming into the code in `capture_tests/expected/CapturedTest_MultiFrame_ES3_Vulkan*` (if overwrite is enabled). We can see that the pointers for `glVertexAttribPointer()` calls have been updated with the newly added offsets to show their relationship with the attribute they are interleaved with or adjacent to.\n\nThe new part added in the test here is to show that if there are multiple `glVertexAttribPointer()` calls for the same attribute before a draw call, we will update the ones that are used for the draw.",
+      "parentUuid": "d3017bf0_2a9737d3",
       "range": {
         "startLine": 466,
         "startChar": 4,
