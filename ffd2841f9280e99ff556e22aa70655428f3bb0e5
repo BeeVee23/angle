@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d210b2f_2ff53d3b",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-03T23:41:03Z",
+      "side": 1,
+      "message": "Why we don\u0027t have to check `RemoveInvariant(getShaderType(), getShaderVersion(), getOutputType(), compileOptions);` here?",
+      "revId": "ffd2841f9280e99ff556e22aa70655428f3bb0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
