@@ -9,6 +9,7 @@
 #ifndef LIBANGLE_FORMATUTILS_H_
 #define LIBANGLE_FORMATUTILS_H_
 
+#include "common/angleutils.h"
 #ifdef UNSAFE_BUFFERS_BUILD
 #    pragma allow_unsafe_buffers
 #endif
@@ -551,6 +552,21 @@ ANGLE_INLINE bool IsBGRAFormat(const GLenum internalFormat)
         case GL_BGRX8_ANGLEX:
         case GL_BGR565_ANGLEX:
         case GL_BGR10_A2_ANGLEX:
+            return true;
+
+        default:
+            return false;
+    }
+}
+
+ANGLE_INLINE bool IsRGBXOrBGRXFormat(const GLenum internalFormat)
+{
+    switch (internalFormat)
+    {
+        case GL_RGBX8_ANGLE:
+        case GL_RGBX8_SRGB_ANGLEX:
+        case GL_BGRX8_ANGLEX:
+        case GL_BGRX8_SRGB_ANGLEX:
             return true;
 
         default:
