@@ -16,6 +16,24 @@
       "message": "Do we want to print the opcode here for ease of debugging?\n\n\nself.on_error(format_args!(\"invalid If/LoopIf instruction: {:?}, consition is not a boolean: {:?}\", opcode, condition.type_id));",
       "revId": "7f7f6919f52551d9909934077eaab5bad9e217fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7821198f_c0f3c18b",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-03T03:11:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62f15ed_4e7cedf8",
+      "revId": "7f7f6919f52551d9909934077eaab5bad9e217fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
