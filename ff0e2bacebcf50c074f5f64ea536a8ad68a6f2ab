@@ -56,6 +56,30 @@
       },
       "revId": "ff0e2bacebcf50c074f5f64ea536a8ad68a6f2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fbd808_7622061f",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1546,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-03T03:10:15Z",
+      "side": 1,
+      "message": "It\u0027s rust formatter that\u0027s doing this. I removed it and it put it back.",
+      "parentUuid": "ca0169b0_62bb0436",
+      "range": {
+        "startLine": 1546,
+        "startChar": 66,
+        "endLine": 1546,
+        "endChar": 67
+      },
+      "revId": "ff0e2bacebcf50c074f5f64ea536a8ad68a6f2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
