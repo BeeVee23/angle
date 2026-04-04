@@ -16,6 +16,24 @@
       "message": "Why we don\u0027t have to check `RemoveInvariant(getShaderType(), getShaderVersion(), getOutputType(), compileOptions);` here?",
       "revId": "ffd2841f9280e99ff556e22aa70655428f3bb0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32aa0ec_c0363f65",
+        "filename": "src/compiler/translator/spirv/TranslatorSPIRV.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-04T02:25:17Z",
+      "side": 1,
+      "message": "The condition for it was some GL stuff (not applicable), or `fragment shader \u0026\u0026 SPIR-V`. This is the SPIR-V translator, and the code here is placed under `case gl::ShaderType::Fragment`, so that condition is always true at this particular point.",
+      "parentUuid": "8d210b2f_2ff53d3b",
+      "revId": "ffd2841f9280e99ff556e22aa70655428f3bb0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
