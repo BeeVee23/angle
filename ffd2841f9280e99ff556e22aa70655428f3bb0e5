@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f2e1e4_18008713",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-04T00:13:24Z",
+      "side": 0,
+      "message": "Are lines 1193 ~ 1202 already handled in the useIR\u003d\u003dtrue path?",
+      "range": {
+        "startLine": 1183,
+        "startChar": 0,
+        "endLine": 1202,
+        "endChar": 9
+      },
+      "revId": "ffd2841f9280e99ff556e22aa70655428f3bb0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

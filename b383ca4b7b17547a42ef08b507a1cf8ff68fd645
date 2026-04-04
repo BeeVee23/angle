@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660803bb_eb3329fa",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-04T00:13:24Z",
+      "side": 1,
+      "message": "If the `skipAllValidationAndTransforms` is true and useIR is true, then we still apply some transformations, which does not match what `skipAllValidationAndTransforms` is meant to do. Is that expected?",
+      "revId": "b383ca4b7b17547a42ef08b507a1cf8ff68fd645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
