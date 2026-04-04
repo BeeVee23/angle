@@ -60,6 +60,21 @@ class VulkanMemoryTest : public ANGLETest<>
     bool compatibleMemorySizesForDeviceOOMTest(VkPhysicalDevice physicalDevice,
                                                VkDeviceSize *totalDeviceMemorySizeOut);
 
+    void runRequiredMemoryTestFor2DImage(VkDevice device,
+                                         VkExtent3D extent,
+                                         VkFormat format,
+                                         uint32_t mipCount);
+    void runRequiredMemoryTestFor3DImage(VkDevice device,
+                                         VkExtent3D extent,
+                                         VkFormat format,
+                                         uint32_t mipCount);
+    void verifyMemoryRequirement(VkDeviceSize requiredSize,
+                                 VkExtent3D extent,
+                                 uint32_t formatSize,
+                                 uint32_t mipCount);
+    uint32_t getTestFormatSize(VkFormat format);
+    constexpr VkImageCreateInfo makeGeneralImageCreateInfo();
+
     angle::VulkanPerfCounters getPerfCounters()
     {
         if (mIndexMap.empty())
@@ -72,6 +87,133 @@ class VulkanMemoryTest : public ANGLETest<>
 
     CounterNameToIndexMap mIndexMap;
 };
+
+constexpr VkImageCreateInfo VulkanMemoryTest::makeGeneralImageCreateInfo()
+{
+    constexpr VkImageUsageFlags kImageUsageFlags =
+        VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT |
+        VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT |
+        VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT;
+
+    VkImageCreateInfo createInfo = {};
+
+    createInfo.sType                 = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+    createInfo.pNext                 = nullptr;
+    createInfo.flags                 = 0;
+    createInfo.usage                 = kImageUsageFlags;
+    createInfo.format                = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.imageType             = VK_IMAGE_TYPE_2D;
+    createInfo.extent                = VkExtent3D(1, 1, 1);
+    createInfo.mipLevels             = 1;
+    createInfo.arrayLayers           = 1;
+    createInfo.samples               = VK_SAMPLE_COUNT_1_BIT;
+    createInfo.initialLayout         = VK_IMAGE_LAYOUT_UNDEFINED;
+    createInfo.sharingMode           = VK_SHARING_MODE_EXCLUSIVE;
+    createInfo.tiling                = VK_IMAGE_TILING_OPTIMAL;
+    createInfo.queueFamilyIndexCount = 0;
+    createInfo.pQueueFamilyIndices   = nullptr;
+
+    return createInfo;
+}
+
+uint32_t VulkanMemoryTest::getTestFormatSize(VkFormat format)
+{
+    // Returns the size required per pixel in bytes.
+    switch (format)
+    {
+        case VK_FORMAT_R8G8B8A8_UNORM:
+            return 4;
+        default:
+            UNREACHABLE();
+    }
+    return 0;
+}
+
+void VulkanMemoryTest::runRequiredMemoryTestFor2DImage(VkDevice device,
+                                                       VkExtent3D extent,
+                                                       VkFormat format,
+                                                       uint32_t mipCount)
+{
+    // Create an image object with the specified format and size.
+    VkImage image;
+    VkImageCreateInfo createInfo = makeGeneralImageCreateInfo();
+    createInfo.extent            = extent;
+    createInfo.format            = format;
+    createInfo.mipLevels         = mipCount;
+
+    ASSERT(extent.depth == 1);
+    EXPECT_EQ(vkCreateImage(device, &createInfo, nullptr, &image), VK_SUCCESS);
+
+    // Get the memory requirements for this image from the driver. The actual memory requirement
+    // should not exceed the ideal image size beyond a certain limit.
+    VkMemoryRequirements req;
+    vkGetImageMemoryRequirements(device, image, &req);
+    verifyMemoryRequirement(req.size, extent, getTestFormatSize(format), mipCount);
+
+    // End the test.
+    vkDestroyImage(device, image, nullptr);
+}
+
+void VulkanMemoryTest::runRequiredMemoryTestFor3DImage(VkDevice device,
+                                                       VkExtent3D extent,
+                                                       VkFormat format,
+                                                       uint32_t mipCount)
+{
+    // Create an image object with the specified format and size.
+    VkImage image;
+    VkImageCreateInfo createInfo = makeGeneralImageCreateInfo();
+    createInfo.extent            = extent;
+    createInfo.imageType         = VK_IMAGE_TYPE_3D;
+    createInfo.format            = format;
+    createInfo.mipLevels         = mipCount;
+
+    EXPECT_EQ(vkCreateImage(device, &createInfo, nullptr, &image), VK_SUCCESS);
+
+    // Get the memory requirements for this image from the driver. The actual memory requirement
+    // should not exceed the ideal image size beyond a certain limit.
+    VkMemoryRequirements req;
+    vkGetImageMemoryRequirements(device, image, &req);
+    verifyMemoryRequirement(req.size, extent, getTestFormatSize(format), mipCount);
+
+    // End the test.
+    vkDestroyImage(device, image, nullptr);
+}
+
+void VulkanMemoryTest::verifyMemoryRequirement(VkDeviceSize requiredSize,
+                                               VkExtent3D extent,
+                                               uint32_t formatSize,
+                                               uint32_t mipCount)
+{
+    // Calculate ideal image size.
+    ASSERT(formatSize != 0);
+    VkDeviceSize idealSize = 0;
+    for (uint32_t i = 0; i < mipCount; i++)
+    {
+        VkDeviceSize width  = (extent.width >> i == 0) ? 1 : extent.width >> i;
+        VkDeviceSize height = (extent.height >> i == 0) ? 1 : extent.height >> i;
+        VkDeviceSize depth  = (extent.depth >> i == 0) ? 1 : extent.depth >> i;
+
+        idealSize += width * height * depth * formatSize;
+    }
+    ASSERT(idealSize != 0);
+
+    ASSERT(requiredSize >= idealSize);
+    VkDeviceSize sizeDiff = requiredSize - idealSize;
+    float sizeError =
+        static_cast<float>(requiredSize - idealSize) / static_cast<float>(idealSize) * 100.0;
+
+    // To pass the test, either the memory size difference or the error should be less than their
+    // corresponding thresholds.
+    constexpr VkDeviceSize kDiffThreshold = 16 * 1024;
+    constexpr float kErrorThreshold       = 10.0;
+
+    EXPECT_TRUE(sizeDiff <= kDiffThreshold || sizeError <= kErrorThreshold)
+        << "Memory requirement larger than expected: " << "Ideal size: " << idealSize
+        << " | Required size: " << requiredSize << " || Diff: " << sizeDiff
+        << " || Error: " << sizeError << "%" << " || Checking image with extents of "
+        << extent.width << " x " << extent.height << " x " << extent.depth << ", format size of "
+        << formatSize << ", mip count of " << mipCount;
+}
 
 bool VulkanMemoryTest::compatibleMemorySizesForDeviceOOMTest(VkPhysicalDevice physicalDevice,
                                                              VkDeviceSize *totalDeviceMemorySizeOut)
@@ -567,6 +709,96 @@ TEST_P(VulkanImageTest, ClientBufferWithDraw)
     EXPECT_EGL_TRUE(eglDestroyImageKHR(display, eglImage));
     vkDestroyImage(helper.getDevice(), vkImage, nullptr);
     vkFreeMemory(helper.getDevice(), vkDeviceMemory, nullptr);
+}
+
+// Check memory allocation size requirement for single-level RGBA 2D images.
+TEST_P(VulkanMemoryTest, RequirementForRGBA2DImage)
+{
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    VulkanHelper helper;
+    helper.initializeFromANGLE();
+
+    constexpr VkExtent3D kExtentList[] = {
+        VkExtent3D(8, 8, 1),     VkExtent3D(16, 16, 1),     VkExtent3D(32, 32, 1),
+        VkExtent3D(64, 64, 1),   VkExtent3D(128, 128, 1),   VkExtent3D(256, 256, 1),
+        VkExtent3D(512, 512, 1), VkExtent3D(1024, 1024, 1), VkExtent3D(2048, 2048, 1),
+    };
+    for (const VkExtent3D &extent : kExtentList)
+    {
+        runRequiredMemoryTestFor2DImage(helper.getDevice(), extent, VK_FORMAT_R8G8B8A8_UNORM, 1);
+    }
+}
+
+// Check memory allocation size requirement for multi-level RGBA 2D images.
+TEST_P(VulkanMemoryTest, RequirementForRGBA2DImageWithMips)
+{
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    VulkanHelper helper;
+    helper.initializeFromANGLE();
+
+    struct ExtentWithMips
+    {
+        VkExtent3D extent;
+        uint32_t mipCount;
+    };
+
+    constexpr ExtentWithMips kExtentMipList[] = {
+        ExtentWithMips(VkExtent3D(256, 256, 1), 1), ExtentWithMips(VkExtent3D(256, 256, 1), 2),
+        ExtentWithMips(VkExtent3D(256, 256, 1), 3), ExtentWithMips(VkExtent3D(256, 256, 1), 4),
+        ExtentWithMips(VkExtent3D(256, 256, 1), 5), ExtentWithMips(VkExtent3D(256, 256, 1), 6),
+        ExtentWithMips(VkExtent3D(256, 256, 1), 7), ExtentWithMips(VkExtent3D(256, 256, 1), 8),
+    };
+    for (const ExtentWithMips &extentMip : kExtentMipList)
+    {
+        runRequiredMemoryTestFor2DImage(helper.getDevice(), extentMip.extent,
+                                        VK_FORMAT_R8G8B8A8_UNORM, extentMip.mipCount);
+    }
+}
+
+// Check memory allocation size requirement for single-level RGBA 3D images.
+TEST_P(VulkanMemoryTest, RequirementForRGBA3DImage)
+{
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    VulkanHelper helper;
+    helper.initializeFromANGLE();
+
+    constexpr VkExtent3D kExtentList[] = {
+        VkExtent3D(8, 8, 1),    VkExtent3D(8, 8, 8),       VkExtent3D(8, 1, 8),
+        VkExtent3D(8, 1, 16),   VkExtent3D(16, 16, 1),     VkExtent3D(16, 16, 2),
+        VkExtent3D(16, 1, 16),  VkExtent3D(16, 2, 16),     VkExtent3D(16, 16, 16),
+        VkExtent3D(32, 32, 1),  VkExtent3D(32, 32, 32),    VkExtent3D(64, 64, 1),
+        VkExtent3D(64, 64, 64), VkExtent3D(128, 128, 128), VkExtent3D(256, 256, 256),
+    };
+    for (const VkExtent3D &extent : kExtentList)
+    {
+        runRequiredMemoryTestFor3DImage(helper.getDevice(), extent, VK_FORMAT_R8G8B8A8_UNORM, 1);
+    }
+}
+
+// Check memory allocation size requirement for multi-level RGBA 3D images.
+TEST_P(VulkanMemoryTest, RequirementForRGBA3DImageWithMips)
+{
+    ANGLE_SKIP_TEST_IF(!IsVulkan());
+    VulkanHelper helper;
+    helper.initializeFromANGLE();
+
+    struct ExtentWithMips
+    {
+        VkExtent3D extent;
+        uint32_t mipCount;
+    };
+
+    constexpr ExtentWithMips kExtentMipList[] = {
+        ExtentWithMips(VkExtent3D(256, 256, 256), 1), ExtentWithMips(VkExtent3D(256, 256, 256), 2),
+        ExtentWithMips(VkExtent3D(256, 256, 256), 3), ExtentWithMips(VkExtent3D(256, 256, 256), 4),
+        ExtentWithMips(VkExtent3D(256, 256, 256), 5), ExtentWithMips(VkExtent3D(256, 256, 256), 6),
+        ExtentWithMips(VkExtent3D(256, 256, 256), 7), ExtentWithMips(VkExtent3D(256, 256, 256), 8),
+    };
+    for (const ExtentWithMips &extentMip : kExtentMipList)
+    {
+        runRequiredMemoryTestFor3DImage(helper.getDevice(), extentMip.extent,
+                                        VK_FORMAT_R8G8B8A8_UNORM, extentMip.mipCount);
+    }
 }
 
 // Test that when VMA image suballocation is used, image memory can be allocated from the system in
