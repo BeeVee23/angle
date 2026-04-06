@@ -16,6 +16,8 @@
 //   - Every accessed register must be declared in an accessible block:
 //     validate_all_registers_are_declared_in_scope()
 //   - No identical types with different IDs: validate_no_identical_types_with_different_ids()
+//   - Referenced IDs are not dead-code-eliminated: validate_data_type(),
+//     validate_typed_id_params(), validate_all_ids_are_present_in_block()
 //
 // Types:
 //   - Validate that ImageType fields are valid in combination with ImageDimension:
@@ -37,8 +39,6 @@
 //     transformations shouldn't retintroduce it): validate_no_constant_foldable_instruction()
 
 // TODO(http://anglebug.com/349994211): to validate:
-//   - Referenced IDs are not dead-code-eliminated: Checking against max_*_count can be paird with a
-//     look up and checking that !is_dead_code_eliminated
 //   - If there's a cached "has side effect", that it's correct.
 //   - Catch misuse of built-in names.
 //   - Precision is not applied to types that don't are not applicable.  It _is_ applied to types
@@ -351,23 +351,13 @@ impl<'a> Validator<'a> {
 
     // Helper function to check Constant member type_id is valid
     fn validate_all_ids_in_a_constant_are_present(&self, constant_id: u32, constant: &Constant) {
-        if constant.type_id.id >= self.max_type_count {
-            self.on_error(format_args!(
-                "constant id {constant_id} has invalid type id {}",
-                constant.type_id.id
-            ));
-        }
+        self.validate_data_type(constant.type_id, format_args!("constant {constant_id}"));
     }
 
     // Helper function to check Variable members type_id, initializer are valid
     fn validate_all_ids_in_a_variable_are_present(&self, variable_id: u32, variable: &Variable) {
         // Check type_id
-        if variable.type_id.id >= self.max_type_count {
-            self.on_error(format_args!(
-                "variable id {variable_id} has invalid type id {}",
-                variable.type_id.id
-            ));
-        }
+        self.validate_data_type(variable.type_id, format_args!("variable {variable_id}"));
         // Check initializer
         if let Some(valid_initializer) = variable.initializer
             && valid_initializer.id >= self.max_constant_count
@@ -382,12 +372,10 @@ impl<'a> Validator<'a> {
     // Helper function to check Function members return_type_id, params are valid
     fn validate_all_ids_in_a_function_are_present(&self, function_id: u32, function: &Function) {
         // Check return type
-        if function.return_type_id.id >= self.max_type_count {
-            self.on_error(format_args!(
-                "function id {function_id} has invalid return type {}",
-                function.return_type_id.id
-            ));
-        }
+        self.validate_data_type(
+            function.return_type_id,
+            format_args!("return type of function {function_id}"),
+        );
 
         // Check function parameters
         for param in &function.params {
@@ -413,6 +401,12 @@ impl<'a> Validator<'a> {
                     variable.id
                 ));
             }
+            if self.ir.meta.all_variables()[variable.id as usize].is_dead_code_eliminated {
+                self.on_error(format_args!(
+                    "dead code eliminated variable id {} found in block variabls",
+                    variable.id
+                ));
+            }
         }
         // validate input
         if let Some(valid_input) = block.input {
@@ -430,6 +424,21 @@ impl<'a> Validator<'a> {
             if let Some(instruction_result) = result {
                 self.validate_opcode_instruction_result_has_valid_ids(opcode, &instruction_result);
             }
+        }
+    }
+
+    fn validate_data_type(&self, type_id: TypeId, context: fmt::Arguments) {
+        if type_id.id >= self.max_type_count {
+            self.on_error(format_args!(
+                "invalid TypeId found in {context}, TypeId {} is out of bound",
+                type_id.id
+            ));
+        }
+        if self.ir.meta.all_types()[type_id.id as usize].is_dead_code_eliminated() {
+            self.on_error(format_args!(
+                "invalid TypeId found in {context}, TypeId {} is dead code eliminated",
+                type_id.id
+            ));
         }
     }
 
@@ -707,12 +716,11 @@ impl<'a> Validator<'a> {
                 op_code, result.id.id
             ));
         }
-        if result.type_id.id >= self.max_type_count {
-            self.on_error(format_args!(
-                "invalid {:?} instruction result type {}",
-                op_code, result.type_id.id
-            ));
-        }
+
+        self.validate_data_type(
+            result.type_id,
+            format_args!("result of instruction {:?}", op_code),
+        );
     }
 
     // Helper function to check Block input TypedRegisterId contains valid RegisterId and TypeId
@@ -724,12 +732,7 @@ impl<'a> Validator<'a> {
                 input.id.id
             ));
         }
-        if input.type_id.id >= self.max_type_count {
-            self.on_error(format_args!(
-                "invalid block input found, invalid input type {}",
-                input.type_id.id
-            ));
-        }
+        self.validate_data_type(input.type_id, format_args!("block input"));
     }
 
     // Helper function to check OpCode instruction TypedId parameters contain valid id and
@@ -781,6 +784,15 @@ impl<'a> Validator<'a> {
                                 op_code, constant_id.id
                             ));
                         }
+                        if self.ir.meta.all_constants()[constant_id.id as usize]
+                            .is_dead_code_eliminated
+                        {
+                            self.on_error(format_args!(
+                                "invalid {:?} instruction: found dead code eliminated constant id \
+                                 {}",
+                                op_code, constant_id.id
+                            ));
+                        }
                     }
 
                     TypedIdValidationCategory::VariableDeclared => {
@@ -796,6 +808,14 @@ impl<'a> Validator<'a> {
                     if variable_id.id >= self.max_variable_count {
                         self.on_error(format_args!(
                             "invalid {:?} instruction: invalid variable id {}",
+                            op_code, variable_id.id
+                        ));
+                    }
+
+                    if self.ir.meta.all_variables()[variable_id.id as usize].is_dead_code_eliminated
+                    {
+                        self.on_error(format_args!(
+                            "invalid {:?} instruction: found dead code eliminated variable id {}",
                             op_code, variable_id.id
                         ));
                     }
@@ -817,13 +837,11 @@ impl<'a> Validator<'a> {
                 }
             },
         }
-        // validate typed_id
-        if typed_id.type_id.id >= self.max_type_count {
-            self.on_error(format_args!(
-                "invalid {:?} instruction: invalid type id {}",
-                op_code, typed_id.type_id.id
-            ));
-        }
+
+        self.validate_data_type(
+            typed_id.type_id,
+            format_args!("parameter of instruction {:?}", op_code),
+        );
     }
 
     // Helper Function to print the invalid IR and then panic!
