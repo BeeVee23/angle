@@ -103,7 +103,13 @@ pub fn run(ir: &mut IR) -> HashSet<VariableId> {
                     // Prune local variables to exclude unreferenced variables.
                     block
                         .variables
-                        .retain(|variable_id| state.referenced.variables[variable_id.id as usize]);
+                        .retain(|variable_id| {
+                            let should_keep = state.referenced.variables[variable_id.id as usize];
+                            if !should_keep {
+                                state.ir_meta.dead_code_eliminate_variable_and_remove_from_pending_initialization_list(*variable_id);
+                            }
+                            should_keep
+                        });
                     block
                 },
                 &|_, block| block,
