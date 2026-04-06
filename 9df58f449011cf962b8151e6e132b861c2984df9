@@ -179,6 +179,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78299166_2e82a3e1",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-04-06T21:13:34Z",
+      "side": 1,
+      "message": "Not sure this can happen, but if the end addr of the nextAttribIndex is less than the current one, will that affect our tracking since the end addr is now less than it was?",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 595,
+        "endChar": 61
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22a9ef6_be0b2449",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 8371,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-04-06T21:13:34Z",
+      "side": 1,
+      "message": "Is this mask only for the current frame or might it contain info from previous frames?",
+      "range": {
+        "startLine": 8371,
+        "startChar": 44,
+        "endLine": 8371,
+        "endChar": 79
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3017bf0_2a9737d3",
         "filename": "src/tests/capture_tests/CapturedTest.cpp",
         "patchSetId": 21
