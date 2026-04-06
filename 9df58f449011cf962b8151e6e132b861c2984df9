@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "060d4207_740050f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-06T16:57:16Z",
+      "side": 1,
+      "message": "I see. My understanding is that we are still allocating memory all index, even if i is merged because of this code:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/util/capture/trace_fixture.cpp;l\u003d373;drc\u003deb1b4c6a26bdb372fc55844b73f5b21a0f38b674;bpv\u003d1;bpt\u003d1\n\ncan we avoid this?",
+      "parentUuid": "81e7affe_683deb3a",
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa880c85_788b0102",
         "filename": "src/libANGLE/capture/FrameCapture.cpp",
         "patchSetId": 21
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "The definition for `UnsignedCeilDivide()` is in `src/common/mathutil.h`. However, most use cases are indeed in the backends. Should it still be replaced with a local macro?",
       "parentUuid": "fa880c85_788b0102",
+      "range": {
+        "startLine": 551,
+        "startChar": 33,
+        "endLine": 551,
+        "endChar": 56
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11381b54_652f85b5",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-06T16:57:16Z",
+      "side": 1,
+      "message": "Yea, I guess its okly if it is in common folder.",
+      "parentUuid": "3e8c7acc_420299cb",
       "range": {
         "startLine": 551,
         "startChar": 33,
@@ -154,6 +196,30 @@
       "side": 1,
       "message": "These frames (parts of `CapturedTest.MultiFrame`) are captured when using `capture_tests.py`, transforming into the code in `capture_tests/expected/CapturedTest_MultiFrame_ES3_Vulkan*` (if overwrite is enabled). We can see that the pointers for `glVertexAttribPointer()` calls have been updated with the newly added offsets to show their relationship with the attribute they are interleaved with or adjacent to.\n\nThe new part added in the test here is to show that if there are multiple `glVertexAttribPointer()` calls for the same attribute before a draw call, we will update the ones that are used for the draw.",
       "parentUuid": "d3017bf0_2a9737d3",
+      "range": {
+        "startLine": 466,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 46
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e41213_1836f9be",
+        "filename": "src/tests/capture_tests/CapturedTest.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-06T16:57:16Z",
+      "side": 1,
+      "message": "Thanks for explain. I see.",
+      "parentUuid": "da92a797_4c2290a7",
       "range": {
         "startLine": 466,
         "startChar": 4,
