@@ -138,6 +138,11 @@ pub fn run(ir: &mut IR) -> HashSet<VariableId> {
         state.referenced.variables[variable_id.id as usize]
     });
 
+    // Prune unreferenced variables pending zero initialization.
+    state.ir_meta.prune_variables_pending_zero_initialization(|variable_id, _| {
+        state.referenced.variables[variable_id.id as usize]
+    });
+
     // Mark constants and types that are used outside instructions as referenced.
     mark_referenced_variable_types_and_initializers(state.ir_meta, &mut state.referenced);
     mark_referenced_constant_components(state.ir_meta, &mut state.referenced.constants);
