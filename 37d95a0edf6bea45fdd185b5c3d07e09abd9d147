@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a652a6d1_44a8da4b",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-06T16:55:26Z",
+      "side": 1,
+      "message": "I have added `GetPerfCounterGroup()` compile time lookup function and `VK_CALL*()` macros to automatically lookup the group from the Vulkan function name. I removed `ANGLE_` prefix to match `VK_RESULT_TRY` from `\"src/libANGLE/renderer/vulkan/vk_utils.h\"` which also accepts and returns `VkResult` (while `ANGLE_VK_TRY` accepts `VkResult` but returns `angle::Result`).\n\nAlso there is no more `ANGLE_VK_CALL_TRY()` and similar macros, now need to explicitly wrap `VK_CALL()` with `ANGLE_VK_TRY()`:\n```\nANGLE_VK_TRY(context, VK_CALL(vkQueueSubmit, queue, 1, \u0026submitInfo, fence));\n```\nThis way it is easier to search for wrapped direct Vulkan calls.\n\nSpecial cases are handled using `VK_CALL_WITH_GROUP()` macro (old `ANGLE_VK_CALL()`):\n- to use dynamic group for `vkGetQueryPoolResults()` depending on `VK_QUERY_RESULT_WAIT_BIT` flag\n- call VK function using arbitrary named pointer (like `enumerateInstanceVersion`).\n- wrap multiple VK calls using a C++ comma operator (to reduce CPU overhead).",
+      "parentUuid": "b6ada9ea_a0775864",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e922752b_927370d7",
         "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
         "patchSetId": 9
