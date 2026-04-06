@@ -22,6 +22,30 @@
       },
       "revId": "ffd2841f9280e99ff556e22aa70655428f3bb0e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7702d036_b6fa206b",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-06T20:26:02Z",
+      "side": 0,
+      "message": "Yes. The loop \"validation\" has moved to ParseContext (a while back), and while I hadn\u0027t verified before, there\u0027s nothing in `SimplifyLoopConditions` that you\u0027d need after the IR.",
+      "parentUuid": "71f2e1e4_18008713",
+      "range": {
+        "startLine": 1183,
+        "startChar": 0,
+        "endLine": 1202,
+        "endChar": 9
+      },
+      "revId": "ffd2841f9280e99ff556e22aa70655428f3bb0e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

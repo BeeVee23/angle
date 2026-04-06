@@ -16,6 +16,24 @@
       "message": "If the `skipAllValidationAndTransforms` is true and useIR is true, then we still apply some transformations, which does not match what `skipAllValidationAndTransforms` is meant to do. Is that expected?",
       "revId": "b383ca4b7b17547a42ef08b507a1cf8ff68fd645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43689467_37e48e71",
+        "filename": "src/compiler/translator/Compiler.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-06T20:26:02Z",
+      "side": 1,
+      "message": "Indeed, `skipAllValidationAndTransforms` is not yet supported in IR. I _could_ hook it up, but it\u0027d be a separate change.\n\nBut I suspect it\u0027s best to rethink that flag and not have it in the first place. It\u0027s something to worry about much later.",
+      "parentUuid": "660803bb_eb3329fa",
+      "revId": "b383ca4b7b17547a42ef08b507a1cf8ff68fd645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
