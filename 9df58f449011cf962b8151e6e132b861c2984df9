@@ -106,6 +106,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03788a9_27de811d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-06T22:35:39Z",
+      "side": 1,
+      "message": "Thank you",
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa880c85_788b0102",
@@ -202,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3de486e0_dff3f0c1",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-06T22:35:39Z",
+      "side": 1,
+      "message": "I am also not sure about how this scenario would occur (which would be a good test case to be added). However, to be safe, we can use `std::max()` here.",
+      "parentUuid": "78299166_2e82a3e1",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 595,
+        "endChar": 61
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e22a9ef6_be0b2449",
         "filename": "src/libANGLE/capture/FrameCapture.cpp",
         "patchSetId": 21
@@ -213,6 +254,30 @@
       "writtenOn": "2026-04-06T21:13:34Z",
       "side": 1,
       "message": "Is this mask only for the current frame or might it contain info from previous frames?",
+      "range": {
+        "startLine": 8371,
+        "startChar": 44,
+        "endLine": 8371,
+        "endChar": 79
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4d997d_1f20da20",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 8371,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-06T22:35:39Z",
+      "side": 1,
+      "message": "This also contains info from the previous frames. For example, in `CapturedTest.MultiFrame` (and `CapturedTest_MultiFrame_ES3_Vulkan_0001.cpp`), we can see that the attributes are enabled at the end of frame 1 without drawing, but are used to draw with in frame 2.",
+      "parentUuid": "e22a9ef6_be0b2449",
       "range": {
         "startLine": 8371,
         "startChar": 44,
