@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb68527_306b7be1",
+        "filename": "src/compiler/translator/ir/src/transform/spirv/pass1.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-06T23:46:17Z",
+      "side": 1,
+      "message": "Should we remove the Options from the function parameters, since it is not used?",
+      "revId": "042a7ca4798e48f76e62fe50883908e4deb81692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
