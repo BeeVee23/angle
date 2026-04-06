@@ -52,6 +52,24 @@
       "parentUuid": "051c9b92_6ba08982",
       "revId": "843a3245aea6ccafd277e9d0c537ea77442b6a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0098b95d_38d6d92b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-06T14:53:17Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the trace itself is at fault.  The buffer in question `gBufferMap[685]` is deleted and recreated during the run.  Likely our Reset code is doing the wrong thing.  The crash happens in Frame 23 *after* Reset.  That\u0027s why it wasn\u0027t caught by presubmit - we only run the first frame to ensure pixel correctness.  We\u0027ll need to retrace it to fix the issue.",
+      "parentUuid": "10aac092_fe3eecde",
+      "revId": "843a3245aea6ccafd277e9d0c537ea77442b6a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
