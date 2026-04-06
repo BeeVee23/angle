@@ -2670,6 +2670,18 @@ impl IRMeta {
             should_keep
         });
     }
+    pub fn prune_variables_pending_zero_initialization<Keep>(&mut self, keep: Keep)
+    where
+        Keep: Fn(VariableId, &Variable) -> bool,
+    {
+        self.variables_pending_zero_initialization.retain(|&id| {
+            let should_keep = keep(id, &self.variables[id.id as usize]);
+            if !should_keep {
+                self.variables[id.id as usize].is_dead_code_eliminated = true;
+            }
+            should_keep
+        });
+    }
     // Used by transformations that non-trivially modify the list of global variables.  Returns the
     // old list.
     pub fn replace_global_variables(&mut self, replacement: Vec<VariableId>) -> Vec<VariableId> {

@@ -1038,6 +1038,18 @@ fn dump_variables(ir_meta: &IRMeta, result: &mut String) {
             .join(", ")
     )
     .unwrap();
+
+    write!(
+        result,
+        "\n\nVariables pending zero initialization: {}",
+        ir_meta
+            .get_variables_pending_zero_initialization()
+            .iter()
+            .map(|&id| variable_id_str(id))
+            .collect::<Vec<_>>()
+            .join(", ")
+    )
+    .unwrap();
 }
 
 fn dump_instruction(
