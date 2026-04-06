@@ -34,6 +34,24 @@
       "parentUuid": "13be1790_29d613d1",
       "revId": "843a3245aea6ccafd277e9d0c537ea77442b6a4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10aac092_fe3eecde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-06T13:24:46Z",
+      "side": 1,
+      "message": "Sorry for the mess. I didn\u0027t run angle traces before. Now I can see the crash on Samsung devices as well.\nDuring final_fantasy, I see several buffers are generated and deleted. But I think the problem happens in reserve().\n\n- The app calls glDeleteBuffer(686) -\u003e release(686) -\u003e mReleaseList adds 686\n- Then, app calls glBindBuffer \n   -\u003e AllocateNewObject() -\u003e reserve(686) -\u003e in current angle code, reserve() finds handle 686 then erases it from mReleasedList, then returns.\n     - handle 686 is now in an invalid state\n     - Not in mReleasedList (erased)\n     - Not in mUnallocatedList (never was)\n     \n   -\u003e mObjectMap.assign() is called, it is connected to an invalid buffer\n   -\u003e This eventually makes crash when the app calls glFlushMappedBufferRange later.\n   \nI guess the previous handle allocation logic also had the same problem, but looks like it hardly ever happended. I\u0027m thinking how to fix, please let me update more later.",
+      "parentUuid": "051c9b92_6ba08982",
+      "revId": "843a3245aea6ccafd277e9d0c537ea77442b6a4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
