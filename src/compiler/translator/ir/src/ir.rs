@@ -2666,6 +2666,7 @@ impl IRMeta {
             let should_keep = keep(id, &self.variables[id.id as usize]);
             if !should_keep {
                 self.variables[id.id as usize].is_dead_code_eliminated = true;
+                self.variables_pending_zero_initialization.remove(&id);
             }
             should_keep
         });
@@ -2979,6 +2980,15 @@ impl IRMeta {
         TypedId::from_constant_id(self.get_constant_composite(type_id, components), type_id)
     }
 
+    pub fn dead_code_eliminate_variable_and_remove_from_pending_initialization_list(
+        &mut self,
+        id: VariableId,
+    ) {
+        // If the variable is dead-code-eliminated, we no longer need to keep it in pending
+        // initialization list, either.
+        self.variables[id.id as usize].is_dead_code_eliminated = true;
+        self.variables_pending_zero_initialization.remove(&id);
+    }
     pub fn dead_code_eliminate_variable(&mut self, id: VariableId) {
         // The variable is expected to already be removed from the IR, and this is just marking it
         // as eliminated.
