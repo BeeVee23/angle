@@ -33,6 +33,24 @@
       "message": "This walks the share group contexts, then does something only with the share group. You can just remove the loop.",
       "revId": "0ae79396945488dade00e69ac49c2d74c4efb0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464037ab_ff4885e1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6135,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T15:18:19Z",
+      "side": 1,
+      "message": "Also, any chance we need a test that\u0027s multicontext with shared depth/stencil texture with tile memory?",
+      "parentUuid": "5a5c31d1_ffc505d3",
+      "revId": "0ae79396945488dade00e69ac49c2d74c4efb0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
