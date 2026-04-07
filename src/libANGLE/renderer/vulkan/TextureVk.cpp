@@ -4365,14 +4365,13 @@ void TextureVk::releaseImage(ContextVk *contextVk)
 
     if (mImage)
     {
+        shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
         if (mOwnsImage)
         {
-            shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
             mImage->releaseImage(contextVk);
         }
         else
         {
-            shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
             mImageObserverBinding.bind(nullptr);
             mImage = nullptr;
         }
