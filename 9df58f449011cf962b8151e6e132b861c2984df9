@@ -265,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ecca81_a82aa865",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-04-07T15:23:39Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "6b89f77c_d55fc347",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 595,
+        "endChar": 61
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e22a9ef6_be0b2449",
@@ -302,6 +326,30 @@
       "side": 1,
       "message": "This also contains info from the previous frames. For example, in `CapturedTest.MultiFrame` (and `CapturedTest_MultiFrame_ES3_Vulkan_0001.cpp`), we can see that the attributes are enabled at the end of frame 1 without drawing, but are used to draw with in frame 2.",
       "parentUuid": "e22a9ef6_be0b2449",
+      "range": {
+        "startLine": 8371,
+        "startChar": 44,
+        "endLine": 8371,
+        "endChar": 79
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6149d2d4_8a128f10",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 8371,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-04-07T15:23:39Z",
+      "side": 1,
+      "message": "I was thinking that maybe the original ClientArrayPointer would need to be changed if it was combined with a region in the current frame, but we can only modify calls in the current frame.",
+      "parentUuid": "5d4d997d_1f20da20",
       "range": {
         "startLine": 8371,
         "startChar": 44,
