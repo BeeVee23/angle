@@ -240,6 +240,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a93303a_ee476463",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T15:46:10Z",
+      "side": 1,
+      "message": "Looks nicer to me, thanks!",
+      "parentUuid": "a652a6d1_44a8da4b",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e922752b_927370d7",
         "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
         "patchSetId": 9
