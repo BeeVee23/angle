@@ -16,6 +16,46 @@
       "message": "We usually split the autogen changes, leaving any stubs you need to make it compile implemented as `UNREACHABLE()`. That way, it can land quickly and avoid merge conflicts. We can review the implementation more easily too.",
       "revId": "4217f135512b948d2d96754b863919369e412112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6071225_f87de24a",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5715,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T17:32:37Z",
+      "side": 1,
+      "message": "FYI, we have `gl::clamp` that could be used for this.",
+      "range": {
+        "startLine": 5708,
+        "startChar": 0,
+        "endLine": 5715,
+        "endChar": 9
+      },
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d3694f_9396197c",
+        "filename": "src/tests/gl_tests/QCOMTextureLodBiasTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T17:32:37Z",
+      "side": 1,
+      "message": "What happens if the shader samples with `textureLod()`, does the bias still apply?\n\nEither way, could you please add a similar test to this one that uses the `Texture2DLod()` shader where the uniform LOD value is e.g. 1, and exercise that the interaction works. That way we can also check negative values for bias work.",
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
