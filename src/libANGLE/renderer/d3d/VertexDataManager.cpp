@@ -369,7 +369,10 @@ angle::Result VertexDataManager::StoreStaticAttrib(const gl::Context *context,
 
     // Compute source data pointer
     const uint8_t *sourceData = nullptr;
-    const int offset          = static_cast<int>(ComputeVertexAttributeOffset(attrib, binding));
+
+    angle::CheckedNumeric<int> checkedOffset = ComputeVertexAttributeOffset(attrib, binding);
+    ANGLE_CHECK_GL_MATH(GetImplAs<ContextD3D>(context), checkedOffset.IsValid());
+    const int offset = checkedOffset.ValueOrDie();
 
     ANGLE_TRY(bufferD3D->getData(context, &sourceData));
 
@@ -408,10 +411,10 @@ angle::Result VertexDataManager::StoreStaticAttrib(const gl::Context *context,
 
     VertexBuffer *vertexBuffer = staticBuffer->getVertexBuffer();
 
-    CheckedNumeric<unsigned int> checkedOffset(streamOffset);
-    checkedOffset += firstElementOffset;
+    CheckedNumeric<unsigned int> checkedStreamOffset(streamOffset);
+    checkedStreamOffset += firstElementOffset;
 
-    ANGLE_CHECK_GL_MATH(GetImplAs<ContextD3D>(context), checkedOffset.IsValid());
+    ANGLE_CHECK_GL_MATH(GetImplAs<ContextD3D>(context), checkedStreamOffset.IsValid());
 
     translated->vertexBuffer.set(vertexBuffer);
     translated->serial     = vertexBuffer->getSerial();
