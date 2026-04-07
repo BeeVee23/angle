@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad327c4_17eafc53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:15:38Z",
+      "side": 1,
+      "message": "If only we had fixed anglebug.com/352005188 😞",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f254e2fe_b47e5e64",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:15:38Z",
+      "side": 1,
+      "message": "Doesn\u0027t this just return `this`? The loop over `context` is unnecessary",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecae5a38_47d20a8f",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:15:38Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f05e07c_d5fc3470",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:15:38Z",
+      "side": 1,
+      "message": "Key-ing this on a pointer feels risky. What if we add a(n atomic) serial to RP commands and use that?",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3abba3_394793d4",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:15:38Z",
+      "side": 1,
+      "message": "Maybe a `FastVector` with a default size of 1 to avoid tiny allocations in the typical case?",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
