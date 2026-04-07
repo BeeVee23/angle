@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67a123ac_867bdf7b",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-07T23:08:59Z",
+      "side": 1,
+      "message": "Thanks Shabi. I added a helper function `dead_code_eliminate_variable_and_remove_from_pending_initialization_list()`. However, calling the helper function here would result in multiple mutable reference error:\n\n```\nerror[E0501]: cannot borrow `self.global_variables` as mutable because previous closure requires unique access\n```\n\nI wonder if it is acceptable to just perform 2 steps here separately?",
+      "parentUuid": "b72aeba7_cce00ba0",
+      "revId": "a6a9f874bf1f2b0680b3ec2f7823fae61a96a01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d0006b_344bd1b2",
         "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-07T13:42:20Z",
       "side": 1,
       "message": "The same bug exists here. It\u0027s worse, because the variable is not marked `is_dead_code_eliminated` either. You can call that helper that both marks the variable DCE and removes it from pending-init list from the other comment.\n\nIf there isn\u0027t already, please add a test too. I looked at one of the failures (`GLSLTest_ES3.ComplexCrossExpression`), and you\u0027d basically need an identical test except the variable `a` is local to `main` instead of global.",
+      "revId": "a6a9f874bf1f2b0680b3ec2f7823fae61a96a01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a754c5_1f1b01cd",
+        "filename": "src/compiler/translator/ir/src/transform/dead_code_eliminate.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-07T23:08:59Z",
+      "side": 1,
+      "message": "Thanks Shabi!\n\nI fixed the code for \"prune local variables\", and added a unit test `GLSLTest_ES3.UnusedLocalVariableEliminatedInIR`.",
+      "parentUuid": "54d0006b_344bd1b2",
       "revId": "a6a9f874bf1f2b0680b3ec2f7823fae61a96a01c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
