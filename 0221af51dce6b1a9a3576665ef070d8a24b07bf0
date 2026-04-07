@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182fe2a8_0fd09477",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:00:40Z",
+      "side": 1,
+      "message": "There are a few other instructions that require pointers, I\u0027ve added comments to that effect in the opcode enums. I\u0027ve been meaning to add this line, but my point is it\u0027s more than just Access*",
+      "revId": "0221af51dce6b1a9a3576665ef070d8a24b07bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bec022_e455747a",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1200,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:00:40Z",
+      "side": 1,
+      "message": "```suggestion\n            OpCode::ConstructScalarFromScalar(param)\n            | OpCode::ConstructVectorFromScalar(param)\n            | OpCode::ConstructMatrixFromScalar(param)\n            | OpCode::ConstructMatrixFromMatrix(param)\n            | OpCode::ExtractVectorComponent(param, _)\n            | OpCode::ExtractVectorComponentMulti(param, _)\n            | OpCode::ExtractStructField(param, _) \u003d\u003e {\n                self.validate_not_all_args_are_constant(opcode, \u0026[*param]);\n            }\n\n```",
+      "range": {
+        "startLine": 1188,
+        "startChar": 0,
+        "endLine": 1200,
+        "endChar": 0
+      },
+      "revId": "0221af51dce6b1a9a3576665ef070d8a24b07bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb41dc81_0bf8ce57",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1232,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:00:40Z",
+      "side": 1,
+      "message": "You could consider explicitly listing the instructions that cannot be folded. If we add some later, the compiler would catch them not being checked here.",
+      "revId": "0221af51dce6b1a9a3576665ef070d8a24b07bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112ef771_6db0a976",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:00:40Z",
+      "side": 1,
+      "message": "There should be a shortcut for this, something like `instruction_args.iter().any(|something|)`",
+      "revId": "0221af51dce6b1a9a3576665ef070d8a24b07bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
