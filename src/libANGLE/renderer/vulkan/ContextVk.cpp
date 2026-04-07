@@ -5191,12 +5191,9 @@ void ContextVk::updateDither()
         }
     }
 
-    if (ditherControl != mGraphicsPipelineDesc->getEmulatedDitherControl())
+    if (ditherControl != mEmulatedDitherControl)
     {
-        mGraphicsPipelineDesc->updateEmulatedDitherControl(&mGraphicsPipelineTransition,
-                                                           ditherControl);
-        mGraphicsDriverUniforms.updateEmulatedDitherControl(ditherControl);
-        mGraphicsDirtyBits.set(DIRTY_BIT_DRIVER_UNIFORMS);
+        mEmulatedDitherControl = ditherControl;
         invalidateCurrentGraphicsPipeline();
     }
 }

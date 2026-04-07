@@ -233,14 +233,6 @@ void GetPipelineCacheData(ContextVk *contextVk,
     }
 }
 
-vk::SpecializationConstants MakeSpecConsts(ProgramTransformOptions transformOptions,
-                                           const vk::GraphicsPipelineDesc &desc)
-{
-    vk::SpecializationConstants specConsts;
-    specConsts.dither          = desc.getEmulatedDitherControl();
-    return specConsts;
-}
-
 vk::GraphicsPipelineSubset GetWarmUpSubset(const angle::FeaturesVk &features)
 {
     // Only build the shaders subset of the pipeline if VK_EXT_graphics_pipeline_library is
@@ -637,6 +629,9 @@ angle::Result ProgramInfo::initProgram(vk::ErrorContext *context,
     options.useSpirvVaryingPrecisionFixer =
         context->getFeatures().varyingsRequireMatchingPrecisionInSpirv.enabled;
 
+    options.ditherControl = (shaderType == gl::ShaderType::Fragment) ? optionBits.ditherControl : 0;
+    options.roundOutputAfterDithering = context->getFeatures().roundOutputAfterDithering.enabled;
+
     ANGLE_TRY(
         SpvTransformSpirvCode(options, variableInfoMap, originalSpirvBlob, &transformedSpirvBlob));
     ANGLE_TRY(vk::InitShaderModule(context, &mShaders[shaderType], transformedSpirvBlob.data(),
@@ -662,7 +657,6 @@ ProgramExecutableVk::ProgramExecutableVk(const gl::ProgramExecutable *executable
       mImmutableSamplersMaxDescriptorCount(1),
       mUniformBufferDescriptorType(VK_DESCRIPTOR_TYPE_MAX_ENUM),
       mDefaultUniformDynamicDescriptorOffsets{},
-      mValidGraphicsPermutations{},
       mValidComputePermutations{}
 {
     for (std::shared_ptr<BufferAndLayout> &defaultBlock : mDefaultUniformBlocks)
@@ -685,7 +679,7 @@ void ProgramExecutableVk::resetLayout(ContextVk *contextVk)
 {
     if (!mPipelineLayout)
     {
-        ASSERT(mValidGraphicsPermutations.none());
+        ASSERT(mGraphicsProgramInfos.empty());
         ASSERT(mValidComputePermutations.none());
         return;
     }
@@ -713,16 +707,24 @@ void ProgramExecutableVk::resetLayout(ContextVk *contextVk)
     // Initialize with an invalid BufferSerial
     mCurrentDefaultUniformBufferSerial = vk::BufferSerial();
 
-    for (size_t index : mValidGraphicsPermutations)
+    for (auto &completeGraphicsPipeline : mCompleteGraphicsPipelines)
     {
-        mCompleteGraphicsPipelines[index].release(contextVk);
-        mShadersGraphicsPipelines[index].release(contextVk);
-
+        completeGraphicsPipeline.second.release(contextVk);
+    }
+    for (auto &shadersGraphicsPipeline : mShadersGraphicsPipelines)
+    {
+        shadersGraphicsPipeline.second.release(contextVk);
+    }
+    for (auto &graphicsProgramInfo : mGraphicsProgramInfos)
+    {
         // Program infos and pipeline layout must be released after pipelines are; they might be
         // having pending jobs that are referencing them.
-        mGraphicsProgramInfos[index].release(contextVk);
+        graphicsProgramInfo.second.release(contextVk);
     }
-    mValidGraphicsPermutations.reset();
+    // Should destroy as well as release?
+    mCompleteGraphicsPipelines.clear();
+    mShadersGraphicsPipelines.clear();
+    mGraphicsProgramInfos.clear();
 
     mComputePipelines.release(contextVk);
     mComputeProgramInfo.release(contextVk);
@@ -921,7 +923,7 @@ angle::Result ProgramExecutableVk::getPipelineCacheWarmUpTasks(
         SharedRenderPass *sharedRenderPass = new SharedRenderPass(std::move(compatibleRenderPass));
 
         // Add a placeholder entry in GraphicsPipelineCache
-        const uint8_t programIndex         = transformOptions.permutationIndex;
+        const uint32_t programIndex        = transformOptions.permutationIndex;
         vk::PipelineHelper *pipelineHelper = nullptr;
         if (subset == vk::GraphicsPipelineSubset::Complete)
         {
@@ -1488,6 +1490,8 @@ ProgramTransformOptions ProgramExecutableVk::getTransformOptions(
         hasDepthStencilFramebufferFetch &&
         drawFrameBuffer->getDepthStencilRenderTarget() == nullptr;
 
+    transformOptions.ditherControl = contextVk->getEmulatedDitherControl();
+
     return transformOptions;
 }
 
@@ -1497,7 +1501,7 @@ angle::Result ProgramExecutableVk::initGraphicsShaderPrograms(
 {
     ASSERT(mExecutable->hasLinkedShaderStage(gl::ShaderType::Vertex));
 
-    const uint8_t programIndex                = transformOptions.permutationIndex;
+    const uint32_t programIndex               = transformOptions.permutationIndex;
     ProgramInfo &programInfo                  = mGraphicsProgramInfos[programIndex];
     const gl::ShaderBitSet linkedShaderStages = mExecutable->getLinkedShaderStages();
     gl::ShaderType lastPreFragmentStage       = gl::GetLastPreFragmentStage(linkedShaderStages);
@@ -1547,9 +1551,7 @@ angle::Result ProgramExecutableVk::createGraphicsPipelineImpl(
     // been setup by the caller. Assert that all required state is valid so all that is left will
     // be the call to `vkCreateGraphicsPipelines`
 
-    // Make sure program index is within range
-    const uint8_t programIndex = transformOptions.permutationIndex;
-    ASSERT(programIndex >= 0 && programIndex < ProgramTransformOptions::kPermutationCount);
+    const uint32_t programIndex = transformOptions.permutationIndex;
 
     // Make sure the shader modules for all linked shader stages are valid.
     ProgramInfo &programInfo = mGraphicsProgramInfos[programIndex];
@@ -1558,16 +1560,13 @@ angle::Result ProgramExecutableVk::createGraphicsPipelineImpl(
         ASSERT(programInfo.valid(shaderType));
     }
 
-    // Generate spec consts, a change in which results in a new pipeline.
-    vk::SpecializationConstants specConsts = MakeSpecConsts(transformOptions, desc);
-
     // Choose appropriate pipeline cache based on pipeline subset
     if (pipelineSubset == vk::GraphicsPipelineSubset::Complete)
     {
         CompleteGraphicsPipelineCache &pipelines = mCompleteGraphicsPipelines[programIndex];
         return programInfo.getShaderProgram().createGraphicsPipeline(
             context, &pipelines, pipelineCache, compatibleRenderPass, getPipelineLayout(), source,
-            desc, specConsts, descPtrOut, pipelineOut);
+            desc, descPtrOut, pipelineOut);
     }
     else
     {
@@ -1578,7 +1577,7 @@ angle::Result ProgramExecutableVk::createGraphicsPipelineImpl(
         ShadersGraphicsPipelineCache &pipelines = mShadersGraphicsPipelines[programIndex];
         return programInfo.getShaderProgram().createGraphicsPipeline(
             context, &pipelines, pipelineCache, compatibleRenderPass, getPipelineLayout(), source,
-            desc, specConsts, descPtrOut, pipelineOut);
+            desc, descPtrOut, pipelineOut);
     }
 }
 
@@ -1592,7 +1591,7 @@ angle::Result ProgramExecutableVk::getGraphicsPipeline(ContextVk *contextVk,
 
     ANGLE_TRY(initGraphicsShaderPrograms(contextVk, transformOptions));
 
-    const uint8_t programIndex = transformOptions.permutationIndex;
+    const uint32_t programIndex = transformOptions.permutationIndex;
 
     *descPtrOut  = nullptr;
     *pipelineOut = nullptr;
@@ -1665,7 +1664,7 @@ angle::Result ProgramExecutableVk::createLinkedGraphicsPipeline(
     vk::PipelineHelper **pipelineOut)
 {
     ProgramTransformOptions transformOptions = getTransformOptions(contextVk, desc);
-    const uint8_t programIndex               = transformOptions.permutationIndex;
+    const uint32_t programIndex              = transformOptions.permutationIndex;
 
     // When linking libraries, use the program's own pipeline cache if monolithic pipelines are not
     // to be created, otherwise there is effectively a merge to global pipeline cache happening.
@@ -1691,10 +1690,8 @@ angle::Result ProgramExecutableVk::createLinkedGraphicsPipeline(
     // asynchronously.
     if (contextVk->getFeatures().preferMonolithicPipelinesOverLibraries.enabled)
     {
-        vk::SpecializationConstants specConsts = MakeSpecConsts(transformOptions, desc);
-
         mGraphicsProgramInfos[programIndex].getShaderProgram().createMonolithicPipelineCreationTask(
-            contextVk, pipelineCache, desc, getPipelineLayout(), specConsts, *pipelineOut);
+            contextVk, pipelineCache, desc, getPipelineLayout(), *pipelineOut);
     }
 
     return angle::Result::Continue;
