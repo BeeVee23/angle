@@ -152,9 +152,12 @@
       'linux-ir-amd': {
         'os_type': 'linux',
         'mixins': [
-          'linux_amd_rx_5500_xt',
+          'gpu_amd_9900x_linux_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
+          'gtest_tests': 'linux_nvidia_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'linux-ir-intel': {
@@ -268,7 +271,8 @@
       'win10-x64-ir-nvidia': {
         'os_type': 'win',
         'mixins': [
-          'win10_nvidia_gtx_1660_stable',
+          'gpu_amd_9900x_win_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
           'gtest_tests': 'win10_nvidia_gtests',
