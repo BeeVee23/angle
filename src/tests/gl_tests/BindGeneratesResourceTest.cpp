@@ -108,6 +108,30 @@ TEST_P(BindGeneratesResourceTest, Renderbuffers)
     EXPECT_GL_NO_ERROR();
 }
 
+// crbug.com/496284494
+TEST_P(BindGeneratesResourceTest, BufferRecycling)
+{
+    GLuint vao;
+    glGenVertexArrays(1, &vao);
+    glBindVertexArray(vao);
+
+    GLuint idA;
+    glGenBuffers(1, &idA);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, idA);
+
+    // Unbind the VAO
+    glBindVertexArray(0);
+
+    glDeleteBuffers(1, &idA);
+
+    GLuint idB;
+    glGenBuffers(1, &idB);
+    EXPECT_NE(idA, idB);
+
+    glDeleteVertexArrays(1, &vao);
+    glDeleteBuffers(1, &idB);
+}
+
 // Use this to select which configurations (e.g. which renderer, which GLES major version) these
 // tests should be run against.
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(BindGeneratesResourceTest);

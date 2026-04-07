@@ -26,7 +26,7 @@ class ResourceManagerTest : public testing::Test
     void SetUp() override
     {
         mTextureManager      = new TextureManager();
-        mBufferManager       = new BufferManager();
+        mBufferManager       = new BufferManager(gl::HandleAllocator::RecycleStrategy::kImmediate);
         mRenderbuffermanager = new RenderbufferManager();
     }
 
@@ -71,6 +71,59 @@ TEST_F(ResourceManagerTest, ReallocateBoundRenderbuffer)
     RenderbufferID newRenderbuffer;
     EXPECT_TRUE(mRenderbuffermanager->createRenderbuffer(&newRenderbuffer));
     EXPECT_NE(1u, newRenderbuffer.value);
+}
+
+TEST_F(ResourceManagerTest, BufferIdImmediateReuse)
+{
+    EXPECT_CALL(mMockFactory, createBuffer(_)).Times(1).RetiresOnSaturation();
+
+    BufferID bufferID;
+    EXPECT_TRUE(mBufferManager->createBuffer(&bufferID));
+    Buffer *buffer = mBufferManager->checkBufferAllocation(&mMockFactory, bufferID);
+
+    EXPECT_EQ(1u, bufferID.value);
+
+    buffer->addRef();
+
+    mBufferManager->deleteObject(nullptr, bufferID);
+
+    BufferID newBufferID;
+    EXPECT_TRUE(mBufferManager->createBuffer(&newBufferID));
+    EXPECT_EQ(bufferID, newBufferID);
+
+    buffer->release(nullptr);
+}
+
+TEST_F(ResourceManagerTest, BufferIdDeferredReuse)
+{
+    EXPECT_CALL(mMockFactory, createBuffer(_)).Times(1).RetiresOnSaturation();
+
+    BufferManager *bufferManager =
+        new BufferManager(gl::HandleAllocator::RecycleStrategy::kDeferred);
+
+    BufferID bufferID;
+    EXPECT_TRUE(bufferManager->createBuffer(&bufferID));
+    Buffer *buffer = bufferManager->checkBufferAllocation(&mMockFactory, bufferID);
+
+    EXPECT_EQ(1u, bufferID.value);
+
+    buffer->addRef();
+
+    bufferManager->deleteObject(nullptr, bufferID);
+
+    BufferID newBufferID;
+    EXPECT_TRUE(bufferManager->createBuffer(&newBufferID));
+    EXPECT_NE(bufferID, newBufferID);
+
+    bufferManager->recycleBuffer(bufferID);
+
+    // With the buffer recycled, we should end up re-using the first ID again
+    BufferID recycledBufferID;
+    EXPECT_TRUE(bufferManager->createBuffer(&recycledBufferID));
+    EXPECT_EQ(bufferID, recycledBufferID);
+
+    buffer->release(nullptr);
+    bufferManager->release(nullptr);
 }
 
 }  // anonymous namespace
