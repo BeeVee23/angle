@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a23da34e_789be634",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-07T18:41:33Z",
+      "side": 1,
+      "message": "This is looping of all shared contexts within group.",
+      "parentUuid": "f254e2fe_b47e5e64",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecae5a38_47d20a8f",
         "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
         "patchSetId": 8
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-07T16:15:38Z",
       "side": 1,
       "message": "Same here",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2b78b4_34407dd9",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-07T18:41:33Z",
+      "side": 1,
+      "message": "This is looping of all shared contexts within group.",
+      "parentUuid": "ecae5a38_47d20a8f",
       "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2026-04-07T16:15:38Z",
       "side": 1,
       "message": "Maybe a `FastVector` with a default size of 1 to avoid tiny allocations in the typical case?",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8919d75b_b4780341",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-07T18:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3abba3_394793d4",
       "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
