@@ -319,11 +319,9 @@ void RenderbufferVk::releaseImage(ContextVk *contextVk)
         mMultisampledImageViews.release(renderer, mImage->getResourceUse());
     }
 
-    if (mImage && mOwnsImage)
+    if (mImage)
     {
         shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
-        mImage->releaseImage(contextVk);
-        mImage->releaseStagedUpdates(renderer);
     }
     else
     {
@@ -333,6 +331,21 @@ void RenderbufferVk::releaseImage(ContextVk *contextVk)
         }
         mImage = nullptr;
         mImageObserverBinding.bind(nullptr);
+    }
+
+    if (mImage)
+    {
+        shareGroupVk->finalizeImageLayoutInAllSharedContexts(mImage);
+        if (mOwnsImage)
+        {
+            mImage->releaseImage(contextVk);
+            mImage->releaseStagedUpdates(renderer);
+        }
+        else
+        {
+            mImage = nullptr;
+            mImageObserverBinding.bind(nullptr);
+        }
     }
 
     if (mMultisampledImage.valid())
