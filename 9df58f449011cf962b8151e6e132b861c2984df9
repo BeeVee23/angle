@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b89f77c_d55fc347",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-07T01:10:23Z",
+      "side": 1,
+      "message": "Updated. Also, added a test case where the texture data attribute is entirely within the stride of the position data, which would trigger this issue.",
+      "parentUuid": "3de486e0_dff3f0c1",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 595,
+        "endChar": 61
+      },
+      "revId": "9df58f449011cf962b8151e6e132b861c2984df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e22a9ef6_be0b2449",
         "filename": "src/libANGLE/capture/FrameCapture.cpp",
         "patchSetId": 21
