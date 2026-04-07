@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011788d4_8e020b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:08:09Z",
+      "side": 1,
+      "message": "Drive-by",
+      "revId": "4dbc2c18cc903adc69de61fcfff21c67395a0927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bb24bf_343b439e",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 5827,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T16:08:09Z",
+      "side": 1,
+      "message": "This is a gl-backend-specific feature, it does nothing on the other backends\n\n```suggestion\n    VertexAttributeShiftInstancedArrayDataWithOffsetTest,\n    ES2_OPENGL().enable(Feature::ShiftInstancedArrayDataWithOffset),\n    ES2_OPENGLES().enable(Feature::ShiftInstancedArrayDataWithOffset),\n    ES3_OPENGL().enable(Feature::ShiftInstancedArrayDataWithOffset),\n    ES3_OPENGLES().enable(Feature::ShiftInstancedArrayDataWithOffset));\n```",
+      "range": {
+        "startLine": 5818,
+        "startChar": 0,
+        "endLine": 5827,
+        "endChar": 71
+      },
+      "revId": "4dbc2c18cc903adc69de61fcfff21c67395a0927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
