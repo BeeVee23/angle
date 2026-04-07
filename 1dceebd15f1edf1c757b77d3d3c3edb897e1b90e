@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fb3206_df54470e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-07T14:02:34Z",
+      "side": 1,
+      "message": "I suggest implementing this in a different way:\n\n - There is a `EGL_PLATFORM_ANGLE_DEBUG_LAYERS_ENABLED_ANGLE` display creation attribute already. We can check it in DisplayMtl init and set the environment variables there. DisplayVK checks it [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/DisplayVk.cpp;l\u003d98-99;drc\u003d8c2f72202591e1602feb2d1bc06947c7628172ae)\n  - Our tests already request debug layers by default [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/tests/test_utils/angle_test_configs.cpp;l\u003d106;drc\u003d93155d7838b9aceeace7aa7c8ed6d2f90176fd52)",
+      "revId": "1dceebd15f1edf1c757b77d3d3c3edb897e1b90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
