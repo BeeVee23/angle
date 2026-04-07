@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a617d898_07c27600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-04-07T21:15:23Z",
+      "side": 1,
+      "message": "I\u0027m seeing a failure on the unittest locally, but it looks like it has to do with the validation layers, so I\u0027m guessing it will pass on the bots. If not, everything should still be review-able and I\u0027ll poke the test again tomorrow.",
+      "revId": "ec5e4533533e8ca6e3f0edb5b53d178d7e580aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3435d0fc_8895c04b",
+        "filename": "src/tests/gl_tests/BindRecyclesResourceTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-04-07T21:15:23Z",
+      "side": 1,
+      "message": "This was as close as I could get to a unittest for this. I couldn\u0027t get it to return the wrong binding when queried from the VAO, but this at least shows that when we disable the `BindGeneratesResource` we will _not_ recycle the ID which should mitigate the issue in Chromium.",
+      "revId": "ec5e4533533e8ca6e3f0edb5b53d178d7e580aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
