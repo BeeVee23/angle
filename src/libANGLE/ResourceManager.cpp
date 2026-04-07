@@ -141,6 +141,11 @@ Buffer *BufferManager::getBuffer(BufferID handle) const
     return mObjectMap.query(handle);
 }
 
+void BufferManager::recycleBuffer(BufferID handle)
+{
+    mHandleAllocator.recycleHandle(handle.value);
+}
+
 // ShaderProgramManager Implementation.
 
 ShaderProgramManager::ShaderProgramManager()

@@ -76,10 +76,11 @@ constexpr std::pair<BufferBinding, State::BufferBindingSetter> GetBufferBindingS
 template <typename T>
 using ContextStateMember = T *(State::*);
 
-template <typename T>
+template <typename T, typename... ARGS>
 T *AllocateOrGetSharedResourceManager(const State *shareContextState,
                                       ContextStateMember<T> member,
-                                      T *shareResources = nullptr)
+                                      T *shareResources = nullptr,
+                                      ARGS &&...args)
 {
     if (shareContextState)
     {
@@ -95,7 +96,7 @@ T *AllocateOrGetSharedResourceManager(const State *shareContextState,
     }
     else
     {
-        return new T();
+        return new T(std::forward<ARGS>(args)...);
     }
 }
 
@@ -164,10 +165,14 @@ void UpdateTFBufferBindingWebGL(const Context *context,
                                 ArgsT... args)
 {
     if (binding->get())
+    {
         (*binding)->onTFBindingChanged(context, false, indexed);
+    }
     binding->set(context, args...);
     if (binding->get())
+    {
         (*binding)->onTFBindingChanged(context, true, indexed);
+    }
 }
 
 void UpdateBufferBinding(const Context *context,
@@ -2463,7 +2468,12 @@ State::State(const State *shareContextState,
       mPassthroughShaders(passthroughShaders),
       mShareGroup(shareGroup),
       mContextMutex(contextMutex),
-      mBufferManager(AllocateOrGetSharedResourceManager(shareContextState, &State::mBufferManager)),
+      mBufferManager(AllocateOrGetSharedResourceManager(
+          shareContextState,
+          &State::mBufferManager,
+          static_cast<BufferManager *>(nullptr),
+          bindGeneratesResourceCHROMIUM ? gl::HandleAllocator::RecycleStrategy::kImmediate
+                                        : gl::HandleAllocator::RecycleStrategy::kDeferred)),
       mShaderProgramManager(
           AllocateOrGetSharedResourceManager(shareContextState, &State::mShaderProgramManager)),
       mTextureManager(AllocateOrGetSharedResourceManager(shareContextState,
@@ -2949,7 +2959,9 @@ void State::detachRenderbuffer(Context *context, RenderbufferID renderbuffer)
 void State::setReadFramebufferBinding(Framebuffer *framebuffer)
 {
     if (mReadFramebuffer == framebuffer)
+    {
         return;
+    }
 
     mReadFramebuffer = framebuffer;
     mDirtyBits.set(state::DIRTY_BIT_READ_FRAMEBUFFER_BINDING);
@@ -2963,7 +2975,9 @@ void State::setReadFramebufferBinding(Framebuffer *framebuffer)
 void State::setDrawFramebufferBinding(Framebuffer *framebuffer)
 {
     if (mDrawFramebuffer == framebuffer)
+    {
         return;
+    }
 
     mDrawFramebuffer = framebuffer;
     mDirtyBits.set(state::DIRTY_BIT_DRAW_FRAMEBUFFER_BINDING);
@@ -3136,12 +3150,18 @@ void State::setTransformFeedbackBinding(const Context *context,
                                         TransformFeedback *transformFeedback)
 {
     if (transformFeedback == mTransformFeedback.get())
+    {
         return;
+    }
     if (mTransformFeedback.get())
+    {
         mTransformFeedback->onBindingChanged(context, false);
+    }
     mTransformFeedback.set(context, transformFeedback);
     if (mTransformFeedback.get())
+    {
         mTransformFeedback->onBindingChanged(context, true);
+    }
     mDirtyBits.set(state::DIRTY_BIT_TRANSFORM_FEEDBACK_BINDING);
 }
 
@@ -3151,7 +3171,9 @@ bool State::removeTransformFeedbackBinding(const Context *context,
     if (mTransformFeedback.id() == transformFeedback)
     {
         if (mTransformFeedback.get())
+        {
             mTransformFeedback->onBindingChanged(context, false);
+        }
         mTransformFeedback.set(context, nullptr);
         return true;
     }
@@ -3884,7 +3906,9 @@ angle::Result State::syncTexturesInit(const Context *context, Command command)
     ASSERT(isRobustResourceInitEnabled());
 
     if (!mProgram)
+    {
         return angle::Result::Continue;
+    }
 
     for (size_t textureUnitIndex : mExecutable->getActiveSamplersMask())
     {
@@ -3944,7 +3968,9 @@ angle::Result State::syncDrawFramebuffer(const Context *context, Command command
 angle::Result State::syncTextures(const Context *context, Command command)
 {
     if (mDirtyTextures.none())
+    {
         return angle::Result::Continue;
+    }
 
     for (size_t textureIndex : mDirtyTextures)
     {
@@ -3962,7 +3988,9 @@ angle::Result State::syncTextures(const Context *context, Command command)
 angle::Result State::syncImages(const Context *context, Command command)
 {
     if (mDirtyImages.none())
+    {
         return angle::Result::Continue;
+    }
 
     for (size_t imageUnitIndex : mDirtyImages)
     {
@@ -3980,7 +4008,9 @@ angle::Result State::syncImages(const Context *context, Command command)
 angle::Result State::syncSamplers(const Context *context, Command command)
 {
     if (mDirtySamplers.none())
+    {
         return angle::Result::Continue;
+    }
 
     for (size_t samplerIndex : mDirtySamplers)
     {
@@ -4122,7 +4152,9 @@ angle::Result State::onExecutableChange(const Context *context)
 
         // This can happen if there is a conflicting texture type.
         if (type == TextureType::InvalidEnum)
+        {
             continue;
+        }
 
         Texture *texture = getTextureForActiveSampler(type, textureIndex);
         updateTextureBinding(context, textureIndex, texture);
@@ -4132,7 +4164,9 @@ angle::Result State::onExecutableChange(const Context *context)
     {
         Texture *image = mImageUnits[imageUnitIndex].texture.get();
         if (!image)
+        {
             continue;
+        }
 
         if (image->hasAnyDirtyBit())
         {
@@ -4233,7 +4267,9 @@ void State::onImageStateChange(const Context *context, size_t unit)
 
         // Have nothing to do here if no texture bound
         if (!image.texture.get())
+        {
             return;
+        }
 
         if (image.texture->hasAnyDirtyBit())
         {
