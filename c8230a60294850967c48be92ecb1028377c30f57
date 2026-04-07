@@ -16,6 +16,23 @@
       "message": "The bug was approved for M138 LTS. PTAL.",
       "revId": "c8230a60294850967c48be92ecb1028377c30f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcca1f74_ba05aeca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-07T13:54:37Z",
+      "side": 1,
+      "message": "Looks like my review isn\u0027t enough since I\u0027m still listed as the author.",
+      "revId": "c8230a60294850967c48be92ecb1028377c30f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
