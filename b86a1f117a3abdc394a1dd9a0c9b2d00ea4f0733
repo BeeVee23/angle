@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8e46e4_0472bd3c",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-07T20:26:49Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure whether to keep this as an `int` here. Where we compute `startIndex` using `offset`, we do `int` math. Where we compute `firstElementOffset` we do `unsigned int` math. So the most straightforward fix here was to keep it an `int`, but let me know if we should rework this code.",
+      "range": {
+        "startLine": 373,
+        "startChar": 26,
+        "endLine": 373,
+        "endChar": 29
+      },
+      "revId": "b86a1f117a3abdc394a1dd9a0c9b2d00ea4f0733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
