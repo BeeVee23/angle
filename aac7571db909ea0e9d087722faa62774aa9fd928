@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd04059e_74c4f11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-07T12:13:57Z",
+      "side": 1,
+      "message": "I don\u0027t really care if it\u0027s called CHECK or RELEASE_ASSERT, but it has to be called something if you want UNSAFE_BUFFERS_BUILD to mean something.",
+      "revId": "aac7571db909ea0e9d087722faa62774aa9fd928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
