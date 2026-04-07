@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ecc8b7_8732e975",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-07T23:33:36Z",
+      "side": 1,
+      "message": "I see. I fixed the comment in https://chromium-review.googlesource.com/c/angle/angle/+/7730558/7/src/compiler/translator/ir/src/validator.rs#50.",
+      "parentUuid": "182fe2a8_0fd09477",
+      "revId": "0221af51dce6b1a9a3576665ef070d8a24b07bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9bec022_e455747a",
