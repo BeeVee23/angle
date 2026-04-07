@@ -64,12 +64,12 @@
       'win10-x64-swiftshader': {
         'os_type': 'win',
         'mixins': [
-          'win10_gce_gpu_pool',
-          'timeout_15m',
+          'gpu_amd_9900x_win_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
-          'gtest_tests': 'swangle_gtests',
-          'isolated_scripts': 'swangle_restricted_trace_gold_isolated_scripts',
+          'gtest_tests': 'win10_nvidia_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'win10-x64-swiftshader-asan': {
@@ -168,9 +168,12 @@
       'angle-linux-x64-amd-rx5500xt-rel': {
         'os_type': 'linux',
         'mixins': [
-          'linux_amd_rx_5500_xt',
+          'gpu_amd_9900x_linux_experimental',
+          'very_limited_capacity_bot',
         ],
         'test_suites': {
+          'gtest_tests': 'linux_nvidia_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'angle-linux-x64-builder-dbg': {
