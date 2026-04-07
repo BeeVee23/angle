@@ -16,6 +16,29 @@
       "message": "Would you review this patch?",
       "revId": "e098e4ed1dc61c36f41ae66ea587b7d4537b9601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5704ebc0_5e3d8b61",
+        "filename": "src/libANGLE/renderer/vulkan/MemoryObjectVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T14:28:50Z",
+      "side": 1,
+      "message": "If this fails it\u0027s a serious bug. Chrome wouldn\u0027t be usable either way, and I\u0027m worried an error like `VK_ERROR_FORMAT_NOT_SUPPORTED` could confuse developers into thinking the problem is the format (not in the way the image was created and imported).\n\nI\u0027d much rather the bug is fixed instead.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 50
+      },
+      "revId": "e098e4ed1dc61c36f41ae66ea587b7d4537b9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
