@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bd1785c_2ac4db3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T14:35:10Z",
+      "side": 1,
+      "message": "No matter how it\u0027s fixed, this change needs a regression test. You can put one in `VulkanImageTest.cpp`. Without a regression test, the fix is as good as broken tomorrow.",
+      "revId": "e098e4ed1dc61c36f41ae66ea587b7d4537b9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f436fb_47661fc1",
+        "filename": "src/libANGLE/renderer/vulkan/MemoryObjectVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-07T14:35:10Z",
+      "side": 1,
+      "message": "You should be able to fix the bug by using `getActualImageFormatID` with `ImageFormatSupport::SampleOnly`. A fallback should never be necessary since the caller should provide an `internalFormat` that matches what VkImage they actually allocated.",
+      "revId": "e098e4ed1dc61c36f41ae66ea587b7d4537b9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5704ebc0_5e3d8b61",
         "filename": "src/libANGLE/renderer/vulkan/MemoryObjectVk.cpp",
         "patchSetId": 2
