@@ -28,6 +28,7 @@ following additional command-line arguments:
  * `--disable-crash-handler` forces off OS-level crash handling
  * `--isolated-outdir` specifies a test artifacts directory
  * `--max-failures` specifies a count of failures after which the harness early exits.
+ * `--enable-validation-layers` enables validation layers for GPU drivers, if they are available.
 
 `--isolated-script-test-output` and `--isolated-script-perf-test-output` mirror `--results-file`
 and `--histogram-json-file` respectively.
