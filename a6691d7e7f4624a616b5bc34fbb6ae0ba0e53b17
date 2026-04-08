@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91190c3b_f7273e7c",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T00:11:02Z",
+      "side": 1,
+      "message": "That\u0027s quite a mouthful, lol. I was gonna suggest `dead_code_eliminate_variable`, but that already exists. Why not add `variables_pending_zero_initialization.remove()` to that existing function?",
+      "revId": "a6691d7e7f4624a616b5bc34fbb6ae0ba0e53b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
