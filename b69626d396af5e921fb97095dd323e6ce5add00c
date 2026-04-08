@@ -39,6 +39,30 @@
       },
       "revId": "b69626d396af5e921fb97095dd323e6ce5add00c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d23fd5_c35da17f",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T18:27:48Z",
+      "side": 1,
+      "message": "This also seems to be the usage pattern in other parts of the code, so okay.",
+      "parentUuid": "83ac9c29_49291426",
+      "range": {
+        "startLine": 406,
+        "startChar": 42,
+        "endLine": 406,
+        "endChar": 65
+      },
+      "revId": "b69626d396af5e921fb97095dd323e6ce5add00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
