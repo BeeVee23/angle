@@ -34,6 +34,24 @@
       "parentUuid": "a6fb3206_df54470e",
       "revId": "1dceebd15f1edf1c757b77d3d3c3edb897e1b90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c5af76_7d6c478a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-08T09:35:17Z",
+      "side": 1,
+      "message": "It won\u0027t work as the property is global and must be set before any Metal is used.\n\nNot all tests create with the parameters. Notably src/tests/egl_tests/EGLContextCompatibilityTest.cpp just creates a context. This happens to create metal device during global init.\n\nHow about this formulation?",
+      "parentUuid": "7cbd76b3_c5f5b3b1",
+      "revId": "1dceebd15f1edf1c757b77d3d3c3edb897e1b90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
