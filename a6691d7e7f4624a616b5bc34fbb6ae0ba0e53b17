@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7965b94_7617a200",
+        "filename": "src/compiler/translator/ir/src/debug.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T02:05:04Z",
+      "side": 1,
+      "message": "Right, you won\u0027t see that DCE\u0027d variables are in `variable_needs_zero_initialization`, but that\u0027s ok now that you\u0027ve enforced there shouldn\u0027t be any anyway 😊",
+      "parentUuid": "45c072ae_e9e5ed7d",
+      "revId": "a6691d7e7f4624a616b5bc34fbb6ae0ba0e53b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91190c3b_f7273e7c",
