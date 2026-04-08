@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c072ae_e9e5ed7d",
+        "filename": "src/compiler/translator/ir/src/debug.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-08T01:33:35Z",
+      "side": 1,
+      "message": "Got it. I thought we did not print the `variable_needs_zero_initialization`,  because this function returns early at line 996:\n\n```\n        if v.is_dead_code_eliminated {\n            return;\n        }\n```\n\nSo even if this item is in `variable_needs_zero_initialization` it won\u0027t be printed.",
+      "parentUuid": "e8843ed1_a6963132",
+      "revId": "a6691d7e7f4624a616b5bc34fbb6ae0ba0e53b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91190c3b_f7273e7c",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-08T00:11:02Z",
       "side": 1,
       "message": "That\u0027s quite a mouthful, lol. I was gonna suggest `dead_code_eliminate_variable`, but that already exists. Why not add `variables_pending_zero_initialization.remove()` to that existing function?",
+      "revId": "a6691d7e7f4624a616b5bc34fbb6ae0ba0e53b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3803b52b_7afdb45f",
+        "filename": "src/compiler/translator/ir/src/ir.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-08T01:33:35Z",
+      "side": 1,
+      "message": "I saw function `dead_code_eliminate_variable()` has a comment `// The variable is expected to already be removed from the IR, and this is just marking it as eliminated.`, so I thought we might need that function to only mark the variable as dead-code-eliminated but not removing it from IR.\n\nActually I found that I need to add the line `variables_pending_zero_initialization.remove()` to the function `dead_code_eliminate_variable()`, otherwise we are still leaving some variables that are marked as \"dead-code-eliminated\" in the variables_pending_zero_initialization list. This can be repro by running test `BasicDrawTest.DrawColor/ES1_OpenGL` with Patchset 8.\n\nI will update the function comment and add `variables_pending_zero_initialization.remove()` to it.",
+      "parentUuid": "91190c3b_f7273e7c",
       "revId": "a6691d7e7f4624a616b5bc34fbb6ae0ba0e53b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
