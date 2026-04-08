@@ -22,6 +22,30 @@
       },
       "revId": "b86a1f117a3abdc394a1dd9a0c9b2d00ea4f0733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebd9dbd_92345f22",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-08T14:31:18Z",
+      "side": 1,
+      "message": "Ideally do all your calculations in large size types early.\n\n```\nangle::CheckedNumeric\u003cGLintptr\u003e checkedOffset \u003d ComputeVertexAttributeOffset(attrib, binding);\n```\n\nand then only before it gets passed off to an API do the `.IsValid\u003cDestType\u003e()` check.\n\nYou could replace a lot of calculations with CheckedNumeric in this function.",
+      "parentUuid": "9d8e46e4_0472bd3c",
+      "range": {
+        "startLine": 373,
+        "startChar": 26,
+        "endLine": 373,
+        "endChar": 29
+      },
+      "revId": "b86a1f117a3abdc394a1dd9a0c9b2d00ea4f0733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
