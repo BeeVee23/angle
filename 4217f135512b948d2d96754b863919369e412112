@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c5de556_0f9474ea",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-08T13:13:56Z",
+      "side": 1,
+      "message": "Sorry for duplicate comment, posted it by mistake",
+      "parentUuid": "5c65a3b1_d55b2a75",
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6071225_f87de24a",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 1
