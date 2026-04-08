@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab68e06_12a33e1d",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T14:00:06Z",
+      "side": 1,
+      "message": "FWIW you don\u0027t _have_ to do this. The change is already in pretty good shape and it\u0027s a small implementation so it\u0027s not onerous. Your call.",
+      "parentUuid": "db2ed389_84e4fa9e",
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6071225_f87de24a",
