@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf054275_a5ed6905",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T14:09:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a23da34e_789be634",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecae5a38_47d20a8f",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "This is looping of all shared contexts within group.",
       "parentUuid": "ecae5a38_47d20a8f",
+      "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35cf41b_4394d1c5",
+        "filename": "src/libANGLE/renderer/vulkan/ShareGroupVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T14:09:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bc2b78b4_34407dd9",
       "revId": "1cf044546de99b656fec03e5b192ae328a22d28a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
