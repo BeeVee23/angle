@@ -16,6 +16,24 @@
       "message": "Can we get rid of `MakeStaticString` in the first place? I audited its few uses, and I don\u0027t see why it was needed in the first place. The code in `src/libGLESv2/egl_stubs.cpp` can just get a static string by doing this: `\"prefix\" STRING \"postfix\"`. The ones in `src/libANGLE/Context.cpp` could have just used `std::string` in `Context`, no?",
       "revId": "fa34953fdd87817604c9e32a69518a59d168f00a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fb374f_6bf3f3c8",
+        "filename": "src/common/angleutils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-08T11:00:34Z",
+      "side": 1,
+      "message": "Wasn\u0027t it a problem of string lifetime?\nI also remember sometime this was a memory issue wrt chromium and multiple contexts, but maybe that one was for command buffer work.\n\nI can of course drop this patch in the upstream if it takes a lot of discussion to fix this issue.",
+      "parentUuid": "b0bc0822_0c4273bd",
+      "revId": "fa34953fdd87817604c9e32a69518a59d168f00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
