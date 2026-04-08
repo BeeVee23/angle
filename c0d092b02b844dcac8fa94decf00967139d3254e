@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99299764_115fd051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-08T01:01:32Z",
+      "side": 1,
+      "message": "FYI, AFAICT GL_BGRX8_ANGLE has similar issues but that\u0027s not part of this bug report and should be handled separately.\n\nThat said, if I add these tests\n\n```\nTEST_P(Texture2DTestES3, TextureUploadPBO_BGRX8_ANGLEX)\n{\n    TextureUploadPBOHelper(GL_BGRX8_ANGLEX, GL_BGRA_EXT, \"GL_EXT_texture_format_BGRA8888\");\n}\n\nTEST_P(Texture2DTestES3, TextureUploadPBO_BGRX8_SRGB_ANGLEX)\n{\n    TextureUploadPBOHelper(GL_BGRX8_SRGB_ANGLEX, GL_BGRA_EXT, \"GL_EXT_texture_format_BGRA8888\");\n}\n```\n\nThey crash in Vulkan, at least locally",
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
