@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db2ed389_84e4fa9e",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T13:50:58Z",
+      "side": 1,
+      "message": "No need for tests in the autogen change; it\u0027s all autogen, and the extension is not exposed anyway. The tests would go with the change that implements it for at least one backend.",
+      "parentUuid": "4c5de556_0f9474ea",
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6071225_f87de24a",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 1
