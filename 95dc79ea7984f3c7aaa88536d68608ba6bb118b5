@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db925d3_d810ac96",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-08T20:16:02Z",
+      "side": 1,
+      "message": "I have no idea how this was/is correct. The parameter is a size_t and it is eventually multiplied with other things. The only way I could imagine that it worked was if it\u0027s always 0 somehow.",
+      "range": {
+        "startLine": 401,
+        "startChar": 83,
+        "endLine": 401,
+        "endChar": 86
+      },
+      "revId": "95dc79ea7984f3c7aaa88536d68608ba6bb118b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5c69b9_9837de1e",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-08T20:16:02Z",
+      "side": 1,
+      "message": "nit: suggest keeping the parens around this for readability.",
+      "range": {
+        "startLine": 406,
+        "startChar": 48,
+        "endLine": 406,
+        "endChar": 69
+      },
+      "revId": "95dc79ea7984f3c7aaa88536d68608ba6bb118b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

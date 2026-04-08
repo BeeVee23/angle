@@ -22,6 +22,30 @@
       },
       "revId": "60d07982676aa33cc8ce7baa16d8c7f70c7d9d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f66369_d7b10525",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-08T20:16:02Z",
+      "side": 1,
+      "message": "`ValueOrDie` is also templated, does that work? Either way, no big deal.",
+      "parentUuid": "08c6c80c_f4f50d05",
+      "range": {
+        "startLine": 379,
+        "startChar": 22,
+        "endLine": 379,
+        "endChar": 30
+      },
+      "revId": "60d07982676aa33cc8ce7baa16d8c7f70c7d9d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
