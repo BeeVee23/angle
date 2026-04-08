@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605fa7ab_1fe70f0b",
+        "filename": "src/libANGLE/queryutils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-08T19:48:57Z",
+      "side": 1,
+      "message": "nit: Please use the same order here as in the autogen\u0027d enum class.",
+      "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf69193_1e7853b9",
+        "filename": "src/libANGLE/queryutils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-08T19:48:57Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b17bf2_4be4ec86",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7372,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-08T19:48:57Z",
+      "side": 1,
+      "message": "Please add the new parameter name to this switch because it must be rejected for MS textures.\n\nPlease also add a new block to the end of the `TextureMultisampleArrayTest.InvalidTexParameteri` test.",
+      "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
