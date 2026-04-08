@@ -34,6 +34,24 @@
       "parentUuid": "b0bc0822_0c4273bd",
       "revId": "fa34953fdd87817604c9e32a69518a59d168f00a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8e4b57_8510bd54",
+        "filename": "src/common/angleutils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T11:12:14Z",
+      "side": 1,
+      "message": "I don\u0027t know, I\u0027m asking.\n\nI do see the spec says the strings returned from `glGetString()` are \"static strings\". At the same time, looking at mesa the strings get `free()`ed when the context is destroyed (in `_mesa_free_context_data()`). Unless the browsers take the string and hold on to it after context is destroyed, I think freeing with context is more reasonable than making static strings this way. Of course, if the browsers do hold on to strings like that, I think it\u0027s worth fixing that first. @geofflang@chromium.org what do you think?",
+      "parentUuid": "c1fb374f_6bf3f3c8",
+      "revId": "fa34953fdd87817604c9e32a69518a59d168f00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
