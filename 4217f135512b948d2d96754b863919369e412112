@@ -20,6 +20,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b1e96c9_13be03e8",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-08T13:03:26Z",
+      "side": 1,
+      "message": "That makes sense! However how would we run tests against that CL then?\nOr should I make a CL that adds",
+      "parentUuid": "12b91152_acf4d2ce",
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c65a3b1_d55b2a75",
+        "filename": "scripts/registry_xml.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-08T13:03:26Z",
+      "side": 1,
+      "message": "That makes sense! However how would we run tests against the CL?\nDo I need to push CL with code changes first and then autogen changes CL on top of that CL?",
+      "parentUuid": "12b91152_acf4d2ce",
+      "revId": "4217f135512b948d2d96754b863919369e412112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6071225_f87de24a",
         "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
         "patchSetId": 1
