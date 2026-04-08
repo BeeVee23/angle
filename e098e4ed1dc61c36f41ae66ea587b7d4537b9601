@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06043df_dc8fbf84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002507
+      },
+      "writtenOn": "2026-04-08T03:24:31Z",
+      "side": 1,
+      "message": "syoussefi, thank you for your attention here. Would you take over the bug? I have no expertise here and I was just working on a quick mitigation. Thank you in advance.",
+      "revId": "e098e4ed1dc61c36f41ae66ea587b7d4537b9601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7f436fb_47661fc1",
