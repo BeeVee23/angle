@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fd5ec6e_f9d08831",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T17:29:25Z",
+      "side": 1,
+      "message": "Would you please file a separate issue for these? This is not a public bug, and also doesn\u0027t include context like how the test fails.",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fc7944f_cd5b09a7",
         "filename": "src/tests/angle_end2end_tests_expectations.txt",
         "patchSetId": 6
@@ -20,6 +37,23 @@
         "endLine": 2766,
         "endChar": 19
       },
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f485df1_80114a6b",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T17:29:25Z",
+      "side": 1,
+      "message": "We can\u0027t really run this test on the bots without causing flakiness. Our partners also have issues running such tests. It\u0027s allocating a 2GB texture, and another 2GB buffer.\n\n```suggestion\nTEST_P(ReadPixelsTest, DISABLED_LargeTexture)\n```",
       "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
