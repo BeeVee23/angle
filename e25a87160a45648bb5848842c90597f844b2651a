@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38e0d05_23fdf315",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-08T15:05:07Z",
+      "side": 1,
+      "message": "We have plans for this with S23 and S26, but no such testing yet.",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "e25a87160a45648bb5848842c90597f844b2651a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61acca9_20686609",
+        "filename": "src/tests/py_utils/angle_test_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-08T15:05:07Z",
+      "side": 1,
+      "message": "Hmm, this is a bit different than what\u0027s used in other filters, e.g. gtest (everything after first \u0027-\u0027 is a negative filter, no need to precede each one in the list with it).\nMight cause confusion later on.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 41
+      },
+      "revId": "e25a87160a45648bb5848842c90597f844b2651a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
