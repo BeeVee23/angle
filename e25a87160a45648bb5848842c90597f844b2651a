@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3354a7a0_d61a43fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T17:25:48Z",
+      "side": 1,
+      "message": "Thanks for clarifying, removed it. Fingers crossed the upcoming phones work ok.",
+      "parentUuid": "a38e0d05_23fdf315",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "e25a87160a45648bb5848842c90597f844b2651a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f61acca9_20686609",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Ah, didn\u0027t realize that. I thought you could do `-exclude:include:-exclude`. I\u0027ll fix it.",
       "parentUuid": "f61acca9_20686609",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 41
+      },
+      "revId": "e25a87160a45648bb5848842c90597f844b2651a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e0182e_f64cb701",
+        "filename": "src/tests/py_utils/angle_test_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T17:25:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b3e9a4_8f985ce4",
       "range": {
         "startLine": 220,
         "startChar": 0,
