@@ -16,6 +16,24 @@
       "message": "?\n\n```suggestion\n        for (vk::ImageHelper *image : imagesToClearForSimulation)\n```",
       "revId": "6a8e493ce2d96bcda16918a6f6526bd864dd1ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc1685c_19a9bcfe",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 9077,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-08T17:49:06Z",
+      "side": 1,
+      "message": "Oops. Fixed.",
+      "parentUuid": "42b42aac_075898b6",
+      "revId": "6a8e493ce2d96bcda16918a6f6526bd864dd1ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
