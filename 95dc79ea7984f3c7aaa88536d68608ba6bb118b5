@@ -45,6 +45,72 @@
       },
       "revId": "95dc79ea7984f3c7aaa88536d68608ba6bb118b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386fdc34_fe849a33",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T20:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5c69b9_9837de1e",
+      "range": {
+        "startLine": 406,
+        "startChar": 48,
+        "endLine": 406,
+        "endChar": 69
+      },
+      "revId": "95dc79ea7984f3c7aaa88536d68608ba6bb118b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798cf144_531787a8",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T20:18:05Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7e5c69b9_9837de1e",
+      "range": {
+        "startLine": 406,
+        "startChar": 48,
+        "endLine": 406,
+        "endChar": 69
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e5ecf262_fb745cb4",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+              "range": {
+                "startLine": 406,
+                "startChar": 0,
+                "endLine": 407,
+                "endChar": 0
+              },
+              "replacement": "    CheckedNumeric\u003csize_t\u003e firstElementOffset \u003d (offset / attribStride) * translated-\u003estride;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95dc79ea7984f3c7aaa88536d68608ba6bb118b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

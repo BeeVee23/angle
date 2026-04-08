@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d11cc86_f711020e",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T20:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d75a010_3e504447",
+      "revId": "b69626d396af5e921fb97095dd323e6ce5add00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83ac9c29_49291426",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "This also seems to be the usage pattern in other parts of the code, so okay.",
       "parentUuid": "83ac9c29_49291426",
+      "range": {
+        "startLine": 406,
+        "startChar": 42,
+        "endLine": 406,
+        "endChar": 65
+      },
+      "revId": "b69626d396af5e921fb97095dd323e6ce5add00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26713102_a81d0cc7",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T20:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d23fd5_c35da17f",
       "range": {
         "startLine": 406,
         "startChar": 42,
