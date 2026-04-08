@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4417282b_e72d848b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-08T16:07:59Z",
+      "side": 1,
+      "message": "I think I know the problem.\n\nYour PowerVR, Mali, and Adreno devices does not support:\n```\nadb shell settings put global angle_debug_package com.android.angle.test\nadb shell settings put global angle_gl_driver_selection_pkgs com.android.angle.test\nadb shell settings put global angle_gl_driver_selection_values angle\n```\nwhich are used by the `\"src/tests/restricted_traces/restricted_trace_perf.py\"` script in `run_traces()` function.\n\nI suspect that `native` GLES driver is used instead of ANGLE from `com.android.angle.test` package, despite script prints `vulkan_archero`.\n\nPlease check `angle_trace_tests` directly:\n```\n./out/AndroidReleaseReplay/angle_trace_tests --verbose --gtest_filter\u003dTraceTest.archero_2 --warmup --trial-time 5 --trials 1 --track-vulkan-api-wall-time 2 --add-swap-into-frame-wall-time\n#\n```\n\nThe script always passing `--use-gl\u003dnative` to the `angle_trace_tests`. Change it to `--use-gl\u003dangle` to force Vulkan on these devices. But I think we need to update the script so it select ANGLE using `--use-gl\u003dangle` option instead of `adb shell settings`.\n\n---\n\n\u003e but I do get a very small amount (0.3331788206) on Xclipse (S24):\n\nThis is normal, most of the time is probably in present call. Include `--add-swap-into-frame-wall-time` to see all Vulkan API time.",
+      "parentUuid": "df963a23_a0d15791",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143878e_a40b0ea1",
         "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
         "patchSetId": 8
