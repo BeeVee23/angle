@@ -1461,6 +1461,25 @@ bool ValidImageDataSize(const Context *context,
     return true;
 }
 
+bool ValidImageAllocationSize(const Context *context,
+                              angle::EntryPoint entryPoint,
+                              GLsizei width,
+                              GLsizei height,
+                              GLsizei depth,
+                              GLenum sizedInternalFormat)
+{
+    const InternalFormat &formatInfo = GetSizedInternalFormatInfo(sizedInternalFormat);
+    GLuint allocationSize            = 0;
+    if (!formatInfo.computeImageSize(Extents(width, height, depth), &allocationSize) ||
+        allocationSize > context->getLimitations().maxTextureBytes)
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTextureSizeLimitation);
+        return false;
+    }
+
+    return true;
+}
+
 bool ValidQueryType(const Context *context, QueryType queryType)
 {
     switch (queryType)
@@ -1674,6 +1693,13 @@ bool ValidateRenderbufferStorageParametersBase(const Context *context,
     if (std::max(width, height) > context->getCaps().maxRenderbufferSize)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kResourceMaxRenderbufferSize);
+        return false;
+    }
+
+    if (!ValidImageAllocationSize(context, entryPoint, width, height, 1,
+                                  formatInfo.sizedInternalFormat))
+    {
+        // error already generated.
         return false;
     }
 
@@ -3939,6 +3965,13 @@ bool ValidateCopyTexImageParametersBase(const Context *context,
             static_cast<int>(height) > maxLevelDimension)
         {
             ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kResourceMaxTextureSize);
+            return false;
+        }
+
+        if (!ValidImageAllocationSize(context, entryPoint, width, height, 1,
+                                      formatInfo.sizedInternalFormat))
+        {
+            // Error already generated
             return false;
         }
     }
