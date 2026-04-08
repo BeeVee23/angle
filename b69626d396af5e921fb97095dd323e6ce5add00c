@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d75a010_3e504447",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T17:02:21Z",
+      "side": 1,
+      "message": "Kind of gross, but the natural type for startIndex is size_t.",
+      "revId": "b69626d396af5e921fb97095dd323e6ce5add00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ac9c29_49291426",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T17:02:21Z",
+      "side": 1,
+      "message": "It seems wasteful to call `ValueOrDie` after having called `IsValid` above, but I don\u0027t see a way to get at the underlying value without it being safe.",
+      "range": {
+        "startLine": 406,
+        "startChar": 42,
+        "endLine": 406,
+        "endChar": 65
+      },
+      "revId": "b69626d396af5e921fb97095dd323e6ce5add00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

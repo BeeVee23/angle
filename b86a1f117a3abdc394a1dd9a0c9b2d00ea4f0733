@@ -46,6 +46,30 @@
       },
       "revId": "b86a1f117a3abdc394a1dd9a0c9b2d00ea4f0733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bff5fb_52ecf506",
+        "filename": "src/libANGLE/renderer/d3d/VertexDataManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-04-08T17:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ebd9dbd_92345f22",
+      "range": {
+        "startLine": 373,
+        "startChar": 26,
+        "endLine": 373,
+        "endChar": 29
+      },
+      "revId": "b86a1f117a3abdc394a1dd9a0c9b2d00ea4f0733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
