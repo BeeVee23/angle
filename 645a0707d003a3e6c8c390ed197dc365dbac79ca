@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61b5319_4d655720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-04-08T12:53:44Z",
+      "side": 1,
+      "message": "The failing bot is due to `Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]` which seems like an infra issue?",
+      "revId": "645a0707d003a3e6c8c390ed197dc365dbac79ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
