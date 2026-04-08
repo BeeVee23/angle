@@ -1889,6 +1889,22 @@ bool InternalFormat::computeCompressedImageSize(const Extents &size, GLuint *res
     return CheckedMathResult(bytes, resultOut);
 }
 
+bool InternalFormat::computeImageSize(const Extents &size, GLuint *resultOut) const
+{
+    if (paletted || compressed)
+    {
+        return computeCompressedImageSize(size, resultOut);
+    }
+    else
+    {
+        CheckedNumeric<GLuint> checkedImageSize(size.width);
+        checkedImageSize *= size.height;
+        checkedImageSize *= size.depth;
+        checkedImageSize *= pixelBytes;
+        return CheckedMathResult(checkedImageSize, resultOut);
+    }
+}
+
 std::pair<GLuint, GLuint> InternalFormat::getCompressedImageMinBlocks() const
 {
     GLuint minBlockWidth  = 0;
