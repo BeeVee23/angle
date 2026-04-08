@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8843ed1_a6963132",
+        "filename": "src/compiler/translator/ir/src/debug.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-08T00:12:46Z",
+      "side": 1,
+      "message": "Oh, also I just realized you don\u0027t need this. The information is already output elsewhere (look for `\u003dTO_BE_ZERO_INIT`).",
+      "revId": "a6691d7e7f4624a616b5bc34fbb6ae0ba0e53b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91190c3b_f7273e7c",
         "filename": "src/compiler/translator/ir/src/ir.rs",
         "patchSetId": 8
