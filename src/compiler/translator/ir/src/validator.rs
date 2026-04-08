@@ -1657,6 +1657,7 @@ impl<'a> Validator<'a> {
                 let (opcode, _result) = instruction.get_op_and_result(&self.ir.meta);
                 self.validate_struct_field_in_bounds(opcode);
                 self.validate_if_condition_is_bool(opcode);
+                self.validate_case_values_are_int_or_uint_constants(opcode);
                 self.validate_no_constant_foldable_instruction(opcode);
             },
         );
@@ -1696,5 +1697,26 @@ impl<'a> Validator<'a> {
             }
             _ => (),
         };
+    }
+
+    fn validate_case_values_are_int_or_uint_constants(&self, opcode: &OpCode) {
+        if let OpCode::Switch(_, case_values) = opcode {
+            for case_value_id in case_values.iter().flatten() {
+                self.validate_constant_id_is_in_bound_and_alive(
+                    *case_value_id,
+                    format_args!("switch case values of instruction {:?}", opcode),
+                );
+                let case_value_constant = &self.ir.meta.all_constants()[case_value_id.id as usize];
+                if case_value_constant.type_id != TYPE_ID_INT
+                    && case_value_constant.type_id != TYPE_ID_UINT
+                {
+                    self.on_error(format_args!(
+                        "invalid Switch instruction: {:?}, case value is not an integer or \
+                         unsigned integer constant: {:?}",
+                        opcode, case_value_id
+                    ));
+                }
+            }
+        }
     }
 }
