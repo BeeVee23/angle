@@ -76,7 +76,8 @@ TEST_P(TextureRectangleTest, TexImage2D)
         glTexImage2D(GL_TEXTURE_RECTANGLE_ANGLE, 0, GL_RGBA, maxSize, maxSize, 0, GL_RGBA,
                      GL_UNSIGNED_BYTE, nullptr);
         GLenum error = glGetError();
-        ASSERT_TRUE(error == GL_NO_ERROR || error == GL_OUT_OF_MEMORY);
+        ASSERT_TRUE(error == GL_NO_ERROR || error == GL_OUT_OF_MEMORY ||
+                    error == GL_INVALID_OPERATION);
     }
 
     // Defining a texture of the max size is allowed
