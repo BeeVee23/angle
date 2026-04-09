@@ -53,7 +53,9 @@ fn broadcast(
         debug_assert!(replacement.scope == VariableScope::Global);
         debug_assert!(!replacement.is_const);
 
-        let type_id = replacement.type_id;
+        // replacement.type_id is a pointer (because it is a Variable), we need to get the pointee
+        // type
+        let type_id = ir.meta.get_pointee_type(replacement.type_id);
         let precision = replacement.precision;
 
         // Declare a new variable with the new BuiltIn.  gl_FragColor is a `mediump vec4` and
