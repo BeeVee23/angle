@@ -16,6 +16,23 @@
       "message": "The failing bot is due to `Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]` which seems like an infra issue?",
       "revId": "645a0707d003a3e6c8c390ed197dc365dbac79ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9869fd2c_42e8e973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:03:17Z",
+      "side": 1,
+      "message": "Looking at the whole patch stack, I have a suggestion:\n\nI think it adds un-needed complexity to add the recycling strategy to the HandleAllocator when we can add two if statements;\n - In Buffer::onDestroy which checks `!isBindGeneratesResourceEnabled` to decide if the ID is recycled\n - The inverse in TypedResourceManager::deleteObject which checks `isBindGeneratesResourceEnabled` to decide if the handle should be released.\n \nI know that this forces the new logic on all resource types but I think the complexity win is worth it.",
+      "revId": "645a0707d003a3e6c8c390ed197dc365dbac79ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
