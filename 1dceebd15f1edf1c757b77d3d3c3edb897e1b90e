@@ -52,6 +52,24 @@
       "parentUuid": "7cbd76b3_c5f5b3b1",
       "revId": "1dceebd15f1edf1c757b77d3d3c3edb897e1b90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3daced2_cd5c1afe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T20:27:53Z",
+      "side": 1,
+      "message": "Ah, unfortunate that Metal only reads it once. Yea, this is fine.",
+      "parentUuid": "f1c5af76_7d6c478a",
+      "revId": "1dceebd15f1edf1c757b77d3d3c3edb897e1b90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
