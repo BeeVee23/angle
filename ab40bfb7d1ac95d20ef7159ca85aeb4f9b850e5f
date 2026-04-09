@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d4b0b3_668d0819",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 2763,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-04-09T11:51:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd5ec6e_f9d08831",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc7944f_cd5b09a7",
@@ -95,6 +113,24 @@
       "writtenOn": "2026-04-09T07:27:53Z",
       "side": 1,
       "message": "Personally I\u0027d prefer it running for Metal, unless it causes flakiness for Google CI. Maybe with the #define MAYBE_ pattern?\n#if defined(ANGLE_ENABLE_METAL)\n#define MAYBE_LargeTexture LargeTexture\n#else\n#define MAYBE_LargeTextur DISABLED_LargeTexture\n#endif",
+      "parentUuid": "3f485df1_80114a6b",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be196ff6_b7177575",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-04-09T11:51:02Z",
+      "side": 1,
+      "message": "I think the test shouldn\u0027t be flaky as long as we catch GL_OUT_OF_MEMORY and return early.\n\nThe issue is that the places that could cause GL_OUT_OF_MEMORY are quite unpredictable. With the GL backend, it\u0027s in glTexImage2D. But with Vk, it seems to happen after glClear. So I have placed more glGetError in different places. So let\u0027s keep it for now. We will revisit if there is any flakiness on the bots.",
       "parentUuid": "3f485df1_80114a6b",
       "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
