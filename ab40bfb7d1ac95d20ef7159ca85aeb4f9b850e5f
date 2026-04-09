@@ -134,6 +134,24 @@
       "parentUuid": "3f485df1_80114a6b",
       "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05600214_781fc06d",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-09T12:14:04Z",
+      "side": 1,
+      "message": "Not my particular concern, but isn\u0027t Shahbaz\u0027s concern that it might cause flakiness in *other* tests too? Like, if the machine is running many tests in parallel. Or plain, crashes, for that matter.",
+      "parentUuid": "be196ff6_b7177575",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
