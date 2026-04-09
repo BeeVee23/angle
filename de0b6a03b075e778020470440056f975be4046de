@@ -90,6 +90,24 @@
       "message": "It may be outside the scope of this CL, but I\u0027m surprised to see that we would suspect `sourceBufferSize` could get big enough to cause overflows (perhaps in conjunction with `destBufferSize`), but we have no problems stashing it in a `uint8_t`.",
       "revId": "de0b6a03b075e778020470440056f975be4046de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a268545e_67cedb67",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-09T11:59:17Z",
+      "side": 1,
+      "message": "Oh whoops, I really whiffed this one. Please ignore this comment.",
+      "parentUuid": "8673cb7e_5823b925",
+      "revId": "de0b6a03b075e778020470440056f975be4046de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
