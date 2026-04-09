@@ -170,6 +170,24 @@
       "parentUuid": "05600214_781fc06d",
       "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b3dacd_37a87c9c",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-04-09T15:36:57Z",
+      "side": 1,
+      "message": "Yeah, since vulkan will always return OOM in this test, it shouldn\u0027t interfere with other tests running in parallel, right? Since it shouldn\u0027t consume any big memory.\n\nThis test is also skipped explicitly on OpenGL. So that leaves only D3D11 and Metal. I guest this test shouldn\u0027t cause any flakiness on Mac \u0026 Windows.\n\nUnless the change to prevent big textures from being allocated will be landed soon. I would like to land this simple fix first if possible.",
+      "parentUuid": "232b6956_4adc6fc8",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
