@@ -152,6 +152,24 @@
       "parentUuid": "be196ff6_b7177575",
       "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232b6956_4adc6fc8",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-09T15:18:18Z",
+      "side": 1,
+      "message": "What Kimmo says.\n\nAnd FWIW, we made the Vulkan backend reject texture sizes \u003e 1GB, so this will never run really on Vulkan anyway. I expect we\u0027ll have to eventually do that in the front-end, lots of backends turn out have various issues when texture sizes exceed 2GB or 4GB.",
+      "parentUuid": "05600214_781fc06d",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
