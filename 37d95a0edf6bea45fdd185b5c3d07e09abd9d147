@@ -264,6 +264,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "332d4f28_0b2cead8",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "Agreed, this looks much more maintainable.  Thanks for your efforts here.  One follow up question about how to choose between `VK_SECONDARY_CMD_CALL` and `VK_CALL`.",
+      "parentUuid": "6a93303a_ee476463",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e922752b_927370d7",
         "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
         "patchSetId": 9

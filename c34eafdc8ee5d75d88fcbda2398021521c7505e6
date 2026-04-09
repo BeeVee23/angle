@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f284bfc9_d51f3718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "A few nits, but this look.",
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7206bb_8a9ad83b",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "Are these TODOs?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 31
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aad24e2_0ff92c20",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "Not sure how Performance plays in here.  Maybe `GetCurrentSystemTimeNs()`?",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b820f7_cd77848c",
+        "filename": "src/libANGLE/renderer/vulkan/find_unwrapped_vk_calls.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "Wow, that\u0027s a lot of python. :) Probably worth determining if we can run this automatically presubmit.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 53
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb62851_96ccf9cf",
+        "filename": "src/libANGLE/renderer/vulkan/find_unwrapped_vk_calls.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "nit: Google prefers `Denylist`",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a4b8f6_20622a33",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2453,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "The wrap is weird here, possibly worth assigning the Get to a variable for readability.",
+      "range": {
+        "startLine": 2451,
+        "startChar": 0,
+        "endLine": 2453,
+        "endChar": 12
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28e7815_31772abd",
+        "filename": "src/libANGLE/renderer/vulkan/vk_wrapper.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "How do you know to use the secondary vesion of the macro here?  Likely needs some knowledge, unless this will error out if used incorrectly.",
+      "range": {
+        "startLine": 813,
+        "startChar": 4,
+        "endLine": 813,
+        "endChar": 25
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df9c9bbc_479b5fd7",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "Since ` VulkanApiWallTimeTracking::None` gets checked in a number of ways here against a variety of parameters, curious if it can be moved helper, or a few descriptive helpers.",
+      "range": {
+        "startLine": 1265,
+        "startChar": 26,
+        "endLine": 1265,
+        "endChar": 98
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

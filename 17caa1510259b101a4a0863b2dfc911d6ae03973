@@ -124,6 +124,24 @@
       "parentUuid": "c0cda5b2_3246bc66",
       "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c94ad91_e793fa46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T19:47:52Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure. If we need to enforce it, then we assume that whoever running the test does not understand what is being tested. I do not like artificial limitations.\n\nThis is fair.  I just want the defaults to be useful and understandable.  It has gotten easier to make things optional with Charlie\u0027s recent changes.",
+      "parentUuid": "4582405b_7e4f3992",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
