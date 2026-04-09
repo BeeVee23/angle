@@ -51,6 +51,24 @@
       "parentUuid": "9869fd2c_42e8e973",
       "revId": "645a0707d003a3e6c8c390ed197dc365dbac79ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad9fac5_9ec5a0fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-09T19:14:42Z",
+      "side": 1,
+      "message": "\u003e I can take a look at going that route.\n\nThank you. We talked about this, and we think that\u0027s the better fix.\n\n\u003e or also still add the various recycle methods to context.\n\nYeap, just a bunch of recycle calls on every resource destroy function. Instead of `recycleFoo`, you can also call them `onFooDestroy`, so the object itself doesn\u0027t need to spell out what\u0027s going on at destruction time.",
+      "parentUuid": "b2180f8e_028212c3",
+      "revId": "645a0707d003a3e6c8c390ed197dc365dbac79ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
