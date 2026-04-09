@@ -5186,6 +5186,11 @@ void BufferHelper::recordReadBarrier(Context *context,
         eventBarriers->addEventMemoryBarrier(context->getRenderer(), mCurrentWriteEvent.getEvent(),
                                              mCurrentWriteEvent.getAccessFlags(),
                                              readPipelineStageFlags, readAccessType);
+        // addEventMemoryBarrier stores the raw VkEvent handle for a later
+        // vkCmdWaitEvents. Retain a reference in the command buffer's event
+        // collector so the VkEvent cannot be destroyed before the command
+        // buffer reaches GPU completion (matching recordWriteBarrier).
+        eventCollector->emplace_back(mCurrentWriteEvent.getEvent());
     }
 
     // Barrier against prior access that not tracked by VkEvent using pipelineBarrier.
