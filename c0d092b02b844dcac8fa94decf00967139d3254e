@@ -16,6 +16,167 @@
       "message": "FYI, AFAICT GL_BGRX8_ANGLE has similar issues but that\u0027s not part of this bug report and should be handled separately.\n\nThat said, if I add these tests\n\n```\nTEST_P(Texture2DTestES3, TextureUploadPBO_BGRX8_ANGLEX)\n{\n    TextureUploadPBOHelper(GL_BGRX8_ANGLEX, GL_BGRA_EXT, \"GL_EXT_texture_format_BGRA8888\");\n}\n\nTEST_P(Texture2DTestES3, TextureUploadPBO_BGRX8_SRGB_ANGLEX)\n{\n    TextureUploadPBOHelper(GL_BGRX8_SRGB_ANGLEX, GL_BGRA_EXT, \"GL_EXT_texture_format_BGRA8888\");\n}\n```\n\nThey crash in Vulkan, at least locally",
       "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692000dc_bd024c46",
+        "filename": "src/libANGLE/renderer/d3d/TextureD3D.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "Can you add a helper in formatutils.h just like `IsBGRAFormat` for this check?",
+      "range": {
+        "startLine": 308,
+        "startChar": 8,
+        "endLine": 311,
+        "endChar": 66
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81bfc23_d90f5afc",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7178,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "Ideally check this in the test body itself with ANGLE_SKIP_TEST_IF so it prints a message and you can confirm if the test runs when you expect.",
+      "range": {
+        "startLine": 7164,
+        "startChar": 0,
+        "endLine": 7178,
+        "endChar": 5
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b7c491_2e0864d0",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7197,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "PBOs are core in ES3 so no check needed.",
+      "range": {
+        "startLine": 7196,
+        "startChar": 0,
+        "endLine": 7197,
+        "endChar": 75
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "923432bd_8bb00a6d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7212,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "Same as above, ideally in the test body before this function is called.",
+      "range": {
+        "startLine": 7199,
+        "startChar": 0,
+        "endLine": 7212,
+        "endChar": 5
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2fcf1e_c8a949da",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7225,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "Is this needed given the extension checks above? Ideally we check all the right extensions ahead of time.",
+      "range": {
+        "startLine": 7221,
+        "startChar": 0,
+        "endLine": 7225,
+        "endChar": 5
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e21cffa_3674f21f",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7276,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "nit: else { ASSERT(false); }",
+      "range": {
+        "startLine": 7276,
+        "startChar": 12,
+        "endLine": 7276,
+        "endChar": 13
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75815e2_57d05962",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 9080,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T18:20:32Z",
+      "side": 1,
+      "message": "Not needed on ES3",
+      "range": {
+        "startLine": 9080,
+        "startChar": 4,
+        "endLine": 9080,
+        "endChar": 75
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
