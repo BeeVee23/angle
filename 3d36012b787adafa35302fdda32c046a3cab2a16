@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cfbbb5_58fc8c0b",
+        "filename": "src/libANGLE/renderer/vulkan/find_unwrapped_vk_calls.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-09T12:00:18Z",
+      "side": 1,
+      "message": "`git cl format` did not catch this. I fixed the issue locally. Will update in the next patchset.",
+      "revId": "3d36012b787adafa35302fdda32c046a3cab2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
