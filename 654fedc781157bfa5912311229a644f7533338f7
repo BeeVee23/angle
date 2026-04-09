@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc40118_133a20d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-09T17:19:27Z",
+      "side": 1,
+      "message": "FWIW we\u0027re going to limit texture sizes to 1GB so all these bugs would automatically go away.",
+      "revId": "654fedc781157bfa5912311229a644f7533338f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
