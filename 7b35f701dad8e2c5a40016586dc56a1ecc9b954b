@@ -16,6 +16,24 @@
       "message": "This asserts on Galaxy S24, e.g.:\nhttps://ci.chromium.org/ui/p/angle/builders/ci/android-arm64-exp-s24-test/1991/overview\nhttps://chromium-swarm.appspot.com/task?id\u003d7788e0352b161c10\n```\n[ RUN      ] Texture2DTestES3Foveation.DestroyFramebufferWhileRenderPassIsOpen/ES3_Vulkan_GenerateFragmentShadingRateAttchementWithCpu\n../../src/tests/test_utils/ANGLETest.cpp:73: Failure\nvk_helpers.cpp:1986 (finalizeFragmentShadingRateImageLayout): \t! Assert failed in finalizeFragmentShadingRateImageLayout (../../src/libANGLE/renderer/vulkan/vk_helpers.cpp:1986): image \u0026\u0026 image-\u003evalid()\n```",
       "revId": "7b35f701dad8e2c5a40016586dc56a1ecc9b954b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc96eb37_9eec89ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-09T16:30:59Z",
+      "side": 1,
+      "message": "Thanks Yuly, will follow up with a fix.",
+      "parentUuid": "ac83bffd_1a09911d",
+      "revId": "7b35f701dad8e2c5a40016586dc56a1ecc9b954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
