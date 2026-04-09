@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ebb55e_5af46124",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-09T15:30:43Z",
+      "side": 0,
+      "message": "What we did elsewhere is to cast the parameters to `uint64_T` so the arithmetic is done in 64 bits, no need for checked math.",
+      "revId": "a5d0c5607a84745bd1fc7941e2e52b6172231a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
