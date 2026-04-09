@@ -80,6 +80,24 @@
       "message": "We can\u0027t really run this test on the bots without causing flakiness. Our partners also have issues running such tests. It\u0027s allocating a 2GB texture, and another 2GB buffer.\n\n```suggestion\nTEST_P(ReadPixelsTest, DISABLED_LargeTexture)\n```",
       "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5872092_01d5af42",
+        "filename": "src/tests/gl_tests/ReadPixelsTest.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-09T07:27:53Z",
+      "side": 1,
+      "message": "Personally I\u0027d prefer it running for Metal, unless it causes flakiness for Google CI. Maybe with the #define MAYBE_ pattern?\n#if defined(ANGLE_ENABLE_METAL)\n#define MAYBE_LargeTexture LargeTexture\n#else\n#define MAYBE_LargeTextur DISABLED_LargeTexture\n#endif",
+      "parentUuid": "3f485df1_80114a6b",
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
