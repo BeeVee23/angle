@@ -52,6 +52,24 @@
       "parentUuid": "c1fb374f_6bf3f3c8",
       "revId": "fa34953fdd87817604c9e32a69518a59d168f00a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afef4642_4036b40c",
+        "filename": "src/common/angleutils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-09T20:25:33Z",
+      "side": 1,
+      "message": "This function does exist to follow the spec as closely as possible. It feels like a mistake to store the c string in the application past the lifetime of the context though.\n\nI couldn\u0027t spot a place in Chrome that mis-uses this but there is a `gfx::ExtensionSet` which is a set of string_view parsed directly from the extension string, I don\u0027t see them stored long-term with non-owned strings though.\n\nEither way, this fix seems super safe and we can always follow up with the other approach.",
+      "parentUuid": "8c8e4b57_8510bd54",
+      "revId": "fa34953fdd87817604c9e32a69518a59d168f00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
