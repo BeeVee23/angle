@@ -227,6 +227,7 @@ TEST_P(QCOMTextureLodBiasTest, BiasClamping)
     {
         GTEST_SKIP() << "Test skipped: GL_MAX_TEXTURE_LOD_BIAS is not supported";
     }
+    printf("BiasClamping: maxBias = %f\n\n", maxBias);
 
     GLTexture texture;
     glBindTexture(GL_TEXTURE_2D, texture);

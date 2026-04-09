@@ -5706,6 +5706,8 @@ void SamplerDesc::update(Renderer *renderer,
         // MAX_TEXTURE_LOD_BIAS_EXT (mapped to Vulkan's maxSamplerLodBias).
         float maxSamplerLodBias = renderer->getNativeCaps().maxLODBias;
         mMipLodBias             = gl::clamp(mMipLodBias, -maxSamplerLodBias, maxSamplerLodBias);
+        printf("Vulkan Sampler mMipLodBias = %f (requested %f, max %f)\n", mMipLodBias,
+               samplerState.getLodBias(), maxSamplerLodBias);
     }
 
     mMaxAnisotropy = samplerState.getMaxAnisotropy();
