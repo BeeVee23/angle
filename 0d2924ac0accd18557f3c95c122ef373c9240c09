@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40417403_f0b2b932",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6577,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T16:20:06Z",
+      "side": 1,
+      "message": "Can you add a comment explain why default framebuffer doesn\u0027t need to be checked?  i.e. \"Only FBOs can have attachments that we need to track\"",
+      "range": {
+        "startLine": 6577,
+        "startChar": 0,
+        "endLine": 6577,
+        "endChar": 37
+      },
+      "revId": "0d2924ac0accd18557f3c95c122ef373c9240c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08ab883_c565d649",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7861,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T16:20:06Z",
+      "side": 1,
+      "message": "Can you update this to say something like \"track its drawable attachments for possible update\".",
+      "range": {
+        "startLine": 7861,
+        "startChar": 55,
+        "endLine": 7861,
+        "endChar": 82
+      },
+      "revId": "267389520dee658cb4b240d4498f8c07a64664f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
