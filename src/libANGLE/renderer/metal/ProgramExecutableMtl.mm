@@ -1329,8 +1329,12 @@ angle::Result ProgramExecutableMtl::legalizeUniformBufferOffsets(ContextMtl *con
             mLegalizedOffsetedUniformBuffers[bufferIndex].second =
                 static_cast<uint32_t>(conversion->convertedOffset + bytesToOffset);
             // Ensure that the converted info can fit in the buffer.
-            ASSERT(conversion->convertedOffset + bytesToOffset + conversionInfo.metalSize() <=
-                   conversion->convertedBuffer->size());
+            // TODO(crbug.com/500472605): Crash to prevent OOB buffer access. The long-term
+            // solution is to prevent unrelated programs with different UBO layouts from
+            // reusing the same converted buffer.
+            RELEASE_ASSERT(conversion->convertedOffset + bytesToOffset +
+                               conversionInfo.metalSize() <=
+                           conversion->convertedBuffer->size());
         }
         else
         {
