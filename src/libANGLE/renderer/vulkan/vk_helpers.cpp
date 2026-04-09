@@ -1983,7 +1983,8 @@ void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Conte
 {
     ImageHelper *image      = mFragmentShadingRateAtachment.getImage();
     ImageAccess imageAccess = ImageAccess::FragmentShadingRateAttachmentReadOnly;
-    ASSERT(image && image->valid());
+    ASSERT(image != nullptr);
+    ASSERT(image->valid());
     if (image->isReadBarrierNecessary(context->getRenderer(), imageAccess))
     {
         updateImageLayoutAndBarrier(context, image, VK_IMAGE_ASPECT_COLOR_BIT, imageAccess,
@@ -1995,43 +1996,44 @@ void RenderPassCommandBufferHelper::finalizeFragmentShadingRateImageLayout(Conte
 bool RenderPassCommandBufferHelper::finalizeImageLayout(Context *context, const ImageHelper *image)
 {
     const RenderPassUsageFlags renderPassUsageFlags = image->getRenderPassUsage().getFlags(this);
-    if (!renderPassUsageFlags[RenderPassUsage::RenderTargetAttachment])
-    {
-        return false;
-    }
 
-    for (PackedAttachmentIndex index = kAttachmentIndexZero; index < mColorAttachmentsCount;
-         ++index)
+    if (renderPassUsageFlags[RenderPassUsage::RenderTargetAttachment])
     {
-        if (mColorAttachments[index].hasImage(image))
+        ASSERT(!renderPassUsageFlags[RenderPassUsage::FragmentShadingRateReadOnlyAttachment]);
+        for (PackedAttachmentIndex index = kAttachmentIndexZero; index < mColorAttachmentsCount;
+             ++index)
         {
-            finalizeColorImageLayoutAndLoadStore(context, index);
-            mColorAttachments[index].reset();
+            if (mColorAttachments[index].hasImage(image))
+            {
+                finalizeColorImageLayoutAndLoadStore(context, index);
+                mColorAttachments[index].reset();
+            }
+            else if (mColorResolveAttachments[index].hasImage(image))
+            {
+                finalizeColorImageLayout(context, mColorResolveAttachments[index].getImage(), index,
+                                         true);
+                mColorResolveAttachments[index].reset();
+            }
         }
-        else if (mColorResolveAttachments[index].hasImage(image))
+
+        if (mDepthAttachment.hasImage(image))
         {
-            finalizeColorImageLayout(context, mColorResolveAttachments[index].getImage(), index,
-                                     true);
-            mColorResolveAttachments[index].reset();
+            finalizeDepthStencilImageLayoutAndLoadStore(context);
+            mDepthAttachment.reset();
+            mStencilAttachment.reset();
+        }
+
+        if (mDepthResolveAttachment.hasImage(image))
+        {
+            finalizeDepthStencilResolveImageLayout(context);
+            mDepthResolveAttachment.reset();
+            mStencilResolveAttachment.reset();
         }
     }
-
-    if (mDepthAttachment.hasImage(image))
+    else if (renderPassUsageFlags[RenderPassUsage::FragmentShadingRateReadOnlyAttachment])
     {
-        finalizeDepthStencilImageLayoutAndLoadStore(context);
-        mDepthAttachment.reset();
-        mStencilAttachment.reset();
-    }
-
-    if (mDepthResolveAttachment.hasImage(image))
-    {
-        finalizeDepthStencilResolveImageLayout(context);
-        mDepthResolveAttachment.reset();
-        mStencilResolveAttachment.reset();
-    }
-
-    if (mFragmentShadingRateAtachment.hasImage(image))
-    {
+        ASSERT(!renderPassUsageFlags[RenderPassUsage::RenderTargetAttachment]);
+        ASSERT(mFragmentShadingRateAtachment.hasImage(image));
         finalizeFragmentShadingRateImageLayout(context);
         mFragmentShadingRateAtachment.reset();
     }
