@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9e943f_21802441",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1449558
+      },
+      "writtenOn": "2026-04-09T07:11:08Z",
+      "side": 1,
+      "message": "Thanks for the test, can repro. Filed this internally",
+      "parentUuid": "3fc7944f_cd5b09a7",
+      "range": {
+        "startLine": 2766,
+        "startChar": 16,
+        "endLine": 2766,
+        "endChar": 19
+      },
+      "revId": "ab40bfb7d1ac95d20ef7159ca85aeb4f9b850e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f485df1_80114a6b",
