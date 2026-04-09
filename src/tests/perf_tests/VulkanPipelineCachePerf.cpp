@@ -74,7 +74,7 @@ void VulkanPipelineCachePerfTest::SetUp()
         {
             mCacheHits.push_back(desc);
         }
-        mCache.populate(desc, std::move(pipeline), nullptr);
+        mCache.populate(desc, 0, std::move(pipeline), nullptr);
     }
 
     for (int missCount = 0; missCount < 10000; ++missCount)
@@ -115,17 +115,14 @@ void VulkanPipelineCachePerfTest::step()
 
     spc.init(&pc, nullptr);
 
-    vk::SpecializationConstants defaultSpecConsts{};
-
     for (unsigned int iteration = 0; iteration < kIterationsPerStep; ++iteration)
     {
         for (const auto &hit : mCacheHits)
         {
-            if (!mCache.getPipeline(hit, &desc, &result))
+            if (!mCache.getPipeline(hit, 0, &desc, &result))
             {
-                (void)mCache.createPipeline(VK_NULL_HANDLE, &spc, rp, pl,
-                                            {&ssm, &defaultSpecConsts}, PipelineSource::Draw, hit,
-                                            &desc, &result);
+                (void)mCache.createPipeline(VK_NULL_HANDLE, &spc, rp, pl, {&ssm},
+                                            PipelineSource::Draw, hit, 0, &desc, &result);
             }
         }
     }
@@ -134,10 +131,10 @@ void VulkanPipelineCachePerfTest::step()
          ++missCount, ++mMissIndex)
     {
         const auto &miss = mCacheMisses[mMissIndex];
-        if (!mCache.getPipeline(miss, &desc, &result))
+        if (!mCache.getPipeline(miss, 0, &desc, &result))
         {
-            (void)mCache.createPipeline(VK_NULL_HANDLE, &spc, rp, pl, {&ssm, &defaultSpecConsts},
-                                        PipelineSource::Draw, miss, &desc, &result);
+            (void)mCache.createPipeline(VK_NULL_HANDLE, &spc, rp, pl, {&ssm}, PipelineSource::Draw,
+                                        miss, 0, &desc, &result);
         }
     }
 

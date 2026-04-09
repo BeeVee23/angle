@@ -1911,7 +1911,7 @@ angle::Result UtilsVk::setupGraphicsProgramWithLayout(
     const vk::GraphicsPipelineDesc *descPtr;
     vk::PipelineHelper *helper;
 
-    if (!programAndPipelines->pipelines.getPipeline(*pipelineDesc, &descPtr, &helper))
+    if (!programAndPipelines->pipelines.getPipeline(*pipelineDesc, {}, &descPtr, &helper))
     {
         ANGLE_TRY(programAndPipelines->program.createGraphicsPipeline(
             contextVk, &programAndPipelines->pipelines, &pipelineCache, *compatibleRenderPass,

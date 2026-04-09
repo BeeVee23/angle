@@ -776,11 +776,9 @@ struct GraphicsPipelineShadersVulkanStructs
     VkPipelineRasterizationLineStateCreateInfoEXT rasterLineState                 = {};
     VkPipelineRasterizationProvokingVertexStateCreateInfoEXT provokingVertexState = {};
     VkPipelineRasterizationStateStreamCreateInfoEXT rasterStreamState             = {};
-    VkSpecializationInfo specializationInfo                                       = {};
 
     // Support storage
     angle::FixedVector<VkPipelineShaderStageCreateInfo, 5> shaderStages;
-    SpecializationConstantMap<VkSpecializationMapEntry> specializationEntries;
 };
 
 struct GraphicsPipelineSharedNonVertexInputVulkanStructs
@@ -878,10 +876,7 @@ class PipelineHelper;
 struct GraphicsPipelineShadersInfo final
 {
   public:
-    GraphicsPipelineShadersInfo(const ShaderModuleMap *shaders,
-                                const SpecializationConstants *specConsts)
-        : mShaders(shaders), mSpecConsts(specConsts)
-    {}
+    GraphicsPipelineShadersInfo(const ShaderModuleMap *shaders) : mShaders(shaders) {}
     GraphicsPipelineShadersInfo(vk::PipelineHelper *pipelineLibrary)
         : mPipelineLibrary(pipelineLibrary)
     {}
@@ -892,7 +887,6 @@ struct GraphicsPipelineShadersInfo final
   private:
     // If the shaders state should be directly specified in the final pipeline.
     const ShaderModuleMap *mShaders            = nullptr;
-    const SpecializationConstants *mSpecConsts = nullptr;
 
     // If the shaders state is provided via a pipeline library.
     vk::PipelineHelper *mPipelineLibrary = nullptr;
@@ -1156,7 +1150,6 @@ class GraphicsPipelineDesc final
     void initializePipelineShadersState(
         ErrorContext *context,
         const ShaderModuleMap &shaders,
-        const SpecializationConstants &specConsts,
         GraphicsPipelineShadersVulkanStructs *stateOut,
         GraphicsPipelineDynamicStateList *dynamicStateListOut) const;
 
@@ -1546,7 +1539,6 @@ class CreateMonolithicPipelineTask : public ErrorContext, public angle::Closure
                                  const PipelineCacheAccess &pipelineCache,
                                  const PipelineLayout &pipelineLayout,
                                  const ShaderModuleMap &shaders,
-                                 const SpecializationConstants &specConsts,
                                  const GraphicsPipelineDesc &desc);
 
     // The compatible render pass is set only when the task is ready to run.  This is because the
@@ -1575,7 +1567,6 @@ class CreateMonolithicPipelineTask : public ErrorContext, public angle::Closure
     const RenderPass *mCompatibleRenderPass;
     const PipelineLayout &mPipelineLayout;
     const ShaderModuleMap &mShaders;
-    SpecializationConstants mSpecConsts;
     GraphicsPipelineDesc mDesc;
 
     // Results
@@ -2682,22 +2673,25 @@ enum class PipelineSource
     Dispatch
 };
 
+using GraphicsPipelineCacheKey = std::pair<rx::vk::GraphicsPipelineDesc, uint32_t>;
 struct ComputePipelineDescHash
 {
     size_t operator()(const rx::vk::ComputePipelineDesc &key) const { return key.hash(); }
 };
 struct GraphicsPipelineDescCompleteHash
 {
-    size_t operator()(const rx::vk::GraphicsPipelineDesc &key) const
+    size_t operator()(const GraphicsPipelineCacheKey &key) const
     {
-        return key.hash(vk::GraphicsPipelineSubset::Complete);
+        return key.first.hash(vk::GraphicsPipelineSubset::Complete) ^
+               angle::ComputeGenericHash(angle::byte_span_from_ref(key.second));
     }
 };
 struct GraphicsPipelineDescShadersHash
 {
-    size_t operator()(const rx::vk::GraphicsPipelineDesc &key) const
+    size_t operator()(const GraphicsPipelineCacheKey &key) const
     {
-        return key.hash(vk::GraphicsPipelineSubset::Shaders);
+        return key.first.hash(vk::GraphicsPipelineSubset::Shaders) ^
+               angle::ComputeGenericHash(angle::byte_span_from_ref(key.second));
     }
 };
 
@@ -2711,18 +2705,20 @@ struct ComputePipelineDescKeyEqual
 };
 struct GraphicsPipelineDescCompleteKeyEqual
 {
-    size_t operator()(const rx::vk::GraphicsPipelineDesc &first,
-                      const rx::vk::GraphicsPipelineDesc &second) const
+    size_t operator()(const GraphicsPipelineCacheKey &first,
+                      const GraphicsPipelineCacheKey &second) const
     {
-        return first.keyEqual(second, vk::GraphicsPipelineSubset::Complete);
+        return first.first.keyEqual(second.first, vk::GraphicsPipelineSubset::Complete) &&
+               first.second == second.second;
     }
 };
 struct GraphicsPipelineDescShadersKeyEqual
 {
-    size_t operator()(const rx::vk::GraphicsPipelineDesc &first,
-                      const rx::vk::GraphicsPipelineDesc &second) const
+    size_t operator()(const GraphicsPipelineCacheKey &first,
+                      const GraphicsPipelineCacheKey &second) const
     {
-        return first.keyEqual(second, vk::GraphicsPipelineSubset::Shaders);
+        return first.first.keyEqual(second.first, vk::GraphicsPipelineSubset::Shaders) &&
+               first.second == second.second;
     }
 };
 
@@ -2794,21 +2790,23 @@ class GraphicsPipelineCache final : public HasCacheStats<VulkanCacheType::Graphi
     void release(vk::ErrorContext *context);
 
     void populate(const vk::GraphicsPipelineDesc &desc,
+                  uint32_t programTransformOptions,
                   vk::Pipeline &&pipeline,
                   vk::PipelineHelper **pipelineHelperOut);
 
     // Get a pipeline from the cache, if it exists
     ANGLE_INLINE bool getPipeline(const vk::GraphicsPipelineDesc &desc,
+                                  uint32_t programTransformOptions,
                                   const vk::GraphicsPipelineDesc **descPtrOut,
                                   vk::PipelineHelper **pipelineOut)
     {
-        auto item = mPayload.find(desc);
+        auto item = mPayload.find(std::make_pair(desc, programTransformOptions));
         if (item == mPayload.end())
         {
             return false;
         }
 
-        *descPtrOut  = &item->first;
+        *descPtrOut  = &item->first.first;
         *pipelineOut = &item->second;
 
         mCacheStats.hit();
@@ -2823,6 +2821,7 @@ class GraphicsPipelineCache final : public HasCacheStats<VulkanCacheType::Graphi
                                  const vk::GraphicsPipelineShadersInfo &shaders,
                                  PipelineSource source,
                                  const vk::GraphicsPipelineDesc &desc,
+                                 uint32_t programTransformOptions,
                                  const vk::GraphicsPipelineDesc **descPtrOut,
                                  vk::PipelineHelper **pipelineOut);
 
@@ -2832,13 +2831,14 @@ class GraphicsPipelineCache final : public HasCacheStats<VulkanCacheType::Graphi
   private:
     void addToCache(PipelineSource source,
                     const vk::GraphicsPipelineDesc &desc,
+                    uint32_t programTransformOptions,
                     vk::Pipeline &&pipeline,
                     vk::CacheLookUpFeedback feedback,
                     const vk::GraphicsPipelineDesc **descPtrOut,
                     vk::PipelineHelper **pipelineOut);
 
     using KeyEqual = typename GraphicsPipelineCacheTypeHelper<Hash>::KeyEqual;
-    std::unordered_map<vk::GraphicsPipelineDesc, vk::PipelineHelper, Hash, KeyEqual> mPayload;
+    std::unordered_map<GraphicsPipelineCacheKey, vk::PipelineHelper, Hash, KeyEqual> mPayload;
 };
 
 using CompleteGraphicsPipelineCache    = GraphicsPipelineCache<GraphicsPipelineDescCompleteHash>;

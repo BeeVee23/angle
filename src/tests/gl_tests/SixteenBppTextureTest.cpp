@@ -546,6 +546,22 @@ void main()
 })";
     }
 
+    const char *getFSMultiAttachment()
+    {
+        return R"(#version 300 es
+precision mediump float;
+uniform ivec2 windowSize;
+layout(location = 3) out vec3 colorOut565;
+layout(location = 1) out vec4 colorOut[2];
+void main()
+{
+    vec2 color = gl_FragCoord.xy / vec2(windowSize);
+    colorOut565 = vec3(color, 0.0f);
+    colorOut[0] = vec4(color, 0.0f, 1.0f);
+    colorOut[1] = vec4(color, 0.0f, 1.0f);
+})";
+    }
+
     GLColor getRightColor(Gradient gradient)
     {
         switch (gradient)
@@ -578,9 +594,47 @@ void main()
         }
     }
 
+    void ditheringPixelCheck(bool ditheringExpected, int w, int h);
     void bandingTest(GLuint fbo, GLenum format, Gradient gradient, bool ditheringExpected);
     void bandingTestWithSwitch(GLenum format, Gradient gradient);
+    void bandingTestMultiAttachment();
 };
+
+void SixteenBppTextureDitheringTestES3::ditheringPixelCheck(bool ditheringExpected, int w, int h)
+{
+    // Stricter pixel check on Android where dithering is supported by the driver or emulated.
+    if (getEGLWindow()->isFeatureEnabled(Feature::EmulateDithering) ||
+        getEGLWindow()->isFeatureEnabled(Feature::SupportsLegacyDithering))
+    {
+        uint32_t pixelCount = w * h;
+        std::vector<uint32_t> pixelData(pixelCount);
+        glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixelData.data());
+
+        int samePixelCount = 0;
+        for (EGLint y = 0; y < h; ++y)
+        {
+            for (EGLint x = 0; x < w; ++x)
+            {
+                EGLint srcPixel = x + y * w;
+                if (x < w - 1 && pixelData[srcPixel] == pixelData[srcPixel + 1])
+                {
+                    samePixelCount++;
+                }
+            }
+        }
+
+        double samePixelCountRatio = (1.0 * samePixelCount) / (w * h);
+        // ~0.3 (dithering) vs 0.8+ (no dithering)
+        if (ditheringExpected)
+        {
+            EXPECT_LT(samePixelCountRatio, 0.7);
+        }
+        else
+        {
+            EXPECT_GT(samePixelCountRatio, 0.7);
+        }
+    }
+}
 
 void SixteenBppTextureDitheringTestES3::bandingTest(GLuint fbo,
                                                     GLenum format,
@@ -644,38 +698,7 @@ void SixteenBppTextureDitheringTestES3::bandingTest(GLuint fbo,
     EXPECT_PIXEL_COLOR_NEAR(w - 1, h - 1, topRightColor, maxError);
     ASSERT_GL_NO_ERROR();
 
-    // Stricter pixel check on Android where dithering is supported by the driver or emulated.
-    if (getEGLWindow()->isFeatureEnabled(Feature::EmulateDithering) ||
-        getEGLWindow()->isFeatureEnabled(Feature::SupportsLegacyDithering))
-    {
-        uint32_t pixelCount = w * h;
-        std::vector<uint32_t> pixelData(pixelCount);
-        glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, pixelData.data());
-
-        int samePixelCount = 0;
-        for (EGLint y = 0; y < h; ++y)
-        {
-            for (EGLint x = 0; x < w; ++x)
-            {
-                EGLint srcPixel = x + y * w;
-                if (x < w - 1 && pixelData[srcPixel] == pixelData[srcPixel + 1])
-                {
-                    samePixelCount++;
-                }
-            }
-        }
-
-        double samePixelCountRatio = (1.0 * samePixelCount) / (w * h);
-        // ~0.3 (dithering) vs 0.8+ (no dithering)
-        if (ditheringExpected)
-        {
-            EXPECT_LT(samePixelCountRatio, 0.7);
-        }
-        else
-        {
-            EXPECT_GT(samePixelCountRatio, 0.7);
-        }
-    }
+    ditheringPixelCheck(ditheringExpected, w, h);
 }
 
 void SixteenBppTextureDitheringTestES3::bandingTestWithSwitch(GLenum format, Gradient gradient)
@@ -699,6 +722,93 @@ void SixteenBppTextureDitheringTestES3::bandingTestWithSwitch(GLenum format, Gra
     bandingTest(anotherFbo, format, gradient, true);
 }
 
+void SixteenBppTextureDitheringTestES3::bandingTestMultiAttachment()
+{
+    int w = getWindowWidth();
+    int h = getWindowHeight();
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+
+    GLTexture tex565;
+    glBindTexture(GL_TEXTURE_2D, tex565);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGB565, w, h);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT3, GL_TEXTURE_2D, tex565, 0);
+
+    GLTexture tex8888;
+    glBindTexture(GL_TEXTURE_2D, tex8888);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA8, w, h);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, tex8888, 0);
+
+    GLTexture tex4444;
+    glBindTexture(GL_TEXTURE_2D, tex4444);
+    glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA4, w, h);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT2, GL_TEXTURE_2D, tex4444, 0);
+
+    GLenum drawBuffers[] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2,
+                            GL_COLOR_ATTACHMENT3};
+    glDrawBuffers(4, drawBuffers);
+
+    ANGLE_GL_PROGRAM(program, makeVS(Gradient::RedGreen).c_str(), getFSMultiAttachment());
+    glUseProgram(program);
+
+    glViewport(0, 0, w, h);
+
+    glUniform2i(glGetUniformLocation(program, "windowSize"), w, h);
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+    ASSERT_GL_NO_ERROR();
+
+    // Verify results by checking corner pixels and by checking if the low bit depth formats are
+    // dithered.
+    const GLColor rightColor    = GLColor::red;
+    const GLColor topColor      = GLColor::green;
+    const GLColor topRightColor = GLColor(rightColor.R + topColor.R, rightColor.G + topColor.G,
+                                          rightColor.B + topColor.B, 255);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+    glUseProgram(m2DProgram);
+    glUniform1i(mTexture2DUniformLocation, 0);
+
+    // Draw a quad using 565 texture
+    glBindTexture(GL_TEXTURE_2D, tex565);
+    drawQuad(m2DProgram, "position", 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    int maxError = 256 / 32;
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::black, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(w - 1, 0, rightColor, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(0, h - 1, topColor, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(w - 1, h - 1, topRightColor, maxError);
+    ditheringPixelCheck(true, w, h);
+
+    // Draw a quad using 4444 texture
+    glBindTexture(GL_TEXTURE_2D, tex4444);
+    drawQuad(m2DProgram, "position", 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    maxError = 256 / 16;
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::black, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(w - 1, 0, rightColor, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(0, h - 1, topColor, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(w - 1, h - 1, topRightColor, maxError);
+    ditheringPixelCheck(true, w, h);
+
+    // Draw a quad using 8888 texture
+    glBindTexture(GL_TEXTURE_2D, tex8888);
+    drawQuad(m2DProgram, "position", 0.5f);
+    ASSERT_GL_NO_ERROR();
+
+    maxError = 0;
+    EXPECT_PIXEL_COLOR_NEAR(0, 0, GLColor::black, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(w - 1, 0, rightColor, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(0, h - 1, topColor, maxError);
+    EXPECT_PIXEL_COLOR_NEAR(w - 1, h - 1, topRightColor, maxError);
+}
+
 // Test dithering applied to RGBA4.
 TEST_P(SixteenBppTextureDitheringTestES3, RGBA4)
 {
@@ -715,6 +825,12 @@ TEST_P(SixteenBppTextureDitheringTestES3, RGBA5551)
 TEST_P(SixteenBppTextureDitheringTestES3, RGB565)
 {
     bandingTestWithSwitch(GL_RGB565, Gradient::GreenBlue);
+}
+
+// Test dithering to a frame buffer with multiple Attachments.
+TEST_P(SixteenBppTextureDitheringTestES3, multipleAttachments)
+{
+    bandingTestMultiAttachment();
 }
 
 ANGLE_INSTANTIATE_TEST_ES2(SixteenBppTextureTest);
