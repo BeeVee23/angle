@@ -33,6 +33,23 @@
       "message": "Landing this as we want new traces to use it.",
       "revId": "34380a70d8fa9bd752625fe6991c742b130a5b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59724266_b32adbbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-09T18:06:05Z",
+      "side": 1,
+      "message": "Thank you for the review!",
+      "revId": "34380a70d8fa9bd752625fe6991c742b130a5b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
