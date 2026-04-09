@@ -217,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42fdd2e4_7278dec7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-09T18:46:59Z",
+      "side": 1,
+      "message": "Okay, my previous failures were user error.\n\nOn some systems I have to use this config to sideload ANGLE:\n```\n# GN args\nangle_libs_suffix \u003d \"_sideload\"\n\n# Android property\nadb shell setprop debug.angle.libs.suffix sideload\n```\nand that\u0027s what I was testing with.\n\nI actually need to update our upstream documentation so this becomes the standard.\n\nApologies for the delay here, and thanks for the suggestions.",
+      "parentUuid": "4417282b_e72d848b",
+      "revId": "2439508b5d5f275e52c6419ec028db4cd52d5329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143878e_a40b0ea1",
         "filename": "src/libANGLE/renderer/vulkan/vk_api_perf_counters.h",
         "patchSetId": 8
