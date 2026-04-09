@@ -16,6 +16,24 @@
       "message": "It\u0027s just a guess but it seems that some drivers/GPUs incorrectly handle the max reported LOD bias value (in this case, 16). Newer GPUs tend to report a slightly smaller value, `15.9961` in particular.\n\nMaybe clamping the max limit to this lower value would help.",
       "revId": "77ef4373e1250fb309f6fc6bbf90f9b3718d430e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a800ad6_3636c5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-09T17:18:03Z",
+      "side": 1,
+      "message": "+1. You could add a feature to control whether clamping is needed, but honestly unless someone really _needs_ a higher value, I\u0027m inclined to just unconditionally apply the common denominator.",
+      "parentUuid": "72f7f91a_6bc7c9d9",
+      "revId": "77ef4373e1250fb309f6fc6bbf90f9b3718d430e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
