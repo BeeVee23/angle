@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de08f05e_86f02de1",
+        "filename": "src/libANGLE/queryutils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-09T12:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605fa7ab_1fe70f0b",
+      "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf69193_1e7853b9",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "173e18f7_63886c56",
+        "filename": "src/libANGLE/queryutils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-09T12:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf69193_1e7853b9",
+      "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6b17bf2_4be4ec86",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-04-08T19:48:57Z",
       "side": 1,
       "message": "Please add the new parameter name to this switch because it must be rejected for MS textures.\n\nPlease also add a new block to the end of the `TextureMultisampleArrayTest.InvalidTexParameteri` test.",
+      "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2717503d_b048f87f",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 7372,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-09T12:59:20Z",
+      "side": 1,
+      "message": "Thanks! Covered this case.",
+      "parentUuid": "c6b17bf2_4be4ec86",
       "revId": "d7e8c948e518f9c310db6be2d8344aa5c3d3d01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
