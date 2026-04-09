@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0a38bd5d_ca7d5c85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-09T07:35:26Z",
+      "side": 1,
+      "message": "Nit: if this is a Gerrit CL footer, it\u0027s not one I\u0027m familiar with, and it doesn\u0027t seem to have created a Gerrit hashtag, if that\u0027s what you were hoping for. If you\u0027re using `depot_tools`, [this Google-internal answer](https://yaqs.corp.google.com/eng/q/1927641795584327680#a2) has options.",
+      "revId": "de0b6a03b075e778020470440056f975be4046de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6135d24_f4b0ff59",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +31,63 @@
       "writtenOn": "2026-04-09T04:35:16Z",
       "side": 1,
       "message": "Hi guys, could you help me with a Fortify code review?",
+      "revId": "de0b6a03b075e778020470440056f975be4046de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fe3e37_16044270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-09T07:35:26Z",
+      "side": 1,
+      "message": "Textual non-owners Code-Review +1 (I cannot cast any real votes under the Angle project).",
+      "revId": "de0b6a03b075e778020470440056f975be4046de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05458b1d_86aa9cd6",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-09T07:35:26Z",
+      "side": 1,
+      "message": "Nit: why not `checkedTotalSize.ValueOrDie()`?",
+      "range": {
+        "startLine": 857,
+        "startChar": 51,
+        "endLine": 857,
+        "endChar": 84
+      },
+      "revId": "de0b6a03b075e778020470440056f975be4046de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8673cb7e_5823b925",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1323140
+      },
+      "writtenOn": "2026-04-09T07:35:26Z",
+      "side": 1,
+      "message": "It may be outside the scope of this CL, but I\u0027m surprised to see that we would suspect `sourceBufferSize` could get big enough to cause overflows (perhaps in conjunction with `destBufferSize`), but we have no problems stashing it in a `uint8_t`.",
       "revId": "de0b6a03b075e778020470440056f975be4046de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
