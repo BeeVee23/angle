@@ -12836,6 +12836,27 @@ void main()
 }
 
 // Test nested dead code with `if`
+TEST_P(GLSLTest_ES3, UseSample2DMSInVersion300)
+{
+    constexpr char kFS[] = R"(#version 300 es
+        precision highp float;
+        uniform highp sampler2DMS s;
+        uniform highp isampler2DMS is;
+        uniform highp usampler2DMS us;
+
+        void main() {
+            ivec2 size = textureSize(s);
+            size = textureSize(is);
+            size = textureSize(us);
+            vec4 tex1 = texelFetch(s, ivec2(0, 0), 0);
+            ivec4 tex2 = texelFetch(is, ivec2(0, 0), 0);
+            uvec4 tex3 = texelFetch(us, ivec2(0, 0), 0);
+        })";
+
+    ANGLE_GL_PROGRAM(program, essl3_shaders::vs::Simple(), kFS);
+    EXPECT_GL_NO_ERROR();
+}
+
 TEST_P(GLSLTest_ES3, NestedIfDeadCodeIsPruned)
 {
     constexpr char kFS[] = R"(#version 300 es
