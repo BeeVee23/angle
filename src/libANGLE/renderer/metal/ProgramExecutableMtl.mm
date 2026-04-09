@@ -1329,8 +1329,12 @@ angle::Result ProgramExecutableMtl::legalizeUniformBufferOffsets(ContextMtl *con
             mLegalizedOffsetedUniformBuffers[bufferIndex].second =
                 static_cast<uint32_t>(conversion->convertedOffset + bytesToOffset);
             // Ensure that the converted info can fit in the buffer.
-            ASSERT(conversion->convertedOffset + bytesToOffset + conversionInfo.metalSize() <=
-                   conversion->convertedBuffer->size());
+            // TODO(crbug.com/500942658): Return OOM error for now to prevent OOB buffer access.
+            // The long-term solution should be properly prevent the unrelated program's UBO
+            // layout from reusing the same converted buffer.
+            ANGLE_CHECK_GL_ALLOC(
+                context, conversion->convertedOffset + bytesToOffset + conversionInfo.metalSize() <=
+                             conversion->convertedBuffer->size());
         }
         else
         {
