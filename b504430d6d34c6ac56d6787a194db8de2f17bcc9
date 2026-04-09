@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d573a480_a6d10c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-09T17:54:43Z",
+      "side": 1,
+      "message": "With the AST, it was nice that when validation failed, the stack trace included the transformation that called validation. This was missing from IR where validation happens _after_ transformation.",
+      "revId": "b504430d6d34c6ac56d6787a194db8de2f17bcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
