@@ -53,6 +53,8 @@ struct SpvTransformOptions
     bool validate                       = true;
     bool useSpirvVaryingPrecisionFixer  = false;
     bool removeDepthStencilInput        = false;
+    bool roundOutputAfterDithering      = false;
+    uint16_t ditherControl              = 0;
 };
 
 struct ShaderInterfaceVariableXfbInfo
@@ -86,6 +88,15 @@ enum class PrecisionAdjustmentEnum : uint8_t
     kUpperPrecision,
 };
 
+// We only ever apply dithering to RGB565, RGBA5551 and RGBA4444 formats.  If the shader writes to
+// these as float or vec2, we don't dither it.
+enum class DitheredOutputType : uint8_t
+{
+    Invalid,
+    Vec3,
+    Vec4,
+};
+
 // Information for each shader interface variable.  Not all fields are relevant to each shader
 // interface variable.  For example opaque uniforms require a set and binding index, while vertex
 // attributes require a location.
@@ -102,11 +113,12 @@ struct ShaderInterfaceVariableInfo
           varyingIsOutput(false),
           hasTransformFeedback(false),
           isArray(false),
-          padding(0),
           attributeComponentCount(0),
-          attributeLocationCount(0)
+          attributeLocationCount(0),
+          outermostArraySize(0)
     {
         SetBitField(useRelaxedPrecision, PrecisionAdjustmentEnum::kUnchanged);
+        SetBitField(type, DitheredOutputType::Invalid);
     }
 
     static constexpr uint32_t kInvalid = std::numeric_limits<uint32_t>::max();
@@ -130,18 +142,22 @@ struct ShaderInterfaceVariableInfo
     // mismatch between the shaders. For example, either the VS casts highp->mediump
     // or the FS casts mediump->highp.
     PrecisionAdjustmentEnum useRelaxedPrecision : 2;
+    // component Type of shader outputs
+    DitheredOutputType type : 2;
     // Indicate if varying is input or output, or both (in case of for example gl_Position in a
     // geometry shader)
     uint8_t varyingIsInput : 1;
     uint8_t varyingIsOutput : 1;
     uint8_t hasTransformFeedback : 1;
     uint8_t isArray : 1;
-    uint8_t padding : 2;
 
     // For vertex attributes, this is the number of components / locations.  These are used by the
     // vertex attribute aliasing transformation only.
     uint8_t attributeComponentCount;
     uint8_t attributeLocationCount;
+
+    // Size of array of shader outputs
+    uint32_t outermostArraySize;
 };
 ANGLE_DISABLE_STRUCT_PADDING_WARNINGS
 
