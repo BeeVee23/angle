@@ -12,6 +12,8 @@
 
 #include "libANGLE/renderer/gl/BlitGL.h"
 
+#include <limits>
+
 #include "common/FixedVector.h"
 #include "common/utilities.h"
 #include "common/vector_utils.h"
@@ -835,9 +837,20 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
 
     // Create a buffer for holding the source and destination memory
     const size_t sourcePixelSize = 4;
-    size_t sourceBufferSize      = readPixelsArea.width * readPixelsArea.height * sourcePixelSize;
-    size_t destBufferSize =
-        readPixelsArea.width * readPixelsArea.height * destInternalFormatInfo.pixelBytes;
+    const size_t destPixelSize   = destInternalFormatInfo.pixelBytes;
+
+    const uint64_t width64  = static_cast<uint64_t>(readPixelsArea.width);
+    const uint64_t height64 = static_cast<uint64_t>(readPixelsArea.height);
+
+    const uint64_t sourceBufferSize64 = width64 * height64 * sourcePixelSize;
+    const uint64_t destBufferSize64   = width64 * height64 * destPixelSize;
+    const uint64_t totalSize64        = sourceBufferSize64 + destBufferSize64;
+
+    ANGLE_CHECK_GL_ALLOC(contextGL, totalSize64 <= std::numeric_limits<size_t>::max());
+
+    const size_t sourceBufferSize = static_cast<size_t>(sourceBufferSize64);
+    const size_t destBufferSize   = static_cast<size_t>(destBufferSize64);
+
     angle::MemoryBuffer *buffer = nullptr;
     ANGLE_CHECK_GL_ALLOC(contextGL,
                          context->getScratchBuffer(sourceBufferSize + destBufferSize, &buffer));
@@ -870,12 +883,12 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
     angle::FormatID destFormatID =
         angle::Format::InternalFormatToID(destInternalFormatInfo.sizedInternalFormat);
     const auto &destFormatInfo = angle::Format::Get(destFormatID);
-    CopyImageCHROMIUM(
-        sourceMemory, readPixelsArea.width * sourcePixelSize, sourcePixelSize, 0, readFunction,
-        destMemory, readPixelsArea.width * destInternalFormatInfo.pixelBytes,
-        destInternalFormatInfo.pixelBytes, 0, destFormatInfo.pixelWriteFunction,
-        destInternalFormatInfo.format, destInternalFormatInfo.componentType, readPixelsArea.width,
-        readPixelsArea.height, 1, unpackFlipY, unpackPremultiplyAlpha, unpackUnmultiplyAlpha);
+    CopyImageCHROMIUM(sourceMemory, static_cast<size_t>(width64 * sourcePixelSize), sourcePixelSize,
+                      0, readFunction, destMemory, static_cast<size_t>(width64 * destPixelSize),
+                      destPixelSize, 0, destFormatInfo.pixelWriteFunction,
+                      destInternalFormatInfo.format, destInternalFormatInfo.componentType,
+                      readPixelsArea.width, readPixelsArea.height, 1, unpackFlipY,
+                      unpackPremultiplyAlpha, unpackUnmultiplyAlpha);
 
     gl::PixelUnpackState unpack;
     unpack.alignment = 1;
