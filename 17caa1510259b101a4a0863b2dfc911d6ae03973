@@ -142,6 +142,24 @@
       "parentUuid": "4582405b_7e4f3992",
       "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa42f2d1_e2cca50f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-10T11:19:29Z",
+      "side": 1,
+      "message": "I can make `frame_wall_time` optional in a separate CL.",
+      "parentUuid": "6c94ad91_e793fa46",
+      "revId": "17caa1510259b101a4a0863b2dfc911d6ae03973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

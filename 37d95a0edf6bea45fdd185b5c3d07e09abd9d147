@@ -288,6 +288,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8bfb244_0f9c4fd1",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-10T11:19:29Z",
+      "side": 1,
+      "message": "\u003e  One follow up question about how to choose between `VK_SECONDARY_CMD_CALL` and `VK_CALL`.\n\nAnswer in the comments for the macros:\n`VK_CALL_WITH_GROUP` and `VK_CALL`\n```\n// For wrapping all Vulkan API calls (except secondary command buffer commands,\n// which are handled separately).\n```\n`VK_SECONDARY_CMD_CALL:`\n```\n// For Vulkan commands that may only be recorded into Vulkan secondary command\n// buffers (which are not expected to be called when using ANGLE custom secondary\n// command buffers).\n```\n\nTo answer this question need to find what `vkCmd*()` are recorder into primary Vulkan command buffer, and use `VK_CALL` for these commands. For other commands use `VK_SECONDARY_CMD_CALL` since they can only be recorded into a secondary command buffers. One exception is commands in `SecondaryCommandBuffer::executeCommands()` which are tracked by a single `ScopedVulkanApiPerfTimer` scope.\n\nWhen using `angle_enable_custom_vulkan_outside_render_pass_cmd_buffers` and `angle_enable_custom_vulkan_render_pass_cmd_buffers` (**ANGLEs default behavior**) commands wrapped in `VK_SECONDARY_CMD_CALL` must not be called from the `rx::vk::priv::CommandBuffer` class, but only from `SecondaryCommandBuffer::executeCommands()` method. So the only reason for `VK_SECONDARY_CMD_CALL` macro is to add `UNREACHABLE()` if such call happens.\n\nOne unreachable call was fixed [patchset 14](https://chromium-review.googlesource.com/c/angle/angle/+/7204327/13..14/src/libANGLE/renderer/vulkan/vk_api_perf_counters.h) because `vkCmdPushConstants` is now may be recorded into the primary command buffer.\n\nIdeally, number of `vkCmd*()` calls wrapped in `VK_CALL` need to be as low as possible to reduce possible CPU overhead from tracking performance of individual calls. So the other purpose of `VK_SECONDARY_CMD_CALL` macro is to document what commands are secondary only and what can be recorded into a primary command buffer, so we can try to update the implementation (if needed) and make these commands (that are wrapped in `VK_CALL` macro) secondary only, while completely ignoring commands that are already wrapped in `VK_SECONDARY_CMD_CALL` macro.",
+      "parentUuid": "332d4f28_0b2cead8",
+      "range": {
+        "startLine": 329,
+        "startChar": 19,
+        "endLine": 329,
+        "endChar": 58
+      },
+      "revId": "37d95a0edf6bea45fdd185b5c3d07e09abd9d147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e922752b_927370d7",
         "filename": "src/libANGLE/renderer/vulkan/android/vk_android_utils.cpp",
         "patchSetId": 9
