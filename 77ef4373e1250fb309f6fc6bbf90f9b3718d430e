@@ -34,6 +34,24 @@
       "parentUuid": "72f7f91a_6bc7c9d9",
       "revId": "77ef4373e1250fb309f6fc6bbf90f9b3718d430e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3737f7ab_c8e7f465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-10T13:40:44Z",
+      "side": 1,
+      "message": "I tried running the tests with only setting the bias value to `15.9961` and `-15.9961` and that passed. So I believe that\u0027s a bug in Intel driver (which might have been fixed already in newer GPUs/drivers). I don\u0027t have windows machine to test. \n\nAnyway I made a patch to skip this test on Windows Intel Vulkan driver.",
+      "parentUuid": "4a800ad6_3636c5da",
+      "revId": "77ef4373e1250fb309f6fc6bbf90f9b3718d430e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
