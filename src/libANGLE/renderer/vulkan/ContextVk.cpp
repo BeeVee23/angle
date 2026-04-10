@@ -6771,6 +6771,7 @@ angle::Result ContextVk::memoryBarrier(const gl::Context *context, GLbitfield ba
         return angle::Result::Continue;
     }
 
+#if 0
     // Accumulate unprocessed memoryBarrier bits
     mDeferredMemoryBarriers |= barriers;
 
@@ -6788,6 +6789,23 @@ angle::Result ContextVk::memoryBarrier(const gl::Context *context, GLbitfield ba
     // buffer/image binding changes can set DIRTY_BIT_MEMORY_BARRIER again.
     mOutsideRenderPassCommands->setGLMemoryBarrierIssued();
     mRenderPassCommands->setGLMemoryBarrierIssued();
+#else
+    // Note: many of the barriers specified here are already covered automatically.
+    //
+    // The barriers that are necessary all have SHADER_WRITE as src access and the dst access is
+    // determined by the given bitfield.  Currently, all image-related barriers that require the
+    // image to change usage are handled through image layout transitions.  Most buffer-related
+    // barriers where the buffer usage changes are also handled automatically through dirty bits.
+    // The only barriers that are necessary are thus barriers in situations where the resource can
+    // be written to and read from without changing the bindings.
+    VkPipelineStageFlags stageMask = vk::kAllShadersPipelineStageFlags;
+    VkMemoryBarrier memoryBarrier  = {};
+    memoryBarrier.sType            = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
+    memoryBarrier.srcAccessMask    = VK_ACCESS_SHADER_WRITE_BIT;
+    memoryBarrier.dstAccessMask    = VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT;
+    mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(stageMask, stageMask,
+                                                                 memoryBarrier);
+#endif
 
     return angle::Result::Continue;
 }
