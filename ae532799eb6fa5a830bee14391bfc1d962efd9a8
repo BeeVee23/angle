@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15b6200_9ec55963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4655997
+      },
+      "writtenOn": "2026-04-10T08:07:21Z",
+      "side": 1,
+      "message": "I have lost the +2. Please re-stamp. @kkinnunen@apple.com if you could stamp this, that would also work. Thanks.",
+      "revId": "ae532799eb6fa5a830bee14391bfc1d962efd9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
