@@ -6651,7 +6651,7 @@ angle::Result ContextVk::memoryBarrier(const gl::Context *context, GLbitfield ba
     {
         return angle::Result::Continue;
     }
-
+#if 0
     // glMemoryBarrier for barrier bit X_BARRIER_BIT implies:
     //
     // - An execution+memory barrier: shader writes are made visible to subsequent X accesses
@@ -6719,6 +6719,40 @@ angle::Result ContextVk::memoryBarrier(const gl::Context *context, GLbitfield ba
     // buffer/image binding changes can set DIRTY_BIT_MEMORY_BARRIER again.
     mOutsideRenderPassCommands->setGLMemoryBarrierIssued();
     mRenderPassCommands->setGLMemoryBarrierIssued();
+#else
+    // Note: many of the barriers specified here are already covered automatically.
+    //
+    // The barriers that are necessary all have SHADER_WRITE as src access and the dst access is
+    // determined by the given bitfield.  Currently, all image-related barriers that require the
+    // image to change usage are handled through image layout transitions.  Most buffer-related
+    // barriers where the buffer usage changes are also handled automatically through dirty bits.
+    // The only barriers that are necessary are thus barriers in situations where the resource can
+    // be written to and read from without changing the bindings.
+
+    VkAccessFlags srcAccess = 0;
+    VkAccessFlags dstAccess = 0;
+
+    // Both IMAGE_ACCESS and STORAGE barrier flags translate to the same Vulkan dst access mask.
+    constexpr GLbitfield kShaderWriteBarriers =
+        GL_SHADER_IMAGE_ACCESS_BARRIER_BIT | GL_SHADER_STORAGE_BARRIER_BIT;
+
+    if ((barriers & kShaderWriteBarriers) != 0)
+    {
+        srcAccess |= VK_ACCESS_SHADER_WRITE_BIT;
+        dstAccess |= VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT;
+    }
+
+    ANGLE_TRY(flushCommandsAndEndRenderPass());
+
+    VkMemoryBarrier memoryBarrier = {};
+    memoryBarrier.sType           = VK_STRUCTURE_TYPE_MEMORY_BARRIER;
+    memoryBarrier.srcAccessMask   = srcAccess;
+    memoryBarrier.dstAccessMask   = dstAccess;
+
+    VkPipelineStageFlags stageMask = kAllShadersPipelineStageFlags;
+    mOutsideRenderPassCommands->getCommandBuffer().memoryBarrier(stageMask, stageMask,
+                                                                 memoryBarrier);
+#endif
 
     return angle::Result::Continue;
 }
