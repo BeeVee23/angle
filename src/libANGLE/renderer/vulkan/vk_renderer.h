@@ -521,6 +521,10 @@ class Renderer : angle::NonCopyable
     {
         return mSupportedVulkanShaderStageMask;
     }
+    VkPipelineStageFlags getSupportedVulkanShadersPipelineStageFlags() const
+    {
+        return mSupportedVulkanShaderPipelineStageFlags;
+    }
 
     angle::Result getFormatDescriptorCountForVkFormat(vk::ErrorContext *context,
                                                       VkFormat format,
@@ -1090,6 +1094,7 @@ class Renderer : angle::NonCopyable
     // strictly only useful for masking out unsupported stages in an otherwise valid set of
     // stages.
     VkPipelineStageFlags mSupportedBufferWritePipelineStageMask;
+    VkPipelineStageFlags mSupportedVulkanShaderPipelineStageFlags;
     VkShaderStageFlags mSupportedVulkanShaderStageMask;
     // The 1:1 mapping between EventStage and VkPipelineStageFlags
     EventStageToVkPipelineStageFlagsMap mEventStageToPipelineStageFlagsMap;
