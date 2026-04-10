@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb869ba_8d96a821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-10T14:42:23Z",
+      "side": 1,
+      "message": "LGTM. Looks like we have some infra issues right now..",
+      "revId": "e40b40808d873cb54e84039acfedc9a82c685cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044cd2e4_aca6acc2",
+        "filename": "src/libANGLE/formatutils.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-10T14:42:23Z",
+      "side": 1,
+      "message": "Un-needed",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "e40b40808d873cb54e84039acfedc9a82c685cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
