@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8d8ede_d837b32e",
+        "filename": "src/libANGLE/renderer/d3d/TextureD3D.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692000dc_bd024c46",
+      "range": {
+        "startLine": 308,
+        "startChar": 8,
+        "endLine": 311,
+        "endChar": 66
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c81bfc23_d90f5afc",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-09T18:20:32Z",
       "side": 1,
       "message": "Ideally check this in the test body itself with ANGLE_SKIP_TEST_IF so it prints a message and you can confirm if the test runs when you expect.",
+      "range": {
+        "startLine": 7164,
+        "startChar": 0,
+        "endLine": 7178,
+        "endChar": 5
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924cd7d6_84fcdaea",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7178,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c81bfc23_d90f5afc",
       "range": {
         "startLine": 7164,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1831e6_2541f323",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7197,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b7c491_2e0864d0",
+      "range": {
+        "startLine": 7196,
+        "startChar": 0,
+        "endLine": 7197,
+        "endChar": 75
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "923432bd_8bb00a6d",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-04-09T18:20:32Z",
       "side": 1,
       "message": "Same as above, ideally in the test body before this function is called.",
+      "range": {
+        "startLine": 7199,
+        "startChar": 0,
+        "endLine": 7212,
+        "endChar": 5
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfcf82b_113c0f27",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7212,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923432bd_8bb00a6d",
       "range": {
         "startLine": 7199,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa2da05_10f7a60d",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7225,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2fcf1e_c8a949da",
+      "range": {
+        "startLine": 7221,
+        "startChar": 0,
+        "endLine": 7225,
+        "endChar": 5
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e21cffa_3674f21f",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4be1eba_7d6c2adc",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 7276,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e21cffa_3674f21f",
+      "range": {
+        "startLine": 7276,
+        "startChar": 12,
+        "endLine": 7276,
+        "endChar": 13
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a75815e2_57d05962",
@@ -169,6 +313,30 @@
       "writtenOn": "2026-04-09T18:20:32Z",
       "side": 1,
       "message": "Not needed on ES3",
+      "range": {
+        "startLine": 9080,
+        "startChar": 4,
+        "endLine": 9080,
+        "endChar": 75
+      },
+      "revId": "c0d092b02b844dcac8fa94decf00967139d3254e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e024a27_3952a409",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 9080,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-10T00:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a75815e2_57d05962",
       "range": {
         "startLine": 9080,
         "startChar": 4,
