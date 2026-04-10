@@ -16,6 +16,24 @@
       "message": "New tests should use the `src/tests/angle_end2end_tests_expectations.txt` file for suppressions.",
       "revId": "6e29629c27b4deba20e937200f19bffd521a92ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6777a3e_25b0a577",
+        "filename": "src/tests/gl_tests/QCOMTextureLodBiasTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-10T14:20:17Z",
+      "side": 1,
+      "message": "Thanks, did not know about this! Done.",
+      "parentUuid": "40adecb6_4bac5172",
+      "revId": "6e29629c27b4deba20e937200f19bffd521a92ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
