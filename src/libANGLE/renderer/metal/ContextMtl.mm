@@ -2259,7 +2259,12 @@ angle::Result ContextMtl::onOcclusionQueryBegin(const gl::Context *context, Quer
     if (mRenderEncoder.valid())
     {
         // if render pass has started, start the query in the encoder
-        return startOcclusionQueryInRenderPass(query, true);
+        angle::Result result = startOcclusionQueryInRenderPass(query, true);
+        if (result != angle::Result::Continue)
+        {
+            mOcclusionQuery = nullptr;
+        }
+        return result;
     }
     else
     {
@@ -2282,15 +2287,14 @@ void ContextMtl::onOcclusionQueryEnd(const gl::Context *context, QueryMtl *query
 }
 void ContextMtl::onOcclusionQueryDestroy(const gl::Context *context, QueryMtl *query)
 {
-    if (query->getAllocatedVisibilityOffsets().empty())
-    {
-        return;
-    }
     if (mOcclusionQuery == query)
     {
         onOcclusionQueryEnd(context, query);
     }
-    mOcclusionQueryPool.deallocateQueryOffset(this, query);
+    if (!query->getAllocatedVisibilityOffsets().empty())
+    {
+        mOcclusionQueryPool.deallocateQueryOffset(this, query);
+    }
 }
 
 void ContextMtl::disableActiveOcclusionQueryInRenderPass()

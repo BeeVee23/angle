@@ -24,10 +24,7 @@ QueryMtl::~QueryMtl() {}
 void QueryMtl::onDestroy(const gl::Context *context)
 {
     ContextMtl *contextMtl = mtl::GetImpl(context);
-    if (!getAllocatedVisibilityOffsets().empty())
-    {
-        contextMtl->onOcclusionQueryDestroy(context, this);
-    }
+    contextMtl->onOcclusionQueryDestroy(context, this);
     mVisibilityResultBuffer = nullptr;
 }
 
