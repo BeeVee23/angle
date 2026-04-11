@@ -1250,6 +1250,28 @@ TEST_P(OcclusionQueriesTestES3, QueryReuseWithMultipleFBOs)
     EXPECT_GL_TRUE(result);
 }
 
+// Test deleting an active query before any draw calls are made does not leave
+// a dangling pointer.
+TEST_P(OcclusionQueriesTest, DeleteActiveQueryWithoutDraw)
+{
+    ANGLE_SKIP_TEST_IF(getClientMajorVersion() < 3 &&
+                       !IsGLExtensionEnabled("GL_EXT_occlusion_query_boolean"));
+
+    GLuint query;
+    glGenQueriesEXT(1, &query);
+    glBeginQueryEXT(GL_ANY_SAMPLES_PASSED_EXT, query);
+
+    // Deletes the query. If the bug is present, the driver fails to clear
+    // mOcclusionQuery, leaving it as a dangling pointer.
+    glDeleteQueriesEXT(1, &query);
+
+    // If mOcclusionQuery was not cleared, this could access a dangling pointer
+    // in the Metal backend's setupDraw.
+    drawQuad(mProgram, essl1_shaders::PositionAttrib(), 0.5f);
+
+    EXPECT_GL_NO_ERROR();
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3(OcclusionQueriesTest);
 
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(OcclusionQueriesTestES3);
