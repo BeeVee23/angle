@@ -33,6 +33,52 @@
       "message": "Hi guys, could you help me with a code review?",
       "revId": "5d9fe59ea74e50738277805d9033c64498c48896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34516b90_d3c7148c",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-11T22:03:49Z",
+      "side": 1,
+      "message": "I\u0027d personally prefer keeping it simple. size_t being smaller than uint64_t is not an issue, because we only support x86 on windows, which uses d3d.\n\n```suggestion\n    size_t sourceBufferSize      \u003d static_cast\u003cuint64_t\u003e(readPixelsArea.width) * readPixelsArea.height * sourcePixelSize;\n    size_t destBufferSize \u003d\n        static_cast\u003cuint64_t\u003e(readPixelsArea.width) * readPixelsArea.height * destInternalFormatInfo.pixelBytes;\n```",
+      "range": {
+        "startLine": 840,
+        "startChar": 0,
+        "endLine": 852,
+        "endChar": 74
+      },
+      "revId": "5d9fe59ea74e50738277805d9033c64498c48896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd081a51_1c291df2",
+        "filename": "src/libANGLE/renderer/gl/BlitGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-11T22:03:49Z",
+      "side": 1,
+      "message": "No overflow was possible here due to the limits we impose on width / height.\n\n```suggestion\n    CopyImageCHROMIUM(\n        sourceMemory, readPixelsArea.width * sourcePixelSize, sourcePixelSize, 0, readFunction,\n        destMemory, readPixelsArea.width * destInternalFormatInfo.pixelBytes,\n        destInternalFormatInfo.pixelBytes, 0, destFormatInfo.pixelWriteFunction,\n        destInternalFormatInfo.format, destInternalFormatInfo.componentType, readPixelsArea.width,\n        readPixelsArea.height, 1, unpackFlipY, unpackPremultiplyAlpha, unpackUnmultiplyAlpha);\n```",
+      "range": {
+        "startLine": 886,
+        "startChar": 0,
+        "endLine": 891,
+        "endChar": 69
+      },
+      "revId": "5d9fe59ea74e50738277805d9033c64498c48896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
