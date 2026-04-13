@@ -178,10 +178,25 @@ void CheckFormatSupport(
     else
     {
         angle::FormatID formatID = vk::GetFormatIDFromVkFormat(bufferFormatProperties.format);
-        *formatHasNecessaryFormatSupport =
-            (ahbUsage & AHARDWAREBUFFER_USAGE_GPU_FRAMEBUFFER) != 0
-                ? HasFullTextureFormatSupport(renderer, formatID)
-                : HasNonRenderableTextureFormatSupport(renderer, formatID);
+        const angle::Format &format = angle::Format::Get(formatID);
+
+        bool hasFullSupport          = HasFullTextureFormatSupport(renderer, formatID);
+        bool hasNonRenderableSupport = HasNonRenderableTextureFormatSupport(renderer, formatID);
+        bool hasNonFilterableSupport = HasNonFilterableTextureFormatSupport(renderer, formatID);
+        bool hasSampleOnlySupport    = HasSampleOnlyTextureFormatSupport(renderer, formatID);
+
+        if (format.isInt() || (format.isFloat() && format.redBits >= 32))
+        {
+            *formatHasNecessaryFormatSupport =
+                (ahbUsage & AHARDWAREBUFFER_USAGE_GPU_FRAMEBUFFER) != 0 ? hasNonFilterableSupport
+                                                                        : hasSampleOnlySupport;
+        }
+        else
+        {
+            *formatHasNecessaryFormatSupport =
+                (ahbUsage & AHARDWAREBUFFER_USAGE_GPU_FRAMEBUFFER) != 0 ? hasFullSupport
+                                                                        : hasNonRenderableSupport;
+        }
     }
 }
 
@@ -566,10 +581,13 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                                                           kColorRenderableRequiredBits) ||
                       renderer->hasImageFormatFeatureBits(actualRenderableFormatID,
                                                           kDepthStencilRenderableRequiredBits);
-        constexpr uint32_t kTextureableRequiredBits =
-            VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+        uint32_t textureableRequiredBits = VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT;
+        if (!imageFormat.isInt() && !(imageFormat.isFloat() && imageFormat.redBits >= 32))
+        {
+            textureableRequiredBits |= VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+        }
         mTextureable =
-            renderer->hasImageFormatFeatureBits(actualRenderableFormatID, kTextureableRequiredBits);
+            renderer->hasImageFormatFeatureBits(actualRenderableFormatID, textureableRequiredBits);
     }
 
     return angle::Result::Continue;

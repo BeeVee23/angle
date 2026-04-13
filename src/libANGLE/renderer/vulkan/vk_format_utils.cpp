@@ -127,16 +127,6 @@ int FindSupportedFormat(vk::Renderer *renderer,
     // We couldn't find a valid fallback, ignore the skip and return 0
     return 0;
 }
-
-bool HasNonFilterableTextureFormatSupport(vk::Renderer *renderer, angle::FormatID formatID)
-{
-    constexpr uint32_t kBitsColor =
-        VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT;
-    constexpr uint32_t kBitsDepth = VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
-
-    return renderer->hasImageFormatFeatureBits(formatID, kBitsColor) ||
-           renderer->hasImageFormatFeatureBits(formatID, kBitsDepth);
-}
 }  // anonymous namespace
 
 namespace vk
@@ -520,6 +510,25 @@ bool HasNonRenderableTextureFormatSupport(vk::Renderer *renderer, angle::FormatI
 {
     constexpr uint32_t kBitsColor =
         VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+    constexpr uint32_t kBitsDepth = VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
+
+    return renderer->hasImageFormatFeatureBits(formatID, kBitsColor) ||
+           renderer->hasImageFormatFeatureBits(formatID, kBitsDepth);
+}
+
+bool HasNonFilterableTextureFormatSupport(vk::Renderer *renderer, angle::FormatID formatID)
+{
+    constexpr uint32_t kBitsColor =
+        VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT | VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT;
+    constexpr uint32_t kBitsDepth = VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
+
+    return renderer->hasImageFormatFeatureBits(formatID, kBitsColor) ||
+           renderer->hasImageFormatFeatureBits(formatID, kBitsDepth);
+}
+
+bool HasSampleOnlyTextureFormatSupport(vk::Renderer *renderer, angle::FormatID formatID)
+{
+    constexpr uint32_t kBitsColor = VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT;
     constexpr uint32_t kBitsDepth = VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT;
 
     return renderer->hasImageFormatFeatureBits(formatID, kBitsColor) ||
