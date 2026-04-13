@@ -1,0 +1,4 @@
+{
+ "code": 1,
+ "message": "Error: chdir out/AndroidDebug: no such file or directory"
+}
