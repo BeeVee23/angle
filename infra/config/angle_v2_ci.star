@@ -89,6 +89,39 @@ angle_linux_parent_builder(
 )
 
 angle_linux_parent_builder(
+    name = "angle-linux-x64-builder-ir-rel",
+    description_html = ("Compiles release ANGLE test binaries for Linux/x64 with ANGLE's new " +
+                        "intermediate representation for shaders"),
+    schedule = "triggered",
+    builder_spec = builder_config.builder_spec(
+        gclient_config = builder_config.gclient_config(
+            config = "angle_v2",
+        ),
+        chromium_config = builder_config.chromium_config(
+            config = "angle_v2_clang",
+            build_config = builder_config.build_config.RELEASE,
+            target_arch = builder_config.target_arch.INTEL,
+            target_bits = 64,
+            target_platform = builder_config.target_platform.LINUX,
+        ),
+    ),
+    gn_args = gn_args.config(
+        configs = [
+            "angle_ir",
+            "capture",
+            "component",
+            "linux_clang",
+            "opencl",
+            "release_with_dchecks",
+            "x64",
+        ],
+    ),
+    # Not actually experimental, but only intended to be used to create a
+    # trybot mirror rather than running on CI.
+    list_view = "exp",
+)
+
+angle_linux_parent_builder(
     name = "angle-linux-x64-builder-rel",
     description_html = "Compiles release ANGLE test binaries for Linux/x64",
     schedule = "triggered",
@@ -372,6 +405,30 @@ ci.thin_tester(
 )
 
 ci.thin_tester(
+    name = "angle-linux-x64-amd-rx5500xt-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 on AMD RX 5500 XT GPUs using ANGLE's new " +
+                        "intermediate representation for shaders"),
+    parent = "angle-linux-x64-builder-ir-rel",
+    builder_spec = builder_config.builder_spec(
+        execution_mode = builder_config.execution_mode.TEST,
+        gclient_config = builder_config.gclient_config(
+            config = "angle_v2",
+        ),
+        chromium_config = builder_config.chromium_config(
+            config = "angle_v2_clang",
+            build_config = builder_config.build_config.RELEASE,
+            target_arch = builder_config.target_arch.INTEL,
+            target_bits = 64,
+            target_platform = builder_config.target_platform.LINUX,
+        ),
+        run_tests_serially = True,
+    ),
+    # Not actually experimental, but only intended to be used to create a
+    # trybot mirror rather than running on CI.
+    list_view = "exp",
+)
+
+ci.thin_tester(
     name = "angle-linux-x64-amd-rx5500xt-rel",
     description_html = "Tests release ANGLE on Linux/x64 on AMD RX 5500 XT GPUs",
     parent = "angle-linux-x64-builder-rel",
@@ -418,6 +475,30 @@ ci.thin_tester(
     #     category = "test|linux|x64|rel|exp",
     #     short_name = "630",
     # ),
+    list_view = "exp",
+)
+
+ci.thin_tester(
+    name = "angle-linux-x64-intel-uhd630-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 on Intel UHD 630 GPUs using ANGLE's new " +
+                        "intermediate representation for shaders"),
+    parent = "angle-linux-x64-builder-ir-rel",
+    builder_spec = builder_config.builder_spec(
+        execution_mode = builder_config.execution_mode.TEST,
+        gclient_config = builder_config.gclient_config(
+            config = "angle_v2",
+        ),
+        chromium_config = builder_config.chromium_config(
+            config = "angle_v2_clang",
+            build_config = builder_config.build_config.RELEASE,
+            target_arch = builder_config.target_arch.INTEL,
+            target_bits = 64,
+            target_platform = builder_config.target_platform.LINUX,
+        ),
+        run_tests_serially = True,
+    ),
+    # Not actually experimental, but only intended to be used to create a
+    # trybot mirror rather than running on CI.
     list_view = "exp",
 )
 
@@ -472,6 +553,30 @@ ci.thin_tester(
 )
 
 ci.thin_tester(
+    name = "angle-linux-x64-nvidia-gtx1660-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 on NVIDIA GTX 1660 GPUs using ANGLE's " +
+                        "new intermediate representation for shaders"),
+    parent = "angle-linux-x64-builder-rel",
+    builder_spec = builder_config.builder_spec(
+        execution_mode = builder_config.execution_mode.TEST,
+        gclient_config = builder_config.gclient_config(
+            config = "angle_v2",
+        ),
+        chromium_config = builder_config.chromium_config(
+            config = "angle_v2_clang",
+            build_config = builder_config.build_config.RELEASE,
+            target_arch = builder_config.target_arch.INTEL,
+            target_bits = 64,
+            target_platform = builder_config.target_platform.LINUX,
+        ),
+        run_tests_serially = True,
+    ),
+    # Not actually experimental, but only intended to be used to create a
+    # trybot mirror rather than running on CI.
+    list_view = "exp",
+)
+
+ci.thin_tester(
     name = "angle-linux-x64-nvidia-gtx1660-rel",
     description_html = "Tests release ANGLE on Linux/x64 on NVIDIA GTX 1660 GPUs",
     parent = "angle-linux-x64-builder-rel",
@@ -493,6 +598,30 @@ ci.thin_tester(
         category = "test|linux|x64|rel",
         short_name = "1660",
     ),
+)
+
+ci.thin_tester(
+    name = "angle-linux-x64-sws-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 with SwiftShader using ANGLE's new " +
+                        "intermediate representation for shaders"),
+    parent = "angle-linux-x64-builder-rel",
+    builder_spec = builder_config.builder_spec(
+        execution_mode = builder_config.execution_mode.TEST,
+        gclient_config = builder_config.gclient_config(
+            config = "angle_v2",
+        ),
+        chromium_config = builder_config.chromium_config(
+            config = "angle_v2_clang",
+            build_config = builder_config.build_config.RELEASE,
+            target_arch = builder_config.target_arch.INTEL,
+            target_bits = 64,
+            target_platform = builder_config.target_platform.LINUX,
+        ),
+        run_tests_serially = True,
+    ),
+    # Not actually experimental, but only intended to be used to create a
+    # trybot mirror rather than running on CI.
+    list_view = "exp",
 )
 
 ci.thin_tester(

@@ -294,6 +294,17 @@ angle_linux_manual_builder(
 )
 
 angle_linux_manual_builder(
+    name = "angle-try-linux-x64-amd-rx5500xt-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 on AMD RX 5500 XT GPUs using ANGLE's new " +
+                        "intermediate representation for shaders. Manual only."),
+    mirrors = [
+        "ci/angle-linux-x64-amd-rx5500xt-ir-rel",
+        "ci/angle-linux-x64-builder-ir-rel",
+    ],
+    gn_args = "ci/angle-linux-x64-builder-ir-rel",
+)
+
+angle_linux_manual_builder(
     name = "angle-try-linux-x64-amd-rx5500xt-rel",
     description_html = "Tests release ANGLE on Linux/x64 on AMD RX 5500 XT GPUs. Manual only.",
     mirrors = [
@@ -311,6 +322,17 @@ angle_linux_manual_builder(
         "ci/angle-linux-x64-intel-uhd630-exp-rel",
     ],
     gn_args = "ci/angle-linux-x64-builder-rel",
+)
+
+angle_linux_manual_builder(
+    name = "angle-try-linux-x64-intel-uhd630-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 on Intel UHD 630 GPUs using ANGLE's new " +
+                        "intermediate representation for shaders. Manual only."),
+    mirrors = [
+        "ci/angle-linux-x64-builder-ir-rel",
+        "ci/angle-linux-x64-intel-uhd630-ir-rel",
+    ],
+    gn_args = "ci/angle-linux-x64-builder-ir-rel",
 )
 
 angle_linux_manual_builder(
@@ -334,6 +356,17 @@ angle_linux_manual_builder(
 )
 
 angle_linux_manual_builder(
+    name = "angle-try-linux-x64-nvidia-gtx1660-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 on NVIDIA GTX 1660 GPUs using ANGLE's new " +
+                        "intermediate representation for shaders. Manual only."),
+    mirrors = [
+        "ci/angle-linux-x64-builder-ir-rel",
+        "ci/angle-linux-x64-nvidia-gtx1660-ir-rel",
+    ],
+    gn_args = "ci/angle-linux-x64-builder-ir-rel",
+)
+
+angle_linux_manual_builder(
     name = "angle-try-linux-x64-nvidia-gtx1660-rel",
     description_html = "Tests release ANGLE on Linux/x64 on NVIDIA GTX 1660 GPUs. Manual only.",
     mirrors = [
@@ -341,6 +374,17 @@ angle_linux_manual_builder(
         "ci/angle-linux-x64-nvidia-gtx1660-rel",
     ],
     gn_args = "ci/angle-linux-x64-builder-rel",
+)
+
+angle_linux_manual_builder(
+    name = "angle-try-linux-x64-sws-ir-rel",
+    description_html = ("Tests release ANGLE on Linux/x64 with SwiftShader using ANGLE's new " +
+                        "intermediate representation for shaders. Manual only."),
+    mirrors = [
+        "ci/angle-linux-x64-builder-ir-rel",
+        "ci/angle-linux-x64-sws-ir-rel",
+    ],
+    gn_args = "ci/angle-linux-x64-builder-ir-rel",
 )
 
 angle_linux_manual_builder(

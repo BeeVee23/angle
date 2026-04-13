@@ -317,6 +317,14 @@
           'isolated_scripts': 'isolated_scripts_group_s24',
         },
       },
+      'angle-linux-x64-amd-rx5500xt-ir-rel': {
+        'os_type': 'linux',
+        'mixins': [
+          'linux_amd_rx_5500_xt',
+        ],
+        'test_suites': {
+        },
+      },
       'angle-linux-x64-amd-rx5500xt-rel': {
         'os_type': 'linux',
         'mixins': [
@@ -331,6 +339,16 @@
           'linux_intel_uhd_630_experimental',
         ],
         'test_suites': {
+        },
+      },
+      'angle-linux-x64-intel-uhd630-ir-rel': {
+        'os_type': 'linux',
+        'mixins': [
+          'linux_intel_uhd_630_stable',
+        ],
+        'test_suites': {
+          'gtest_tests': 'linux_intel_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
         },
       },
       'angle-linux-x64-intel-uhd630-rel': {
@@ -351,6 +369,16 @@
         'test_suites': {
         },
       },
+      'angle-linux-x64-nvidia-gtx1660-ir-rel': {
+        'os_type': 'linux',
+        'mixins': [
+          'linux_nvidia_gtx_1660_stable',
+        ],
+        'test_suites': {
+          'gtest_tests': 'linux_nvidia_ir_gtests',
+          'isolated_scripts': 'isolated_scripts_group_common',
+        },
+      },
       'angle-linux-x64-nvidia-gtx1660-rel': {
         'os_type': 'linux',
         'mixins': [
@@ -359,6 +387,20 @@
         'test_suites': {
           'gtest_tests': 'linux_nvidia_gtests',
           'isolated_scripts': 'isolated_scripts_group_common',
+        },
+      },
+      'angle-linux-x64-sws-ir-rel': {
+        'os_type': 'linux',
+        'mixins': [
+          'gpu-swarming-pool',
+          'no_gpu',
+          'linux-jammy',
+          'timeout_15m',
+          'x86-64',
+        ],
+        'test_suites': {
+          'gtest_tests': 'swangle_gtests',
+          'isolated_scripts': 'swangle_restricted_trace_gold_isolated_scripts',
         },
       },
       'angle-linux-x64-sws-rel': {
