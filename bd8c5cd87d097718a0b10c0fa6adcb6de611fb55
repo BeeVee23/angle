@@ -46,6 +46,30 @@
       },
       "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea90dfa_7b775e59",
+        "filename": "src/compiler/translator/ir/src/transform/broadcast_fragcolor.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-13T18:00:10Z",
+      "side": 1,
+      "message": "Ugh, ok 😞\n\nYou could also try this if you\u0027re curious:\n\n```\n        let precision \u003d replacement.precision;\n        let type_id \u003d ir.meta.get_pointee_type(replacement.type_id);\n```\n\nBut really, doesn\u0027t matter",
+      "parentUuid": "5201782e_e4caaa75",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
