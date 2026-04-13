@@ -50,6 +50,23 @@
       "message": "LTS LGTM",
       "revId": "c8230a60294850967c48be92ecb1028377c30f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999fe4f5_bd2d52ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540017
+      },
+      "writtenOn": "2026-04-13T13:58:30Z",
+      "side": 1,
+      "message": "geofflang@, thanks for the review. I don\u0027t have permissions to submit this to the CQ. Do you mind taking care of it and the follow-up one? 😊\n\nThank you again!",
+      "revId": "c8230a60294850967c48be92ecb1028377c30f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
