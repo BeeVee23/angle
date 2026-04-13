@@ -12,6 +12,7 @@
 
 #include "libANGLE/renderer/gl/BlitGL.h"
 
+#include <limits>
 #include "common/FixedVector.h"
 #include "common/utilities.h"
 #include "common/vector_utils.h"
@@ -835,15 +836,20 @@ angle::Result BlitGL::copySubTextureCPUReadback(const gl::Context *context,
 
     // Create a buffer for holding the source and destination memory
     const size_t sourcePixelSize = 4;
-    size_t sourceBufferSize      = readPixelsArea.width * readPixelsArea.height * sourcePixelSize;
-    size_t destBufferSize =
-        readPixelsArea.width * readPixelsArea.height * destInternalFormatInfo.pixelBytes;
+    uint64_t sourceBufferSize =
+        static_cast<uint64_t>(readPixelsArea.width) * readPixelsArea.height * sourcePixelSize;
+    uint64_t destBufferSize = static_cast<uint64_t>(readPixelsArea.width) * readPixelsArea.height *
+                              destInternalFormatInfo.pixelBytes;
+
+    uint64_t totalBufferSize = sourceBufferSize + destBufferSize;
+    ANGLE_CHECK_GL_ALLOC(contextGL, totalBufferSize <= std::numeric_limits<size_t>::max());
+
     angle::MemoryBuffer *buffer = nullptr;
     ANGLE_CHECK_GL_ALLOC(contextGL,
-                         context->getScratchBuffer(sourceBufferSize + destBufferSize, &buffer));
+                         context->getScratchBuffer(static_cast<size_t>(totalBufferSize), &buffer));
 
     uint8_t *sourceMemory = buffer->data();
-    uint8_t *destMemory   = buffer->data() + sourceBufferSize;
+    uint8_t *destMemory   = buffer->data() + static_cast<size_t>(sourceBufferSize);
 
     GLenum readPixelsFormat        = GL_NONE;
     PixelReadFunction readFunction = nullptr;
