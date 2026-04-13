@@ -3137,6 +3137,26 @@ angle::Result ContextVk::handleDirtyGraphicsDynamicDepthBias(DirtyBits::Iterator
         depthBiasConstantFactor *= 2.0f;
     }
 
+    // In case that D24 falls back to D32 format, scale depth bias by 256.0f for precision
+    // difference.
+    FramebufferVk *drawFramebufferVk         = getDrawFramebuffer();
+    RenderTargetVk *depthStencilRenderTarget = drawFramebufferVk->getDepthStencilRenderTarget();
+    if (depthStencilRenderTarget != nullptr)
+    {
+        angle::FormatID intendedFormatID = depthStencilRenderTarget->getImageIntendedFormatID();
+        angle::FormatID actualFormatID   = depthStencilRenderTarget->getImageActualFormatID();
+
+        bool isIntendedD24 = (intendedFormatID == angle::FormatID::D24_UNORM_X8_UINT ||
+                              intendedFormatID == angle::FormatID::D24_UNORM_S8_UINT);
+        bool isActualD32   = (actualFormatID == angle::FormatID::D32_FLOAT ||
+                            actualFormatID == angle::FormatID::D32_FLOAT_S8X24_UINT);
+
+        if (isIntendedD24 && isActualD32)
+        {
+            depthBiasConstantFactor *= 256.0f;
+        }
+    }
+
     // Note: depth bias clamp is only exposed in EXT_polygon_offset_clamp.
     mRenderPassCommandBuffer->setDepthBias(depthBiasConstantFactor, rasterState.polygonOffsetClamp,
                                            rasterState.polygonOffsetFactor);
