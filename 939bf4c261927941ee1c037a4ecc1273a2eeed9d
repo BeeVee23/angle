@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48ef4b4_e4735349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-13T18:02:03Z",
+      "side": 1,
+      "message": "Please add regression tests. Otherwise there is no guarantee that this fix would be broken tomorrow.",
+      "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4166d38_609f3dcb",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-13T18:02:03Z",
+      "side": 1,
+      "message": "The front-end already no-ops a call like this, doesn\u0027t it?",
+      "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
