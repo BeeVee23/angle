@@ -142,6 +142,8 @@ constexpr angle::PackedEnumMap<QueueSubmitReason, const char *> kQueueSubmitReas
     {QueueSubmitReason::DrawOverlay, "Queue submission imminent due to drawing overlay"},
     {QueueSubmitReason::InitNonZeroMemory,
      "Queue submission imminent due to initializing non-zero memory"},
+    {QueueSubmitReason::TileMemoryFallback,
+     "Queue submission imminent because a VkImage needs to fall back from tile memory"},
 }};
 }  // namespace
 
