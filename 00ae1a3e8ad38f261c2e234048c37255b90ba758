@@ -16,6 +16,80 @@
       "message": "+Amirali as reviewers since shabi is in F2F.",
       "revId": "00ae1a3e8ad38f261c2e234048c37255b90ba758",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964a1836_2e97a3dd",
+        "filename": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4846,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-13T18:22:46Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 4846,
+        "startChar": 42,
+        "endLine": 4846,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adccab89_4545f5cf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+              "range": {
+                "startLine": 4812,
+                "startChar": 0,
+                "endLine": 4813,
+                "endChar": 0
+              },
+              "replacement": "    glBufferData(GL_ARRAY_BUFFER, kBufferSize, nullptr, GL_DYNAMIC_DRAW);\n"
+            },
+            {
+              "path": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+              "range": {
+                "startLine": 4846,
+                "startChar": 0,
+                "endLine": 4847,
+                "endChar": 0
+              },
+              "replacement": "        glBufferData(GL_ARRAY_BUFFER, 16, nullptr, GL_DYNAMIC_DRAW);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "00ae1a3e8ad38f261c2e234048c37255b90ba758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb00ca67_bff42e47",
+        "filename": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 4873,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-13T18:22:46Z",
+      "side": 1,
+      "message": "nit: `kBufferSize / sizeof(float)`?",
+      "range": {
+        "startLine": 4873,
+        "startChar": 20,
+        "endLine": 4873,
+        "endChar": 22
+      },
+      "revId": "00ae1a3e8ad38f261c2e234048c37255b90ba758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
