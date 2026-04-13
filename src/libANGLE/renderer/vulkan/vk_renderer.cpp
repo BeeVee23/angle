@@ -6849,6 +6849,8 @@ void Renderer::initFeatures(const vk::ExtensionNameList &deviceExtensionNames,
         isSamsung && driverVersion < angle::VersionTriple(25, 0, 0);
     ANGLE_FEATURE_CONDITION(&mFeatures, enableMergeClientAttribBuffer,
                             !isSamsungDriverWithVertexAttributePackingBug);
+
+    ANGLE_FEATURE_CONDITION(&mFeatures, simulateTileMemoryForTesting, true);
 }
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
