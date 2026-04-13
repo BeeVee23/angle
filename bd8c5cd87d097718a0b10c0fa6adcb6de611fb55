@@ -22,6 +22,30 @@
       },
       "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5201782e_e4caaa75",
+        "filename": "src/compiler/translator/ir/src/transform/broadcast_fragcolor.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-13T17:48:01Z",
+      "side": 1,
+      "message": "I tried the suggestion in Patchset 6, but the compilation failed:\n\n```\nerror[E0502]: cannot borrow `ir.meta` as immutable because it is also borrowed as mutable\n  --\u003e ../../src/compiler/translator/ir/src/transform/broadcast_fragcolor.rs:58:23\n   |\n49 |         let replacement \u003d ir.meta.get_variable_mut(original_id);\n   |                           ------- mutable borrow occurs here\n...\n58 |         let type_id \u003d ir.meta.get_pointee_type(replacement.type_id);\n   |                       ^^^^^^^                  ------------------- mutable borrow later used here\n   |                       |\n   |                       immutable borrow occurs here\n\n```",
+      "parentUuid": "2477db4f_ad170c04",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
