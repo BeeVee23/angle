@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4187a5f_f8a83359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-13T22:41:10Z",
+      "side": 1,
+      "message": "Hi guys, can you help me with a Fortify code review?",
+      "revId": "6410b51a1d2606ffcf35a025e0aa256352463949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
