@@ -70,6 +70,30 @@
       },
       "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d450c28e_576978a0",
+        "filename": "src/compiler/translator/ir/src/transform/broadcast_fragcolor.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-13T18:05:59Z",
+      "side": 1,
+      "message": "Yeah I tried the following:\n\n```\nlet precision \u003d replacement.precision;\nlet type_id \u003d ir.meta.get_pointee_type(replacement.type_id);\n```\n\nBut I get the same compilation error:\n\n```\nerror[E0502]: cannot borrow `ir.meta` as immutable because it is also borrowed as mutable\n  --\u003e ../../src/compiler/translator/ir/src/transform/broadcast_fragcolor.rs:59:23\n   |\n49 |         let replacement \u003d ir.meta.get_variable_mut(original_id);\n   |                           ------- mutable borrow occurs here\n...\n59 |         let type_id \u003d ir.meta.get_pointee_type(replacement.type_id);\n   |                       ^^^^^^^                  ------------------- mutable borrow later used here\n   |                       |\n   |                       immutable borrow occurs here\n\n```\n\nAnd I also tried the following, and it ends up with the the same compilation error:\n\n```\nlet precision \u003d replacement.precision;\nlet type_id \u003d ir.meta.get_pointee_type({replacement.type_id});\n```",
+      "parentUuid": "5ea90dfa_7b775e59",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
