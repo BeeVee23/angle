@@ -31,10 +31,6 @@ std::shared_ptr<ShaderTranslateTask> ShaderVk::compile(const gl::Context *contex
         // Extra initialization in spirv shader may affect performance.
         options->initializeUninitializedLocals = true;
 
-        // WebGL shaders may contain OOB array accesses which in turn cause undefined behavior,
-        // which may result in security issues. See https://crbug.com/1189110.
-        options->clampIndirectArrayBounds = true;
-
         if (mState.getShaderType() != gl::ShaderType::Compute)
         {
             options->initOutputVariables = true;

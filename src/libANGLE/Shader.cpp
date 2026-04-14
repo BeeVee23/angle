@@ -642,6 +642,7 @@ void Shader::compile(const Context *context, angle::JobResultExpectancy resultEx
         options.initSharedVariables        = true;
         options.rejectWebglShadersWithLargeVariables    = true;
         options.rejectWebglShadersWithUndefinedBehavior = true;
+        options.clampIndirectArrayBounds                = true;
     }
     else if (!context->isWebGL())
     {
