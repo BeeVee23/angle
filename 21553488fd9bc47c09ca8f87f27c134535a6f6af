@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5120189_44173bdf",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T07:13:47Z",
+      "side": 1,
+      "message": "Nice. How about we generalize this a bit so that we check that no two cases (including default) are the same?\n\nBased on your idea here, basically you need to calculate the \"histogram\" of case values and make sure they are all `1`. I bet there\u0027s a one-liner for it, lol",
+      "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
