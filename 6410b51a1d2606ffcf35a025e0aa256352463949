@@ -33,6 +33,29 @@
       "message": "Please add a regression test. Otherwise there is no guarantee the bug is not reintroduced.",
       "revId": "6410b51a1d2606ffcf35a025e0aa256352463949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a271e07_78f1abc0",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-14T14:19:20Z",
+      "side": 1,
+      "message": "Turn this into `ANGLE_TRY(startOcclusionQueryInRenderPass(query, true))` and remove the return. Then assign `mOcclusionQuery \u003d query` before the return instead of at the beginning.",
+      "range": {
+        "startLine": 2262,
+        "startChar": 8,
+        "endLine": 2267,
+        "endChar": 22
+      },
+      "revId": "6410b51a1d2606ffcf35a025e0aa256352463949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
