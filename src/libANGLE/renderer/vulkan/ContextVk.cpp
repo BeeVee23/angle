@@ -1393,7 +1393,8 @@ angle::Result ContextVk::onBindTexImage()
     //     current context, eglBindTexImage performs an implicit glFlush.
     //
     // To ensure the flush doesn't get deferred, explicitly submit any outstanding commands
-    return flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::EGLBindTexImage);
+    return endRenderPassFlushAndSubmitCommands(nullptr, nullptr,
+                                               QueueSubmitReason::EGLBindTexImage);
 }
 
 bool ContextVk::hasSomethingToFlush() const
@@ -1442,7 +1443,8 @@ angle::Result ContextVk::flushImpl(const gl::Context *context)
         // If the device is now idle, the pending work should be submitted.
         if (mRenderer->isInFlightCommandsEmpty())
         {
-            ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::GLFlush));
+            ANGLE_TRY(
+                endRenderPassFlushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::GLFlush));
             return angle::Result::Continue;
         }
     }
@@ -1459,7 +1461,7 @@ angle::Result ContextVk::flushImpl(const gl::Context *context)
         return mCurrentWindowSurface->onSharedPresentContextFlush(this);
     }
 
-    return flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::GLFlush);
+    return endRenderPassFlushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::GLFlush);
 }
 
 angle::Result ContextVk::flush(const gl::Context *context)
@@ -6025,7 +6027,8 @@ angle::Result ContextVk::onMakeCurrent(const gl::Context *context)
 
 angle::Result ContextVk::onUnMakeCurrent(const gl::Context *context)
 {
-    ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::ContextChange));
+    ANGLE_TRY(
+        endRenderPassFlushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::ContextChange));
     mCurrentWindowSurface = nullptr;
 
     if (mCurrentQueueSerialIndex != kInvalidQueueSerialIndex)
@@ -6052,8 +6055,8 @@ angle::Result ContextVk::onSurfaceUnMakeCurrent(WindowSurfaceVk *surface)
     {
         // May be nullptr if only used as a readSurface.
         ASSERT(mCurrentWindowSurface == surface || mCurrentWindowSurface == nullptr);
-        ANGLE_TRY(
-            flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::SurfaceUnMakeCurrent));
+        ANGLE_TRY(endRenderPassFlushAndSubmitCommands(nullptr, nullptr,
+                                                      QueueSubmitReason::SurfaceUnMakeCurrent));
         mCurrentWindowSurface = nullptr;
     }
     ASSERT(mCurrentWindowSurface == nullptr);
@@ -6076,8 +6079,8 @@ angle::Result ContextVk::onSurfaceUnMakeCurrent(OffscreenSurfaceVk *surface)
     // 5. UnMake the Context from current.
     // End RenderPass to avoid crash in the "RenderPassCommandBufferHelper::endRenderPass()".
     // Flush commands unconditionally even if surface is not used in the RenderPass to fix possible
-    // problems related to other accesses. "flushAndSubmitCommands()" is not required because
-    // "OffscreenSurfaceVk" uses GC.
+    // problems related to other accesses. "endRenderPassFlushAndSubmitCommands()" is not required
+    // because "OffscreenSurfaceVk" uses GC.
 
     // The above "onUnMakeCurrent()" may have already been called.
     if (mCurrentQueueSerialIndex != kInvalidQueueSerialIndex)
@@ -6790,8 +6793,8 @@ angle::Result ContextVk::releaseTextures(const gl::Context *context,
             ConvertImageAccessToGLImageLayout(mRenderer, image.getCurrentImageAccess());
     }
 
-    return flushAndSubmitCommands(nullptr, nullptr,
-                                  QueueSubmitReason::ImageUseThenReleaseToExternal);
+    return endRenderPassFlushAndSubmitCommands(nullptr, nullptr,
+                                               QueueSubmitReason::ImageUseThenReleaseToExternal);
 }
 
 vk::DynamicQueryPool *ContextVk::getQueryPool(gl::QueryType queryType)
@@ -7148,8 +7151,8 @@ angle::Result ContextVk::releaseBufferAllocation(vk::BufferHelper *bufferHelper)
 
     if (ANGLE_UNLIKELY(hasExcessPendingGarbage()))
     {
-        ANGLE_TRY(
-            flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::ExcessivePendingGarbage));
+        ANGLE_TRY(endRenderPassFlushAndSubmitCommands(nullptr, nullptr,
+                                                      QueueSubmitReason::ExcessivePendingGarbage));
     }
     return angle::Result::Continue;
 }
@@ -7460,9 +7463,10 @@ void ContextVk::prepareToSubmitAllCommands()
     finalizeAllForeignImages();
 }
 
-angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemaphore,
-                                                const vk::SharedExternalFence *externalFence,
-                                                QueueSubmitReason queueSubmitReason)
+angle::Result ContextVk::endRenderPassFlushAndSubmitCommands(
+    const vk::Semaphore *signalSemaphore,
+    const vk::SharedExternalFence *externalFence,
+    QueueSubmitReason queueSubmitReason)
 {
     // Even if render pass does not have any command, we may still need to submit it in case it has
     // CLEAR loadOp.
@@ -7481,13 +7485,13 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
         return angle::Result::Continue;
     }
 
-    ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::flushAndSubmitCommands");
+    ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::endRenderPassFlushAndSubmitCommands");
     if (someCommandsNeedFlush)
     {
         // If any of secondary command buffer not empty, we need to do flush
         // Avoid calling vkQueueSubmit() twice, since submitCommands() below will do that.
         ANGLE_TRY(
-            flushCommandsAndEndRenderPassWithoutSubmit(RenderPassClosureReason::SubmitCommands));
+            endRenderPassAndFlushCommandsWithoutSubmit(RenderPassClosureReason::SubmitCommands));
     }
     else if (someCommandAlreadyFlushedNeedsSubmit)
     {
@@ -7569,7 +7573,7 @@ angle::Result ContextVk::finishImpl(QueueSubmitReason queueSubmitReason)
 {
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::finishImpl");
 
-    ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, queueSubmitReason));
+    ANGLE_TRY(endRenderPassFlushAndSubmitCommands(nullptr, nullptr, queueSubmitReason));
 
     // You must have to wait for all queue indices ever used to finish. Just wait for
     // mLastSubmittedQueueSerial (which only contains current index) to finish is not enough, if it
@@ -7712,7 +7716,7 @@ angle::Result ContextVk::onImageReleaseToExternal(const vk::ImageHelper &image)
 {
     if (isRenderPassStartedAndUsesImage(image))
     {
-        return flushCommandsAndEndRenderPass(
+        return endRenderPassAndFlushCommands(
             RenderPassClosureReason::ImageUseThenReleaseToExternal);
     }
     return angle::Result::Continue;
@@ -7732,7 +7736,7 @@ angle::Result ContextVk::beginNewRenderPass(
     {
         // End any currently outstanding render pass. The render pass is normally closed before
         // reaching here for various reasons, except typically when UtilsVk needs to start one.
-        ANGLE_TRY(flushCommandsAndEndRenderPass(RenderPassClosureReason::NewRenderPass));
+        ANGLE_TRY(endRenderPassAndFlushCommands(RenderPassClosureReason::NewRenderPass));
     }
 
     // Now generate queueSerial for the renderPass.
@@ -7841,7 +7845,7 @@ uint32_t ContextVk::getCurrentViewCount() const
     return drawFBO->getRenderPassDesc().viewCount();
 }
 
-angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassClosureReason reason)
+angle::Result ContextVk::endRenderPassAndFlushCommandsWithoutSubmit(RenderPassClosureReason reason)
 {
     // Ensure we flush the RenderPass *after* the prior commands.
     ANGLE_TRY(flushOutsideRenderPassCommands());
@@ -7927,15 +7931,15 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassWithoutSubmit(RenderPassCl
     return angle::Result::Continue;
 }
 
-angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason reason)
+angle::Result ContextVk::endRenderPassAndFlushCommands(RenderPassClosureReason reason)
 {
     // The main reason we have mHasDeferredRenderPassFlush is not to break render pass just because
     // we want to issue a flush. So there must be a started RP if it is true. Otherwise we should
-    // just issue a flushAndSubmitCommands immediately instead of set mHasDeferredRenderPassFlush to
-    // true.
+    // just issue a endRenderPassFlushAndSubmitCommands immediately instead of set
+    // mHasDeferredRenderPassFlush to true.
     ASSERT(!mHasDeferredRenderPassFlush || mRenderPassCommands->started());
 
-    ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
+    ANGLE_TRY(endRenderPassAndFlushCommandsWithoutSubmit(reason));
 
     // In some cases, it is recommended to flush and submit the command buffer to boost performance
     // or avoid too much memory allocation.
@@ -7961,7 +7965,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
         return angle::Result::Continue;
     }
 
-    return flushAndSubmitCommands(nullptr, nullptr, submitReason);
+    return endRenderPassFlushAndSubmitCommands(nullptr, nullptr, submitReason);
 }
 
 angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirtyBitsIterator,
@@ -7970,7 +7974,7 @@ angle::Result ContextVk::flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirty
 {
     ASSERT(mRenderPassCommands->started());
 
-    ANGLE_TRY(flushCommandsAndEndRenderPass(reason));
+    ANGLE_TRY(endRenderPassAndFlushCommands(reason));
 
     // Set dirty bits that need processing on new render pass on the dirty bits iterator that's
     // being processed right now.
@@ -8019,9 +8023,10 @@ angle::Result ContextVk::onSyncObjectInit(vk::SyncHelper *syncHelper, SyncFenceS
     // pass).
     if (scope != SyncFenceScope::CurrentContextToShareGroup || !mRenderPassCommands->started())
     {
-        ANGLE_TRY(flushAndSubmitCommands(nullptr, nullptr, QueueSubmitReason::SyncObjectInit));
-        // Even if no commands is generated, and flushAndSubmitCommands bails out, queueSerial is
-        // valid since Context initialization. It will always test finished/signaled.
+        ANGLE_TRY(endRenderPassFlushAndSubmitCommands(nullptr, nullptr,
+                                                      QueueSubmitReason::SyncObjectInit));
+        // Even if no commands is generated, and endRenderPassFlushAndSubmitCommands bails out,
+        // queueSerial is valid since Context initialization. It will always test finished/signaled.
         ASSERT(mLastSubmittedQueueSerial.valid());
 
         // If src synchronization scope is all contexts (an ANGLE extension), set the syncHelper
@@ -8067,7 +8072,7 @@ angle::Result ContextVk::flushCommandsAndEndRenderPassIfDeferredSyncInit(
     }
 
     // If we have deferred glFlush call in the middle of render pass, flush them now.
-    return flushCommandsAndEndRenderPass(reason);
+    return endRenderPassAndFlushCommands(reason);
 }
 
 void ContextVk::addCommandBufferDiagnostics(const std::string &commandBufferDiagnostics)
@@ -8187,13 +8192,13 @@ angle::Result ContextVk::flushOutsideRenderPassCommands()
         ANGLE_PERF_WARNING(
             getDebug(), GL_DEBUG_SEVERITY_HIGH,
             "Running out of reserved outsideRenderPass queueSerial. ending renderPass now.");
-        // flushCommandsAndEndRenderPass will end up call back into this function again. We must
+        // endRenderPassAndFlushCommands will end up call back into this function again. We must
         // ensure mOutsideRenderPassCommands is empty so that it can early out.
         ASSERT(mOutsideRenderPassCommands->empty());
         // We used up all reserved serials. In order to maintain serial order (outsideRenderPass
         // must be smaller than render pass), we also endRenderPass here as well. This is not
         // expected to happen often in real world usage.
-        return flushCommandsAndEndRenderPass(
+        return endRenderPassAndFlushCommands(
             RenderPassClosureReason::OutOfReservedQueueSerialForOutsideCommands);
     }
     else
@@ -8587,7 +8592,7 @@ angle::Result ContextVk::flushCommandBuffersIfNecessary(const vk::CommandResourc
         // the render pass.  http://anglebug.com/42263557
         if (isRenderPassStartedAndUsesImage(*readImage.image))
         {
-            return flushCommandsAndEndRenderPass(RenderPassClosureReason::ImageUseThenOutOfRPRead);
+            return endRenderPassAndFlushCommands(RenderPassClosureReason::ImageUseThenOutOfRPRead);
         }
     }
 
@@ -8599,7 +8604,7 @@ angle::Result ContextVk::flushCommandBuffersIfNecessary(const vk::CommandResourc
     {
         if (isRenderPassStartedAndUsesImage(*readImageSubresource.image.image))
         {
-            return flushCommandsAndEndRenderPass(RenderPassClosureReason::ImageUseThenOutOfRPRead);
+            return endRenderPassAndFlushCommands(RenderPassClosureReason::ImageUseThenOutOfRPRead);
         }
     }
 
@@ -8608,7 +8613,7 @@ angle::Result ContextVk::flushCommandBuffersIfNecessary(const vk::CommandResourc
     {
         if (isRenderPassStartedAndUsesImage(*writeImage.image.image))
         {
-            return flushCommandsAndEndRenderPass(RenderPassClosureReason::ImageUseThenOutOfRPWrite);
+            return endRenderPassAndFlushCommands(RenderPassClosureReason::ImageUseThenOutOfRPWrite);
         }
     }
 
@@ -8619,7 +8624,7 @@ angle::Result ContextVk::flushCommandBuffersIfNecessary(const vk::CommandResourc
     {
         if (isRenderPassStartedAndUsesBufferForWrite(*readBuffer.buffer))
         {
-            return flushCommandsAndEndRenderPass(
+            return endRenderPassAndFlushCommands(
                 RenderPassClosureReason::BufferWriteThenOutOfRPRead);
         }
         else if (mOutsideRenderPassCommands->usesBufferForWrite(*readBuffer.buffer))
@@ -8633,7 +8638,7 @@ angle::Result ContextVk::flushCommandBuffersIfNecessary(const vk::CommandResourc
     {
         if (isRenderPassStartedAndUsesBuffer(*writeBuffer.buffer))
         {
-            return flushCommandsAndEndRenderPass(
+            return endRenderPassAndFlushCommands(
                 RenderPassClosureReason::BufferUseThenOutOfRPWrite);
         }
         else if (mOutsideRenderPassCommands->usesBuffer(*writeBuffer.buffer))
@@ -8680,7 +8685,7 @@ angle::Result ContextVk::endRenderPassIfUniformBufferReadAfterTransformFeedbackW
         vk::BufferHelper &buffer = vk::GetImpl(bufferBinding.get())->getBuffer();
         if (buffer.writtenByCommandBuffer(mCurrentTransformFeedbackQueueSerial))
         {
-            return flushCommandsAndEndRenderPass(
+            return endRenderPassAndFlushCommands(
                 RenderPassClosureReason::XfbWriteThenUniformBufferRead);
         }
     }
@@ -8718,7 +8723,7 @@ angle::Result ContextVk::endRenderPassIfComputeAccessAfterGraphicsImageAccess()
             // while it currently be bound and used by current compute program.
             if (isRenderPassStartedAndUsesImage(image))
             {
-                return flushCommandsAndEndRenderPass(
+                return endRenderPassAndFlushCommands(
                     RenderPassClosureReason::GraphicsTextureImageAccessThenComputeAccess);
             }
         }
@@ -8749,14 +8754,14 @@ angle::Result ContextVk::endRenderPassIfComputeAccessAfterGraphicsImageAccess()
         if (imageRenderPassUsageFlags[vk::RenderPassUsage::RenderTargetAttachment])
         {
             ASSERT(isRenderPassStartedAndUsesImage(image));
-            return flushCommandsAndEndRenderPass(
+            return endRenderPassAndFlushCommands(
                 RenderPassClosureReason::ImageAttachmentThenComputeRead);
         }
 
         // Take care of the read image layout transition require implicit synchronization.
         if (isRenderPassStartedAndUsesImage(image))
         {
-            return flushCommandsAndEndRenderPass(
+            return endRenderPassAndFlushCommands(
                 RenderPassClosureReason::GraphicsTextureImageAccessThenComputeAccess);
         }
     }
@@ -8814,7 +8819,7 @@ angle::Result ContextVk::switchToColorFramebufferFetchMode(bool hasColorFramebuf
     if (mRenderPassCommands->started())
     {
         ANGLE_TRY(
-            flushCommandsAndEndRenderPass(RenderPassClosureReason::FramebufferFetchEmulation));
+            endRenderPassAndFlushCommands(RenderPassClosureReason::FramebufferFetchEmulation));
     }
 
     // If there's a draw buffer bound, switch it to framebuffer fetch mode.  Every other framebuffer
@@ -8978,7 +8983,7 @@ angle::Result ContextVk::onVertexArrayChange(const gl::AttributesMask dirtyAttri
 
         if (breakRenderPass)
         {
-            ANGLE_TRY(flushCommandsAndEndRenderPass(
+            ANGLE_TRY(endRenderPassAndFlushCommands(
                 RenderPassClosureReason::XfbWriteThenVertexIndexBuffer));
         }
     }
@@ -9075,7 +9080,7 @@ angle::Result ContextVk::finalizeImagesWithTileMemory()
 
                 // Since this may called from submitCommands, use no submit version to avoid
                 // recursion.
-                ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(
+                ANGLE_TRY(endRenderPassAndFlushCommandsWithoutSubmit(
                     RenderPassClosureReason::TileMemorySimulatedClear));
                 ASSERT(mLastFlushedQueueSerial > mLastSubmittedQueueSerial);
 

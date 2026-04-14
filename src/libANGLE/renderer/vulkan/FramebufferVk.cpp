@@ -1595,7 +1595,7 @@ angle::Result FramebufferVk::blit(const gl::Context *context,
             // Otherwise the view serials would not reflect the render pass they are really used in.
             // http://crbug.com/1272266#c22
             ANGLE_TRY(
-                contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForBlit));
+                contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::PrepareForBlit));
 
             const vk::ImageView *copyImageView = nullptr;
             ANGLE_TRY(readRenderTarget->getCopyImageView(contextVk, &copyImageView));
@@ -2433,7 +2433,7 @@ angle::Result FramebufferVk::invalidateImpl(ContextVk *contextVk,
 
         if (closeRenderPass)
         {
-            ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+            ANGLE_TRY(contextVk->endRenderPassAndFlushCommands(
                 RenderPassClosureReason::ColorBufferWithEmulatedAlphaInvalidate));
         }
     }
@@ -3702,7 +3702,7 @@ angle::Result FramebufferVk::startNewRenderPass(ContextVk *contextVk,
                                                 vk::RenderPassCommandBuffer **commandBufferOut,
                                                 bool *renderPassDescChangedOut)
 {
-    ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::NewRenderPass));
+    ANGLE_TRY(contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::NewRenderPass));
 
     // Initialize RenderPass info.
     vk::AttachmentOpsArray renderPassAttachmentOps;

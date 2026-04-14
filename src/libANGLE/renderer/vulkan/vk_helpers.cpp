@@ -4323,7 +4323,7 @@ angle::Result QueryHelper::beginQuery(ContextVk *contextVk)
 {
     if (contextVk->hasStartedRenderPass())
     {
-        ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+        ANGLE_TRY(contextVk->endRenderPassAndFlushCommands(
             RenderPassClosureReason::BeginNonRenderPassQuery));
     }
 
@@ -4341,7 +4341,7 @@ angle::Result QueryHelper::endQuery(ContextVk *contextVk)
 {
     if (contextVk->hasStartedRenderPass())
     {
-        ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+        ANGLE_TRY(contextVk->endRenderPassAndFlushCommands(
             RenderPassClosureReason::EndNonRenderPassQuery));
     }
 
@@ -4400,7 +4400,7 @@ angle::Result QueryHelper::flushAndWriteTimestamp(ContextVk *contextVk)
     if (contextVk->hasStartedRenderPass())
     {
         ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::TimestampQuery));
+            contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::TimestampQuery));
     }
 
     CommandResources resources;
@@ -11336,7 +11336,7 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
     {
         // Make sure the render pass is closed, per UtilsVk::copyImage's requirements.
         ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
+            contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::PrepareForImageCopy));
 
         CommandResources resources;
         OutsideRenderPassCommandBuffer *commandBuffer;

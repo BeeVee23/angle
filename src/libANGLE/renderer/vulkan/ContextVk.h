@@ -486,9 +486,9 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
 
     angle::Result onIndexBufferChange(const vk::BufferHelper *currentIndexBuffer);
 
-    angle::Result flushAndSubmitCommands(const vk::Semaphore *semaphore,
-                                         const vk::SharedExternalFence *externalFence,
-                                         QueueSubmitReason queueSubmitReason);
+    angle::Result endRenderPassFlushAndSubmitCommands(const vk::Semaphore *semaphore,
+                                                      const vk::SharedExternalFence *externalFence,
+                                                      QueueSubmitReason queueSubmitReason);
 
     angle::Result finishImpl(QueueSubmitReason queueSubmitReason);
 
@@ -715,8 +715,8 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
                                   vk::RenderPassCommandBuffer **commandBufferOut,
                                   bool *renderPassDescChangedOut);
     angle::Result startNextSubpass();
-    angle::Result flushCommandsAndEndRenderPass(RenderPassClosureReason reason);
-    angle::Result flushCommandsAndEndRenderPassWithoutSubmit(RenderPassClosureReason reason);
+    angle::Result endRenderPassAndFlushCommands(RenderPassClosureReason reason);
+    angle::Result endRenderPassAndFlushCommandsWithoutSubmit(RenderPassClosureReason reason);
     angle::Result flushAndSubmitOutsideRenderPassCommands(QueueSubmitReason reason);
 
     angle::Result syncExternalMemory();
@@ -1347,7 +1347,7 @@ class ContextVk : public ContextImpl, public vk::Context, public MultisampleText
     void dumpCommandStreamDiagnostics();
     angle::Result flushOutsideRenderPassCommands();
     // Flush commands and end render pass without setting any dirty bits.
-    // flushCommandsAndEndRenderPass() and flushDirtyGraphicsRenderPass() will set the dirty bits
+    // endRenderPassAndFlushCommands() and flushDirtyGraphicsRenderPass() will set the dirty bits
     // directly or through the iterator respectively.  Outside those two functions, this shouldn't
     // be called directly.
     angle::Result flushDirtyGraphicsRenderPass(DirtyBits::Iterator *dirtyBitsIterator,
@@ -1713,7 +1713,7 @@ ANGLE_INLINE angle::Result ContextVk::endRenderPassIfTransformFeedbackBuffer(
         return angle::Result::Continue;
     }
 
-    return flushCommandsAndEndRenderPass(RenderPassClosureReason::XfbWriteThenVertexIndexBuffer);
+    return endRenderPassAndFlushCommands(RenderPassClosureReason::XfbWriteThenVertexIndexBuffer);
 }
 
 ANGLE_INLINE angle::Result ContextVk::onIndexBufferChange(

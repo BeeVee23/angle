@@ -2679,8 +2679,9 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
         mDepthStencilImage.invalidateEntireLevelStencilContent(contextVk, gl::LevelIndex(0));
     }
 
-    ANGLE_TRY(contextVk->flushAndSubmitCommands(shouldDrawOverlay ? nullptr : &presentSemaphore,
-                                                nullptr, QueueSubmitReason::EGLSwapBuffers));
+    ANGLE_TRY(contextVk->endRenderPassFlushAndSubmitCommands(
+        shouldDrawOverlay ? nullptr : &presentSemaphore, nullptr,
+        QueueSubmitReason::EGLSwapBuffers));
 
     if (shouldDrawOverlay)
     {
@@ -2689,8 +2690,8 @@ angle::Result WindowSurfaceVk::prePresentSubmit(ContextVk *contextVk,
 
         ANGLE_TRY(recordPresentLayoutBarrierIfNecessary(contextVk));
 
-        ANGLE_TRY(contextVk->flushAndSubmitCommands(&presentSemaphore, nullptr,
-                                                    QueueSubmitReason::DrawOverlay));
+        ANGLE_TRY(contextVk->endRenderPassFlushAndSubmitCommands(&presentSemaphore, nullptr,
+                                                                 QueueSubmitReason::DrawOverlay));
     }
 
     ASSERT(image.image->getCurrentImageAccess() ==

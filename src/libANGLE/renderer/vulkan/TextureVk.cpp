@@ -1439,7 +1439,7 @@ angle::Result TextureVk::copyImage(const gl::Context *context,
 
         // Use a draw copy for format conversion.
         ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
+            contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::PrepareForImageCopy));
 
         vk::DeviceScoped<vk::ImageView> sourceCopyView(contextVk->getDevice());
         gl::TextureType sourceCopyTextureType =
@@ -1689,7 +1689,7 @@ angle::Result TextureVk::copySubImageImpl(const gl::Context *context,
         // Otherwise the view serials would not reflect the render pass they are really used in.
         // http://crbug.com/1272266#c22
         ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
+            contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::PrepareForImageCopy));
 
         const vk::ImageView *copyImageView = nullptr;
         ANGLE_TRY(colorReadRT->getCopyImageView(contextVk, &copyImageView));
@@ -1756,7 +1756,7 @@ angle::Result TextureVk::copySubTextureImpl(ContextVk *contextVk,
         // Otherwise the view serials would not reflect the render pass they are really used in.
         // http://crbug.com/1272266#c22
         ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
+            contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::PrepareForImageCopy));
 
         return copySubImageImplWithDraw(
             contextVk, offsetImageIndex, dstOffset, dstVkFormat, sourceLevelGL, sourceBox, false,
@@ -3121,7 +3121,7 @@ angle::Result TextureVk::reinitImageAsRenderable(ContextVk *contextVk, const vk:
         // Otherwise the view serials would not reflect the render pass they are really used in.
         // http://crbug.com/1272266#c22
         ANGLE_TRY(
-            contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::PrepareForImageCopy));
+            contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::PrepareForImageCopy));
 
         return copySubImageImplWithDraw(contextVk, index, gl::kOffsetZero, format, sourceLevelGL,
                                         sourceBox, false, false, false, false, mImage,

@@ -35,7 +35,7 @@ instance.
  * `onRenderPassFinished`: Puts render pass into inactive state where you can not record more
    commands into secondary command buffer, except in some special cases where ANGLE does some
 optimization internally.
- * `flushCommandsAndEndRenderPassWithoutSubmit`: Marks the end of render pass. It flushes secondary
+ * `endRenderPassAndFlushCommandsWithoutSubmit`: Marks the end of render pass. It flushes secondary
    command buffer into vulkan's primary command buffer, puts secondary command buffer back to
 unstarted state and then goes into recycler for reuse.
 

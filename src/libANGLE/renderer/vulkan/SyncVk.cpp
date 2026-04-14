@@ -445,8 +445,8 @@ angle::Result SyncHelperNativeFence::initializeWithFd(ContextVk *contextVk, int 
       with the newly created sync object.
     */
     // Flush current pending set of commands providing the fence...
-    ANGLE_TRY(contextVk->flushAndSubmitCommands(nullptr, &mExternalFence,
-                                                QueueSubmitReason::SyncObjectWithFdInit));
+    ANGLE_TRY(contextVk->endRenderPassFlushAndSubmitCommands(
+        nullptr, &mExternalFence, QueueSubmitReason::SyncObjectWithFdInit));
 
     ANGLE_VK_TRY(contextVk, mExternalFence->getFenceFdStatus());
 
@@ -477,8 +477,8 @@ angle::Result SyncHelperNativeFence::prepareForClientWait(ErrorContext *context,
 
     if (flushCommands && contextVk)
     {
-        ANGLE_TRY(contextVk->flushAndSubmitCommands(nullptr, nullptr,
-                                                    QueueSubmitReason::SyncObjectClientWait));
+        ANGLE_TRY(contextVk->endRenderPassFlushAndSubmitCommands(
+            nullptr, nullptr, QueueSubmitReason::SyncObjectClientWait));
     }
 
     *resultOut = VK_INCOMPLETE;

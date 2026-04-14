@@ -2232,7 +2232,7 @@ angle::Result UtilsVk::clearTexture(ContextVk *contextVk,
     // closed and the render area grows due to scissor change, the clear area unexpectedly changes.
     // This can be avoided if the scissor code takes LOAD_OP_CLEAR into account before deciding to
     // grow the render pass's render area.
-    return contextVk->flushCommandsAndEndRenderPass(
+    return contextVk->endRenderPassAndFlushCommands(
         RenderPassClosureReason::TemporaryForClearTexture);
 }
 
@@ -2717,7 +2717,7 @@ angle::Result UtilsVk::clearFramebuffer(ContextVk *contextVk,
     // render pass.
     if (isTransformFeedbackActiveUnpaused)
     {
-        ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+        ANGLE_TRY(contextVk->endRenderPassAndFlushCommands(
             RenderPassClosureReason::XfbResumeAfterDrawBasedClear));
     }
     else
@@ -2826,7 +2826,7 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
     contextVk->addGarbage(&destViewObject);
 
     // Close the render pass for this temporary framebuffer.
-    return contextVk->flushCommandsAndEndRenderPass(
+    return contextVk->endRenderPassAndFlushCommands(
         RenderPassClosureReason::TemporaryForImageClear);
 }
 
@@ -3588,7 +3588,7 @@ angle::Result UtilsVk::copyImageFromTileMemory(ContextVk *contextVk,
     vk::ImageView stencilViewObject = srcStencilView.release();
     contextVk->addGarbage(&stencilViewObject);
 
-    ANGLE_TRY(contextVk->flushCommandsAndEndRenderPassWithoutSubmit(
+    ANGLE_TRY(contextVk->endRenderPassAndFlushCommandsWithoutSubmit(
         RenderPassClosureReason::TileMemorySimulatedClear));
 
     return angle::Result::Continue;
@@ -3829,7 +3829,7 @@ angle::Result UtilsVk::copyImage(ContextVk *contextVk,
     commandBuffer->draw(3, 0);
 
     // Close the render pass for this temporary framebuffer.
-    return contextVk->flushCommandsAndEndRenderPass(RenderPassClosureReason::TemporaryForImageCopy);
+    return contextVk->endRenderPassAndFlushCommands(RenderPassClosureReason::TemporaryForImageCopy);
 }
 
 angle::Result UtilsVk::copyImageBits(ContextVk *contextVk,
@@ -4656,7 +4656,7 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
         }
 
         // Close the render pass for this temporary framebuffer.
-        ANGLE_TRY(contextVk->flushCommandsAndEndRenderPass(
+        ANGLE_TRY(contextVk->endRenderPassAndFlushCommands(
             RenderPassClosureReason::GenerateMipmapWithDraw));
 
         srcLevelVk = dstLevelVk;
@@ -5093,7 +5093,7 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
     }
 
     // Close the render pass for this temporary framebuffer.
-    return contextVk->flushCommandsAndEndRenderPass(
+    return contextVk->endRenderPassAndFlushCommands(
         RenderPassClosureReason::TemporaryForOverlayDraw);
 }
 

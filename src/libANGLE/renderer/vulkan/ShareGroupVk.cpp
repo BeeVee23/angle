@@ -436,7 +436,7 @@ void ShareGroupVk::finalizeImageLayoutInAllSharedContexts(vk::ImageHelper *image
                 // out so that VVL will not complain. Note that one image used in two contexts
                 // simultaneously is a bit tricky, this is not rock solid to avoid image layout VVL,
                 // but should solve some usage cases at least.
-                (void)sharedContextVk->flushAndSubmitCommands(
+                (void)sharedContextVk->endRenderPassFlushAndSubmitCommands(
                     nullptr, nullptr, QueueSubmitReason::ForeignImageRelease);
                 ASSERT(!sharedContextVk->hasForeignImagesToTransition());
             }
