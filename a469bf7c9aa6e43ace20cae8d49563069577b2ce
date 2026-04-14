@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6989b4e_c77d7773",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-14T18:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efe834e_2cbe9d86",
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59f8f069_fbb90d5d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-14T07:21:06Z",
       "side": 1,
       "message": "nit: Nothing secret in this issue, would you mind moving it to the public component?\n\n```suggestion\nBug: angleproject:499347835\n```",
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd9bb98_3cf92a6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-14T18:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59f8f069_fbb90d5d",
       "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4decf16_88f6baef",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-14T18:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a820994_999ca31e",
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21ee9dbf_6e6dd1fa",
@@ -65,6 +119,30 @@
       "writtenOn": "2026-04-14T17:38:50Z",
       "side": 1,
       "message": "The name is a bit redandent (see the two \"enable\"). Suggest name the feature flag to `swapchainDeferredMemoryAllocation`",
+      "range": {
+        "startLine": 1774,
+        "startChar": 32,
+        "endLine": 1774,
+        "endChar": 79
+      },
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e022d5_434f921c",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-14T18:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21ee9dbf_6e6dd1fa",
       "range": {
         "startLine": 1774,
         "startChar": 32,
