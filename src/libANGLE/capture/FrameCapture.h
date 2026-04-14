@@ -973,7 +973,7 @@ class FrameCaptureShared final : angle::NonCopyable
         return (mDeferredLinkPrograms.find(programID) != mDeferredLinkPrograms.end());
     }
 
-    static bool isRuntimeEnabled();
+    bool isRuntimeEnabled();
 
     void resetCaptureStartEndFrames()
     {
@@ -1054,8 +1054,8 @@ class FrameCaptureShared final : angle::NonCopyable
     BinaryFileIndexInfo mIndexInfo;
 
     bool mEnabled;
-    static bool mRuntimeEnabled;
-    static bool mRuntimeInitialized;
+    bool mRuntimeEnabled;
+    bool mRuntimeInitialized;
     bool mSerializeStateEnabled;
     std::string mOutDirectory;
     std::string mCaptureLabel;
@@ -1155,12 +1155,12 @@ void CaptureGLCallToFrameCapture(CaptureFuncT captureFunc,
                                  gl::Context *context,
                                  ArgsT... captureParams)
 {
-    if (!FrameCaptureShared::isRuntimeEnabled())
+    FrameCaptureShared *frameCaptureShared = context->getShareGroup()->getFrameCaptureShared();
+    if (!frameCaptureShared->isRuntimeEnabled())
     {
         // Return immediately to reduce overhead of compile-time flag
         return;
     }
-    FrameCaptureShared *frameCaptureShared = context->getShareGroup()->getFrameCaptureShared();
 
     // EGL calls are protected by the global context mutex but only a subset of GL calls
     // are so protected. Ensure FrameCaptureShared access thread safety by using a
@@ -1192,11 +1192,6 @@ void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
                                   egl::Thread *thread,
                                   ArgsT... captureParams)
 {
-    if (!FrameCaptureShared::isRuntimeEnabled())
-    {
-        // Return immediately to reduce overhead of compile-time flag
-        return;
-    }
     gl::Context *context = thread->getContext();
     if (!context)
     {
@@ -1216,10 +1211,17 @@ void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
             return;
         }
     }
-    std::lock_guard<egl::ContextMutex> lock(context->getContextMutex());
 
     angle::FrameCaptureShared *frameCaptureShared =
         context->getShareGroup()->getFrameCaptureShared();
+    if (!frameCaptureShared->isRuntimeEnabled())
+    {
+        // Return immediately to reduce overhead of compile-time flag
+        return;
+    }
+
+    std::lock_guard<egl::ContextMutex> lock(context->getContextMutex());
+
     if (!frameCaptureShared->isCapturing())
     {
         return;
@@ -1233,13 +1235,13 @@ void CaptureEGLCallToFrameCapture(CaptureFuncT captureFunc,
 template <typename CaptureFuncT, typename... ArgsT>
 void CaptureCLCallToFrameCapture(CaptureFuncT captureFunc, bool isCallValid, ArgsT... captureParams)
 {
-    if (!FrameCaptureShared::isRuntimeEnabled())
+    angle::FrameCaptureShared *frameCaptureShared =
+        cl::Platform::GetDefault()->getFrameCaptureShared();
+    if (!frameCaptureShared || !frameCaptureShared->isRuntimeEnabled())
     {
         // Return immediately to reduce overhead of compile-time flag
         return;
     }
-    angle::FrameCaptureShared *frameCaptureShared =
-        cl::Platform::GetDefault()->getFrameCaptureShared();
     std::lock_guard<angle::SimpleMutex> lock(frameCaptureShared->getFrameCaptureMutex());
     if (!frameCaptureShared || !frameCaptureShared->isCapturing())
     {

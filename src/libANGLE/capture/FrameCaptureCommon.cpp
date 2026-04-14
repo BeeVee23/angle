@@ -424,6 +424,8 @@ void FrameCapture::reset()
 
 FrameCaptureShared::FrameCaptureShared()
     : mEnabled(true),
+      mRuntimeEnabled(false),
+      mRuntimeInitialized(false),
       mSerializeStateEnabled(false),
       mCompression(true),
       mClientVertexArrayData{},
@@ -670,8 +672,8 @@ bool FrameCaptureShared::isRuntimeEnabled()
         return true;
     }
 
-    uint32_t mCaptureStartFrame = 1;
-    uint32_t mCaptureEndFrame   = 0;
+    uint32_t captureStartFrame = 1;
+    uint32_t captureEndFrame   = 0;
     std::string enabledFromEnv =
         GetEnvironmentVarOrUnCachedAndroidProperty(kEnabledVarName, kAndroidEnabled);
 
@@ -679,39 +681,39 @@ bool FrameCaptureShared::isRuntimeEnabled()
         GetEnvironmentVarOrUnCachedAndroidProperty(kFrameStartVarName, kAndroidFrameStart);
     if (!startFromEnv.empty())
     {
-        mCaptureStartFrame = atoi(startFromEnv.c_str());
+        captureStartFrame = atoi(startFromEnv.c_str());
     }
-    if (mCaptureStartFrame < 1)
+    if (captureStartFrame < 1)
     {
-        mCaptureStartFrame = 1;
+        captureStartFrame = 1;
     }
 
     std::string endFromEnv =
         GetEnvironmentVarOrUnCachedAndroidProperty(kFrameEndVarName, kAndroidFrameEnd);
     if (!endFromEnv.empty())
     {
-        mCaptureEndFrame = atoi(endFromEnv.c_str());
+        captureEndFrame = atoi(endFromEnv.c_str());
     }
 
-    uint32_t mCaptureTrigger = 0;
+    uint32_t captureTrigger = 0;
     std::string captureTriggerFromEnv =
         GetEnvironmentVarOrUnCachedAndroidProperty(kTriggerVarName, kAndroidTrigger);
     if (!captureTriggerFromEnv.empty())
     {
-        mCaptureTrigger = atoi(captureTriggerFromEnv.c_str());
+        captureTrigger = atoi(captureTriggerFromEnv.c_str());
     }
 
-    uint32_t mEndCapture = 0;
+    uint32_t endCapture = 0;
     std::string endCaptureFromEnv =
         GetEnvironmentVarOrUnCachedAndroidProperty(kEndCaptureVarName, kAndroidEndCapture);
     if (!endCaptureFromEnv.empty())
     {
-        mEndCapture = atoi(endCaptureFromEnv.c_str());
+        endCapture = atoi(endCaptureFromEnv.c_str());
     }
 
-    mRuntimeEnabled = enabledFromEnv != "0" &&
-                      (mCaptureTrigger || mEndCapture ||
-                       (mCaptureEndFrame != 0 && mCaptureEndFrame >= mCaptureStartFrame));
+    mRuntimeEnabled =
+        enabledFromEnv != "0" && (captureTrigger || endCapture ||
+                                  (captureEndFrame != 0 && captureEndFrame >= captureStartFrame));
 
     mRuntimeInitialized = true;
     return mRuntimeEnabled;
@@ -1132,9 +1134,6 @@ void AddComment(std::vector<CallCapture> *outCalls, const std::string &comment)
     commentParamBuffer.addParam(std::move(commentParam));
     outCalls->emplace_back("Comment", std::move(commentParamBuffer));
 }
-
-bool FrameCaptureShared::mRuntimeEnabled     = false;
-bool FrameCaptureShared::mRuntimeInitialized = false;
 
 void FrameCaptureShared::getOutputDirectory()
 {
