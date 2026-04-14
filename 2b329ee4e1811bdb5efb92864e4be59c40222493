@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c026a38_3b32eecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4043191
+      },
+      "writtenOn": "2026-04-14T18:10:45Z",
+      "side": 1,
+      "message": "Comment removed by: Gregory Nisbet; Reason: spam",
+      "revId": "2b329ee4e1811bdb5efb92864e4be59c40222493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
