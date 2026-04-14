@@ -569,6 +569,18 @@ void WriteParamValueReplay<ParamType::TEGLClientBuffer>(std::ostream &os,
 }
 
 template <>
+void WriteParamValueReplay<ParamType::TEGLNativeWindowType>(std::ostream &os,
+                                                            const CallCapture &call,
+                                                            EGLNativeWindowType value)
+{
+#if defined(ANGLE_PLATFORM_ANDROID)
+    os << "(ANativeWindow *)" << value;
+#else
+    os << value;
+#endif
+}
+
+template <>
 void WriteParamValueReplay<ParamType::Tegl_SyncID>(std::ostream &os,
                                                    const CallCapture &call,
                                                    egl::SyncID value)

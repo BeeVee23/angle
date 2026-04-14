@@ -374,7 +374,10 @@ template <>
 void WriteParamValueReplay<ParamType::TEGLClientBuffer>(std::ostream &os,
                                                         const CallCapture &call,
                                                         EGLClientBuffer value);
-
+template <>
+void WriteParamValueReplay<ParamType::TEGLNativeWindowType>(std::ostream &os,
+                                                            const CallCapture &call,
+                                                            EGLNativeWindowType value);
 template <>
 void WriteParamValueReplay<ParamType::TEGLAttribPointer>(std::ostream &os,
                                                          const CallCapture &call,
