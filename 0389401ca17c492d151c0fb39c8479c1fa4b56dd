@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754927c9_a9f11ae2",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-14T17:21:10Z",
+      "side": 1,
+      "message": "This can be slightly more efficient:\n```\nconst angle::Format \u0026intendedFormat \u003d depthStencilRenderTarget-\u003egetImageIntendedFormat();\nconst angle::Format \u0026actualFormat   \u003d depthStencilRenderTarget-\u003egetImageActualFormat();\nif (intendedFormat.depthBits \u003d\u003d 24 \u0026\u0026 actualFormat.isFloat())\n```",
+      "range": {
+        "startLine": 3146,
+        "startChar": 8,
+        "endLine": 3155,
+        "endChar": 0
+      },
+      "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
