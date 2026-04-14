@@ -94,6 +94,30 @@
       },
       "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449c1456_f64c838e",
+        "filename": "src/compiler/translator/ir/src/transform/broadcast_fragcolor.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T07:08:36Z",
+      "side": 1,
+      "message": "Unfortunate how the borrow checker can\u0027t understand this is safe 😞",
+      "parentUuid": "d450c28e_576978a0",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "bd8c5cd87d097718a0b10c0fa6adcb6de611fb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
