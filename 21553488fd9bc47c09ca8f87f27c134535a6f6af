@@ -16,6 +16,24 @@
       "message": "Nice. How about we generalize this a bit so that we check that no two cases (including default) are the same?\n\nBased on your idea here, basically you need to calculate the \"histogram\" of case values and make sure they are all `1`. I bet there\u0027s a one-liner for it, lol",
       "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bed52e3_f10270d5",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-14T21:31:59Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I have updated the code to verify there are no duplicated case values. However, it does not print the error message that points to which specific case value is duplicated, would you mind taking a look and see if it\u0027s fine?",
+      "parentUuid": "d5120189_44173bdf",
+      "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
