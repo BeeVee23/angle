@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7b06d5_0e8a0e1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-14T14:15:21Z",
+      "side": 1,
+      "message": "How difficult will it be to do the proper fix? Possibly adding another \"program serial\" to the cache key for the conversion buffer?",
+      "revId": "6b7b47c3e0d3d00296fb37373870e115918b1ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
