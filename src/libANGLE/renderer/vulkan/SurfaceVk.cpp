@@ -393,22 +393,34 @@ VkRectLayerKHR ToVkRectLayer(const EGLint *eglRect,
     return rect;
 }
 
+angle::Result GetVkPresentModes(vk::ErrorContext *context,
+                                VkPhysicalDevice physicalDevice,
+                                VkSurfaceKHR surface,
+                                std::vector<VkPresentModeKHR> *outVkPresentModes)
+{
+    uint32_t presentModeCount = 0;
+    ANGLE_VK_TRY(context, vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface,
+                                                                    &presentModeCount, nullptr));
+    ASSERT(presentModeCount > 0);
+
+    outVkPresentModes->resize(presentModeCount);
+    ANGLE_VK_TRY(context,
+                 vkGetPhysicalDeviceSurfacePresentModesKHR(
+                     physicalDevice, surface, &presentModeCount, outVkPresentModes->data()));
+
+    return angle::Result::Continue;
+}
+
 angle::Result GetPresentModes(DisplayVk *displayVk,
                               VkPhysicalDevice physicalDevice,
                               VkSurfaceKHR surface,
                               std::vector<vk::PresentMode> *outPresentModes)
 {
+    std::vector<VkPresentModeKHR> vkPresentModes;
+    ANGLE_TRY(GetVkPresentModes(displayVk, physicalDevice, surface, &vkPresentModes));
+    ASSERT(vkPresentModes.size() > 0);
 
-    uint32_t presentModeCount = 0;
-    ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface,
-                                                                      &presentModeCount, nullptr));
-    ASSERT(presentModeCount > 0);
-
-    std::vector<VkPresentModeKHR> vkPresentModes(presentModeCount);
-    ANGLE_VK_TRY(displayVk, vkGetPhysicalDeviceSurfacePresentModesKHR(
-                                physicalDevice, surface, &presentModeCount, vkPresentModes.data()));
-
-    outPresentModes->resize(presentModeCount);
+    outPresentModes->resize(vkPresentModes.size());
     std::transform(begin(vkPresentModes), end(vkPresentModes), begin(*outPresentModes),
                    vk::ConvertVkPresentModeToPresentMode);
 
@@ -2045,6 +2057,25 @@ angle::Result WindowSurfaceVk::queryAndAdjustSurfaceCaps(
                 // Drop anything ANGLE can't handle.
                 std::erase_if(*compatiblePresentModesOut,
                               [](VkPresentModeKHR mode) { return !IsKnownAnglePresentMode(mode); });
+
+                // The output compatible present modes must be a subset of the supported present
+                // modes for the physical device.
+                {
+                    size_t compatiblePresentModesCount = compatiblePresentModesOut->size();
+                    std::vector<VkPresentModeKHR> vkPresentModes(compatiblePresentModesCount);
+                    ANGLE_TRY(
+                        GetVkPresentModes(context, physicalDevice, mSurface, &vkPresentModes));
+
+                    std::erase_if(
+                        *compatiblePresentModesOut, [&vkPresentModes](VkPresentModeKHR mode) {
+                            return std::find(vkPresentModes.begin(), vkPresentModes.end(), mode) ==
+                                   vkPresentModes.end();
+                        });
+                    if (compatiblePresentModesCount != compatiblePresentModesOut->size())
+                    {
+                        WARN() << "Unsupported present modes detected and removed.";
+                    }
+                }
 
                 // Ensure at least one mode remains.
                 ASSERT(!compatiblePresentModesOut->empty());
