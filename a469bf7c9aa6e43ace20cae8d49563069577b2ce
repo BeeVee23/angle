@@ -50,6 +50,29 @@
       "message": "```suggestion\n            \"issue\": \"https://anglebug.com/499347835\"\n```",
       "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ee9dbf_6e6dd1fa",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-14T17:38:50Z",
+      "side": 1,
+      "message": "The name is a bit redandent (see the two \"enable\"). Suggest name the feature flag to `swapchainDeferredMemoryAllocation`",
+      "range": {
+        "startLine": 1774,
+        "startChar": 32,
+        "endLine": 1774,
+        "endChar": 79
+      },
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
