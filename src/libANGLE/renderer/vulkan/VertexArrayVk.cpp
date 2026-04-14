@@ -357,10 +357,13 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     // format size. The data size must be within the source buffer's limit.
     VkDeviceSize intendedSrcDataSize =
         static_cast<VkDeviceSize>((maxNumVertices - 1) * srcStride) + srcFormatSize;
-    if (intendedSrcDataSize > srcBufferSize)
+    if (intendedSrcDataSize > static_cast<VkDeviceSize>(srcLength))
     {
-        maxNumVertices = static_cast<size_t>(srcBufferSize / srcStride);
-        ASSERT(maxNumVertices != 0);
+        maxNumVertices = static_cast<size_t>(srcLength) / srcStride;
+        if (maxNumVertices == 0)
+        {
+            return angle::Result::Continue;
+        }
     }
 
     // Allocate buffer for results
@@ -431,6 +434,15 @@ void CalculateOffsetAndVertexCountForDirtyRange(BufferVk *bufferVk,
 
     // Calculate numVertices to convert
     size_t numVertices = GetVertexCountForRange(srcLength, srcFormatSize, srcStride);
+    if (numVertices > 0)
+    {
+        VkDeviceSize intendedDataSize =
+            static_cast<VkDeviceSize>((numVertices - 1) * srcStride) + srcFormatSize;
+        if (intendedDataSize > static_cast<VkDeviceSize>(srcLength))
+        {
+            numVertices = static_cast<size_t>(srcLength) / srcStride;
+        }
+    }
 
     *numVerticesOut = static_cast<uint32_t>(numVertices);
     *srcOffsetOut   = static_cast<uint32_t>(srcOffset);
