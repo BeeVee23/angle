@@ -16,6 +16,23 @@
       "message": "Hi guys, can you help me with a Fortify code review?",
       "revId": "6410b51a1d2606ffcf35a025e0aa256352463949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3993700b_b521bb06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T09:46:49Z",
+      "side": 1,
+      "message": "Please add a regression test. Otherwise there is no guarantee the bug is not reintroduced.",
+      "revId": "6410b51a1d2606ffcf35a025e0aa256352463949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
