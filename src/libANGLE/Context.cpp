@@ -1032,18 +1032,37 @@ egl::Error Context::onDestroy(const egl::Display *display)
 void Context::releaseSharedObjects()
 {
     mState.mBufferManager->release(this);
+    mState.mBufferManager = nullptr;
+
     // mProgramPipelineManager must be before mShaderProgramManager to give each
     // PPO the chance to release any references they have to the Programs that
     // are bound to them before the Programs are released()'ed.
     mState.mProgramPipelineManager->release(this);
+    mState.mProgramPipelineManager = nullptr;
+
     mState.mShaderProgramManager->release(this);
+    mState.mShaderProgramManager = nullptr;
+
     mState.mTextureManager->release(this);
+    mState.mTextureManager = nullptr;
+
     mState.mRenderbufferManager->release(this);
+    mState.mRenderbufferManager = nullptr;
+
     mState.mSamplerManager->release(this);
+    mState.mSamplerManager = nullptr;
+
     mState.mSyncManager->release(this);
+    mState.mSyncManager = nullptr;
+
     mState.mFramebufferManager->release(this);
+    mState.mFramebufferManager = nullptr;
+
     mState.mMemoryObjectManager->release(this);
+    mState.mMemoryObjectManager = nullptr;
+
     mState.mSemaphoreManager->release(this);
+    mState.mSemaphoreManager = nullptr;
 }
 
 Context::~Context() {}
@@ -10113,6 +10132,74 @@ void Context::onActiveTransformFeedbackChange()
     mStateCache.onActiveTransformFeedbackChange(this);
     // This can only be called from current context since transform feedback are per context.
     mPrivateStateCache.invalidateCachedBasicDrawElementsError();
+}
+
+bool Context::isBindGeneratesResourceEnabled() const
+{
+    return mState.isBindGeneratesResourceEnabled();
+}
+
+void Context::onBufferDestroy(const Buffer *buffer) const
+{
+    if (mState.mBufferManager == nullptr)
+    {
+        return;
+    }
+    mState.mBufferManager->recycleHandle(buffer->id());
+}
+
+void Context::onTextureDestroy(const Texture *texture) const
+{
+    if (mState.mTextureManager == nullptr)
+    {
+        return;
+    }
+    mState.mTextureManager->recycleHandle(texture->id());
+}
+
+void Context::onRenderbufferDestroy(const Renderbuffer *renderBuffer) const
+{
+    if (mState.mRenderbufferManager == nullptr)
+    {
+        return;
+    }
+    mState.mRenderbufferManager->recycleHandle(renderBuffer->id());
+}
+
+void Context::onSamplerDestroy(const Sampler *sampler) const
+{
+    if (mState.mSamplerManager == nullptr)
+    {
+        return;
+    }
+    mState.mSamplerManager->recycleHandle(sampler->id());
+}
+
+void Context::onSyncDestroy(const Sync *sync) const
+{
+    if (mState.mSyncManager == nullptr)
+    {
+        return;
+    }
+    mState.mSyncManager->recycleHandle(sync->id());
+}
+
+void Context::onFramebufferDestroy(const Framebuffer *framebuffer) const
+{
+    if (mState.mFramebufferManager == nullptr)
+    {
+        return;
+    }
+    mState.mFramebufferManager->recycleHandle(framebuffer->id());
+}
+
+void Context::onProgramPipelineDestroy(const ProgramPipeline *programPipeline) const
+{
+    if (mState.mProgramPipelineManager == nullptr)
+    {
+        return;
+    }
+    mState.mProgramPipelineManager->recycleHandle(programPipeline->id());
 }
 
 // ErrorSet implementation.
