@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b4e5b9_e9b609c3",
+        "filename": "src/libANGLE/renderer/vulkan/SurfaceVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T07:17:08Z",
+      "side": 1,
+      "message": "Is `vkPresentModes` any different from `mPresentModes` here?",
+      "revId": "8a1b0edd1fc18b56944c53481153a8a84c78e0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
