@@ -304,9 +304,7 @@ size_t GetVertexCountForRange(GLint64 srcBufferBytes,
         return 0;
     }
 
-    size_t numVertices =
-        static_cast<size_t>(srcBufferBytes + srcVertexStride - 1) / srcVertexStride;
-    return numVertices;
+    return static_cast<size_t>((srcBufferBytes - srcFormatSize) / srcVertexStride) + 1;
 }
 
 size_t GetVertexCount(BufferVk *srcBuffer, const gl::VertexBinding &binding, uint32_t srcFormatSize)
@@ -343,7 +341,7 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     // Start the range from the beginning of the buffer to the end of the buffer. Then scissor it
     // with the dirtyRange.
     VkDeviceSize srcBufferSize = srcBuffer->getSize();
-    size_t srcOffset  = conversion->getCacheKey().offset;
+    size_t srcOffset           = conversion->getCacheKey().offset;
     GLint64 srcLength          = static_cast<GLint64>(srcBufferSize) - srcOffset;
 
     // The max number of vertices from binding to the end of the buffer
@@ -351,16 +349,6 @@ angle::Result CalculateMaxVertexCountForConversion(ContextVk *contextVk,
     if (maxNumVertices == 0)
     {
         return angle::Result::Continue;
-    }
-
-    // The intended data size does not include the entire stride from the last vertex, but only the
-    // format size. The data size must be within the source buffer's limit.
-    VkDeviceSize intendedSrcDataSize =
-        static_cast<VkDeviceSize>((maxNumVertices - 1) * srcStride) + srcFormatSize;
-    if (intendedSrcDataSize > srcBufferSize)
-    {
-        maxNumVertices = static_cast<size_t>(srcBufferSize / srcStride);
-        ASSERT(maxNumVertices != 0);
     }
 
     // Allocate buffer for results
