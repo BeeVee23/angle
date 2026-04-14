@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4ca686_573540f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-14T17:24:05Z",
+      "side": 1,
+      "message": "SwiftShader also uses float to simulate D24, so not surprised that golden image changed. I am not sure how to screen golden images, are new images more close to other hardware renderers?",
+      "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "754927c9_a9f11ae2",
