@@ -33,6 +33,24 @@
       "message": "The front-end already no-ops a call like this, doesn\u0027t it?",
       "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82446bc_bea62922",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-14T14:21:47Z",
+      "side": 1,
+      "message": "It does: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/Context.cpp;l\u003d5639-5643;drc\u003d8abea14deda089834ba142a35e8342014812df55",
+      "parentUuid": "c4166d38_609f3dcb",
+      "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
