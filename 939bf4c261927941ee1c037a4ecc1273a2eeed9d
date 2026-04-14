@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca244723_c921983d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1577573
+      },
+      "writtenOn": "2026-04-14T15:45:36Z",
+      "side": 1,
+      "message": "nit: I would give more descriptive title here.\n\n\n```suggestion\nUse checked math in TextureGL::setSubImagePaddingWorkaround\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b48ef4b4_e4735349",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2026-04-13T18:02:03Z",
       "side": 1,
       "message": "Please add regression tests. Otherwise there is no guarantee that this fix would be broken tomorrow.",
+      "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c3526e_55715ba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577573
+      },
+      "writtenOn": "2026-04-14T15:45:36Z",
+      "side": 1,
+      "message": "I think this is a band-aid fix from Project Fortify - it would be great if Daniel could add it, but we may want to prioritize the fix itself first and work on the tests as a follow-up. \n\nSee go/project-fortify-review-explainer - this is Phase 1 fix and not Phase 2+ yet.\n\n@angdaniel@google.com to confirm",
+      "parentUuid": "b48ef4b4_e4735349",
       "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
