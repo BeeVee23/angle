@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efe834e_2cbe9d86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T07:21:06Z",
+      "side": 1,
+      "message": "```suggestion\nVulkan: Disable swapchain deferred memory for NV/Wayland\n```",
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f8f069_fbb90d5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T07:21:06Z",
+      "side": 1,
+      "message": "nit: Nothing secret in this issue, would you mind moving it to the public component?\n\n```suggestion\nBug: angleproject:499347835\n```",
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a820994_999ca31e",
+        "filename": "include/platform/vk_features.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-14T07:21:06Z",
+      "side": 1,
+      "message": "```suggestion\n            \"issue\": \"https://anglebug.com/499347835\"\n```",
+      "revId": "a469bf7c9aa6e43ace20cae8d49563069577b2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
