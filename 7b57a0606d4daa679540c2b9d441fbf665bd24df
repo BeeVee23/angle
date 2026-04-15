@@ -34,6 +34,24 @@
       "parentUuid": "35798993_5c3cd103",
       "revId": "7b57a0606d4daa679540c2b9d441fbf665bd24df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f140cc_2dcd0699",
+        "filename": "src/libANGLE/ResourceManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-04-15T14:34:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bfaebbef_103492e1",
+      "revId": "7b57a0606d4daa679540c2b9d441fbf665bd24df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
