@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98ff2d6_08002d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-15T22:30:41Z",
+      "side": 1,
+      "message": "PTAL\n\n+CC yuxinhu@ and syoussefi@ since you seem to be the primary users of the `linux-ir-test` trybot. Once this lands, you\u0027ll need to use the `angle-try-linux-x64-*-ir-rel` trybots instead. They should be functionally equivalent other than having each tested GPU handled by a separate trybot.",
+      "revId": "40987756e3c6674ad205aee35062d4c36285fb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
