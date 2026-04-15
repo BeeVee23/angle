@@ -7,92 +7,19 @@
 #include "common/MemoryBuffer.h"
 
 #include <stdlib.h>
-#include <string.h>
-
 #include <algorithm>
-#include <utility>
+#include <cstring>
 
 #include "common/debug.h"
-#include "common/unsafe_buffers.h"
 
 namespace angle
 {
 
-// MemoryBuffer implementation.
+MemoryBuffer::MemoryBuffer() : mData(nullptr) {}
+
 MemoryBuffer::~MemoryBuffer()
 {
     destroy();
-}
-
-void MemoryBuffer::destroy()
-{
-    free(std::exchange(mData, nullptr));
-    mSize     = 0;
-    mCapacity = 0;
-#if defined(ANGLE_ENABLE_ASSERTS)
-    mTotalAllocatedBytes = 0;
-    mTotalCopiedBytes    = 0;
-#endif  // ANGLE_ENABLE_ASSERTS
-}
-
-bool MemoryBuffer::resize(size_t newSize)
-{
-    if (!reserve(newSize))
-    {
-        return false;
-    }
-    mSize = newSize;
-    return true;
-}
-
-bool MemoryBuffer::reserve(size_t newCapacity)
-{
-    if (newCapacity <= mCapacity)
-    {
-        // Can already accommodate newCapacity, nothing to do.
-        return true;
-    }
-
-    uint8_t *newMemory = static_cast<uint8_t *>(malloc(newCapacity));
-    if (newMemory == nullptr)
-    {
-        return false;
-    }
-
-// Book keeping
-#if defined(ANGLE_ENABLE_ASSERTS)
-    mTotalAllocatedBytes += newCapacity;
-#endif  // ANGLE_ENABLE_ASSERTS
-
-    if (mSize > 0)
-    {
-        // Copy the intersection of the old data and the new data.
-        // SAFETY: Relies on correct size allocation above.
-        ANGLE_UNSAFE_BUFFERS(memcpy(newMemory, mData, mSize));
-// Book keeping
-#if defined(ANGLE_ENABLE_ASSERTS)
-        mTotalCopiedBytes += mSize;
-#endif  // ANGLE_ENABLE_ASSERTS
-    }
-
-    free(std::exchange(mData, newMemory));
-    mCapacity = newCapacity;
-    return true;
-}
-
-bool MemoryBuffer::clearAndReserve(size_t newCapacity)
-{
-    clear();
-    return reserve(newCapacity);
-}
-
-void MemoryBuffer::fill(uint8_t datum)
-{
-    if (!empty())
-    {
-        // SAFETY: `mData` is always valid for `mSize`.
-        ANGLE_UNSAFE_BUFFERS(std::fill(mData, mData + mSize, datum));
-    }
 }
 
 MemoryBuffer::MemoryBuffer(MemoryBuffer &&other)
@@ -105,38 +32,100 @@ MemoryBuffer &MemoryBuffer::operator=(MemoryBuffer &&other)
     std::swap(mSize, other.mSize);
     std::swap(mCapacity, other.mCapacity);
     std::swap(mData, other.mData);
+#if defined(ANGLE_ENABLE_ASSERTS)
+    std::swap(mTotalAllocatedBytes, other.mTotalAllocatedBytes);
+    std::swap(mTotalCopiedBytes, other.mTotalCopiedBytes);
+#endif  // ANGLE_ENABLE_ASSERTS
+
     return *this;
 }
 
-namespace
+bool MemoryBuffer::resize(size_t newSize)
 {
-static constexpr uint32_t kDefaultScratchBufferLifetime = 1000u;
+    if (mCapacity < newSize)
+    {
+        if (!reserve(newSize))
+        {
+            return false;
+        }
+    }
 
-}  // anonymous namespace
+    mSize = newSize;
+    return true;
+}
 
-// ScratchBuffer implementation.
-ScratchBuffer::ScratchBuffer() : ScratchBuffer(kDefaultScratchBufferLifetime) {}
+bool MemoryBuffer::reserve(size_t newCapacity)
+{
+    if (mCapacity >= newCapacity)
+    {
+        return true;
+    }
+
+    uint8_t *newMemory = static_cast<uint8_t *>(malloc(sizeof(uint8_t) * newCapacity));
+    if (newMemory == nullptr)
+    {
+        return false;
+    }
+#if defined(ANGLE_ENABLE_ASSERTS)
+    mTotalAllocatedBytes += newCapacity;
+#endif  // ANGLE_ENABLE_ASSERTS
+
+    if (mSize > 0)
+    {
+        // Copy the intersection of the old data and the new data.
+        // SAFETY: Relies on correct size allocation above.
+        ANGLE_UNSAFE_BUFFERS(memcpy(newMemory, mData.get(), mSize));
+// Book keeping
+#if defined(ANGLE_ENABLE_ASSERTS)
+        mTotalCopiedBytes += mSize;
+#endif  // ANGLE_ENABLE_ASSERTS
+    }
+
+    free(std::exchange(mData, newMemory).get());
+    mCapacity = newCapacity;
+    return true;
+}
+
+bool MemoryBuffer::clearAndReserve(size_t newCapacity)
+{
+    clear();
+    return reserve(newCapacity);
+}
+
+void MemoryBuffer::clear()
+{
+    mSize = 0;
+}
+
+void MemoryBuffer::fill(uint8_t datum)
+{
+    if (!empty())
+    {
+        // SAFETY: `mData` is always valid for `mSize`.
+        ANGLE_UNSAFE_BUFFERS(std::fill(mData.get(), mData.get() + mSize, datum));
+    }
+}
+
+void MemoryBuffer::destroy()
+{
+    free(std::exchange(mData, nullptr).get());
+    mSize     = 0;
+    mCapacity = 0;
+#if defined(ANGLE_ENABLE_ASSERTS)
+    mTotalAllocatedBytes = 0;
+    mTotalCopiedBytes    = 0;
+#endif  // ANGLE_ENABLE_ASSERTS
+}
+
+ScratchBuffer::ScratchBuffer() : mLifetime(0), mResetCounter(0) {}
 
 ScratchBuffer::ScratchBuffer(uint32_t lifetime) : mLifetime(lifetime), mResetCounter(lifetime) {}
 
 ScratchBuffer::~ScratchBuffer() {}
 
-ScratchBuffer::ScratchBuffer(ScratchBuffer &&other)
-{
-    *this = std::move(other);
-}
-
-ScratchBuffer &ScratchBuffer::operator=(ScratchBuffer &&other)
-{
-    std::swap(mLifetime, other.mLifetime);
-    std::swap(mResetCounter, other.mResetCounter);
-    std::swap(mScratchMemory, other.mScratchMemory);
-    return *this;
-}
-
 bool ScratchBuffer::get(size_t requestedSize, MemoryBuffer **memoryBufferOut)
 {
-    return getImpl(requestedSize, memoryBufferOut, Optional<uint8_t>::Invalid());
+    return getImpl(requestedSize, memoryBufferOut, Optional<uint8_t>::None());
 }
 
 bool ScratchBuffer::getInitialized(size_t requestedSize,
@@ -150,35 +139,20 @@ bool ScratchBuffer::getImpl(size_t requestedSize,
                             MemoryBuffer **memoryBufferOut,
                             Optional<uint8_t> initValue)
 {
-    mScratchMemory.setSizeToCapacity();
-
-    if (mScratchMemory.size() == requestedSize)
-    {
-        mResetCounter    = mLifetime;
-        *memoryBufferOut = &mScratchMemory;
-        return true;
-    }
-
-    if (mScratchMemory.size() > requestedSize)
-    {
-        tick();
-    }
-
-    if (mScratchMemory.size() < requestedSize)
+    if (mScratchMemory.size() != requestedSize)
     {
         if (!mScratchMemory.resize(requestedSize))
         {
             return false;
         }
-        mResetCounter = mLifetime;
+
         if (initValue.valid())
         {
             mScratchMemory.fill(initValue.value());
         }
     }
 
-    ASSERT(mScratchMemory.size() >= requestedSize);
-
+    mResetCounter    = mLifetime;
     *memoryBufferOut = &mScratchMemory;
     return true;
 }
