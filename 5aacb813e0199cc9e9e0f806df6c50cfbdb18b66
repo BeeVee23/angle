@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb31cc1b_45bcb18d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-15T18:59:20Z",
+      "side": 1,
+      "message": "nit: It would be great if this extension could also be included in a simple test (e.g., in `TextureEnvTest.cpp`)",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "5aacb813e0199cc9e9e0f806df6c50cfbdb18b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fd733c_32390266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-15T18:59:20Z",
+      "side": 1,
+      "message": "Thank you for the contribution!",
+      "revId": "5aacb813e0199cc9e9e0f806df6c50cfbdb18b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
