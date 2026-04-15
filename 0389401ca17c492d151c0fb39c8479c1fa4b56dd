@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "210fe663_8c12eb9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-15T12:30:42Z",
+      "side": 1,
+      "message": "I\u0027ve run the traces on Samsung device and compared the images with/without the patch. 3 traces failed.  The current patchset is not proper, I\u0027ll hold the patch. Thanks for the comment.",
+      "parentUuid": "aa4ca686_573540f5",
+      "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "754927c9_a9f11ae2",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a729cf4_fccef07b",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3155,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-15T12:30:42Z",
+      "side": 1,
+      "message": "Before holding this patch work, I\u0027ve updated with the suggestion. Done",
+      "parentUuid": "754927c9_a9f11ae2",
+      "range": {
+        "startLine": 3146,
+        "startChar": 8,
+        "endLine": 3155,
+        "endChar": 0
+      },
+      "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4170a09_f7c235c2",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-04-15T08:16:52Z",
       "side": 1,
       "message": "For posterity (since the bug is not public), the correct solution is to use the VK_EXT_depth_bias_control extension.",
+      "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf85ee6_5fe0d3b4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1572097
+      },
+      "writtenOn": "2026-04-15T12:30:42Z",
+      "side": 1,
+      "message": "Got it. Thanks for showing me the correct way. \nLet me resolve the comment and update more in the bug later.",
+      "parentUuid": "d4170a09_f7c235c2",
       "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
