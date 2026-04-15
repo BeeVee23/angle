@@ -39,6 +39,30 @@
       },
       "revId": "223272db2cdf63a1e57b9fae6a2a55a1ff81c7b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba7324c_03929d47",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10140,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-04-15T13:15:08Z",
+      "side": 1,
+      "message": "The `nullptr` checks seems safer in general, we\u0027d never want to call the manager if it was somehow null, so if those functions get called from some other place in the future, this seems safer?",
+      "parentUuid": "bcd66863_e7543efa",
+      "range": {
+        "startLine": 10137,
+        "startChar": 0,
+        "endLine": 10140,
+        "endChar": 1
+      },
+      "revId": "223272db2cdf63a1e57b9fae6a2a55a1ff81c7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
