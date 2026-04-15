@@ -39,6 +39,23 @@
       },
       "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4170a09_f7c235c2",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-15T08:16:52Z",
+      "side": 1,
+      "message": "For posterity (since the bug is not public), the correct solution is to use the VK_EXT_depth_bias_control extension.",
+      "revId": "0389401ca17c492d151c0fb39c8479c1fa4b56dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
