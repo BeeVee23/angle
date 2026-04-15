@@ -7933,6 +7933,26 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
 
     ANGLE_TRY(flushCommandsAndEndRenderPassWithoutSubmit(reason));
 
+    // If mImageWithTileMemory does not hav any valid data, then no worry about data lose here.
+    if (mImageWithTileMemory && mImageWithTileMemory->isVkImageContentDefined())
+    {
+        FramebufferVk *drawFramebufferVk               = getDrawFramebuffer();
+        const vk::ImageHelper *nextImageWithTileMemory = drawFramebufferVk->getImageWithTileImage();
+        if (nextImageWithTileMemory && nextImageWithTileMemory != mImageWithTileMemory)
+        {
+            ASSERT(nextImageWithTileMemory->useTileMemory());
+            // Next renderPass uses image with tileMemory, and it is different from current
+            // mImageWithTileMemory. The vkCmdBindTileMemoryQCOM call of nextImageWithTileMemory
+            // will cause mImageWithTileMemory data get lost. So if mImageWithTileMemory has valid
+            // content, we must fallback. In theory we could laos choose to fallback
+            // nextImageWithTileMemory, but since we know mImageWithTileMemory has valida data after
+            // previous renderPass, it likely will eventually fallback anyway, so we choose to
+            // fallback mImageWithTileMemory.
+            ANGLE_TRY(finalizeImageWithTileMemory());
+        }
+        return angle::Result::Continue;
+    }
+
     // In some cases, it is recommended to flush and submit the command buffer to boost performance
     // or avoid too much memory allocation.
     QueueSubmitReason submitReason;
@@ -7950,20 +7970,6 @@ angle::Result ContextVk::flushCommandsAndEndRenderPass(RenderPassClosureReason r
     {
         // If there are too many render passes in the command buffer, perform a flush now.
         submitReason = QueueSubmitReason::RenderPassCountLimitReached;
-    }
-    else if (mImageWithTileMemory && mImageWithTileMemory->isVkImageContentDefined())
-    {
-        FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
-        const vk::ImageHelper *newImage  = drawFramebufferVk->getImageWithTileImage();
-        if (newImage && newImage != mImageWithTileMemory)
-        {
-            ASSERT(newImage->useTileMemory());
-            submitReason = QueueSubmitReason::TileMemoryFallback;
-        }
-        else
-        {
-            return angle::Result::Continue;
-        }
     }
     else
     {
