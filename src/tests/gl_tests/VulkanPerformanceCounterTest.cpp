@@ -4623,17 +4623,16 @@ TEST_P(VulkanPerformanceCounterTest,
     glGetQueryObjectuivEXT(query2, GL_QUERY_RESULT_EXT, &results[1]);
     EXPECT_GL_NO_ERROR();
 
+    uint64_t expectedRenderPassCount = 1;
+    if (isFeatureEnabled(Feature::PreferSubmitOnAnySamplesPassedQueryEnd))
+    {
+        expectedRenderPassCount++;
+    }
+    // When tile memory is used we may fallback from tile memory (which adds one extra
+    // renderPass) since depthStencil has valid data.
+    expectedRenderPassCount += getPerfCounters().fallbackFromTileMemory;
     uint64_t actualRenderPassCount = getPerfCounters().renderPasses - renderPassCountBefore;
-    if (hasSupportsTileMemoryOrSimulation() ||
-        !isFeatureEnabled(Feature::PreferSubmitOnAnySamplesPassedQueryEnd))
-    {
-        // When tile memory is used we may not submit if depthStencil has valid data.
-        EXPECT_EQ(1ul, actualRenderPassCount);
-    }
-    else
-    {
-        EXPECT_EQ(2ul, actualRenderPassCount);
-    }
+    EXPECT_EQ(expectedRenderPassCount, actualRenderPassCount);
 }
 
 // Tests that depth/stencil texture clear/load works correctly.
