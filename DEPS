@@ -994,6 +994,11 @@ deps = {
     'condition': 'not build_with_chromium and checkout_angle_perfetto',
   },
 
+  'third_party/partition_alloc': {
+    'url': Var('chromium_git') + '/chromium/src/base/allocator/partition_allocator.git@b5258e200dc8fc3ea0a3c02730258fda7633a9e4',
+    'condition': 'not build_with_chromium',
+  },
+
   'third_party/proguard': {
       'packages': [
           {
