@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d8b58c_435cd07f",
+        "filename": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4739,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-15T15:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6508c8c7_8345f8b2",
+      "revId": "1298ee103021b43fff17988a4620178119c94dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd872c88_2e4f1213",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-04-14T21:28:35Z",
       "side": 1,
       "message": "Should we add a test of MultiDrawArraysInstancedANGLE too? That would increase code coverage of the new validation logic.",
+      "revId": "1298ee103021b43fff17988a4620178119c94dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3be556_a5698fbd",
+        "filename": "src/tests/gl_tests/TransformFeedbackTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4740,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-15T15:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd872c88_2e4f1213",
       "revId": "1298ee103021b43fff17988a4620178119c94dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
