@@ -756,6 +756,10 @@ TEST_P(VulkanPerformanceCounterTest, LargeCubeMapUpdatesSubmitsOutsideCommandBuf
 // current render pass.
 TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferDoesNotBreakRenderPass)
 {
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
+
     constexpr size_t kMaxBufferToImageCopySize = 64 * 1024 * 1024;
     constexpr uint64_t kNumSubmits             = 2;
     uint64_t expectedRenderPassCount           = getPerfCounters().renderPasses + 1;
@@ -812,16 +816,7 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferDoesNotBreakR
 
     // Verify render pass and submitted frame counts.
     EXPECT_EQ(getPerfCounters().renderPasses, expectedRenderPassCount);
-    if (hasSupportsTileMemoryOrSimulation())
-    {
-        // When tile memory is used we may not submit if depthStencil has valid data.
-        EXPECT_EQ(getPerfCounters().vkQueueSubmitCallsTotal - submitCommandsCountBefore, 0ul);
-    }
-    else
-    {
-        EXPECT_EQ(getPerfCounters().vkQueueSubmitCallsTotal - submitCommandsCountBefore,
-                  kNumSubmits);
-    }
+    EXPECT_EQ(getPerfCounters().vkQueueSubmitCallsTotal - submitCommandsCountBefore, kNumSubmits);
 }
 
 // Tests that submitting the outside command buffer due to texture upload size does not result in
@@ -833,6 +828,10 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferDoesNotCollec
     // If VK_EXT_host_image_copy is used, uploads will all be done on the CPU and there would be no
     // submissions.
     ANGLE_SKIP_TEST_IF(hasSupportsHostImageCopy());
+
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
 
     uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
     uint64_t submitCommandsCount     = getPerfCounters().vkQueueSubmitCallsTotal;
@@ -932,6 +931,10 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferTriggersEndRe
     const int height                 = getWindowHeight();
     uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
     uint64_t submitCommandsCount     = getPerfCounters().vkQueueSubmitCallsTotal;
+
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
 
     // Start a new renderpass with red quad on left.
     ANGLE_GL_PROGRAM(redProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
@@ -8567,6 +8570,10 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferAssertIsOpen)
     // If VK_EXT_host_image_copy is used, uploads will all be done on the CPU and there would be no
     // submissions.
     ANGLE_SKIP_TEST_IF(hasSupportsHostImageCopy());
+
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
 
     uint64_t submitCommandsCount = getPerfCounters().vkQueueSubmitCallsTotal;
 
