@@ -9099,6 +9099,7 @@ angle::Result ContextVk::finalizeImageWithTileMemory()
     // again.
     if (mImageWithTileMemory->isVkImageContentDefined())
     {
+        SaveLoadStorePerfCounters saveLoadStorePerfCounters(this);
         ANGLE_TRY(mImageWithTileMemory->fallbackFromTileMemory(this));
         // fallbackFromTileMemory should set mImageWithTileMemory to nullptr
         ASSERT(mImageWithTileMemory == nullptr);
