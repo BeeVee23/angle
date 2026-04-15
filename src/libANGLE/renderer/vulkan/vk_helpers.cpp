@@ -5904,7 +5904,8 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
         (renderer->getFeatures().simulateTileMemoryForTesting.enabled ||
          renderer->getFeatures().supportsTileMemoryHeap.enabled) &&
         !HasEmulatedImageChannels(angle::Format::Get(mIntendedFormatID),
-                                  angle::Format::Get(mActualFormatID)))
+                                  angle::Format::Get(mActualFormatID)) &&
+        !renderer->getFeatures().allocateNonZeroMemory.enabled)
     {
         ASSERT(initialAccess == ImageAccess::Undefined);
         ASSERT(angle::Format::Get(actualFormatID).hasDepthOrStencilBits());
@@ -6182,6 +6183,8 @@ angle::Result ImageHelper::initializeNonZeroMemory(ErrorContext *context,
         // conversion for VK_IMAGE_ASPECT_COLOR_BIT image views
         return angle::Result::Continue;
     }
+
+    ASSERT(canTransferTo());
 
     // Since we are going to do a one off out of order submission, there shouldn't any pending
     // setEvent.
@@ -6484,8 +6487,23 @@ angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
     // Copy data from the previous image.
     if (prevImage->isVkImageContentDefined())
     {
-        ANGLE_TRY(
-            utilsVk.copyImageFromTileMemory(contextVk, getAspectFlags(), this, prevImage.get()));
+        const angle::Format &actualFormat = prevImage->getActualFormat();
+        VkImageAspectFlags aspectFlags    = 0;
+        if (actualFormat.depthBits > 0 &&
+            IsAnySubresourceContentDefined(prevImage->mVkImageContentDefined))
+        {
+            aspectFlags |= VK_IMAGE_ASPECT_DEPTH_BIT;
+        }
+        if (actualFormat.stencilBits > 0 &&
+            IsAnySubresourceContentDefined(prevImage->mVkImageStencilContentDefined))
+        {
+            aspectFlags |= VK_IMAGE_ASPECT_STENCIL_BIT;
+        }
+        if (aspectFlags != 0)
+        {
+            ANGLE_TRY(
+                utilsVk.copyImageFromTileMemory(contextVk, aspectFlags, this, prevImage.get()));
+        }
         ASSERT(isVkImageContentDefined());
     }
 
