@@ -34,6 +34,24 @@
       "parentUuid": "d5120189_44173bdf",
       "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b0ebfa_a25ed028",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-15T08:01:43Z",
+      "side": 1,
+      "message": "That\u0027s amazingly simple 😊 We could try to point out the duplicate one with something like, iterate, fail if already in hashset, otherwise add to hashset.\n\nIt\u0027s slightly more verbose, but probably still simple enough. The `opcode` is printed and that dumps the case values anyway, right? So the information is there, I don\u0027t personally strongly feel the need to point out the exact case value. Your call.",
+      "parentUuid": "1bed52e3_f10270d5",
+      "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
