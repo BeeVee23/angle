@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6621b6f5_5f4f03b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-15T19:23:23Z",
+      "side": 1,
+      "message": "LGTM\n\nPTAL as well Mohan and make sure this matches with your understanding of what the device should support.",
+      "revId": "4dde37190d4ce2b3efab3705bbf7218650b1cee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
