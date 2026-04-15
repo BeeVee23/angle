@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08a212c9_93d78f0d",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10140,
+      "author": {
+        "id": 1002142
+      },
+      "writtenOn": "2026-04-15T16:37:03Z",
+      "side": 1,
+      "message": "I don\u0027t think the suggested comment is quite correct. In the case where the context is being destroyed we don\u0027t recycle right away, we just don\u0027t recycle as there is no manager to recycle too. We _can\u0027t_ recycle in that case.",
+      "parentUuid": "d02112fb_c5b310c3",
+      "range": {
+        "startLine": 10137,
+        "startChar": 0,
+        "endLine": 10140,
+        "endChar": 1
+      },
+      "revId": "223272db2cdf63a1e57b9fae6a2a55a1ff81c7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "516f7dee_dcc39aec",
         "filename": "src/tests/gl_tests/BindRecyclesResourceTest.cpp",
         "patchSetId": 3
