@@ -234,6 +234,13 @@ declare_args() {
 }
 
 declare_args() {
+  # Enable PartitionAlloc support.
+  # partition_alloc is enabled by default in standalone ANGLE, but disabled otherwise.
+  angle_use_partition_alloc = angle_standalone && is_clang
+
+}
+
+declare_args() {
   # ASTC emulation is only built on standalone non-android builds
   angle_has_astc_encoder = angle_has_build && angle_standalone && !is_android
 }
@@ -321,6 +328,8 @@ declare_args() {
       "$angle_root/third_party/vulkan-validation-layers/src"
   angle_lunarg_vulkantools_dir =
       "$angle_root/third_party/lunarg-vulkantools/src"
+
+  angle_partition_alloc_dir = "$angle_root/third_party/partition_alloc"
 
   angle_build_vulkan_system_info = angle_has_build && !angle_is_winuwp
 
