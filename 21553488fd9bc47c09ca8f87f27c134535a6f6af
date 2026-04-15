@@ -52,6 +52,24 @@
       "parentUuid": "1bed52e3_f10270d5",
       "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2ca804_91fc4562",
+        "filename": "src/compiler/translator/ir/src/validator.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-15T16:38:43Z",
+      "side": 1,
+      "message": "Thank you 😊 Since the print of `opcode` includes the case values, I will leave it as it is for now.",
+      "parentUuid": "b8b0ebfa_a25ed028",
+      "revId": "21553488fd9bc47c09ca8f87f27c134535a6f6af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
