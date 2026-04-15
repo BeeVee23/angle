@@ -34,6 +34,24 @@
       "parentUuid": "f02c27f6_c3502f7b",
       "revId": "1d4bd532141f41f5e4b49f73b2d279eb49c5577c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a91a14f_0cc35a91",
+        "filename": "src/libANGLE/Buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-15T14:29:08Z",
+      "side": 1,
+      "message": "Our unit tests which use mocks often call things with null contexts.",
+      "parentUuid": "268ebfdd_2c336485",
+      "revId": "1d4bd532141f41f5e4b49f73b2d279eb49c5577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

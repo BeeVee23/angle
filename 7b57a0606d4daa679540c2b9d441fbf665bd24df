@@ -16,6 +16,24 @@
       "message": "I needed to add this because it seems like there are framebuffers and textures with id 0 that get generated. If we try to free them then the HandleAllocator will die when it tries to do a checked subtract of (0 - 1). This seemed to fix the issue, but wanted to verify it was correct.",
       "revId": "7b57a0606d4daa679540c2b9d441fbf665bd24df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaebbef_103492e1",
+        "filename": "src/libANGLE/ResourceManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-15T14:29:08Z",
+      "side": 1,
+      "message": "Yea, this is fine. Could also be an explicit check for `0` in those classes and an assertion here. I believe those are the only types that have a special `0` object.",
+      "parentUuid": "35798993_5c3cd103",
+      "revId": "7b57a0606d4daa679540c2b9d441fbf665bd24df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
