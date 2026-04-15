@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87b9e34e_3be8b8fb",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10140,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-15T14:57:07Z",
+      "side": 1,
+      "message": "It\u0027s more complex to reason about IMO. It\u0027s unclear to me even right now that the change is correct. Like, are we leaking IDs when resources are automatically destroyed on context destruction?\n\nSetting the managers to nullptr is fine. _ASSERT_ing that they are not nullptr is fine. But I think it\u0027s the opposite of safe to silently do nothing if they are nullptr. In terms of security, the worst case in case of bugs is a nullptr dereference which is not a security bug.",
+      "parentUuid": "5ba7324c_03929d47",
+      "range": {
+        "startLine": 10137,
+        "startChar": 0,
+        "endLine": 10140,
+        "endChar": 1
+      },
+      "revId": "223272db2cdf63a1e57b9fae6a2a55a1ff81c7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "516f7dee_dcc39aec",
         "filename": "src/tests/gl_tests/BindRecyclesResourceTest.cpp",
         "patchSetId": 3
