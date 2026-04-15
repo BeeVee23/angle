@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3950c777_7f8354fc",
+        "filename": "src/libANGLE/renderer/metal/ContextMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-15T03:39:30Z",
+      "side": 0,
+      "message": "mOcclusionQuery could have a query that was never allocated, if that query is empty, mOcclusionQuery get no notification of its destruction, leaving a dangling poitner.",
+      "parentUuid": "227bebc4_cafb57d3",
+      "range": {
+        "startLine": 2285,
+        "startChar": 0,
+        "endLine": 2288,
+        "endChar": 5
+      },
+      "revId": "f2c0f6179b4f4bdcdde873f1ba19b2b1b9b35078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "916d584c_20f02de9",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-14T06:20:43Z",
       "side": 0,
       "message": "Is the function comments promising that it will not do anything if `getAllocatedVisibilityOffsets().empty()`? I see that it is a repeated check, but perhaps it isn\u0027t part of the API contract and fine to leave it as a double check?",
+      "revId": "f2c0f6179b4f4bdcdde873f1ba19b2b1b9b35078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739aec35_eaccfe71",
+        "filename": "src/libANGLE/renderer/metal/QueryMtl.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-15T03:39:30Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "916d584c_20f02de9",
       "revId": "f2c0f6179b4f4bdcdde873f1ba19b2b1b9b35078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
