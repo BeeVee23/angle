@@ -25,3 +25,4 @@ angle_dawn_dir = "//third_party/dawn"
 # Embedder override for `-fsanitize=array-bounds`
 # (see https://crbug.com/386992829)
 angle_sanitize_array_bounds = false
+angle_partition_alloc_dir = "//third_party/partition_alloc"
