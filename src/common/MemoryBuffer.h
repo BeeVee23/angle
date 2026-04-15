@@ -15,6 +15,7 @@
 #include "common/debug.h"
 #include "common/span.h"
 #include "common/unsafe_buffers.h"
+#include "partition_alloc/pointers/raw_ptr.h"
 
 namespace angle
 {
@@ -124,9 +125,9 @@ class MemoryBuffer final : NonCopyable
     void assertDataBufferFreed() const { ASSERT(mData == nullptr); }
 
   private:
-    size_t mSize     = 0;
-    size_t mCapacity = 0;
-    uint8_t *mData   = nullptr;
+    size_t mSize      = 0;
+    size_t mCapacity  = 0;
+    raw_ptr<uint8_t> mData = nullptr;
 #if defined(ANGLE_ENABLE_ASSERTS)
     size_t mTotalAllocatedBytes = 0;
     size_t mTotalCopiedBytes    = 0;
