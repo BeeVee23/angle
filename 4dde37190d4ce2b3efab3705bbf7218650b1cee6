@@ -50,6 +50,24 @@
       "message": "+2 for when/if the tests pass.",
       "revId": "4dde37190d4ce2b3efab3705bbf7218650b1cee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee61c69_30091fa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115588
+      },
+      "writtenOn": "2026-04-15T22:34:05Z",
+      "side": 1,
+      "message": "passed",
+      "parentUuid": "af5e2058_fe4cd339",
+      "revId": "4dde37190d4ce2b3efab3705bbf7218650b1cee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
