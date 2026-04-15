@@ -489,6 +489,22 @@ class MsanScopedDisableInterceptorChecks final : angle::NonCopyable
 #    define ANGLE_INLINE inline
 #endif
 
+#if defined(__GNUC__) || defined(__clang__)
+#    define ANGLE_FORCE_INLINE __attribute__((always_inline)) inline
+#elif defined(_MSC_VER)
+#    define ANGLE_FORCE_INLINE __forceinline
+#else
+#    define ANGLE_FORCE_INLINE inline
+#endif
+
+#if defined(__clang__)
+#    define ANGLE_TRIVIAL_ABI [[clang::trivial_abi]]
+#    define ANGLE_GSL_POINTER [[gsl::Pointer]]
+#else
+#    define ANGLE_TRIVIAL_ABI
+#    define ANGLE_GSL_POINTER
+#endif
+
 #if defined(__clang__) || (defined(__GNUC__) && defined(__has_attribute))
 #    if __has_attribute(noinline)
 #        define ANGLE_NOINLINE __attribute__((noinline))
