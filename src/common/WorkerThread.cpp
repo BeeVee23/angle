@@ -11,6 +11,7 @@
 #include "common/WorkerThread.h"
 
 #include "common/angleutils.h"
+#include "common/raw_ptr.h"
 #include "common/system_utils.h"
 
 // Controls if our threading code uses std::async or falls back to single-threaded operations.
@@ -237,7 +238,7 @@ class DelegateWorkerPool final : public WorkerThreadPool
     bool isAsync() override;
 
   private:
-    PlatformMethods *mPlatform;
+    raw_ptr<PlatformMethods> mPlatform;
 };
 
 // A function wrapper to execute the closure and to notify the waitable
