@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "223272db2cdf63a1e57b9fae6a2a55a1ff81c7b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd66863_e7543efa",
+        "filename": "src/libANGLE/Context.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 10140,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-15T08:32:39Z",
+      "side": 1,
+      "message": "If I understand the reason for PS#3 correctly, you can probably simplify the change by renaming this to something like `retainIdUntilObjectDestroy()` and let it evaluate to something like:\n\n```suggestion\nbool Context::retainIdUntilObjectDestroy() const\n{\n    // If BindGeneratesResource is disabled, then we can defer recycling the handle ID until the object\n    // has had the `onDestroy` method called, preventing ID reuse bugs.\n    //\n    // If the context is being destroyed however, ID recycling can be done right away.\n    return !mState.isBindGeneratesResourceEnabled() \u0026\u0026 !some_flag_to_set_when_context_is_being_destroyed;\n}\n```\n\nThen in `releaseSharedObjects` you can just set that flag, and remove all the if null returns from the functions below.",
+      "range": {
+        "startLine": 10137,
+        "startChar": 0,
+        "endLine": 10140,
+        "endChar": 1
+      },
+      "revId": "223272db2cdf63a1e57b9fae6a2a55a1ff81c7b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

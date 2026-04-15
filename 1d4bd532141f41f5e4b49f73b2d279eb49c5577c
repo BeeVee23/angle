@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02c27f6_c3502f7b",
+        "filename": "src/libANGLE/Buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-15T08:32:39Z",
+      "side": 1,
+      "message": "When is `context \u003d\u003d nullptr`? Looking at `BufferVk::destroy()`, we don\u0027t check for a null `context`.",
+      "revId": "1d4bd532141f41f5e4b49f73b2d279eb49c5577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
