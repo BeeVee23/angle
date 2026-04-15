@@ -1,0 +1,30 @@
+# Copyright 2026 The ANGLE Project Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("../../../gni/angle.gni")
+
+if (angle_use_partition_alloc) {
+  group("raw_ptr") {
+    public_deps = [ "$angle_partition_alloc_dir:raw_ptr" ]
+  }
+
+  group("partition_alloc") {
+    public_deps = [ "$angle_partition_alloc_dir:partition_alloc" ]
+  }
+} else {
+  source_set("raw_ptr") {
+    public_configs = [ ":public_includes" ]
+    public = [
+      "partition_alloc/pointers/raw_ptr.h",
+      "partition_alloc/pointers/raw_ptr_exclusion.h",
+      "partition_alloc/pointers/raw_ref.h",
+    ]
+  }
+  config("public_includes") {
+    include_dirs = [
+      ".",
+      "$angle_root/src",
+    ]
+  }
+}
