@@ -552,6 +552,7 @@ template("angle_common_lib") {
     public_deps = [
       ":angle_abseil",
       ":includes",
+      "src/common/partition_alloc:raw_ptr",
     ]
     public_configs += [ ":angle_common_config" ]
     if (angle_has_build && use_fuzzing_engine) {
