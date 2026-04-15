@@ -756,6 +756,10 @@ TEST_P(VulkanPerformanceCounterTest, LargeCubeMapUpdatesSubmitsOutsideCommandBuf
 // current render pass.
 TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferDoesNotBreakRenderPass)
 {
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
+
     constexpr size_t kMaxBufferToImageCopySize = 64 * 1024 * 1024;
     constexpr uint64_t kNumSubmits             = 2;
     uint64_t expectedRenderPassCount           = getPerfCounters().renderPasses + 1;
@@ -833,6 +837,10 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferDoesNotCollec
     // If VK_EXT_host_image_copy is used, uploads will all be done on the CPU and there would be no
     // submissions.
     ANGLE_SKIP_TEST_IF(hasSupportsHostImageCopy());
+
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
 
     uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
     uint64_t submitCommandsCount     = getPerfCounters().vkQueueSubmitCallsTotal;
@@ -932,6 +940,10 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferTriggersEndRe
     const int height                 = getWindowHeight();
     uint64_t expectedRenderPassCount = getPerfCounters().renderPasses + 1;
     uint64_t submitCommandsCount     = getPerfCounters().vkQueueSubmitCallsTotal;
+
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
 
     // Start a new renderpass with red quad on left.
     ANGLE_GL_PROGRAM(redProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
@@ -4623,17 +4635,16 @@ TEST_P(VulkanPerformanceCounterTest,
     glGetQueryObjectuivEXT(query2, GL_QUERY_RESULT_EXT, &results[1]);
     EXPECT_GL_NO_ERROR();
 
+    uint64_t expectedRenderPassCount = 1;
+    if (isFeatureEnabled(Feature::PreferSubmitOnAnySamplesPassedQueryEnd))
+    {
+        expectedRenderPassCount++;
+    }
+    // When tile memory is used we may fallback from tile memory (which adds one extra
+    // renderPass) since depthStencil has valid data.
+    expectedRenderPassCount += getPerfCounters().fallbackFromTileMemory;
     uint64_t actualRenderPassCount = getPerfCounters().renderPasses - renderPassCountBefore;
-    if (hasSupportsTileMemoryOrSimulation() ||
-        !isFeatureEnabled(Feature::PreferSubmitOnAnySamplesPassedQueryEnd))
-    {
-        // When tile memory is used we may not submit if depthStencil has valid data.
-        EXPECT_EQ(1ul, actualRenderPassCount);
-    }
-    else
-    {
-        EXPECT_EQ(2ul, actualRenderPassCount);
-    }
+    EXPECT_EQ(expectedRenderPassCount, actualRenderPassCount);
 }
 
 // Tests that depth/stencil texture clear/load works correctly.
@@ -8567,6 +8578,10 @@ TEST_P(VulkanPerformanceCounterTest, SubmittingOutsideCommandBufferAssertIsOpen)
     // If VK_EXT_host_image_copy is used, uploads will all be done on the CPU and there would be no
     // submissions.
     ANGLE_SKIP_TEST_IF(hasSupportsHostImageCopy());
+
+    GLTexture tex;
+    GLFramebuffer fbo;
+    setupForColorOpsTest(&fbo, &tex);
 
     uint64_t submitCommandsCount = getPerfCounters().vkQueueSubmitCallsTotal;
 
