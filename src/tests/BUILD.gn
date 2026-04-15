@@ -68,6 +68,53 @@ if (is_android) {
   }
 }
 
+angle_source_set("angle_test_runner_support") {
+  testonly = true
+  sources = [
+    "test_utils/runner/HistogramWriter.h",
+    "test_utils/runner/TestSuite.cpp",
+    "test_utils/runner/TestSuite.h",
+  ]
+  if (angle_has_rapidjson) {
+    sources += [
+      "test_utils/PartitionAllocSupport.cpp",
+      "test_utils/PartitionAllocSupport.h",
+    ]
+  }
+  if (angle_has_histograms) {
+    sources += [ "test_utils/runner/HistogramWriter.cpp" ]
+  }
+  public_deps = [
+    ":angle_test_expectations",
+    "$angle_root:angle_common",
+    "$angle_root/util:angle_test_utils",
+    "//testing/gmock",
+    "//testing/gtest",
+    "//third_party/googletest:gmock",
+    "//third_party/googletest:gtest",
+  ]
+  if (angle_has_rapidjson) {
+    public_deps += [ "$angle_root/third_party/rapidjson" ]
+  }
+  if (angle_use_partition_alloc) {
+    public_deps += [ "${angle_partition_alloc_dir}" ]
+  }
+  if (angle_has_histograms) {
+    public_deps += [
+      "//third_party/catapult/tracing/tracing:histogram",
+      "//third_party/catapult/tracing/tracing:reserved_infos",
+    ]
+  }
+  configs += [
+    ":angle_maybe_has_histograms",
+    ":angle_enable_renderdoc",
+  ]
+  suppressed_configs += [
+    "$angle_root:constructor_and_destructor_warnings",
+    "$angle_root:extra_warnings",
+  ]
+}
+
 angle_test("test_utils_unittest_helper") {
   sources = [
     "../../util/test_utils_unittest_helper.cpp",
