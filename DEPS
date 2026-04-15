@@ -15,6 +15,7 @@ gclient_gn_args = [
   'checkout_angle_internal',
   'checkout_angle_mesa',
   'checkout_angle_restricted_traces',
+  'checkout_angle_partition_alloc',
   'generate_location_tags',
 ]
 
@@ -137,6 +138,7 @@ vars = {
 
    # Make Dawn skip its standalone dependencies
   'dawn_standalone': False,
+  'checkout_angle_partition_alloc': False,
   'dawn_revision': '735cb7acafd010f5805591e9f4c25031c2cdbdec',
 
   # All of the restricted traces (large).
@@ -995,6 +997,11 @@ deps = {
   'third_party/perfetto': {
     'url': Var('android_git') + '/platform/external/perfetto.git@5c17fc6e089cecec6bd75073875f57c99dcd2f02',
     'condition': 'not build_with_chromium and checkout_angle_perfetto',
+  },
+
+  'third_party/partition_alloc': {
+    'url': Var('chromium_git') + '/chromium/src/base/allocator/partition_allocator.git@b5258e200dc8fc3ea0a3c02730258fda7633a9e4',
+    'condition': 'checkout_angle_partition_alloc',
   },
 
   'third_party/proguard': {
