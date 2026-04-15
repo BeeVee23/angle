@@ -33,6 +33,23 @@
       "message": "thank for the fix\n\nim on pto so wont be able to validate the fix, could you kick off a job on the S24 bot here -\u003e https://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-samsung-s24-rel and go ahead with the merge is that succeeds?",
       "revId": "4dde37190d4ce2b3efab3705bbf7218650b1cee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabbdc93_d816248c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-15T20:00:36Z",
+      "side": 1,
+      "message": "+2 for when/if the tests pass.",
+      "revId": "4dde37190d4ce2b3efab3705bbf7218650b1cee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
