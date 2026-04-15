@@ -238,6 +238,12 @@ declare_args() {
 }
 
 declare_args() {
+  # Enable PartitionAlloc support. partition_alloc is enabled by default in standalone ANGLE when checkout_angle_partition_alloc is true.
+  angle_use_partition_alloc =
+      angle_standalone && is_clang && checkout_angle_partition_alloc
+}
+
+declare_args() {
   # ASTC emulation is only built on standalone non-android builds
   angle_has_astc_encoder = angle_has_build && angle_standalone && !is_android
 }
