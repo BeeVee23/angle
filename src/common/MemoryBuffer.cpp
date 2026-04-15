@@ -26,7 +26,7 @@ MemoryBuffer::~MemoryBuffer()
 
 void MemoryBuffer::destroy()
 {
-    free(std::exchange(mData, nullptr));
+    free(std::exchange(mData, nullptr).get());
     mSize     = 0;
     mCapacity = 0;
 #if defined(ANGLE_ENABLE_ASSERTS)
@@ -68,14 +68,14 @@ bool MemoryBuffer::reserve(size_t newCapacity)
     {
         // Copy the intersection of the old data and the new data.
         // SAFETY: Relies on correct size allocation above.
-        ANGLE_UNSAFE_BUFFERS(memcpy(newMemory, mData, mSize));
+        ANGLE_UNSAFE_BUFFERS(memcpy(newMemory, mData.get(), mSize));
 // Book keeping
 #if defined(ANGLE_ENABLE_ASSERTS)
         mTotalCopiedBytes += mSize;
 #endif  // ANGLE_ENABLE_ASSERTS
     }
 
-    free(std::exchange(mData, newMemory));
+    free(std::exchange(mData, newMemory).get());
     mCapacity = newCapacity;
     return true;
 }
@@ -91,7 +91,7 @@ void MemoryBuffer::fill(uint8_t datum)
     if (!empty())
     {
         // SAFETY: `mData` is always valid for `mSize`.
-        ANGLE_UNSAFE_BUFFERS(std::fill(mData, mData + mSize, datum));
+        ANGLE_UNSAFE_BUFFERS(std::fill(mData.get(), mData.get() + mSize, datum));
     }
 }
 
