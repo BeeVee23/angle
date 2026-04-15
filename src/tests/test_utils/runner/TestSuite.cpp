@@ -13,6 +13,8 @@
 
 #include "TestSuite.h"
 
+#include "tests/test_utils/PartitionAllocSupport.h"
+
 #include "common/debug.h"
 #include "common/hash_containers.h"
 #include "common/platform.h"
@@ -1041,6 +1043,11 @@ TestSuite::TestSuite(int *argc, char **argv, std::function<void()> registerTests
       mFailureCount(0),
       mModifiedPreferredDevice(false)
 {
+    // We enable PartitionAlloc for tests and benchmarks (e.g. angle_perftests, angle_trace_tests)
+    // that use this TestSuite. This is useful to get metrics that are closer to the behavior
+    // of ANGLE when embedded in Chrome, and to catch additional memory safety bugs.
+    angle::InitializePartitionAllocForTesting();
+
     ASSERT(mInstance == nullptr);
     mInstance = this;
 
