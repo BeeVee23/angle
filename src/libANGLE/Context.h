@@ -836,7 +836,7 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     bool isWebGL() const { return mState.isWebGL(); }
     bool isWebGL1() const { return mState.isWebGL1(); }
     bool isHardenedContext() const { return mHardenedContext; }
-    const char *getRendererString() const { return mRendererString; }
+    const char *getRendererString() const { return mRendererString.c_str(); }
 
     bool isValidBufferBinding(BufferBinding binding) const { return mValidBufferBindings[binding]; }
 
@@ -1079,14 +1079,14 @@ class Context final : public egl::LabeledObject, angle::NonCopyable, public angl
     TransformFeedbackMap mTransformFeedbackMap;
     HandleAllocator mTransformFeedbackHandleAllocator;
 
-    const char *mVendorString;
-    const char *mVersionString;
-    const char *mShadingLanguageString;
-    const char *mRendererString;
-    const char *mExtensionString;
-    std::vector<const char *> mExtensionStrings;
-    const char *mRequestableExtensionString;
-    std::vector<const char *> mRequestableExtensionStrings;
+    std::string mVendorString;
+    std::string mVersionString;
+    std::string mShadingLanguageString;
+    std::string mRendererString;
+    std::string mExtensionString;
+    std::vector<std::string> mExtensionStrings;
+    std::string mRequestableExtensionString;
+    std::vector<std::string> mRequestableExtensionStrings;
 
     // GLES1 renderer state
     std::unique_ptr<GLES1Renderer> mGLES1Renderer;
