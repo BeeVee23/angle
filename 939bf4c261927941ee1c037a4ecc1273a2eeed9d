@@ -134,6 +134,24 @@
       "parentUuid": "c4166d38_609f3dcb",
       "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39cd4e0_c2e3e734",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 4367499
+      },
+      "writtenOn": "2026-04-16T17:06:33Z",
+      "side": 1,
+      "message": "do you recommend removing this if?",
+      "parentUuid": "d82446bc_bea62922",
+      "revId": "939bf4c261927941ee1c037a4ecc1273a2eeed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
