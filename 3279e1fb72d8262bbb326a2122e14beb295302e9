@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db72f8ad_6964c580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-16T12:40:36Z",
+      "side": 1,
+      "message": "Isn\u0027t the raw_ptr implementation supposed to be no-op right now? The failing bots are standalone, but they are clearly crashing in the chromium partition alloc.",
+      "revId": "3279e1fb72d8262bbb326a2122e14beb295302e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
