@@ -34,6 +34,24 @@
       "parentUuid": "a98ff2d6_08002d66",
       "revId": "40987756e3c6674ad205aee35062d4c36285fb80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3da0577_862d8856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-16T17:57:29Z",
+      "side": 1,
+      "message": "Correction: We\u0027re changing how the mirroring works in the CL before this, so there will still be a single trybot to add, it will just be named `angle-try-linux-x64-ir-rel`.",
+      "parentUuid": "ba6a742d_312e788f",
+      "revId": "40987756e3c6674ad205aee35062d4c36285fb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
