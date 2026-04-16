@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b79719a_4ff250e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-16T18:11:10Z",
+      "side": 1,
+      "message": "I see. Thanks for clarifying :)",
+      "parentUuid": "0afc2ce3_45916fee",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "5aacb813e0199cc9e9e0f806df6c50cfbdb18b66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d1fd733c_32390266",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
