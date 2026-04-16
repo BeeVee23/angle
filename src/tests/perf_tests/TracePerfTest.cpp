@@ -1867,6 +1867,12 @@ void TracePerfTest::drawBenchmark()
 
 void TracePerfTest::startGpuTimer()
 {
+    // Do not insert gpu-timer calls for trace upgrades
+    if (gRetraceMode)
+    {
+        return;
+    }
+
     // Some traces will switch contexts mid-frame and not switch back.  Since our
     // queries are per context, we need to switch back before gathering data.
     EGLContext currentEglContext = getGLWindow()->getCurrentContext();
@@ -1878,6 +1884,12 @@ void TracePerfTest::startGpuTimer()
 
 void TracePerfTest::stopGpuTimer(bool mayNeedFlush)
 {
+    // Do not insert gpu-timer calls for trace upgrades
+    if (gRetraceMode)
+    {
+        return;
+    }
+
     EGLContext currentEglContext = getGLWindow()->getCurrentContext();
     MaybeSwitchToMainContext(currentEglContext);
     // Call the base class to stop timer on the correct context.
