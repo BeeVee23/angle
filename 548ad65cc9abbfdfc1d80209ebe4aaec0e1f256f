@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172ddfc3_0ffc1abd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-16T15:27:26Z",
+      "side": 1,
+      "message": "This needs at least 2 tests, one for the early out and one for the OOB. Regardless of terracotta preferences, we prefer to have regression tests for bugs when landing fixes.",
+      "revId": "548ad65cc9abbfdfc1d80209ebe4aaec0e1f256f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
