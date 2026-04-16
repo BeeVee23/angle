@@ -39,6 +39,23 @@
       "message": "Hi,\nCould you please take a look?",
       "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47bbea3_d057c8bb",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-16T12:34:22Z",
+      "side": 1,
+      "message": "Commit message says it\u0027s an optional dependency. I doubt we\u0027d need MiraclePointer outside of Chromium builds, perhaps this could be `false`, which can be overridden if any user ever actually needs it?",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
