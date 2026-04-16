@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacd03d6_3d670aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-16T21:02:02Z",
+      "side": 1,
+      "message": "Should cubemaps use the limit per face or per mip level? In either case, please add cubemap tests.",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785b4857_9fb223b5",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8101,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-16T21:02:02Z",
+      "side": 1,
+      "message": "This should accept `depth` and pass it to `ValidImageAllocationSize` to cover 2D MS arrays.",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
