@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "8c6daf1b97ba00e15f34766b8aa9c9fc67cc380c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12372e9a_976225f0",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-16T16:51:38Z",
+      "side": 1,
+      "message": "I think we can avoid adding new CI builders, if you just define `angle-try-linux-x64-ir-rel` using this mirroring, but for `gn_args` add `\"angle_ir\": True`, could you try that?\nThis would prevent the IR and non-IR builder test suites from diverging.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 1
+      },
+      "revId": "8c6daf1b97ba00e15f34766b8aa9c9fc67cc380c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
