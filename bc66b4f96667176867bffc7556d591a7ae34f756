@@ -16,6 +16,24 @@
       "message": "This check does not account for the number of samples.\n\nSimilar check should also be added to `ValidateTexStorageMultisample`.",
       "revId": "bc66b4f96667176867bffc7556d591a7ae34f756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72be248_8d3eeaa9",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-16T20:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a0351b9_0f0f8618",
+      "revId": "bc66b4f96667176867bffc7556d591a7ae34f756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
