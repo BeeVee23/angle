@@ -74,6 +74,24 @@
       "parentUuid": "c47bbea3_d057c8bb",
       "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da62e5fc_db12fac3",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-16T12:58:07Z",
+      "side": 1,
+      "message": "--------\n\nFor reference. Here is the repository size and Skia/Dawn DEPS.\n\n```\nCloneType            Network  `.git` checkout\n-------------------- -------- ------ --------\nFull                 12.12MiB 13M    18M     \n`--depth\u003d1`          0.95MiB  1.2M   5.4M    \n`--filter\u003dblob:none` 3.83MiB  5.3M   9.5M    \n```\n\n[Dawn DEPS](https://source.chromium.org/chromium/chromium/src/+/main:third_party/dawn/DEPS;l\u003d628-633?q\u003ddawn%2FDEPS\u0026ss\u003dchromium):\n```\n  # Dependencies for PartitionAlloc.\n  # Doc: https://docs.google.com/document/d/1wz45t0alQthsIU9P7_rQcfQyqnrBMXzrOjSzdQo-V-A\n  \u0027third_party/partition_alloc\u0027: {\n    \u0027url\u0027: \u0027{chromium_git}/chromium/src/base/allocator/partition_allocator.git@9e005cf3bb7d9514f416edb45363ee88c323d726\u0027,\n    \u0027condition\u0027: \u0027dawn_standalone\u0027,\n  }\n```\n\n[Skia DEPS:](https://source.chromium.org/chromium/chromium/src/+/main:third_party/skia/DEPS;l\u003d68?q\u003dskia%2FDEPS%20partition_alloc\u0026ss\u003dchromium)\n```\n  \"third_party/externals/partition_alloc\"        : \"https://chromium.googlesource.com/chromium/src/base/allocator/partition_allocator.git@b5258e200dc8fc3ea0a3c02730258fda7633a9e4\",\n```",
+      "parentUuid": "daf45144_7314b4f4",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
