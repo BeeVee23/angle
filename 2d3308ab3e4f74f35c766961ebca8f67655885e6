@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f1cee0_159680c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573027
+      },
+      "writtenOn": "2026-04-16T17:21:45Z",
+      "side": 1,
+      "message": "Add 88 Fortunes™ Casino Slot Games trace",
+      "revId": "2d3308ab3e4f74f35c766961ebca8f67655885e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
