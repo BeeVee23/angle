@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c86c99_e5900ef4",
+        "filename": "src/tests/perf_tests/TracePerfTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-16T21:08:18Z",
+      "side": 1,
+      "message": "I know the surrounding code is goofy, but let\u0027s keep the logic outside the call, then at least we can see it all at once.",
+      "range": {
+        "startLine": 1870,
+        "startChar": 0,
+        "endLine": 1870,
+        "endChar": 53
+      },
+      "revId": "f4d86f64d341ab4e52a441bf01af9e021c12b06f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
