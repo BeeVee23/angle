@@ -128,6 +128,24 @@
       "parentUuid": "9eeb711e_8f796953",
       "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be912b5_fd0cc483",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-16T16:06:27Z",
+      "side": 1,
+      "message": "Out of curiosity: Do we have clients depending on this gclient DEPS, outside of Chrome?\n\n---\n\n\u003e  It\u0027s not fantastic that local builds by default differ from the bots, but hopefully it wouldn\u0027t be much of an issue.\n\nYeah, that\u0027s a reversible choice. So we can proceed the way you intend, and reconsider this later if this becomes an issue for [angle developers](https://chrome-commit-tracker.arthursonzogni.com/communities?time\u003d3m\u0026repositories\u003dangle)",
+      "parentUuid": "f8f17820_97ae473e",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
