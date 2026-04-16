@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add4e234_c1bb5585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-16T15:18:48Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org, IIUC, the failures are due to the fact that the requestable/extension strings actually aren\u0027t fixed for the entirety of the context lifetime. Luckily, they only mutate when an extension is requested, which as an ANGLE extension we can add lifetime restrictions about it.\n\nIt looks like there is a crash here: https://source.chromium.org/chromium/chromium/src/+/main:gpu/command_buffer/client/gles2_implementation.cc;l\u003d5916;drc\u003dab3903cafa49d204b050a363fc6a835e366b75b5 and my first instinct was to keep a copy of the returned string... which seems to be exactly what that function is doing. Any ideas?",
+      "revId": "b9d18c0c671e918e1fd5bf0bdd1f8ebd8ca498ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
