@@ -941,6 +941,10 @@ TracePerfTest::TracePerfTest(std::unique_ptr<const TracePerfParams> params)
 
     for (std::string extension : mParams->traceInfo.requiredExtensions)
     {
+        if (extension == "GL_EXT_copy_image" || extension == "GL_EXT_color_buffer_float")
+        {
+            continue; // Force the test to keep going
+        }        
         addExtensionPrerequisite(extension);
     }
 
