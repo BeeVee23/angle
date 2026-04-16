@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315066e1_f9371489",
+        "filename": ".gitmodules",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-16T12:30:32Z",
+      "side": 1,
+      "message": "Note: To clarify, my first choice would have been a \"angle_standalone\", like the \"dawn_standalone\" we have in dawn.\n\nThe dependency is entirely optional, so no embedders of Angle would be required to have the dependency. In angle, I guess we are close to:\n```\n  angle_standalone \u003d !build_with_chromium\n```",
+      "range": {
+        "startLine": 171,
+        "startChar": 21,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4d7cdf_aab96f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-16T12:30:32Z",
+      "side": 1,
+      "message": "Hi,\nCould you please take a look?",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
