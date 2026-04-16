@@ -92,6 +92,24 @@
       "parentUuid": "daf45144_7314b4f4",
       "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eeb711e_8f796953",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-16T13:15:07Z",
+      "side": 1,
+      "message": "Testing on CQ is good, I\u0027m more worried about our downstream users who\u0027ll be blindsided by the cost.\n\nWe are able to set the gclient variable for the bots explicitly I think (@ynovikov), so they test with it while standalone builds downstream are oblivious to it. It\u0027s not fantastic that local builds by default differ from the bots, but hopefully it wouldn\u0027t be much of an issue.",
+      "parentUuid": "da62e5fc_db12fac3",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
