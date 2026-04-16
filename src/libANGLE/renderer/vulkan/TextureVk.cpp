@@ -4828,6 +4828,12 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
         return angle::Result::Continue;
     }
 
+    if (mImage->isBackedByExternalMemory())
+    {
+        // We cannot respecify an external memory image, so we must use it as is.
+        return angle::Result::Continue;
+    }
+
     if (!format.hasRenderableImageFallbackFormat())
     {
         // If there is no fallback format for renderable, then nothing to do.

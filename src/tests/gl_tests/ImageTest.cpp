@@ -10641,6 +10641,43 @@ TEST_P(ImageTest, BindExternalTextureAsImage_R16G16_UINT)
     destroyAndroidHardwareBuffer(source);
 }
 
+// Testing skip respecify on external backed images
+TEST_P(ImageTest, ExternalMemoryImageSampleOnlyAsRenderTarget)
+{
+    ANGLE_SKIP_TEST_IF(!hasOESExt() || !hasBaseExt() || !has2DTextureExt() || !hasYUVTargetExt());
+    ANGLE_SKIP_TEST_IF(!hasAndroidImageNativeBufferExt() || !hasAndroidHardwareBufferSupport());
+
+    AHardwareBuffer *ahb = nullptr;
+    uint64_t usage = AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE | AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN;
+    ahb = createAndroidHardwareBuffer(128, 128, 1, AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420, usage, {});
+
+    EGLImageKHR ahbImage = EGL_NO_IMAGE_KHR;
+    EGLWindow *window    = getEGLWindow();
+    ahbImage =
+        eglCreateImageKHR(window->getDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID,
+                          angle::android::AHardwareBufferToClientBuffer(ahb), kDefaultAttribs);
+
+    GLTexture ahbTexture;
+    glBindTexture(GL_TEXTURE_EXTERNAL_OES, ahbTexture);
+    glEGLImageTargetTexture2DOES(GL_TEXTURE_EXTERNAL_OES, ahbImage);
+    EXPECT_GL_NO_ERROR();
+
+    GLFramebuffer fbo;
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_EXTERNAL_OES,
+                           ahbTexture, 0);
+
+    ASSERT_GL_FRAMEBUFFER_COMPLETE(GL_FRAMEBUFFER);
+    EXPECT_GL_NO_ERROR();
+
+    glClearColor(0, 0, 0, 0);
+    glClear(GL_COLOR_BUFFER_BIT);
+    EXPECT_GL_NO_ERROR();
+
+    destroyAndroidHardwareBuffer(ahb);
+    eglDestroyImageKHR(getEGLWindow()->getDisplay(), ahbImage);
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(ImageTest,
                                        ES3_VULKAN().enable(Feature::AllocateNonZeroMemory));
 
