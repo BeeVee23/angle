@@ -865,17 +865,17 @@ egl::Error DisplayWGL::createRenderer(std::shared_ptr<RendererWGL> *outRenderer)
 {
     HGLRC context = nullptr;
 
-    if (mFunctionsWGL->createContextAttribsARB)
+    // The GL backend requires at least OpenGL 3.2, which in turn requires
+    // WGL_ARB_create_context (wglCreateContextAttribsARB).  Drivers without it
+    // (e.g. the Microsoft software OpenGL 1.1 renderer) cannot be used.
+    if (!mFunctionsWGL->createContextAttribsARB)
     {
-        context = initializeContextAttribs(mDisplayAttributes);
+        return egl::Error(EGL_NOT_INITIALIZED,
+                          "WGL_ARB_create_context is required but not available; "
+                          "OpenGL 3.2 or higher is needed by the GL backend.");
     }
 
-    // If wglCreateContextAttribsARB is unavailable or failed, try the standard wglCreateContext
-    if (!context)
-    {
-        // Don't have control over GL versions
-        context = mFunctionsWGL->createContext(mDeviceContext);
-    }
+    context = initializeContextAttribs(mDisplayAttributes);
 
     if (!context)
     {
