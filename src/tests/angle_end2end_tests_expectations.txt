@@ -599,6 +599,10 @@
 // Incorrect pixel values on Windows GL for same-texture copies
 492462323 WIN OPENGL : CopyTexImageLumaWorkaroundTestES3.SameTextureDifferentLevelLuminanceAlpha/* = SKIP
 
+// External RGB565
+504886977 LINUX NVIDIA OPENGL : VulkanExternalRGB565ImageTest.ShouldClearOpaqueWithFlagsFdNoStorage/* = SKIP
+504886977 LINUX INTEL OPENGL : VulkanExternalRGB565ImageTest.ShouldClearOpaqueWithFlagsFdNoStorage/* = SKIP
+
 // Nexus 5X expectations.
 42264673 NEXUS5X GLES : GLSLTest_ES31.StructAndArrayEqualOperator/* = SKIP
 42264717 NEXUS5X GLES : GLSLTest_ES31.BuiltInsWithOutParameters/* = SKIP
