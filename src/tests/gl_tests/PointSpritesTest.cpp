@@ -450,10 +450,6 @@ void main()
 // 3.4.
 TEST_P(PointSpritesTest, PointSizeAboveMaxIsClamped)
 {
-    // Failed on NVIDIA GeForce GTX 1080 - no pixels from the point were detected in the
-    // framebuffer. http://anglebug.com/42260857
-    ANGLE_SKIP_TEST_IF(IsD3D9());
-
     // Failed on AMD OSX and Windows trybots - no pixels from the point were detected in the
     // framebuffer. http://anglebug.com/42260859
     ANGLE_SKIP_TEST_IF(IsAMD() && IsOpenGL());
@@ -537,7 +533,7 @@ TEST_P(PointSpritesTest, PointSizeAboveMaxIsClamped)
 //
 // We test on D3D11 9_3 because the existing D3D11 PointSprite implementation
 // uses Geometry Shaders which are not supported for 9_3.
-// D3D9 and D3D11 are also tested to ensure no regressions.
+// D3D11 is also tested to ensure no regressions.
 ANGLE_INSTANTIATE_TEST_ES2_AND(PointSpritesTest,
                                ES2_VULKAN().enable(Feature::EmulatedPrerotation90),
                                ES2_VULKAN().enable(Feature::EmulatedPrerotation180),
