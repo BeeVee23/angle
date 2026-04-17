@@ -5263,6 +5263,18 @@ angle::Result ContextVk::invalidateProgramExecutableHelper(const gl::Context *co
 
             if (framebufferFetchMode != vk::FramebufferFetchMode::None)
             {
+                // If the render pass was already started without framebuffer fetch, prior draws
+                // wrote color attachments without rasterization order access.  A barrier is needed
+                // before the first fetch draw so those writes are visible. ROA only guarantees
+                // coherence within pipelines that also have the ROA flag set, so it does not cover
+                // writes from non-ROA draws.
+                if (mRenderPassCommands->started() &&
+                    mRenderPassCommands->getRenderPassDesc().framebufferFetchMode() ==
+                        vk::FramebufferFetchMode::None)
+                {
+                    mGraphicsDirtyBits.set(DIRTY_BIT_FRAMEBUFFER_FETCH_BARRIER);
+                }
+
                 onFramebufferFetchUse(framebufferFetchMode);
             }
         }
