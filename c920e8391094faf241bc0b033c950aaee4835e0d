@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f420b2d5_3f6aa711",
+        "filename": "include/platform/frontend_features.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-17T20:34:34Z",
+      "side": 1,
+      "message": "Oh my bad, I read this as limiting to 1GB instead of 1MB :-S",
+      "parentUuid": "0cbc3032_91391a90",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785b4857_9fb223b5",
