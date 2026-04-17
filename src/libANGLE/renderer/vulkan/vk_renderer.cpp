@@ -264,14 +264,27 @@ VkResult VerifyExtensionsPresent(const vk::ExtensionNameList &haystack,
     {
         return VK_SUCCESS;
     }
+
+    bool missingMandatory = false;
+
     for (const char *needle : needles)
     {
         if (!ExtensionFound(needle, haystack))
         {
+            // Check if the missing extension is one we can live without in Headless/Silicon mode
+            if (strcmp(needle, "VK_KHR_display") == 0 || 
+                strcmp(needle, "VK_KHR_surface") == 0)
+            {
+                WARN() << "Optional extension for headless not supported: " << needle;
+                continue; // Skip the error for these specific extensions
+            }
+
             ERR() << "Extension not supported: " << needle;
+            missingMandatory = true;
         }
     }
-    return VK_ERROR_EXTENSION_NOT_PRESENT;
+
+    return missingMandatory ? VK_ERROR_EXTENSION_NOT_PRESENT : VK_SUCCESS;
 }
 
 // Array of Validation error/warning messages that will be ignored, should include bugID
@@ -2365,7 +2378,7 @@ angle::Result Renderer::enableInstanceExtensions(vk::ErrorContext *context,
     // Enable extensions that could be used
     if (useVulkanSwapchain == UseVulkanSwapchain::Yes)
     {
-        mEnabledInstanceExtensions.push_back(VK_KHR_SURFACE_EXTENSION_NAME);
+        //mEnabledInstanceExtensions.push_back(VK_KHR_SURFACE_EXTENSION_NAME);
         if (ExtensionFound(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME, instanceExtensionNames))
         {
             mEnabledInstanceExtensions.push_back(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
@@ -2627,6 +2640,24 @@ angle::Result Renderer::initialize(vk::ErrorContext *context,
         // Load volk if we are linking dynamically
         volkLoadInstance(mInstance);
 #endif  // defined(ANGLE_SHARED_LIBVULKAN)
+    // Create a temporary list to hold only the extensions we want
+    angle::FixedVector<const char *, 400> filteredExtensions;
+
+    for (const char *extName : mEnabledInstanceExtensions)
+    {
+        // Skip any extensions that require a Window System (WSI)
+        if (strcmp(extName, "VK_KHR_surface") == 0 || 
+            strcmp(extName, "VK_KHR_display") == 0 ||
+            strcmp(extName, "VK_KHR_xlib_surface") == 0 ||
+            strcmp(extName, "VK_KHR_wayland_surface") == 0)
+        {
+            continue; // Do not add to the new list
+        }
+        filteredExtensions.push_back(extName);
+    }
+
+    // Replace the original list with our filtered version
+    mEnabledInstanceExtensions = filteredExtensions;
 
         // For promoted extensions, initialize their entry points from the core version.
         initializeInstanceExtensionEntryPointsFromCore();
@@ -3798,10 +3829,10 @@ void Renderer::queryDeviceExtensionFeatures(const vk::ExtensionNameList &deviceE
 //
 void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &deviceExtensionNames)
 {
-    if (mFeatures.supportsSharedPresentableImageExtension.enabled)
+    /*if (mFeatures.supportsSharedPresentableImageExtension.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_SHARED_PRESENTABLE_IMAGE_EXTENSION_NAME);
-    }
+    }*/
 
     if (mFeatures.supportsDepthClampZeroOne.enabled)
     {
@@ -3814,10 +3845,10 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         mEnabledDeviceExtensions.push_back(VK_EXT_MEMORY_BUDGET_EXTENSION_NAME);
     }
 
-    if (mFeatures.supportsIncrementalPresent.enabled)
+    /*if (mFeatures.supportsIncrementalPresent.enabled)
     {
         mEnabledDeviceExtensions.push_back(VK_KHR_INCREMENTAL_PRESENT_EXTENSION_NAME);
-    }
+    }*/
 
 #if defined(ANGLE_PLATFORM_ANDROID)
     if (mFeatures.supportsAndroidHardwareBuffer.enabled)
@@ -4034,7 +4065,7 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
         vk::AddToPNextChain(&mEnabledFeatures, &mImage2dViewOf3dFeatures);
     }
 
-    if (mFeatures.supportsSwapchainMaintenance1.enabled)
+    /*if (mFeatures.supportsSwapchainMaintenance1.enabled)
     {
         const bool hasSwapchainMaintenance1KHR =
             ExtensionFound(VK_KHR_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME, deviceExtensionNames);
@@ -4042,7 +4073,7 @@ void Renderer::enableDeviceExtensionsNotPromoted(const vk::ExtensionNameList &de
                                                ? VK_KHR_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME
                                                : VK_EXT_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME);
         vk::AddToPNextChain(&mEnabledFeatures, &mSwapchainMaintenance1Features);
-    }
+    }*/
 
     if (mFeatures.supportsLegacyDithering.enabled)
     {

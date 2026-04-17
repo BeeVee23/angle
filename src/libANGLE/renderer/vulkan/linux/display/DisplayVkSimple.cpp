@@ -48,12 +48,14 @@ void DisplayVkSimple::checkConfigSupport(egl::Config *config) {}
 
 const char *DisplayVkSimple::getWSIExtension() const
 {
-    return VK_KHR_DISPLAY_EXTENSION_NAME;
+    return NULL;
+    //return VK_KHR_DISPLAY_EXTENSION_NAME;
 }
 
 bool IsVulkanSimpleDisplayAvailable()
 {
-    return true;
+    return false;
+    //return true;
 }
 
 DisplayImpl *CreateVulkanSimpleDisplay(const egl::DisplayState &state)

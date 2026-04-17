@@ -17,6 +17,15 @@ namespace vk
 {
 void *OpenLibVulkan()
 {
+    //Try a specific path for your cross-compiled Khronos Loader first
+    constexpr const char *kCustomLoaderPath = "/usr/lib/angle/out/debug/libvulkan.so.1";
+    
+    void *customLib = OpenSystemLibraryWithExtension(kCustomLoaderPath, SearchType::ModuleDir);
+    if (customLib)
+    {
+        return customLib;
+    }
+        
     constexpr const char *kLibVulkanNames[] = {
 #if defined(ANGLE_PLATFORM_WINDOWS)
         "vulkan-1.dll",
