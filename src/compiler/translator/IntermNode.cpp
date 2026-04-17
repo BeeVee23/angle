@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "common/base/anglebase/numerics/checked_math.h"
 #include "common/mathutil.h"
 #include "common/matrix_utils.h"
 #include "common/utilities.h"
@@ -44,9 +45,17 @@ TPrecision GetHigherPrecision(TPrecision left, TPrecision right)
     return left > right ? left : right;
 }
 
+TConstantUnion *AllocateConstantUnionArray(size_t size)
+{
+    angle::base::CheckedNumeric<size_t> checkedSize(size);
+    checkedSize *= sizeof(TConstantUnion);
+    checkedSize.ValueOrDie();
+    return new TConstantUnion[size];
+}
+
 TConstantUnion *Vectorize(const TConstantUnion &constant, size_t size)
 {
-    TConstantUnion *constUnion = new TConstantUnion[size];
+    TConstantUnion *constUnion = AllocateConstantUnionArray(size);
     for (size_t i = 0; i < size; ++i)
         constUnion[i] = constant;
 
@@ -876,7 +885,9 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
     if (isArray())
     {
         size_t elementSize = mArguments.front()->getAsTyped()->getType().getObjectSize();
-        constArray         = new TConstantUnion[elementSize * getOutermostArraySize()];
+        angle::base::CheckedNumeric<size_t> checkedArraySize = elementSize;
+        checkedArraySize *= getOutermostArraySize();
+        constArray = AllocateConstantUnionArray(checkedArraySize.ValueOrDie());
 
         size_t elementOffset = 0u;
         for (TIntermNode *constructorArg : mArguments)
@@ -893,7 +904,7 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const
     }
 
     size_t resultSize    = getType().getObjectSize();
-    constArray           = new TConstantUnion[resultSize];
+    constArray           = AllocateConstantUnionArray(resultSize);
     TBasicType basicType = getBasicType();
 
     size_t resultIndex = 0u;
@@ -2163,7 +2174,7 @@ TIntermTyped *TIntermSwizzle::fold(TDiagnostics * /* diagnostics */)
         return this;
     }
 
-    TConstantUnion *constArray = new TConstantUnion[mSwizzleOffsets.size()];
+    TConstantUnion *constArray = AllocateConstantUnionArray(mSwizzleOffsets.size());
     for (size_t i = 0; i < mSwizzleOffsets.size(); ++i)
     {
         constArray[i] = *TIntermConstantUnion::FoldIndexing(
@@ -2331,7 +2342,7 @@ TIntermTyped *TIntermUnary::fold(TDiagnostics *diagnostics)
         {
             return this;
         }
-        constArray = new TConstantUnion[1];
+        constArray = AllocateConstantUnionArray(1);
         constArray->setIConst(mOperand->getOutermostArraySize());
     }
     else
@@ -2464,13 +2475,13 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
     switch (op)
     {
         case EOpAdd:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] =
                     TConstantUnion::add(leftArray[i], rightArray[i], diagnostics, line);
             break;
         case EOpSub:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] =
                     TConstantUnion::sub(leftArray[i], rightArray[i], diagnostics, line);
@@ -2479,7 +2490,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         case EOpMul:
         case EOpVectorTimesScalar:
         case EOpMatrixTimesScalar:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] =
                     TConstantUnion::mul(leftArray[i], rightArray[i], diagnostics, line);
@@ -2497,7 +2508,9 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             const uint8_t resultCols = rightCols;
             const uint8_t resultRows = leftRows;
 
-            resultArray = new TConstantUnion[resultCols * resultRows];
+            angle::base::CheckedNumeric<size_t> checkedResultSize = resultCols;
+            checkedResultSize *= resultRows;
+            resultArray = AllocateConstantUnionArray(checkedResultSize.ValueOrDie());
             for (uint8_t row = 0; row < resultRows; row++)
             {
                 for (uint8_t column = 0; column < resultCols; column++)
@@ -2518,7 +2531,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         case EOpDiv:
         case EOpIMod:
         {
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
             {
                 if (leftType.getBasicType() == EbtFloat)
@@ -2666,7 +2679,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             const uint8_t matrixCols = leftType.getCols();
             const uint8_t matrixRows = leftType.getRows();
 
-            resultArray = new TConstantUnion[matrixRows];
+            resultArray = AllocateConstantUnionArray(matrixRows);
 
             for (uint8_t matrixRow = 0; matrixRow < matrixRows; matrixRow++)
             {
@@ -2690,7 +2703,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
             const uint8_t matrixCols = rightType.getCols();
             const uint8_t matrixRows = rightType.getRows();
 
-            resultArray = new TConstantUnion[matrixCols];
+            resultArray = AllocateConstantUnionArray(matrixCols);
 
             for (uint8_t matrixCol = 0; matrixCol < matrixCols; matrixCol++)
             {
@@ -2708,7 +2721,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
 
         case EOpLogicalAnd:
         {
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
             {
                 resultArray[i] = leftArray[i] && rightArray[i];
@@ -2718,7 +2731,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
 
         case EOpLogicalOr:
         {
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
             {
                 resultArray[i] = leftArray[i] || rightArray[i];
@@ -2729,7 +2742,7 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         case EOpLogicalXor:
         {
             ASSERT(leftType.getBasicType() == EbtBool);
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
             {
                 resultArray[i].setBConst(leftArray[i] != rightArray[i]);
@@ -2738,28 +2751,28 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
         break;
 
         case EOpBitwiseAnd:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] = leftArray[i] & rightArray[i];
             break;
         case EOpBitwiseXor:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] = leftArray[i] ^ rightArray[i];
             break;
         case EOpBitwiseOr:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] = leftArray[i] | rightArray[i];
             break;
         case EOpBitShiftLeft:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] =
                     TConstantUnion::lshift(leftArray[i], rightArray[i], diagnostics, line);
             break;
         case EOpBitShiftRight:
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             for (size_t i = 0; i < objectSize; i++)
                 resultArray[i] =
                     TConstantUnion::rshift(leftArray[i], rightArray[i], diagnostics, line);
@@ -2767,32 +2780,32 @@ const TConstantUnion *TIntermConstantUnion::FoldBinary(TOperator op,
 
         case EOpLessThan:
             ASSERT(objectSize == 1);
-            resultArray = new TConstantUnion[1];
+            resultArray = AllocateConstantUnionArray(1);
             resultArray->setBConst(*leftArray < *rightArray);
             break;
 
         case EOpGreaterThan:
             ASSERT(objectSize == 1);
-            resultArray = new TConstantUnion[1];
+            resultArray = AllocateConstantUnionArray(1);
             resultArray->setBConst(*leftArray > *rightArray);
             break;
 
         case EOpLessThanEqual:
             ASSERT(objectSize == 1);
-            resultArray = new TConstantUnion[1];
+            resultArray = AllocateConstantUnionArray(1);
             resultArray->setBConst(!(*leftArray > *rightArray));
             break;
 
         case EOpGreaterThanEqual:
             ASSERT(objectSize == 1);
-            resultArray = new TConstantUnion[1];
+            resultArray = AllocateConstantUnionArray(1);
             resultArray->setBConst(!(*leftArray < *rightArray));
             break;
 
         case EOpEqual:
         case EOpNotEqual:
         {
-            resultArray = new TConstantUnion[1];
+            resultArray = AllocateConstantUnionArray(1);
             bool equal  = true;
             for (size_t i = 0; i < objectSize; i++)
             {
@@ -2871,7 +2884,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         case EOpTranspose:
         {
             ASSERT(getType().getBasicType() == EbtFloat);
-            resultArray = new TConstantUnion[objectSize];
+            resultArray = AllocateConstantUnionArray(objectSize);
             angle::Matrix<float> result =
                 GetMatrix(operandArray, getType().getRows(), getType().getCols()).transpose();
             SetUnionArrayFromMatrix(result, resultArray);
@@ -2893,7 +2906,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
             ASSERT(getType().getBasicType() == EbtFloat);
             const uint8_t size = getType().getNominalSize();
             ASSERT(size >= 2 && size <= 4);
-            resultArray                 = new TConstantUnion[objectSize];
+            resultArray                 = AllocateConstantUnionArray(objectSize);
             angle::Matrix<float> result = GetMatrix(operandArray, size).inverse();
             SetUnionArrayFromMatrix(result, resultArray);
             break;
@@ -2910,7 +2923,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         case EOpUnpackSnorm2x16:
         {
             ASSERT(getType().getBasicType() == EbtUInt);
-            resultArray = new TConstantUnion[2];
+            resultArray = AllocateConstantUnionArray(2);
             float f1, f2;
             gl::unpackSnorm2x16(operandArray[0].getUConst(), &f1, &f2);
             resultArray[0].setFConst(f1);
@@ -2929,7 +2942,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         case EOpUnpackUnorm2x16:
         {
             ASSERT(getType().getBasicType() == EbtUInt);
-            resultArray = new TConstantUnion[2];
+            resultArray = AllocateConstantUnionArray(2);
             float f1, f2;
             gl::unpackUnorm2x16(operandArray[0].getUConst(), &f1, &f2);
             resultArray[0].setFConst(f1);
@@ -2948,7 +2961,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         case EOpUnpackHalf2x16:
         {
             ASSERT(getType().getBasicType() == EbtUInt);
-            resultArray = new TConstantUnion[2];
+            resultArray = AllocateConstantUnionArray(2);
             float f1, f2;
             gl::unpackHalf2x16(operandArray[0].getUConst(), &f1, &f2);
             resultArray[0].setFConst(f1);
@@ -2977,7 +2990,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         case EOpUnpackUnorm4x8:
         {
             ASSERT(getType().getBasicType() == EbtUInt);
-            resultArray = new TConstantUnion[4];
+            resultArray = AllocateConstantUnionArray(4);
             float f[4];
             gl::UnpackUnorm4x8(operandArray[0].getUConst(), f);
             for (size_t i = 0; i < 4; ++i)
@@ -2989,7 +3002,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryNonComponentWise(TOperator op)
         case EOpUnpackSnorm4x8:
         {
             ASSERT(getType().getBasicType() == EbtUInt);
-            resultArray = new TConstantUnion[4];
+            resultArray = AllocateConstantUnionArray(4);
             float f[4];
             gl::UnpackSnorm4x8(operandArray[0].getUConst(), f);
             for (size_t i = 0; i < 4; ++i)
@@ -3020,7 +3033,7 @@ TConstantUnion *TIntermConstantUnion::foldUnaryComponentWise(TOperator op,
 
     size_t objectSize = getType().getObjectSize();
 
-    TConstantUnion *resultArray = new TConstantUnion[objectSize];
+    TConstantUnion *resultArray = AllocateConstantUnionArray(objectSize);
     for (size_t i = 0; i < objectSize; i++)
     {
         switch (op)
@@ -3520,7 +3533,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpAtan:
         {
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 float y = unionArrays[0][i].getFConst();
@@ -3538,7 +3551,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpPow:
         {
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 float x = unionArrays[0][i].getFConst();
@@ -3560,7 +3573,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpMod:
         {
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 float x = unionArrays[0][i].getFConst();
@@ -3572,7 +3585,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpMin:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3599,7 +3612,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpMax:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3627,7 +3640,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpStep:
         {
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
                 resultArray[i].setFConst(
                     unionArrays[1][i].getFConst() < unionArrays[0][i].getFConst() ? 0.0f : 1.0f);
@@ -3636,7 +3649,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpLessThanComponentWise:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3663,7 +3676,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpLessThanEqualComponentWise:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3690,7 +3703,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpGreaterThanComponentWise:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3716,7 +3729,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         }
         case EOpGreaterThanEqualComponentWise:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3743,7 +3756,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpEqualComponentWise:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3774,7 +3787,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpNotEqualComponentWise:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3806,7 +3819,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpDistance:
         {
             ASSERT(basicType == EbtFloat);
-            TConstantUnion *distanceArray = new TConstantUnion[maxObjectSize];
+            TConstantUnion *distanceArray = AllocateConstantUnionArray(maxObjectSize);
             resultArray                   = new TConstantUnion();
             for (size_t i = 0; i < maxObjectSize; i++)
             {
@@ -3827,7 +3840,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpCross:
         {
             ASSERT(basicType == EbtFloat && maxObjectSize == 3);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             float x0    = unionArrays[0][0].getFConst();
             float x1    = unionArrays[0][1].getFConst();
             float x2    = unionArrays[0][2].getFConst();
@@ -3847,7 +3860,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             //     For the incident vector I and surface orientation N, returns the reflection
             //     direction:
             //     I - 2 * dot(N, I) * N.
-            resultArray      = new TConstantUnion[maxObjectSize];
+            resultArray      = AllocateConstantUnionArray(maxObjectSize);
             float dotProduct = VectorDotProduct(unionArrays[1], unionArrays[0], maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
@@ -3863,7 +3876,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             ASSERT(basicType == EbtFloat && (*arguments)[0]->getAsTyped()->isMatrix() &&
                    (*arguments)[1]->getAsTyped()->isMatrix());
             // Perform component-wise matrix multiplication.
-            resultArray                 = new TConstantUnion[maxObjectSize];
+            resultArray                 = AllocateConstantUnionArray(maxObjectSize);
             const uint8_t rows          = (*arguments)[0]->getAsTyped()->getRows();
             const uint8_t cols          = (*arguments)[0]->getAsTyped()->getCols();
             angle::Matrix<float> lhs    = GetMatrix(unionArrays[0], rows, cols);
@@ -3878,7 +3891,9 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             ASSERT(basicType == EbtFloat);
             size_t numRows = (*arguments)[0]->getAsTyped()->getType().getObjectSize();
             size_t numCols = (*arguments)[1]->getAsTyped()->getType().getObjectSize();
-            resultArray    = new TConstantUnion[numRows * numCols];
+            angle::base::CheckedNumeric<size_t> checkedResultSize = numRows;
+            checkedResultSize *= numCols;
+            resultArray = AllocateConstantUnionArray(checkedResultSize.ValueOrDie());
             angle::Matrix<float> result =
                 GetMatrix(unionArrays[0], static_cast<int>(numRows), 1)
                     .outerProduct(GetMatrix(unionArrays[1], 1, static_cast<int>(numCols)));
@@ -3888,7 +3903,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpClamp:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 switch (basicType)
@@ -3943,7 +3958,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpMix:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 TBasicType type = (*arguments)[2]->getAsTyped()->getType().getBasicType();
@@ -4008,7 +4023,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpSmoothstep:
         {
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 float edge0 = unionArrays[0][i].getFConst();
@@ -4034,7 +4049,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpFma:
         {
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 float a = unionArrays[0][i].getFConst();
@@ -4049,7 +4064,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
 
         case EOpLdexp:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 float x = unionArrays[0][i].getFConst();
@@ -4072,7 +4087,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             ASSERT(basicType == EbtFloat);
             // genType faceforward(genType N, genType I, genType Nref) :
             //     If dot(Nref, I) < 0 return N, otherwise return -N.
-            resultArray      = new TConstantUnion[maxObjectSize];
+            resultArray      = AllocateConstantUnionArray(maxObjectSize);
             float dotProduct = VectorDotProduct(unionArrays[2], unionArrays[1], maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
@@ -4096,7 +4111,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
             //             return genType(0.0)
             //         else
             //             return eta * I - (eta * dot(N, I) + sqrt(k)) * N
-            resultArray      = new TConstantUnion[maxObjectSize];
+            resultArray      = AllocateConstantUnionArray(maxObjectSize);
             float dotProduct = VectorDotProduct(unionArrays[1], unionArrays[0], maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
@@ -4113,7 +4128,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         }
         case EOpBitfieldExtract:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; ++i)
             {
                 int offset = unionArrays[1][0].getIConst();
@@ -4165,7 +4180,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         }
         case EOpBitfieldInsert:
         {
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; ++i)
             {
                 int offset = unionArrays[2][0].getIConst();
@@ -4219,7 +4234,7 @@ TConstantUnion *TIntermConstantUnion::FoldAggregateBuiltIn(TIntermAggregate *agg
         case EOpDFdy:
         case EOpFwidth:
             ASSERT(basicType == EbtFloat);
-            resultArray = new TConstantUnion[maxObjectSize];
+            resultArray = AllocateConstantUnionArray(maxObjectSize);
             for (size_t i = 0; i < maxObjectSize; i++)
             {
                 // Derivatives of constant arguments should be 0.
