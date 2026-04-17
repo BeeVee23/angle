@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce802dde_48039f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-17T17:09:19Z",
+      "side": 1,
+      "message": "Will need another stamp since the list of affected files changed when removing the now-unused tests.",
+      "revId": "ffd0f61c2ab0c6a03b80d3aa5483fe47a9d3cd70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
