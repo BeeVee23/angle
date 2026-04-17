@@ -169,6 +169,24 @@
       "parentUuid": "f8f17820_97ae473e",
       "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f403d47f_9e1d2cf7",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-17T21:01:05Z",
+      "side": 1,
+      "message": "\u003e Out of curiosity: Do we have clients depending on this gclient DEPS, outside of Chrome?\n\nYeap, a handful with very sharp eyes on ANGLE\u0027s performance. Some are Android partners where ANGLE is replacing the system GL ES driver. Some are game devs that use ANGLE.",
+      "parentUuid": "5be912b5_fd0cc483",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
