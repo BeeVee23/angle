@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25097c1e_4bce82ec",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9050,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-17T00:55:38Z",
+      "side": 1,
+      "message": "Maybe we should update the comment here to remove \"all images\" since now there is only \"one\" image with tile memory.",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f3f119_899bc9c0",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-17T00:55:38Z",
+      "side": 1,
+      "message": "typo: `enderPass` --\u003e `renderPass`",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b153ac89_bf8896da",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-17T00:55:38Z",
+      "side": 1,
+      "message": "Maybe it is better to change `force this image to fallback` to `force the previous renderPass\u0027s depth buffer to fallback`?",
+      "range": {
+        "startLine": 2230,
+        "startChar": 93,
+        "endLine": 2231,
+        "endChar": 12
+      },
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24843f3_38453b1b",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1520902
+      },
+      "writtenOn": "2026-04-17T00:55:38Z",
+      "side": 1,
+      "message": "Do you intend to use this enum `TileMemoryFallback` but forget to add the usage in this change?",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
