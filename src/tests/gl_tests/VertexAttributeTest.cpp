@@ -8,6 +8,7 @@
 #    pragma allow_unsafe_buffers
 #endif
 
+#include <cmath>
 #include "anglebase/numerics/safe_conversions.h"
 #include "common/mathutil.h"
 #include "test_utils/ANGLETest.h"
@@ -5856,6 +5857,99 @@ void main() {
     glDrawArraysInstancedANGLE(GL_TRIANGLES, first, 6, instanceCount);
     EXPECT_GL_NO_ERROR();
 }
+
+class VertexAttributeUint8Test : public VertexAttributeTestES3
+{};
+
+// Triggers VertexArrayVk::convertIndexBufferGPU() with a uint8 index draw
+// at a large offset into the element-array buffer.
+TEST_P(VertexAttributeUint8Test, ConvertIndexOOB)
+{
+    // The bug is specifically in the Vulkan backend when uint8 indices are converted on GPU.
+    // We need to disable the supportsIndexTypeUint8 feature to force this conversion.
+    ANGLE_SKIP_TEST_IF(!isVulkanRenderer());
+
+    constexpr char kVS[] = R"(#version 300 es
+in vec2 a;
+void main() { gl_Position = vec4(a, 0.0, 1.0); }
+)";
+    constexpr char kFS[] = R"(#version 300 es
+precision mediump float;
+out vec4 o;
+void main() { o = vec4(1.0, 0.0, 0.0, 1.0); }
+)";
+
+    ANGLE_GL_PROGRAM(prog, kVS, kFS);
+    glUseProgram(prog);
+
+    // Ensures mTranslatedByteIndexData is invalid -> first uint8 draw allocates
+    // a tiny dst buffer (sizeof(GLushort) * srcDataSize = 2*3 = 6 bytes,
+    // rounded up to alignment).
+    GLVertexArray vao;
+    glBindVertexArray(vao);
+
+    // Vertex buffer: 256 vertices so any uint8 index value is valid for
+    // robust-access vertex fetch (avoids unrelated OOB on the draw side).
+    GLBuffer vbo;
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    std::vector<float> verts(256 * 2);
+    for (int i = 0; i < 256; i++)
+    {
+        verts[i * 2]     = (i % 16) / 16.0f - 0.5f;
+        verts[i * 2 + 1] = std::floor(i / 16) / 16.0f - 0.5f;
+    }
+    glBufferData(GL_ARRAY_BUFFER, verts.size() * sizeof(float), verts.data(), GL_STATIC_DRAW);
+
+    GLint aLoc = glGetAttribLocation(prog, "a");
+    glEnableVertexAttribArray(aLoc);
+    glVertexAttribPointer(aLoc, 2, GL_FLOAT, GL_FALSE, 0, 0);
+
+    // ---- Element-array buffer: 65536 bytes ---------------------------------
+    // Contents don't matter for the OOB; only size and offset do.
+    // Filled with low values so any vertex fetch is in-range.
+    const size_t kEboSize = 65536;
+    GLBuffer ebo;
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
+    std::vector<uint8_t> indices(kEboSize);
+    for (size_t i = 0; i < kEboSize; i++)
+    {
+        indices[i] = i % 3;
+    }
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, kEboSize, indices.data(), GL_STATIC_DRAW);
+
+    // Prior draw to make EBO busy.
+    // On real hardware this forces the GPU conversion path at
+    // ContextVk.cpp:1667-1684 (hasResourceUseFinished() == false).
+    // The POC patch forces this path deterministically; this draw is here
+    // to mirror the real-world repro.
+    glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_SHORT, 0);
+
+    // Trigger draw.
+    //
+    // GL validation (validationES.h:1096): 3*1 + 65533 = 65536 <= 65536  PASS
+    //
+    // Index type change SHORT -> BYTE sets DIRTY_BIT_INDEX_BUFFER.
+    // shouldConvertUint8VkIndexType() == true (feature disabled).
+    // convertIndexBufferGPU() runs:
+    //   offsetIntoSrcData = 65533
+    //   srcDataSize       = 65536 - 65533 = 3
+    //   dst allocated     = roundUp(2*3, alignment) ~= 64-256 bytes
+    //   params.maxIndex   = 65536    <-- BUG: should be srcDataSize (3)
+    //
+    // UtilsVk::convertIndexBuffer dispatches ceil(65536*2/64)=2048 workgroups
+    // = 131072 invocations. 32768 of them survive the (gid*2 < maxIndex)
+    // check and each writes 4 bytes -> 131072 bytes into a ~256-byte SSBO.
+    const size_t kOffset = 65533;
+    const size_t kCount  = 3;
+    glDrawElements(GL_TRIANGLES, kCount, GL_UNSIGNED_BYTE, reinterpret_cast<void *>(kOffset));
+
+    EXPECT_GL_NO_ERROR();
+}
+
+GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(VertexAttributeUint8Test);
+ANGLE_INSTANTIATE_TEST_ES3_AND(VertexAttributeUint8Test,
+                               ES3_VULKAN().disable(Feature::SupportsIndexTypeUint8),
+                               ES3_VULKAN_SWIFTSHADER().disable(Feature::SupportsIndexTypeUint8));
 
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(
     VertexAttributeShiftInstancedArrayDataWithOffsetTest,
