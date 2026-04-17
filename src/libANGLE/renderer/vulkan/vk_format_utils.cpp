@@ -223,6 +223,12 @@ size_t Format::getVertexInputAlignment() const
     return mVkBufferFormatIsPacked ? pixelBytes : (pixelBytes / bufferFormat.channelCount);
 }
 
+LoadFunctionMap Format::getSpecificTextureLoadFunction(GLenum internalformat,
+                                                       angle::FormatID formatID) const
+{
+    return GetLoadFunctionsMap(internalformat, formatID);
+}
+
 bool HasEmulatedImageChannels(const angle::Format &intendedFormat,
                               const angle::Format &actualFormat)
 {

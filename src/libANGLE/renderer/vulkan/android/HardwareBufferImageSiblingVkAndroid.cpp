@@ -504,8 +504,16 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     }
 
     const gl::TextureType textureType = AhbDescUsageToTextureType(ahbDescription, layerCount);
-    const angle::FormatID actualRenderableFormatID = vkFormat->getActualRenderableImageFormatID();
 
+    // If the renderer prefers to use the BGR565 format over RGB565 by default, the actual image
+    // format for a hardware buffer should be changed back to RGB565 so the corresponding image
+    // below is also created with the same format. Otherwise, errors will occur.
+    angle::FormatID actualRenderableFormatID = vkFormat->getActualRenderableImageFormatID();
+    if (renderer->getFeatures().preferBGR565ToRGB565.enabled &&
+        vkFormat->getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM)
+    {
+        actualRenderableFormatID = angle::FormatID::R5G6B5_UNORM;
+    }
     // If VkExternalFormatANDROID::externalFormat is non-zero disallow format reinterpretability
     vk::ImageFormatReinterpretability formatReinterpretability =
         (externalFormat.externalFormat != 0)
