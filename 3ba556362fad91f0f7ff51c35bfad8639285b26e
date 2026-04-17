@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ddd97b_dc6345e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-17T01:08:17Z",
+      "side": 1,
+      "message": "Undid the changes to checkVariableSize; they were bogus.",
+      "revId": "3ba556362fad91f0f7ff51c35bfad8639285b26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
