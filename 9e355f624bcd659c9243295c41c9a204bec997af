@@ -16,6 +16,29 @@
       "message": "Need another stamp since the list of affected files changed.",
       "revId": "9e355f624bcd659c9243295c41c9a204bec997af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4259cd8_111c1384",
+        "filename": "infra/specs/test_suite_exceptions.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-17T17:10:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed now.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "9e355f624bcd659c9243295c41c9a204bec997af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
