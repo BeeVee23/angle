@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb0a000_dd5cf732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-17T00:34:03Z",
+      "side": 1,
+      "message": "Geoff: could you please review? I didn\u0027t see a way to fail compilation from within TIntermNode subclasses so opted to crash in these (rare) overflow conditions.",
+      "revId": "468d23bf248e645b221801ca108799e15c60a38c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
