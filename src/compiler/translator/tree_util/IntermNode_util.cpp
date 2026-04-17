@@ -13,6 +13,7 @@
 
 #include "compiler/translator/tree_util/IntermNode_util.h"
 
+#include "common/base/anglebase/numerics/checked_math.h"
 #include "compiler/translator/FunctionLookup.h"
 #include "compiler/translator/Name.h"
 #include "compiler/translator/Symbol.h"
@@ -25,6 +26,14 @@ namespace sh
 
 namespace
 {
+
+TConstantUnion *AllocateConstantUnionArray(size_t size)
+{
+    angle::base::CheckedNumeric<size_t> checkedSize(size);
+    checkedSize *= sizeof(TConstantUnion);
+    checkedSize.ValueOrDie();
+    return new TConstantUnion[size];
+}
 
 const TFunction *LookUpBuiltInFunction(const char *name,
                                        const TIntermSequence *arguments,
@@ -71,7 +80,7 @@ TIntermTyped *CreateZeroNode(const TType &type)
     if (!type.isArray() && type.getBasicType() != EbtStruct)
     {
         size_t size       = constType.getObjectSize();
-        TConstantUnion *u = new TConstantUnion[size];
+        TConstantUnion *u = AllocateConstantUnionArray(size);
         for (size_t i = 0; i < size; ++i)
         {
             switch (type.getBasicType())
@@ -114,7 +123,8 @@ TIntermTyped *CreateZeroNode(const TType &type)
         size_t arraySize = type.getOutermostArraySize();
         for (size_t i = 0; i < arraySize; ++i)
         {
-            arguments.push_back(CreateZeroNode(elementType));
+            TIntermTyped *element = CreateZeroNode(elementType);
+            arguments.push_back(element);
         }
     }
     else
@@ -124,7 +134,8 @@ TIntermTyped *CreateZeroNode(const TType &type)
         const TStructure *structure = type.getStruct();
         for (const auto &field : structure->fields())
         {
-            arguments.push_back(CreateZeroNode(*field->type()));
+            TIntermTyped *fieldNode = CreateZeroNode(*field->type());
+            arguments.push_back(fieldNode);
         }
     }
 
@@ -133,7 +144,7 @@ TIntermTyped *CreateZeroNode(const TType &type)
 
 TIntermConstantUnion *CreateFloatNode(float value, TPrecision precision)
 {
-    TConstantUnion *u = new TConstantUnion[1];
+    TConstantUnion *u = AllocateConstantUnionArray(1);
     u[0].setFConst(value);
 
     TType type(EbtFloat, precision, EvqConst, 1);
@@ -144,7 +155,7 @@ TIntermConstantUnion *CreateVecNode(const float values[],
                                     unsigned int vecSize,
                                     TPrecision precision)
 {
-    TConstantUnion *u = new TConstantUnion[vecSize];
+    TConstantUnion *u = AllocateConstantUnionArray(vecSize);
     for (unsigned int channel = 0; channel < vecSize; ++channel)
     {
         u[channel].setFConst(values[channel]);
@@ -158,7 +169,7 @@ TIntermConstantUnion *CreateUVecNode(const unsigned int values[],
                                      unsigned int vecSize,
                                      TPrecision precision)
 {
-    TConstantUnion *u = new TConstantUnion[vecSize];
+    TConstantUnion *u = AllocateConstantUnionArray(vecSize);
     for (unsigned int channel = 0; channel < vecSize; ++channel)
     {
         u[channel].setUConst(values[channel]);
@@ -170,7 +181,7 @@ TIntermConstantUnion *CreateUVecNode(const unsigned int values[],
 
 TIntermConstantUnion *CreateIndexNode(int index)
 {
-    TConstantUnion *u = new TConstantUnion[1];
+    TConstantUnion *u = AllocateConstantUnionArray(1);
     u[0].setIConst(index);
 
     TType type(EbtInt, EbpHigh, EvqConst, 1);
@@ -179,7 +190,7 @@ TIntermConstantUnion *CreateIndexNode(int index)
 
 TIntermConstantUnion *CreateUIntNode(unsigned int value)
 {
-    TConstantUnion *u = new TConstantUnion[1];
+    TConstantUnion *u = AllocateConstantUnionArray(1);
     u[0].setUConst(value);
 
     TType type(EbtUInt, EbpHigh, EvqConst, 1);
@@ -188,7 +199,7 @@ TIntermConstantUnion *CreateUIntNode(unsigned int value)
 
 TIntermConstantUnion *CreateBoolNode(bool value)
 {
-    TConstantUnion *u = new TConstantUnion[1];
+    TConstantUnion *u = AllocateConstantUnionArray(1);
     u[0].setBConst(value);
 
     TType type(EbtBool, EbpUndefined, EvqConst, 1);
@@ -197,7 +208,7 @@ TIntermConstantUnion *CreateBoolNode(bool value)
 
 TIntermConstantUnion *CreateYuvCscNode(TYuvCscStandardEXT value)
 {
-    TConstantUnion *u = new TConstantUnion[1];
+    TConstantUnion *u = AllocateConstantUnionArray(1);
     u[0].setYuvCscStandardEXTConst(value);
 
     TType type(EbtYuvCscStandardEXT, EbpUndefined, EvqConst, 1);
