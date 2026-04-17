@@ -11,6 +11,8 @@
 #include "test_utils/CompilerTest.h"
 #include "test_utils/angle_test_configs.h"
 
+#include <sstream>
+
 using namespace angle;
 
 namespace
@@ -2750,6 +2752,48 @@ void main() {
 })";
     validateError(GL_FRAGMENT_SHADER, kFS,
                   "'Block' : Size of declared variable exceeds implementation-defined limit");
+}
+
+// Test for a 32-bit overflow bug in TIntermAggregate::getConstantValue().
+TEST_P(WebGL2GLSLValidationTest, Constant32BitOverflow)
+{
+    const int N1 = 256;    // S.a[N1]             objectSize(S)  = 256
+    const int N2 = 256;    // S2.b[N2] of S       objectSize(S2) = 65536 <- elementSize
+    const int NB = 256;    // B[NB]  of S         intermediate, triggers size error
+    const int ND = 65537;  // D[ND]  of S2        65536 * 65537 = 0x100010000 -> wraps to 0x10000
+
+    std::ostringstream A_init;
+    for (int i = 0; i < N1; i++)
+    {
+        A_init << (i == 0 ? "" : ",") << "1.5";
+    }
+
+    std::ostringstream B_init;
+    for (int i = 0; i < NB; i++)
+    {
+        B_init << (i == 0 ? "" : ",") << "sA";
+    }
+
+    std::ostringstream D_init;
+    for (int i = 0; i < ND; i++)
+    {
+        D_init << (i == 0 ? "" : ",") << "sB";
+    }
+
+    std::ostringstream fs;
+    fs << "#version 300 es\n"
+       << "precision highp float;\n"
+       << "struct S { float a[" << N1 << "]; };\n"
+       << "struct S2 { S b[" << N2 << "]; };\n"
+       << "const float A[" << N1 << "] = float[" << N1 << "](" << A_init.str() << ");\n"
+       << "const S sA = S(A);\n"
+       << "const S B[" << NB << "] = S[" << NB << "] (" << B_init.str() << ");\n"
+       << "const S2 sB = S2(B);\n"
+       << "const S2 D[" << ND << "] = S2[" << ND << "] (" << D_init.str() << ");\n"
+       << "void main(){}\n";
+
+    validateError(GL_FRAGMENT_SHADER, fs.str().c_str(),
+                  "Size of declared private variable exceeds implementation-defined limit");
 }
 
 // Test that too large color outputs are rejected
