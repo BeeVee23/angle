@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a04a75_8a1ca251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-17T09:58:15Z",
+      "side": 1,
+      "message": "Going to rely on Alexey for the validation / test review",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec40a88c_b4143d8f",
+        "filename": "include/platform/frontend_features.json",
+        "patchSetId": 12
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-17T09:58:15Z",
+      "side": 1,
+      "message": "Are you planning on turning this on by default later, like this is a two-phase thing? I thought the plan was to set this unconditionally, or at least for webgl/hardened contexts regardless of backend.",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785b4857_9fb223b5",
