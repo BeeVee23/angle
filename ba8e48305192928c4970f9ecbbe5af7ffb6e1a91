@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3591ab76_496737b3",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9036,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-17T01:44:14Z",
+      "side": 1,
+      "message": "Yes. Very possible. It could be checked in caller, but I think this is safer.",
+      "parentUuid": "36a77a42_3619f007",
+      "range": {
+        "startLine": 9036,
+        "startChar": 4,
+        "endLine": 9036,
+        "endChar": 46
+      },
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25097c1e_4bce82ec",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1f789a_95edc65c",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9050,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-17T01:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25097c1e_4bce82ec",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66f3f119_899bc9c0",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-04-17T00:55:38Z",
       "side": 1,
       "message": "typo: `enderPass` --\u003e `renderPass`",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dd447e_6bb6ef69",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2230,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-17T01:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f3f119_899bc9c0",
       "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e2b2a2_d362b8dd",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-17T01:44:14Z",
+      "side": 1,
+      "message": "Made it more explicit: \"dst image\"",
+      "parentUuid": "b153ac89_bf8896da",
+      "range": {
+        "startLine": 2230,
+        "startChar": 93,
+        "endLine": 2231,
+        "endChar": 12
+      },
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e24843f3_38453b1b",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea239b2f_06a304c7",
+        "filename": "src/libANGLE/renderer/vulkan/vk_renderer.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-17T01:44:14Z",
+      "side": 1,
+      "message": "Removed. It was leftover from earlier attempt.",
+      "parentUuid": "e24843f3_38453b1b",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc36602_e41d2a06",
@@ -111,6 +213,30 @@
       "writtenOn": "2026-04-17T01:24:41Z",
       "side": 1,
       "message": "nit: If `topLeftTriangleIsGreen` becomes `false`, the first loop can also end. (Same for below)",
+      "range": {
+        "startLine": 9755,
+        "startChar": 0,
+        "endLine": 9765,
+        "endChar": 5
+      },
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7185a77_2dcb4e58",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9765,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-17T01:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc36602_e41d2a06",
       "range": {
         "startLine": 9755,
         "startChar": 0,
