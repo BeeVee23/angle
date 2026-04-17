@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb2de9d9_86be9303",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-17T17:01:16Z",
+      "side": 1,
+      "message": "yes, we have these variables and we can define them on the bots if we want to.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c47bbea3_d057c8bb",
         "filename": "DEPS",
         "patchSetId": 7
