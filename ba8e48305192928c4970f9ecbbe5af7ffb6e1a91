@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36a77a42_3619f007",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9036,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-17T01:24:41Z",
+      "side": 1,
+      "message": "Is it valid for this condtion to be false?",
+      "range": {
+        "startLine": 9036,
+        "startChar": 4,
+        "endLine": 9036,
+        "endChar": 46
+      },
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25097c1e_4bce82ec",
         "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
         "patchSetId": 14
@@ -71,6 +94,29 @@
       "writtenOn": "2026-04-17T00:55:38Z",
       "side": 1,
       "message": "Do you intend to use this enum `TileMemoryFallback` but forget to add the usage in this change?",
+      "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc36602_e41d2a06",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 9765,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-17T01:24:41Z",
+      "side": 1,
+      "message": "nit: If `topLeftTriangleIsGreen` becomes `false`, the first loop can also end. (Same for below)",
+      "range": {
+        "startLine": 9755,
+        "startChar": 0,
+        "endLine": 9765,
+        "endChar": 5
+      },
       "revId": "ba8e48305192928c4970f9ecbbe5af7ffb6e1a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
