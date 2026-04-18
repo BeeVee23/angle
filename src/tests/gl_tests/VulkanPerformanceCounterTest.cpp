@@ -575,12 +575,9 @@ class VulkanPerformanceCounterTest_DepthStencilLoadStoreOps : public VulkanPerfo
                 expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
             }
         }
-        else if (expected->stencilStoreOpNones > 0)
-        {
-            expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-            expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
-        }
-        else if (hasStoreOpNoneSupport())
+        else if ((expected->stencilStoreOpNones > 0 || hasStoreOpNoneSupport()) &&
+                 (!hasDisallowMixedDepthStencilLoadOpNoneAndLoad() ||
+                  expected->depthStoreOpNones > 0))
         {
             expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
             expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
