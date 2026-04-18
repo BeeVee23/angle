@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7678a8_b2dd11bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-18T00:32:22Z",
+      "side": 1,
+      "message": "Please re-review; apologies, I didn\u0027t notice the ported test was bogus the first time around.\n\nI verified by putting in the code from the bug which emulates a 32-bit architecture and running the new test with ASAN that the overflow exists, and that the new CheckedMath code catches it.\n\nThe existing variable size checks don\u0027t handle this. I checked where they\u0027re used, and they aren\u0027t done for local variables. Where would that code go?",
+      "revId": "c0232c494a99a4cb164006acb76107b6575fda8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
