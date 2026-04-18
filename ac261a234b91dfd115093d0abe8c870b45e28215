@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c9d11e_f186535a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-18T00:05:46Z",
+      "side": 1,
+      "message": "Shabi, Geoff: please review. I verified manually by instrumenting the code per the bug report that the new test catches the bug and that the fix fixes it.",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
