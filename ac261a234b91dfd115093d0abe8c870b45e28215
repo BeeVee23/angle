@@ -16,6 +16,269 @@
       "message": "Shabi, Geoff: please review. I verified manually by instrumenting the code per the bug report that the new test catches the bug and that the fix fixes it.",
       "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df28ada1_bd719f43",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5863,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "High-level comment: The test comments make sense in the context of the bug and a PoC, but will quickly get stale and be meaningless after a while. I suggest framing the test comments around what it\u0027s testing, rather than the specific code paths that at some point in the past led to some bug.\n\nLike, I would avoid talking about OOB because as soon as the CL lands, OOB no longer exists, right? 😊\n\nUntested suggestions follow...",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad978dc_9456c44b",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5866,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "```suggestion\n// Regression test for a bug in emulation of 8-bit indices, when the end of\n// the index buffer is used.\nTEST_P(VertexAttributeUint8Test, ConvertUint8IndexAtEndOfBuffer)\n```",
+      "range": {
+        "startLine": 5864,
+        "startChar": 0,
+        "endLine": 5866,
+        "endChar": 49
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079aef5b_4b0724d6",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5871,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "There\u0027s no reason the test shouldn\u0027t run on the other backends, they might exhibit bugs too.\n\n```suggestion\n{\n```",
+      "range": {
+        "startLine": 5867,
+        "startChar": 0,
+        "endLine": 5871,
+        "endChar": 0
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a1a8a7_4d12593e",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "```suggestion\n    ANGLE_GL_PROGRAM(prog, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());\n```",
+      "range": {
+        "startLine": 5872,
+        "startChar": 0,
+        "endLine": 5882,
+        "endChar": 37
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb56e12_3a615dd4",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5889,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "Comment makes no sense to reader of test\n\n```suggestion\n    GLVertexArray vao;\n    glBindVertexArray(vao);\n```",
+      "range": {
+        "startLine": 5885,
+        "startChar": 0,
+        "endLine": 5889,
+        "endChar": 0
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9470eaeb_56e4965b",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5900,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "Suggestion: Please set verts 0, 1, 2 to cover the right half of the framebuffer:\n\n```\n(0, -2),\n(2, 0),\n(0, 2),\n```\n\nAnd verts 3, 4, 5 to cover the left half of the framebuffer:\n\n```\n(0, -2),\n(0, 2),\n(-2, 0),\n```\n\nSee the rest of the comments...",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4dea0cf_533cbd90",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5909,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "```suggestion\n    // Create a large index buffer, contents of which don\u0027t really matter.\n    // Filled with low values so any vertex fetch is in-range.\n```",
+      "range": {
+        "startLine": 5907,
+        "startChar": 0,
+        "endLine": 5909,
+        "endChar": 62
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5f36c8_c1e31d83",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5917,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "Continued suggestion: Set indices 65533, 65534, 65535 to `3, 4, 5`",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ecd620_e686faac",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5924,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "```suggestion\n    // Draw red to the right half of the framebuffer.  This draw call ensures that the\n    // index buffer is in use by the GPU, so the emulation, if any, would prefer the GPU path.\n```",
+      "range": {
+        "startLine": 5920,
+        "startChar": 0,
+        "endLine": 5924,
+        "endChar": 38
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cff3687_c7f29a7b",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5925,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "(Then this draw would make the right side of the framebuffer red)",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2070cd_d7e29251",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5941,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "```suggestion\n    // Draw blue to the left half of the framebuffer.  The draw call uses an offset to the\n    // end of the index buffer.  This is a regression test for a bug where the 8-bit index\n    // emulation path miscalculated the range to emulate.\n```",
+      "range": {
+        "startLine": 5927,
+        "startChar": 0,
+        "endLine": 5941,
+        "endChar": 75
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eeca3b0_65bbc761",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5944,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "Use a second program here to draw a different color to the left side of the framebuffer:\n\n```suggestion\n    ANGLE_GL_PROGRAM(prog2, essl3_shaders::vs::Simple(), essl3_shaders::fs::Blue());\n    glUseProgram(prog2);\n    glDrawElements(GL_TRIANGLES, kCount, GL_UNSIGNED_BYTE, reinterpret_cast\u003cvoid *\u003e(kOffset));\n```",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84fab8d_4d49e5a1",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5946,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T22:19:42Z",
+      "side": 1,
+      "message": "Verify that not only this doesn\u0027t crash, but that it\u0027s functionally correct:\n\n```suggestion\n    const int w \u003d getWindowWidth();\n    const int h \u003d getWindowHeight();\n\n    EXPECT_PIXEL_RECT_EQ(0, 0, w / 2 - 1, h / 2 - 1, GLColor::blue);\n    EXPECT_PIXEL_RECT_EQ(w / 2 + 1, h / 2 + 1, w / 2 - 1, h / 2 - 1, GLColor::red);\n    ASSERT_GL_NO_ERROR();\n```",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
