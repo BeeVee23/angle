@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed373c85_6bbf32c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-19T21:53:30Z",
+      "side": 1,
+      "message": "The same fix should be applied to dmabufs (DmaBufImageSiblingVkLinux.cpp). Basically everything _external_, maybe also stuff imported with MemoryObjectVk.\n\nFor the MemoryObjectVk stuff, you can add similar tests in VulkanImageTest.cpp I think.",
+      "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
