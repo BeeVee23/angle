@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b08606_c9436b23",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 19899,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-20T17:48:30Z",
+      "side": 1,
+      "message": "Please condition this on `GL_OES_texture_storage_multisample_2d_array` instead of ES 3.2 for better coverage.",
+      "revId": "f9cf12264da7f14c4258d19f95634ffacc00007e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
