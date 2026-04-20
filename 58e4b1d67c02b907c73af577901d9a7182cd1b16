@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddaa809_7ff0ddb5",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-20T18:58:46Z",
+      "side": 1,
+      "message": "nit: Is it possible to use `--gtest_json_output` to avoid the `json:` prefix later?",
+      "range": {
+        "startLine": 1462,
+        "startChar": 27,
+        "endLine": 1462,
+        "endChar": 41
+      },
+      "revId": "58e4b1d67c02b907c73af577901d9a7182cd1b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
