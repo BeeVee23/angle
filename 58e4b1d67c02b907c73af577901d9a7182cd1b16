@@ -63,6 +63,30 @@
       },
       "revId": "58e4b1d67c02b907c73af577901d9a7182cd1b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "588b70ad_5ee858f0",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-20T21:21:28Z",
+      "side": 1,
+      "message": "Acknowledged. Thanks for the clarification.",
+      "parentUuid": "81b2b13f_d590cea0",
+      "range": {
+        "startLine": 1462,
+        "startChar": 27,
+        "endLine": 1462,
+        "endChar": 41
+      },
+      "revId": "58e4b1d67c02b907c73af577901d9a7182cd1b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
