@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d491ed1a_bfd69c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2026-04-20T20:10:27Z",
+      "side": 1,
+      "message": "Not sure if this makes sense, but it allows `ImageTestES3.SourceAHBMipTarget2DMip/ES3_Vulkan` to pass on qcom proprietary.",
+      "revId": "852dbb8b4753a391e77cfaeb1ae42820fa94619f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
