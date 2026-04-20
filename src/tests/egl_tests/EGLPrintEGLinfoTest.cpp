@@ -559,6 +559,7 @@ TEST_P(EGLPrintFeaturesVulkanExtensionsInfoTest, LogEnabledFeatures)
             std::cout << name << std::endl;
         }
     }
+    EXPECT_TRUE(false);
 }
 
 // Log enabled vulkan instance and device extensions
@@ -603,6 +604,7 @@ TEST_P(EGLPrintFeaturesVulkanExtensionsInfoTest, LogEnabledVulkanExtensions)
         std::cout << extensions[nextExtension] << std::endl;
         nextExtension++;
     }
+    EXPECT_TRUE(false);
 }
 
 // This test suite is not instantiated on some OSes.
