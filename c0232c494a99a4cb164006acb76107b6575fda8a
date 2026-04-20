@@ -52,6 +52,24 @@
       "parentUuid": "f44867af_ae16b02b",
       "revId": "c0232c494a99a4cb164006acb76107b6575fda8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4aee6a_51dbd9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-20T16:09:58Z",
+      "side": 1,
+      "message": "Tested that too, I don\u0027t believe overflow is possible without taking forever to parse the shader first.",
+      "parentUuid": "65c1a18e_fccefe32",
+      "revId": "c0232c494a99a4cb164006acb76107b6575fda8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
