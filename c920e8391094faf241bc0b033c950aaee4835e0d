@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d9de00_75371b7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-20T16:53:13Z",
+      "side": 1,
+      "message": "Decided it should be per face. Does\u0027t make sense to have different limits when allocated with TexImage vs TexStorage.",
+      "parentUuid": "eacd03d6_3d670aba",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec40a88c_b4143d8f",
@@ -101,6 +119,24 @@
       "writtenOn": "2026-04-16T21:02:02Z",
       "side": 1,
       "message": "This should accept `depth` and pass it to `ValidImageAllocationSize` to cover 2D MS arrays.",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04f7b67_9032ffab",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 8101,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-20T16:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "785b4857_9fb223b5",
       "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
