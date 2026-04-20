@@ -16,6 +16,24 @@
       "message": "Thanks, this is much cleaner / simpler. Verified manually with the patch that simulates 32-bit arithmetic that this avoids the big allocation. lgtm\n\nWould you still consider adding this patch to `IntermNode.cpp` just for robustness?\n\n```\ndiff --git a/src/compiler/translator/IntermNode.cpp b/src/compiler/translator/IntermNode.cpp\nindex 0ec1468e22..79629bed65 100644\n--- a/src/compiler/translator/IntermNode.cpp\n+++ b/src/compiler/translator/IntermNode.cpp\n@@ -19,6 +19,7 @@\n #include \u003calgorithm\u003e\n #include \u003cvector\u003e\n \n+#include \"common/base/anglebase/numerics/checked_math.h\"\n #include \"common/mathutil.h\"\n #include \"common/matrix_utils.h\"\n #include \"common/utilities.h\"\n@@ -876,7 +877,9 @@ const TConstantUnion *TIntermAggregate::getConstantValue() const\n     if (isArray())\n     {\n         size_t elementSize \u003d mArguments.front()-\u003egetAsTyped()-\u003egetType().getObjectSize();\n-        constArray         \u003d new TConstantUnion[elementSize * getOutermostArraySize()];\n+        angle::base::CheckedNumeric\u003csize_t\u003e checkedArraySize \u003d elementSize;\n+        checkedArraySize *\u003d getOutermostArraySize();\n+        constArray        \u003d new TConstantUnion[checkedArraySize.ValueOrDie()];\n \n         size_t elementOffset \u003d 0u;\n         for (TIntermNode *constructorArg : mArguments)\n```",
       "revId": "035acf0ddab2395059cf1945483374f2cd84adfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbff0ed7_3570801a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-20T20:59:36Z",
+      "side": 1,
+      "message": "I\u0027ll sneak it in the next CL that touches the translator to save the bots\u0027 time (and not lose +2 because gerrit)",
+      "parentUuid": "f81baedb_853708a9",
+      "revId": "035acf0ddab2395059cf1945483374f2cd84adfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
