@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd25c4ad_245d68f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-20T20:22:57Z",
+      "side": 1,
+      "message": "Only if we (in a backend) incorrectly try to allocate all 6 mips worth of data at once with 32-bit integers.",
+      "parentUuid": "42529e4a_72d36dbb",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec40a88c_b4143d8f",
