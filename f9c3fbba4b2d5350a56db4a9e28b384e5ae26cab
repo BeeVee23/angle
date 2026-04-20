@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee33aa7_62cd69f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-04-20T21:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ddcc6d_4d114a38",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "f9c3fbba4b2d5350a56db4a9e28b384e5ae26cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dca5cf5a_4931ec47",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-20T21:01:08Z",
       "side": 1,
       "message": "Can you also tag: `b/468458566`",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "f9c3fbba4b2d5350a56db4a9e28b384e5ae26cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b59882_2b4c1153",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1511618
+      },
+      "writtenOn": "2026-04-20T21:37:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca5cf5a_4931ec47",
       "range": {
         "startLine": 15,
         "startChar": 0,
