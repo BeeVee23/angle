@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efbcc50_91f69461",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5863,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Redid the test comments, and the test, per your suggestions. Thanks.",
+      "parentUuid": "df28ada1_bd719f43",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad978dc_9456c44b",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-04-19T22:19:42Z",
       "side": 1,
       "message": "```suggestion\n// Regression test for a bug in emulation of 8-bit indices, when the end of\n// the index buffer is used.\nTEST_P(VertexAttributeUint8Test, ConvertUint8IndexAtEndOfBuffer)\n```",
+      "range": {
+        "startLine": 5864,
+        "startChar": 0,
+        "endLine": 5866,
+        "endChar": 49
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6c48b1_83557718",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5866,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad978dc_9456c44b",
       "range": {
         "startLine": 5864,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bccffb8_d7d95e74",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5871,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079aef5b_4b0724d6",
+      "range": {
+        "startLine": 5867,
+        "startChar": 0,
+        "endLine": 5871,
+        "endChar": 0
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a1a8a7_4d12593e",
@@ -94,6 +160,30 @@
       "writtenOn": "2026-04-19T22:19:42Z",
       "side": 1,
       "message": "```suggestion\n    ANGLE_GL_PROGRAM(prog, essl3_shaders::vs::Simple(), essl3_shaders::fs::Red());\n```",
+      "range": {
+        "startLine": 5872,
+        "startChar": 0,
+        "endLine": 5882,
+        "endChar": 37
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7b98a2_c8ae9c27",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5882,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a1a8a7_4d12593e",
       "range": {
         "startLine": 5872,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08bf7db3_353aa8f3",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5889,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb56e12_3a615dd4",
+      "range": {
+        "startLine": 5885,
+        "startChar": 0,
+        "endLine": 5889,
+        "endChar": 0
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9470eaeb_56e4965b",
@@ -140,6 +254,24 @@
       "writtenOn": "2026-04-19T22:19:42Z",
       "side": 1,
       "message": "Suggestion: Please set verts 0, 1, 2 to cover the right half of the framebuffer:\n\n```\n(0, -2),\n(2, 0),\n(0, 2),\n```\n\nAnd verts 3, 4, 5 to cover the left half of the framebuffer:\n\n```\n(0, -2),\n(0, 2),\n(-2, 0),\n```\n\nSee the rest of the comments...",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "704efc43_68ccde87",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5900,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9470eaeb_56e4965b",
       "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc18d953_6f94e8e3",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5909,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4dea0cf_533cbd90",
+      "range": {
+        "startLine": 5907,
+        "startChar": 0,
+        "endLine": 5909,
+        "endChar": 62
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b5f36c8_c1e31d83",
@@ -184,6 +340,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0ea820_cfc5ab42",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5917,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b5f36c8_c1e31d83",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48ecd620_e686faac",
@@ -197,6 +371,30 @@
       "writtenOn": "2026-04-19T22:19:42Z",
       "side": 1,
       "message": "```suggestion\n    // Draw red to the right half of the framebuffer.  This draw call ensures that the\n    // index buffer is in use by the GPU, so the emulation, if any, would prefer the GPU path.\n```",
+      "range": {
+        "startLine": 5920,
+        "startChar": 0,
+        "endLine": 5924,
+        "endChar": 38
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42465f53_6cdac44e",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5924,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ecd620_e686faac",
       "range": {
         "startLine": 5920,
         "startChar": 0,
@@ -247,6 +445,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bc0a34_d4595001",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5941,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f2070cd_d7e29251",
+      "range": {
+        "startLine": 5927,
+        "startChar": 0,
+        "endLine": 5941,
+        "endChar": 75
+      },
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eeca3b0_65bbc761",
@@ -264,6 +486,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "244e87d3_c80fcc95",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5944,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Needed vertex attribute setup too. Done.",
+      "parentUuid": "3eeca3b0_65bbc761",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a84fab8d_4d49e5a1",
@@ -277,6 +517,24 @@
       "writtenOn": "2026-04-19T22:19:42Z",
       "side": 1,
       "message": "Verify that not only this doesn\u0027t crash, but that it\u0027s functionally correct:\n\n```suggestion\n    const int w \u003d getWindowWidth();\n    const int h \u003d getWindowHeight();\n\n    EXPECT_PIXEL_RECT_EQ(0, 0, w / 2 - 1, h / 2 - 1, GLColor::blue);\n    EXPECT_PIXEL_RECT_EQ(w / 2 + 1, h / 2 + 1, w / 2 - 1, h / 2 - 1, GLColor::red);\n    ASSERT_GL_NO_ERROR();\n```",
+      "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aae063b_257e4a8e",
+        "filename": "src/tests/gl_tests/VertexAttributeTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5946,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-20T20:06:18Z",
+      "side": 1,
+      "message": "Coordinates needed adjustment, but done.",
+      "parentUuid": "a84fab8d_4d49e5a1",
       "revId": "ac261a234b91dfd115093d0abe8c870b45e28215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
