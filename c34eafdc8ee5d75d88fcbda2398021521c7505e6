@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd1cbfb_041ca1ba",
+        "filename": "src/common/angleutils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-20T10:00:42Z",
+      "side": 1,
+      "message": "Change to\n```\n// EnumCount enables PackedEnums support.\n```",
+      "parentUuid": "94e95172_ee099453",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 31
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aad24e2_0ff92c20",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "The \"Performance\" is the suggestion to use this function to measure performance, since it runs slightly faster than `GetCurrentSystemTime()`. Also accumulating `uint64_t` type is more faster than `double`. I did runtime test, this is not just an assumption. Difference is not significant, but measurable.\n\n\nI will change to `GetCurrentSystemTimeNs()`.",
       "parentUuid": "4aad24e2_0ff92c20",
+      "range": {
+        "startLine": 62,
+        "startChar": 9,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d67924_a835c092",
+        "filename": "src/common/system_utils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-20T10:00:42Z",
+      "side": 1,
+      "message": "Renamed to `GetCurrentSystemTimeNs()`.",
+      "parentUuid": "95b68366_14054cb9",
       "range": {
         "startLine": 62,
         "startChar": 9,
@@ -337,6 +385,30 @@
       "side": 1,
       "message": "Added `ANGLERenderTest::isVulkanApiWallTimeTrackingEnabled()` and `ANGLEPerfTest::isVulkanApiWallTimeTrackingActive()` methods.",
       "parentUuid": "df9c9bbc_479b5fd7",
+      "range": {
+        "startLine": 1265,
+        "startChar": 26,
+        "endLine": 1265,
+        "endChar": 98
+      },
+      "revId": "c34eafdc8ee5d75d88fcbda2398021521c7505e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5eebf9_4eb784a1",
+        "filename": "src/tests/perf_tests/ANGLEPerfTest.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1564492
+      },
+      "writtenOn": "2026-04-20T10:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03826fb4_f6cc5377",
       "range": {
         "startLine": 1265,
         "startChar": 26,
