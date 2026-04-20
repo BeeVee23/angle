@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42529e4a_72d36dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-20T17:45:03Z",
+      "side": 1,
+      "message": "If we\u0027re allocating 1GB per face, the cubemap would take 6GB (+30% for mips). Isn\u0027t that going to be a problem?",
+      "parentUuid": "f1d9de00_75371b7e",
+      "revId": "c920e8391094faf241bc0b033c950aaee4835e0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec40a88c_b4143d8f",
