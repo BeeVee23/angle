@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e4c36d_90e8baef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-04-20T21:08:35Z",
+      "side": 1,
+      "message": "LGTM, assuming whatever consumes this is happy with the output.",
+      "revId": "58e4b1d67c02b907c73af577901d9a7182cd1b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ddaa809_7ff0ddb5",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-04-20T18:58:46Z",
       "side": 1,
       "message": "nit: Is it possible to use `--gtest_json_output` to avoid the `json:` prefix later?",
+      "range": {
+        "startLine": 1462,
+        "startChar": 27,
+        "endLine": 1462,
+        "endChar": 41
+      },
+      "revId": "58e4b1d67c02b907c73af577901d9a7182cd1b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b2b13f_d590cea0",
+        "filename": "src/tests/test_utils/runner/TestSuite.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2026-04-20T21:08:35Z",
+      "side": 1,
+      "message": "The `--gtest_output\u003djson:\u003cpath\u003e` format matches `gtest`, so I\u0027d prefer we keep it like this.\n\n* JSON: https://source.corp.google.com/search?q\u003dgtest_output%20json:\u0026sq\u003dgit:chromium%2Fchromium%2Fsrc@main\n* XML: https://source.corp.google.com/search?q\u003dgtest_output%20xml:\u0026sq\u003dgit:chromium%2Fchromium%2Fsrc@main",
+      "parentUuid": "9ddaa809_7ff0ddb5",
       "range": {
         "startLine": 1462,
         "startChar": 27,
