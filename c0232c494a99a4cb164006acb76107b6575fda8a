@@ -34,6 +34,24 @@
       "parentUuid": "5d7678a8_b2dd11bd",
       "revId": "c0232c494a99a4cb164006acb76107b6575fda8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c1a18e_fccefe32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-20T15:41:16Z",
+      "side": 1,
+      "message": "Took a look, indeed the issue is that we detect the large variable and fail compilation, but go ahead with creating the large constant anyway. I applied an alternative fix here to stop that: https://chromium-review.git.corp.google.com/c/angle/angle/+/7778457\n\nAs a bonus, the test now fails instantly instead of taking tens of seconds. I also realized we may have a similar bug if a large constant exists in the shader that is constant folded, I\u0027ll write a test for it, it\u0027s possible we may have to add a similar variable-size check when a constant is declared.",
+      "parentUuid": "f44867af_ae16b02b",
+      "revId": "c0232c494a99a4cb164006acb76107b6575fda8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
