@@ -431,7 +431,7 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
                       : 1;
 
     // No support for rendering to external YUV AHB with multiple miplevels
-    ANGLE_VK_CHECK(displayVk, (!externalRenderTargetSupported || mLevelCount == 1),
+    ANGLE_VK_CHECK(displayVk, (!isExternal || !externalRenderTargetSupported || mLevelCount == 1),
                    VK_ERROR_INITIALIZATION_FAILED);
 
     // Setup layer count
