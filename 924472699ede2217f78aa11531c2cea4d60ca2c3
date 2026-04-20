@@ -16,6 +16,29 @@
       "message": "The same fix should be applied to dmabufs (DmaBufImageSiblingVkLinux.cpp). Basically everything _external_, maybe also stuff imported with MemoryObjectVk.\n\nFor the MemoryObjectVk stuff, you can add similar tests in VulkanImageTest.cpp I think.",
       "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635f8862_50182d09",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-20T21:13:20Z",
+      "side": 1,
+      "message": "Since this actualRenderableFormatID now depends on if it is external or not, better pass in an argument here so that someone calls this function somewhere will get a correct format.",
+      "range": {
+        "startLine": 512,
+        "startChar": 57,
+        "endLine": 512,
+        "endChar": 89
+      },
+      "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
