@@ -16,6 +16,24 @@
       "message": "Existing bug? Does not account for Parameter size",
       "revId": "d91ab9d8ec23df8d42a0c717b155aa2c21429ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "953c21c6_880c3406",
+        "filename": "src/libANGLE/capture/capture_gles_1_0_params.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-20T17:42:45Z",
+      "side": 1,
+      "message": "You\u0027d want to CC folks to notice the question ;)\n\n@cnorthrop@google.com",
+      "parentUuid": "cfc7c1f2_fe9f81cc",
+      "revId": "d91ab9d8ec23df8d42a0c717b155aa2c21429ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
