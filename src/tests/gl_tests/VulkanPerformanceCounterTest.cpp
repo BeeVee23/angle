@@ -545,6 +545,32 @@ class VulkanPerformanceCounterTest_DepthStencilLoadStoreOps : public VulkanPerfo
             counters.stencilStoreOpStores + incrementalStencilStoreOpStores;
     }
 
+    void printCounterOps(const angle::VulkanPerfCounters &counters) const
+    {
+        WARN() << "counters.depthLoadOpLoads  = " << counters.depthLoadOpLoads;
+        WARN() << "counters.depthStoreOpStores  = " << counters.depthStoreOpStores;
+        WARN() << "counters.depthLoadOpNones  = " << counters.depthLoadOpNones;
+        WARN() << "counters.depthStoreOpNones  = " << counters.depthStoreOpNones;
+
+        WARN() << "counters.stencilLoadOpLoads  = " << counters.stencilLoadOpLoads;
+        WARN() << "counters.stencilStoreOpStores  = " << counters.stencilStoreOpStores;
+        WARN() << "counters.stencilLoadOpNones  = " << counters.stencilLoadOpNones;
+        WARN() << "counters.stencilStoreOpNones  = " << counters.stencilStoreOpNones;
+    }
+
+    void printExpectedOps(const angle::VulkanPerfCounters &expected) const
+    {
+        WARN() << "expected.depthLoadOpLoads  = " << expected.depthLoadOpLoads;
+        WARN() << "expected.depthStoreOpStores  = " << expected.depthStoreOpStores;
+        WARN() << "expected.depthLoadOpNones  = " << expected.depthLoadOpNones;
+        WARN() << "expected.depthStoreOpNones  = " << expected.depthStoreOpNones;
+
+        WARN() << "expected.stencilLoadOpLoads  = " << expected.stencilLoadOpLoads;
+        WARN() << "expected.stencilStoreOpStores  = " << expected.stencilStoreOpStores;
+        WARN() << "expected.stencilLoadOpNones  = " << expected.stencilLoadOpNones;
+        WARN() << "expected.stencilStoreOpNones  = " << expected.stencilStoreOpNones;
+    }
+
     void adjustExpectedDepthStencilLoadStoreOpsForTileMemoryFallback(
         const angle::VulkanPerfCounters &counters,
         angle::VulkanPerfCounters *expected)
@@ -554,41 +580,69 @@ class VulkanPerformanceCounterTest_DepthStencilLoadStoreOps : public VulkanPerfo
             return;
         }
 
-        // fallbackFromTileMemory adds one load/store op if there is valid depth data.
-        if (expected->depthStoreOpStores > 0 || expected->depthStoreOpNones > 0)
+        bool depthContentDefined =
+            expected->depthStoreOpStores > 0 || expected->depthStoreOpNones > 0;
+        if (depthContentDefined)
         {
+            // fallbackFromTileMemory adds one load/store op if there is valid depth data.
             expected->depthLoadOpLoads += counters.fallbackFromTileMemory;
             expected->depthStoreOpStores += counters.fallbackFromTileMemory;
         }
 
-        // fallbackFromTileMemory adds one load/store op if there is valid stencil data.
-        if (expected->stencilStoreOpStores > 0)
+        bool stencilContentDefined =
+            expected->stencilStoreOpStores > 0 || expected->stencilStoreOpNones > 0;
+        if (stencilContentDefined)
         {
+            // fallbackFromTileMemory adds one load/store op if there is valid stencil data.
             if (hasSupportsShaderStencilExport())
             {
+                // If driver supports shader export, copy is implemented with graphics shader write.
                 expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
                 expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
+            }
+            else if (depthContentDefined)
+            {
+                // copy is implemented with compute shader. We only need to preserve stencil data.
+                if (hasLoadOpNoneSupport())
+                {
+                    if (hasDisallowMixedDepthStencilLoadOpNoneAndLoad() &&
+                        expected->depthLoadOpLoads > 0)
+                    {
+                        expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
+                    }
+                    else
+                    {
+                        expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
+                    }
+                }
+                else
+                {
+                    expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
+                }
+
+                if (hasStoreOpNoneSupport())
+                {
+                    expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
+                    expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
+                }
+                else
+                {
+                    expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
+                    expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
+                }
+            }
+        }
+        else if (hasStoreOpNoneSupport() && hasLoadOpNoneSupport())
+        {
+            if (hasDisallowMixedDepthStencilLoadOpNoneAndLoad() && expected->depthLoadOpLoads > 0)
+            {
+                expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
             }
             else
             {
                 expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
             }
-        }
-        else if (expected->stencilStoreOpNones > 0)
-        {
-            expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
             expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
-        }
-        else if (hasStoreOpNoneSupport())
-        {
-            expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-            expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
-        }
-        else
-        {
-            expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
-            expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
         }
     }
 };
@@ -3207,10 +3261,10 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, DepthStencilInvali
     swapBuffers();
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
-    // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 0, 0, &expected);
+    // Start and end another render pass, to check that the load/store ops are as expected
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
-    setAndIncrementDepthStencilStoreCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 0, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 1, 0, 0, 1, &expected);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
     adjustExpectedDepthStencilLoadStoreOpsForTileMemoryFallback(getPerfCounters(), &expected);
@@ -3860,7 +3914,7 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, DepthStencilInvali
     // Expect rpCount+1, depth(Clears+0, Loads+1, LoadNones+0, Stores+1, StoreNones+0),
     // stencil(Clears+0, Loads+0, LoadNones+1, Stores+0, StoreNones+1)
     setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
-    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 1, 0, &expected);
 
     // Bind FBO again and try to use the depth buffer without clear. This should result in
     // loadOp=LOAD and StoreOP=STORE

@@ -6488,7 +6488,13 @@ angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
     if (prevImage->isVkImageContentDefined())
     {
         const angle::Format &actualFormat = prevImage->getActualFormat();
-        VkImageAspectFlags aspectFlags    = 0;
+        WARN() << "actualFormat.depthBits=" << actualFormat.depthBits
+               << " actualFormat.stencilBits=" << actualFormat.stencilBits;
+        WARN() << "depthContentDefined="
+               << IsAnySubresourceContentDefined(prevImage->mVkImageContentDefined)
+               << " stencilContentDefined="
+               << IsAnySubresourceContentDefined(prevImage->mVkImageStencilContentDefined);
+        VkImageAspectFlags aspectFlags = 0;
         if (actualFormat.depthBits > 0 &&
             IsAnySubresourceContentDefined(prevImage->mVkImageContentDefined))
         {
