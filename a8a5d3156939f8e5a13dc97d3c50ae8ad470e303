@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1e615f_36ff04bd",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5264,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-21T23:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b552b14f_7a9d2552",
+      "range": {
+        "startLine": 5264,
+        "startChar": 16,
+        "endLine": 5264,
+        "endChar": 70
+      },
+      "revId": "a8a5d3156939f8e5a13dc97d3c50ae8ad470e303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04950ba8_a5d83471",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-21T20:13:07Z",
       "side": 1,
       "message": "Suggest move this into `ContextVk::onFramebufferFetchUse()` and check if command buffer has prior write.",
+      "range": {
+        "startLine": 5266,
+        "startChar": 16,
+        "endLine": 5276,
+        "endChar": 17
+      },
+      "revId": "a8a5d3156939f8e5a13dc97d3c50ae8ad470e303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838ab181_fe113a94",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 5276,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-21T23:13:56Z",
+      "side": 1,
+      "message": "Thanks. Done.",
+      "parentUuid": "04950ba8_a5d83471",
       "range": {
         "startLine": 5266,
         "startChar": 16,
