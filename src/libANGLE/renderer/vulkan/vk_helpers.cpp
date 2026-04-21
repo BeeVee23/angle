@@ -11321,8 +11321,14 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
     Renderer *renderer = contextVk->getRenderer();
 
     bool isExternalFormat = getExternalFormat() != 0;
-    ASSERT(!isExternalFormat || (mActualFormatID >= angle::FormatID::EXTERNAL0 &&
-                                 mActualFormatID <= angle::FormatID::EXTERNAL7));
+
+    // Vulkan spec says that mYcbcrConversionDesc is always set for samplable external-format
+    // images, so this should never be hit
+    if (isExternalFormat && !mYcbcrConversionDesc.valid())
+    {
+        ANGLE_VK_UNREACHABLE(contextVk);
+        return angle::Result::Stop;
+    }
 
     // If the source image is multisampled, we need to resolve it into a temporary image before
     // performing a readback.
