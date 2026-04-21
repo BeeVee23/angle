@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a05de71_f222519d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-21T23:17:06Z",
+      "side": 1,
+      "message": "Thanks. New tests added for `MemoryObjectVk` and `VkImageImageSiblingVk`. However, I was unable to add a new test for `DmaBufImageSiblingVkLinux`.\n(Although, `MemoryObjectVk` does not seem to fail locally in the case of this format change.)",
+      "parentUuid": "ed373c85_6bbf32c2",
+      "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "635f8862_50182d09",
         "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-20T21:13:20Z",
       "side": 1,
       "message": "Since this actualRenderableFormatID now depends on if it is external or not, better pass in an argument here so that someone calls this function somewhere will get a correct format.",
+      "range": {
+        "startLine": 512,
+        "startChar": 57,
+        "endLine": 512,
+        "endChar": 89
+      },
+      "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90ad859_516a5565",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-21T23:17:06Z",
+      "side": 1,
+      "message": "IIUC, in this case `vk::Format::getActualRenderableImageFormatID()` (and similar functions such as `getActualImageFormatID()`) would be changed to accept `Renderer*` (for the feature), and another arg to show that it is meant for an external image, and return `RGB565` if the conditions are met.",
+      "parentUuid": "635f8862_50182d09",
       "range": {
         "startLine": 512,
         "startChar": 57,
