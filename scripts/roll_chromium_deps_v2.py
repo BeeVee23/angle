@@ -48,11 +48,90 @@ DEFAULT_REVISION_CHARACTERS = 10
 
 # GN variables that need to be synced. A map from ANGLE variable name to
 # Chromium variable name.
-SYNCED_VARIABLES = {}
+# TODO(anglebug.com/485785261): Inline the values assigned to the following
+# variables and remove them (unless they are used elsewhere). They were
+# originally used for CIPD dependency syncing, but that can be handled more
+# cleanly by the dedicated CIPD entry syncing logic.
+#   * android_sdk_build-tools_version
+#   * android_sdk_emulator_version
+#   * android_sdk_platform-tools_version
+#   * android_sdk_platforms_version
+#   * fuchsia_version
+#   * luci_go
+#   * ninja_version
+#   * reclient_version
+#   * siso_version
+SYNCED_VARIABLES = {
+    'android_sdk_build-tools_version': 'android_sdk_build-tools_version',
+    'android_sdk_emulator_version': 'android_sdk_emulator_version',
+    'android_sdk_platform-tools_version': 'android_sdk_platform-tools_version',
+    'android_sdk_platforms_version': 'android_sdk_platforms_version',
+    'fuchsia_version': 'fuchsia_version',
+    'luci_go': 'luci_go',
+    'ninja_version': 'ninja_version',
+    'reclient_version': 'reclient_version',
+    'siso_version': 'siso_version',
+}
 
-# DEPS entries which have dep_type = cipd. In the Chromium DEPS file, these
-# will be prefixed with src/.
-SYNCED_CIPD_DEPS = set()
+# DEPS entries which have dep_type = cipd. A map from ANGLE names to Chromium
+# names. None means that the names are identical. In the Chromium DEPS file,
+# these will be prefixed with src/.
+SYNCED_CIPD_DEPS = {
+    'buildtools/linux64':
+        None,
+    'buildtools/mac':
+        None,
+    'buildtools/reclient':
+        None,
+    'buildtools/win':
+        None,
+    'third_party/android_build_tools/aapt2/cipd':
+        None,
+    'third_party/android_build_tools/bundletool':
+        'third_party/android_build_tools/bundletool/cipd',
+    'third_party/android_build_tools/error_prone/cipd':
+        None,
+    'third_party/android_build_tools/error_prone_javac/cipd':
+        None,
+    'third_party/android_build_tools/lint/cipd':
+        None,
+    'third_party/android_build_tools/manifest_merger/cipd':
+        None,
+    'third_party/android_build_tools/nullaway/cipd':
+        None,
+    'third_party/android_toolchain/ndk':
+        None,
+    'third_party/android_sdk/public':
+        None,
+    'third_party/android_system_sdk/cipd':
+        None,
+    'third_party/fuchsia-sdk/sdk':
+        None,
+    'third_party/jdk/current':
+        None,
+    'third_party/kotlin_stdlib':
+        'third_party/kotlin_stdlib/cipd',
+    'third_party/ninja':
+        None,
+    'third_party/r8/cipd':
+        None,
+    'third_party/r8/d8/cipd':
+        None,
+    'third_party/siso/cipd':
+        None,
+    'third_party/turbine/cipd':
+        None,
+    'tools/luci-go':
+        None,
+    'tools/skia_goldctl/linux':
+        None,
+    'tools/skia_goldctl/mac_amd64':
+        None,
+    'tools/skia_goldctl/mac_arm64':
+        None,
+    'tools/skia_goldctl/win':
+        None,
+}
 
 # DEPS entries which have dep_type = gcs. In the Chromium DEPS file, these will
 # be prefixed with src/.
@@ -479,8 +558,9 @@ def _get_changed_cipd(angle_deps: dict, chromium_deps: dict) -> list[ChangedCipd
         DEPS files.
     """
     changed_cipd = []
-    for angle_name in SYNCED_CIPD_DEPS:
-        chromium_name = 'src/' + angle_name
+    for angle_name, chromium_name in SYNCED_CIPD_DEPS.items():
+        chromium_name = chromium_name or angle_name
+        chromium_name = 'src/' + chromium_name
         if angle_name not in angle_deps['deps']:
             raise RuntimeError(f'Unable to find ANGLE CIPD entry {angle_name}. Was it removed?')
         if chromium_name not in chromium_deps['deps']:
