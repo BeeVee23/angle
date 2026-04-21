@@ -487,6 +487,66 @@ TEST(SpanTest, Helpers)
         EXPECT_EQ(byte_span.data(), reinterpret_cast<uint8_t *>(kMutArray));
         EXPECT_EQ(byte_span.size(), sizeof(kMutArray));
     }
+
+    // Test copy_from and copy_from_nonoverlapping.
+    {
+        unsigned int data1[4] = {1, 2, 3, 4};
+        unsigned int data2[4] = {0, 0, 0, 0};
+
+        Span<unsigned int> sp1(data1);
+        Span<unsigned int> sp2(data2);
+
+        sp2.copy_from(sp1);
+        for (size_t i = 0; i < 4; ++i)
+        {
+            EXPECT_EQ(data2[i], data1[i]);
+        }
+
+        unsigned int data3[4] = {0, 0, 0, 0};
+        Span<unsigned int> sp3(data3);
+        sp3.copy_from_nonoverlapping(sp1);
+        for (size_t i = 0; i < 4; ++i)
+        {
+            EXPECT_EQ(data3[i], data1[i]);
+        }
+    }
+
+    // Test to_fixed_extent.
+    {
+        unsigned int data[4] = {1, 2, 3, 4};
+        Span<unsigned int> sp(data);
+
+        auto fixed_sp = sp.to_fixed_extent<4>();
+        ASSERT_TRUE(fixed_sp.has_value());
+        EXPECT_EQ(fixed_sp->size(), 4u);
+        EXPECT_EQ((*fixed_sp)[0], 1u);
+
+        auto fixed_sp_wrong = sp.to_fixed_extent<5>();
+        ASSERT_FALSE(fixed_sp_wrong.has_value());
+    }
+
+    // Test split_at.
+    {
+        unsigned int data[4] = {1, 2, 3, 4};
+        Span<unsigned int> sp(data);
+
+        {
+            auto [front, back] = sp.split_at<2>();
+            static_assert(std::is_same_v<decltype(front), Span<unsigned int, 2>>);
+            EXPECT_EQ(front.size(), 2u);
+            EXPECT_EQ(back.size(), 2u);
+            EXPECT_EQ(front[0], 1u);
+            EXPECT_EQ(back[0], 3u);
+        }
+
+        {
+            auto [front, back] = sp.split_at(1);
+            EXPECT_EQ(front.size(), 1u);
+            EXPECT_EQ(back.size(), 3u);
+            EXPECT_EQ(front[0], 1u);
+            EXPECT_EQ(back[0], 2u);
+        }
+    }
 }
 
 }  // anonymous namespace
