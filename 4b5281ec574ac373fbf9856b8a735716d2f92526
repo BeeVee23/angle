@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "854896e0_67b8bb1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-21T16:16:57Z",
+      "side": 1,
+      "message": "The original code vk_helpers.cpp:10349, it send `InitializationComplete` only `if(mSubresourceUpdates).empty())`, isn\u0027t that means all mips has been cleared?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "4b5281ec574ac373fbf9856b8a735716d2f92526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9a72d4bf_f439e00e",
@@ -14,6 +37,29 @@
       "writtenOn": "2026-04-21T14:19:48Z",
       "side": 1,
       "message": "Nice!",
+      "revId": "4b5281ec574ac373fbf9856b8a735716d2f92526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e6ca85_a2775c53",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-21T16:16:57Z",
+      "side": 1,
+      "message": "maybe change this type to `gl::LevelIndex` to catch similar bugs?",
+      "range": {
+        "startLine": 3004,
+        "startChar": 8,
+        "endLine": 3004,
+        "endChar": 16
+      },
       "revId": "4b5281ec574ac373fbf9856b8a735716d2f92526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
