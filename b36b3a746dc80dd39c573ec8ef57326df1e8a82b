@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc20ec2_80ab70b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573027
+      },
+      "writtenOn": "2026-04-21T20:36:30Z",
+      "side": 1,
+      "message": "Rebased and resolved conflicts. please review.",
+      "revId": "b36b3a746dc80dd39c573ec8ef57326df1e8a82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
