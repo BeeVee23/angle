@@ -3736,6 +3736,14 @@ angle::Result ContextVk::submitCommands(const vk::Semaphore *signalSemaphore,
 
     if (mImageWithTileMemory != nullptr)
     {
+        FramebufferVk *drawFramebufferVk = getDrawFramebuffer();
+        const vk::ImageHelper *nextImageWithTileMemory =
+            drawFramebufferVk->getImageWithTileMemory();
+        if (nextImageWithTileMemory && nextImageWithTileMemory == mImageWithTileMemory)
+        {
+            drawFramebufferVk->invalidateCachedAttachmentsInfo();
+        }
+
         ANGLE_TRY(finalizeImageWithTileMemory());
     }
 
