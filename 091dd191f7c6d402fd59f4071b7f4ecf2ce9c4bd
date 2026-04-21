@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd957ae_15c7c15e",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-21T18:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18fa28bd_7f5bd51c",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 13
+      },
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3aa238_b220b5fd",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think this is the crux of the bug:\n```\nnextFormatSpecPos always points to a %\n```\nthis is **not** true for the current code (before my indirect \"fixes\").\n\n`nextFormatSpecPos \u003d partEnd + 1;` does not point to the next format specifier here (at least in the case of `%%s%s`).\n\nwill push a fix for this.",
       "parentUuid": "ff3aa238_b220b5fd",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 13
+      },
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75b5c80_6a8a526b",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-21T18:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab539a1_8053cb98",
       "range": {
         "startLine": 275,
         "startChar": 0,
@@ -161,6 +209,24 @@
       "side": 1,
       "message": "oops... yep, `buffer` holds the ID for each printf invocation.\n\nthis is wrong, looks like proper fix is to handle in `ProcessPrintfStatement` and detect these edgecases of potential unused variadic args and such.",
       "parentUuid": "32539a0c_d5c95fc7",
+      "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0627d5b_18a04af4",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-21T18:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cc3c7e9_99093f4b",
       "revId": "091dd191f7c6d402fd59f4071b7f4ecf2ce9c4bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
