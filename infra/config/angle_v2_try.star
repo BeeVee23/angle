@@ -113,6 +113,15 @@ angle_linux_functional_cq_tester(
 )
 
 angle_linux_functional_cq_tester(
+    name = "angle-cq-linux-x64-dbg",
+    description_html = "Tests debug ANGLE on Linux/x64 on multiple hardware configs. Blocks CL submission.",
+    mirrors = [
+        "ci/angle-linux-x64-builder-dbg",
+    ],
+    gn_args = "ci/angle-linux-x64-builder-dbg",
+)
+
+angle_linux_functional_cq_tester(
     name = "angle-cq-linux-x64-rel",
     description_html = "Tests release ANGLE on Linux/x64 on multiple hardware configs. Blocks CL submission.",
     mirrors = [
