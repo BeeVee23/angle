@@ -1756,13 +1756,13 @@ ANGLE_INLINE angle::Result State::syncDirtyObjects(const Context *context,
             !mDirtyObjects.test(state::DIRTY_OBJECT_READ_ATTACHMENTS)));
 
     const state::DirtyObjects &dirtyObjects = mDirtyObjects & bitset;
+    mDirtyObjects &= ~dirtyObjects;
 
     for (size_t dirtyObject : dirtyObjects)
     {
         ANGLE_TRY(dirtyObjectHandler(dirtyObject, context, command));
     }
-
-    mDirtyObjects &= ~dirtyObjects;
+    ASSERT((mDirtyObjects & bitset).none());
 
     return angle::Result::Continue;
 }
