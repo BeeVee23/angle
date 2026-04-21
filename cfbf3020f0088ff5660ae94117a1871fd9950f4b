@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcf7bcb_8b8cf552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-21T03:50:35Z",
+      "side": 1,
+      "message": "Shabi, Geoff: this is the test case and band-aid fix verbatim from the bug report. I don\u0027t propose we land these as-is but would appreciate your advice on how you\u0027d like to see this fixed. In an ASAN build, the unit test catches the bug reliably on gLinux.",
+      "revId": "cfbf3020f0088ff5660ae94117a1871fd9950f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
