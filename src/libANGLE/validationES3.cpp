@@ -1989,6 +1989,12 @@ static bool ValidateBindBufferCommon(const Context *context,
         return false;
     }
 
+    if (context->isWebGL() && !ValidateWebGLBufferBinding(context, entryPoint, target, buffer))
+    {
+        // Error already generated
+        return false;
+    }
+
     const Caps &caps = context->getCaps();
     switch (target)
     {
