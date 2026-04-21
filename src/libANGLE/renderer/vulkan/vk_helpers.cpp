@@ -11270,9 +11270,10 @@ angle::Result ImageHelper::readPixelsImpl(ContextVk *contextVk,
 
     Renderer *renderer = contextVk->getRenderer();
 
-    bool isExternalFormat = getExternalFormat() != 0;
-    ASSERT(!isExternalFormat || (mActualFormatID >= angle::FormatID::EXTERNAL0 &&
-                                 mActualFormatID <= angle::FormatID::EXTERNAL7));
+    bool isExternalFormat = getExternalFormat() != 0 || getActualFormat().isYUV;
+    ASSERT(!isExternalFormat || getActualFormat().isYUV ||
+           (mActualFormatID >= angle::FormatID::EXTERNAL0 &&
+            mActualFormatID <= angle::FormatID::EXTERNAL7));
 
     // If the source image is multisampled, we need to resolve it into a temporary image before
     // performing a readback.

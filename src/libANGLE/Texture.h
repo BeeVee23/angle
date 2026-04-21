@@ -713,6 +713,8 @@ class Texture final : public RefCountObject<TextureID>,
         return mState.getBaseLevelDesc().format.info->isDepthOrStencil();
     }
 
+    bool isYUV() const override;
+
     enum DirtyBitType
     {
         // Sampler state

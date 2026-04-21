@@ -2807,4 +2807,9 @@ void Texture::onBindAsEglImageSource()
     mState.mHasBeenBoundAsSourceOfEglImage = true;
 }
 
+bool Texture::isYUV() const
+{
+    return gl::IsYuvFormat(mState.getBaseLevelDesc().format.info->internalFormat);
+}
+
 }  // namespace gl
