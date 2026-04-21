@@ -13,6 +13,8 @@
 #ifndef LIBANGLE_OBSERVER_H_
 #define LIBANGLE_OBSERVER_H_
 
+#include <mutex>
+
 #include "common/FastVector.h"
 #include "common/angleutils.h"
 #include "libANGLE/Constants.h"
@@ -153,11 +155,15 @@ class Subject : NonCopyable
 
     ANGLE_INLINE void addObserver(ObserverBindingBase *observer)
     {
+        // BANDAID: serialise mObservers access. See onStateChange.
+        std::lock_guard<std::mutex> lock(mObserversLock);
         ASSERT(!IsInContainer(mObservers, observer));
         mObservers.push_back(observer);
     }
     ANGLE_INLINE void removeObserver(ObserverBindingBase *observer)
     {
+        // BANDAID: serialise mObservers access. See onStateChange.
+        std::lock_guard<std::mutex> lock(mObserversLock);
         ASSERT(IsInContainer(mObservers, observer));
         mObservers.remove_and_permute(observer);
     }
@@ -166,6 +172,15 @@ class Subject : NonCopyable
     // Keep a short list of observers so we can allocate/free them quickly. But since we support
     // unlimited bindings, have a spill-over list of that uses dynamic allocation.
     angle::FastVector<ObserverBindingBase *, kMaxFixedObservers> mObservers;
+    // BANDAID: mObservers is reachable from a foreign thread via
+    // egl::Image::notifySiblings -> Texture::onSubjectStateChange ->
+    // Subject::onStateChange when the ANGLE ContextMutex is disabled (as in
+    // Chrome builds). Serialise iteration vs add/remove to convert the
+    // resulting cross-thread heap-use-after-free into correct behaviour.
+    // ~ObserverBinding -> reset() -> removeObserver runs while the binding
+    // and its mObserver are still live, so blocking removeObserver here keeps
+    // both alive for the duration of any concurrent onStateChange iteration.
+    mutable std::mutex mObserversLock;
 };
 
 // Keeps a binding between a Subject and Observer, with a specific subject index.

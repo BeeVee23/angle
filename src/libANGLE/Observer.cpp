@@ -39,6 +39,18 @@ bool Subject::hasObservers() const
 
 void Subject::onStateChange(SubjectMessage message) const
 {
+    // BANDAID: hold mObserversLock for the entire iteration. This blocks any
+    // concurrent removeObserver until iteration finishes. Since removeObserver
+    // is called from ~ObserverBinding -> reset() while the binding and its
+    // mObserver pointee are still alive, blocking it here keeps every
+    // ObserverBindingBase* in mObservers (and the ObserverInterface* each
+    // points to) valid for the duration of the loop. This converts the
+    // cross-thread heap-use-after-free reachable via
+    // egl::Image::notifySiblings -> Texture::onSubjectStateChange (when the
+    // ANGLE ContextMutex is disabled, as in Chrome builds) into correct
+    // serialised behaviour.
+    std::lock_guard<std::mutex> lock(mObserversLock);
+
     if (mObservers.empty())
         return;
 
@@ -50,6 +62,8 @@ void Subject::onStateChange(SubjectMessage message) const
 
 void Subject::resetObservers()
 {
+    // BANDAID: serialise mObservers access. See onStateChange.
+    std::lock_guard<std::mutex> lock(mObserversLock);
     for (angle::ObserverBindingBase *binding : mObservers)
     {
         binding->onSubjectReset();
