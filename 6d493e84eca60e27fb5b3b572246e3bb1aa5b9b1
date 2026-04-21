@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f280750_b104bf1f",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-21T14:08:08Z",
+      "side": 1,
+      "message": "I can\u0027t explain this one. There are a bunch of other NVIDIA WIN GLES PBO related suppressions though. Probably something to do with GLES + DXT textures which is not a common thing. Still, it passes on other platforms.",
+      "revId": "6d493e84eca60e27fb5b3b572246e3bb1aa5b9b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
