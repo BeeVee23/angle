@@ -163,6 +163,12 @@ def main():
         formats.update([format])
         if format not in combos:
             combos[format] = {}
+
+        # Internal formats that have _ANGLEX as suffix are for internal use and
+        # should not be allowed for API calls.
+        if internal_format.endswith('_ANGLEX'):
+            continue
+
         if type not in combos[format]:
             combos[format][type] = [internal_format]
         else:
