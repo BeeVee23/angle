@@ -81,6 +81,30 @@
       },
       "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfc4898_4d2445a1",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-21T23:37:54Z",
+      "side": 1,
+      "message": "Yea, maybe too intrusive. I think the way it is should be okay.",
+      "parentUuid": "b90ad859_516a5565",
+      "range": {
+        "startLine": 512,
+        "startChar": 57,
+        "endLine": 512,
+        "endChar": 89
+      },
+      "revId": "924472699ede2217f78aa11531c2cea4d60ca2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
