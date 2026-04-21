@@ -16,6 +16,24 @@
       "message": "Without a test, there\u0027s no telling if any of this actually works.\n\nThat said, this extension is unfortunately underspecified, I\u0027m not sure using textures with this format in a framebuffer is supposed to even be valid. So the fix might be in validation.\n\n@m.maiya@samsung.com, this is about ANGLE_yuv_internal_format with which we\u0027re seeing a bunch of bug reports. Could you remind us why that extension exists? And what operations exactly are supposed to be supported for those format?",
       "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f6d4ca_f4a8c43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-21T16:48:16Z",
+      "side": 1,
+      "message": "It looks like the patch breaks some render-to-YUV-AHB tests, so maybe in fact there are some tests?\n\nLinked to the original bug where ANGLE_yuv_internal_format was added for some background.",
+      "parentUuid": "7787966e_b3175d79",
+      "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
