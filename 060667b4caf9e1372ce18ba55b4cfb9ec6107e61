@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7471576_f6841fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-21T19:53:53Z",
+      "side": 1,
+      "message": "Done, removed from the CQ here and updated the follow-up to add it back.",
+      "parentUuid": "88824b03_3cdceeb0",
+      "revId": "060667b4caf9e1372ce18ba55b4cfb9ec6107e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8a2feae_29b9cb99",
         "filename": "infra/config/angle_v2_try.star",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2026-04-21T17:36:59Z",
       "side": 1,
       "message": "nit: compile only. Adding tests is not planned on these, we had this coverage for a while and it seems to be sufficient.",
+      "range": {
+        "startLine": 117,
+        "startChar": 24,
+        "endLine": 117,
+        "endChar": 84
+      },
+      "revId": "060667b4caf9e1372ce18ba55b4cfb9ec6107e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf087ea_b96aec4c",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-21T19:53:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d8a2feae_29b9cb99",
       "range": {
         "startLine": 117,
         "startChar": 24,
