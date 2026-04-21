@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c5050b_db9d3604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130144
+      },
+      "writtenOn": "2026-04-21T16:34:32Z",
+      "side": 1,
+      "message": "@Geoff, is this a good first step towards removing the D3D9 ANGLE backend? \n\nNext steps:\nPhase 2: Remove D3D9 backend\nPhase 3: Unify D3D backend classes into a single D3D directory.",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
