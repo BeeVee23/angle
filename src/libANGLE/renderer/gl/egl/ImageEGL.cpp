@@ -27,12 +27,7 @@ ImageEGL::ImageEGL(const egl::ImageState &state,
                    EGLenum target,
                    const egl::AttributeMap &attribs,
                    const FunctionsEGL *egl)
-    : ImageGL(state),
-      mEGL(egl),
-      mContext(EGL_NO_CONTEXT),
-      mTarget(target),
-      mPreserveImage(false),
-      mImage(EGL_NO_IMAGE)
+    : ImageGL(state), mEGL(egl), mContext(EGL_NO_CONTEXT), mTarget(target), mPreserveImage(false)
 {
     if (context)
     {
@@ -43,7 +38,11 @@ ImageEGL::ImageEGL(const egl::ImageState &state,
 
 ImageEGL::~ImageEGL()
 {
-    mEGL->destroyImageKHR(mImage);
+    if (mImage)
+    {
+        mEGL->destroyImageKHR(*mImage);
+        mImage.reset();
+    }
 }
 
 egl::Error ImageEGL::initialize(const egl::Display *display)
@@ -100,19 +99,26 @@ egl::Error ImageEGL::initialize(const egl::Display *display)
 
     attributes.push_back(EGL_NONE);
 
-    egl::Display::GetCurrentThreadUnlockedTailCall()->add([egl = mEGL, &image = mImage,
-                                                           context = mContext, target = mTarget,
-                                                           buffer, attributes](void *resultOut) {
-        image = egl->createImageKHR(context, target, buffer, attributes.data());
+    std::weak_ptr<EGLImage> imageRef(mImage);
+    egl::Display::GetCurrentThreadUnlockedTailCall()->add(
+        [egl = mEGL, imageRef = std::move(imageRef), context = mContext, target = mTarget, buffer,
+         attributes](void *resultOut) {
+            std::shared_ptr<EGLImage> image = imageRef.lock();
+            // Protect against a racy thread deleting the image before the tail call is run.
+            if (image)
+            {
+                *image = egl->createImageKHR(context, target, buffer, attributes.data());
 
-        // If image creation failed, force the return value of eglCreateImage to EGL_NO_IMAGE. This
-        // won't delete this image object but a driver error is unexpected at this point.
-        if (image == EGL_NO_IMAGE)
-        {
-            ERR() << "eglCreateImage failed with " << gl::FmtHex(egl->getError());
-            *static_cast<EGLImage *>(resultOut) = EGL_NO_IMAGE;
-        }
-    });
+                // If image creation failed, force the return value of eglCreateImage to
+                // EGL_NO_IMAGE. This won't delete this image object but a driver error is
+                // unexpected at this point.
+                if (*image == EGL_NO_IMAGE)
+                {
+                    ERR() << "eglCreateImage failed with " << gl::FmtHex(egl->getError());
+                    *static_cast<EGLImage *>(resultOut) = EGL_NO_IMAGE;
+                }
+            }
+        });
 
     return egl::NoError();
 }
@@ -135,7 +141,7 @@ angle::Result ImageEGL::setTexture2D(const gl::Context *context,
     stateManager->bindTexture(type, texture->getTextureID());
 
     // Bind the image to the texture
-    functionsGL->eGLImageTargetTexture2DOES(ToGLenum(type), mImage);
+    functionsGL->eGLImageTargetTexture2DOES(ToGLenum(type), *mImage);
     *outInternalFormat = mNativeInternalFormat;
 
     return angle::Result::Continue;
@@ -152,7 +158,7 @@ angle::Result ImageEGL::setRenderbufferStorage(const gl::Context *context,
     stateManager->bindRenderbuffer(GL_RENDERBUFFER, renderbuffer->getRenderbufferID());
 
     // Bind the image to the renderbuffer
-    functionsGL->eGLImageTargetRenderbufferStorageOES(GL_RENDERBUFFER, mImage);
+    functionsGL->eGLImageTargetRenderbufferStorageOES(GL_RENDERBUFFER, *mImage);
     *outInternalFormat = mNativeInternalFormat;
 
     return angle::Result::Continue;
