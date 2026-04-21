@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7787966e_b3175d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-21T13:12:34Z",
+      "side": 1,
+      "message": "Without a test, there\u0027s no telling if any of this actually works.\n\nThat said, this extension is unfortunately underspecified, I\u0027m not sure using textures with this format in a framebuffer is supposed to even be valid. So the fix might be in validation.\n\n@m.maiya@samsung.com, this is about ANGLE_yuv_internal_format with which we\u0027re seeing a bunch of bug reports. Could you remind us why that extension exists? And what operations exactly are supposed to be supported for those format?",
+      "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
