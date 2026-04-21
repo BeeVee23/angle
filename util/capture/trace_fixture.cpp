@@ -686,19 +686,98 @@ GLuint CreateEGLImageResource(GLsizei width, GLsizei height)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
     std::vector<GLubyte> pixels;
-    pixels.reserve(width * height * 3);
+    pixels.reserve(width * height * 4);
     for (int i = 0; i < width * height; i++)
     {
         pixels.push_back(61);
         pixels.push_back(220);
         pixels.push_back(132);
+        pixels.push_back(255);
     }
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE,
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
                  pixels.data());
 
     glPixelStorei(GL_UNPACK_ALIGNMENT, previousAlignment);
     glBindTexture(GL_TEXTURE_2D, previousTexId);
     return stagingTexId;
+}
+
+void UpdateEGLImageData(GLuint imageID, GLsizei width, GLsizei height, const void *imageData)
+{
+    GLint restoreTexture;
+    GLint restoreAlignment;
+    glGetIntegerv(GL_TEXTURE_BINDING_2D, &restoreTexture);
+    glGetIntegerv(GL_UNPACK_ALIGNMENT, &restoreAlignment);
+
+    if (gEGLImageMap2[imageID] != nullptr)
+    {
+        // EGLImage already exists, update backing texture if there is imageData
+        GLuint textureID = gEGLImageMap2Resources[imageID];
+        if ((textureID != 0) && (imageData != nullptr))
+        {
+            glBindTexture(GL_TEXTURE_2D, textureID);
+            glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+            glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE,
+                            imageData);
+        }
+    }
+    else
+    {
+        // First eglImage binding, create eglImage and a staging texture for it
+        GLuint stagingTexture;
+        if (imageData != nullptr)
+        {
+            glGenTextures(1, &stagingTexture);
+            glBindTexture(GL_TEXTURE_2D, stagingTexture);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+                         imageData);
+        }
+        else
+        {
+            // Fallback is to use a static, solid green placeholder texture
+            stagingTexture = CreateEGLImageResource(width, height);
+        }
+
+        gEGLImageMap2Resources[imageID] = stagingTexture;
+        gEGLImageMap2[imageID] =
+            eglCreateImageKHR(gEGLDisplay, eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
+                              reinterpret_cast<EGLClientBuffer>(stagingTexture), nullptr);
+    }
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, restoreAlignment);
+    glBindTexture(GL_TEXTURE_2D, restoreTexture);
+}
+
+// Helper struct for eglCreateImage[KHR] calls. The attribute-pointer
+// types differ and this struct holds the common parameters
+struct EGLImageCreateInfo
+{
+    EGLContext ctx;
+    EGLenum target;
+    EGLClientBuffer clientBuffer;
+};
+
+EGLImageCreateInfo MaybeCreateImageStagingTexture(EGLContext ctx,
+                                                  EGLenum target,
+                                                  uintptr_t buffer,
+                                                  GLsizei width,
+                                                  GLsizei height,
+                                                  GLuint imageID)
+{
+    if (target == EGL_NATIVE_BUFFER_ANDROID || buffer == 0)
+    {
+        // If image was created from an AHB or the backing resource wasn't captured, create a new
+        // texture to use instead which will be filled with a default, fixed, solid green color.
+        // Substituting a regular texture for the AHB allows the trace to run on non-Android
+        // systems.
+        gEGLImageMap2Resources[imageID] = CreateEGLImageResource(width, height);
+        return {eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
+                reinterpret_cast<EGLClientBuffer>(gEGLImageMap2Resources[imageID])};
+    }
+    return {ctx, target, GetClientBuffer(target, buffer)};
 }
 
 void CreateEGLImage(EGLDisplay dpy,
@@ -710,22 +789,10 @@ void CreateEGLImage(EGLDisplay dpy,
                     GLsizei height,
                     GLuint imageID)
 {
-    if (target == EGL_NATIVE_BUFFER_ANDROID || buffer == 0)
-    {
-        // If this image was created from an AHB or the backing resource was not
-        // captured, create a new GL texture during replay to use instead.
-        // Substituting a GL texture for an AHB allows the trace to run on
-        // non-Android systems.
-        gEGLImageMap2Resources[imageID] = CreateEGLImageResource(width, height);
-        gEGLImageMap2[imageID]          = eglCreateImage(
-            dpy, eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
-            reinterpret_cast<EGLClientBuffer>(gEGLImageMap2Resources[imageID]), attrib_list);
-    }
-    else
-    {
-        EGLClientBuffer clientBuffer = GetClientBuffer(target, buffer);
-        gEGLImageMap2[imageID]       = eglCreateImage(dpy, ctx, target, clientBuffer, attrib_list);
-    }
+    EGLImageCreateInfo info =
+        MaybeCreateImageStagingTexture(ctx, target, buffer, width, height, imageID);
+    gEGLImageMap2[imageID] =
+        eglCreateImage(dpy, info.ctx, info.target, info.clientBuffer, attrib_list);
 }
 
 void CreateEGLImageKHR(EGLDisplay dpy,
@@ -737,18 +804,10 @@ void CreateEGLImageKHR(EGLDisplay dpy,
                        GLsizei height,
                        GLuint imageID)
 {
-    if (target == EGL_NATIVE_BUFFER_ANDROID || buffer == 0)
-    {
-        gEGLImageMap2Resources[imageID] = CreateEGLImageResource(width, height);
-        gEGLImageMap2[imageID]          = eglCreateImageKHR(
-            dpy, eglGetCurrentContext(), EGL_GL_TEXTURE_2D,
-            reinterpret_cast<EGLClientBuffer>(gEGLImageMap2Resources[imageID]), attrib_list);
-    }
-    else
-    {
-        EGLClientBuffer clientBuffer = GetClientBuffer(target, buffer);
-        gEGLImageMap2[imageID] = eglCreateImageKHR(dpy, ctx, target, clientBuffer, attrib_list);
-    }
+    EGLImageCreateInfo info =
+        MaybeCreateImageStagingTexture(ctx, target, buffer, width, height, imageID);
+    gEGLImageMap2[imageID] =
+        eglCreateImageKHR(dpy, info.ctx, info.target, info.clientBuffer, attrib_list);
 }
 
 void DestroyEGLImage(EGLDisplay dpy, EGLImage image, GLuint imageID)

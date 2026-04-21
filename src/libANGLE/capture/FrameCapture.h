@@ -327,6 +327,10 @@ class ResourceTracker final : angle::NonCopyable
 
     std::map<GLuint, egl::ImageID> &getTextureIDToImageTable() { return mMatchTextureIDToImage; }
 
+    std::map<egl::ImageID, std::vector<uint8_t>> &getImageDataMap() { return mImageDataMap; }
+
+    std::set<GLuint> &getExternalImageBindingsToRegen() { return mExternalImageBindingsToRegen; }
+
     void setShaderProgramType(gl::ShaderProgramID id, angle::ShaderProgramType type)
     {
         mShaderProgramType[id] = type;
@@ -367,6 +371,8 @@ class ResourceTracker final : angle::NonCopyable
         mDefaultUniformsToReset.clear();
         mDefaultUniformResetCalls.clear();
         mDefaultUniformBaseLocations.clear();
+        mImageDataMap.clear();
+        mExternalImageBindingsToRegen.clear();
     }
 
   private:
@@ -406,6 +412,8 @@ class ResourceTracker final : angle::NonCopyable
     std::map<gl::ContextID, TrackedResourceArray> mTrackedResourcesPerContext;
     std::map<EGLImage, egl::AttributeMap> mMatchImageToAttribs;
     std::map<GLuint, egl::ImageID> mMatchTextureIDToImage;
+    std::map<egl::ImageID, std::vector<uint8_t>> mImageDataMap;
+    std::set<GLuint> mExternalImageBindingsToRegen;
     std::map<gl::ShaderProgramID, ShaderProgramType> mShaderProgramType;
 };
 
