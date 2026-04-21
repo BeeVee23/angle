@@ -34,6 +34,24 @@
       "parentUuid": "7787966e_b3175d79",
       "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266e9c69_9fcce91f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-04-21T21:08:00Z",
+      "side": 1,
+      "message": "\u003e we\u0027re seeing a bunch of bug reports\n\ni cant access the bug so im not sure what kind of issues are popping up\nThis has been enabled for a long time now, not sure why bugs are showing up now\n\n\u003e Could you remind us why that extension exists? And what operations exactly are supposed to be supported for those format?\n\nGLES has no native support for YUV formats, it is only through \"external images\" that we support camera / video usecases. App creates YUV format AHBs and binds them to external texture target and samples them\n\nThe intent behind `ANGLE_yuv_internal_format` extension was to decouple YUV code paths from AHBs so testing / validation and improvements to YUV code paths can happen on non-android platforms as well (since Vulkan can support YUV formats natively). I have added a bunch of tests in `ImageTest.cpp` that shows basic / simple usage of `ANGLE_yuv_internal_format`\n\nRendering to textures created via `ANGLE_yuv_internal_format` was not the intent",
+      "parentUuid": "7787966e_b3175d79",
+      "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
