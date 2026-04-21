@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72298606_a265d8f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-21T17:46:44Z",
+      "side": 1,
+      "message": "The incorrect assumption was that the clear is actually staged for those mips. That turned out not to be the case. The front-end tracks which mips need initialization, and only lazily clears them when used.\n\nSo in the added tests, I noticed them failing because the first time the first mip was cleared, the whole image was considered initialized and the rest of the mips never got a clear.",
+      "parentUuid": "854896e0_67b8bb1a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "4b5281ec574ac373fbf9856b8a735716d2f92526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a72d4bf_f439e00e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-21T16:16:57Z",
       "side": 1,
       "message": "maybe change this type to `gl::LevelIndex` to catch similar bugs?",
+      "range": {
+        "startLine": 3004,
+        "startChar": 8,
+        "endLine": 3004,
+        "endChar": 16
+      },
+      "revId": "4b5281ec574ac373fbf9856b8a735716d2f92526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec41e13_f7ef0eaf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-21T17:46:44Z",
+      "side": 1,
+      "message": "I thought about it, but kept it as is for two reasons. One is we already have to deal with the buffer/image ones being uint32_t, but more importantly, we have a bit of code that swaps the space from GL to VK before issuing the clear/transfer calls. So these are in GL space until when they are about to be applied, when we switch to VK space.\n\nPerhaps a bit confusing, but some redesign is needed to be able to use `gl::LevelIndex`.",
+      "parentUuid": "f0e6ca85_a2775c53",
       "range": {
         "startLine": 3004,
         "startChar": 8,
