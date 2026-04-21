@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cb9d7e_7ddeb759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-21T04:41:18Z",
+      "side": 1,
+      "message": "Geoff, Shabi: this is the recommended fix from the linked bug; please review. Thanks.",
+      "revId": "c482323c5f10a9030ad1f6a327305967b1543b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
