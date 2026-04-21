@@ -254,6 +254,7 @@ inline constexpr const char *kInvalidAccessBitsReadWrite = "Need to map buffer f
 inline constexpr const char *kInvalidAttachment = "Invalid Attachment Type.";
 inline constexpr const char *kInvalidAttribList = "Invalid texture storage attrib list.";
 inline constexpr const char *kInvalidBindBufferSize = "Invalid buffer binding size.";
+inline constexpr const char *kInvalidBindBufferWebGLTargetMissmatch = "Invalid binding target for previously bound WebGL buffer.";
 inline constexpr const char *kInvalidBindUniformLocation = "Location must be less than (MAX_VERTEX_UNIFORM_VECTORS + MAX_FRAGMENT_UNIFORM_VECTORS) * 4.";
 inline constexpr const char *kInvalidBlendEquation = "Invalid blend equation.";
 inline constexpr const char *kInvalidBlendFunction = "Invalid blend function.";
