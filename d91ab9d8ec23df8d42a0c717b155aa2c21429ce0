@@ -34,6 +34,24 @@
       "parentUuid": "cfc7c1f2_fe9f81cc",
       "revId": "d91ab9d8ec23df8d42a0c717b155aa2c21429ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d32a5fc_82f1e91d",
+        "filename": "src/libANGLE/capture/capture_gles_1_0_params.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-22T14:29:01Z",
+      "side": 1,
+      "message": "To be fair this potential bug does not affect this CL. `TEXTURE_LOD_BIAS_EXT` always take one parameter. I just noticed that while implementing adjacent lines.\n\nI think it can show up when setting GL_TEXTURE_ENV_COLOR via glTexEnvxv.",
+      "parentUuid": "953c21c6_880c3406",
+      "revId": "d91ab9d8ec23df8d42a0c717b155aa2c21429ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
