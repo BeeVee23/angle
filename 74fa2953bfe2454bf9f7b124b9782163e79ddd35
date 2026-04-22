@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b00e715_870539c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T14:01:54Z",
+      "side": 1,
+      "message": "148 should release around May 5. I think if we have about 2 weeks of no issues after that we can start removing things.",
+      "parentUuid": "111c8b42_b9f26102",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3160a9e4_88d9aaf7",
