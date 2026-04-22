@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55431a7d_87aedfc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551137
+      },
+      "writtenOn": "2026-04-22T17:59:23Z",
+      "side": 1,
+      "message": "Thanks for drafting this!\n\nTo ensure a smooth roll into Android, could you also verify the following?\n- Blueprint Generation: Run scripts/roll_aosp.sh --genAndroidBp to confirm that generate_android_bp.py successfully creates the Android.bp file without translation errors.\n- Android Build: Check if ANGLE builds successfully in the Android tree with the updated Android.bp.\n\nThis will help catch any Soong or dependency issues early before the auto-roller picks it up.\n\nThanks!",
+      "revId": "0a7c90c6b80935b502bab47d0f1fc36b33584d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
