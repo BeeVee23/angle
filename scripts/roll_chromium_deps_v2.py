@@ -145,7 +145,36 @@ SYNCED_REPOS = {}
 # Chromium directories that are exported as pseudo-repos in
 # chromium.googlesource.com under chromium/src/. Mapping of ANGLE path to
 # Chromium src-relative path. None means that the names are identical.
-EXPORTED_CHROMIUM_REPOS = {}
+EXPORTED_CHROMIUM_REPOS = {
+    'build': None,
+    'buildtools': None,
+    'testing': None,
+    'third_party/abseil-cpp': None,
+    'third_party/android_build_tools': None,
+    'third_party/android_deps': None,
+    'third_party/android_platform': None,
+    'third_party/android_sdk': None,
+    'third_party/ijar': None,
+    'third_party/jinja2': None,
+    'third_party/jsoncpp': None,
+    'third_party/markupsafe': None,
+    'third_party/protobuf': None,
+    'third_party/Python-Markdown': None,
+    'third_party/rust': None,
+    'third_party/six': None,
+    'third_party/zlib': None,
+    'tools/android': None,
+    'tools/clang': None,
+    'tools/mb': None,
+    'tools/md_browser': None,
+    'tools/memory': None,
+    'tools/perf': None,
+    'tools/protoc_wrapper': None,
+    'tools/python': None,
+    'tools/rust': None,
+    'tools/valgrind': None,
+    'tools/win': None,
+}
 
 
 @dataclasses.dataclass
