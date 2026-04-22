@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06170f0_8613e975",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-22T19:23:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d9688ab2_2dc2c294",
+      "revId": "4c5c0221fb0953f9017ec946bf19a8b515244b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0a420d_48fb8597",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-22T16:19:09Z",
       "side": 1,
       "message": "I\u0027m wondering if now there\u0027s a bug with `%%%%%%%%` in the specifier. I think this code is trying to be too clever, and that\u0027s why it\u0027s hard to reason about it.  Instead, my suggestion is to do something like this:\n\n```\nwhile (data !\u003d dataEnd)\n{\n    // Every non-% characters is copied verbatim.  %% is reduced to a single %.\n    if (*data !\u003d \u0027%\u0027 || ((data + 1) !\u003d dataEnd \u0026\u0026 *(data + 1) \u003d\u003d \u0027%\u0027))\n    {\n        prinfOutput +\u003d *data;\n        if (*data \u003d\u003d \u0027%\u0027)\n            ++data;\n    }\n    else\n    {\n        // Now data points to `%` followed by format specifier.  Handle it, and\n        // advance data to char after format specifier\n    }\n}\n```",
+      "revId": "4c5c0221fb0953f9017ec946bf19a8b515244b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28247111_020dfe5a",
+        "filename": "src/libANGLE/renderer/vulkan/clspv_utils.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-22T19:23:31Z",
+      "side": 1,
+      "message": "agreed, processing by chars seems to be the right move.\nlet me work on that.",
+      "parentUuid": "db0a420d_48fb8597",
       "revId": "4c5c0221fb0953f9017ec946bf19a8b515244b55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
