@@ -34,6 +34,24 @@
       "parentUuid": "ae0ac8ae_64c7e3bc",
       "revId": "be832e2e701cb102e29f6bb072a99962b9475cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f76112_d8ce3cca",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T18:24:17Z",
+      "side": 1,
+      "message": "I don\u0027t think that would fix the issue on D3D11 at least. It goes:\n1) Allocate staging buffer for upload to the new texture\n2) Read from FBO into staging buffer (skipped because of OOB read)\n3) Convert data in staging buffer to the new format\n4) Upload data to the new texture\n\nIf we called `initializeContent`, we\u0027d also have to ensure that steps 3 and 4 are skipped on D3D11.\n\nI thiiiink it makes most sense to fix it in the VK backend.",
+      "parentUuid": "c7528ad6_be7da77a",
+      "revId": "be832e2e701cb102e29f6bb072a99962b9475cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
