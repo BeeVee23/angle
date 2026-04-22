@@ -34,6 +34,24 @@
       "parentUuid": "b4347d93_0dc1776b",
       "revId": "973485c4dc7492a4e322fd6fed0caa40cdfe9fc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0821e02_90ec50f3",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T18:03:25Z",
+      "side": 0,
+      "message": "Right. This test covers the `noFlexibleVaryingPacking` limitation that\u0027s enabled only on D3D9.",
+      "parentUuid": "715eac95_c32732e9",
+      "revId": "973485c4dc7492a4e322fd6fed0caa40cdfe9fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
