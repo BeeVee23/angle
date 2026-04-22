@@ -231,6 +231,10 @@
 	path = third_party/vulkan-loader/src
 	url = https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Loader
 	gclient-condition = not build_with_chromium
+[submodule "third_party/vulkan-profiles/src"]
+	path = third_party/vulkan-profiles/src
+	url = https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Profiles
+	gclient-condition = not build_with_chromium
 [submodule "third_party/vulkan-tools/src"]
 	path = third_party/vulkan-tools/src
 	url = https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-Tools

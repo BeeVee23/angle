@@ -1,0 +1,14 @@
+Name: Vulkan Profiles Components
+Short Name: Vulkan Profiles
+Version: N/A
+URL: https://github.com/KhronosGroup/Vulkan-Profiles
+Revision: N/A
+Security Critical: no
+Shipped: no
+License: Apache-2.0
+License File: src/LICENSE.txt
+
+Description:
+The Vulkan Profiles library provides the ability to check for support of
+Vulkan profiles and enable them on a device.
+

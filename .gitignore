@@ -105,6 +105,7 @@
 /third_party/vulkan-deps
 /third_party/vulkan-headers/src
 /third_party/vulkan-loader/src
+/third_party/vulkan-profiles/src
 /third_party/vulkan-tools/src
 /third_party/vulkan-utility-libraries/src
 /third_party/vulkan-validation-layers/src
