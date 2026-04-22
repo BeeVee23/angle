@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb15b706_13634063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3690716
+      },
+      "writtenOn": "2026-04-22T19:52:39Z",
+      "side": 1,
+      "message": "For reviewers, please see b/505141986#comment2 for the build results.",
+      "revId": "5744dc0d1a602841b1fe8fbdc928cf5d5e1bb611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
