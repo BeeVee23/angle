@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f0d1c2_437f97d9",
+        "filename": "src/tests/gl_tests/TextureTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 5158,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T17:03:09Z",
+      "side": 1,
+      "message": "nit: could be a good idea to use like a 2x2 image so if there\u0027s something wrong with the pitches that\u0027s also exposed. I think with the 1x1 image, the test would pass even without the fix, right?",
+      "revId": "ff7ddb7f385d939e0edb4a71c35274ecad53e271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
