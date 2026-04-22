@@ -541,6 +541,16 @@ angle_win_manual_builder(
 )
 
 angle_win_manual_builder(
+    name = "angle-try-win-x64-intel-uhd630-perf",
+    description_html = "Perf tests release ANGLE on Win/x64 on Intel UHD 630 GPUs. Manual only.",
+    mirrors = [
+        "ci/angle-win-x64-builder-perf",
+        "ci/angle-win-x64-intel-uhd630-perf",
+    ],
+    gn_args = "ci/angle-win-x64-builder-perf",
+)
+
+angle_win_manual_builder(
     name = "angle-try-win-x64-intel-uhd630-rel",
     description_html = "Tests release ANGLE on Win/x64 on Intel UHD 630 GPUs. Manual only.",
     mirrors = [
@@ -558,6 +568,16 @@ angle_win_manual_builder(
         "ci/angle-win-x64-nvidia-gtx1660-exp-rel",
     ],
     gn_args = "ci/angle-win-x64-builder-rel",
+)
+
+angle_win_manual_builder(
+    name = "angle-try-win-x64-nvidia-gtx1660-perf",
+    description_html = "Perf tests release ANGLE on Win/x64 on NVIDIA GTX 1660 GPUs. Manual only.",
+    mirrors = [
+        "ci/angle-win-x64-builder-perf",
+        "ci/angle-win-x64-nvidia-gtx1660-perf",
+    ],
+    gn_args = "ci/angle-win-x64-builder-perf",
 )
 
 angle_win_manual_builder(

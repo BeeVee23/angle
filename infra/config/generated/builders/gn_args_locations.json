@@ -5,6 +5,7 @@
     "angle-linux-x64-trace": "ci/angle-linux-x64-trace/gn-args.json",
     "angle-mac-arm64-builder-rel": "ci/angle-mac-arm64-builder-rel/gn-args.json",
     "angle-mac-x64-builder-rel": "ci/angle-mac-x64-builder-rel/gn-args.json",
+    "angle-win-x64-builder-perf": "ci/angle-win-x64-builder-perf/gn-args.json",
     "angle-win-x64-builder-rel": "ci/angle-win-x64-builder-rel/gn-args.json",
     "angle-win-x86-builder-rel": "ci/angle-win-x86-builder-rel/gn-args.json"
   },
@@ -37,10 +38,12 @@
     "angle-try-mac-x64-intel-uhd630-rel": "try/angle-try-mac-x64-intel-uhd630-rel/gn-args.json",
     "angle-try-mac-x64-ir-rel": "try/angle-try-mac-x64-ir-rel/gn-args.json",
     "angle-try-win-x64-intel-uhd630-exp-rel": "try/angle-try-win-x64-intel-uhd630-exp-rel/gn-args.json",
+    "angle-try-win-x64-intel-uhd630-perf": "try/angle-try-win-x64-intel-uhd630-perf/gn-args.json",
     "angle-try-win-x64-intel-uhd630-rel": "try/angle-try-win-x64-intel-uhd630-rel/gn-args.json",
     "angle-try-win-x64-intel-uhd770-rel": "try/angle-try-win-x64-intel-uhd770-rel/gn-args.json",
     "angle-try-win-x64-ir-rel": "try/angle-try-win-x64-ir-rel/gn-args.json",
     "angle-try-win-x64-nvidia-gtx1660-exp-rel": "try/angle-try-win-x64-nvidia-gtx1660-exp-rel/gn-args.json",
+    "angle-try-win-x64-nvidia-gtx1660-perf": "try/angle-try-win-x64-nvidia-gtx1660-perf/gn-args.json",
     "angle-try-win-x64-nvidia-gtx1660-rel": "try/angle-try-win-x64-nvidia-gtx1660-rel/gn-args.json",
     "angle-try-win-x86-sws-rel": "try/angle-try-win-x86-sws-rel/gn-args.json"
   }
