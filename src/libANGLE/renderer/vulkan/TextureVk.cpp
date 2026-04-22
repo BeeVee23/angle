@@ -2534,6 +2534,13 @@ void TextureVk::initImageUsageFlags(ContextVk *contextVk,
 
 angle::Result TextureVk::ensureImageAllocated(ContextVk *contextVk, const vk::Format &format)
 {
+    if (contextVk->getFeatures().preferBGR565ToRGB565.enabled &&
+        format.getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM)
+    {
+        TextureUpdateResult updateResult = TextureUpdateResult::ImageUnaffected;
+        ANGLE_TRY(ensureRenderable(contextVk, &updateResult));
+    }
+
     if (mImage == nullptr)
     {
         setImageHelper(contextVk, new vk::ImageHelper(), gl::TextureType::InvalidEnum, 0, 0, true);
