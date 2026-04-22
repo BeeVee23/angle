@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e88daa_cd0359dd",
+        "filename": "extensions/ANGLE_yuv_internal_format.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T20:25:02Z",
+      "side": 1,
+      "message": "A texture object can be redefined with a different format after it\u0027s attached to a framebuffer\u0027s color attachment, so it\u0027s not \"airtight\" to generate INVALID_OPERATION when trying to attach an ANGLE_yuv_internal_format texture.\n\nThe only way I can think of to enforce this is to declare the framebuffer incomplete and generate `GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT` errors during draw calls to that FBO. Do you have other ideas?",
+      "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9319eedd_f645666a",
+        "filename": "extensions/ANGLE_yuv_internal_format.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T20:25:02Z",
+      "side": 1,
+      "message": "Could you please also point to https://registry.khronos.org/OpenGL/extensions/EXT/EXT_YUV_target.txt and discuss interactions with it? Tests related to this extension in ANGLE were failing when adjusting the code to deal with textures allocated with formats from ANGLE_yuv_internal_format.",
+      "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
