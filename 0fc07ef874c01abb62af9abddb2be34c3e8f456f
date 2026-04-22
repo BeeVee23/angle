@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f68567c_d8ec57e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T17:27:38Z",
+      "side": 1,
+      "message": "are bounded -\u003e have been bound",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa642904_d2c47527",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T17:27:38Z",
+      "side": 1,
+      "message": "There\u0027s another restriction in WebGL 2.0 that copyBufferSubData can only copy between index buffers; see https://registry.khronos.org/webgl/specs/latest/2.0/#COPYING_BUFFERS . Is that already implemented in the validation?",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8acea19_9ca70cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T17:27:38Z",
+      "side": 1,
+      "message": "Nice work; lgtm+2. Couple typos / one small question.",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9273406_485f5556",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T17:27:38Z",
+      "side": 1,
+      "message": "Missmatch -\u003e Mismatch, here and below",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06a1a40_612d4f3b",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8507,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T17:27:38Z",
+      "side": 1,
+      "message": "Add newline above?",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
