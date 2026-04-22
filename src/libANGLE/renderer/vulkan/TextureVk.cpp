@@ -3657,15 +3657,25 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
         oldCreateFlags = mImageCreateFlags;
     }
 
+    bool testVal = false;
+    if (contextVk->getFeatures().preferBGR565ToRGB565.enabled &&
+        mImage->getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM)
+    {
+        TextureUpdateResult updateResult = TextureUpdateResult::ImageUnaffected;
+        ANGLE_TRY(ensureRenderable(contextVk, &updateResult));
+        testVal = true;
+    }
+
     // For immutable texture, base level does not affect allocation. Only usage flags are. If usage
     // flag changed, we respecify image storage early on. This makes the code more reliable and also
     // better performance wise. Otherwise, we will try to preserve base level by calling
     // stageSelfAsSubresourceUpdates and then later on find out the mImageUsageFlags changed and the
     // whole thing has to be respecified.
     // Also respecify the image if format compatibility has changed.
-    if (mState.getImmutableFormat() &&
-        (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
-         oldFormatReinterpretability != mFormatReinterpretability))
+    if ((mState.getImmutableFormat() &&
+         (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
+          oldFormatReinterpretability != mFormatReinterpretability)) ||
+        testVal)
     {
         ANGLE_TRY(respecifyImageStorage(contextVk));
         oldUsageFlags               = mImageUsageFlags;
