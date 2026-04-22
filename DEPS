@@ -1137,6 +1137,11 @@ deps = {
     'condition': 'not build_with_chromium',
   },
 
+  'third_party/vulkan-profiles/src': {
+    'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-Profiles@4672f295abd53601a17745f03150b8cf0b0e8339',
+    'condition': 'not build_with_chromium',
+  },
+
   'third_party/vulkan-tools/src': {
     'url': '{chromium_git}/external/github.com/KhronosGroup/Vulkan-Tools@7c46da2b39036a80ce088576d5794bf39e667f56',
     'condition': 'not build_with_chromium',
