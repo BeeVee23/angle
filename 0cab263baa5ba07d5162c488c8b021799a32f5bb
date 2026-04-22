@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98a9adf_d1e46f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116015
+      },
+      "writtenOn": "2026-04-22T21:34:57Z",
+      "side": 1,
+      "message": "Geoff. PTAL. Thanks!\n\n(Same as https://chromium-review.googlesource.com/c/angle/angle/+/7688012 with the EGLContextStateTest removed due to downstream Android/Intel problems)",
+      "revId": "0cab263baa5ba07d5162c488c8b021799a32f5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
