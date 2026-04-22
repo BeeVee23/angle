@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b155870_0db94830",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T16:03:25Z",
+      "side": 1,
+      "message": "To prevent bugs like `SaveLoadStorePerfCounters(this);` (missing var name) instantly getting destroyed:\n\n```suggestion\nclass [[nodiscard]] SaveLoadStorePerfCounters\n```",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3310e9c5_1ed7a55e",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 9117,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T16:03:25Z",
+      "side": 1,
+      "message": "```suggestion\n        // Don\u0027t count load/store ops used for this simulation feature.\n        SaveLoadStorePerfCounters saveLoadStorePerfCounters(this);\n```",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e6aa3d_f470a05c",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T16:03:25Z",
+      "side": 1,
+      "message": "I think this should go above the draw, because we\u0027re sampling the counters before doing X and setting expectations (even if in this case the draw itself doesn\u0027t modify the counters, logically it makes more sense to set expectations before it)",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a3f3e2_20bd7420",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T16:03:25Z",
+      "side": 1,
+      "message": "Should this validate the store ops now that they are correct?\n\nditto for the tests below",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
