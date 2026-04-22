@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e11c730_c6f62117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-22T17:36:04Z",
+      "side": 1,
+      "message": "Shabi, PTAL since you approved adding it in crrev.com/c/7778548.",
+      "revId": "be0a470953f2efe851a47747ef03fc09bbb0bb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
