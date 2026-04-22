@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0915b67_1e5951f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T13:59:22Z",
+      "side": 1,
+      "message": "Ahhh I just realized this was a merge.. w/e",
+      "revId": "549fb5b9dfd4936f0fda9b7bb05f5264ae8dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261c5699_2a5c6d6d",
@@ -14,6 +31,30 @@
       "writtenOn": "2026-04-22T13:58:17Z",
       "side": 1,
       "message": "It just landed but you can now use [formatInfo.computeImageSize](https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/formatutils.h;l\u003d211-213;drc\u003d6bbde839bd46dfe59b4857f2a7dc26da54f332b4) for this.",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 966,
+        "endChar": 5
+      },
+      "revId": "549fb5b9dfd4936f0fda9b7bb05f5264ae8dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d27b3f_7ae87ada",
+        "filename": "src/libANGLE/renderer/d3d/TextureD3D.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T13:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261c5699_2a5c6d6d",
       "range": {
         "startLine": 950,
         "startChar": 0,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "900a2b77_c2496019",
+        "filename": "src/tests/gl_tests/BPTCCompressedTextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T13:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c11372_6499f215",
+      "range": {
+        "startLine": 489,
+        "startChar": 4,
+        "endLine": 489,
+        "endChar": 63
+      },
+      "revId": "549fb5b9dfd4936f0fda9b7bb05f5264ae8dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3322f5e7_c74a2e24",
@@ -60,6 +125,30 @@
       "writtenOn": "2026-04-22T13:58:17Z",
       "side": 1,
       "message": "`EXPECT_GL_NO_ERROR();`, A TexSubImage won\u0027t allocate and 4x4 should never be enough to OOM.",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 67
+      },
+      "revId": "549fb5b9dfd4936f0fda9b7bb05f5264ae8dee51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d115a407_ba2eb810",
+        "filename": "src/tests/gl_tests/BPTCCompressedTextureTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T13:59:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3322f5e7_c74a2e24",
       "range": {
         "startLine": 497,
         "startChar": 0,
