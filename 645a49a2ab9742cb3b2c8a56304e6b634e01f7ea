@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409a1520_0d857154",
+        "filename": "src/compiler/translator/tree_ops/InitializeVariables.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T21:53:29Z",
+      "side": 1,
+      "message": "Just curious, could these conditions use qualifiers instead of names?",
+      "revId": "645a49a2ab9742cb3b2c8a56304e6b634e01f7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d87c855_fdddef02",
+        "filename": "src/tests/gl_tests/ClipDistanceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T21:53:29Z",
+      "side": 1,
+      "message": "Since there are three shaders here, the program may fail for various reasons.\n\nCould you please make these conditions more precise, e.g., by asserting that the compile/link logs contain specific error messages?",
+      "revId": "645a49a2ab9742cb3b2c8a56304e6b634e01f7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f993e644_bd92960c",
+        "filename": "src/tests/gl_tests/ClipDistanceTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T21:53:29Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "645a49a2ab9742cb3b2c8a56304e6b634e01f7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36db1481_33aac1f2",
+        "filename": "src/compiler/translator/ParseContext.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 6613,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T21:53:29Z",
+      "side": 1,
+      "message": "The quoted spec language has been discussed in the WG and the actual meaning is as explained by Shahbaz, i.e., either there is a declaration with an explicit size (and that allows dynamic indexing) or there is no declaration and all indices must be consts (and the max used index defines the effective array size).",
+      "parentUuid": "37226bc4_198fa069",
+      "revId": "83e313b99a7a261cc5b23b340883d285c3594e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f46fb0f_183b496c",
         "filename": "src/compiler/translator/builtin_variables.json",
         "patchSetId": 2
