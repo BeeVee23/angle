@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dadf590_c33fc58e",
+        "filename": "extensions/ANGLE_yuv_internal_format.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T23:05:33Z",
+      "side": 1,
+      "message": "I forgot that `glTexStorage2D` can\u0027t be called twice against the same texture object. But I am quite sure the problem still stands where the texture ID can be attached to the FBO as a color attachment, and afterward, `glTexStorage2D` called against that texture ID.",
+      "parentUuid": "63d72f1a_c13eecc9",
+      "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9319eedd_f645666a",
         "filename": "extensions/ANGLE_yuv_internal_format.txt",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "\u003e Could you please also point to https://registry.khronos.org/OpenGL/extensions/EXT/EXT_YUV_target.txt and discuss interactions with it?\n\nsince sampling is the only intended usage, the only interaction with EXT_YUV_target would be sampling raw YUV (without conversion to RGB). Is that what you meant?\n\n\u003e Tests related to this extension in ANGLE were failing when adjusting the code to deal with textures allocated with formats from ANGLE_yuv_internal_format\n\ndo you know which tests were failing? it should be perfectly legal to sample ANGLE_yuv_internal_format textures using EXT_YUV_target",
       "parentUuid": "9319eedd_f645666a",
+      "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c489d62_a54738df",
+        "filename": "extensions/ANGLE_yuv_internal_format.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-22T23:05:33Z",
+      "side": 1,
+      "message": "\u003e since sampling is the only intended usage, the only interaction with EXT_YUV_target would be sampling raw YUV (without conversion to RGB). Is that what you meant?\n\nNot specifically this - the issue is that both of these extensions define the concept of YUV textures, and neither talks about each other. The implementation of both inside ANGLE is conflated, too. I mainly want a mention of the other extension added to this one so people are aware of both.\n\n\u003e do you know which tests were failing?\n\nSee https://crrev.com/c/7780037 and in particular https://ci.chromium.org/ui/p/angle/builders/try/angle-cq-android-arm64-rel/250/overview . The failing tests, on Android, are:\n\n```\nImageTestES3.PartialRenderToYUVAHB/ES3_OpenGLES\nImageTestES3.RenderToYUVAHB/ES3_OpenGLES\nImageTestES3.RenderToYUVAHBWithDepth/ES3_OpenGLES\nImageTestES3.SourceYUVAHBTargetExternalYUVSample/ES3_OpenGLES\nImageTestES3.SourceYUVAHBTargetExternalYUVSampleVS/ES3_OpenGLES\nImageTestES3.YUVValidation/ES3_OpenGLES\n```\n\nI don\u0027t plan to submit that CL. Currently I\u0027m redoing it to consider all textures using internal formats from `ANGLE_yuv_internal_format` as not color-renderable, thereby forbidding both the rendering and readback paths from FBOs that have these textures attached. This will fix multiple open security bugs.",
+      "parentUuid": "f1f0a3f0_5de33d59",
       "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
