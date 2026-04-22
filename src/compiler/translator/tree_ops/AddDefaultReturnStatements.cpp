@@ -7,7 +7,7 @@
 //                                 return.
 //
 
-#include "compiler/translator/tree_ops/hlsl/AddDefaultReturnStatements.h"
+#include "compiler/translator/tree_ops/AddDefaultReturnStatements.h"
 
 #include "compiler/translator/Compiler.h"
 #include "compiler/translator/IntermNode.h"
@@ -28,14 +28,14 @@ bool NeedsReturnStatement(TIntermFunctionDefinition *node, TType *returnType)
         return false;
     }
 
-    TIntermBlock *bodyNode    = node->getBody();
-    TIntermBranch *returnNode = bodyNode->getSequence()->back()->getAsBranchNode();
-    if (returnNode != nullptr && returnNode->getFlowOp() == EOpReturn)
+    TIntermBlock *bodyNode = node->getBody();
+    if (bodyNode->getSequence()->empty())
     {
-        return false;
+        return true;
     }
 
-    return true;
+    TIntermBranch *returnNode = bodyNode->getSequence()->back()->getAsBranchNode();
+    return returnNode == nullptr || returnNode->getFlowOp() != EOpReturn;
 }
 
 }  // anonymous namespace
