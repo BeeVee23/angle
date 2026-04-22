@@ -185,6 +185,8 @@ copy_to_aosp_paths=(
     "third_party/spirv-headers/src"
     "third_party/spirv-tools/src"
     "third_party/vulkan-headers/src"
+    "third_party/vulkan-utility-libraries/src"
+    "third_party/vulkan-validation-layers/src"
     "third_party/vulkan_memory_allocator"
 )
 
