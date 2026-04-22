@@ -22,6 +22,12 @@ ROOT_TARGETS = [
     "//:libEGL",
 ]
 
+VVL_VUL_TARGETS = [
+    "//third_party/vulkan-utility-libraries/src:vulkan_layer_settings",
+    "//third_party/vulkan-validation-layers/src:vulkan_validation_layers",
+    "//third_party/vulkan-validation-layers/src:VkLayer_khronos_validation",
+]
+
 END2END_TEST_TARGET = "//src/tests:angle_end2end_tests__library"
 
 # Used only in generated Android.bp file for DMA-BUF-enabled builds on Android.
@@ -134,12 +140,17 @@ def write_blueprint(output, target_type, values):
             output.append('// %s' % comment_line)
     output.append('%s {' % target_type)
     for (key, value) in values.items():
-        if key != BLUEPRINT_COMMENT_PROPERTY:
+        if key not in [BLUEPRINT_COMMENT_PROPERTY, '__gn_target']:
             write_blueprint_key_value(output, key, value)
     output.append('}')
 
 
 def gn_target_to_blueprint_target(target, target_info):
+    if target == '//third_party/vulkan-utility-libraries/src:vulkan_layer_settings':
+        return 'libvulkan_layer_settings'
+    if target == '//third_party/vulkan-validation-layers/src:vulkan_validation_layers':
+        return 'vulkan_validation_layers'
+
     if 'output_name' in target_info and target_info.get('type') != 'rust_library':
         return target_info['output_name']
 
@@ -319,6 +330,14 @@ def is_gn_target_rust_ffi(gn_dep_type, dep_info):
         return False
 
 
+angle_core_target_blocklist = [
+    '//third_party/vulkan-utility-libraries/src:vulkan_layer_settings',
+    '//src/common/vulkan:vulkan_validation_layers',
+    '//third_party/vulkan-validation-layers/src:vulkan_validation_layers',
+    '//third_party/vulkan-validation-layers/src:VkLayer_khronos_validation',
+]
+
+
 @functools.lru_cache(maxsize=None)  # .cache() is py3.9 http://b/246559064#comment8
 def gn_deps_to_blueprint_deps(abi, target, build_info):
     target_info = build_info[abi][target]
@@ -330,12 +349,30 @@ def gn_deps_to_blueprint_deps(abi, target, build_info):
     header_libs = []
     if target in targets_using_jni:
         header_libs.append('jni_headers')
-    if 'deps' not in target_info:
-        return static_libs, defaults
 
-    for dep in target_info['deps']:
-        if dep not in target_blockist and (not dep.startswith('//third_party') or any(
-                dep.startswith(substring) for substring in third_party_target_allowlist)):
+    all_deps = target_info.get('deps', []) + target_info.get('data_deps', [])
+    if not all_deps:
+        return static_libs, shared_libs, defaults, whole_static_libs, generated_headers, header_libs
+
+    for dep in all_deps:
+        if dep in target_blockist:
+            if dep == '//third_party/zlib/google:compression_utils_portable':
+                # Replace zlib by Android's zlib, compression_utils_portable is the root dependency
+                shared_libs.append('libz')
+                static_libs.extend(['zlib_google_compression_utils_portable', 'cpufeatures'])
+            elif dep == '//testing/gtest:gtest':
+                static_libs.append('libgtest_ndk_c++')
+            elif dep == '//testing/gmock:gmock':
+                static_libs.append('libgmock_ndk')
+            continue
+
+        # Block SPIRV/VVL/VUL from all ANGLE core targets as requested
+        if not is_vvl_target(target) and not is_vul_target(target):
+            if dep in angle_core_target_blocklist:
+                continue
+
+        if not dep.startswith('//third_party') or any(
+                dep.startswith(substring) for substring in third_party_target_allowlist):
             dep_info = build_info[abi][dep]
             blueprint_dep_name = gn_target_to_blueprint_target(dep, dep_info)
 
@@ -376,14 +413,6 @@ def gn_deps_to_blueprint_deps(abi, target, build_info):
             # target depends on another's genrule, it wont find the outputs. Propogate generated
             # headers up the dependency stack.
             generated_headers += child_generated_headers
-        elif dep == '//third_party/zlib/google:compression_utils_portable':
-            # Replace zlib by Android's zlib, compression_utils_portable is the root dependency
-            shared_libs.append('libz')
-            static_libs.extend(['zlib_google_compression_utils_portable', 'cpufeatures'])
-        elif dep == '//testing/gtest:gtest':
-            static_libs.append('libgtest_ndk_c++')
-        elif dep == '//testing/gmock:gmock':
-            static_libs.append('libgmock_ndk')
 
     return static_libs, shared_libs, defaults, whole_static_libs, generated_headers, header_libs
 
@@ -416,14 +445,15 @@ def escape_quotes(string):
     return string.replace("\"", "\\\"").replace("\'", "\\\'")
 
 
-def gn_cflags_to_blueprint_cflags(target_info):
+def gn_cflags_to_blueprint_cflags(target, target_info):
     result = []
 
     # regexs of allowlisted cflags
     cflag_allowlist = [
         r'^-Wno-.*$',  # forward cflags that disable warnings
         r'^-fvisibility.*$',  # forward visibility (https://gcc.gnu.org/wiki/Visibility) flags for better perf on x86
-        r'-mpclmul'  # forward "-mpclmul" (used by zlib)
+        r'-mpclmul',  # forward "-mpclmul" (used by zlib)
+        r'^-frtti$',  # forward "-frtti"
     ]
 
     for cflag_type in ['cflags', 'cflags_c', 'cflags_cc']:
@@ -433,8 +463,18 @@ def gn_cflags_to_blueprint_cflags(target_info):
                     if re.search(allowlisted_cflag, cflag):
                         result.append(cflag)
 
+    if is_vvl_target(target):
+        result.append('-Wno-non-virtual-dtor')
+
     if 'defines' in target_info:
         for define in target_info['defines']:
+            if define in [
+                    'ANGLE_DEBUG_LAYERS_ENABLED', 'ANGLE_ENABLE_OVERLAY', 'ANGLE_ENABLE_OVERLAY=1',
+                    'ANGLE_ENABLE_VULKAN_VALIDATION_LAYERS',
+                    'ANGLE_ENABLE_VULKAN_VALIDATION_LAYERS_BY_DEFAULT',
+                    'ANGLE_TEST_ENABLE_RENDERDOC_CAPTURE'
+            ]:
+                continue
             # Don't emit ANGLE's CPU-bits define here, it will be part of the arch-specific
             # information later
             result.append('-D%s' % escape_quotes(define))
@@ -445,6 +485,7 @@ def gn_cflags_to_blueprint_cflags(target_info):
 blueprint_library_target_types = {
     "static_library": "cc_library_static",
     "shared_library": "cc_library_shared",
+    "loadable_module": "cc_library_shared",
     "source_set": "cc_defaults",
     "group": "cc_defaults",
 }
@@ -493,6 +534,7 @@ def rustlibrary_target_to_blueprint(target, build_info) -> list[tuple[str, dict]
         blueprint_type = blueprint_rust_library_target_types[target_info['type']]
 
         bp = {'name': gn_target_to_blueprint_target(target, target_info)}
+        bp['__gn_target'] = target
 
         bp['crate_name'] = target_info['crate_name']
 
@@ -527,6 +569,7 @@ def library_target_to_blueprint(target, build_info) -> list[tuple[str, dict]]:
         blueprint_type = blueprint_library_target_types[target_info['type']]
 
         bp = {'name': gn_target_to_blueprint_target(target, target_info)}
+        bp['__gn_target'] = target
 
         if 'sources' in target_info:
             bp['srcs'] = gn_sources_to_blueprint_sources(target_info['sources'])
@@ -536,17 +579,30 @@ def library_target_to_blueprint(target, build_info) -> list[tuple[str, dict]]:
         (bp['static_libs'], bp['shared_libs'], bp['defaults'], bp['whole_static_libs'],
          bp['generated_headers'],
          bp['header_libs']) = gn_deps_to_blueprint_deps(abi, target, build_info)
+        if is_vvl_target(target):
+            bp['generated_headers'].append('angle_vvl_ndk_version_header')
         bp['shared_libs'] += gn_libs_to_blueprint_shared_libraries(target_info)
 
         bp['local_include_dirs'] = gn_include_dirs_to_blueprint_include_dirs(target_info)
 
-        bp['cflags'] = gn_cflags_to_blueprint_cflags(target_info)
+        bp['cflags'] = gn_cflags_to_blueprint_cflags(target, target_info)
+
+        if abi == ABI_ARM64 and \
+           not is_vvl_target(target) and not is_vul_target(target) and \
+           target_info.get('type') != 'group' and \
+           target not in ['//:angle_compression'] and \
+           'third_party/zlib' not in target and \
+           'third_party/glslang' not in target:
+            bp['cflags'].append('-D__ARM_NEON__=1')
 
         bp['defaults'].append('angle_common_library_cflags')
 
         bp['sdk_version'] = CURRENT_SDK_VERSION
 
         bp['stl'] = STL
+
+        if '-frtti' in target_info.get('cflags_cc', []):
+            bp['rtti'] = True
 
         # Explicitly disable general Control Flow Integrity (CFI)
         bp['sanitize'] = {
@@ -574,7 +630,6 @@ def gn_action_args_to_blueprint_args(blueprint_inputs, blueprint_outputs, args):
     remap_folders = [
         # Specific special-cases first, since the other will strip the prefixes.
         ('gen/third_party/glslang/src/include/glslang/build_info.h', 'glslang/build_info.h'),
-        ('third_party/glslang/src', 'external/angle/third_party/glslang/src'),
         ('../../', ''),
         ('gen/', ''),
     ]
@@ -594,30 +649,39 @@ def gn_action_args_to_blueprint_args(blueprint_inputs, blueprint_outputs, args):
 
     result_args = []
     for arg in args:
+        # some args have special prefix added in front of the file name, we need to
+        # take them out before transforming the file path, and then add them back:
+        special_prefix = ''
+        for special_item in special_prefixs:
+            if arg.startswith(special_item):
+                special_prefix = special_item
+                break
+        remapped_path_arg = arg[len(special_prefix):]
+
         # Attempt to find if this arg is a path to one of the inputs. If it is, use the blueprint
         # $(location <path>) argument instead so the path gets remapped properly to the location
         # that the script is run from
-        remapped_path_arg = arg
         for (remap_source, remap_dest) in remap_folders:
-            remapped_path_arg = remapped_path_arg.replace(remap_source, remap_dest)
-        special_prefix = ''
-        for special_item in special_prefixs:
-            if remapped_path_arg.startswith(special_item):
-                special_prefix = special_item
+            if remapped_path_arg.startswith(remap_source):
+                remapped_path_arg = remap_dest + remapped_path_arg[len(remap_source):]
                 break
-        if special_prefix != '':
-            remapped_path_arg = remapped_path_arg[len(special_prefix):]
 
         if remapped_path_arg in blueprint_inputs or remapped_path_arg in blueprint_outputs:
-            remapped_path_arg = remapped_path_arg
-            result_args.append('%s$(location %s)' % (special_prefix, remapped_path_arg))
+            # Blueprint $(location <label>) should use the path as it appears in srcs or tool_files
+            # Find the original path in blueprint_inputs
+            location_label = remapped_path_arg
+            for original_input in blueprint_inputs:
+                if original_input == remapped_path_arg or original_input.endswith(
+                        '/' + remapped_path_arg) or original_input.endswith('../' +
+                                                                            remapped_path_arg):
+                    location_label = original_input
+                    break
+            result_args.append('%s$(location %s)' % (special_prefix, location_label))
         elif os.path.basename(remapped_path_arg) in blueprint_outputs:
-            remapped_path_arg = remapped_path_arg
             result_args.append('%s$(location %s)' %
                                (special_prefix, os.path.basename(remapped_path_arg)))
         else:
-            remapped_path_arg = special_prefix + remapped_path_arg
-            result_args.append(remapped_path_arg)
+            result_args.append(special_prefix + remapped_path_arg)
 
     return result_args
 
@@ -701,6 +765,7 @@ def action_foreach_target_to_blueprint(abi, target, build_info) -> list[tuple[st
     for rust_source in target_info['sources']:
         blueprint_source_path = gn_path_to_blueprint_path(rust_source)
         rust_ffi_header_bp = {'name': get_rust_ffi_header_file_gen_target_name(rust_source)}
+        rust_ffi_header_bp['__gn_target'] = target
         rust_ffi_header_bp['tools'] = ['cxxbridge']
         rust_ffi_header_bp['cmd'] = '$(location cxxbridge) $(in) --header > $(out)'
         rust_ffi_header_bp['srcs'] = [blueprint_source_path]
@@ -710,6 +775,7 @@ def action_foreach_target_to_blueprint(abi, target, build_info) -> list[tuple[st
                             rust_ffi_header_bp['name'])
 
         rust_ffi_source_bp = {'name': get_rust_ffi_source_file_gen_target_name(rust_source)}
+        rust_ffi_source_bp['__gn_target'] = target
         rust_ffi_source_bp['tools'] = ['cxxbridge']
         rust_ffi_source_bp['cmd'] = '$(location cxxbridge) $(in) > $(out)'
         rust_ffi_source_bp['srcs'] = [blueprint_source_path]
@@ -725,6 +791,7 @@ def action_target_to_blueprint(abi, target, build_info) -> list[tuple[str, dict]
     blueprint_type = blueprint_gen_types[target_info['type']]
 
     bp = {'name': gn_target_to_blueprint_target(target, target_info)}
+    bp['__gn_target'] = target
 
     # Blueprints use only one 'srcs', merge all gn inputs into one list.
     gn_inputs = []
@@ -770,7 +837,7 @@ def action_target_to_blueprint(abi, target, build_info) -> list[tuple[str, dict]
         # Android.bp action target, we need to specify which script we are
         # invoking.
         if len(extra_tool_files) > 0:
-            location = '$(location ' + target_info['script'].lstrip('/') + ')'
+            location = '$(location ' + gn_path_to_blueprint_path(target_info['script']) + ')'
         else:
             location = '$(location)'
         bp['tool_files'] += gn_paths_to_blueprint_paths(extra_tool_files)
@@ -816,6 +883,10 @@ def gn_target_to_blueprint(target, build_info) -> list[tuple[str, dict]]:
 def get_gn_target_dependencies(abi, target, build_info):
     result = collections.OrderedDict()
     action_foreach_result = collections.OrderedDict()
+
+    if target not in build_info[abi]:
+        return action_foreach_result, result
+
     if build_info[abi][target]['type'] == 'action_foreach':
         action_foreach_result[target] = 1
     else:
@@ -828,6 +899,11 @@ def get_gn_target_dependencies(abi, target, build_info):
         if dep not in build_info[abi]:
             # No info for this dep, skip it
             continue
+
+        # Block SPIRV/VVL/VUL from all ANGLE core targets as requested
+        if not is_vvl_target(target) and not is_vul_target(target):
+            if dep in angle_core_target_blocklist:
+                continue
 
         # Recurse
         action_for_each_targets, other_targets = get_gn_target_dependencies(abi, dep, build_info)
@@ -923,7 +999,7 @@ def get_blueprint_targets_from_build_info(build_info: BuildInfo) -> List[Tuple[s
     non_action_foreach_targets_to_write = collections.OrderedDict()
     action_foreach_targets_to_write = collections.OrderedDict()
     for abi in ABI_TARGETS:
-        for root_target in ROOT_TARGETS + [END2END_TEST_TARGET, DMA_BUF_TARGET]:
+        for root_target in ROOT_TARGETS + VVL_VUL_TARGETS + [END2END_TEST_TARGET, DMA_BUF_TARGET]:
             action_foreach_targets, non_action_foreach_targets = get_gn_target_dependencies(
                 abi, root_target, build_info)
             action_foreach_targets_to_write.update(action_foreach_targets)
@@ -1001,6 +1077,84 @@ def fix_platform_default_defines(cflags: list[str]) -> None:
             cflags.insert(flag_index, f'-U{flag}')
 
 
+def is_vvl_target(gn_target):
+    return gn_target.startswith('//third_party/vulkan-validation-layers/src')
+
+
+def is_vul_target(gn_target):
+    return gn_target.startswith('//third_party/vulkan-utility-libraries/src')
+
+
+def adjust_paths(bp, prefix):
+    # Root relative path to external/angle
+    root_to_angle = 'external/angle'
+
+    # For include dirs
+    if 'local_include_dirs' in bp:
+        root_relative = []
+        for p in bp['local_include_dirs']:
+            if p.startswith(':'):
+                root_relative.append(p)
+            else:
+                # p is already relative to external/angle
+                root_relative.append(os.path.join(root_to_angle, p))
+        bp.setdefault('include_dirs', []).extend(root_relative)
+        del bp['local_include_dirs']
+
+    if 'export_include_dirs' in bp:
+        if prefix:
+            levels = len(prefix.strip('/').split('/'))
+            up = '../' * levels
+            bp['export_include_dirs'] = [
+                p if p.startswith(':') else up + p for p in bp['export_include_dirs']
+            ]
+        # if prefix is '', they are already relative to external/angle
+
+    # For other fields (srcs, manifest, asset_dirs, resource_dirs)
+    other_fields = ['srcs', 'manifest', 'asset_dirs', 'resource_dirs']
+    for field in other_fields:
+        if field in bp:
+            val = bp[field]
+            if isinstance(val, list):
+                new_list = []
+                for p in val:
+                    if p.startswith(':'):
+                        new_list.append(p)
+                    elif prefix and p.startswith(prefix):
+                        new_list.append(p[len(prefix):].lstrip('/'))
+                    elif prefix:
+                        levels = len(prefix.strip('/').split('/'))
+                        up = '../' * levels
+                        new_list.append(up + p)
+                    else:
+                        new_list.append(p)
+                bp[field] = new_list
+            else:  # manifest (string)
+                p = val
+                if prefix and p.startswith(prefix):
+                    bp[field] = p[len(prefix):].lstrip('/')
+                elif prefix:
+                    levels = len(prefix.strip('/').split('/'))
+                    up = '../' * levels
+                    bp[field] = up + p
+
+    # For cmd (genrules)
+    if 'cmd' in bp:
+        if prefix:
+            levels = len(prefix.strip('/').split('/'))
+            up = '../' * levels
+
+            def replace_location(match):
+                path = match.group(1)
+                if path.startswith(':'):
+                    return match.group(0)
+                if path.startswith(prefix):
+                    return f'$(location {path[len(prefix):].lstrip("/")})'
+                return f'$(location {up + path})'
+
+            bp['cmd'] = re.sub(r'\$\(location ([^\)]+)\)', replace_location, bp['cmd'])
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Generate Android blueprints from gn descriptions.')
@@ -1013,6 +1167,28 @@ def main():
             required=True)
     parser.add_argument('--output', help='output file (e.g. Android.bp)')
     args = vars(parser.parse_args())
+
+    # Re-run GN to include VVL and VUL targets
+    out_dir = 'out/Android'
+    import subprocess
+    for abi in ABI_TARGETS:
+        gn_args = [
+            'target_os="android"', 'is_component_build=false', 'is_debug=false',
+            'dcheck_always_on=false', 'symbol_level=0', 'angle_standalone=false',
+            'angle_build_all=false', f'target_cpu="{gn_abi(abi)}"', 'android_ndk_api_level=26',
+            'angle_enable_vulkan=true', 'angle_enable_vulkan_validation_layers=true',
+            'angle_enable_gl=false', 'angle_enable_d3d9=false', 'angle_enable_d3d11=false',
+            'angle_enable_null=false', 'angle_enable_metal=false', 'angle_enable_wgpu=false',
+            'angle_enable_swiftshader=false', 'angle_enable_essl=false', 'angle_enable_glsl=false',
+            'angle_enable_hlsl=false', 'angle_enable_commit_id=false',
+            'angle_has_histograms=false', 'use_custom_libcxx=false',
+            'angle_test_enable_system_egl=true', 'build_angle_end2end_tests_library=true',
+            'build_angle_trace_tests=false'
+        ]
+        gn_cmd = ['gn', 'gen', out_dir, '--args=' + ' '.join(gn_args)]
+        subprocess.run(gn_cmd, check=True)
+        with open(args['gn_json_' + gn_abi(abi)], 'w') as f:
+            subprocess.run(['gn', 'desc', out_dir, '--format=json', '*'], stdout=f, check=True)
 
     infos = {}
     for abi in ABI_TARGETS:
@@ -1050,11 +1226,18 @@ def main():
     handle_angle_non_conformant_extensions_and_versions(generated_targets, blueprint_targets)
 
     # Move cflags that are repeated in each target to cc_defaults
-    all_cflags = [set(bp['cflags']) for _, bp in generated_targets if 'cflags' in bp]
+    # Do not touch angle_common_auto_cflags, so only use non-VVL/VUL targets for its calculation.
+    all_cflags = [
+        set(bp['cflags'])
+        for _, bp in generated_targets
+        if 'cflags' in bp and not is_vvl_target(bp.get('__gn_target', '')) and
+        not is_vul_target(bp.get('__gn_target', ''))
+    ]
     all_target_cflags = set.intersection(*all_cflags)
 
     for _, bp in generated_targets:
-        if 'cflags' in bp:
+        if 'cflags' in bp and not is_vvl_target(bp.get('__gn_target', '')) and \
+           not is_vul_target(bp.get('__gn_target', '')):
             bp['cflags'] = list(set(bp['cflags']) - all_target_cflags)
             bp['defaults'].append('angle_common_auto_cflags')
 
@@ -1147,6 +1330,7 @@ def main():
                 # hack: assume ABI_ARM
                 gn_target_to_blueprint_target(target, build_info[ABI_ARM][target])
                 for target in ROOT_TARGETS
+                if build_info[ABI_ARM][target]['type'] in ['shared_library', 'loadable_module']
             ],
             'aaptflags': [
                 '-0 .json',  # Don't compress *.json files
@@ -1217,20 +1401,68 @@ def main():
         'asset_dirs': ['src/android_system_settings/assets',],
     }))
 
-    output = [
-        """// GENERATED FILE - DO NOT EDIT.
+    # Add compat header for VVL
+    blueprint_targets.append(('genrule', {
+        'name':
+            'angle_vvl_ndk_version_header',
+        '__gn_target':
+            '//third_party/vulkan-validation-layers/src:angle_vvl_ndk_version_header',
+        'out': ['android/ndk-version.h'],
+        'cmd':
+            'echo \\"#define __NDK_MAJOR__ 26\\" > $(out) && echo \\"#define __NDK_MINOR__ 0\\" >> $(out)',
+    }))
+
+    vvl_dir = 'third_party/vulkan-validation-layers/src'
+    vul_dir = 'third_party/vulkan-utility-libraries/src'
+
+    vvl_bp_targets = []
+    vul_bp_targets = []
+    root_bp_targets = []
+
+    for blueprint_type, blueprint_data in blueprint_targets:
+        gn_target = blueprint_data.get('__gn_target', '')
+        if is_vvl_target(gn_target):
+            adjust_paths(blueprint_data, vvl_dir)
+            vvl_bp_targets.append((blueprint_type, blueprint_data))
+        elif is_vul_target(gn_target):
+            adjust_paths(blueprint_data, vul_dir)
+            vul_bp_targets.append((blueprint_type, blueprint_data))
+        else:
+            adjust_paths(blueprint_data, '')
+            root_bp_targets.append((blueprint_type, blueprint_data))
+
+    header = """// GENERATED FILE - DO NOT EDIT.
 // Generated by %s
 //
 // Copyright 2020 The ANGLE Project Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 //""" % sys.argv[0]
-    ]
-    for (blueprint_type, blueprint_data) in blueprint_targets:
-        write_blueprint(output, blueprint_type, blueprint_data)
 
+    # Write root Android.bp
+    output = [header]
+    for (blueprint_type, blueprint_data) in root_bp_targets:
+        write_blueprint(output, blueprint_type, blueprint_data)
     with open(args['output'], 'w') as f:
         f.write('\n'.join(output) + '\n')
+
+    # Write VVL Android.bp
+    if vvl_bp_targets:
+        output = [header]
+        for (blueprint_type, blueprint_data) in vvl_bp_targets:
+            write_blueprint(output, blueprint_type, blueprint_data)
+        vvl_output = os.path.join(vvl_dir, 'Android.bp')
+        with open(vvl_output, 'w') as f:
+            f.write('\n'.join(output) + '\n')
+
+    # Write VUL Android.bp
+    if vul_bp_targets:
+        output = [header]
+        for (blueprint_type, blueprint_data) in vul_bp_targets:
+            write_blueprint(output, blueprint_type, blueprint_data)
+        vul_output = os.path.join(vul_dir, 'Android.bp')
+        with open(vul_output, 'w') as f:
+            f.write('\n'.join(output) + '\n')
 
 
 if __name__ == '__main__':
