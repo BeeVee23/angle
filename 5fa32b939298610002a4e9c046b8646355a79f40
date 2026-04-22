@@ -52,6 +52,24 @@
       "parentUuid": "7787966e_b3175d79",
       "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ac7c57_4d2c6548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T15:13:32Z",
+      "side": 1,
+      "message": "Mohan, would you mind adding that clarification to the spec for this extension? It doesn\u0027t say anything about where the formats are allowed.\n\nThen we\u0027d basically just need added validation to forbid them.",
+      "parentUuid": "266e9c69_9fcce91f",
+      "revId": "5fa32b939298610002a4e9c046b8646355a79f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
