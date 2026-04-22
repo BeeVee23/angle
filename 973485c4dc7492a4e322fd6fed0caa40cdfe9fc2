@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4347d93_0dc1776b",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T14:35:40Z",
+      "side": 0,
+      "message": "Wouldn\u0027t it be better to enable the test everywhere instead of removing it?",
+      "revId": "973485c4dc7492a4e322fd6fed0caa40cdfe9fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

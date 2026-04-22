@@ -211,6 +211,23 @@
       "message": "```suggestion\n// Test that max vec2 array varyings works\n```",
       "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df5a0aa_f82b3ce2",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-22T14:35:40Z",
+      "side": 1,
+      "message": "Wasn\u0027t FL9_3 removed?",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
