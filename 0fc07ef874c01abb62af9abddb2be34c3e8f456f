@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5819c27_c4c8ea2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T19:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f68567c_d8ec57e1",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa642904_d2c47527",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-22T17:27:38Z",
       "side": 1,
       "message": "There\u0027s another restriction in WebGL 2.0 that copyBufferSubData can only copy between index buffers; see https://registry.khronos.org/webgl/specs/latest/2.0/#COPYING_BUFFERS . Is that already implemented in the validation?",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8739e8_e875a45b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T19:04:52Z",
+      "side": 1,
+      "message": "Ah I didn\u0027t know about this. Done.",
+      "parentUuid": "fa642904_d2c47527",
       "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d32c6c_3c4df663",
+        "filename": "src/libANGLE/ErrorStrings.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T19:04:52Z",
+      "side": 1,
+      "message": "Done but only this one to make this patch merge easily.",
+      "parentUuid": "e9273406_485f5556",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f06a1a40_612d4f3b",
@@ -82,6 +136,24 @@
       "writtenOn": "2026-04-22T17:27:38Z",
       "side": 1,
       "message": "Add newline above?",
+      "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625c9834_08608687",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 8507,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-22T19:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06a1a40_612d4f3b",
       "revId": "0fc07ef874c01abb62af9abddb2be34c3e8f456f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
