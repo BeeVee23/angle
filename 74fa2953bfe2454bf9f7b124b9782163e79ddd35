@@ -51,6 +51,148 @@
       "parentUuid": "3f721333_cdb77d1f",
       "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c6829a_a75404f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "+1 in advance!",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3160a9e4_88d9aaf7",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that max vec2 varyings + gl_FragCoord works\n```",
+      "range": {
+        "startLine": 2347,
+        "startChar": 0,
+        "endLine": 2349,
+        "endChar": 34
+      },
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c698072d_12aa3330",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that max vec3 varyings works\nTEST_P(GLSLTest, MaxVaryingVec3)\n```",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b34613c_7add880e",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2367,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that max vec3 array varyings works\nTEST_P(GLSLTest, MaxVaryingVec3Array)\n```",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61b3646_efa1a011",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that max vec3 varyings + a single float works\n```",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f5d9f4_8505c04d",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that max vec3 varyings + a single float array works\n```",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03a848f_99da6c7e",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that 2x max vec2 varyings works, as they can get packed into max vec4 varyings\n```",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44caf8f0_ee95dc80",
+        "filename": "src/tests/gl_tests/GLSLTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T00:30:58Z",
+      "side": 1,
+      "message": "```suggestion\n// Test that max vec2 array varyings works\n```",
+      "revId": "74fa2953bfe2454bf9f7b124b9782163e79ddd35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
