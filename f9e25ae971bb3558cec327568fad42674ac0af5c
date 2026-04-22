@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "196eedf6_e864f10f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-22T17:59:20Z",
+      "side": 1,
+      "message": "vk_helpers.cpp line 6490 to 6502",
+      "parentUuid": "e6327e98_06c16968",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b155870_0db94830",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-22T16:03:25Z",
       "side": 1,
       "message": "To prevent bugs like `SaveLoadStorePerfCounters(this);` (missing var name) instantly getting destroyed:\n\n```suggestion\nclass [[nodiscard]] SaveLoadStorePerfCounters\n```",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc37e2d2_011b19a6",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-22T17:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b155870_0db94830",
       "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a3b7a7_9e8491c4",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 9117,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-22T17:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3310e9c5_1ed7a55e",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e6aa3d_f470a05c",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0079cdb_753f6710",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3177,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-22T17:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e6aa3d_f470a05c",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a3f3e2_20bd7420",
@@ -88,6 +166,24 @@
       "writtenOn": "2026-04-22T16:03:25Z",
       "side": 1,
       "message": "Should this validate the store ops now that they are correct?\n\nditto for the tests below",
+      "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f19a895_f77162c9",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 3181,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-22T17:59:20Z",
+      "side": 1,
+      "message": "I could, but mean time don\u0027t really want to dig myself into another rabit hole here. The load/store ops are so complicated due to various feature flags, so, I don\u0027t know if I add store op validation, how many iterations I have to go over to get it all green.",
+      "parentUuid": "f9a3f3e2_20bd7420",
       "revId": "f9e25ae971bb3558cec327568fad42674ac0af5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
