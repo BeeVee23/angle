@@ -16,6 +16,24 @@
       "message": "Surprisingly didn\u0027t lose the CR+2 as a result of the changes.",
       "revId": "a2a66aa130289e38d71138c4f0d514aac44564ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8c5601_e62850dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-22T16:57:31Z",
+      "side": 1,
+      "message": "I believe this is how it\u0027s supposed to work - as long as the set of the files doesn\u0027t change, CR+2 holds.",
+      "parentUuid": "7cd8ac06_5d829ef8",
+      "revId": "a2a66aa130289e38d71138c4f0d514aac44564ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
