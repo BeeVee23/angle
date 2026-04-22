@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0ac8ae_64c7e3bc",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-22T16:32:41Z",
+      "side": 1,
+      "message": "This probably has nothing to do with the GPU, and should be suppressed for all `VULKAN`.  Looking at `TextureVk::copySubImageImpl()` (and `TextureVk::copySubTextureImpl()` FWIW), we only copy what\u0027s within range, and the area outside the framebuffer is left uninitialized.",
+      "revId": "be832e2e701cb102e29f6bb072a99962b9475cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
