@@ -504,7 +504,8 @@ angle::Result HardwareBufferImageSiblingVkAndroid::initImpl(DisplayVk *displayVk
     }
 
     const gl::TextureType textureType = AhbDescUsageToTextureType(ahbDescription, layerCount);
-    const angle::FormatID actualRenderableFormatID = vkFormat->getActualRenderableImageFormatID();
+    angle::FormatID actualRenderableFormatID =
+        vkFormat->getActualImageFormatID(vk::ImageFormatSupport::SampleOnly);
 
     // If VkExternalFormatANDROID::externalFormat is non-zero disallow format reinterpretability
     vk::ImageFormatReinterpretability formatReinterpretability =

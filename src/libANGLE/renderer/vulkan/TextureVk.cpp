@@ -3645,6 +3645,22 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
         prepareForGenerateMipmap(contextVk);
     }
 
+    bool testVal = false;
+    if (contextVk->getFeatures().preferBGR565ToRGB565.enabled &&
+        mImage->valid() && mImage->getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM &&
+        mImage->getActualFormatID() == angle::FormatID::R5G6B5_UNORM)
+    {
+        TextureUpdateResult updateResult = TextureUpdateResult::ImageUnaffected;
+        ANGLE_TRY(ensureRenderable(contextVk, &updateResult));
+
+        if (updateResult == TextureUpdateResult::ImageRespecified)
+        {
+            oldUsageFlags  = mImageUsageFlags;
+            oldCreateFlags = mImageCreateFlags;
+            testVal = true;
+        }
+    }
+
     // If texture was not originally created using the MSRTSS flag, it should be recreated when it
     // is bound to an MSRTT framebuffer.
     if (contextVk->getFeatures().supportsMultisampledRenderToSingleSampled.enabled &&
@@ -3663,9 +3679,10 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
     // stageSelfAsSubresourceUpdates and then later on find out the mImageUsageFlags changed and the
     // whole thing has to be respecified.
     // Also respecify the image if format compatibility has changed.
-    if (mState.getImmutableFormat() &&
-        (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
-         oldFormatReinterpretability != mFormatReinterpretability))
+    if ((mState.getImmutableFormat() &&
+         (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
+          oldFormatReinterpretability != mFormatReinterpretability)) ||
+        testVal)
     {
         ANGLE_TRY(respecifyImageStorage(contextVk));
         oldUsageFlags               = mImageUsageFlags;
