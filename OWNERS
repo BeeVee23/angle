@@ -90,6 +90,7 @@ per-file third_party/vulkan-deps=*
 per-file third_party/vulkan-headers/src=*
 per-file third_party/vulkan-loader/src=*
 per-file third_party/vulkan_memory_allocator=*
+per-file third_party/vulkan-profiles/src=*
 per-file third_party/vulkan-tools/src=*
 per-file third_party/vulkan-utility-libraries/src=*
 per-file third_party/vulkan-validation-layers/src=*
