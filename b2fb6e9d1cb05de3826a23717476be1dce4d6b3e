@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3ea8f5_fea9995d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-23T00:16:58Z",
+      "side": 1,
+      "message": "Geoff, Shabi: please review. Thanks.\n\nMohan: this is why I\u0027d like your spec change to be phrased in terms of framebuffer completeness.",
+      "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
