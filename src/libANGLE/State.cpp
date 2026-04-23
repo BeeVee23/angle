@@ -2700,11 +2700,6 @@ ANGLE_INLINE void State::setActiveTextureDirty(size_t textureIndex, Texture *tex
         setTextureDirty(textureIndex);
     }
 
-    if (isRobustResourceInitEnabled() && texture->initState() == InitState::MayNeedInit)
-    {
-        mDirtyObjects.set(state::DIRTY_OBJECT_TEXTURES_INIT);
-    }
-
     // This cache is updated immediately because we use the cache in the validation layer.
     // If we defer the update until syncState it's too late and we've already passed validation.
     if (texture && mExecutable)
@@ -3878,39 +3873,6 @@ angle::Result State::syncActiveTextures(const Context *context, Command command)
     return angle::Result::Continue;
 }
 
-angle::Result State::syncTexturesInit(const Context *context, Command command)
-{
-    ASSERT(isRobustResourceInitEnabled());
-
-    if (!mProgram)
-        return angle::Result::Continue;
-
-    for (size_t textureUnitIndex : mExecutable->getActiveSamplersMask())
-    {
-        Texture *texture = mActiveTexturesCache[textureUnitIndex];
-        if (texture)
-        {
-            ANGLE_TRY(texture->ensureInitialized(context));
-        }
-    }
-    return angle::Result::Continue;
-}
-
-angle::Result State::syncImagesInit(const Context *context, Command command)
-{
-    ASSERT(isRobustResourceInitEnabled());
-    ASSERT(mExecutable);
-    for (size_t imageUnitIndex : mExecutable->getActiveImagesMask())
-    {
-        Texture *texture = mImageUnits[imageUnitIndex].texture.get();
-        if (texture)
-        {
-            ANGLE_TRY(texture->ensureInitialized(context));
-        }
-    }
-    return angle::Result::Continue;
-}
-
 angle::Result State::syncReadAttachments(const Context *context, Command command)
 {
     ASSERT(mReadFramebuffer);
@@ -4137,11 +4099,6 @@ angle::Result State::onExecutableChange(const Context *context)
         {
             ANGLE_TRY(image->syncState(context, Command::Other));
         }
-
-        if (isRobustResourceInitEnabled() && image->initState() == InitState::MayNeedInit)
-        {
-            mDirtyObjects.set(state::DIRTY_OBJECT_IMAGES_INIT);
-        }
     }
 
     // Set all active blocks dirty on executable change
@@ -4238,11 +4195,6 @@ void State::onImageStateChange(const Context *context, size_t unit)
         {
             mDirtyImages.set(unit);
             mDirtyObjects.set(state::DIRTY_OBJECT_IMAGES);
-        }
-
-        if (isRobustResourceInitEnabled() && image.texture->initState() == InitState::MayNeedInit)
-        {
-            mDirtyObjects.set(state::DIRTY_OBJECT_IMAGES_INIT);
         }
 
         mExecutable->onStateChange(angle::SubjectMessage::ProgramTextureOrImageBindingChanged);

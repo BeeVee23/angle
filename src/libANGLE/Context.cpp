@@ -1664,11 +1664,6 @@ void Context::bindImageTexture(GLuint unit,
                                GLenum format)
 {
     Texture *tex = mState.mTextureManager->getTexture(texture);
-    // For robust init, make sure the texture is initialized before storage writes.
-    if (tex != nullptr)
-    {
-        ANGLE_CONTEXT_TRY(tex->ensureInitialized(this));
-    }
     mState.setImageUnit(this, unit, tex, level, layered, layer, access, format);
     mImageObserverBindings[unit].bind(tex);
 }
@@ -4772,13 +4767,9 @@ void Context::updateCaps()
     if (mState.isRobustResourceInitEnabled())
     {
         mDrawDirtyObjects.set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS);
-        mDrawDirtyObjects.set(state::DIRTY_OBJECT_TEXTURES_INIT);
-        mDrawDirtyObjects.set(state::DIRTY_OBJECT_IMAGES_INIT);
         mClearDirtyObjects.set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS);
         mBlitDirtyObjects.set(state::DIRTY_OBJECT_DRAW_ATTACHMENTS);
         mBlitDirtyObjects.set(state::DIRTY_OBJECT_READ_ATTACHMENTS);
-        mComputeDirtyObjects.set(state::DIRTY_OBJECT_TEXTURES_INIT);
-        mComputeDirtyObjects.set(state::DIRTY_OBJECT_IMAGES_INIT);
         mReadPixelsDirtyObjects.set(state::DIRTY_OBJECT_READ_ATTACHMENTS);
         mCopyImageDirtyBits.set(state::DIRTY_BIT_READ_FRAMEBUFFER_BINDING);
         mCopyImageDirtyObjects.set(state::DIRTY_OBJECT_READ_ATTACHMENTS);
