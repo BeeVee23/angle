@@ -16,6 +16,23 @@
       "message": "Unrelated infra flake. Upload of test results failed. Re-CQ\u0027ing.",
       "revId": "c67f14480438dc19b7975a44253c5c58cb24f759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2ce4b5_6eaf14bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-23T23:17:29Z",
+      "side": 1,
+      "message": "Filed anglebug.com/505781390 about the apparent flakes in angle_restricted_trace_gold_tests. I hope my CL hasn\u0027t introduced that. CQ\u0027ing again.",
+      "revId": "c67f14480438dc19b7975a44253c5c58cb24f759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
