@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cc0eb6_c08ebddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-23T20:40:17Z",
+      "side": 1,
+      "message": "LGTM! Thanks",
+      "revId": "ceba1aa3f096690c5b522cc95a1c8b39db3331cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ad42db_eddc5e4b",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7155,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-23T20:40:17Z",
+      "side": 1,
+      "message": "nit: This can be written as `angle::base::CheckAdd\u003cGLuint\u003e(x, width).IsValid()`. Feels slightly cleaner.",
+      "range": {
+        "startLine": 7155,
+        "startChar": 24,
+        "endLine": 7155,
+        "endChar": 69
+      },
+      "revId": "ceba1aa3f096690c5b522cc95a1c8b39db3331cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9778cb66_204bb9f6",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7274,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-23T20:40:17Z",
+      "side": 1,
+      "message": "same nit for this one.",
+      "range": {
+        "startLine": 7274,
+        "startChar": 15,
+        "endLine": 7274,
+        "endChar": 65
+      },
+      "revId": "ceba1aa3f096690c5b522cc95a1c8b39db3331cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
