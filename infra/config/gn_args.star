@@ -119,6 +119,13 @@ gn_args.config(
 )
 
 gn_args.config(
+    name = "partition_alloc",
+    args = {
+        "checkout_angle_partition_alloc": True,
+    },
+)
+
+gn_args.config(
     name = "release",
     args = {
         "is_debug": False,
