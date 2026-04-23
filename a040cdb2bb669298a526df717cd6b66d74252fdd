@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7c62cf_05058151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-23T13:50:46Z",
+      "side": 1,
+      "message": "There was some performance value in using tail calls for this (and `SyncEGL::initialize`). Android sometimes spends hundreds of ms in these functions and blocks all other threads.\n\nWhat about putting `mImage` in a std::shared_ptr in `ImageEGL` and passing it to the tail call as a std::weak_ptr?",
+      "revId": "a040cdb2bb669298a526df717cd6b66d74252fdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
