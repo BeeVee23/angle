@@ -22,6 +22,29 @@
       },
       "revId": "df918c376b90679511d8c4eca23737cb748981fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60745a16_e9b00578",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-23T17:59:22Z",
+      "side": 1,
+      "message": "Had a question about this, we frequently have to do manual rolls when the list of packages here changes, e.g. crrev.com/c/7748288.\nDo you think the new script will be able to handle this automatically?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
