@@ -22,6 +22,30 @@
       },
       "revId": "147fee546b326ac9e7454aa044adaec0a43ad35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42949042_f8173084",
+        "filename": "src/libANGLE/angletypes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-23T13:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1e86cc_3801d511",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 49
+      },
+      "revId": "147fee546b326ac9e7454aa044adaec0a43ad35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
