@@ -34,6 +34,52 @@
       "parentUuid": "863df242_51f530fc",
       "revId": "ac4221463a389e4efd6f78aab6dd08d4479c4e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80827b8a_d0a557ce",
+        "filename": "src/libANGLE/renderer/gl/BufferGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-23T20:23:45Z",
+      "side": 1,
+      "message": "nit: can you move this up one scope and initialize it with `data`? Then there can be only one call to glBufferData.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "ac4221463a389e4efd6f78aab6dd08d4479c4e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbbad70_e869e3bc",
+        "filename": "src/libANGLE/renderer/gl/BufferGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-23T20:23:45Z",
+      "side": 1,
+      "message": "same for this.",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 38
+      },
+      "revId": "ac4221463a389e4efd6f78aab6dd08d4479c4e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
