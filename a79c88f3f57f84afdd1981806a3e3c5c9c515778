@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "690057a2_1f0dc60b",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-23T13:18:50Z",
+      "side": 1,
+      "message": "I see - my confusion was I thought 2D and cube could be used at the same time, and they were being swapped.",
+      "parentUuid": "0f5393b1_c2edf85c",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 100
+      },
+      "revId": "a79c88f3f57f84afdd1981806a3e3c5c9c515778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a044efa_3e6d4c82",
