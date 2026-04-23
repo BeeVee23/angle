@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff64a43_2dc92f56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T14:22:01Z",
+      "side": 1,
+      "message": "A quick high-level comment first about the caching of this. I haven\u0027t reviewed in detail yet, but from a general look of it, it\u0027s mostly in the right shape.\n\nAlso, please remove the EmulateDithering pass from the translator too!",
+      "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599badc4_deb9de34",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T14:22:01Z",
+      "side": 1,
+      "message": "Please add a comment, it was not immediately obvious why `float` and `vec2` aren\u0027t here. Technically, the app could have an RGB565 output and write to it as `vec2` in the shader; the B channel might be garbage, or zero? If we don\u0027t want to dither it in that case that\u0027s fine, but the comment makes it a conscious decision.\n\nCould you please add tests where the shader _does_ declare the output as `float` or `vec2` and make sure we skip dithering it?\n\n```suggestion\n// We only ever apply dithering to RGB565, RGBA5551 and RGBA4444 formats.  If the shader writes to these as float or vec2, we don\u0027t dither it.\nenum class DitheredOutputType : uint8_t\n{\n    Invalid,\n    Vec3,\n    Vec4,\n};\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c3d502_e4edbe12",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T14:22:01Z",
+      "side": 1,
+      "message": "`PackedPreRasterizationAndFragmentStates` (somewhere in `GraphicsPipelineDesc`) has this:\n\n```\n    uint16_t emulatedDitherControl;\n    uint16_t padding;\n```\n\nIsn\u0027t that enough? From a layering perspective, the \"programTransformOptions\" is GL logic, and shouldn\u0027t be visible here (which is VK logic).",
+      "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
