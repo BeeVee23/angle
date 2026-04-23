@@ -189,8 +189,6 @@ using ExtendedDirtyBits = angle::BitSet32<EXTENDED_DIRTY_BIT_MAX>;
 enum DirtyObjectType
 {
     DIRTY_OBJECT_ACTIVE_TEXTURES,  // Top-level dirty bit. Also see mDirtyActiveTextures.
-    DIRTY_OBJECT_TEXTURES_INIT,
-    DIRTY_OBJECT_IMAGES_INIT,
     DIRTY_OBJECT_READ_ATTACHMENTS,  // Only used if robust resource init is enabled
     DIRTY_OBJECT_DRAW_ATTACHMENTS,  // Only used if robust resource init is enabled
     DIRTY_OBJECT_READ_FRAMEBUFFER,
@@ -1571,8 +1569,6 @@ class State : angle::NonCopyable
 
     // Functions to synchronize dirty states
     angle::Result syncActiveTextures(const Context *context, Command command);
-    angle::Result syncTexturesInit(const Context *context, Command command);
-    angle::Result syncImagesInit(const Context *context, Command command);
     angle::Result syncReadAttachments(const Context *context, Command command);
     angle::Result syncDrawAttachments(const Context *context, Command command);
     angle::Result syncReadFramebuffer(const Context *context, Command command);
@@ -1593,8 +1589,6 @@ class State : angle::NonCopyable
         DirtyObjectHandlerArray handlers{};
 
         handlers[state::DIRTY_OBJECT_ACTIVE_TEXTURES]         = &State::syncActiveTextures;
-        handlers[state::DIRTY_OBJECT_TEXTURES_INIT]           = &State::syncTexturesInit;
-        handlers[state::DIRTY_OBJECT_IMAGES_INIT]             = &State::syncImagesInit;
         handlers[state::DIRTY_OBJECT_READ_ATTACHMENTS]        = &State::syncReadAttachments;
         handlers[state::DIRTY_OBJECT_DRAW_ATTACHMENTS]        = &State::syncDrawAttachments;
         handlers[state::DIRTY_OBJECT_READ_FRAMEBUFFER]        = &State::syncReadFramebuffer;
@@ -1630,12 +1624,6 @@ class State : angle::NonCopyable
     }
 
     // Robust init must happen before Framebuffer init for the Vulkan back-end.
-    static_assert(state::DIRTY_OBJECT_ACTIVE_TEXTURES < state::DIRTY_OBJECT_TEXTURES_INIT,
-                  "init order");
-    static_assert(state::DIRTY_OBJECT_TEXTURES_INIT < state::DIRTY_OBJECT_DRAW_FRAMEBUFFER,
-                  "init order");
-    static_assert(state::DIRTY_OBJECT_IMAGES_INIT < state::DIRTY_OBJECT_DRAW_FRAMEBUFFER,
-                  "init order");
     static_assert(state::DIRTY_OBJECT_DRAW_ATTACHMENTS < state::DIRTY_OBJECT_DRAW_FRAMEBUFFER,
                   "init order");
     static_assert(state::DIRTY_OBJECT_READ_ATTACHMENTS < state::DIRTY_OBJECT_READ_FRAMEBUFFER,
