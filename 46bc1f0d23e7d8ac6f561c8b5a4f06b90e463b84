@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cbe6862b_232c24e9",
+        "filename": ".gitmodules",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1174429
+      },
+      "writtenOn": "2026-04-23T15:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315066e1_f9371489",
+      "range": {
+        "startLine": 171,
+        "startChar": 21,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba4d7cdf_aab96f99",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-17T17:01:16Z",
       "side": 1,
       "message": "yes, we have these variables and we can define them on the bots if we want to.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853b9c4d_af9e607b",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1174429
+      },
+      "writtenOn": "2026-04-23T15:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2de9d9_86be9303",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -185,6 +233,24 @@
       "side": 1,
       "message": "\u003e Out of curiosity: Do we have clients depending on this gclient DEPS, outside of Chrome?\n\nYeap, a handful with very sharp eyes on ANGLE\u0027s performance. Some are Android partners where ANGLE is replacing the system GL ES driver. Some are game devs that use ANGLE.",
       "parentUuid": "5be912b5_fd0cc483",
+      "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bd1415_0ecf9435",
+        "filename": "DEPS",
+        "patchSetId": 7
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1174429
+      },
+      "writtenOn": "2026-04-23T15:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f403d47f_9e1d2cf7",
       "revId": "46bc1f0d23e7d8ac6f561c8b5a4f06b90e463b84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
