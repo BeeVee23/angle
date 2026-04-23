@@ -16,6 +16,24 @@
       "message": "@syoussefi@chromium.org A few of the tryjobs failed with crashes on Linux and win-x86, but I can\u0027t seem to reproduce any of these crashes locally. Any suggestion on how I can go about debugging this crash?",
       "revId": "89a936dd44a7762196ba1d6813aacbc07e8b88ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6774b4e_3490c69e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T14:24:30Z",
+      "side": 1,
+      "message": "That\u0027s just flakiness, our bots are overloaded these days.\n\nI do see some minor dithering differences in the trace images. It\u0027s probably fine, but I\u0027m wondering if that\u0027s unexpected; if you thought the SPIR-V transformer is doing exactly what the translator did (functionaly), it looks like it\u0027s not _exactly_ that.",
+      "parentUuid": "0b2136f5_e0327a6a",
+      "revId": "89a936dd44a7762196ba1d6813aacbc07e8b88ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
