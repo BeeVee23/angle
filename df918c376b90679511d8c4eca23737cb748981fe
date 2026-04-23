@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f5364d_00fed465",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-23T17:39:44Z",
+      "side": 1,
+      "message": "The names must be identical, otherwise build would fail to find the file.\nI thought the old script would fail if the names get out of sync.\nIf things still work, then either ANGLE build files are outdated, or the dependency is no longer needed.\nWe need to manually sync with the new location or remove the non-matching dependencies and ensure these don\u0027t drift apart in the future.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
