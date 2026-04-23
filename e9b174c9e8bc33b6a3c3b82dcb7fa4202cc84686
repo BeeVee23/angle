@@ -74,6 +74,24 @@
       "parentUuid": "44c3d502_e4edbe12",
       "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de189e1f_b3f5b90f",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T17:41:08Z",
+      "side": 1,
+      "message": "I kinda like PS6 better. If we can always consider merging that cache as a follow up, though given the SPIR-V changes with the transform options, there won\u0027t be any sharing between the caches anyway.",
+      "parentUuid": "7850a2d4_2292ec7c",
+      "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
