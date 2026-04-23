@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "863df242_51f530fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T02:49:43Z",
+      "side": 1,
+      "message": "I can\u0027t see the bug, is this fixing a race where a thread is modifying the data in a thread simultaneously as glBufferSubData is reading from it?\n\nNefarious",
+      "revId": "ac4221463a389e4efd6f78aab6dd08d4479c4e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
