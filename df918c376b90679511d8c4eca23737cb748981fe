@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9da5132_f7541966",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-23T22:52:44Z",
+      "side": 1,
+      "message": "`third_party/android_build_tools/bundletool` and `third_party/kotlin_stdlib` are the only two mismatches and they do not appear to be actually needed for ANGLE. My reasoning:\n\n1. All the Android trybots passed with them removed from DEPS crrev.com/c/7789355. Unfortunately I don\u0027t think this is quite a guarantee that everything is okay, as I don\u0027t think removing the DEPS entry will guarantee that the files are actually gone if the build was picked up by a GCE instance with a cache. At the very least, though, they don\u0027t appear to be present in the CAS isolates for tests.\n2. I\u0027m not finding any references to `bundletool` or `kotlin_stdlib` in my local ANGLE checkout other than the expected DEPS/roller script entries. I did confirm that I synced after setting `checkout_android` and the dependencies are present.\n3. I\u0027m able to compile `all` locally using the same GN args as `angle-cq-android-arm64-rel` with the dependencies removed.\n\nSo, I think it\u0027s likely safe to land crrev.com/c/7789355 and revert this back to being a set which implicitly enforces that the paths match between ANGLE and Chromium. The reason I changed it in the first place is because when running this script, it was complaining that it couldn\u0027t find `third_party/android_build_tools/bundletool` in Chromium. I\u0027ve gone ahead and made the relevant changes here.\n\nI suspect there are other dependencies that aren\u0027t actually needed, but those can be investigated in follow-up work since they won\u0027t cause any problems.",
+      "parentUuid": "9591e4b4_e9503b42",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60745a16_e9b00578",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think so, but it will require verifying what the behavior is in this particular situation. From the current code:\n\n```\n        # Unlike GCS entries which provide all object content with a single\n        # --revision, CIPD entries provide one package to update per\n        # --revision. The behavior when a package within an entry disappears is\n        # not clearly defined, so just fail if we ever see that. This should\n        # rarely happen, though.\n        dawn_package_names \u003d set(p.package for p in dawn_packages)\n        chromium_package_names \u003d set(p.package for p in chromium_packages)\n        if not dawn_package_names.issubset(chromium_package_names):\n            raise RuntimeError(\n                f\u0027Packages for CIPD entry {dawn_name} appear to have changed. \u0027\n                f\u0027Please manually sync the package list.\u0027)\n```\n\nIf the current behavior doesn\u0027t handle this cleanly, I believe it shouldn\u0027t be too difficult to work around.",
       "parentUuid": "60745a16_e9b00578",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b3a506_eecc9236",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-23T22:52:44Z",
+      "side": 1,
+      "message": "Will address this in a follow-up.",
+      "parentUuid": "d5a4ab86_489d1369",
       "range": {
         "startLine": 104,
         "startChar": 5,
