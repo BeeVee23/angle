@@ -16,6 +16,23 @@
       "message": "Added a second unit test verifying that allocating the texture as a YUV texture after level 0 is attached as a color attachment also results in an incomplete framebuffer. I verified its behavior by undoing the change in formatutils.cpp. The framebuffer became complete after allocating the texture.",
       "revId": "e2330eb241ab7bc8dabc13c39cb52620b67e766f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72b03c4_f2a28445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-23T21:04:10Z",
+      "side": 1,
+      "message": "Unfortunate flake. Retrying.",
+      "revId": "e2330eb241ab7bc8dabc13c39cb52620b67e766f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
