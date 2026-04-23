@@ -16,6 +16,29 @@
       "message": "Hi guys, I\u0027ve made the suggested changes. Hope it is still relevant.",
       "revId": "8c31f5a4846cd108a02b7529e755f0c64b0518cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1656a59_85acb214",
+        "filename": "src/tests/gl_tests/OcclusionQueriesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2026-04-23T22:46:43Z",
+      "side": 1,
+      "message": "This test doesn\u0027t really test any bug. When you try to delete an active query, it won\u0027t get deleted until `glEndQuery` is called. At that point, the `mOcclusionQuery` will be set to nullptr.",
+      "range": {
+        "startLine": 1266,
+        "startChar": 4,
+        "endLine": 1266,
+        "endChar": 22
+      },
+      "revId": "8c31f5a4846cd108a02b7529e755f0c64b0518cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
