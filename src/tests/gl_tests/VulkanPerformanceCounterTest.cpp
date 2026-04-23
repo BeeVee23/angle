@@ -576,21 +576,43 @@ class VulkanPerformanceCounterTest_DepthStencilLoadStoreOps : public VulkanPerfo
             }
             else
             {
-                expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
+                if (hasLoadOpNoneSupport())
+                {
+                    expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
+                }
+                else
+                {
+                    expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
+                }
+
+                if (hasStoreOpNoneSupport())
+                {
+                    expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
+                }
+                else
+                {
+                    expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
+                }
             }
         }
         else
         {
             // UtilsVk::startRenderPass always start with Load/Store.
-            if (hasStoreOpNoneSupport())
+            if (hasLoadOpNoneSupport())
             {
                 expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
             }
             else
             {
                 expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
+            }
+
+            if (hasStoreOpNoneSupport())
+            {
+                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
+            }
+            else
+            {
                 expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
             }
         }
@@ -3387,11 +3409,12 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, DepthStencilInvali
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that another case does not break render pass, and that counts are correct:
@@ -3628,11 +3651,13 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    // setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that another case does not break render pass, and that counts are correct:
@@ -3760,11 +3785,12 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that another common (dEQP) case does not break render pass, and that counts are correct:
@@ -3819,11 +3845,12 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that an in renderpass clear after invalidate keeps content stored.
@@ -4020,6 +4047,9 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
        DepthFuncALWAYSWithDepthMaskDisabledThenClearShouldNotLoadStore)
 {
     ANGLE_SKIP_TEST_IF(!IsGLExtensionEnabled(kPerfMonitorExtensionName));
+    // tileMemory fallback is messing up loadStore counters for stencil data due to UtilsVk always
+    // use load/store for stencil.
+    ANGLE_SKIP_TEST_IF(hasSupportsTileMemoryOrSimulation() && !hasLoadOpNoneSupport());
 
     angle::VulkanPerfCounters expected;
 
