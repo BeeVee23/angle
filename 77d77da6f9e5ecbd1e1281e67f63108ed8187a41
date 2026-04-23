@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4001bade_5f28ef44",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-23T18:12:55Z",
+      "side": 1,
+      "message": "This one is special - it uses recursedeps here https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/DEPS;l\u003d5560;drc\u003d6d1d024cca894c23377d94c8658e2bdd0699df40, so that we can get both BUILD.gn and sources.\nHowever, this isn\u0027t compatible with submodules, so we need to copy BUILD.gn into ANGLE and sync it manually, while syncing only the sources via DEPS.\nSimilar to how I did it for googletest here crrev.com/c/6870430.\nI have anglebug.com/40041909 for it.",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 24
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb09677_3d744be4",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-23T18:12:55Z",
+      "side": 1,
+      "message": "We currently use an outdated method of updating clang:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/DEPS;l\u003d5363;drc\u003d6d1d024cca894c23377d94c8658e2bdd0699df40\nWe need to move to Chromium\u0027s GCS method instead.",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
