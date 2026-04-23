@@ -563,35 +563,22 @@ class VulkanPerformanceCounterTest_DepthStencilLoadStoreOps : public VulkanPerfo
             expected->depthStoreOpStores += counters.fallbackFromTileMemory;
         }
 
-        bool stencilContentDefined =
-            expected->stencilStoreOpStores > 0 || expected->stencilStoreOpNones > 0;
-        if (stencilContentDefined)
+        // fallbackFromTileMemory adds one load/store op if there is valid stencil data.
+        if (expected->stencilStoreOpStores > 0 && hasSupportsShaderStencilExport())
         {
-            // fallbackFromTileMemory adds one load/store op if there is valid stencil data.
-            if (expected->stencilStoreOpStores > 0 && hasSupportsShaderStencilExport())
-            {
-                // If driver supports shader export, copy is implemented with graphics shader write.
-                expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
-            }
-            else
-            {
-                expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
-            }
+            // If driver supports shader export, copy is implemented with graphics shader write.
+            expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
+            expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
         }
         else
         {
-            // UtilsVk::startRenderPass always start with Load/Store.
-            if (hasStoreOpNoneSupport())
+            if (hasLoadOpNoneSupport())
             {
                 expected->stencilLoadOpNones += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
             }
-            else
+            if (hasStoreOpNoneSupport())
             {
-                expected->stencilLoadOpLoads += counters.fallbackFromTileMemory;
-                expected->stencilStoreOpStores += counters.fallbackFromTileMemory;
+                expected->stencilStoreOpNones += counters.fallbackFromTileMemory;
             }
         }
     }
@@ -3387,11 +3374,12 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps, DepthStencilInvali
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that another case does not break render pass, and that counts are correct:
@@ -3628,11 +3616,13 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    // setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::red);
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that another case does not break render pass, and that counts are correct:
@@ -3760,11 +3750,12 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that another common (dEQP) case does not break render pass, and that counts are correct:
@@ -3819,11 +3810,12 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     // Start and end another render pass, to check that the load ops are as expected
-    setAndIncrementDepthStencilLoadCountersForOpsTest(getPerfCounters(), 1, 0, &expected);
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
     drawQuad(program, essl1_shaders::PositionAttrib(), 0.5f);
     ASSERT_GL_NO_ERROR();
     swapBuffers();
-    EXPECT_DEPTH_STENCIL_LOAD_OP_COUNTERS(getPerfCounters(), expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 }
 
 // Tests that an in renderpass clear after invalidate keeps content stored.
@@ -4023,6 +4015,11 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
 
     angle::VulkanPerfCounters expected;
 
+    // Expect rpCount+1, depth(Clears+0, Loads+0, LoadNones+0, Stores+1, StoreNones+0),
+    // stencil(Clears+0, Loads+0, LoadNones+1, Stores+0, StoreNones+1)
+    setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 0, 0, 1, 0, &expected);
+    setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 1, 0, 1, &expected);
+
     GLFramebuffer framebuffer;
     GLTexture texture;
     GLRenderbuffer renderbuffer;
@@ -4035,19 +4032,20 @@ TEST_P(VulkanPerformanceCounterTest_DepthStencilLoadStoreOps,
     ANGLE_GL_PROGRAM(redProgram, essl1_shaders::vs::Simple(), essl1_shaders::fs::Red());
     drawQuad(redProgram, essl1_shaders::PositionAttrib(), 0.95f);
     EXPECT_PIXEL_COLOR_EQ(kOpsTestSize / 2, kOpsTestSize / 2, GLColor::red);
+    adjustExpectedDepthStencilLoadStoreOpsForTileMemoryFallback(getPerfCounters(), &expected);
+    EXPECT_DEPTH_STENCIL_OP_COUNTERS(getPerfCounters(), expected);
 
     if (hasPreferDrawOverClearAttachments())
     {
         // Expect rpCount+1, depth(Clears+0, Loads+1, LoadNones+0, Stores+1, StoreNones+0),
-        //                 stencil(Clears+0, Loads+0, LoadNones+0, Stores+1, StoreNones+0)
         setExpectedCountersForDepthOps(getPerfCounters(), 1, 0, 1, 0, 1, 0, &expected);
     }
     else
     {
         // Expect rpCount+1, depth(Clears+1, Loads+0, LoadNones+0, Stores+1, StoreNones+0),
-        //                 stencil(Clears+0, Loads+0, LoadNones+0, Stores+1, StoreNones+0)
         setExpectedCountersForDepthOps(getPerfCounters(), 1, 1, 0, 0, 1, 0, &expected);
     }
+    // Expect stencil(Clears+0, Loads+0, LoadNones+0, Stores+1, StoreNones+0)
     setExpectedCountersForStencilOps(getPerfCounters(), 0, 0, 0, 1, 0, &expected);
 
     glEnable(GL_DEPTH_TEST);
