@@ -33,6 +33,24 @@
       "message": "This CL marks the formats as non-renderable and the next block (L93) returns `GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT` for non-renderable attachments.\n\nWhy is this block needed?",
       "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae81c8c9_e6045c86",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-23T18:27:52Z",
+      "side": 1,
+      "message": "Good point, this is redundant. Removed. The new unit test still passes. I did note that several formats in `ANGLE_yuv_internal_format` aren\u0027t added to the format table in `formatutils.cpp`. Do you know why this is?",
+      "parentUuid": "ead0eca8_0414cce8",
+      "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
