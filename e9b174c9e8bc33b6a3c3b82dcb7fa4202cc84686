@@ -56,6 +56,24 @@
       "message": "`PackedPreRasterizationAndFragmentStates` (somewhere in `GraphicsPipelineDesc`) has this:\n\n```\n    uint16_t emulatedDitherControl;\n    uint16_t padding;\n```\n\nIsn\u0027t that enough? From a layering perspective, the \"programTransformOptions\" is GL logic, and shouldn\u0027t be visible here (which is VK logic).",
       "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7850a2d4_2292ec7c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2676,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-23T16:43:30Z",
+      "side": 1,
+      "message": "This change is not about having the `emulatedDitherControl` be part of the hash key. (I do know that now we are double including it). This is about including the `programTransformOptions` as part of the hash key so that we can have a single graphicsPipeline cache instead of an independent one for each `programTransformOptions`.\nPatchset 6 is the same as Patchest 7, just without this change. You can compare and tell me which way you think is better.",
+      "parentUuid": "44c3d502_e4edbe12",
+      "revId": "e9b174c9e8bc33b6a3c3b82dcb7fa4202cc84686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

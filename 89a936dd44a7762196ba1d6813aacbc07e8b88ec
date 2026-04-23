@@ -34,6 +34,24 @@
       "parentUuid": "0b2136f5_e0327a6a",
       "revId": "89a936dd44a7762196ba1d6813aacbc07e8b88ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699ac044_f03eac9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-23T16:43:30Z",
+      "side": 1,
+      "message": "The minor differences in the trace images are unexpected. I compared the SPIR-V generated from the translator vs the new one and they matched for the end2end test cases. Just thinking about it, the only cause that comes to mind is maybe a precision difference?",
+      "parentUuid": "a6774b4e_3490c69e",
+      "revId": "89a936dd44a7762196ba1d6813aacbc07e8b88ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
