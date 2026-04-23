@@ -51,6 +51,24 @@
       "parentUuid": "ead0eca8_0414cce8",
       "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc6112b_ff22b124",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-04-23T19:28:39Z",
+      "side": 1,
+      "message": "\u003e several formats in ANGLE_yuv_internal_format aren\u0027t added to the format table\n\nonly widely supported formats are required, see note in the spec, see issue 1",
+      "parentUuid": "ae81c8c9_e6045c86",
+      "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
