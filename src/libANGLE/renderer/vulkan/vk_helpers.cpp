@@ -6504,7 +6504,10 @@ angle::Result ImageHelper::fallbackFromTileMemory(ContextVk *contextVk)
             ANGLE_TRY(
                 utilsVk.copyImageFromTileMemory(contextVk, aspectFlags, this, prevImage.get()));
         }
-        ASSERT(isVkImageContentDefined());
+        ASSERT(IsAnySubresourceContentDefined(mVkImageContentDefined) ==
+               IsAnySubresourceContentDefined(prevImage->mVkImageContentDefined));
+        ASSERT(IsAnySubresourceContentDefined(mVkImageStencilContentDefined) ==
+               IsAnySubresourceContentDefined(prevImage->mVkImageStencilContentDefined));
     }
 
     prevImage->releaseImage(renderer);
