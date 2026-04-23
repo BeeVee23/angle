@@ -69,6 +69,24 @@
       "parentUuid": "ae81c8c9_e6045c86",
       "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895825c6_1e44a2c6",
+        "filename": "src/libANGLE/Framebuffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-23T20:46:55Z",
+      "side": 1,
+      "message": "I see, thanks.",
+      "parentUuid": "3dc6112b_ff22b124",
+      "revId": "b2fb6e9d1cb05de3826a23717476be1dce4d6b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
