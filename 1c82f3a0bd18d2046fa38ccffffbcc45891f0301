@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5c80e1_4d95f04f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-23T17:48:01Z",
+      "side": 1,
+      "message": "New test fails on Pixel 10, I\u0027ll suppress tomorrow\nhttps://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel/52/overview",
+      "revId": "1c82f3a0bd18d2046fa38ccffffbcc45891f0301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
