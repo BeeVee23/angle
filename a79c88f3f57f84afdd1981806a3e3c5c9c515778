@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f5393b1_c2edf85c",
+        "filename": "src/libANGLE/GLES1Renderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-23T12:39:58Z",
+      "side": 1,
+      "message": "Added a comment.\n\nIn general it\u0027s the same logic that was already used in `initializeRendererProgram`: https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/GLES1Renderer.cpp#1122.",
+      "parentUuid": "5d3b5cb4_991412d0",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 100
+      },
+      "revId": "a79c88f3f57f84afdd1981806a3e3c5c9c515778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a044efa_3e6d4c82",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf98bd1_e03f4d37",
+        "filename": "src/tests/gl_tests/gles1/OESTextureCubeMapTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-23T12:39:58Z",
+      "side": 1,
+      "message": "My comment was a bit misleading, texture unit 3 is not supported only for cubemaps: https://chromium.googlesource.com/angle/angle/+/refs/heads/main/src/libANGLE/GLES1Shaders.inc#790. I updated the comment.\n\nIf we limit `GL_MAX_TEXTURE_UNITS` to 3 then we will disallow texture unit 3 for regular 2D textures, which I think is far more common usecase.",
+      "parentUuid": "5a044efa_3e6d4c82",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "a79c88f3f57f84afdd1981806a3e3c5c9c515778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d19c6acf_48f03f85",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-04-23T01:57:16Z",
       "side": 1,
       "message": "Can you move the color inits outside of the loop?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 63
+      },
+      "revId": "a79c88f3f57f84afdd1981806a3e3c5c9c515778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94575ea5_27e55458",
+        "filename": "src/tests/gl_tests/gles1/OESTextureCubeMapTest.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-23T12:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d19c6acf_48f03f85",
       "range": {
         "startLine": 144,
         "startChar": 0,
