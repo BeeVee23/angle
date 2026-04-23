@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9591e4b4_e9503b42",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-23T19:50:07Z",
+      "side": 1,
+      "message": "Ack, will debug a bit to find out what\u0027s currently going on and report back.",
+      "parentUuid": "81f5364d_00fed465",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60745a16_e9b00578",
         "filename": "scripts/roll_chromium_deps_v2.py",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-23T17:59:22Z",
       "side": 1,
       "message": "Had a question about this, we frequently have to do manual rolls when the list of packages here changes, e.g. crrev.com/c/7748288.\nDo you think the new script will be able to handle this automatically?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a4ab86_489d1369",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-23T19:50:07Z",
+      "side": 1,
+      "message": "I think so, but it will require verifying what the behavior is in this particular situation. From the current code:\n\n```\n        # Unlike GCS entries which provide all object content with a single\n        # --revision, CIPD entries provide one package to update per\n        # --revision. The behavior when a package within an entry disappears is\n        # not clearly defined, so just fail if we ever see that. This should\n        # rarely happen, though.\n        dawn_package_names \u003d set(p.package for p in dawn_packages)\n        chromium_package_names \u003d set(p.package for p in chromium_packages)\n        if not dawn_package_names.issubset(chromium_package_names):\n            raise RuntimeError(\n                f\u0027Packages for CIPD entry {dawn_name} appear to have changed. \u0027\n                f\u0027Please manually sync the package list.\u0027)\n```\n\nIf the current behavior doesn\u0027t handle this cleanly, I believe it shouldn\u0027t be too difficult to work around.",
+      "parentUuid": "60745a16_e9b00578",
       "range": {
         "startLine": 104,
         "startChar": 5,
