@@ -52,6 +52,24 @@
       "parentUuid": "c7528ad6_be7da77a",
       "revId": "be832e2e701cb102e29f6bb072a99962b9475cfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7dbc40_717eabfb",
+        "filename": "src/tests/angle_end2end_tests_expectations.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T00:52:18Z",
+      "side": 1,
+      "message": "Ack, I\u0027m not gonna hold the CL up over it, the D3D fix still applies based on what you described.",
+      "parentUuid": "d0f76112_d8ce3cca",
+      "revId": "be832e2e701cb102e29f6bb072a99962b9475cfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
