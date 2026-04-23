@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf4094f_3fb8cf3d",
+        "filename": "extensions/ANGLE_yuv_internal_format.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1340649
+      },
+      "writtenOn": "2026-04-23T12:07:42Z",
+      "side": 1,
+      "message": "\u003e texture ID can be attached to the FBO as a color attachment, and afterward, glTexStorage2D called\n\nis such a sequence legal per spec? if so, could you add such a test in your proposed change here -\u003e\nhttps://chromium-review.googlesource.com/c/angle/angle/+/7787404",
+      "parentUuid": "9dadf590_c33fc58e",
+      "revId": "a4dc493ebcff2d0dcc79c14fbc50a38f7079c158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9319eedd_f645666a",
         "filename": "extensions/ANGLE_yuv_internal_format.txt",
         "patchSetId": 1
