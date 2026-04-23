@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "0e38b411ae686ef1243faded5b7058fc7414e313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f62d23c_cf997284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T20:12:25Z",
+      "side": 1,
+      "message": "We don\u0027t have CQ on branches FYI",
+      "revId": "0e38b411ae686ef1243faded5b7058fc7414e313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
