@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "872d271c_bfff521e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-23T17:50:02Z",
+      "side": 1,
+      "message": "VUID-VkImageCreateInfo-imageCreateMaxMipLevels-02251 on Pixel 10 https://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel/54/overview\nI\u0027ll look more tomorrow.",
+      "revId": "189b249fba4d8fb331f4ac145b8c2754f7ef5f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
