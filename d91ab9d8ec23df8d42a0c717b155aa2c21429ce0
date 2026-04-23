@@ -87,6 +87,24 @@
       "parentUuid": "5d32a5fc_82f1e91d",
       "revId": "d91ab9d8ec23df8d42a0c717b155aa2c21429ce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1383f2f5_8dff6f61",
+        "filename": "src/libANGLE/capture/capture_gles_1_0_params.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 4522789
+      },
+      "writtenOn": "2026-04-23T12:49:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad55108_75cc7469",
+      "revId": "d91ab9d8ec23df8d42a0c717b155aa2c21429ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
