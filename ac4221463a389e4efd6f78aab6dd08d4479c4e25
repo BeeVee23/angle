@@ -16,6 +16,24 @@
       "message": "I can\u0027t see the bug, is this fixing a race where a thread is modifying the data in a thread simultaneously as glBufferSubData is reading from it?\n\nNefarious",
       "revId": "ac4221463a389e4efd6f78aab6dd08d4479c4e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a0c879_b9997aef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-23T02:52:17Z",
+      "side": 1,
+      "message": "If you\u0027d like to write a test for this, we have facilities in MultithreadingTest.cpp that make it quite easy. You should be able to have the threads take steps to synchronize and then simultaneously do something, then synchronize again. Presumably, you can use the buffer in the end in two ways (one using gpu mem, one shadow) and notice the discrepancy.",
+      "parentUuid": "863df242_51f530fc",
+      "revId": "ac4221463a389e4efd6f78aab6dd08d4479c4e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
