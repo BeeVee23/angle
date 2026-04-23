@@ -403,13 +403,6 @@ struct ShCompileOptions
     // Always write explicit location layout qualifiers for fragment outputs.
     uint64_t explicitFragmentLocations : 1;
 
-    // Dithering is emulated by injecting code in the fragment shader
-    uint64_t emulateDithering : 1;
-
-    // Add round() after applying dither.  This works around a Qualcomm quirk where values can get
-    // ceil()ed instead.
-    uint64_t roundOutputAfterDithering : 1;
-
     // placeholder bit for removed castMediumpFloatTo16Bit option. This is needed because chromium
     // fuzzer needs the ShCompileOptions memory layout remains unchanged to be able to map the bugs
     // filed.
@@ -901,9 +894,6 @@ int GetVertexShaderNumViews(const ShHandle handle);
 // not one.
 const std::vector<ShPixelLocalStorageLayout> *GetPixelLocalStorageLayouts(const ShHandle handle);
 
-// Returns specialization constant usage bits
-uint32_t GetShaderSpecConstUsageBits(const ShHandle handle);
-
 // Returns true if the passed in variables pack in maxVectors followingthe packing rules from the
 // GLSL 1.017 spec, Appendix A, section 7.
 // Returns false otherwise. Also look at the enforcePackingRestrictions flag above.
@@ -1008,23 +998,6 @@ enum class MetadataFlags
 
 namespace vk
 {
-
-// Specialization constant ids
-enum class SpecializationConstantId : uint32_t
-{
-    Dither = 0,
-
-    InvalidEnum = 1,
-    EnumCount   = InvalidEnum,
-};
-
-enum class SpecConstUsage : uint32_t
-{
-    Dither = 0,
-
-    InvalidEnum = 1,
-    EnumCount   = InvalidEnum,
-};
 
 enum ColorAttachmentDitherControl
 {
