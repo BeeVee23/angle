@@ -83,6 +83,13 @@ FramebufferStatus CheckAttachmentCompleteness(const Context *context,
                                              err::kFramebufferIncompleteAttachmentZeroSize);
     }
 
+    const InternalFormat &format = *attachment.getFormat().info;
+    if (IsYuvFormat(format.internalFormat))
+    {
+        return FramebufferStatus::Incomplete(GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT,
+                                             err::kYuvInternalFormatNotColorRenderable);
+    }
+
     if (!attachment.isRenderable(context))
     {
         return FramebufferStatus::Incomplete(GL_FRAMEBUFFER_INCOMPLETE_ATTACHMENT,
