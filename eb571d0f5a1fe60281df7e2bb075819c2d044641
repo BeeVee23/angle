@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae7b268_8baccd8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-23T21:03:29Z",
+      "side": 1,
+      "message": "Yes, I can reproduce the behavior where building locally this change compiles fine, but building with the distributed compiler, it fails due to unsafe buffer access.\n\nTested with repeated invocations of:\n\n```\nrm out/Debug/obj/src/libANGLE/renderer/metal/angle_metal_backend/BufferMtl.o\n```\n\nfollowed by\n\n```\nautoninja -C out/Debug obj/src/libANGLE/renderer/metal/angle_metal_backend/BufferMtl.o\n```\n\nLooking into this more.",
+      "revId": "eb571d0f5a1fe60281df7e2bb075819c2d044641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
