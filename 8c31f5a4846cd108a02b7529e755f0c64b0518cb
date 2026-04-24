@@ -56,6 +56,29 @@
       },
       "revId": "8c31f5a4846cd108a02b7529e755f0c64b0518cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c81d7f9_89e806dd",
+        "filename": "src/tests/gl_tests/OcclusionQueriesTest.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T14:41:31Z",
+      "side": 1,
+      "message": "FYI:\n\n```suggestion\n    GLQuery query;\n    glBeginQueryEXT(GL_ANY_SAMPLES_PASSED_EXT, query);\n\n    // Deletes the query. If the bug is present, the driver fails to clear\n    // mOcclusionQuery, leaving it as a dangling pointer.\n    query.reset();\n```",
+      "range": {
+        "startLine": 1260,
+        "startChar": 0,
+        "endLine": 1266,
+        "endChar": 34
+      },
+      "revId": "8c31f5a4846cd108a02b7529e755f0c64b0518cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
