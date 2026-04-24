@@ -33,6 +33,23 @@
       "message": "Could you please also remove from scripts/roll_chromium_deps.py?",
       "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9c67e9_4798a889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-24T16:37:55Z",
+      "side": 1,
+      "message": "kotlin_stdlib is also referenced in:\nthird_party/kotlin_stdlib/BUILD.gn\n.gitignore\n\nI think it should be safe to remove there as well.",
+      "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
