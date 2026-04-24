@@ -113,6 +113,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01390858_e96b8bd7",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T17:54:37Z",
+      "side": 1,
+      "message": "\u003e Does something blow up in finalizeLoadStore if the ops are already set to None? Otherwise it\u0027s a simple fix here to make it look correct.\n\nThat is my main concern. My worry is that if I change it, all the \"expectations\" will be wrong again. I can try with a debug CL to see how it goes, if all still green, I am happy to change it.",
+      "parentUuid": "96db4803_49ad5750",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b104cc5_9b437a5d",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 2
