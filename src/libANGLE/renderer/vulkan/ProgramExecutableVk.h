@@ -618,6 +618,10 @@ class ProgramExecutableVk : public ProgramExecutableImpl
     vk::DescriptorSetLayoutDesc mShaderResourceSetDesc;
     vk::DescriptorSetLayoutDesc mTextureSetDesc;
     vk::DescriptorSetLayoutDesc mDefaultUniformAndXfbSetDesc;
+
+    gl::DrawBufferMask mCurrentInputAttachmentsColorMask;
+    bool mCurrentInputAttachmentsHasDepth;
+    bool mCurrentInputAttachmentsHasStencil;
 };
 
 }  // namespace rx

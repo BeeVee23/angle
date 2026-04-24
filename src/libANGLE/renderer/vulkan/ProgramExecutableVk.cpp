@@ -663,7 +663,10 @@ ProgramExecutableVk::ProgramExecutableVk(const gl::ProgramExecutable *executable
       mUniformBufferDescriptorType(VK_DESCRIPTOR_TYPE_MAX_ENUM),
       mDefaultUniformDynamicDescriptorOffsets{},
       mValidGraphicsPermutations{},
-      mValidComputePermutations{}
+      mValidComputePermutations{},
+      mCurrentInputAttachmentsColorMask{},
+      mCurrentInputAttachmentsHasDepth(false),
+      mCurrentInputAttachmentsHasStencil(false)
 {
     for (std::shared_ptr<BufferAndLayout> &defaultBlock : mDefaultUniformBlocks)
     {
@@ -1438,8 +1441,15 @@ void ProgramExecutableVk::initializeWriteDescriptorDesc(vk::ErrorContext *contex
     mShaderResourceWriteDescriptorDescs.updateAtomicCounters(
         mVariableInfoMap, mExecutable->getAtomicCounterBuffers());
     mShaderResourceWriteDescriptorDescs.updateImages(*mExecutable, mVariableInfoMap);
+
+    mShaderResourceWriteDescriptorDescs.initInputAttachments(
+        *mExecutable, mVariableInfoMap, context->getRenderer()->getMaxColorInputAttachmentCount());
     mShaderResourceDescriptorDescBuilder.resize(
         mShaderResourceWriteDescriptorDescs.getTotalDescriptorCount());
+
+    mCurrentInputAttachmentsColorMask.reset();
+    mCurrentInputAttachmentsHasDepth   = false;
+    mCurrentInputAttachmentsHasStencil = false;
 
     // Update mTextureWriteDescriptors and its builder
     mTextureWriteDescriptorDescs.reset();
@@ -2242,18 +2252,133 @@ angle::Result ProgramExecutableVk::updateShaderResourcesDescInfo(
     // Update input attachments first since it could change descriptor counts
     if (hasFramebufferFetch)
     {
-        // Update writeDescriptorDescs with inputAttachments
-        mShaderResourceWriteDescriptorDescs.updateInputAttachments(*executable, mVariableInfoMap,
-                                                                   framebufferVk);
+        const gl::DrawBufferMask newColorMask =
+            framebufferVk->getState().getColorAttachmentsMask() &
+            executable->getFragmentInoutIndices();
+        const bool hasDepth = framebufferVk->getDepthStencilRenderTarget() != nullptr &&
+                              executable->usesDepthFramebufferFetch();
+        const bool hasStencil = framebufferVk->getDepthStencilRenderTarget() != nullptr &&
+                                executable->usesStencilFramebufferFetch();
 
-        // Total descriptor count could have changed, resize DescriptorSetDescBuilder
-        mShaderResourceDescriptorDescBuilder.resize(
-            mShaderResourceWriteDescriptorDescs.getTotalDescriptorCount());
+        if (hasDepth)
+        {
+            const uint32_t depthBinding =
+                mVariableInfoMap
+                    .getVariableById(gl::ShaderType::Fragment,
+                                     sh::vk::spirv::kIdDepthInputAttachment)
+                    .binding;
+            mShaderResourceWriteDescriptorDescs[depthBinding].descriptorCount = 1;
 
-        // Update DescriptorSetDescBuilder with inputAttachments
-        ANGLE_TRY(mShaderResourceDescriptorDescBuilder.updateInputAttachments(
-            contextVk, *executable, mVariableInfoMap, framebufferVk,
-            mShaderResourceWriteDescriptorDescs));
+            RenderTargetVk *renderTargetVk = framebufferVk->getDepthStencilRenderTarget();
+            const ImageOrBufferViewSubresourceSerial serial =
+                renderTargetVk->getDrawSubresourceSerial();
+            const VkImageAspectFlags aspects =
+                renderTargetVk->getImageForRenderPass().getAspectFlags();
+            const VkImageLayout inputAttachmentLayout =
+                contextVk->getRenderer()->getVkImageLayout(ImageAccess::DepthStencilWriteAndInput);
+
+            if ((aspects & VK_IMAGE_ASPECT_DEPTH_BIT) != 0)
+            {
+                const vk::ImageView *imageView = nullptr;
+                ANGLE_TRY(renderTargetVk->getDepthOrStencilImageView(
+                    contextVk, VK_IMAGE_ASPECT_DEPTH_BIT, &imageView));
+
+                mShaderResourceDescriptorDescBuilder.updateInputAttachment(
+                    contextVk, depthBinding, inputAttachmentLayout, imageView, serial,
+                    mShaderResourceWriteDescriptorDescs);
+            }
+        }
+        else if (mCurrentInputAttachmentsHasDepth)
+        {
+            const uint32_t depthBinding =
+                mVariableInfoMap
+                    .getVariableById(gl::ShaderType::Fragment,
+                                     sh::vk::spirv::kIdDepthInputAttachment)
+                    .binding;
+            mShaderResourceWriteDescriptorDescs[depthBinding].descriptorCount = 0;
+            mShaderResourceDescriptorDescBuilder.resetDescriptorRange(
+                mShaderResourceWriteDescriptorDescs[depthBinding].descriptorInfoIndex, 1);
+        }
+
+        if (hasStencil)
+        {
+            const uint32_t stencilBinding =
+                mVariableInfoMap
+                    .getVariableById(gl::ShaderType::Fragment,
+                                     sh::vk::spirv::kIdStencilInputAttachment)
+                    .binding;
+            mShaderResourceWriteDescriptorDescs[stencilBinding].descriptorCount = 1;
+
+            RenderTargetVk *renderTargetVk = framebufferVk->getDepthStencilRenderTarget();
+            const ImageOrBufferViewSubresourceSerial serial =
+                renderTargetVk->getDrawSubresourceSerial();
+            const VkImageAspectFlags aspects =
+                renderTargetVk->getImageForRenderPass().getAspectFlags();
+            const VkImageLayout inputAttachmentLayout =
+                contextVk->getRenderer()->getVkImageLayout(ImageAccess::DepthStencilWriteAndInput);
+
+            if ((aspects & VK_IMAGE_ASPECT_STENCIL_BIT) != 0)
+            {
+                const vk::ImageView *imageView = nullptr;
+                ANGLE_TRY(renderTargetVk->getDepthOrStencilImageView(
+                    contextVk, VK_IMAGE_ASPECT_STENCIL_BIT, &imageView));
+
+                mShaderResourceDescriptorDescBuilder.updateInputAttachment(
+                    contextVk, stencilBinding, inputAttachmentLayout, imageView, serial,
+                    mShaderResourceWriteDescriptorDescs);
+            }
+        }
+        else if (mCurrentInputAttachmentsHasStencil)
+        {
+            const uint32_t stencilBinding =
+                mVariableInfoMap
+                    .getVariableById(gl::ShaderType::Fragment,
+                                     sh::vk::spirv::kIdStencilInputAttachment)
+                    .binding;
+            mShaderResourceWriteDescriptorDescs[stencilBinding].descriptorCount = 0;
+            mShaderResourceDescriptorDescBuilder.resetDescriptorRange(
+                mShaderResourceWriteDescriptorDescs[stencilBinding].descriptorInfoIndex, 1);
+        }
+
+        if (executable->usesColorFramebufferFetch())
+        {
+            const uint32_t firstColorInputAttachment =
+                static_cast<uint32_t>(executable->getFragmentInoutIndices().first());
+
+            const ShaderInterfaceVariableInfo &baseColorInfo = mVariableInfoMap.getVariableById(
+                gl::ShaderType::Fragment,
+                sh::vk::spirv::kIdInputAttachment0 + firstColorInputAttachment);
+
+            const uint32_t baseColorBinding = baseColorInfo.binding - firstColorInputAttachment;
+
+            for (size_t colorIndex : newColorMask)
+            {
+                uint32_t binding = baseColorBinding + static_cast<uint32_t>(colorIndex);
+                mShaderResourceWriteDescriptorDescs[binding].descriptorCount = 1;
+
+                RenderTargetVk *renderTargetVk = framebufferVk->getColorRenderTarget(colorIndex);
+                const ImageOrBufferViewSubresourceSerial serial =
+                    renderTargetVk->getDrawSubresourceSerial();
+                const VkImageLayout inputAttachmentLayout =
+                    contextVk->getRenderer()->getVkImageLayout(ImageAccess::ReadOnly);
+
+                mShaderResourceDescriptorDescBuilder.updateInputAttachment(
+                    contextVk, binding, inputAttachmentLayout, renderTargetVk->getReadImageView(),
+                    serial, mShaderResourceWriteDescriptorDescs);
+            }
+
+            for (size_t colorIndex : (mCurrentInputAttachmentsColorMask & ~newColorMask))
+            {
+                uint32_t binding = baseColorBinding + static_cast<uint32_t>(colorIndex);
+                mShaderResourceWriteDescriptorDescs[binding].descriptorCount = 0;
+                mShaderResourceDescriptorDescBuilder.resetDescriptorRange(
+                    mShaderResourceWriteDescriptorDescs[binding].descriptorInfoIndex, 1);
+            }
+        }
+
+        mCurrentInputAttachmentsHasDepth   = hasDepth;
+        mCurrentInputAttachmentsHasStencil = hasStencil;
+        mCurrentInputAttachmentsColorMask  = newColorMask;
     }
 
     if (hasStorageBuffers)

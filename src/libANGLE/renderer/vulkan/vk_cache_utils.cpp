@@ -6198,6 +6198,51 @@ void WriteDescriptorDescs::updateDynamicDescriptorsCount()
     }
 }
 
+void WriteDescriptorDescs::initInputAttachments(
+    const gl::ProgramExecutable &executable,
+    const ShaderInterfaceVariableInfoMap &variableInfoMap,
+    uint32_t maxColorCount)
+{
+    if (executable.usesDepthFramebufferFetch())
+    {
+        const uint32_t depthBinding =
+            variableInfoMap
+                .getVariableById(gl::ShaderType::Fragment, sh::vk::spirv::kIdDepthInputAttachment)
+                .binding;
+        updateWriteDesc(depthBinding, VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT, 1);
+        mDescs[depthBinding].descriptorCount = 0;
+    }
+
+    if (executable.usesStencilFramebufferFetch())
+    {
+        const uint32_t stencilBinding =
+            variableInfoMap
+                .getVariableById(gl::ShaderType::Fragment, sh::vk::spirv::kIdStencilInputAttachment)
+                .binding;
+        updateWriteDesc(stencilBinding, VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT, 1);
+        mDescs[stencilBinding].descriptorCount = 0;
+    }
+
+    if (executable.usesColorFramebufferFetch())
+    {
+        const uint32_t firstColorInputAttachment =
+            static_cast<uint32_t>(executable.getFragmentInoutIndices().first());
+
+        const ShaderInterfaceVariableInfo &baseColorInfo = variableInfoMap.getVariableById(
+            gl::ShaderType::Fragment,
+            sh::vk::spirv::kIdInputAttachment0 + firstColorInputAttachment);
+
+        const uint32_t baseColorBinding = baseColorInfo.binding - firstColorInputAttachment;
+
+        for (uint32_t colorIndex = 0; colorIndex < maxColorCount; ++colorIndex)
+        {
+            uint32_t binding = baseColorBinding + colorIndex;
+            updateWriteDesc(binding, VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT, 1);
+            mDescs[binding].descriptorCount = 0;
+        }
+    }
+}
+
 std::ostream &operator<<(std::ostream &os, const WriteDescriptorDescs &desc)
 {
     os << " WriteDescriptorDescs[" << desc.size() << "]:";
@@ -6266,6 +6311,16 @@ DescriptorSetDescBuilder &DescriptorSetDescBuilder::operator=(const DescriptorSe
     mHandles        = other.mHandles;
     mDynamicOffsets = other.mDynamicOffsets;
     return *this;
+}
+
+void DescriptorSetDescBuilder::resetDescriptorRange(size_t start, size_t count)
+{
+    for (size_t i = 0; i < count; ++i)
+    {
+        uint32_t infoIndex           = static_cast<uint32_t>(start + i);
+        mDesc.getInfoDesc(infoIndex) = {};
+        mHandles[infoIndex]          = {};
+    }
 }
 
 void DescriptorSetDescBuilder::updateUniformBuffer(uint32_t bindingIndex,
