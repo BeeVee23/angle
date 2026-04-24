@@ -12,6 +12,7 @@
 #endif
 
 #include "libANGLE/renderer/vulkan/UtilsVk.h"
+#include "libANGLE/renderer/vulkan/RenderTargetVk.h"
 
 #include "common/spirv/spirv_instruction_builder_autogen.h"
 
@@ -2229,6 +2230,10 @@ angle::Result UtilsVk::clearTexture(ContextVk *contextVk,
                                     vk::ImageHelper *dst,
                                     const ClearTextureParameters &params)
 {
+    RenderTargetVk renderTarget;
+    renderTarget.init(dst, nullptr, nullptr, nullptr, dst->toGLLevel(params.level), params.layer, 1,
+                      RenderTargetTransience::Default);
+
     // We can only have one image with tile memory. If new renderPass has a depthBuffer that uses
     // tile memory, and it is different from the previous renderPass's depth buffer, we force dst
     // image to fallback the regular device memory.
@@ -2281,7 +2286,11 @@ angle::Result UtilsVk::clearTextureNoFlush(ContextVk *contextVk,
 
     vk::RenderPassCommandBuffer *commandBuffer;
 
-    ANGLE_TRY(startRenderPass(contextVk, &destView.get(), renderPassDesc, renderArea,
+    RenderTargetVk renderTarget;
+    renderTarget.init(dst, nullptr, nullptr, nullptr, dst->toGLLevel(params.level), params.layer, 1,
+                      RenderTargetTransience::Default);
+
+    ANGLE_TRY(startRenderPass(contextVk, &renderTarget, &destView.get(), renderPassDesc, renderArea,
                               params.aspectFlags, &params.clearValue,
                               vk::RenderPassSource::InternalUtils, &commandBuffer));
 
@@ -2493,6 +2502,7 @@ angle::Result UtilsVk::convertVertexBufferImpl(
 }
 
 angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
+                                       RenderTargetVk *renderTargetVk,
                                        const vk::ImageView *imageView,
                                        const vk::RenderPassDesc &renderPassDesc,
                                        const gl::Rectangle &renderArea,
@@ -2551,28 +2561,47 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
     if (clearValue == nullptr)
     {
         renderPassAttachmentOps.setLayouts(vk::kAttachmentIndexZero, imageAccess, imageAccess);
-        if (aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT ||
-            (aspectFlags & VK_IMAGE_ASPECT_DEPTH_BIT) != 0)
+        if (renderTargetVk != nullptr && !renderTargetVk->hasDefinedContent())
+        {
+            renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::DontCare,
+                                           vk::RenderPassStoreOp::DontCare);
+        }
+        else if (aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT ||
+                 (aspectFlags & VK_IMAGE_ASPECT_DEPTH_BIT) != 0 ||
+                 !contextVk->getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
         {
             renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::Load,
                                            vk::RenderPassStoreOp::Store);
         }
+        else if (contextVk->getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
+        {
+            renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None,
+                                           vk::RenderPassStoreOp::None);
+        }
         else
         {
-            // We should use None here, but RenderPassAttachment::finalizeLoadStore is not expecting
-            // None. We relying RenderPassAttachment::finalizeLoadStore to turn it to None.
             renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::DontCare,
                                            vk::RenderPassStoreOp::DontCare);
         }
-        if ((aspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT) != 0)
+
+        if (renderTargetVk != nullptr && !renderTargetVk->hasDefinedStencilContent())
+        {
+            renderPassAttachmentOps.setStencilOps(
+                vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None, vk::RenderPassStoreOp::None);
+        }
+        else if ((aspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT) != 0 ||
+                 !contextVk->getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
         {
             renderPassAttachmentOps.setStencilOps(
                 vk::kAttachmentIndexZero, vk::RenderPassLoadOp::Load, vk::RenderPassStoreOp::Store);
         }
+        else if (contextVk->getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
+        {
+            renderPassAttachmentOps.setStencilOps(
+                vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None, vk::RenderPassStoreOp::None);
+        }
         else
         {
-            // We should use None here, but RenderPassAttachment::finalizeLoadStore is not expecting
-            // None. We relying RenderPassAttachment::finalizeLoadStore to turn it to None.
             renderPassAttachmentOps.setStencilOps(vk::kAttachmentIndexZero,
                                                   vk::RenderPassLoadOp::DontCare,
                                                   vk::RenderPassStoreOp::DontCare);
@@ -2821,8 +2850,12 @@ angle::Result UtilsVk::clearImage(ContextVk *contextVk,
     pipelineDesc.setRasterizationSamples(dst->getSamples());
     pipelineDesc.setRenderPassDesc(renderPassDesc);
 
+    RenderTargetVk renderTarget;
+    renderTarget.init(dst, nullptr, nullptr, nullptr, dst->toGLLevel(params.dstMip),
+                      params.dstLayer, 1, RenderTargetTransience::Default);
+
     vk::RenderPassCommandBuffer *commandBuffer;
-    ANGLE_TRY(startRenderPass(contextVk, &destView.get(), renderPassDesc, renderArea,
+    ANGLE_TRY(startRenderPass(contextVk, &renderTarget, &destView.get(), renderPassDesc, renderArea,
                               VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
                               vk::RenderPassSource::InternalUtils, &commandBuffer));
 
@@ -3266,9 +3299,13 @@ angle::Result UtilsVk::depthStencilBlitResolve(
     }
     else
     {
-        ANGLE_TRY(startRenderPass(contextVk, &dstImageView, *renderPassDesc, params.renderArea,
-                                  aspectFlags, nullptr, vk::RenderPassSource::InternalUtils,
-                                  &commandBuffer));
+        RenderTargetVk renderTarget;
+        renderTarget.init(dstImage, nullptr, nullptr, nullptr, dstImageLevel, dstImageLayer, 1,
+                          RenderTargetTransience::Default);
+
+        ANGLE_TRY(startRenderPass(contextVk, &renderTarget, &dstImageView, *renderPassDesc,
+                                  params.renderArea, aspectFlags, nullptr,
+                                  vk::RenderPassSource::InternalUtils, &commandBuffer));
         ASSERT(commandBuffer != nullptr);
 
         contextVk->onDepthStencilDraw(dstImageLevel, dstImageLayer, 1, dstImage, nullptr);
@@ -3766,8 +3803,12 @@ angle::Result UtilsVk::copyImage(ContextVk *contextVk,
         std::swap(renderArea.width, renderArea.height);
     }
 
+    RenderTargetVk renderTarget;
+    renderTarget.init(dst, nullptr, nullptr, nullptr, params.dstMip, params.dstLayer, 1,
+                      RenderTargetTransience::Default);
+
     vk::RenderPassCommandBuffer *commandBuffer;
-    ANGLE_TRY(startRenderPass(contextVk, destView, renderPassDesc, renderArea,
+    ANGLE_TRY(startRenderPass(contextVk, &renderTarget, destView, renderPassDesc, renderArea,
                               VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
                               vk::RenderPassSource::InternalUtils, &commandBuffer));
 
@@ -4658,7 +4699,7 @@ angle::Result UtilsVk::generateMipmapWithDraw(ContextVk *contextVk,
                 1, currentLayer, 1, imageUsageFlags, actualFormatID, GL_NONE));
 
             vk::RenderPassCommandBuffer *commandBuffer = nullptr;
-            ANGLE_TRY(startRenderPass(contextVk, &dstImageView, renderPassDesc, renderArea,
+            ANGLE_TRY(startRenderPass(contextVk, nullptr, &dstImageView, renderPassDesc, renderArea,
                                       VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
                                       vk::RenderPassSource::InternalUtils, &commandBuffer));
 
@@ -5023,8 +5064,12 @@ angle::Result UtilsVk::drawOverlay(ContextVk *contextVk,
 
     // A potential optimization is to reuse the already open render pass if it belongs to the
     // swapchain.
+    RenderTargetVk renderTarget;
+    renderTarget.init(dst, nullptr, nullptr, nullptr, gl::LevelIndex(0), 0, 1,
+                      RenderTargetTransience::Default);
+
     vk::RenderPassCommandBuffer *commandBuffer;
-    ANGLE_TRY(startRenderPass(contextVk, destView, renderPassDesc, renderArea,
+    ANGLE_TRY(startRenderPass(contextVk, &renderTarget, destView, renderPassDesc, renderArea,
                               VK_IMAGE_ASPECT_COLOR_BIT, nullptr,
                               vk::RenderPassSource::DefaultFramebuffer, &commandBuffer));
 
@@ -5142,6 +5187,11 @@ angle::Result UtilsVk::generateFragmentShadingRate(
     vk::ImageViewHelper *shadingRateAttachmentImageViewHelper,
     const GenerateFragmentShadingRateParameters &shadingRateParameters)
 {
+    RenderTargetVk renderTarget;
+    renderTarget.init(shadingRateAttachmentImageHelper, shadingRateAttachmentImageViewHelper,
+                      nullptr, nullptr, shadingRateAttachmentImageHelper->getFirstAllocatedLevel(),
+                      0, 1, RenderTargetTransience::Default);
+
     vk::Renderer *renderer = contextVk->getRenderer();
 
     ANGLE_TRY(ensureGenerateFragmentShadingRateResourcesInitialized(contextVk));

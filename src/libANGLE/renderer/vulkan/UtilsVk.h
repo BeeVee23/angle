@@ -35,6 +35,8 @@
 
 namespace rx
 {
+class RenderTargetVk;
+
 class UtilsVk : angle::NonCopyable
 {
   public:
@@ -680,6 +682,7 @@ class UtilsVk : angle::NonCopyable
     angle::Result ensureGenerateFragmentShadingRateResourcesInitialized(ContextVk *contextVk);
 
     angle::Result startRenderPass(ContextVk *contextVk,
+                                  RenderTargetVk *renderTargetVk,
                                   const vk::ImageView *imageView,
                                   const vk::RenderPassDesc &renderPassDesc,
                                   const gl::Rectangle &renderArea,
