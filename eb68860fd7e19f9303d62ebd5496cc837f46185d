@@ -16,6 +16,23 @@
       "message": "Hi Yuly and Geoff,\nCould you please take a look?\n\nI am not super familiar with configuring LUCI bots, so please take this PR with a suspicious eyes ;-)",
       "revId": "eb68860fd7e19f9303d62ebd5496cc837f46185d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a729ca_60fe46b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-24T17:05:43Z",
+      "side": 1,
+      "message": "gclient_gn_args works the other way around - when you define a gclient variable it would create a GN arg from it.\n\nYou need to add the gclient variable in these places:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle_v2/gclient_config.py\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle/gclient_config.py\n(See checkout_angle_mesa for example).\n\nThen, in this CL, add the new gclient config alongside angle_v2_android etc.\nWe are in the middle of the migration, so there are some bots which are still configured like this:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle/builders.py;l\u003d140;drc\u003de3fb889cdebd408fa797db5ee41165eb74f9f205\nBut they are mostly compile-only, so you probably shouldn\u0027t bother with them.",
+      "revId": "eb68860fd7e19f9303d62ebd5496cc837f46185d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
