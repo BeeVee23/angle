@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026d29bf_22333adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T00:38:53Z",
+      "side": 1,
+      "message": "This is needed for the next CL to pass. Since that CL already have +2, I am making it a separate CL here.",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
