@@ -16,6 +16,24 @@
       "message": "That\u0027s an optimization, right? To flush textures if too much upload is piled up?\n\nWhat do you think about disabling that instead? Like we could ASSERT here that `drawFBOImageFallbackFromTileMemory` is false, and where we might submit at random, we make it conditional to `! tile memory is in use`",
       "revId": "4314adbbaec1b8b493b41eb8de9cf27b75fafec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a2b814_7e2b9e17",
+        "filename": "src/libANGLE/renderer/vulkan/ContextVk.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 3795,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T16:14:32Z",
+      "side": 1,
+      "message": "Its not for optimization. Its from `TextureVk::reinitImageAsRenderable()`.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/TextureVk.cpp;l\u003d3156;drc\u003d5057ee5f97babbb66b52a7d875439585d18cc70a;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "d0640f41_92c1534d",
+      "revId": "4314adbbaec1b8b493b41eb8de9cf27b75fafec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
