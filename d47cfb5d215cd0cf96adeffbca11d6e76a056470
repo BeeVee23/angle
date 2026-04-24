@@ -131,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "898acc6d_93368221",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T18:02:54Z",
+      "side": 1,
+      "message": "Understood, thanks for trying.\n\nRegardless of None vs DontCare, I think you still need that `|| !supportsNone`, otherwise without the ext DontCare doesn\u0027t turn into None.",
+      "parentUuid": "01390858_e96b8bd7",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b104cc5_9b437a5d",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 2
