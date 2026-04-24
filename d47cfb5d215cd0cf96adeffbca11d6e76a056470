@@ -95,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96db4803_49ad5750",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:49:13Z",
+      "side": 1,
+      "message": "At RP start, we can\u0027t know if the attachment is going to be unused in the end so we can\u0027t use None.\n\nTBH I still find this fragile. Turning DontCare to None is an optimization behind the back of the code. As far as the code here is concerned, using DontCare means the contents are no longer valid which is incorrect.\n\nDoes something blow up in `finalizeLoadStore` if the ops are already set to None? Otherwise it\u0027s a simple fix here to make it look correct.",
+      "parentUuid": "6d02935f_b29b1756",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b104cc5_9b437a5d",
         "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
         "patchSetId": 2
