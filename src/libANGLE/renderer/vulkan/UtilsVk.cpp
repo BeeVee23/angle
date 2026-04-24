@@ -2552,26 +2552,28 @@ angle::Result UtilsVk::startRenderPass(ContextVk *contextVk,
     {
         renderPassAttachmentOps.setLayouts(vk::kAttachmentIndexZero, imageAccess, imageAccess);
         if (aspectFlags == VK_IMAGE_ASPECT_COLOR_BIT ||
-            (aspectFlags & VK_IMAGE_ASPECT_DEPTH_BIT) != 0)
+            (aspectFlags & VK_IMAGE_ASPECT_DEPTH_BIT) != 0 ||
+            !contextVk->getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
         {
             renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::Load,
                                            vk::RenderPassStoreOp::Store);
         }
         else
         {
-            renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::DontCare,
-                                           vk::RenderPassStoreOp::DontCare);
+            renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None,
+                                           vk::RenderPassStoreOp::None);
         }
-        if ((aspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT) != 0)
+
+        if ((aspectFlags & VK_IMAGE_ASPECT_STENCIL_BIT) != 0 ||
+            !contextVk->getFeatures().supportsRenderPassLoadStoreOpNone.enabled)
         {
             renderPassAttachmentOps.setStencilOps(
                 vk::kAttachmentIndexZero, vk::RenderPassLoadOp::Load, vk::RenderPassStoreOp::Store);
         }
         else
         {
-            renderPassAttachmentOps.setStencilOps(vk::kAttachmentIndexZero,
-                                                  vk::RenderPassLoadOp::DontCare,
-                                                  vk::RenderPassStoreOp::DontCare);
+            renderPassAttachmentOps.setStencilOps(
+                vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None, vk::RenderPassStoreOp::None);
         }
     }
     else
