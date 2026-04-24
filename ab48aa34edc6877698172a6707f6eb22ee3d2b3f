@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ac1eb5_91feda36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T14:18:32Z",
+      "side": 1,
+      "message": "nit: Missing verb",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "ab48aa34edc6877698172a6707f6eb22ee3d2b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d823a2ad_72031db5",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T14:18:32Z",
+      "side": 1,
+      "message": "In a follow up CL, please consider splitting the code in `getWorkGroupInfo` such that the validation part is in `validationCL.cpp`, and then the function itself assumes valid args and has a `void` return value.",
+      "revId": "ab48aa34edc6877698172a6707f6eb22ee3d2b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
