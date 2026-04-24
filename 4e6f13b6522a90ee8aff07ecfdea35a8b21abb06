@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183ec1bd_1ef3165b",
+        "filename": "src/libANGLE/renderer/vulkan/CLProgramVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T14:32:18Z",
+      "side": 1,
+      "message": "nit: we reserve `auto` for nested+templated types like iterators\n\n```suggestion\n                    uint32_t size \u003d reflectionData.spvIntLookup[spvInstr.words[6]];\n```",
+      "revId": "4e6f13b6522a90ee8aff07ecfdea35a8b21abb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e95a21d_2783724a",
+        "filename": "src/libANGLE/validationCL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T14:32:18Z",
+      "side": 1,
+      "message": "Another case of why it would be good idea to split the `getInfoULong` validation vs functionality logic so validation can have its own thing, and elsewhere you can call the function without worrying about failures.",
+      "revId": "4e6f13b6522a90ee8aff07ecfdea35a8b21abb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
