@@ -427,9 +427,20 @@ angle::Result Image11::copyFromFramebuffer(const gl::Context *context,
     {
         size_t bufferSize = destFormatInfo.pixelBytes * sourceArea.width * sourceArea.height;
         angle::MemoryBuffer *memoryBuffer = nullptr;
-        if (context->getZeroFilledBuffer(bufferSize, &memoryBuffer))
+        if (context->getScratchMemoryBuffer(bufferSize, &memoryBuffer))
         {
             GLuint memoryBufferRowPitch = destFormatInfo.pixelBytes * sourceArea.width;
+
+            if (destD3D11Format.dataInitializerFunction)
+            {
+                destD3D11Format.dataInitializerFunction(sourceArea.width, sourceArea.height, 1,
+                                                        memoryBuffer->data(), memoryBufferRowPitch,
+                                                        0);
+            }
+            else
+            {
+                memoryBuffer->fill(0);
+            }
 
             result = mRenderer->readFromAttachment(
                 context, *srcAttachment, sourceArea, destFormatInfo.format, destFormatInfo.type,
