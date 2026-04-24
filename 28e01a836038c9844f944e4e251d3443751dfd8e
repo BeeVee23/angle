@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff6d29a_f8994397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T18:49:47Z",
+      "side": 1,
+      "message": "@geofflang@chromium.org PTAL again. Moved the no-angle-internal check to somewhere not run by the egl-import-into-texstorage path, that\u0027s all.",
+      "revId": "28e01a836038c9844f944e4e251d3443751dfd8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
