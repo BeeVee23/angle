@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ba3c2c_ac0fb419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T08:46:54Z",
+      "side": 1,
+      "message": "Hi Yuly and Geoff,\nCould you please take a look?\n\nI am not super familiar with configuring LUCI bots, so please take this PR with a suspicious eyes ;-)",
+      "revId": "eb68860fd7e19f9303d62ebd5496cc837f46185d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
