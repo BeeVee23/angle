@@ -16,6 +16,23 @@
       "message": "This is needed for the next CL to pass. Since that CL already have +2, I am making it a separate CL here.",
       "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352a3a95_c0abf616",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T14:47:14Z",
+      "side": 1,
+      "message": "Even if we turn it into NONE/NONE later, this is not correct here because DONT_CARE is a destructive op.\n\nI think the `if`s should be something like:\n\n```\nif (aspect || !supportsNone) use_load_store()\nelse use_none_none()\n```",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
