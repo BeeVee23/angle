@@ -1874,6 +1874,10 @@ class WriteDescriptorDescs
 
     void updateDynamicDescriptorsCount();
 
+    void initInputAttachments(const gl::ProgramExecutable &executable,
+                              const ShaderInterfaceVariableInfoMap &variableInfoMap,
+                              uint32_t maxColorCount);
+
     size_t size() const { return mDescs.size(); }
     bool empty() const { return mDescs.size() == 0; }
 
@@ -1881,6 +1885,8 @@ class WriteDescriptorDescs
     {
         return mDescs[bindingIndex];
     }
+
+    WriteDescriptorDesc &operator[](uint32_t bindingIndex) { return mDescs[bindingIndex]; }
 
     size_t getTotalDescriptorCount() const { return mCurrentInfoIndex; }
     size_t getDynamicDescriptorSetCount() const { return mDynamicDescriptorSetCount; }
@@ -2127,6 +2133,13 @@ class DescriptorSetDescBuilder final
                                          const FramebufferVk *framebufferVk,
                                          const WriteDescriptorDescs &writeDescriptorDescs);
 
+    angle::Result updateInputAttachments(ContextVk *contextVk,
+                                         const gl::ProgramExecutable &executable,
+                                         const ShaderInterfaceVariableInfoMap &variableInfoMap,
+                                         const FramebufferVk *framebufferVk,
+                                         WriteDescriptorDescs &writeDescriptorDescs,
+                                         gl::AttachmentsMask *currentMaskOut);
+
     // Specialized update for textures.
     void updatePreCacheActiveTextures(Context *context,
                                       const gl::ProgramExecutable &executable,
@@ -2138,6 +2151,8 @@ class DescriptorSetDescBuilder final
     size_t getDynamicOffsetsSize() const { return mDynamicOffsets.size(); }
 
     const DescriptorDescHandles *getHandles() const { return mHandles.data(); }
+
+    void resetDescriptorRange(size_t start, size_t count);
 
   private:
     void updateInputAttachment(Context *context,
