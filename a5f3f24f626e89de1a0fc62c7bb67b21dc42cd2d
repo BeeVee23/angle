@@ -1,0 +1,271 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe18623_a3f5d8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Mostly looking good, pretty happy to see this 😊 I have some nits and some simplifications, but otherwise pretty much what I expected it would look like.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e543dd_b112b42f",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "No",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cc2a52_c3a0331b",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "```suggestion\n    // Note: std::unordered_map is used instead of angle::HashMap because references to map values should remain valid after modification\n    std::unordered_map\u003cuint32_t, ProgramInfo\u003e mGraphicsProgramInfos;\n    ProgramInfo mComputeProgramInfo;\n\n    // Pipeline caches.  The pipelines are tightly coupled with the shaders they are created for, so\n    // they live in the program executable.  With VK_EXT_graphics_pipeline_library, the pipeline is\n    // divided in subsets; the \"shaders\" subset is created based on the shaders, so its cache lives\n    // in the program executable.  The \"vertex input\" and \"fragment output\" pipelines are\n    // independent, and live in the context.\n    // Note: std::unordered_map is used instead of angle::HashMap because references to map values should remain valid after modification    std::unordered_map\u003cuint32_t, CompleteGraphicsPipelineCache\u003e mCompleteGraphicsPipelines;\n    std::unordered_map\u003cuint32_t, ShadersGraphicsPipelineCache\u003e mShadersGraphicsPipelines;\n```",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 89
+      },
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edea942f_df2035c2",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Unfortunately we can\u0027t rely on C++20 just yet. We do have utils for bit manipulation in `mathutils.h` and others.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ee82b2_c7bb6217",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Outputs are not _varyings_. I see why you need this, but there\u0027s a better solution. Similar to `SpirvMultisampleTransformer::visitVariable()`, you can visit the variables and extract which ones are fragment shader outputs during transformation. Then you wouldn\u0027t need to walk _all_ the IDs just to find one output.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011d071a_855361f4",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "If this type already exists, this leads to a SPIR-V validation error. Could you please add a test where there\u0027s dithering and the shader already has a `float[4]` to repro this?\n\nYou can then pre-declare this type and give it a reserved ID to avoid this problem.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11dc8dad_4557957d",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "If the test above has `float[4]` as a local variable, we can also see if this duplicate type declaration is ok.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d80e646_76b5da43",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3643,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "You could also predeclare this",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766f16aa_23a98bbd",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Feel free to predeclare these too, they are super common",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a42aa5_127204e4",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Slightly less code:\n\n```suggestion\n    //  %fragCoord \u003d OpLoad %vec2 %gl_FragCoord\n    //  %fragCoordUint \u003d OpConvertFToU %uvec2 %fragCoord\n    //  %fragCoordAND1 \u003d OpBitwiseAnd %uvec2 %fragCoordUint %uvec2_1_1\n    //  %fragCoordX \u003d OpCompositeExtract %float %fragCoordAND1 %0\n    ...\n    //  %fragCoordY \u003d OpCompositeExtract %float %fragCoordAND1 %1\n```",
+      "range": {
+        "startLine": 3698,
+        "startChar": 0,
+        "endLine": 3702,
+        "endChar": 75
+      },
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4a69db_c6d65915",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "nit: for easier `grep`pability\n\n```suggestion\n    DitheredOutputType ditherType : 2;\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2b22a0_77a6349e",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Could you please confirm that some test exists where the format is dither-worthy and the color output is an array?",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2d8998_92ddf970",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "This can be quite small, right? We support up to 8 attachments, so it can be packed with the other bits above.\n\nAlso to make it clear it only applies to fragment outputs (which also cannot be arrays of arrays):\n\n```suggestion\n    uint32_t fragmentOutputArraySize;\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7f59d8_a30749e3",
+        "filename": "src/tests/gl_tests/SixteenBppTextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "```suggestion\n    // Stricter pixel check where dithering is supported by the driver or emulated.\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dead9208_e3b09f3a",
+        "filename": "src/tests/gl_tests/SixteenBppTextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:30:46Z",
+      "side": 1,
+      "message": "Not sure if this is too strict, but as long as it passes everywhere, maybe we could check that RGBA8 is not dithered?\n\n```suggestion\n    EXPECT_PIXEL_COLOR_NEAR(w - 1, h - 1, topRightColor, maxError);\n    ditheringPixelCheck(false, w, h);\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
