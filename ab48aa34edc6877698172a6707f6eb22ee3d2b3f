@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4cdfad_b20bdfc4",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-24T20:23:30Z",
+      "side": 1,
+      "message": "This is dangerous, IMO. Better to just duplicate the assignments.",
+      "range": {
+        "startLine": 289,
+        "startChar": 16,
+        "endLine": 289,
+        "endChar": 32
+      },
+      "revId": "ab48aa34edc6877698172a6707f6eb22ee3d2b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d823a2ad_72031db5",
         "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
         "patchSetId": 1
