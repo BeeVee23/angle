@@ -16,6 +16,132 @@
       "message": "Hi Arthur, in this CL i\u0027ve added some methods to ANGLE\u0027s Span that i thought could help during the spanification. Could you take a look?",
       "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862f6fe5_4465d99b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:06:33Z",
+      "side": 1,
+      "message": "Thanks Sergio!",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819d9cd0_46f5335c",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:06:33Z",
+      "side": 1,
+      "message": "Compared to Chrome:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/containers/span.h?q\u003dbase::span\u0026ss\u003dchromium\n\nIt seems to me you are trying to handle dynamic extent inside the constant evaluated path. By definition, it is not known at compile time, so it can\u0027 be constant evaluated.\n\nWhy aren\u0027t we using a straight copy from chromium?",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6759abe8_a565979a",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:06:33Z",
+      "side": 1,
+      "message": "I think Chromium forgot to add bound checks here. That\u0027s doesn\u0027t looks safe.\n\nI am going to patch Chromium, but could you please add them here?",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716aef92_6bb0cf42",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:06:33Z",
+      "side": 1,
+      "message": "Note that I think we should never use `copy_from_nonoverlapping`. I strongly believe it isn\u0027t more performant. We have both in Chrome for historical reasons that aren\u0027t valid anymore.\n\nFor trivial type, copy \u0026 copy_backward would both decay into __builtin_memmove. For non-trivial type, we would get a different execution, but that wouldn\u0027t matter: very old CPUs were slightly better at predicting and prefetching forward memory accesses than backward ones. However, modern CPU hardware prefetchers are good at recognizing both directions.\n\nHappy to keep it if we believe it will be used, but I would warn @geofflang@chromium.org \u0026 @syoussefi@chromium.org not to use them aggressively, especially without any proof this is improving something.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 71
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b3c152_62ce8b1a",
+        "filename": "src/common/span_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:06:33Z",
+      "side": 1,
+      "message": "Can you test `copy_from` with overlapping ranges, in both directions?\n```\nunsigned int data[5] \u003d {1, 2, 3, 4, 5};\nSpan\u003cunsigned int\u003e sp(data);\n\n// Test copy forward (dest \u003c\u003d src)\nsp.first\u003c4\u003e().copy_from(sp.last\u003c4\u003e())\n```",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5278af7_8e0df770",
+        "filename": "src/common/span_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:06:33Z",
+      "side": 1,
+      "message": "Maybe we should test the constexpr branch from copy_from?\n```\nconstexpr bool TestConstexprCopy() {\n    int src[] \u003d {1, 2, 3};\n    int dst[] \u003d {0, 0, 0};\n    Span\u003cconst int\u003e s_src(src);\n    Span\u003cint\u003e s_dst(dst);\n    s_dst.copy_from(s_src);\n    return s_dst[0] \u003d\u003d 1 \u0026\u0026 s_dst[2] \u003d\u003d 3;\n}\nstatic_assert(TestConstexprCopy());\n```",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
