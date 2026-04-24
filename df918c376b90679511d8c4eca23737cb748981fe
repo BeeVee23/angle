@@ -141,6 +141,30 @@
       },
       "revId": "df918c376b90679511d8c4eca23737cb748981fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd343e0e_ba70ca3a",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-24T16:40:59Z",
+      "side": 1,
+      "message": "It\u0027s OK, as long as we have an alert this seems fine.\nProbably it\u0027s good if a human inspects what changed.",
+      "parentUuid": "b3b3a506_eecc9236",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "df918c376b90679511d8c4eca23737cb748981fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
