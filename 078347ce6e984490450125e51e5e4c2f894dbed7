@@ -16,6 +16,23 @@
       "message": "PTAL\n\nSee https://chromium-review.git.corp.google.com/c/angle/angle/+/7783584/comment/81f5364d_00fed465/ for more context about why I think this is safe.",
       "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff37763_493da614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-24T16:36:26Z",
+      "side": 1,
+      "message": "Could you please also remove from scripts/roll_chromium_deps.py?",
+      "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
