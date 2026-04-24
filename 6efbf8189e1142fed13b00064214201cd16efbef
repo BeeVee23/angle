@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcfed1a5_c6c7c93a",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:46:17Z",
+      "side": 1,
+      "message": "We have downstream users still at C++17, they\u0027ll probably complain about this. Be prepared for a revert.",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0f0663_473e9cd9",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:46:17Z",
+      "side": 1,
+      "message": "There are no intermediate copies in the implementation FWIW.",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7cc3bdc_00e339f0",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:46:17Z",
+      "side": 1,
+      "message": "I _highly_ doubt we end up making span copies of overlapping regions, let alone them being `constexpr`... Every other line in this `if` is working around something or other, and I\u0027m not sure it\u0027s worth the trouble.\n\nHow about detecting that and `static_assert` (is that possible?) so it just fails to compile and then this becomes `std::ranges::copy`? You can add a link to this patchset over the `static_assert` in case we ever need this code.",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "819d9cd0_46f5335c",
         "filename": "src/common/span.h",
         "patchSetId": 1
@@ -118,6 +169,30 @@
       "writtenOn": "2026-04-24T12:06:33Z",
       "side": 1,
       "message": "Note that I think we should never use `copy_from_nonoverlapping`. I strongly believe it isn\u0027t more performant. We have both in Chrome for historical reasons that aren\u0027t valid anymore.\n\nFor trivial type, copy \u0026 copy_backward would both decay into __builtin_memmove. For non-trivial type, we would get a different execution, but that wouldn\u0027t matter: very old CPUs were slightly better at predicting and prefetching forward memory accesses than backward ones. However, modern CPU hardware prefetchers are good at recognizing both directions.\n\nHappy to keep it if we believe it will be used, but I would warn @geofflang@chromium.org \u0026 @syoussefi@chromium.org not to use them aggressively, especially without any proof this is improving something.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 71
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eccefa2_ff56a686",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-24T17:46:17Z",
+      "side": 1,
+      "message": "As far as I\u0027m concerned, we can add an assert that the regions are never overlapping, and reduce the entire thing to `std::ranges::copy`.\n\nI don\u0027t believe we have a use case for overlapping copies really. Like, maybe our vector implementation may need overlapping copies (e.g. if inserting or removing in the middle of vector), but then it can do `copy` / `copy_backward` itself without going through span first.",
+      "parentUuid": "716aef92_6bb0cf42",
       "range": {
         "startLine": 322,
         "startChar": 0,
