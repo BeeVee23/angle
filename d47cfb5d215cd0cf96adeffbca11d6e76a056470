@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f43c5f_c6e3f426",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T19:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ed479d_4f8eecfa",
+      "range": {
+        "startLine": 16,
+        "startChar": 57,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae6e899_b9701380",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-24T17:47:03Z",
       "side": 1,
       "message": "typo: `iand` -\u003e `and`",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec68e191_bca47ed4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T19:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae6e899_b9701380",
       "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -147,6 +189,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8542961_f48d98dc",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T19:45:36Z",
+      "side": 1,
+      "message": "RenderPassAttachment::finalizeLoadStore() is not expecting LoadNone. See https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/libANGLE/renderer/vulkan/vk_helpers.cpp;l\u003d835?q\u003dRenderPassAttachment::finalizeLoadStore\u0026ss\u003dchromium. Lets use DontCare for now and rely on finalizeLoadStore() to turn it into None, just as how FramebufferVk::startRenderPass works.",
+      "parentUuid": "898acc6d_93368221",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b104cc5_9b437a5d",
@@ -160,6 +220,30 @@
       "writtenOn": "2026-04-24T17:47:03Z",
       "side": 1,
       "message": "Can we add a comment here explaning why we can\u0027t pass `aspectFlags` to `onImageReadSubresources()`?",
+      "range": {
+        "startLine": 4103,
+        "startChar": 32,
+        "endLine": 4103,
+        "endChar": 55
+      },
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9650af71_01b798bf",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4103,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T19:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b104cc5_9b437a5d",
       "range": {
         "startLine": 4103,
         "startChar": 32,
