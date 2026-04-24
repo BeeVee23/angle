@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7911f070_41292bd2",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-24T20:19:52Z",
+      "side": 1,
+      "message": "If the above `if` is not true, no entry in `devices` will be set. I think this condition needs to be inside the above `if` block.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 13
+      },
+      "revId": "cdeb1b216479437243b1af4035924d269a0bf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e996d2c_19472e59",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-24T20:19:52Z",
+      "side": 1,
+      "message": "Should `found` only be incrimented if we assign `devices[found]`? Otherwise there will be uninitialized gaps in `devices`.\n\nSame for the above case.",
+      "range": {
+        "startLine": 218,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "cdeb1b216479437243b1af4035924d269a0bf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
