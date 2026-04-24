@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c303b8a5_ac37c045",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T12:47:16Z",
+      "side": 1,
+      "message": "I read Chromium too quickly:\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/containers/span.h;l\u003d1224;drc\u003de7e1a3be8c621322129fa519118d8291acc467e4\n\nOnly this patch is missing:\n```\n    CHECK(size() \u003d\u003d other.size());\n```",
+      "parentUuid": "6759abe8_a565979a",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "716aef92_6bb0cf42",
         "filename": "src/common/span.h",
         "patchSetId": 1
