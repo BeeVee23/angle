@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff668951_5d8a1f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T08:32:01Z",
+      "side": 1,
+      "message": "Done!\n\nI am not a committer, so I lost all votes ;-)",
+      "revId": "913cc6a49ab39311ac90abd7d4dcec3e33622fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

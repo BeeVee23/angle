@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48b2145_69397fe9",
+        "filename": "DEPS",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T08:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b56853a_4eacbe9b",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "d934a4aa10527bf93b9c33df019008709b6870b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "179997a7_e3c6a3b1",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-23T16:50:42Z",
       "side": 1,
       "message": "I think we\u0027d want `not build_with_chromium and checkout_angle_partition_alloc` here.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 18,
+        "endLine": 1004,
+        "endChar": 48
+      },
+      "revId": "d934a4aa10527bf93b9c33df019008709b6870b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e2715f_0efa445b",
+        "filename": "DEPS",
+        "patchSetId": 9
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2026-04-24T08:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179997a7_e3c6a3b1",
       "range": {
         "startLine": 1004,
         "startChar": 18,
