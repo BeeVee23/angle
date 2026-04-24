@@ -16,6 +16,24 @@
       "message": "Done!\n\nI am not a committer, so I lost all votes ;-)",
       "revId": "913cc6a49ab39311ac90abd7d4dcec3e33622fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec303902_2054eced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-24T16:10:42Z",
+      "side": 1,
+      "message": "Fixed, you\u0027re a committer now.",
+      "parentUuid": "ff668951_5d8a1f86",
+      "revId": "913cc6a49ab39311ac90abd7d4dcec3e33622fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
