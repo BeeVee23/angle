@@ -33,6 +33,24 @@
       "message": "Even if we turn it into NONE/NONE later, this is not correct here because DONT_CARE is a destructive op.\n\nI think the `if`s should be something like:\n\n```\nif (aspect || !supportsNone) use_load_store()\nelse use_none_none()\n```",
       "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d02935f_b29b1756",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2563,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-24T16:08:37Z",
+      "side": 1,
+      "message": "That is handled in `RenderPassAttachment::finalizeLoadStore`, where we turn DontCare into None. If you look at `FramebufferVk::startNewRenderPass() where the usual renderPass is started, we only use Clear/Load/Store or DontCare. This is essentially mirroring that but a simpler version.",
+      "parentUuid": "352a3a95_c0abf616",
+      "revId": "d47cfb5d215cd0cf96adeffbca11d6e76a056470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
