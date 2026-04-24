@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ca67d4_00d99c13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-24T03:21:59Z",
+      "side": 1,
+      "message": "Hi Arthur, in this CL i\u0027ve added some methods to ANGLE\u0027s Span that i thought could help during the spanification. Could you take a look?",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
