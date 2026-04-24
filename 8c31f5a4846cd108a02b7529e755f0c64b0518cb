@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "12a2168c_7b787ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543187
+      },
+      "writtenOn": "2026-04-24T00:04:55Z",
+      "side": 1,
+      "message": "Note: I think this fix is not mandatory anymore. There was already a fix at higher level layer in chrome. Please see my comment in the bug.",
+      "revId": "8c31f5a4846cd108a02b7529e755f0c64b0518cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b1656a59_85acb214",
         "filename": "src/tests/gl_tests/OcclusionQueriesTest.cpp",
         "patchSetId": 2
