@@ -3004,6 +3004,7 @@ angle::Result ContextVk::handleDirtyGraphicsTransformFeedbackBuffersExtension(
     // Issue necessary barriers for the transform feedback buffers.
     for (size_t bufferIndex = 0; bufferIndex < bufferCount; ++bufferIndex)
     {
+        WARN() << "BUFFER INDEX " << bufferIndex << "/" << bufferCount;
         vk::BufferHelper *bufferHelper = buffers[bufferIndex];
         ASSERT(bufferHelper);
         mRenderPassCommands->bufferWrite(this, VK_ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT,

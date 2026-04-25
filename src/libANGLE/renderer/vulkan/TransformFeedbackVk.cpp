@@ -52,6 +52,29 @@ void TransformFeedbackVk::onDestroy(const gl::Context *context)
     releaseCounterBuffers(contextVk);
 }
 
+void TransformFeedbackVk::clearCachedBuffers(ContextVk *contextVk)
+{
+    // TODO: This results in VVL on some devices in:
+    // handleDirtyGraphicsTransformFeedbackBuffersExtension()
+    vk::BufferHelper &nullBuffer = contextVk->getEmptyBuffer();
+    for (vk::BufferHelper *&bufferHelper : mBufferHelpers)
+    {
+        bufferHelper = &nullBuffer;
+    }
+    for (VkBuffer &buffer : mBufferHandles)
+    {
+        buffer = nullBuffer.getBuffer().getHandle();
+    }
+    for (VkDeviceSize &offset : mBufferOffsets)
+    {
+        offset = 0;
+    }
+    for (VkDeviceSize &size : mBufferSizes)
+    {
+        size = nullBuffer.getSize();
+    }
+}
+
 void TransformFeedbackVk::releaseCounterBuffers(vk::Context *context)
 {
     for (vk::BufferHelper &bufferHelper : mCounterBufferHelpers)
@@ -156,6 +179,10 @@ angle::Result TransformFeedbackVk::end(const gl::Context *context)
 
     contextVk->onEndTransformFeedback();
 
+    // The cached buffer parameters are cleared in the end, so they are no longer accessible by
+    // switching to an older program using these buffers during a pause (although such a switch
+    // should be blocked due to ValidateResumeTransformFeedback()).
+    clearCachedBuffers(contextVk);
     releaseCounterBuffers(contextVk);
 
     return angle::Result::Continue;
@@ -173,6 +200,85 @@ angle::Result TransformFeedbackVk::resume(const gl::Context *context)
     const gl::ProgramExecutable *executable = contextVk->getState().getProgramExecutable();
     ASSERT(executable);
     size_t xfbBufferCount = executable->getTransformFeedbackBufferCount();
+
+    //    // ===================================================================
+    //    // POC INSTRUMENTATION: Stale-cache detector.
+    //    //
+    //    // At this point xfbBufferCount comes from the *currently bound* program.
+    //    // If a compromised renderer (or ANGLE's missing program-identity check
+    //    // in ValidateResumeTransformFeedback) lets a program switch slip through
+    //    // between begin() and resume(), xfbBufferCount can exceed the count that
+    //    // the most recent begin() initialised. mBufferHandles[i] / mBufferOffsets[i]
+    //    // for the surplus slots then carry whatever the *previous* TF session left
+    //    // behind -- and end() resets the observer bindings so a glBufferData()
+    //    // between sessions never reaches onSubjectStateChange() to refresh them.
+    //    //
+    //    // On the native VK_EXT_transform_feedback path the branch below is
+    //    // skipped, so those stale VkBuffer handles + suballocation offsets are
+    //    // handed straight to vkCmdBindTransformFeedbackBuffersEXT in
+    //    // ContextVk::handleDirtyGraphicsTransformFeedbackBuffersExtension.
+    //    // The freed suballocation may by then back an unrelated GL buffer.
+    //    //
+    //    // This check fires *before* the path-dependent refresh, so it
+    //    // demonstrates the stale state on the emulated path too -- the only
+    //    // difference is that emulation happens to overwrite it on line ~192.
+    //    // ===================================================================
+    //    for (size_t i = 0; i < xfbBufferCount; ++i)
+    //    {
+    //        const gl::OffsetBindingPointer<gl::Buffer> &binding = mState.getIndexedBuffer(i);
+    //        if (!binding.get())
+    //        {
+    //            continue;
+    //        }
+    //        BufferVk *bufferVk = vk::GetImpl(binding.get());
+    //        if (!bufferVk->isBufferValid())
+    //        {
+    //            continue;
+    //        }
+    //        vk::BufferHelper &fresh = bufferVk->getBuffer();
+    //       VkBuffer freshHandle    = fresh.getBuffer().getHandle();
+    //        VkDeviceSize freshOfs   = static_cast<VkDeviceSize>(binding.getOffset()) +
+    //        fresh.getOffset(); if (mBufferHandles[i] != freshHandle || mBufferOffsets[i] !=
+    //        freshOfs)
+    //        {
+    //            fprintf(stderr,
+    //                    "\n"
+    //                    "============================================================\n"
+    //                    " POC: STALE TransformFeedbackVk CACHE AT resume()\n"
+    //                    "------------------------------------------------------------\n"
+    //                    " slot                   : %zu\n"
+    //                    " xfbBufferCount (cur prg): %zu\n"
+    //                    " cached HELPER        : %p\n"
+    //                    " current HELPER        : %p\n"
+    //                    " cached VkBuffer        : %p\n"
+    //                    " current VkBuffer       : %p\n"
+    //                    " cached offset          : %llu\n"
+    //                    " current offset         : %llu\n"
+    //                    " cached size            : %llu\n"
+    //                    " native VK_EXT_tf path  : %s\n"
+    //                    "------------------------------------------------------------\n"
+    //                    " On the native VK_EXT_transform_feedback path these stale\n"
+    //                    " values are passed to vkCmdBindTransformFeedbackBuffersEXT\n"
+    //                    " (ContextVk.cpp ~3019) and the GPU writes XFB output into a\n"
+    //                    " suballocation that BufferVk::acquireBufferHelper already\n"
+    //                    " released back to the pool.\n"
+    //                    "============================================================\n",
+    //                    i, xfbBufferCount,(void*)mBufferHelpers[i], (void*)&fresh, (void
+    //                    *)mBufferHandles[i], (void *)freshHandle, (unsigned long
+    //                    long)mBufferOffsets[i], (unsigned long long)freshOfs, (unsigned long
+    //                    long)mBufferSizes[i],
+    //                    contextVk->getFeatures().supportsTransformFeedbackExtension.enabled ?
+    //                    "YES"
+    //                                                                                         :
+    //                                                                                         "no");
+    //            fflush(stderr);
+    //            ANGLE_CRASH();
+    //        }
+    //        else
+    //        {
+    //            WARN() << "MATCH at " << i << "!";
+    //        }
+    //    }
 
     if (contextVk->getFeatures().emulateTransformFeedback.enabled)
     {
