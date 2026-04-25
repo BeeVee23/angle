@@ -53,6 +53,8 @@ class TransformFeedbackState final : angle::NonCopyable
     GLsizeiptr mVertexCapacity;
 
     Program *mProgram;
+    ProgramPipeline *mProgramPipeline;
+    ShaderMap<ShaderProgramID> mPPOPrograms;
 
     std::vector<OffsetBindingPointer<Buffer>> mIndexedBuffers;
 };
@@ -88,6 +90,10 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
     void onVerticesDrawn(const Context *context, GLsizei count, GLsizei primcount);
 
     bool hasBoundProgram(ShaderProgramID program) const;
+    bool hasBoundProgramPipeline(ProgramPipelineID programPipeline) const;
+    bool hasSamePPOPrograms(ProgramPipeline *programPipeline) const;
+    bool hasProgram() const { return mState.mProgram != nullptr; }
+    bool hasProgramPipeline() const { return mState.mProgramPipeline != nullptr; }
 
     angle::Result bindIndexedBuffer(const Context *context,
                                     size_t index,
@@ -116,6 +122,8 @@ class TransformFeedback final : public RefCountObject<TransformFeedbackID>, publ
 
   private:
     void bindProgram(const Context *context, Program *program);
+    void bindProgramPipeline(const Context *context, ProgramPipeline *programPipeline);
+    void bindPPOPrograms(ProgramPipeline *programPipeline);
     void recomputeVertexCapacity(const Context *context);
 
     TransformFeedbackState mState;
