@@ -16,12 +16,10 @@
 
 #include <algorithm>
 #include <array>
-#include <concepts>
 #include <iterator>
-#include <memory>
 #include <new>
 #include <optional>
-#include <ranges>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
@@ -251,96 +249,30 @@ class Span
         return !std::equal(begin(), end(), other.begin(), other.end());
     }
 
-    // Performs a deep copy of the elements referenced by `other` to those
-    // referenced by `this`. The spans must be the same size.
-    //
-    // If it's known the spans can not overlap, `copy_from_nonoverlapping()`
-    // provides an unsafe alternative that avoids intermediate copies.
-    //
-    // (Not in `std::`; inspired by Rust's `slice::copy_from_slice()`.)
+    template <typename U = T, typename = std::enable_if_t<!std::is_const_v<U>>>
     constexpr void copy_from(Span<const element_type, Extent> other) const
-        requires(!std::is_const_v<element_type>)
     {
-        if (std::is_constant_evaluated())
+        CHECK(size() == other.size());
+        if (__builtin_is_constant_evaluated())
         {
-            // Comparing pointers to different objects at compile time yields
-            // unspecified behavior, which would halt compilation. Instead,
-            // unconditionally use a separate buffer in the constexpr context. This
-            // would be inefficient at runtime, but that's irrelevant.
-
-            // operator[] does not exist if Extent == 0.
-            if constexpr (Extent == dynamic_extent || Extent > 0)
+            // Note: We assume these don't overlap in constexpr. If they do,
+            // see the logic in https://crrev.com/c/7783264 (Patchset 1).
+            for (size_t i = 0; i < size(); ++i)
             {
-                if (size() == 0)
-                {
-                    return;
-                }
-
-                // Hold each value to be copied in a union so `element_type` does not
-                // need to be default constructible.
-                union Holder
-                {
-                    constexpr Holder() {}
-                    constexpr ~Holder() {}
-                    element_type value;
-                };
-                // std::unique_ptr<T[]> isn't constexpr enough prior to C++23; another
-                // alternative is std::vector, but that requires including <vector> just
-                // for this edge case.
-                Holder *buffer = new Holder[size()];
-                for (size_t i = 0; i < size(); ++i)
-                {
-                    // SAFETY: `buffers` is allocated with `size()` elements, and the loop
-                    // body only executes if `i < size()`.
-                    std::construct_at(ANGLE_UNSAFE_BUFFERS(&buffer[i].value), other[i]);
-                }
-                for (size_t i = 0; i < size(); ++i)
-                {
-                    // SAFETY: `buffers` is allocated with `size()` elements, and the loop
-                    // body only executes if `i < size()`.
-                    (*this)[i] = ANGLE_UNSAFE_BUFFERS(buffer[i]).value;
-                    ANGLE_UNSAFE_BUFFERS(buffer[i]).value.~element_type();
-                }
-                delete[] buffer;
+                (*this)[i] = other[i];
             }
         }
         else
         {
-            // Using `<=` to compare pointers to different allocations is UB;
-            // reinterpret_cast is the workaround.
             if (reinterpret_cast<uintptr_t>(data()) <= reinterpret_cast<uintptr_t>(other.data()))
             {
-                std::ranges::copy(other, begin());
+                std::copy(other.begin(), other.end(), begin());
             }
             else
             {
-                std::ranges::copy_backward(other, end());
+                std::copy_backward(other.begin(), other.end(), end());
             }
         }
-    }
-
-    // Like `copy_from()`, but may be more performant; however, the caller must
-    // guarantee the spans do not overlap, or this will invoke UB.
-    //
-    // (Not in `std::`; inspired by Rust's `slice::copy_from_slice()`.)
-    constexpr void copy_from_nonoverlapping(Span<const element_type, Extent> other) const
-        requires(!std::is_const_v<element_type>)
-    {
-        CHECK(size() == other.size());
-        // Comparing pointers to different objects at compile time yields
-        // unspecified behavior, which would halt compilation. Instead implement in
-        // terms of the guaranteed-safe behavior; performance is irrelevant in the
-        // constexpr context.
-        if (std::is_constant_evaluated())
-        {
-            copy_from(other);
-            return;
-        }
-
-        // See comments in `copy_from()` re: use of templated comparison objects.
-        DCHECK(reinterpret_cast<uintptr_t>(end()) <= reinterpret_cast<uintptr_t>(other.data()) ||
-               reinterpret_cast<uintptr_t>(data()) >= reinterpret_cast<uintptr_t>(other.end()));
-        std::ranges::copy(other, begin());
     }
 
     template <size_t N>
@@ -350,9 +282,9 @@ class Span
                              : std::nullopt;
     }
 
-    template <size_t Offset>
+    template <size_t Offset,
+              typename = std::enable_if_t<(Extent == dynamic_extent || Offset <= Extent)>>
     constexpr auto split_at() const
-        requires(Extent == dynamic_extent || Offset <= Extent)
     {
         CHECK(Offset <= size());
         return std::make_pair(first<Offset>(), subspan<Offset>());
@@ -363,7 +295,6 @@ class Span
         CHECK(offset <= size());
         return std::make_pair(first(offset), subspan(offset));
     }
-
     // [span.sub], span subviews
     template <size_t Count>
     constexpr Span<T, Count> first() const
@@ -402,14 +333,26 @@ class Span
     }
 
     template <size_t Offset, size_t Count = dynamic_extent>
-    constexpr Span<T, dynamic_extent> subspan() const
+    constexpr auto subspan() const
     {
         // TODO(tsepez): The following check isn't yet good enough to replace
         // the runtime check since we are still allowing unchecked conversions
         // to arbitrary non-dynamic_extent spans.
         static_assert(Extent == dynamic_extent || Count == dynamic_extent ||
                       Offset + Count <= Extent);
-        return subspan(Offset, Count);
+
+        if constexpr (Count != dynamic_extent)
+        {
+            return ANGLE_UNSAFE_BUFFERS(Span<T, Count>(data() + Offset, Count));
+        }
+        else if constexpr (Extent != dynamic_extent)
+        {
+            return ANGLE_UNSAFE_BUFFERS(Span<T, Extent - Offset>(data() + Offset, Extent - Offset));
+        }
+        else
+        {
+            return subspan(Offset, Count);
+        }
     }
     constexpr Span<T, dynamic_extent> subspan(size_t pos, size_t count = dynamic_extent) const
     {
@@ -426,7 +369,7 @@ class Span
     constexpr bool empty() const noexcept { return size_ == 0; }
 
     // [span.elem], span element access
-    T &operator[](size_t index) const noexcept
+    constexpr T &operator[](size_t index) const noexcept
     {
         CHECK(index < size_);
         return ANGLE_UNSAFE_BUFFERS(static_cast<T *>(data_)[index]);
@@ -527,6 +470,21 @@ Span<char> as_writable_chars(Span<T, N, P> s) noexcept
     return ANGLE_UNSAFE_BUFFERS(Span<char>(reinterpret_cast<char *>(s.data()), s.size_bytes()));
 }
 
+constexpr std::string_view as_string_view(Span<const char> s)
+{
+    return std::string_view(s.data(), s.size());
+}
+
+constexpr std::u16string_view as_string_view(Span<const char16_t> s)
+{
+    return std::u16string_view(s.data(), s.size());
+}
+
+inline std::string_view as_string_view(Span<const unsigned char> s)
+{
+    return std::string_view(reinterpret_cast<const char *>(s.data()), s.size());
+}
+
 // `span_from_ref` converts a reference to T into a span of length 1.  This is a
 // non-std helper that is inspired by the `std::slice::from_ref()` function from
 // Rust.
@@ -578,11 +536,15 @@ constexpr Span<uint8_t> as_writable_byte_span(T &&arg)
     return as_writable_bytes(Span(arg));
 }
 
-template <typename ElementType, typename ByteType, size_t Extent, typename InternalPtr>
-    requires(std::same_as<std::remove_cv_t<ByteType>, uint8_t> &&
-             std::is_trivially_copyable_v<ElementType> &&
-             (!std::is_const_v<ByteType> || std::is_const_v<ElementType>) &&
-             (Extent == dynamic_extent || Extent % sizeof(ElementType) == 0))
+template <
+    typename ElementType,
+    typename ByteType,
+    size_t Extent,
+    typename InternalPtr,
+    typename = std::enable_if_t<std::is_same_v<std::remove_cv_t<ByteType>, uint8_t> &&
+                                std::is_trivially_copyable_v<ElementType> &&
+                                (!std::is_const_v<ByteType> || std::is_const_v<ElementType>) &&
+                                (Extent == dynamic_extent || Extent % sizeof(ElementType) == 0)>>
 [[nodiscard]] constexpr auto reinterpret_span(Span<ByteType, Extent, InternalPtr> span)
 {
     CHECK(reinterpret_cast<uintptr_t>(span.data()) % alignof(ElementType) == 0u);

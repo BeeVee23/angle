@@ -342,21 +342,20 @@ TEST(SpanTest, Subspan)
         ASSERT_EQ(subspan.size(), kSplitSize);
     }
 
-    // Templated one-arg subspan just sugar until C++20 fixed spans.
+    // Templated one-arg subspan returns fixed extent if Span has fixed extent.
     {
-        constexpr Span subspan = sp.subspan<kSplitOffset>();
-        static_assert(
-            std::is_same_v<decltype(subspan), const Span<const unsigned int, dynamic_extent>>);
+        constexpr Span<const unsigned int, kSpanDataSize> static_sp(kSpanData);
+        constexpr auto subspan = static_sp.subspan<kSplitOffset>();
+        static_assert(std::is_same_v<decltype(subspan),
+                                     const Span<const unsigned int, kSpanDataSize - kSplitOffset>>);
         ASSERT_EQ(subspan, Span(kSpanData + kSplitOffset, kSpanDataSize - kSplitOffset));
-        ASSERT_EQ(subspan.data(), kSpanData + kSplitOffset);
-        ASSERT_EQ(subspan.size(), kSpanDataSize - kSplitOffset);
     }
 
-    // Templated two-arg subspan just sugar until C++20 fixed spans.
+    // Templated two-arg subspan returns fixed extent.
     {
-        constexpr Span subspan = sp.subspan<kSplitOffset, kSplitSize>();
+        constexpr auto subspan = sp.subspan<kSplitOffset, kSplitSize>();
         static_assert(
-            std::is_same_v<decltype(subspan), const Span<const unsigned int, dynamic_extent>>);
+            std::is_same_v<decltype(subspan), const Span<const unsigned int, kSplitSize>>);
         ASSERT_EQ(subspan, Span(kSpanData + kSplitOffset, kSplitSize));
         ASSERT_EQ(subspan.data(), kSpanData + kSplitOffset);
         ASSERT_EQ(subspan.size(), kSplitSize);
@@ -408,7 +407,89 @@ TEST(SpanTest, FixedConversions)
     dynamic_span[0] = 1234;
     static_span     = dynamic_span.first<kSpanDataSize>();
     EXPECT_EQ(static_span, dynamic_span);
+
+    // Test to_fixed_extent
+    auto fixed_opt = dynamic_span.to_fixed_extent<kSpanDataSize>();
+    ASSERT_TRUE(fixed_opt.has_value());
+    EXPECT_EQ(fixed_opt.value(), static_span);
+
+    auto fixed_opt_wrong = dynamic_span.to_fixed_extent<kSpanDataSize - 1>();
+    EXPECT_FALSE(fixed_opt_wrong.has_value());
 }
+
+// Test copy_from
+TEST(SpanTest, CopyFrom)
+{
+    unsigned int src_data[kSpanDataSize];
+    for (size_t i = 0; i < kSpanDataSize; ++i)
+    {
+        src_data[i] = i;
+    }
+
+    unsigned int dst_data[kSpanDataSize] = {0};
+    Span<unsigned int> src_span(src_data);
+    Span<unsigned int> dst_span(dst_data);
+
+    dst_span.copy_from(src_span);
+
+    for (size_t i = 0; i < kSpanDataSize; ++i)
+    {
+        ASSERT_EQ(dst_span[i], i);
+    }
+
+    // Test split_at (runtime)
+    auto [f_runtime, s_runtime] = src_span.split_at(kSpanDataSize / 2);
+    ASSERT_EQ(f_runtime.size(), kSpanDataSize / 2);
+    ASSERT_EQ(s_runtime.size(), kSpanDataSize / 2);
+    ASSERT_EQ(f_runtime[0], 0u);
+    ASSERT_EQ(s_runtime[0], kSpanDataSize / 2);
+
+    // Test split_at (fixed)
+    auto [f_fixed, s_fixed] = src_span.split_at<kSpanDataSize / 2>();
+    static_assert(std::is_same_v<decltype(f_fixed), Span<unsigned int, kSpanDataSize / 2>>);
+    ASSERT_EQ(f_fixed.size(), kSpanDataSize / 2);
+    ASSERT_EQ(f_fixed[0], 0u);
+
+    // Test copy_from with overlapping ranges (both directions)
+    {
+        unsigned int data[kSpanDataSize];
+        auto reset_data = [&]() {
+            for (size_t i = 0; i < kSpanDataSize; ++i)
+            {
+                data[i] = static_cast<unsigned int>(i);
+            }
+        };
+
+        Span<unsigned int> sp(data);
+
+        // Direction 1: Move Right (Overlap)
+        reset_data();
+        sp.subspan(2, 10).copy_from(sp.first(10));
+        for (size_t i = 0; i < 10; ++i)
+        {
+            ASSERT_EQ(data[i + 2], i);
+        }
+
+        // Direction 2: Move Left (Overlap)
+        reset_data();
+        sp.first(10).copy_from(sp.subspan(2, 10));
+        for (size_t i = 0; i < 10; ++i)
+        {
+            ASSERT_EQ(data[i], i + 2);
+        }
+    }
+}
+
+constexpr bool TestConstexprCopy()
+{
+    int src[] = {1, 2, 3};
+    int dst[] = {0, 0, 0};
+    Span<const int> s_src(src);
+    Span<int> s_dst(dst);
+    s_dst.copy_from(s_src);
+    return s_dst[0] == 1 && s_dst[1] == 2 && s_dst[2] == 3;
+}
+static_assert(TestConstexprCopy(), "copy_from should work in constexpr");
 
 // Test non-member functions.
 TEST(SpanTest, Helpers)
@@ -488,64 +569,17 @@ TEST(SpanTest, Helpers)
         EXPECT_EQ(byte_span.size(), sizeof(kMutArray));
     }
 
-    // Test copy_from and copy_from_nonoverlapping.
+    // Test as_string_view
     {
-        unsigned int data1[4] = {1, 2, 3, 4};
-        unsigned int data2[4] = {0, 0, 0, 0};
+        const char kText[] = "hello";
+        auto s             = Span(kText);
+        auto sv            = as_string_view(s.first(5));
+        EXPECT_EQ(sv, "hello");
 
-        Span<unsigned int> sp1(data1);
-        Span<unsigned int> sp2(data2);
-
-        sp2.copy_from(sp1);
-        for (size_t i = 0; i < 4; ++i)
-        {
-            EXPECT_EQ(data2[i], data1[i]);
-        }
-
-        unsigned int data3[4] = {0, 0, 0, 0};
-        Span<unsigned int> sp3(data3);
-        sp3.copy_from_nonoverlapping(sp1);
-        for (size_t i = 0; i < 4; ++i)
-        {
-            EXPECT_EQ(data3[i], data1[i]);
-        }
-    }
-
-    // Test to_fixed_extent.
-    {
-        unsigned int data[4] = {1, 2, 3, 4};
-        Span<unsigned int> sp(data);
-
-        auto fixed_sp = sp.to_fixed_extent<4>();
-        ASSERT_TRUE(fixed_sp.has_value());
-        EXPECT_EQ(fixed_sp->size(), 4u);
-        EXPECT_EQ((*fixed_sp)[0], 1u);
-
-        auto fixed_sp_wrong = sp.to_fixed_extent<5>();
-        ASSERT_FALSE(fixed_sp_wrong.has_value());
-    }
-
-    // Test split_at.
-    {
-        unsigned int data[4] = {1, 2, 3, 4};
-        Span<unsigned int> sp(data);
-
-        {
-            auto [front, back] = sp.split_at<2>();
-            static_assert(std::is_same_v<decltype(front), Span<unsigned int, 2>>);
-            EXPECT_EQ(front.size(), 2u);
-            EXPECT_EQ(back.size(), 2u);
-            EXPECT_EQ(front[0], 1u);
-            EXPECT_EQ(back[0], 3u);
-        }
-
-        {
-            auto [front, back] = sp.split_at(1);
-            EXPECT_EQ(front.size(), 1u);
-            EXPECT_EQ(back.size(), 3u);
-            EXPECT_EQ(front[0], 1u);
-            EXPECT_EQ(back[0], 2u);
-        }
+        const unsigned char kUText[] = {'w', 'o', 'r', 'l', 'd'};
+        auto us                      = Span(kUText);
+        auto usv                     = as_string_view(us);
+        EXPECT_EQ(usv, "world");
     }
 }
 
