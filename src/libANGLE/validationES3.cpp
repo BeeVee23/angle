@@ -4117,6 +4117,13 @@ bool ValidateResumeTransformFeedback(const Context *context, angle::EntryPoint e
         return false;
     }
 
+    Program *currentProgram = context->getState().getProgram();
+    if (currentProgram == nullptr || !transformFeedback->hasBoundProgram(currentProgram->id()))
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kTransformFeedbackProgramNotSameAtResume);
+        return false;
+    }
+
     return true;
 }
 
