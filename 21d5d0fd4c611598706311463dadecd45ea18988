@@ -16,6 +16,23 @@
       "message": "Hi, guys, I\u0027ve made the corrections. Could you help me with another review?",
       "revId": "21d5d0fd4c611598706311463dadecd45ea18988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c216e343_e92166da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T14:08:05Z",
+      "side": 1,
+      "message": "FYI, we use `--no-squash` in ANGLE. I see your next patch, you\u0027d need to squash them and reupload so it\u0027ll be part of this CL.",
+      "revId": "21d5d0fd4c611598706311463dadecd45ea18988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

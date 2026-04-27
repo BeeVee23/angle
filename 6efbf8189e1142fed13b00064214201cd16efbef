@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f6462b_40fd1cee",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T14:08:05Z",
+      "side": 1,
+      "message": "Ack. I\u0027m not sure how a static assert would even look like here, but FWIW under the constexpr evaluation, the addresses aren\u0027t runtime.",
+      "parentUuid": "1f7c66bb_6cce3c1f",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819d9cd0_46f5335c",
