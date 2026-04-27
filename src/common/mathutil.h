@@ -872,28 +872,29 @@ struct IndexRange
     {};
     IndexRange(Undefined) {}
     IndexRange() = default;
-    IndexRange(uint32_t start_, uint32_t end_) : mStart(start_), mCount(end_ - start_ + 1)
+    IndexRange(uint32_t start, uint32_t end)
+        : mStart(start), mCount(static_cast<uint64_t>(end - start) + 1)
     {
-        ASSERT(start_ <= end_);
+        ASSERT(start <= end);
     }
     bool isEmpty() const { return mCount == 0; }
-    uint32_t start() const
+    uint64_t start() const
     {
         ASSERT(!isEmpty());
         return mStart;
     }
-    uint32_t end() const
+    uint64_t end() const
     {
         ASSERT(!isEmpty());
         return mStart + mCount - 1;
     }
 
     // Number of vertices in the range.
-    uint32_t vertexCount() const { return mCount; }
+    uint64_t vertexCount() const { return mCount; }
 
   private:
-    uint32_t mStart{0};
-    uint32_t mCount{0};
+    uint64_t mStart{0};
+    uint64_t mCount{0};
 };
 
 inline bool operator==(const IndexRange &a, const IndexRange &b)
