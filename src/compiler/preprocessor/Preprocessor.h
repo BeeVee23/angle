@@ -25,14 +25,17 @@ struct Token;
 
 struct PreprocessorSettings final
 {
-    PreprocessorSettings(ShShaderSpec shaderSpec)
-        : maxMacroExpansionDepth(1000), shaderSpec(shaderSpec)
+    PreprocessorSettings(ShShaderSpec shaderSpec, bool allowDisableAfterNonPPTokensInWebGL)
+        : maxMacroExpansionDepth(1000),
+          shaderSpec(shaderSpec),
+          allowExtensionDisableAfterNonPPTokensInWebGL(allowDisableAfterNonPPTokensInWebGL)
     {}
 
     PreprocessorSettings(const PreprocessorSettings &other) = default;
 
     int maxMacroExpansionDepth;
     ShShaderSpec shaderSpec;
+    bool allowExtensionDisableAfterNonPPTokensInWebGL;
 };
 
 class Preprocessor : angle::NonCopyable
