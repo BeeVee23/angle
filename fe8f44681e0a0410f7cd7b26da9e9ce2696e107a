@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17f6ef3_6872b87d",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-27T21:15:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aff17e22_112e39b1",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e7c3b8_acd6c428",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-27T21:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b44e808_bb1b3703",
+      "range": {
+        "startLine": 203,
+        "startChar": 8,
+        "endLine": 203,
+        "endChar": 16
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b062a1_659f843f",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-04-23T18:32:37Z",
       "side": 1,
       "message": "Try builders don\u0027t make sense for Perf builders (since they can\u0027t upload Perf results, so we can\u0027t check whether a CL fixes a Perf regression with them) - Perf uses Pinpoint instead, but we haven\u0027t set it up for ANGLE.",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 1
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e2a035_6a94ca92",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-27T21:15:25Z",
+      "side": 1,
+      "message": "Done, I guess the existing setup isn\u0027t correct since that has trybots.",
+      "parentUuid": "a7b062a1_659f843f",
       "range": {
         "startLine": 543,
         "startChar": 0,
