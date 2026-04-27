@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d871ac8_4c127f0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-27T22:05:08Z",
+      "side": 1,
+      "message": "No problem!",
+      "parentUuid": "83801727_105888dc",
+      "revId": "2e1288cb9b732c98d682d4a594dac40606d9fbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "031ab083_142f22ec",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-27T21:58:45Z",
       "side": 1,
       "message": "Can you keep this comment at the top of the block?  It really explains why we\u0027re here.  The null check comment could go right before the if check.",
+      "range": {
+        "startLine": 2986,
+        "startChar": 0,
+        "endLine": 2987,
+        "endChar": 93
+      },
+      "revId": "2e1288cb9b732c98d682d4a594dac40606d9fbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123d99fb_93783409",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-27T22:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "031ab083_142f22ec",
       "range": {
         "startLine": 2986,
         "startChar": 0,
