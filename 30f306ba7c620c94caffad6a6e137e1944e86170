@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe5847c_11a633a5",
+        "filename": "src/compiler/translator/IntermNode.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T17:56:52Z",
+      "side": 1,
+      "message": "Sneaked in this redundant/unrelated check per Ken\u0027s request",
+      "revId": "30f306ba7c620c94caffad6a6e137e1944e86170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
