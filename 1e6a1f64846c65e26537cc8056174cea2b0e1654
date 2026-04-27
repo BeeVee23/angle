@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e93d2eb_c6ce2760",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6857,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T15:57:23Z",
+      "side": 1,
+      "message": "This block is duplicated now for both depth and stencil. If we merge the `newMask.set()` ifs with these, you can do the shared `renderTargetVk` stuff once, kinda like the code was before:\n\n```\nif (usesDSFF)\n{\n   renderTarget \u003d ...\n   if (renderTarget !\u003d nullptr)\n   {\n       // shared stuff\n       if (usesDepthFF)\n       {\n           newMask.set(depth)\n           updateInputAttachment();\n       }\n       // Same with stencil\n   }\n}\n```\n\nThen the `else if (prevMask)` part can be the still be obvious if turned into `if (!newMask \u0026\u0026 prevMask)` after the whole block",
+      "range": {
+        "startLine": 6852,
+        "startChar": 0,
+        "endLine": 6857,
+        "endChar": 95
+      },
+      "revId": "1e6a1f64846c65e26537cc8056174cea2b0e1654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b409f72b_ee78197d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6926,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T15:57:23Z",
+      "side": 1,
+      "message": "You can assert this if you want, but the `newMask` and `prevMask` are already always `\u0026 inoutIndices.bits()`. So `newColorMask` and `prevColorMask` are just `newMask` and `prevMask`.",
+      "range": {
+        "startLine": 6926,
+        "startChar": 46,
+        "endLine": 6926,
+        "endChar": 89
+      },
+      "revId": "1e6a1f64846c65e26537cc8056174cea2b0e1654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a77aa2_54a4ebfd",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4472,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T15:57:23Z",
+      "side": 1,
+      "message": "nit: It\u0027s no longer a UAF once it\u0027s fixed ;)\n\n```suggestion\nTEST_P(PixelLocalStorageTest, DeleteTextureUsedAsInputAttachment)\n```",
+      "range": {
+        "startLine": 4472,
+        "startChar": 0,
+        "endLine": 4472,
+        "endChar": 68
+      },
+      "revId": "1e6a1f64846c65e26537cc8056174cea2b0e1654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5ec4ad_844d37d4",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4534,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T15:57:23Z",
+      "side": 1,
+      "message": "nit: EXPECT_COLOR_EQ would be better",
+      "range": {
+        "startLine": 4533,
+        "startChar": 0,
+        "endLine": 4534,
+        "endChar": 67
+      },
+      "revId": "1e6a1f64846c65e26537cc8056174cea2b0e1654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efa296d_92561694",
+        "filename": "src/tests/gl_tests/PixelLocalStorageTest.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 4548,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T15:57:23Z",
+      "side": 1,
+      "message": "Also here",
+      "range": {
+        "startLine": 4548,
+        "startChar": 0,
+        "endLine": 4548,
+        "endChar": 67
+      },
+      "revId": "1e6a1f64846c65e26537cc8056174cea2b0e1654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
