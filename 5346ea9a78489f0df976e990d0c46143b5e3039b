@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3132b5bd_d0b83c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-27T13:08:41Z",
+      "side": 1,
+      "message": "Current ANGLE code is correct. The CTS had a bug that was fixed last month.",
+      "revId": "5346ea9a78489f0df976e990d0c46143b5e3039b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
