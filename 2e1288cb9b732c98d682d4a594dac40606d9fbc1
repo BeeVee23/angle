@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83801727_105888dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-27T21:58:45Z",
+      "side": 1,
+      "message": "Small comment nit, but otherwise LGTM - thanks for the quick fix.",
+      "revId": "2e1288cb9b732c98d682d4a594dac40606d9fbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031ab083_142f22ec",
+        "filename": "src/libANGLE/capture/FrameCapture.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-27T21:58:45Z",
+      "side": 1,
+      "message": "Can you keep this comment at the top of the block?  It really explains why we\u0027re here.  The null check comment could go right before the if check.",
+      "range": {
+        "startLine": 2986,
+        "startChar": 0,
+        "endLine": 2987,
+        "endChar": 93
+      },
+      "revId": "2e1288cb9b732c98d682d4a594dac40606d9fbc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
