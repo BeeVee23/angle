@@ -2977,15 +2977,20 @@ void CaptureVertexArrayState(std::vector<CallCapture> *setupCalls,
             }
             if (setupCalls->back().params.hasClientArrayData())
             {
-                // The last call's index is kept so the call's pointer and offset can be updated if
-                // its corresponding attribute is merged into another attribute later.
-                const size_t currentSetupCallLastIndex = setupCalls->size() - 1;
+                // If the attribute pointer is set to 0 in the setup, it should not be merged.
                 ParamCapture &clientArrayPointerParams =
                     setupCalls->back().params.getClientArrayPointerParameter();
-                clientVACallIndices.push_back(currentSetupCallLastIndex);
-                clientVertexArrayMask.set(clientArrayPointerParams.arrayClientPointerIndex);
-                clientVertexArrayData[clientArrayPointerParams.arrayClientPointerIndex] =
-                    clientArrayPointerParams.value.voidConstPointerVal;
+                const void *clientArrayPointer = clientArrayPointerParams.value.voidConstPointerVal;
+                if (clientArrayPointer != nullptr)
+                {
+                    // The last call's index is kept so the call's pointer and offset can be updated
+                    // if its corresponding attribute is merged into another attribute later.
+                    const size_t currentSetupCallLastIndex = setupCalls->size() - 1;
+                    clientVACallIndices.push_back(currentSetupCallLastIndex);
+                    clientVertexArrayMask.set(clientArrayPointerParams.arrayClientPointerIndex);
+                    clientVertexArrayData[clientArrayPointerParams.arrayClientPointerIndex] =
+                        clientArrayPointer;
+                }
             }
         }
     }
