@@ -16,6 +16,24 @@
       "message": "VUID-VkImageCreateInfo-imageCreateMaxMipLevels-02251 on Pixel 10 https://ci.chromium.org/ui/p/angle/builders/ci/angle-android-arm64-google-pixel10-rel/54/overview\nI\u0027ll look more tomorrow.",
       "revId": "189b249fba4d8fb331f4ac145b8c2754f7ef5f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7d5537_cfe47c8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-27T16:59:49Z",
+      "side": 1,
+      "message": "VUID-VkImageCreateInfo-imageCreateMaxMipLevels-02251\nand\nAssert failed in createImage (../../src/libANGLE/renderer/vulkan/MemoryObjectVk.cpp:251): externalMemoryRequirements.size \u003d\u003d mSize\nhappen in VulkanExternalImageTest.TextureFormatCompatChromiumNoStorageFd, so I\u0027ll skip it.",
+      "parentUuid": "872d271c_bfff521e",
+      "revId": "189b249fba4d8fb331f4ac145b8c2754f7ef5f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
