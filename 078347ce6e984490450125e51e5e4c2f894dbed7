@@ -50,6 +50,42 @@
       "message": "kotlin_stdlib is also referenced in:\nthird_party/kotlin_stdlib/BUILD.gn\n.gitignore\n\nI think it should be safe to remove there as well.",
       "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8f8b48_ba406c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-27T20:29:35Z",
+      "side": 1,
+      "message": "It seems like I missed this because `rg` by default ignores anything in `.gitignore`, which includes a number of DEPS entries. Output without that does find a couple more references, but seemingly only in `//build`\n\n```\nbsheedy@neuro:/usr/local/google/code/angle$ rg kotlin_stdlib --no-ignore\nDEPS\n874:  \u0027third_party/kotlin_stdlib\u0027: {\n877:              \u0027package\u0027: \u0027chromium/third_party/kotlin_stdlib\u0027,\n\nbuild/config/android/internal_rules.gni\n23:_kotlin_stdlib_dep \u003d \"//third_party/kotlin_stdlib:kotlin_stdlib_java\"\n4004:        assert(filter_include(_lib_deps, [ _kotlin_stdlib_dep ]) !\u003d [],\n4005:               \"${_main_target_name} is missing dep: $_kotlin_stdlib_dep\")\n\nbuild/android/unused_resources/BUILD.gn\n15:    \"//third_party/kotlin_stdlib:kotlin_stdlib_java\",\n\nscripts/roll_chromium_deps.py\n68:    \u0027third_party/kotlin_stdlib\u0027,\n\nthird_party/kotlin_stdlib/BUILD.gn\n7:java_prebuilt(\"kotlin_stdlib_java\") {\n```",
+      "parentUuid": "0b9c67e9_4798a889",
+      "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8faec2b_f5a72a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-27T20:29:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7ff37763_493da614",
+      "revId": "078347ce6e984490450125e51e5e4c2f894dbed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
