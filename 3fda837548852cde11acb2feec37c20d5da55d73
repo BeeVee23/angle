@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb0a2a8_3d76982d",
+        "filename": "src/libANGLE/validationES.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7278,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-27T04:34:25Z",
+      "side": 1,
+      "message": "A little easier to read:\n\n```suggestion\n            const GLint clippedStart \u003d std::max(0, start);\n            const GLint clippedEnd \u003d std::min\u003cint\u003e(start + length, bufferSize);\n            return std::max\u003cint\u003e(0, clippedEnd - clippedStart);\n```",
+      "revId": "3fda837548852cde11acb2feec37c20d5da55d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
