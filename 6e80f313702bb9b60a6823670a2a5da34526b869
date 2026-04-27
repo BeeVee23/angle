@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff87a695_c1a96d13",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-27T19:31:55Z",
+      "side": 1,
+      "message": "Why not do this instead and remove the `mCount` member?\n```\nuint64_t vertexCount() const { return static_cast\u003cuint64_t\u003e(end - start) + 1; }\n```",
+      "revId": "6e80f313702bb9b60a6823670a2a5da34526b869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
