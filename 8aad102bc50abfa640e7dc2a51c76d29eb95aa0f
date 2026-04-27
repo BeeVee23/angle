@@ -33,6 +33,23 @@
       "message": "FYI Mohan, you might be interested in expanding testing to YUV AHBs so we have coverage regardless of the ANGLE ext. It\u0027d also be good to fix the failure and verify upload works correctly",
       "revId": "8aad102bc50abfa640e7dc2a51c76d29eb95aa0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21875412_5fc46c98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-27T22:01:18Z",
+      "side": 1,
+      "message": "Pinged anglebug.com/505781390 about the flaky CQ failure. Retrying.",
+      "revId": "8aad102bc50abfa640e7dc2a51c76d29eb95aa0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
