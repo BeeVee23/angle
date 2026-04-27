@@ -7099,13 +7099,23 @@ TIntermTyped *TParseContext::addIndexExpression(TIntermTyped *baseExpression,
         {
             if (baseExpression->isArray())
             {
-                if (baseExpression->getQualifier() == EvqFragData && index > 0)
+                if (baseExpression->getQualifier() == EvqFragData)
                 {
-                    if (!isExtensionEnabled(TExtension::EXT_draw_buffers))
+                    if (index > 0 && !isExtensionEnabled(TExtension::EXT_draw_buffers))
                     {
                         outOfRangeError(outOfRangeIndexIsError, location,
                                         "array index for gl_FragData must be zero when "
                                         "GL_EXT_draw_buffers is disabled",
+                                        "[]");
+                        safeIndex = 0;
+                    }
+                    if (isExtensionEnabled(TExtension::EXT_blend_func_extended) &&
+                        index >= mResources.MaxDualSourceDrawBuffers)
+                    {
+                        outOfRangeError(outOfRangeIndexIsError, location,
+                                        "array index for gl_FragData must be less than "
+                                        "GL_MAX_DUAL_SOURCE_DRAW_BUFFERS_EXT when "
+                                        "EXT_blend_func_extended is enabled",
                                         "[]");
                         safeIndex = 0;
                     }
