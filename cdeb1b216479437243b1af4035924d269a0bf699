@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ac67e7_9a19f279",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-27T16:18:27Z",
+      "side": 1,
+      "message": "that is actually intended (i.e. user passing nullptr for `devices`). \n\nspec says to ignore `devices` if user passes nullptr for it (i.e. above `if` is not true). regardless, we still have to return \"found/count\" if user requests (i.e. `num_devices !\u003d nullptr`) as per spec:\n```\nif (numDevices !\u003d nullptr)\n{\n    *numDevices \u003d found;\n}\n```\n\nif we move \"this\" `if` inside of that above `if`, we incorrectly skip the found/count for the case where user passes nullptr for device list and just wants the device count (i.e. count would always be 0 then).",
+      "parentUuid": "7911f070_41292bd2",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 13
+      },
+      "revId": "cdeb1b216479437243b1af4035924d269a0bf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e996d2c_19472e59",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-24T20:19:52Z",
       "side": 1,
       "message": "Should `found` only be incrimented if we assign `devices[found]`? Otherwise there will be uninitialized gaps in `devices`.\n\nSame for the above case.",
+      "range": {
+        "startLine": 218,
+        "startChar": 16,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "cdeb1b216479437243b1af4035924d269a0bf699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0dc6a5f_736e6eec",
+        "filename": "src/libANGLE/CLPlatform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-27T16:18:27Z",
+      "side": 1,
+      "message": "no (similar question @syoussefi@chromium.org had).\n\nthis OpenCL routine is also for querying how many devices \"found\" in the case where `devices \u003d\u003d nullptr`. this is the user passing nullptr because they want to query how many devices there are.",
+      "parentUuid": "8e996d2c_19472e59",
       "range": {
         "startLine": 218,
         "startChar": 16,
