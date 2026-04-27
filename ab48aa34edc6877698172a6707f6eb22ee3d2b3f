@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5e110c_99d10515",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-27T16:37:45Z",
+      "side": 1,
+      "message": "good catch, agreed.\n\nDone",
+      "parentUuid": "bf4cdfad_b20bdfc4",
+      "range": {
+        "startLine": 289,
+        "startChar": 16,
+        "endLine": 289,
+        "endChar": 32
+      },
+      "revId": "ab48aa34edc6877698172a6707f6eb22ee3d2b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d823a2ad_72031db5",
@@ -60,6 +84,24 @@
       "writtenOn": "2026-04-24T14:18:32Z",
       "side": 1,
       "message": "In a follow up CL, please consider splitting the code in `getWorkGroupInfo` such that the validation part is in `validationCL.cpp`, and then the function itself assumes valid args and has a `void` return value.",
+      "revId": "ab48aa34edc6877698172a6707f6eb22ee3d2b3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a077ad8_7c1a6a80",
+        "filename": "src/libANGLE/renderer/vulkan/CLKernelVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1604617
+      },
+      "writtenOn": "2026-04-27T16:37:45Z",
+      "side": 1,
+      "message": "agreed, added ticket/comment:\nhttps://issues.angleproject.org/issues/506923958",
+      "parentUuid": "d823a2ad_72031db5",
       "revId": "ab48aa34edc6877698172a6707f6eb22ee3d2b3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
