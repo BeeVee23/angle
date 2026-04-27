@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45c8f59_14a8e364",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve refactored the changes to be fully C++17 compatible.",
+      "parentUuid": "fcfed1a5_c6c7c93a",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b0f0663_473e9cd9",
@@ -65,6 +83,24 @@
       "writtenOn": "2026-04-24T17:46:17Z",
       "side": 1,
       "message": "There are no intermediate copies in the implementation FWIW.",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de38503_af8b8db6",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b0f0663_473e9cd9",
       "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7c66bb_6cce3c1f",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "I\u0027ve simplified the method to a simple element-wise loop for constexpr and added the link you suggested in a comment.\n\nRegarding static_assert, it\u0027s not feasible here because most spans are constructed from dynamic runtime addresses.",
+      "parentUuid": "d7cc3bdc_00e339f0",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819d9cd0_46f5335c",
@@ -99,6 +153,30 @@
       "writtenOn": "2026-04-24T12:06:33Z",
       "side": 1,
       "message": "Compared to Chrome:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/containers/span.h?q\u003dbase::span\u0026ss\u003dchromium\n\nIt seems to me you are trying to handle dynamic extent inside the constant evaluated path. By definition, it is not known at compile time, so it can\u0027 be constant evaluated.\n\nWhy aren\u0027t we using a straight copy from chromium?",
+      "range": {
+        "startLine": 264,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f02d55_c73b3494",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "I\u0027ve tried to get as close to Chromium\u0027s version as possible while maintaining C++17 compatibility. I\u0027ve replaced the C++20 features (like std::ranges) with C++17 equivalents and simplified the implementation to maintain the same functionality and safety checks.",
+      "parentUuid": "819d9cd0_46f5335c",
       "range": {
         "startLine": 264,
         "startChar": 1,
@@ -156,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd2c3bf_900d21d6",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c303b8a5_ac37c045",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "716aef92_6bb0cf42",
@@ -203,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf9eadf_ab65f875",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "Acknowledged. My initial goal was API parity with Chromium\u0027s base::span to simplify the spanification, but I agree it\u0027s redundant here. I\u0027ve removed copy_from_nonoverlapping in the latest patchset.",
+      "parentUuid": "0eccefa2_ff56a686",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 71
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b3c152_62ce8b1a",
@@ -226,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecff0245_4dfee72f",
+        "filename": "src/common/span_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b3c152_62ce8b1a",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 9
+      },
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5278af7_8e0df770",
@@ -239,6 +389,24 @@
       "writtenOn": "2026-04-24T12:06:33Z",
       "side": 1,
       "message": "Maybe we should test the constexpr branch from copy_from?\n```\nconstexpr bool TestConstexprCopy() {\n    int src[] \u003d {1, 2, 3};\n    int dst[] \u003d {0, 0, 0};\n    Span\u003cconst int\u003e s_src(src);\n    Span\u003cint\u003e s_dst(dst);\n    s_dst.copy_from(s_src);\n    return s_dst[0] \u003d\u003d 1 \u0026\u0026 s_dst[2] \u003d\u003d 3;\n}\nstatic_assert(TestConstexprCopy());\n```",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa79d74_e417b07d",
+        "filename": "src/common/span_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-27T13:41:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5278af7_8e0df770",
       "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
