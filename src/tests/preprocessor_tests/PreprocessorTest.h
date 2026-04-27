@@ -21,7 +21,9 @@ class PreprocessorTest : public testing::Test
 {
   protected:
     PreprocessorTest(ShShaderSpec shaderSpec)
-        : mPreprocessor(&mDiagnostics, &mDirectiveHandler, pp::PreprocessorSettings(shaderSpec))
+        : mPreprocessor(&mDiagnostics,
+                        &mDirectiveHandler,
+                        pp::PreprocessorSettings(shaderSpec, false))
     {}
 
     MockDiagnostics mDiagnostics;
