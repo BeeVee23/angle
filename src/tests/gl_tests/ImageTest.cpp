@@ -10579,6 +10579,111 @@ void main()
     ASSERT_GL_NO_ERROR();
 }
 
+TEST_P(ImageTestES3, ForeignImageOOM)
+{
+    EGLWindow *window  = getEGLWindow();
+    EGLDisplay display = window->getDisplay();
+    EGLConfig config   = window->getConfig();
+
+    const EGLint pbufferAttribs[] = {EGL_WIDTH, 64, EGL_HEIGHT, 64, EGL_NONE};
+    EGLSurface surfA              = eglCreatePbufferSurface(display, config, pbufferAttribs);
+    EGLSurface surfB              = eglCreatePbufferSurface(display, config, pbufferAttribs);
+
+    const EGLint contextAttribs[] = {EGL_CONTEXT_CLIENT_VERSION, 3, EGL_NONE};
+    EGLContext ctxA = eglCreateContext(display, config, EGL_NO_CONTEXT, contextAttribs);
+    EGLContext ctxB = eglCreateContext(display, config, EGL_NO_CONTEXT, contextAttribs);
+    ASSERT(ctxA && ctxB);
+    WARN() << " @line " << __LINE__;
+
+    // ==============================================================================
+    // Step 1: Context A, foreign-image texture from AHardwareBuffer
+    // ==============================================================================
+    eglMakeCurrent(display, surfA, surfA, ctxA);
+    WARN() << " @line " << __LINE__;
+
+    constexpr uint32_t kWidth  = 64;
+    constexpr uint32_t kHeight = 64;
+    AHardwareBuffer *ahbSource;
+    EGLImageKHR image;
+    createEGLImageAndroidHardwareBufferSource(
+        kWidth, kHeight, 1, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM, kDefaultAHBUsage,
+        kDefaultAttribs, {}, &ahbSource, &image);
+    WARN() << " @line " << __LINE__;
+
+    GLTexture texA;
+    createEGLImageTargetTexture2D(image, texA);
+    WARN() << " @line " << __LINE__;
+
+    // Setup draw call to sample the texture -> registers in mForeignImagesInUse
+    glBindTexture(GL_TEXTURE_2D, texA);
+    ANGLE_GL_PROGRAM(drawTexture, essl1_shaders::vs::Texture2D(), essl1_shaders::fs::Texture2D());
+    glUseProgram(drawTexture);
+    GLint texLocation = glGetUniformLocation(drawTexture, essl1_shaders::Texture2DUniform());
+    ASSERT_NE(-1, texLocation);
+    glUniform1i(texLocation, 0);
+    drawQuad(drawTexture, essl1_shaders::PositionAttrib(), 0.5f);
+    glFlush();
+    WARN() << " @line " << __LINE__;
+
+    // ==============================================================================
+    // Step 2: Real device-memory pressure on a second context
+    // ==============================================================================
+    eglMakeCurrent(display, surfB, surfB, ctxB);
+    std::vector<GLuint> pressure_textures;
+    WARN() << " @line " << __LINE__;
+
+    // Allocate 4096x4096 RGBA32F textures until GL_OUT_OF_MEMORY occurs
+    for (int i = 0; i < 64; i++)
+    {
+        GLuint t;
+        glGenTextures(1, &t);
+        glBindTexture(GL_TEXTURE_2D, t);
+        glTexStorage2D(GL_TEXTURE_2D, 1, GL_RGBA32F, 4096, 4096);
+        if (glGetError() == GL_OUT_OF_MEMORY)
+        {
+            WARN() << "Out of memory";
+            glDeleteTextures(1, &t);
+            break;
+        }
+        pressure_textures.push_back(t);
+    }
+    WARN() << "step 3 (pressure): allocated " << pressure_textures.size() << " large textures on B"
+           << std::endl;
+
+    // ==============================================================================
+    // Step 3: glDeleteTextures -> flushAndSubmitCommands swallows OOM
+    // ==============================================================================
+    eglMakeCurrent(display, surfA, surfA, ctxA);
+    texA.reset();
+    WARN() << "step 2/4/5: deleteTexture on A - flush should fail, ptr left in set, A lost"
+           << std::endl;
+
+    // ==============================================================================
+    // Step 4: Free the ImageHelper via EGLImage / AHB destruction
+    // ==============================================================================
+    eglDestroyImageKHR(display, image);
+    destroyAndroidHardwareBuffer(ahbSource);
+    WARN() << "step 6: dropped AHB buffer - EGLImage destroyed (SafeDelete(mImage))" << std::endl;
+
+    // ==============================================================================
+    // Step 5: Relieve pressure so the second flush succeeds
+    // ==============================================================================
+    eglMakeCurrent(display, surfB, surfB, ctxB);
+    for (GLuint t : pressure_textures)
+    {
+        glDeleteTextures(1, &t);
+    }
+    pressure_textures.clear();
+    glFlush();
+
+    // ==============================================================================
+    // Step 6: Destroy context A -> UAF in finalizeAllForeignImages
+    // ==============================================================================
+    eglMakeCurrent(display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+    eglDestroyContext(display, ctxA);
+    WARN() << "step 9: dropped context A - onDestroy should UAF in releaseToForeign" << std::endl;
+}
+
 ANGLE_INSTANTIATE_TEST_ES2_AND_ES3_AND(ImageTest,
                                        ES3_VULKAN().enable(Feature::AllocateNonZeroMemory));
 

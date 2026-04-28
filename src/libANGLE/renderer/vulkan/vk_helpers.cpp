@@ -6339,6 +6339,12 @@ VkResult ImageHelper::initMemory(ErrorContext *context,
 
     if (!mDeviceMemory.valid() && renderer->getFeatures().useVmaForImageSuballocation.enabled)
     {
+        WARN() << "mIntendedFormatID:" << ToUnderlying(mIntendedFormatID) << "{" << mExtents.width
+               << " x " << mExtents.height << "}";
+        if (mExtents.width == 4096 && mExtents.height == 4096)
+        {
+            VK_RESULT_TRY(VK_ERROR_OUT_OF_DEVICE_MEMORY);
+        }
         // While it may be preferable to allocate the image on the device, it should also be
         // possible to allocate on other memory types if the device is out of memory.
         VkMemoryPropertyFlags requiredFlags  = flags & (~excludedFlags);
@@ -6688,6 +6694,7 @@ angle::Result ImageHelper::initReinterpretedLayerImageView(ContextVk *contextVk,
 void ImageHelper::destroy(Renderer *renderer)
 {
     VkDevice device = renderer->getDevice();
+    WARN() << "ImageHelper::destroy: ImageHelper=" << this;
 
     // mDeviceMemory and mVmaAllocation should not be valid at the same time.
     ASSERT(!mDeviceMemory.valid() || !mVmaAllocation.valid());
@@ -7187,6 +7194,7 @@ void ImageHelper::releaseToExternal(Context *context,
 VkImageMemoryBarrier ImageHelper::releaseToForeign(Renderer *renderer)
 {
     ASSERT(mIsForeignImage);
+    WARN() << "ImageHelper::releaseToForeign ImageHelper=" << this;
 
     const ImageMemoryBarrierData barrierData = renderer->getImageMemoryBarrierData(mCurrentAccess);
 
