@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63374ac0_1d7acf20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-28T15:38:50Z",
+      "side": 1,
+      "message": "Ah, I think we need to update our copy of https://chromium-review.git.corp.google.com/c/chromium/src/+/7633291/6/third_party/cpu_features/BUILD.gn",
+      "revId": "c8f229a3090c7788ea1fb7e3fc9ef5befc3a4992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b4370b02_27c06d33",
         "filename": "DEPS",
         "patchSetId": 1
