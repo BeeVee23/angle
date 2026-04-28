@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82376240_43ba3ef4",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T21:03:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "56429502_7e2e8cdb",
+      "range": {
+        "startLine": 2554,
+        "startChar": 0,
+        "endLine": 2587,
+        "endChar": 9
+      },
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37d28adb_f388c6b1",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "Agree, but the test has both cases, so just keep them symmetrical is not bad either, until they are merged eventually.",
       "parentUuid": "37d28adb_f388c6b1",
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68480419_27af1061",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T21:03:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e836f6cf_74484a2c",
       "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
