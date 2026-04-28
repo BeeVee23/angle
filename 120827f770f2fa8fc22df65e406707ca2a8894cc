@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a1f2d7_6be7a023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T18:27:35Z",
+      "side": 1,
+      "message": "Thanks for following up! I do have to say the AI-generated commit messages are starting to get too wordy for the amount of information they actually carry.",
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f168f5d_ae376d31",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T18:27:35Z",
+      "side": 1,
+      "message": "Reducing code dulpication:\n\n```suggestion\n        // DontCare is destructive, so  Load/Store is used if None is not available.\n        if (aspectFlags \u003d\u003d VK_IMAGE_ASPECT_COLOR_BIT ||\n            (aspectFlags \u0026 VK_IMAGE_ASPECT_DEPTH_BIT) !\u003d 0 ||\n            !contextVk-\u003egetFeatures().supportsRenderPassLoadStoreOpNone.enabled)\n        {\n            renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::Load,\n                                           vk::RenderPassStoreOp::Store);\n        }\n        else\n        {\n            renderPassAttachmentOps.setOps(vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None,\n                                           vk::RenderPassStoreOp::None);\n        }\n\n        if ((aspectFlags \u0026 VK_IMAGE_ASPECT_STENCIL_BIT) !\u003d 0 || !contextVk-\u003egetFeatures().supportsRenderPassLoadStoreOpNone.enabled)\n        {\n            renderPassAttachmentOps.setStencilOps(\n                vk::kAttachmentIndexZero, vk::RenderPassLoadOp::Load, vk::RenderPassStoreOp::Store);\n        }\n        else\n        {\n            renderPassAttachmentOps.setStencilOps(\n                vk::kAttachmentIndexZero, vk::RenderPassLoadOp::None, vk::RenderPassStoreOp::None);\n        }\n```",
+      "range": {
+        "startLine": 2554,
+        "startChar": 0,
+        "endLine": 2587,
+        "endChar": 9
+      },
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d28adb_f388c6b1",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T18:27:35Z",
+      "side": 1,
+      "message": "Probably a discrepancy if the driver supports STORE_OP_NONE, but not LOAD_OP_NONE. It might be best to merge the two ifs since the UtilsVk logic is also the same.\n\n(Not worth optimizing for LOAD_OP_NONE missing TBH)",
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
