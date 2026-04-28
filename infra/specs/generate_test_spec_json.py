@@ -69,6 +69,17 @@ ADDITIONAL_MIXINS = {
             }
         }
     },
+    'updated_pixel_10': {
+        'swarming': {
+            'dimensions': {
+                'os': 'Android',
+                'device_type': 'frankel',
+                'device_os': 'CP1A.260405.005',
+                'device_os_type': 'userdebug',
+                'pool': 'chromium.tests.gpu',
+            },
+        },
+    }
 }
 
 MIXIN_FILE_NAME = os.path.join(THIS_DIR, 'mixins.pyl')
