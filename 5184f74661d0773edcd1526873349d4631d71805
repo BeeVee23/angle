@@ -52,6 +52,40 @@
       "parentUuid": "5d940612_64799913",
       "revId": "5184f74661d0773edcd1526873349d4631d71805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a759e3_7442fe3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-28T22:27:19Z",
+      "side": 1,
+      "message": "lgtm per our discussions.\n\nPlease see the linked bug about manually testing this change once ANGLE rolls into Canary.",
+      "revId": "5184f74661d0773edcd1526873349d4631d71805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87410aac_613cecd4",
+        "filename": "src/compiler/preprocessor/Preprocessor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1105344
+      },
+      "writtenOn": "2026-04-28T22:27:19Z",
+      "side": 1,
+      "message": "Nit: the various call sites would be easier to read if a little enum were defined in place of this bool like \"PreprocessorSettings::AllowWebGLLateDisable / DontAllowWebGLLateDisable\".",
+      "revId": "5184f74661d0773edcd1526873349d4631d71805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
