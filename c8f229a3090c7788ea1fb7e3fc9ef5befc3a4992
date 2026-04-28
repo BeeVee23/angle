@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4370b02_27c06d33",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-28T15:27:58Z",
+      "side": 1,
+      "message": "This is the key to resolve the missing GN variable problem.",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "c8f229a3090c7788ea1fb7e3fc9ef5befc3a4992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c392a323_131cc4f4",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-28T15:27:58Z",
+      "side": 1,
+      "message": "try `\u00272@30.0.14608247\u0027` ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "c8f229a3090c7788ea1fb7e3fc9ef5befc3a4992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
