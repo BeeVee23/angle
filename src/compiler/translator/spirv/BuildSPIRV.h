@@ -154,6 +154,17 @@ struct SpirvIdAndStorageClass
     }
 };
 
+struct SpirvIdAndId
+{
+    spirv::IdRef first;
+    spirv::IdRef second;
+
+    bool operator==(const SpirvIdAndId &other) const
+    {
+        return first == other.first && second == other.second;
+    }
+};
+
 struct SpirvTypeHash
 {
     size_t operator()(const sh::SpirvType &type) const
@@ -230,6 +241,17 @@ struct SpirvIdAndStorageClassHash
     {
         ASSERT(key.storageClass < 16);
         return key.storageClass | key.id << 4;
+    }
+};
+
+struct SpirvIdAndIdHash
+{
+    size_t operator()(const SpirvIdAndId &key) const
+    {
+        // Knuth multiplicative hash on |first|, then XOR in |second|.  Done
+        // on size_t directly so the math is well-defined on 32-bit builds
+        // where a shift-by-32 of size_t would be UB.
+        return (static_cast<size_t>(key.first) * 2654435761u) ^ static_cast<size_t>(key.second);
     }
 };
 
@@ -434,6 +456,19 @@ class SPIRVBuilder : angle::NonCopyable
     // OutputSPIRV.cpp's accessChainLoad for why this matters.
     bool isCompositeConstantId(spirv::IdRef id) const;
 
+    // Get-or-declare a module-scope Private OpVariable whose Initializer is
+    // |constantId| and whose storage type is |typeId|.  Memoised by
+    // (typeId, constantId) so multiple dynamic-indexed reads of the same
+    // const T[N] expression share a single backing variable instead of
+    // each emitting their own.  Drivers tend to dedupe these in memory
+    // anyway, but the IR-level dedup keeps the disassembly tidy and makes
+    // it easier on less-aggressive SPIR-V->native compilers (mobile
+    // Vulkan, lower-spec backends) that may not coalesce.
+    spirv::IdRef getOrDeclarePrivateConstantVar(spirv::IdRef typeId,
+                                                spirv::IdRef constantId,
+                                                const SpirvDecorations &decorations,
+                                                const char *name);
+
     // Helpers to start and end a function.
     void startNewFunction(spirv::IdRef functionId, const TFunction *func);
     void assembleSpirvFunctionBlocks();
@@ -561,6 +596,10 @@ class SPIRVBuilder : angle::NonCopyable
     angle::HashMap<SpirvIdAndIdList, spirv::IdRef, SpirvIdAndIdListHash> mCompositeConstants;
     // Keyed by typeId, returns the null constant corresponding to that type.
     std::vector<spirv::IdRef> mNullConstants;
+
+    // Memoisation for getOrDeclarePrivateConstantVar: (typeId, constantId)
+    // -> Private OpVariable id. See the method's comment for rationale.
+    angle::HashMap<SpirvIdAndId, spirv::IdRef, SpirvIdAndIdHash> mPrivateConstantVars;
 
     // List of type pointers that are already defined.
     // TODO: if all users call getTypeData(), move to SpirvTypeData.  http://anglebug.com/40096715
