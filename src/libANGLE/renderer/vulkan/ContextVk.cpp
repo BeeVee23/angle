@@ -7550,6 +7550,21 @@ angle::Result ContextVk::flushAndSubmitCommands(const vk::Semaphore *signalSemap
         return angle::Result::Continue;
     }
 
+    // ---- POC fault injection -------------------------------------------------
+    // Simulates VK_ERROR_OUT_OF_DEVICE_MEMORY returned from one of the
+    // ANGLE_TRY-wrapped Vulkan calls below (vkCreateRenderPass /
+    // vkCreateFramebuffer / vkAllocateCommandBuffers) when the foreign image
+    // is being released.  The (void) cast at the call site in
+    // finalizeImageLayout() swallows this Stop result, leaving the dangling
+    // ImageHelper* in mForeignImagesInUse.
+    if (queueSubmitReason == QueueSubmitReason::ForeignImageRelease /*&&
+        getenv("ANGLE_POC_FORCE_FOREIGN_FLUSH_OOM")*/)
+    {
+        WARN() << "forcing VK_ERROR_OUT_OF_DEVICE_MEMORY at line:" << __LINE__;
+        handleError(VK_ERROR_OUT_OF_DEVICE_MEMORY, __FILE__, __FUNCTION__, __LINE__);
+        return angle::Result::Stop;
+    }
+
     ANGLE_TRACE_EVENT0("gpu.angle", "ContextVk::flushAndSubmitCommands");
     if (someCommandsNeedFlush)
     {
