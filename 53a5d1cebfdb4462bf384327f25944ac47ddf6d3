@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca97304_4b21d520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:24:10Z",
+      "side": 1,
+      "message": "Thank you for the fix. Please add a test in `EGLChooseConfigTest.cpp` to ensure no future regressions.",
+      "revId": "53a5d1cebfdb4462bf384327f25944ac47ddf6d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
