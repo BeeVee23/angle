@@ -16,6 +16,24 @@
       "message": "Why not do this instead and remove the `mCount` member?\n```\nuint64_t vertexCount() const { return static_cast\u003cuint64_t\u003e(end - start) + 1; }\n```",
       "revId": "6e80f313702bb9b60a6823670a2a5da34526b869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4fa68e4_11825837",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-28T14:22:11Z",
+      "side": 1,
+      "message": "vertexCount can either be 0 or 1 when `start \u003d\u003d end`. Some of the constructors leave mCount as 0 while others make sure it\u0027s always \u003e 0.\n\nI could have just made mEnd 64 bits but this feels much more explicit.",
+      "parentUuid": "ff87a695_c1a96d13",
+      "revId": "6e80f313702bb9b60a6823670a2a5da34526b869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
