@@ -34,6 +34,24 @@
       "parentUuid": "872d271c_bfff521e",
       "revId": "189b249fba4d8fb331f4ac145b8c2754f7ef5f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9f16d3_19a74c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T13:53:29Z",
+      "side": 1,
+      "message": "Thanks Yuly. @cnorthrop@google.com you have a Pixel 10 right? Any chance you could take a quick look, see which format fails and why?",
+      "parentUuid": "0d7d5537_cfe47c8e",
+      "revId": "189b249fba4d8fb331f4ac145b8c2754f7ef5f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
