@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c19f64a_05dfc494",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-28T23:08:02Z",
+      "side": 1,
+      "message": "Removed for now and added a TODO referencing that bug to add it once BUILD.gn is copied.",
+      "parentUuid": "4001bade_5f28ef44",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 24
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fb09677_3d744be4",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-23T18:12:55Z",
       "side": 1,
       "message": "We currently use an outdated method of updating clang:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/DEPS;l\u003d5363;drc\u003d6d1d024cca894c23377d94c8658e2bdd0699df40\nWe need to move to Chromium\u0027s GCS method instead.",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42242c6d_a235e34d",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-28T23:08:02Z",
+      "side": 1,
+      "message": "Removed and added a TODO to the GCS section to roll clang that way. I think what we\u0027ll need to do is:\n\n1. Get everything in the new roller script working/ready (including handling clang as a GCS dependency)\n2. Pause the roller\n3. Manually run the new roller script and handle any breaking changes like this dependency\n4. Update the roller to use the new script\n5. Unpause the roller",
+      "parentUuid": "5fb09677_3d744be4",
       "range": {
         "startLine": 167,
         "startChar": 5,
