@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ea08ab_ecf9e666",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "What I meant here is that should I be calling `clear()` on the unordered maps?\nIf I don\u0027t then I need to add an unordered_set to track the valid map entries, and if an application re-uses a glProgram we can end up with allocated but unused Pipelines/ProgramInfos.\nThe current solution avoids these issues,but does need to recreate the Pipelines/ProgramInfos objects when ProgramExecutable is reset.",
+      "parentUuid": "f8e543dd_b112b42f",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0cc2a52_c3a0331b",
         "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
         "patchSetId": 8
@@ -48,6 +66,30 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "```suggestion\n    // Note: std::unordered_map is used instead of angle::HashMap because references to map values should remain valid after modification\n    std::unordered_map\u003cuint32_t, ProgramInfo\u003e mGraphicsProgramInfos;\n    ProgramInfo mComputeProgramInfo;\n\n    // Pipeline caches.  The pipelines are tightly coupled with the shaders they are created for, so\n    // they live in the program executable.  With VK_EXT_graphics_pipeline_library, the pipeline is\n    // divided in subsets; the \"shaders\" subset is created based on the shaders, so its cache lives\n    // in the program executable.  The \"vertex input\" and \"fragment output\" pipelines are\n    // independent, and live in the context.\n    // Note: std::unordered_map is used instead of angle::HashMap because references to map values should remain valid after modification    std::unordered_map\u003cuint32_t, CompleteGraphicsPipelineCache\u003e mCompleteGraphicsPipelines;\n    std::unordered_map\u003cuint32_t, ShadersGraphicsPipelineCache\u003e mShadersGraphicsPipelines;\n```",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 89
+      },
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4ab020_426a4c28",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0cc2a52_c3a0331b",
       "range": {
         "startLine": 569,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75bf05e_f92973c5",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "I was using this for `std::bit_cast` to do type punning on the float constants to convert the type to uint(LiteralContextDependentNumber).\nAdded `getFloatAsLiteralConstant()` function instead.",
+      "parentUuid": "edea942f_df2035c2",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ee82b2_c7bb6217",
@@ -88,6 +148,24 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "Outputs are not _varyings_. I see why you need this, but there\u0027s a better solution. Similar to `SpirvMultisampleTransformer::visitVariable()`, you can visit the variables and extract which ones are fragment shader outputs during transformation. Then you wouldn\u0027t need to walk _all_ the IDs just to find one output.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26457e2_720e2d96",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ee82b2_c7bb6217",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a5fff4c_17d4a2d3",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3619,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "I added this test case to the new `SixteenBppTextureDitheringTestES3.SpvEmulation` testcase.\nThis actually does not cause an issue because `ID::IntFour` is not reused by SPIR-V generation. So adding `float[4]` to the test case resulted in two declarations for const 4:\n```\n%19 \u003d OpConstant %14 4 // Pre-reserved ID\n%76 \u003d OpConstant %14 4\n```\nThis means that the two array type definitions don\u0027t match:\n```\n%180 \u003d OpTypeArray %5 %19 // Used for dithering\n%77 \u003d OpTypeArray %5 %76  // Used for shader var\n```",
+      "parentUuid": "011d071a_855361f4",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11dc8dad_4557957d",
         "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
         "patchSetId": 8
@@ -122,6 +218,24 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "If the test above has `float[4]` as a local variable, we can also see if this duplicate type declaration is ok.",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b12794_71712f54",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3637,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "The test with `float[4]` passes.\nI also checked the generated SPIR-V and multiple duplicate `OpTypePointer` declarations are allowed as long as they have a different resultID.",
+      "parentUuid": "11dc8dad_4557957d",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c1c01e_af5c0000",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3643,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "Removed in latest PS.",
+      "parentUuid": "1d80e646_76b5da43",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766f16aa_23a98bbd",
@@ -156,6 +288,24 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "Feel free to predeclare these too, they are super common",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9d80a5_2e96af23",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "It looks like predeclare consts IDs are not reused, so there no benefit.",
+      "parentUuid": "766f16aa_23a98bbd",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da2c1e99_1d4d82ef",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3702,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a42aa5_127204e4",
+      "range": {
+        "startLine": 3698,
+        "startChar": 0,
+        "endLine": 3702,
+        "endChar": 75
+      },
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c4a69db_c6d65915",
@@ -196,6 +370,24 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "nit: for easier `grep`pability\n\n```suggestion\n    DitheredOutputType ditherType : 2;\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3ad240_23c8b1a5",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4a69db_c6d65915",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -219,6 +411,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f4dc9e1_53ad9599",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "The new testcase: `SixteenBppTextureDitheringTestES3.multipleAttachments` tests multiple edge cases related to attachments, including the case where the output is an array.",
+      "parentUuid": "8a2b22a0_77a6349e",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc2d8998_92ddf970",
         "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
         "patchSetId": 8
@@ -230,6 +440,24 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "This can be quite small, right? We support up to 8 attachments, so it can be packed with the other bits above.\n\nAlso to make it clear it only applies to fragment outputs (which also cannot be arrays of arrays):\n\n```suggestion\n    uint32_t fragmentOutputArraySize;\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4d065b_35b38d61",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "The packed bits above are already aligned with no padding, if I move it there I would have to add 2 padding variables. Instead, I kept it at the end of the struct but turned it to a bit field with padding.",
+      "parentUuid": "dc2d8998_92ddf970",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -251,6 +479,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88596154_a00942ee",
+        "filename": "src/tests/gl_tests/SixteenBppTextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f7f59d8_a30749e3",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dead9208_e3b09f3a",
@@ -264,6 +510,24 @@
       "writtenOn": "2026-04-24T17:30:46Z",
       "side": 1,
       "message": "Not sure if this is too strict, but as long as it passes everywhere, maybe we could check that RGBA8 is not dithered?\n\n```suggestion\n    EXPECT_PIXEL_COLOR_NEAR(w - 1, h - 1, topRightColor, maxError);\n    ditheringPixelCheck(false, w, h);\n```",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d84ce5_7d0e8bb9",
+        "filename": "src/tests/gl_tests/SixteenBppTextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-28T22:28:08Z",
+      "side": 1,
+      "message": "I updated the maxError to 1 just in case.\nThe `ditheringPixelCheck()` function does not work with 8-bit formats. This is because the framebuffer is 512x512 and we have 256 representable values, so we end up with the same pixel count \u003d 0.5, which is below the 0.7 no dither cut off. I can increase framebuffer size to 1024x1024 and add the check if you think it\u0027s needed.",
+      "parentUuid": "dead9208_e3b09f3a",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
