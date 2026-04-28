@@ -8,7 +8,7 @@ Name Strings
 
 Version
 
-    Last Modified Date: September 3, 2025
+    Last Modified Date: April 28, 2026
 
 Dependencies
 
@@ -125,6 +125,9 @@ Additions to the OpenGL ES 2.0 Specification
     INVALID_VALUE is generated if <sourceId> or <destId> are not valid texture
     objects.
 
+    INVALID_OPERATION is generated if <sourceId> refers to an incomplete
+    texture object.
+
     INVALID_OPERATION is generated if <sourceId> and <destId> refer to the same
     texture objects and <sourceLevel> is the same as <destLevel>.
 
@@ -181,6 +184,9 @@ Additions to the OpenGL ES 2.0 Specification
 
     INVALID_OPERATION is generated if the destination texture array has not
     been defined.
+
+    INVALID_OPERATION is generated if <sourceId> refers to an incomplete
+    texture object.
 
     INVALID_VALUE is generated if <destId> texture is not bound as
     TEXTURE_2D or TEXTURE_RECTANGLE_ARB.
@@ -316,3 +322,5 @@ Revision History
     24/3/2017   Clean up naming and move formats into tables.
     3/9/2025    Add source copy formats from ANGLE_yuv_internal_format
     9/4/2026    Add restriction that sourceLevel is in [BASE, MAX] range
+    28/4/2026   Add restriction that source (and for sub-texture, dest) must
+                be complete
