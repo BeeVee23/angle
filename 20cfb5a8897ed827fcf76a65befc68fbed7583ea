@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45a17c0_1d662d34",
+        "filename": "src/libANGLE/validationES3.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:43:50Z",
+      "side": 1,
+      "message": "Could you please add PPO variants of the tests? I see these two validations in GL:\n\n```\nAn INVALID_OPERATION error is generated :\n\n* by ResumeTransformFeedback if the program object being used by\nthe current transform feedback object is not active.\n\n* by ResumeTransformFeedback if the program pipeline object being\nused by the current transform feedback object is not bound, if any of\nits shader stage bindings has changed, or if a single program object is\nactive and overriding it\n```\n\nThe validation for PPO probably needs some adjustment",
+      "revId": "20cfb5a8897ed827fcf76a65befc68fbed7583ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
