@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc42507_cd43aec1",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 6858,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:31:06Z",
+      "side": 1,
+      "message": "A little less clever, but more obvious:\n\n```suggestion\n            VkImageAspectFlagBits aspect \u003d depthStencilIndex \u003d\u003d kUnpackedDepthIndex ? VK_IMAGE_ASPECT_DEPTH_BIT : VK_IMAGE_ASPECT_STENCIL_BIT;\n```",
+      "range": {
+        "startLine": 6857,
+        "startChar": 43,
+        "endLine": 6858,
+        "endChar": 88
+      },
+      "revId": "a38d64cd2c54fc021d286e2e3015f0dfbe686d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b51427_86d6b24d",
+        "filename": "src/libANGLE/renderer/vulkan/vk_cache_utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 6926,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:31:06Z",
+      "side": 1,
+      "message": "Acknowledged, the new code is clearer, thanks",
+      "parentUuid": "879ed2aa_b02414d6",
+      "range": {
+        "startLine": 6926,
+        "startChar": 46,
+        "endLine": 6926,
+        "endChar": 89
+      },
+      "revId": "1e6a1f64846c65e26537cc8056174cea2b0e1654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a77aa2_54a4ebfd",
