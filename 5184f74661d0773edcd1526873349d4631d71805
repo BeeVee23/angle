@@ -16,6 +16,24 @@
       "message": "Your implementation LGTM, I\u0027m not following the WebGL spec discussion too closely though.",
       "revId": "5184f74661d0773edcd1526873349d4631d71805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d940612_64799913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T18:44:05Z",
+      "side": 1,
+      "message": "I talked with Ken about it. I\u0027d like some tentative \"ok maybe probably\" on the issue before landing it. The ANGLE feature is there as a kill switch. We already have a Chrome-finchable thing to override ANGLE features, right?",
+      "parentUuid": "705924fb_58b649fd",
+      "revId": "5184f74661d0773edcd1526873349d4631d71805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
