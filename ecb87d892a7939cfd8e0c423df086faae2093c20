@@ -16,6 +16,24 @@
       "message": "I think you can simplify this change a lot. A constant is already of a specific type, so `typeId` is implicit in `constantId`. This could have been a simple hash map with `constantId` as the key.",
       "revId": "ecb87d892a7939cfd8e0c423df086faae2093c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f22b98e_50694533",
+        "filename": "src/compiler/translator/spirv/BuildSPIRV.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1169885
+      },
+      "writtenOn": "2026-04-28T18:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05cfb6a2_9425e931",
+      "revId": "ecb87d892a7939cfd8e0c423df086faae2093c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
