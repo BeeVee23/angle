@@ -34,6 +34,24 @@
       "parentUuid": "ff87a695_c1a96d13",
       "revId": "6e80f313702bb9b60a6823670a2a5da34526b869",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf62302_82ed1410",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-28T14:31:18Z",
+      "side": 1,
+      "message": "In the current state of CL, `mCount \u003d\u003d 0` is only possible with the default constructor, right? That seems error-prone because `IndexRange()` and `IndexRange(0, 0)` produce different object states.",
+      "parentUuid": "e4fa68e4_11825837",
+      "revId": "6e80f313702bb9b60a6823670a2a5da34526b869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
