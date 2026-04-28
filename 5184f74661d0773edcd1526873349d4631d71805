@@ -34,6 +34,24 @@
       "parentUuid": "705924fb_58b649fd",
       "revId": "5184f74661d0773edcd1526873349d4631d71805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae1fc6c_b6d39421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-28T18:55:55Z",
+      "side": 1,
+      "message": "Yep, the [ForceANGLEFeatures](https://source.chromium.org/chromium/chromium/src/+/main:ui/gl/gl_features.cc;l\u003d79-92;drc\u003d6ceeb35b80a791428be0c3a33c029fbe7009000a) experiment can do this.",
+      "parentUuid": "5d940612_64799913",
+      "revId": "5184f74661d0773edcd1526873349d4631d71805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
