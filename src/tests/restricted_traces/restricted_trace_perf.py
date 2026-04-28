@@ -630,7 +630,7 @@ def wait_for_test_warmup(done_event):
             return
 
 
-def collect_cpu_inst(done_event, test_fixedtime, results):
+def collect_cpu_inst(done_event, test_fixedtime, target_cpu_inst, results):
     try:
         tmp_data_file = run_adb_shell_command('mktemp /data/local/tmp/tmp.XXXXXX').strip()
 
@@ -638,18 +638,30 @@ def collect_cpu_inst(done_event, test_fixedtime, results):
         wait_for_test_warmup(done_event)
 
         if done_event.is_set():
-            logging.debug('Test finished earlier than expected by collect_cpu_inst')
+            logging.warning('Test finished earlier than expected by collect_cpu_inst')
             return
 
         # Start simpleperf record right after warmup is done
         logging.debug('Starting cpu instruction count')
 
-        # Collect cpu instructions of "com.android.angle.test:test_process"
-        run_adb_shell_command(f'''simpleperf record \
-            -o {tmp_data_file} \
-            -e instructions:u \
-            -f 4000 \
-            --app com.android.angle.test''')
+        if (target_cpu_inst == 'user'):
+            # Collect cpu instructions of "com.android.angle.test:test_process"
+            run_adb_shell_command(f'''simpleperf record \
+                -o {tmp_data_file} \
+                -e instructions:u \
+                -f 4000 \
+                -g \
+                -p $(pidof com.android.angle.test:test_process)''')
+        elif (target_cpu_inst == 'user_and_kernel'):
+            # Collect cpu instructions of "com.android.angle.test:test_process"
+            run_adb_shell_command(f'''simpleperf record \
+                -o {tmp_data_file} \
+                -e instructions \
+                -f 4000 \
+                -g \
+                -p $(pidof com.android.angle.test:test_process)''')
+        else:
+            logging.warning('The argument of --cpu-inst is wrong.')
 
         # Get the start time of simple perf to filter simpleperf data file
         start_ns = run_adb_shell_command(f'''simpleperf report-sample \
@@ -681,26 +693,29 @@ def collect_cpu_inst(done_event, test_fixedtime, results):
         perf_output = run_adb_shell_command(f'''simpleperf report \
             --sort dso \
             --print-event-count \
+            --children \
+            -g \
             --filter-file {temp_filter_file} \
             -i {tmp_data_file}''')
 
+        print(perf_output)
         perf_output = perf_output.split('\n')
-
         for line in perf_output:
             if 'Event count:' in line:
                 results['Total'] = safe_cast_float(line.split()[-1].strip())
 
             if re.search('libGLES.*_.*\.so', line):
-                if ('angle' in line):
-                    results['angle_lib'] = safe_cast_float(line.split()[-2].strip())
-                else:
-                    results['gles_lib'] = safe_cast_float(line.split()[-2].strip())
+                if ('libGLESv2_angle.so' in line):
+                    results['angle_lib'] = safe_cast_float(line.split()[-3].strip())
+                elif ("libGLESv2_samsung.so" in line or "libGLESv2_adreno.so" in line or
+                      "libGLES_mali.so" in line):
+                    results['gles_lib'] = safe_cast_float(line.split()[-3].strip())
 
             if re.search('vulkan\..*\.so', line):
-                results['vulkan_lib'] = safe_cast_float(line.split()[-2].strip())
+                results['vulkan_lib'] = safe_cast_float(line.split()[-3].strip())
 
             if 'libc.so' in line:
-                results['libc_lib'] = safe_cast_float(line.split()[-2].strip())
+                results['libc_lib'] = safe_cast_float(line.split()[-3].strip())
     finally:
         run_adb_shell_command(f'rm -f {tmp_data_file}')
         run_adb_shell_command(f'rm -f {temp_filter_file}')
@@ -999,7 +1014,7 @@ def run_traces(args):
         if args.memory:
             output_columns.extend(
                 ['gpu_mem_sustained', 'gpu_mem_peak', 'proc_mem_median', 'proc_mem_peak'])
-        if args.cpu_inst:
+        if args.cpu_inst != 'none':
             output_columns.extend([
                 'process_cpuinst', 'gfxlib_cpuinst', 'angle_cpuinst', 'vulkan_cpuinst',
                 'gles_cpuinst', 'libc_cpuinst'
@@ -1135,11 +1150,11 @@ def run_traces(args):
 
                 test = trace.split(' ')[0]
 
-                if args.cpu_inst or args.power:
+                if args.cpu_inst != 'none' or args.power:
                     run_adb_command(['logcat', '-c'])  # needed for wait_for_test_warmup
                     done_event = threading.Event()
 
-                if args.cpu_inst:
+                if args.cpu_inst != 'none':
                     assert args.fixedtime, '--cpu_inst requires --fixedtime'
                     cpu_inst_results = {
                         "Total": 0,
@@ -1150,7 +1165,7 @@ def run_traces(args):
                     }  # output arg
                     cpu_inst_thread = threading.Thread(
                         target=collect_cpu_inst,
-                        args=(done_event, float(args.fixedtime), cpu_inst_results))
+                        args=(done_event, float(args.fixedtime), args.cpu_inst, cpu_inst_results))
                     cpu_inst_thread.daemon = True
                     cpu_inst_thread.start()
 
@@ -1176,7 +1191,7 @@ def run_traces(args):
                     if screenshot_device_dir:
                         pull_screenshot(args, screenshot_device_dir, renderer)
 
-                if args.cpu_inst or args.power:
+                if args.cpu_inst != 'none' or args.power:
                     done_event.set()
 
                 process_cpuinst = 0
@@ -1185,7 +1200,7 @@ def run_traces(args):
                 vulkan_cpuinst = 0
                 gles_cpuinst = 0
                 libc_cpuinst = 0
-                if args.cpu_inst:
+                if args.cpu_inst != 'none':
                     cpu_inst_thread.join(timeout=10)
                     if cpu_inst_thread.is_alive():
                         logging.warning('collect_cpu_inst thread did not terminate')
@@ -1211,7 +1226,7 @@ def run_traces(args):
 
                         libc_cpuinst = cpu_inst_results["libc_lib"]
                         libc_cpuinst = safe_divide(libc_cpuinst, frame_count)
-
+                print("get_frame_count()", get_frame_count())
                 gpu_power, cpu_power, infra_power = 0, 0, 0
 
                 if args.power:
@@ -1886,9 +1901,8 @@ def main():
         '--power', help='Include CPU/GPU power used per trace', action='store_true', default=False)
     parser.add_argument(
         '--cpu-inst',
-        help='Include cpu instruction count of gpu user mode driver per trace',
-        action='store_true',
-        default=False)
+        help="Include cpu instruction count of process: ['none', 'user', 'user_and_kernel']",
+        default='none')
     parser.add_argument(
         '--memory',
         help='Include CPU/GPU memory used per trace',
