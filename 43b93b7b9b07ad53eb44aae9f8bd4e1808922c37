@@ -63,6 +63,30 @@
       },
       "revId": "43b93b7b9b07ad53eb44aae9f8bd4e1808922c37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681b8792_6101acec",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-28T22:23:05Z",
+      "side": 1,
+      "message": "For posterity, the CI builders look fine with this GN arg.",
+      "parentUuid": "d0ca9bde_e9325fae",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "43b93b7b9b07ad53eb44aae9f8bd4e1808922c37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
