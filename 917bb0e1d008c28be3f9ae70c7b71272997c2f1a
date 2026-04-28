@@ -16,6 +16,24 @@
       "message": "This is causing SkSL test failures where its validating when returns occur (producing a red rendered color instead of the expected green) when running on the Quadro P400 with Windows 11 using ANGLE - GL: https://skia-review.git.corp.google.com/c/skia/+/1219856 specifically https://logs.chromium.org/logs/skia/77e85d7193d4d411/+/steps/dm/0/stdout",
       "revId": "917bb0e1d008c28be3f9ae70c7b71272997c2f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0066bc_806640c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:04:21Z",
+      "side": 1,
+      "message": "Taking a look. I\u0027ll revert if this is buggy, or we add a suppression if the driver is buggy?",
+      "parentUuid": "c3c3e87b_e5a53f42",
+      "revId": "917bb0e1d008c28be3f9ae70c7b71272997c2f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
