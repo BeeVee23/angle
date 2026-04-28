@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbc80e2_8bacf601",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1595109
+      },
+      "writtenOn": "2026-04-28T18:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1978bcf2_a81ba612",
+      "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9007f648_44936975",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9736383d_85cd6e38",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10583,
+      "author": {
+        "id": 1595109
+      },
+      "writtenOn": "2026-04-28T18:01:29Z",
+      "side": 1,
+      "message": "Thanks, didn\u0027t understand the namings intially",
+      "parentUuid": "9007f648_44936975",
+      "range": {
+        "startLine": 10583,
+        "startChar": 54,
+        "endLine": 10583,
+        "endChar": 60
+      },
+      "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7bfc7c_da6bf4db",
@@ -54,6 +96,24 @@
       "writtenOn": "2026-04-28T17:41:44Z",
       "side": 1,
       "message": "I\u0027m not sure where the failure is happening yet, but failure is a crash on Pixel 8.  If possible, can you update the flow in here to use `ASSERT_EGL_SUCCESS` or similar to avoid crashing on failure?\n```\nCRITICAL:root:[ RUN      ] ImageTest.BindExternalTextureAsImage_R16_UINT_Vulkan/ES3_Vulkan\nCRITICAL:root:\nCRITICAL:root:../../src/tests/gl_tests/ImageTest.cpp:1045: Failure\nCRITICAL:root:Expected equality of these values:\nCRITICAL:root:  0\nCRITICAL:root:  AHardwareBuffer_allocate(\u0026aHardwareBufferDescription, \u0026aHardwareBuffer)\nCRITICAL:root:    Which is: -12\nCRITICAL:root:\nCRITICAL:root:../../src/tests/gl_tests/ImageTest.cpp:1081: Failure\nCRITICAL:root:Expected: (aHardwareBuffer) !\u003d (nullptr), actual: NULL vs (nullptr)\nCRITICAL:root:\nCRITICAL:root:[ CRASHED      ]\n```",
+      "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e3d524_6925de4e",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10589,
+      "author": {
+        "id": 1595109
+      },
+      "writtenOn": "2026-04-28T18:01:29Z",
+      "side": 1,
+      "message": "Added skipping on devices that cannot allocate. Many-many thanks for testing on P24!",
+      "parentUuid": "9e7bfc7c_da6bf4db",
       "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
