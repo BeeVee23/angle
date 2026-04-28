@@ -157,6 +157,30 @@
       },
       "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2aab2dc_043b7c80",
+        "filename": "infra/config/angle_v2_try.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-28T12:32:22Z",
+      "side": 1,
+      "message": "The existing setup puzzles me as well, because it somehow uses https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle/trybots.py to define both CI and Try builders.\nBut Perf trybots are then excluded here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/infra/config/legacy_builders.star;l\u003d246;drc\u003dda78f68683ccb71eafa63661cd50c9e9694680f6",
+      "parentUuid": "e3e2a035_6a94ca92",
+      "range": {
+        "startLine": 543,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 1
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
