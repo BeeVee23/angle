@@ -1347,6 +1347,8 @@ TEST_P(RobustResourceInitTestES3, DrawWithMippedTextureLastLevelInitWithCopyText
     glBindTexture(GL_TEXTURE_2D, copySrc);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kWidth >> (kMipCount - 1), kHeight >> (kMipCount - 1),
                  0, GL_RGBA, GL_UNSIGNED_BYTE, kLastMipData.data());
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
 
     GLTexture texture;
     glBindTexture(GL_TEXTURE_2D, texture);
@@ -1534,6 +1536,8 @@ TEST_P(RobustResourceInitTestES3, ReadingOutOfBoundsCopiedTextureWithUnpackBuffe
     GLTexture texAlpha;
     glBindTexture(GL_TEXTURE_2D, texAlpha);
     glCopyTexImage2D(GL_TEXTURE_2D, 0, GL_ALPHA, x, y, kTextureWidth, kTextureHeight, 0);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     EXPECT_GL_NO_ERROR();
 
     // GL_ALPHA cannot be glReadPixels, so copy into a GL_RGBA texture
@@ -3032,6 +3036,9 @@ TEST_P(RobustResourceInitTestES3, InitializeMultisampledDepthRenderbufferAfterCo
     GLTexture sourceTexture;
     glBindTexture(GL_TEXTURE_2D, sourceTexture);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, kWidth, kHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, nullptr);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+
     GLTexture destTexture;
     glBindTexture(GL_TEXTURE_2D, destTexture);
     glCopyTextureCHROMIUM(sourceTexture, 0, GL_TEXTURE_2D, destTexture, 0, GL_RGBA,
