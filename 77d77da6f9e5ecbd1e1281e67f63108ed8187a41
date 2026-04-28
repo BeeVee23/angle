@@ -93,6 +93,30 @@
       },
       "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0dab61e_a13b4129",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-28T23:18:51Z",
+      "side": 1,
+      "message": "Actually, it seems better to keep using the non-GCS approach for now. Once we\u0027re switched over to the new script for the roller, we can switch to the GCS approach atomically in one CL (I\u0027m guessing it will involve some additional changes elsewhere in the repo).\n\nI\u0027m not seeing clang being handled as a GCS dependency in Chromium\u0027s DEPS file, though. Are you maybe thinking of the sysroots? Those are handled as GCS dependencies by Chromium but installed via scripts in ANGLE.",
+      "parentUuid": "42242c6d_a235e34d",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
