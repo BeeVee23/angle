@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1978bcf2_a81ba612",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-28T17:53:17Z",
+      "side": 1,
+      "message": "nit: Please use `R16UI` and `RG16UI` format names here because `R16` refers to the normalized 16-bit format in GL. Please also prefix the line with `AHB:` (or similar) so that the change\u0027s scope is more clear.",
+      "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9007f648_44936975",
         "filename": "src/tests/gl_tests/ImageTest.cpp",
         "patchSetId": 5
