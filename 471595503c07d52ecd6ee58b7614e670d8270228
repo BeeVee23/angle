@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1812e63a_49ea8671",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1595109
+      },
+      "writtenOn": "2026-04-28T17:17:26Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "d64e0eaf_b539ed87",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 93
+      },
+      "revId": "471595503c07d52ecd6ee58b7614e670d8270228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eebc0c6d_d21444ed",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-28T16:18:13Z",
       "side": 1,
       "message": "nit: This is now duplicate logic with `Format::initImageFallback`, please add a helper to to `vk_format_utils.h` like `IsFilterableFormat()` that can be used in both places.",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 72
+      },
+      "revId": "471595503c07d52ecd6ee58b7614e670d8270228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8451db27_d6bb822c",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1595109
+      },
+      "writtenOn": "2026-04-28T17:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eebc0c6d_d21444ed",
       "range": {
         "startLine": 188,
         "startChar": 12,
