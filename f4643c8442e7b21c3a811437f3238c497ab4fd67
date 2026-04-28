@@ -116,6 +116,24 @@
       "parentUuid": "9e7bfc7c_da6bf4db",
       "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6114de_6e25eaaa",
+        "filename": "src/tests/gl_tests/ImageTest.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10589,
+      "author": {
+        "id": 1256237
+      },
+      "writtenOn": "2026-04-28T18:52:29Z",
+      "side": 1,
+      "message": "Skips sensibly on Pixel 8 now.\n\nIt is crashing on Pixel 10 though, so we\u0027ll likely need an entry in `angle_end2end_tests_expectations.txt` so it will skip on that device.  I\u0027ll kick off some tests to be sure.",
+      "parentUuid": "42e3d524_6925de4e",
+      "revId": "f4643c8442e7b21c3a811437f3238c497ab4fd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
