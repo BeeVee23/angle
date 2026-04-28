@@ -3295,7 +3295,7 @@ bool ValidateCopyTextureCHROMIUM(const Context *context,
                                  GLboolean unpackPremultiplyAlpha,
                                  GLboolean unpackUnmultiplyAlpha)
 {
-    const Texture *source = context->getTexture(sourceId);
+    Texture *source = context->getTexture(sourceId);
     if (source == nullptr)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidSourceTexture);
@@ -3305,6 +3305,11 @@ bool ValidateCopyTextureCHROMIUM(const Context *context,
     if (!IsValidCopyTextureSourceTarget(context, source->getType()))
     {
         ANGLE_VALIDATION_ERRORF(GL_INVALID_OPERATION, kInvalidInternalFormat, internalFormat);
+        return false;
+    }
+    if (!source->isSamplerComplete(context, nullptr))
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kIncompleteSourceTexture);
         return false;
     }
 
@@ -3417,7 +3422,7 @@ bool ValidateCopySubTextureCHROMIUM(const Context *context,
                                     GLboolean unpackPremultiplyAlpha,
                                     GLboolean unpackUnmultiplyAlpha)
 {
-    const Texture *source = context->getTexture(sourceId);
+    Texture *source = context->getTexture(sourceId);
     if (source == nullptr)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidSourceTexture);
@@ -3427,6 +3432,11 @@ bool ValidateCopySubTextureCHROMIUM(const Context *context,
     if (!IsValidCopyTextureSourceTarget(context, source->getType()))
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidSourceTextureType);
+        return false;
+    }
+    if (!source->isSamplerComplete(context, nullptr))
+    {
+        ANGLE_VALIDATION_ERROR(GL_INVALID_OPERATION, kIncompleteSourceTexture);
         return false;
     }
 
@@ -3480,7 +3490,7 @@ bool ValidateCopySubTextureCHROMIUM(const Context *context,
         return false;
     }
 
-    const Texture *dest = context->getTexture(destId);
+    Texture *dest = context->getTexture(destId);
     if (dest == nullptr)
     {
         ANGLE_VALIDATION_ERROR(GL_INVALID_VALUE, kInvalidDestinationTexture);
