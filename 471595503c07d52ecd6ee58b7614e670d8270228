@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534a2af5_ace20881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T16:18:13Z",
+      "side": 1,
+      "message": "Thank you for the fixes! Some drive-by comments",
+      "revId": "471595503c07d52ecd6ee58b7614e670d8270228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64e0eaf_b539ed87",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T16:18:13Z",
+      "side": 1,
+      "message": "These are non-trivial functions, it can be a little faster to put them under `?:`. At least I\u0027d suggest moving each pair to the `if` that needs it which is still readable.",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 93
+      },
+      "revId": "471595503c07d52ecd6ee58b7614e670d8270228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebc0c6d_d21444ed",
+        "filename": "src/libANGLE/renderer/vulkan/android/HardwareBufferImageSiblingVkAndroid.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T16:18:13Z",
+      "side": 1,
+      "message": "nit: This is now duplicate logic with `Format::initImageFallback`, please add a helper to to `vk_format_utils.h` like `IsFilterableFormat()` that can be used in both places.",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 72
+      },
+      "revId": "471595503c07d52ecd6ee58b7614e670d8270228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
