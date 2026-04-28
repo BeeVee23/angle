@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51eb5564_952020e9",
+        "filename": "src/compiler/translator/ValidateAST.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:39:27Z",
+      "side": 1,
+      "message": "Found `dEQP-GLES3.functional.shaders.switch.no_statement_after_label_vertex` at least that tests this.\n\nThis is where validation is done: https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/src/compiler/translator/ParseContext.cpp;l\u003d8353;drc\u003dd8ffa7447da0342d3ba77c152c3343ba633ff9f5",
+      "parentUuid": "d238ba0e_401a31b2",
+      "revId": "30f306ba7c620c94caffad6a6e137e1944e86170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "701a7e57_394555ec",
@@ -48,6 +66,30 @@
       "writtenOn": "2026-04-28T01:14:30Z",
       "side": 1,
       "message": "Can you provide a GLSL example in the comment?",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 75
+      },
+      "revId": "30f306ba7c620c94caffad6a6e137e1944e86170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5329d39_94c6e6f4",
+        "filename": "src/compiler/translator/tree_ops/PruneEmptyCases.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-28T14:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "701a7e57_394555ec",
       "range": {
         "startLine": 106,
         "startChar": 12,
