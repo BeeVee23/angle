@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56429502_7e2e8cdb",
+        "filename": "src/libANGLE/renderer/vulkan/UtilsVk.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-28T19:08:33Z",
+      "side": 1,
+      "message": "I think this is easier to read though, given aspectFlags not zero case and None not suported case are for different reasons. Separate out these two cases allows me to comment on the specific reason that Load/Store is used.",
+      "parentUuid": "7f168f5d_ae376d31",
+      "range": {
+        "startLine": 2554,
+        "startChar": 0,
+        "endLine": 2587,
+        "endChar": 9
+      },
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37d28adb_f388c6b1",
         "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2026-04-28T18:27:35Z",
       "side": 1,
       "message": "Probably a discrepancy if the driver supports STORE_OP_NONE, but not LOAD_OP_NONE. It might be best to merge the two ifs since the UtilsVk logic is also the same.\n\n(Not worth optimizing for LOAD_OP_NONE missing TBH)",
+      "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e836f6cf_74484a2c",
+        "filename": "src/tests/gl_tests/VulkanPerformanceCounterTest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1392020
+      },
+      "writtenOn": "2026-04-28T19:08:33Z",
+      "side": 1,
+      "message": "Agree, but the test has both cases, so just keep them symmetrical is not bad either, until they are merged eventually.",
+      "parentUuid": "37d28adb_f388c6b1",
       "revId": "120827f770f2fa8fc22df65e406707ca2a8894cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
