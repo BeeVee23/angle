@@ -22,6 +22,30 @@
       },
       "revId": "a82090b135a1e362f54594e26242e4d6d593392e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d9fc60_12b89dac",
+        "filename": "infra/config/main.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-28T17:30:58Z",
+      "side": 1,
+      "message": "No, the mega CQ is disable for ANGLE AFAICT. This is necessary to suppress the error that gets raised when a CI builder that is monitored by a gardening rotation does not have an equivalent trybot, as that check was added as part of the mega CQ work.",
+      "parentUuid": "5fa95520_9cf20e36",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "a82090b135a1e362f54594e26242e4d6d593392e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
