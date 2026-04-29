@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08949c4f_a8b9c290",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-29T20:52:14Z",
+      "side": 1,
+      "message": "Maybe add an assert about `count`.",
+      "revId": "dc4a275bd70dcd683b4b6513d6099365995522fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146bf05d_f851a90e",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-29T20:52:14Z",
+      "side": 1,
+      "message": "Could members be made `const`?",
+      "revId": "dc4a275bd70dcd683b4b6513d6099365995522fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356187c3_f00309af",
+        "filename": "src/common/mathutil.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1394635
+      },
+      "writtenOn": "2026-04-29T20:52:14Z",
+      "side": 1,
+      "message": "If `UINT_MAX` is not a valid index (could be enforced with struct\u0027s unit tests), the internal layout could be updated to store only two 32-bit values.",
+      "revId": "dc4a275bd70dcd683b4b6513d6099365995522fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
