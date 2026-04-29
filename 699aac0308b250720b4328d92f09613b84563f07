@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da33345_96769a3c",
+        "filename": "src/libANGLE/renderer/vulkan/vk_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:07:53Z",
+      "side": 1,
+      "message": "nit: Just to be very clear that it shouldn\u0027t normally be called:\n\n```suggestion\n    void forgetAllForeignImagesOnDeviceLoss() { mForeignImagesInUse.clear(); }\n```",
+      "revId": "699aac0308b250720b4328d92f09613b84563f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
