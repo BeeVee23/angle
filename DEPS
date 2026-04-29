@@ -54,7 +54,7 @@ vars = {
   'checkout_angle_partition_alloc': False,
 
   # Version of Chromium our Chromium-based DEPS are mirrored from.
-  'chromium_revision': 'cdb69b4c50d1a5662622c3133e39ad9c81d21aee',
+  'chromium_revision': '0637e8b6009ea8cd106a404314ab95863f5d4e52',
   # We never want to checkout chromium,
   # but need a dummy DEPS entry for the autoroller
   'dummy_checkout_chromium': False,
