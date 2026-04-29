@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9981cf80_77d3af6f",
+        "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:32:31Z",
+      "side": 1,
+      "message": "Oh, then yes? I\u0027m not sure the code is correct without clearing the map.\n\nYou can probably test it like this:\n\n* Write a shader that samples from a `samplerExternal` texture, back it by a YUV texture\n* Draw with a few variations of the program, like maybe dither on/off with an RGB565 attachment, maybe have the FBO be multisampled and turn sample shading on/off etc\n* Change the YUV texture to one with a different format.\n* Do the same draws again (hitting the same program info elements in the cache)\n  * Please verify that `ContextVk::updateActiveTextures` calls `resetLayout()` because of the YUV texture change",
+      "parentUuid": "40ea08ab_ecf9e666",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0cc2a52_c3a0331b",
         "filename": "src/libANGLE/renderer/vulkan/ProgramExecutableVk.h",
         "patchSetId": 8
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "I was using this for `std::bit_cast` to do type punning on the float constants to convert the type to uint(LiteralContextDependentNumber).\nAdded `getFloatAsLiteralConstant()` function instead.",
       "parentUuid": "edea942f_df2035c2",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31895d30_35f15f1d",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:32:31Z",
+      "side": 1,
+      "message": "Got it. In this case, we have `gl::bitCast()` you can use instead of the new helper.",
+      "parentUuid": "c75bf05e_f92973c5",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -312,6 +348,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec3bed5c_c11a3ab3",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3649,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:32:31Z",
+      "side": 1,
+      "message": "Not sure what you\u0027ve tried that didn\u0027t work, but in this very same CL you\u0027ve added 4, 5, 6 and 7 as predeclared constants",
+      "parentUuid": "4c9d80a5_2e96af23",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67a42aa5_127204e4",
         "filename": "src/libANGLE/renderer/vulkan/spv_utils.cpp",
         "patchSetId": 8
@@ -427,6 +481,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3c5681_a8ffd1f2",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:32:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f4dc9e1_53ad9599",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2d8998_92ddf970",
@@ -458,6 +530,24 @@
       "side": 1,
       "message": "The packed bits above are already aligned with no padding, if I move it there I would have to add 2 padding variables. Instead, I kept it at the end of the struct but turned it to a bit field with padding.",
       "parentUuid": "dc2d8998_92ddf970",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327c159a_260a2431",
+        "filename": "src/libANGLE/renderer/vulkan/spv_utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:32:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6c4d065b_35b38d61",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -528,6 +618,24 @@
       "side": 1,
       "message": "I updated the maxError to 1 just in case.\nThe `ditheringPixelCheck()` function does not work with 8-bit formats. This is because the framebuffer is 512x512 and we have 256 representable values, so we end up with the same pixel count \u003d 0.5, which is below the 0.7 no dither cut off. I can increase framebuffer size to 1024x1024 and add the check if you think it\u0027s needed.",
       "parentUuid": "dead9208_e3b09f3a",
+      "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b90ca60_66749e71",
+        "filename": "src/tests/gl_tests/SixteenBppTextureTest.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:32:31Z",
+      "side": 1,
+      "message": "Oh sorry I didn\u0027t mean what you had was strict, but rather what I was proposing 😊 If the tests are passing with `maxError \u003d 0`, then we can keep it that way until it fails somewhere.\n\n\u003e I can increase framebuffer size to 1024x1024 and add the check if you think it\u0027s needed.\n\nNo, it\u0027s not that important.",
+      "parentUuid": "59d84ce5_7d0e8bb9",
       "revId": "a5f3f24f626e89de1a0fc62c7bb67b21dc42cd2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
