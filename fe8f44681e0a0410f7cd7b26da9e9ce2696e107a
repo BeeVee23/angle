@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe0594a_11072e75",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-29T00:57:11Z",
+      "side": 1,
+      "message": "CI testers both got green builds. I\u0027m not sure where to verify that the perf data was uploaded/ingested properly.",
+      "parentUuid": "c17f6ef3_6872b87d",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
