@@ -1357,6 +1357,7 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
 
     // A pointer to one of the attachments for which the texture or the render buffer is not zero.
     const FramebufferAttachment *attachment = nullptr;
+    bool anyAttachmentChanged               = false;
 
     for (auto dirtyBit : dirtyBits)
     {
@@ -1371,6 +1372,7 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
                 {
                     attachment = newAttachment;
                 }
+                anyAttachmentChanged = true;
                 break;
             }
             case Framebuffer::DIRTY_BIT_STENCIL_ATTACHMENT:
@@ -1382,6 +1384,7 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
                 {
                     attachment = newAttachment;
                 }
+                anyAttachmentChanged = true;
                 break;
             }
             case Framebuffer::DIRTY_BIT_DRAW_BUFFERS:
@@ -1440,10 +1443,6 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
                     BindFramebufferAttachment(functions,
                                               static_cast<GLenum>(GL_COLOR_ATTACHMENT0 + index),
                                               newAttachment, GetFeaturesGL(context));
-                    if (newAttachment)
-                    {
-                        attachment = newAttachment;
-                    }
 
                     // Hiding an alpha channel is only supported when it's the first attachment
                     // currently. Assert that these emulated textures are not bound to a framebuffer
@@ -1451,16 +1450,22 @@ angle::Result FramebufferGL::syncState(const gl::Context *context,
                     if (index == 0)
                     {
                         mHasEmulatedAlphaAttachment =
-                            IsEmulatedAlphaChannelTextureAttachment(attachment);
+                            IsEmulatedAlphaChannelTextureAttachment(newAttachment);
                     }
-                    ASSERT(index == 0 || !IsEmulatedAlphaChannelTextureAttachment(attachment));
+                    ASSERT(index == 0 || !IsEmulatedAlphaChannelTextureAttachment(newAttachment));
+
+                    if (newAttachment)
+                    {
+                        attachment = newAttachment;
+                    }
+                    anyAttachmentChanged = true;
                 }
                 break;
             }
         }
     }
 
-    if (attachment && mState.id() == context->getState().getDrawFramebuffer()->id())
+    if (anyAttachmentChanged && mState.id() == context->getState().getDrawFramebuffer()->id())
     {
         stateManager->updateMultiviewBaseViewLayerIndexUniform(
             context->getState().getProgramExecutable(), getState());
