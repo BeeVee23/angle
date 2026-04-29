@@ -141,6 +141,30 @@
       },
       "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ac1723_01dfcd4e",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-29T15:35:48Z",
+      "side": 1,
+      "message": "Geoff mentioned he wants to get `clangd` in addition to `clang` from that GCS.",
+      "parentUuid": "fe1c4265_67d46bd1",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
