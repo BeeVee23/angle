@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf85b198_c584c18b",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-29T14:46:29Z",
+      "side": 1,
+      "message": "It does seem to be uploaded, e.g.\nhttps://angle-perf.luci.app/e?begin\u003d1777387202\u0026enable_chart_tooltip\u003dtrue\u0026end\u003d1777473602\u0026plotSummary\u003dtrue\u0026queries\u003dbuildername%3Dangle-win-x64-intel-uhd630-perf%26metric%3Dcpu_time%26test%3D100_objects_allocated_at_initialization\u0026use_titles\u003dtrue\n\nBut, there is an error reported for uploading, e.g.\nhttps://logs.chromium.org/logs/angle/buildbucket/cr-buildbucket/8683195124822078801/+/u/angle_perftests_on_Intel_0x9bc5_GPU_on_Windows_on_Windows-10/stdout\n\nLooks like the new recipe is missing this:\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle/api.py;l\u003d76;drc\u003dc4623988e11815a8111f7cea4fbaeb3e63712f25",
+      "parentUuid": "cbe0594a_11072e75",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
