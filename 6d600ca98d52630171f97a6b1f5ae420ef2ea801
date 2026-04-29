@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e951ca_c8aac27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-29T15:57:37Z",
+      "side": 1,
+      "message": "Looks like dawn already does this so you should have an auto-syncing compile_commands.json in your out dirs. You just need to symlink it to the project root.",
+      "revId": "6d600ca98d52630171f97a6b1f5ae420ef2ea801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
