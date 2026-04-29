@@ -868,21 +868,26 @@ static_assert(std::is_trivially_copyable<RangeUI>(),
 // Inclusive vertex index range [start(), end()].
 struct IndexRange
 {
-    struct Undefined
-    {};
-    IndexRange(Undefined) {}
-    IndexRange() = default;
-    IndexRange(uint32_t start, uint32_t end)
-        : mStart(start), mEnd(end), mCount(static_cast<uint64_t>(end - start) + 1)
+    // Construct an IndexRange that contains no indices.
+    static IndexRange Empty() { return IndexRange(0, 0, 0); }
+
+    // Construct an IndexRange from an inclusive [start, end] range of indices.
+    static IndexRange FromNonEmptyRange(uint32_t start, uint32_t end)
     {
-        ASSERT(start <= end);
+        return IndexRange(start, end, static_cast<uint64_t>(end - start) + 1);
     }
+
+    IndexRange(const IndexRange &other)            = default;
+    IndexRange &operator=(const IndexRange &other) = default;
+
     bool isEmpty() const { return mCount == 0; }
+
     uint32_t start() const
     {
         ASSERT(!isEmpty());
         return mStart;
     }
+
     uint32_t end() const
     {
         ASSERT(!isEmpty());
@@ -893,6 +898,12 @@ struct IndexRange
     uint64_t vertexCount() const { return mCount; }
 
   private:
+    IndexRange(uint32_t start, uint32_t end, uint64_t count)
+        : mStart(start), mEnd(end), mCount(count)
+    {
+        ASSERT(start <= end);
+    }
+
     uint32_t mStart{0};
     uint32_t mEnd{0};
 

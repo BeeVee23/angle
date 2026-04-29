@@ -1607,7 +1607,7 @@ angle::Result GetVertexRangeInfo(const gl::Context *context,
 {
     if (indexTypeOrInvalid != gl::DrawElementsType::InvalidEnum)
     {
-        gl::IndexRange indexRange;
+        gl::IndexRange indexRange = gl::IndexRange::Empty();
         ANGLE_TRY(context->getState().getVertexArray()->getIndexRange(
             context, indexTypeOrInvalid, vertexOrIndexCount, indices,
             context->getState().isPrimitiveRestartEnabled(), &indexRange));

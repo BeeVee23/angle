@@ -220,7 +220,7 @@ angle::Result VertexArrayGL::syncDrawState(const gl::Context *context,
 
     // Determine if an index buffer needs to be streamed and the range of vertices that need to be
     // copied
-    IndexRange indexRange;
+    IndexRange indexRange             = IndexRange::Empty();
     const angle::FeaturesGL &features = GetFeaturesGL(context);
     if (type != gl::DrawElementsType::InvalidEnum)
     {
@@ -230,7 +230,7 @@ angle::Result VertexArrayGL::syncDrawState(const gl::Context *context,
     else
     {
         // Not an indexed call, set the range to [first, first + count - 1]
-        indexRange = IndexRange(first, first + count - 1);
+        indexRange = IndexRange::FromNonEmptyRange(first, first + count - 1);
 
         if (features.shiftInstancedArrayDataWithOffset.enabled && first > 0)
         {

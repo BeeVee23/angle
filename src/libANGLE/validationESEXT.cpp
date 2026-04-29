@@ -564,7 +564,7 @@ bool ValidateDrawRangeElementsBaseVertexEXT(const Context *context,
     }
 
     // Note that resolving the index range is a bit slow. We should probably optimize this.
-    IndexRange indexRange{IndexRange::Undefined()};
+    IndexRange indexRange = IndexRange::Empty();
     ANGLE_VALIDATION_TRY(context->getState().getVertexArray()->getIndexRange(
         context, type, count, indices, context->getState().isPrimitiveRestartEnabled(),
         &indexRange));
@@ -792,7 +792,7 @@ bool ValidateDrawRangeElementsBaseVertexOES(const Context *context,
     }
 
     // Note that resolving the index range is a bit slow. We should probably optimize this.
-    IndexRange indexRange{IndexRange::Undefined()};
+    IndexRange indexRange = IndexRange::Empty();
     ANGLE_VALIDATION_TRY(context->getState().getVertexArray()->getIndexRange(
         context, type, count, indices, context->getState().isPrimitiveRestartEnabled(),
         &indexRange));

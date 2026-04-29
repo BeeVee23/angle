@@ -262,13 +262,13 @@ angle::Result VertexArrayWgpu::syncClientArrays(
         size_t vertexCount = 0;
         ANGLE_TRY(GetVertexRangeInfo(context, first, count, sourceDrawElementsTypeOrInvalid,
                                      indices, baseVertex, &startVertex, &vertexCount));
-        indexRange =
-            gl::IndexRange(startVertex, static_cast<GLuint>(startVertex + vertexCount - 1));
+        indexRange = gl::IndexRange::FromNonEmptyRange(
+            startVertex, static_cast<GLuint>(startVertex + vertexCount - 1));
     }
     else if (indexDataNeedsStreaming != IndexDataNeedsStreaming::None &&
              sourceDrawElementsTypeOrInvalid == gl::DrawElementsType::InvalidEnum)
     {
-        indexRange = gl::IndexRange(first, first + count - 1);
+        indexRange = gl::IndexRange::FromNonEmptyRange(first, first + count - 1);
     }
 
     // Pre-compute the total size of all streamed vertex and index data so a single staging buffer
