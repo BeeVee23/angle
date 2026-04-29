@@ -44,11 +44,10 @@ class IndexRangeCache
                   size_t count,
                   bool primitiveRestartEnabled,
                   const IndexRange &range);
-    bool findRange(DrawElementsType type,
-                   size_t offset,
-                   size_t count,
-                   bool primitiveRestartEnabled,
-                   IndexRange *outRange) const;
+    std::optional<IndexRange> findRange(DrawElementsType type,
+                                        size_t offset,
+                                        size_t count,
+                                        bool primitiveRestartEnabled) const;
 
     void invalidateRange(size_t offset, size_t size);
     void clear();
@@ -85,7 +84,7 @@ class IndexRangeInlineCache
     }
 
   private:
-    IndexRange mPayload{IndexRange::Undefined{}};
+    IndexRange mPayload = IndexRange::Empty();
     IndexRangeKey mKey;
 };
 

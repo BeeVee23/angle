@@ -7346,7 +7346,7 @@ void FrameCaptureShared::maybeCaptureDrawElementsClientData(const gl::Context *c
     const void *indices =
         call.params.getParam("indices", ParamType::TvoidConstPointer, 3).value.voidConstPointerVal;
 
-    gl::IndexRange indexRange;
+    gl::IndexRange indexRange = gl::IndexRange::Empty();
 
     bool restart = context->getState().isPrimitiveRestartEnabled();
 
