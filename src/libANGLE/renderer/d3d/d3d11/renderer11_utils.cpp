@@ -2313,24 +2313,29 @@ HRESULT SetDebugName(ID3D11DeviceChild *resource,
                      const char *internalName,
                      const std::string *khrDebugName)
 {
+    if (!resource)
+    {
+        return S_OK;
+    }
+
     // Prepend ANGLE to separate names from other components in the same process.
     std::string d3dName = "ANGLE";
-    bool sendNameToD3D  = false;
     if (internalName && internalName[0] != '\0')
     {
-        d3dName += std::string("_") + internalName;
-        sendNameToD3D = true;
+        d3dName.append("_");
+        d3dName.append(internalName);
     }
     if (khrDebugName && !khrDebugName->empty())
     {
-        d3dName += std::string("_") + *khrDebugName;
-        sendNameToD3D = true;
+        d3dName.append("_");
+        d3dName.append(*khrDebugName);
     }
-    // If both internalName and khrDebugName are empty, avoid sending the string to d3d.
-    if (sendNameToD3D)
+
+    if (d3dName.length() > 5)
     {
+        // WKPDID_D3DDebugObjectName expects the size to include the null terminator.
         return resource->SetPrivateData(WKPDID_D3DDebugObjectName,
-                                        static_cast<UINT>(d3dName.size()), d3dName.c_str());
+                                        static_cast<UINT>(d3dName.size() + 1), d3dName.c_str());
     }
     return S_OK;
 }
