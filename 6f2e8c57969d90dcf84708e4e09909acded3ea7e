@@ -16,6 +16,23 @@
       "message": "@geofflang@chromium.org and @syoussefi@chromium.org, PTAL.",
       "revId": "6f2e8c57969d90dcf84708e4e09909acded3ea7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e904b8_a9198c99",
+        "filename": "scripts/run_code_generation.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T17:13:14Z",
+      "side": 1,
+      "message": "`full_formats` is redundant now I believe, there are no `_tab_` and `_lex_` in the input (and besides, we don\u0027t format the inputs anyway), so `full_formats` is a subset of `dirty_generator_outputs`.",
+      "revId": "6f2e8c57969d90dcf84708e4e09909acded3ea7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
