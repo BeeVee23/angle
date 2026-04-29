@@ -967,7 +967,7 @@ angle::Result BufferVk::getIndexRange(const gl::Context *context,
     // Could be removed if https://github.com/KhronosGroup/Vulkan-Tools/issues/84 is fixed.
     if (renderer->isMockICDEnabled())
     {
-        *outRange = {};
+        *outRange = gl::IndexRange::Empty();
         return angle::Result::Continue;
     }
 

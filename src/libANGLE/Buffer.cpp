@@ -438,9 +438,14 @@ angle::Result Buffer::getIndexRange(const gl::Context *context,
                                     bool primitiveRestartEnabled,
                                     IndexRange *outRange) const
 {
-    if (mIndexRangeCache.findRange(type, offset, count, primitiveRestartEnabled, outRange))
     {
-        return angle::Result::Continue;
+        std::optional<IndexRange> cachedRange =
+            mIndexRangeCache.findRange(type, offset, count, primitiveRestartEnabled);
+        if (cachedRange.has_value())
+        {
+            *outRange = cachedRange.value();
+            return angle::Result::Continue;
+        }
     }
 
     ANGLE_TRY(

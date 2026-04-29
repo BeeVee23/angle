@@ -25,31 +25,22 @@ void IndexRangeCache::addRange(DrawElementsType type,
                                bool primitiveRestartEnabled,
                                const IndexRange &range)
 {
-    mIndexRangeCache[IndexRangeKey(type, offset, count, primitiveRestartEnabled)] = range;
+    mIndexRangeCache.emplace(IndexRangeKey(type, offset, count, primitiveRestartEnabled), range);
 }
 
-bool IndexRangeCache::findRange(DrawElementsType type,
-                                size_t offset,
-                                size_t count,
-                                bool primitiveRestartEnabled,
-                                IndexRange *outRange) const
+std::optional<IndexRange> IndexRangeCache::findRange(DrawElementsType type,
+                                                     size_t offset,
+                                                     size_t count,
+                                                     bool primitiveRestartEnabled) const
 {
     auto i = mIndexRangeCache.find(IndexRangeKey(type, offset, count, primitiveRestartEnabled));
     if (i != mIndexRangeCache.end())
     {
-        if (outRange)
-        {
-            *outRange = i->second;
-        }
-        return true;
+        return i->second;
     }
     else
     {
-        if (outRange)
-        {
-            *outRange = IndexRange();
-        }
-        return false;
+        return std::nullopt;
     }
 }
 
