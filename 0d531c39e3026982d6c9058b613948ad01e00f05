@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5602c570_2a88dcfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-29T16:14:21Z",
+      "side": 1,
+      "message": "I did use it once when we upgraded GCEs from 18.04 to 22.04. But it\u0027s OK, we can add an experimental builder when it will be needed again.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "0d531c39e3026982d6c9058b613948ad01e00f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5812832e_5bc24351",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
