@@ -307,7 +307,7 @@ angle::Result GetIndexTranslationDestType(const gl::Context *context,
             return angle::Result::Continue;
         }
 
-        gl::IndexRange indexRange;
+        gl::IndexRange indexRange = gl::IndexRange::Empty();
         ANGLE_TRY(context->getState().getVertexArray()->getIndexRange(
             context, indexType, indexCount, indices,
             context->getState().isPrimitiveRestartEnabled(), &indexRange));

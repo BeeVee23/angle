@@ -64,9 +64,9 @@ gl::IndexRange ComputeTypedIndexRange(const IndexType *indices,
     }
     if (!hasVertices)
     {
-        return gl::IndexRange();
+        return gl::IndexRange::Empty();
     }
-    return gl::IndexRange(minIndex, maxIndex);
+    return gl::IndexRange::FromNonEmptyRange(minIndex, maxIndex);
 }
 
 }  // anonymous namespace
@@ -717,7 +717,7 @@ IndexRange ComputeIndexRange(DrawElementsType indexType,
                                           primitiveRestartEnabled);
         default:
             UNREACHABLE();
-            return IndexRange();
+            return IndexRange::Empty();
     }
 }
 
