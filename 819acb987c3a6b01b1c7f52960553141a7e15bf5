@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c87d0d9_092ee467",
+        "filename": "src/libANGLE/Context.inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:05:49Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be in the header, does it? It\u0027s only called in `Context.cpp`.",
+      "revId": "819acb987c3a6b01b1c7f52960553141a7e15bf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
