@@ -189,6 +189,30 @@
       },
       "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddb35ed_d2c975b1",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2026-04-29T18:45:27Z",
+      "side": 1,
+      "message": "If you\u0027re alright with having two copies of clang for a period of time, we could add the GCS DEPS entry ~now (I\u0027m guessing it will live in the same `third_party/llvm-build/Release+Asserts` location as Chromium). That would allow us to confirm that rolling works as expected and for us to stage the switch over earlier instead of having to wait for the new roller script to actually be used.",
+      "parentUuid": "169d87a4_2bfd7f93",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
