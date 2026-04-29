@@ -329,7 +329,7 @@ ANGLE_INLINE angle::Result Context11::drawElementsImpl(const gl::Context *contex
 
     if (DrawCallHasDynamicAttribs(context))
     {
-        gl::IndexRange indexRange;
+        gl::IndexRange indexRange = gl::IndexRange::Empty();
         ANGLE_TRY(context->getState().getVertexArray()->getIndexRange(
             context, indexType, indexCount, indices,
             context->getState().isPrimitiveRestartEnabled(), &indexRange));
@@ -480,7 +480,7 @@ angle::Result Context11::drawElementsIndirect(const gl::Context *context,
         // We must explicitly resolve the index range for the slow-path indirect drawElements to
         // make sure we are using the correct 'baseVertex'. This parameter does not exist for the
         // direct drawElements.
-        gl::IndexRange indexRange;
+        gl::IndexRange indexRange = gl::IndexRange::Empty();
         ANGLE_TRY(context->getState().getVertexArray()->getIndexRange(
             context, type, cmd->count, indices, context->getState().isPrimitiveRestartEnabled(),
             &indexRange));

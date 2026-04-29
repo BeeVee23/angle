@@ -1503,7 +1503,7 @@ angle::Result Renderer9::drawElementsImpl(const gl::Context *context,
 
     ANGLE_TRY(applyIndexBuffer(context, indices, count, mode, type, &indexInfo));
 
-    gl::IndexRange indexRange;
+    gl::IndexRange indexRange = gl::IndexRange::Empty();
     ANGLE_TRY(context->getState().getVertexArray()->getIndexRange(
         context, type, count, indices, context->getState().isPrimitiveRestartEnabled(),
         &indexRange));
