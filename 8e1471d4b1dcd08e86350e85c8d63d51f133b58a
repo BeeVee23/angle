@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e759ab_c20e52fb",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:41:43Z",
+      "side": 0,
+      "message": "Please rename these to `unused` and `unused2` instead. Long story short, our fuzzer has a mapping of this memory to issue numbers, and reordering it causes a bunch of issues to get closed and new ones to pop up. No need for an elaborate comment like the one below, just `// This bit is unused` is fine.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 43
+      },
+      "revId": "8e1471d4b1dcd08e86350e85c8d63d51f133b58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e6162a_04572a7e",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-29T14:41:43Z",
+      "side": 0,
+      "message": "Please make sure the padding is initialized instead",
+      "revId": "8e1471d4b1dcd08e86350e85c8d63d51f133b58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
