@@ -117,6 +117,30 @@
       },
       "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1c4265_67d46bd1",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-29T15:32:19Z",
+      "side": 1,
+      "message": "Per my understanding, this is clang:\nhttps://source.chromium.org/chromium/chromium/src/+/main:DEPS;l\u003d861;drc\u003d096a734a8bd21fba57242c81d6fde72397498b77\n\nWe could copy this into ANGLE DEPS, add a GCS entry to sync and remove the git repo and the update hook.\nIt would be a bit inconvenient that we\u0027ll miss info about Clang version change (like `Clang version changed llvmorg-23-init-5669-g8a0be0bc:llvmorg-23-init-10931-g20b6ec66` in crrev.com/c/7763519) until we switch to GCS.\nOld script had special handling for this in https://source.chromium.org/chromium/chromium/src/+/main:third_party/angle/scripts/roll_chromium_deps.py;l\u003d421;drc\u003d1e34940a47101af0b5d1bbf801cb4ba264716a14.\n\nWe should migrate the sysroots to GCS as well.",
+      "parentUuid": "b0dab61e_a13b4129",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 16
+      },
+      "revId": "77d77da6f9e5ecbd1e1281e67f63108ed8187a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
