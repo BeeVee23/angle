@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdd744a_ed9245af",
+        "filename": "src/common/span.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-30T03:46:03Z",
+      "side": 1,
+      "message": "Thanks for the review, I\u0027ve taken your feedback into account and simplified the implementation by moving copy_from to be runtime-only. This allows us to completely remove the constexpr workarounds that made Patchset 1 so complex.\n\nTo maintain the security and behavior closer to chromium\u0027s version, I\u0027ve kept the overlap detection using std::less_equal. Even if we use this core utility for overlapping regions in the future, it won\u0027t lead to memory corruption.\n\nMy attempt here is to get the exact behaviour like base::span at runtime but without the C++20 compile-time complexity.",
+      "parentUuid": "58f6462b_40fd1cee",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819d9cd0_46f5335c",
@@ -425,6 +443,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "d5278af7_8e0df770",
+      "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172bbef8_b584927f",
+        "filename": "src/common/span_unittest.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-30T03:46:03Z",
+      "side": 1,
+      "message": "I\u0027ve changed copy_from to be a runtime-only method because in C++17 we lack consteval and from what Shahbaz says, i understand the compile time evaluation is not a priority.\n\nHandling potentially overlapping buffers requires pointer comparisons that are not permitted in a constexpr context without consteval.\n\nTo ensure the core utility remains safe and consistent with base::span at runtime, I\u0027ve prioritized the overlap safety logic over constexpr support.\n\nWhat do you think?",
+      "parentUuid": "6fa79d74_e417b07d",
       "revId": "6efbf8189e1142fed13b00064214201cd16efbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

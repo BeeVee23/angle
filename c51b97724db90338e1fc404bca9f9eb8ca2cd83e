@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9bf889c_02a54aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-30T03:46:03Z",
+      "side": 1,
+      "message": "Hi guys, thanks for the feedback. I\u0027ve updated this version to balance simplicity and safety while strictly adhering to C++17 constraints. Could you take a look?",
+      "revId": "c51b97724db90338e1fc404bca9f9eb8ca2cd83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

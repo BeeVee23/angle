@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9b9241_a1ad712e",
+        "filename": "scripts/code_generation_hashes/GL_CTS_(dEQP)_build_files.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-30T03:46:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3efdd3e_f7d8e91f",
+      "revId": "756a4533a9661fd249f96f19315d4f37c84e1e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df830e1d_adc6b36c",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-28T10:02:53Z",
       "side": 1,
       "message": "Why aren\u0027t we using the chromium implementation?",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "756a4533a9661fd249f96f19315d4f37c84e1e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "face7ef2_579ea314",
+        "filename": "src/common/span.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 4368520
+      },
+      "writtenOn": "2026-04-30T03:46:03Z",
+      "side": 1,
+      "message": "Because we need Angle\u0027s version to supportC C++17. I\u0027ve tried to implement `copy_from` as similar to chromum\u0027s version and being C++17 at the same time.",
+      "parentUuid": "df830e1d_adc6b36c",
       "range": {
         "startLine": 260,
         "startChar": 0,
