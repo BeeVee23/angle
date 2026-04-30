@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9cdabb_5c3d55b4",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T16:20:28Z",
+      "side": 1,
+      "message": "Could you please move these 3 builders into `perf` category?\nSomething like:\nperf|win|x64|bld\nperf|win|x64|intl\nperf|win|x64|nvda",
+      "range": {
+        "startLine": 340,
+        "startChar": 20,
+        "endLine": 340,
+        "endChar": 27
+      },
+      "revId": "ca4e9aa20e2f69d5555bfc9099a3f0049b89aa50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
