@@ -16,6 +16,115 @@
       "message": "PTAL",
       "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec32eda_d2516600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T17:17:17Z",
+      "side": 1,
+      "message": "Noticed that old roll script still has some entries which do not exist anymore:\nthird_party/proguard\nthird_party/qemu-linux-x64\nthird_party/qemu-mac-x64\n\nCould you please delete them, so that files are in sync?\nAlso delete proguard from DEPS, please.",
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e02299_09eefc62",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T17:17:17Z",
+      "side": 1,
+      "message": "I noticed this is missing:\nthird_party/android_build_tools/art\nthird_party/bazel",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6d150c_3787296b",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T17:17:17Z",
+      "side": 1,
+      "message": "Also:\nthird_party/clang-format/script",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038f743d_f505d1bf",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T17:17:17Z",
+      "side": 1,
+      "message": "This is currently synced manually due to a circular dependency.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0bd58f_3c77a2e5",
+        "filename": "scripts/roll_chromium_deps_v2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T17:17:17Z",
+      "side": 1,
+      "message": "This is currently synced manually.\nI guess should be OK to auto-sync?",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "e63613d712df3e392335bcd60b10e0792391a37d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
