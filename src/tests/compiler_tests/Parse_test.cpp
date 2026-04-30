@@ -63,7 +63,6 @@ class ParseTest : public testing::Test
     ShShaderSpec mShaderSpec = SH_WEBGL_SPEC;
 
   private:
-
     std::unique_ptr<TranslatorESSL> mTranslator;
     std::string mInfoLog;
 };
