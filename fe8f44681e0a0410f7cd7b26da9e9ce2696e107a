@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c8d858_3c9b17fe",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T15:35:20Z",
+      "side": 1,
+      "message": "I believe this can be plugged in via something similar to `got_v8_revision_cp` and `got_webrtc_revision_cp` we have in Chromium builds.\nI think these get populated somewhere here https://source.chromium.org/chromium/chromium/src/+/main:third_party/depot_tools/recipes/recipe_modules/bot_update/api.py;l\u003d658;drc\u003d883e6b91c09a762feb16c10c9fba967dfb570882\nI think this is based on gclient config, but I\u0027m not sure what exactly we are missing in https://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipe_modules/angle_v2/gclient_config.py for this to happen.",
+      "parentUuid": "e0ebeadc_4e9eb57e",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
