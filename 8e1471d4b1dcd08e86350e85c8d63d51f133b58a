@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e794f6c9_eb287078",
+        "filename": "include/GLSLANG/ShaderLang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-30T20:21:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c2e759ab_c20e52fb",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 43
+      },
+      "revId": "8e1471d4b1dcd08e86350e85c8d63d51f133b58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e6162a_04572a7e",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-29T14:41:43Z",
       "side": 0,
       "message": "Please make sure the padding is initialized instead",
+      "revId": "8e1471d4b1dcd08e86350e85c8d63d51f133b58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c6b407_cc56f326",
+        "filename": "src/libANGLE/ProgramExecutable.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 4745960
+      },
+      "writtenOn": "2026-04-30T20:21:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "88e6162a_04572a7e",
       "revId": "8e1471d4b1dcd08e86350e85c8d63d51f133b58a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
