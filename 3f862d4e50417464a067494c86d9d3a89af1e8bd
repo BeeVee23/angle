@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185719fd_fc6cb230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105284
+      },
+      "writtenOn": "2026-04-30T16:42:54Z",
+      "side": 1,
+      "message": "Kimmo do you think this is safe to remove? Looks like the only possible way it\u0027s reachable is with OS_SIMULATOR but that\u0027s not even clear.\n\nEither way, the code is buggy for most compressed formats and reads out of bounds on the source buffer.",
+      "revId": "3f862d4e50417464a067494c86d9d3a89af1e8bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
