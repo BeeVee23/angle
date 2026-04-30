@@ -487,6 +487,38 @@ TEST_P(LineLoopTestES3, UseAsUBOThenUpdateThenLineLoopUByteIndexBuffer)
     EXPECT_PIXEL_COLOR_EQ(0, 0, GLColor::green);
 }
 
+// Test glDrawArraysInstanced with a line loop, instance count 2 and a non-zero divisor.
+TEST_P(LineLoopTestES3, LineLoopDrawArraysInstancedWithDivisor)
+{
+    // http://anglebug.com/42265165: Disable D3D11 SDK Layers warnings checks.
+    ignoreD3D11SDKLayersWarnings();
+
+    static const GLfloat positions[] = {-0.5f, -0.5f, -0.5f, 0.5f, 0.5f, 0.5f, 0.5f, -0.5f,
+                                        -0.5f, -0.5f, -0.5f, 0.5f, 0.5f, 0.5f, 0.5f, -0.5f};
+
+    GLBuffer arrayBuffer;
+    glBindBuffer(GL_ARRAY_BUFFER, arrayBuffer);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(positions), positions, GL_STATIC_DRAW);
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glUseProgram(mProgram);
+
+    // Set up vertex positions
+    glBindBuffer(GL_ARRAY_BUFFER, arrayBuffer);
+    glEnableVertexAttribArray(mPositionLocation);
+    glVertexAttribPointer(mPositionLocation, 2, GL_FLOAT, GL_FALSE, 0, nullptr);
+    glVertexAttribDivisor(mPositionLocation, 2);
+
+    // Draw 2 instances of the line loop.
+    glUniform4f(mColorLocation, 0.0f, 0.0f, 1.0f, 1.0f);
+    glDrawArraysInstanced(GL_LINE_LOOP, 0, 4, 4);
+
+    ASSERT_GL_NO_ERROR();
+
+    // Verify pixels. Each instance contributes (0, 0, 0.5, 0.5).
+    checkPixels();
+}
+
 // Test that uploading data to buffer that's in use then using it for line loop elements works.
 TEST_P(LineLoopTestES3, UseAsUBOThenUpdateThenLineLoopUShortIndexBuffer)
 {
