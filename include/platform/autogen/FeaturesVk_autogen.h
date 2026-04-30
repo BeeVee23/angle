@@ -1682,6 +1682,12 @@ struct FeaturesVk : FeatureSetBase
         &members,
     };
 
+    FeatureInfo conservativeBarrierSynchronization = {
+        "conservativeBarrierSynchronization",
+        FeatureCategory::VulkanWorkarounds,
+        &members,
+    };
+
 };
 
 inline FeaturesVk::FeaturesVk()  = default;

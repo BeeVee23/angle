@@ -77,6 +77,7 @@ enum class Feature
     ClipSrcRegionForBlitFramebuffer,
     ClSerializedExecution,
     CompileJobIsThreadSafe,
+    ConservativeBarrierSynchronization,
     ConvertLowpAndMediumpFloatUniformsTo16Bits,
     CopyIOSurfaceToNonIOSurfaceForReadOptimization,
     CopyTextureToBufferForReadOptimization,

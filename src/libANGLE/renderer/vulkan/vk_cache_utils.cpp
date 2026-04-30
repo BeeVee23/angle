@@ -6581,7 +6581,8 @@ void DescriptorSetDescBuilder::updateOneStorageBuffer(
                                         &bufferHelper);
     }
     else if (bufferHelper.isLastAccessShaderWriteOnly() &&
-             (memoryBarrierBits & kBufferMemoryBarrierBits) == 0)
+             (memoryBarrierBits & kBufferMemoryBarrierBits) == 0 &&
+             !context->getFeatures().conservativeBarrierSynchronization.enabled)
     {
         // Buffer is already in shader write access, and this is not from memoryBarrier call,
         // then skip the WAW barrier since GL spec says driver is not required to insert barrier

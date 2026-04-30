@@ -2215,6 +2215,14 @@
                 "VkDevice supports the VK_EXT_shader_demote_to_helper_invocation extension"
             ],
             "issue": "http://anglebug.com/490910899"
+        },
+        {
+            "name": "conservative_barrier_synchronization",
+            "category": "Workarounds",
+            "description": [
+                "For applications that don't properly synchronize buffer access, we need to conservatively add a READ bit when it appears to be WRITE only."
+            ],
+            "issue": "https://issuetracker.google.com/419863436"
         }
     ]
 }
