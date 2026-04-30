@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdd6574_1263e3ea",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1300114
+      },
+      "writtenOn": "2026-04-30T15:32:26Z",
+      "side": 1,
+      "message": "Since programs override PPOs, might be best to make these mutually exclusive. You can ASSERT here that only one of the two is not `nullptr`, and at call site send `nullptr` for PPO if a program is bound.\n\nThen some places in validation don\u0027t have to do the `!program` check when looking at ppo.\n\nIt\u0027ll probably be safer too, could you please test this scenario if not already?\n\n* Bind PPO A (captures foo in XFB), bind program B (captures bar in XFB)\n* Begin XFB -\u003e remembers both A and B with this change\n* Draw, pause XFB\n* Unbind B\n* Resume XFB -\u003e should fail validation\n\nI believe it does actually fail validation, so your CL is correct. Just want to make sure that\u0027s tested.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "5178381151ac085c2d1264996a67c0226db6ccad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
