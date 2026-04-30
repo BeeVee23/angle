@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c14283f_d9ab0ab7",
+        "filename": "infra/config/angle_v2_ci.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001921
+      },
+      "writtenOn": "2026-04-30T16:08:32Z",
+      "side": 1,
+      "message": "Per https://source.chromium.org/chromium/chromium/src/+/main:third_party/depot_tools/recipes/recipe_modules/bot_update/resources/bot_update.py;l\u003d763;drc\u003dd501813e850ce51b1d3d4508f55bf361e685e6ab,\nlooks like this is coming from Cr-Commit-Position footer in V8 CLs.\nI guess this isn\u0027t working for ANGLE, because it is a part of Chromium repo, and not it\u0027s own repo like V8?\nMaybe we can add some custom handling for ANGLE in bot_update.py, running the src/commit_id.py script?",
+      "parentUuid": "72c8d858_3c9b17fe",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 24
+      },
+      "revId": "fe8f44681e0a0410f7cd7b26da9e9ce2696e107a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b44e808_bb1b3703",
