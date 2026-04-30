@@ -22,6 +22,30 @@
       },
       "revId": "5178381151ac085c2d1264996a67c0226db6ccad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b082995_9f948222",
+        "filename": "src/libANGLE/TransformFeedback.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1525982
+      },
+      "writtenOn": "2026-04-30T19:15:17Z",
+      "side": 1,
+      "message": "Thanks! Updated `Context::beginTransformFeedback()` to pass `nullptr` for PPO if a program is already bound, and `TransformFeedback::begin()` also asserts that one of them has to be `nullptr`.\n\nI also made a slight change to one of the existing tests to produce the scenario above.",
+      "parentUuid": "bcdd6574_1263e3ea",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "5178381151ac085c2d1264996a67c0226db6ccad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
