@@ -131,6 +131,13 @@ angle::Result TextureD3D::handleCopyImageSelfCopyRedefine(
     gl::Framebuffer *source,
     const std::function<angle::Result(const gl::Extents &)> &redefineDest)
 {
+    ANGLE_TRY(redefineDest(destExtents));
+
+    if (outside && (context->isWebGL() || context->isRobustResourceInitEnabled()))
+    {
+        ANGLE_TRY(initializeContents(context, GL_NONE, destIndex));
+    }
+
     gl::Extents fbSize = source->getReadColorAttachment()->getSize();
     gl::Rectangle clippedArea;
     if (!ClipRectangle(sourceArea, gl::Rectangle(0, 0, fbSize.width, fbSize.height), &clippedArea))
@@ -144,12 +151,12 @@ angle::Result TextureD3D::handleCopyImageSelfCopyRedefine(
     ANGLE_TRY(SnapshotReadFramebufferToImage(context, mRenderer, snapshotType, sizedInternalFormat,
                                              clippedArea, source, &sourceCopy));
 
-    ANGLE_TRY(redefineDest(destExtents));
+    // ANGLE_TRY(redefineDest(destExtents));
 
-    if (outside && (context->isWebGL() || context->isRobustResourceInitEnabled()))
-    {
-        ANGLE_TRY(initializeContents(context, GL_NONE, destIndex));
-    }
+    // if (outside && (context->isWebGL() || context->isRobustResourceInitEnabled()))
+    // {
+    //     ANGLE_TRY(initializeContents(context, GL_NONE, destIndex));
+    // }
 
     ImageD3D *destImage = nullptr;
     ANGLE_TRY(getImageAndSyncFromStorage(context, destIndex, &destImage));
