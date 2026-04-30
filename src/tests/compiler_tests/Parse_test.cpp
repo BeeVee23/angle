@@ -63,7 +63,6 @@ class ParseTest : public testing::Test
     ShShaderSpec mShaderSpec = SH_WEBGL_SPEC;
 
   private:
-
     std::unique_ptr<TranslatorESSL> mTranslator;
     std::string mInfoLog;
 };
@@ -808,4 +807,22 @@ precision mediump float;out a{float r;}o[];void main(){o[0].r=1.0; o[1].r=2.0;})
     EXPECT_TRUE(
         foundInIntermediateTree("'o' : implicitly sized arrays only allowed for tessellation "
                                 "shaders or geometry shader inputs"));
+}
+
+// https://crbug.com/499176133
+TEST_F(ParseTest, LongIdentifierAtLimit)
+{
+    mShaderSpec = SH_GLES3_SPEC;
+
+    std::string longName = "_u";
+    longName.append(1024 - 2, 'a');
+    std::string shader = R"(#version 300 es
+void main() {
+  float )" + longName + R"( = 1.0;
+})";
+
+    EXPECT_FALSE(compile(shader));
+    EXPECT_TRUE(foundErrorInIntermediateTree());
+    EXPECT_TRUE(
+        foundInIntermediateTree("identifiers beginning with `_u` must be < 1022 characters"));
 }
