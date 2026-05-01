@@ -1969,6 +1969,7 @@ angle::Result TextureVk::copySubImageImplWithTransfer(ContextVk *contextVk,
                               extents, srcSubresource, destSubresource, commandBuffer);
 
         // Stage the copy for when the image storage is actually created.
+        WARN() << "STAGE COPY 1";
         VkImageType imageType = gl_vk::GetImageType(mState.getType());
         const gl::ImageIndex stagingIndex =
             gl::ImageIndex::Make2DArrayRange(level.get(), baseLayer, layerCount);
@@ -2145,6 +2146,8 @@ angle::Result TextureVk::copySubImageImplWithDraw(ContextVk *contextVk,
 
         // Stage the copy for when the image storage is actually created.
         VkImageType imageType = gl_vk::GetImageType(mState.getType());
+
+        WARN() << "STAGE COPY 2";
         const gl::ImageIndex stagingIndex =
             gl::ImageIndex::Make2DArrayRange(level.get(), baseLayer, layerCount);
         mImage->stageSubresourceUpdateFromImage(stagingImage.release(), stagingIndex,
@@ -2175,12 +2178,14 @@ angle::Result TextureVk::setStorageImpl(ContextVk *contextVk,
     // Assume all multisample texture types must be renderable.
     if (type == gl::TextureType::_2DMultisample || type == gl::TextureType::_2DMultisampleArray)
     {
+        WARN() << "ensureRenderableWithFormat 1";
         ANGLE_TRY(ensureRenderableWithFormat(contextVk, format, nullptr));
     }
 
     // Fixed rate compression
     if (mState.getSurfaceCompressionFixedRate() != GL_SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT)
     {
+        WARN() << "ensureRenderableWithFormat 2";
         ANGLE_TRY(ensureRenderableWithFormat(contextVk, format, nullptr));
     }
 
@@ -2270,6 +2275,8 @@ angle::Result TextureVk::setStorageExternalMemory(const gl::Context *context,
                                           mFormatReinterpretability, imageCreateInfoPNext));
     mImageUsageFlags  = usageFlags;
     mImageCreateFlags = createFlags;
+
+    WARN() << "SET EXTERNAL MEMORY | USAGE FLAGS: " << mImageUsageFlags;
 
     constexpr VkImageUsageFlags kRenderableUsageFlags =
         kColorAttachmentImageFlags | VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
@@ -2397,8 +2404,11 @@ angle::Result TextureVk::setEGLImageTarget(const gl::Context *context,
 
     releaseAndDeleteImageAndViews(contextVk);
 
+    WARN() << "ATTACH TO EGL IMAGE? ";
+
     setImageHelper(contextVk, imageVk->getImage(), imageVk->getImageTextureType(),
                    imageVk->getImageLevel().get(), imageVk->getImageLayer(), false);
+    WARN() << "ATTACH TO EGL IMAGE ... DONE | " << imageVk->getImage()->getImage().getHandle();
 
     // Update ImageViewHelper's colorspace related state
     EGLenum imageColorspaceAttribute = image->getColorspaceAttribute();
@@ -2531,10 +2541,14 @@ void TextureVk::initImageUsageFlags(ContextVk *contextVk,
         // If the intended format is not renderable, don't add color attachment flags even if the
         // fallback format is.  This way, the image is more likely to be usable with
         // VK_EXT_host_image_copy.
-        if (!intendedFormat.isLUMA() ||
-            mRequiredFormatSupport == vk::ImageFormatSupport::Renderable)
+        //        if (actualFormatID != angle::FormatID::R5G6B5_UNORM)
         {
-            mImageUsageFlags |= kColorAttachmentImageFlags;
+            if (!intendedFormat.isLUMA() ||
+                mRequiredFormatSupport == vk::ImageFormatSupport::Renderable)
+            {
+                WARN() << "COLOR ATTACHMENT ADDED";
+                mImageUsageFlags |= kColorAttachmentImageFlags;
+            }
         }
     }
 }
@@ -2568,6 +2582,7 @@ void TextureVk::setImageHelper(ContextVk *contextVk,
     // don't know if other container object will render or not.
     if (!mOwnsImage && !imageHelper->isBackedByExternalMemory())
     {
+        WARN() << "SET IMAGEHELPER: REQUIRED SUPPORT -> RENDERABLE";
         mRequiredFormatSupport = vk::ImageFormatSupport::Renderable;
     }
     mEGLImageNativeType  = eglImageNativeType;
@@ -2588,6 +2603,7 @@ void TextureVk::setImageHelper(ContextVk *contextVk,
         // Inherit a few VkImage's create attributes from ImageHelper.
         mImageCreateFlags       = mImage->getCreateFlags();
         mImageUsageFlags        = mImage->getUsage();
+        WARN() << "SET IMAGEHELPER: " << mImageUsageFlags;
     }
 
     vk::Renderer *renderer = contextVk->getRenderer();
@@ -3013,6 +3029,7 @@ angle::Result TextureVk::maybeUpdateBaseMaxLevels(ContextVk *contextVk,
     {
         ASSERT(mOwnsImage);
         *updateResultOut = TextureUpdateResult::ImageRespecified;
+        WARN() << "CALLING respecifyImageStorage 1";
         return respecifyImageStorage(contextVk);
     }
 
@@ -3048,9 +3065,19 @@ angle::Result TextureVk::copyAndStageImageData(ContextVk *contextVk,
     const uint32_t levelCount = srcImage->getLevelCount();
     const uint32_t layerCount = srcImage->getLayerCount();
 
+    angle::FormatID actualFormatID = srcImage->getActualFormatID();
+    if (contextVk->getFeatures().preferBGR565ToRGB565.enabled &&
+        actualFormatID == angle::FormatID::R5G6B5_UNORM)
+    {
+        actualFormatID = angle::FormatID::B5G6R5_UNORM;
+    }
+
+    WARN() << "copyAndStageImageData | " << (uint32_t)srcImage->getActualFormatID() << " vs "
+           << (uint32_t)dstImage->getActualFormatID();
+
     ANGLE_TRY(stagingImage->get().initStaging(
         contextVk, mState.hasProtectedContent(), srcImage->getType(), srcImage->getExtents(),
-        srcImage->getIntendedFormatID(), srcImage->getActualFormatID(), srcImage->getSamples(),
+        srcImage->getIntendedFormatID(), actualFormatID, srcImage->getSamples(),
         vk::kImageUsageTransferBits, levelCount, layerCount));
 
     // Copy the src image wholly into the staging image
@@ -3213,7 +3240,9 @@ angle::Result TextureVk::respecifyImageStorage(ContextVk *contextVk)
     // First, flush any pending updates so we have good data in the current mImage
     if (mImage->hasStagedUpdatesInAllocatedLevels())
     {
+        WARN() << "respecifyImageStorage? 1";
         ANGLE_TRY(flushImageStagedUpdates(contextVk));
+        WARN() << "... END respecifyImageStorage? 1";
     }
 
     if (!mOwnsImage)
@@ -3248,6 +3277,7 @@ angle::Result TextureVk::respecifyImageStorage(ContextVk *contextVk)
 
         // Make a copy of the old image (that's being released) and stage that as an update to the
         // new image.
+        WARN() << "respecifyImageStorage? 2";
         ANGLE_TRY(copyAndStageImageData(contextVk, previousFirstAllocateLevel, srcImage, mImage));
     }
     else
@@ -3257,10 +3287,15 @@ angle::Result TextureVk::respecifyImageStorage(ContextVk *contextVk)
                 format.getActualImageFormatID(getRequiredFormatSupport()) &&
             mImage->getLevelCount() == getMipLevelCount(ImageMipLevels::EnabledLevels))
         {
+            WARN() << "respecifyImageStorage? 3";
             ANGLE_TRY(reinitImageAsRenderable(contextVk, format));
         }
         else
         {
+            WARN() << "respecifyImageStorage? 4";
+            WARN() << "( IMAGE FORMAT IS " << (uint32_t)mImage->getActualFormatID() << " vs "
+                   << (uint32_t)format.getActualImageFormatID(getRequiredFormatSupport())
+                   << " | mRFS: " << (uint32_t)getRequiredFormatSupport() << ")";
             stageSelfAsSubresourceUpdates(contextVk);
         }
         // Release the current image so that it will be recreated with the correct number of mip
@@ -3628,12 +3663,36 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
         mImageCreateFlags |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
     }
 
+    // WARN() << "CURRENT ACTUAL FORMAT: " << (uint32_t) mImage->getActualFormatID() << " | USAGE: "
+    // << mImageUsageFlags;
+    bool testVal = false;
+    if (contextVk->getFeatures().preferBGR565ToRGB565.enabled && mImage->valid() &&
+        mImage->getIntendedFormatID() == angle::FormatID::R5G6B5_UNORM &&
+        mImage->getActualFormatID() == angle::FormatID::R5G6B5_UNORM)
+    {
+        TextureUpdateResult updateResult = TextureUpdateResult::ImageUnaffected;
+        WARN() << "BGR565 CHECK " << (uint32_t)mImage->getActualFormatID() << "...";
+        ANGLE_TRY(ensureRenderable(contextVk, &updateResult));
+        WARN() << "...MARKED AS RENDERABLE " << (uint32_t)updateResult;
+
+        // ANGLE_TRY(mImage->flushAllStagedUpdates(contextVk));
+
+        if (updateResult == TextureUpdateResult::ImageRespecified)
+        {
+            WARN() << "THIS IS A TEST";
+            oldUsageFlags  = mImageUsageFlags;
+            oldCreateFlags = mImageCreateFlags;
+            testVal        = true;
+        }
+    }
+
     // Create a new image if used as attachment for the first time. This must be called before
     // prepareForGenerateMipmap since this changes the format which prepareForGenerateMipmap relies
     // on.
     if (mState.hasBeenBoundAsAttachment())
     {
         TextureUpdateResult updateResult = TextureUpdateResult::ImageUnaffected;
+        WARN() << "BOUND AS ATTACHMENT";
         ANGLE_TRY(ensureRenderable(contextVk, &updateResult));
         if (updateResult == TextureUpdateResult::ImageRespecified)
         {
@@ -3658,7 +3717,9 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
         mState.hasBeenBoundToMSRTTFramebuffer() &&
         ((mImageCreateFlags & VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT) == 0))
     {
+        WARN() << "CALLING respecifyImageStorage 2";
         ANGLE_TRY(respecifyImageStorage(contextVk));
+        WARN() << "END OF CALLING respecifyImageStorage 2";
         oldUsageFlags  = mImageUsageFlags;
         oldCreateFlags = mImageCreateFlags;
     }
@@ -3669,10 +3730,13 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
     // stageSelfAsSubresourceUpdates and then later on find out the mImageUsageFlags changed and the
     // whole thing has to be respecified.
     // Also respecify the image if format compatibility has changed.
-    if (mState.getImmutableFormat() &&
-        (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
-         oldFormatReinterpretability != mFormatReinterpretability))
+    if ((mState.getImmutableFormat() &&
+         (oldUsageFlags != mImageUsageFlags || oldCreateFlags != mImageCreateFlags ||
+          oldFormatReinterpretability != mFormatReinterpretability)) ||
+        testVal)
     {
+        WARN() << "IS THIS CALLED?";
+        WARN() << "CALLING respecifyImageStorage 3";
         ANGLE_TRY(respecifyImageStorage(contextVk));
         oldUsageFlags               = mImageUsageFlags;
         oldCreateFlags              = mImageCreateFlags;
@@ -3725,6 +3789,7 @@ angle::Result TextureVk::respecifyImageStorageIfNecessary(ContextVk *contextVk, 
         TextureHasAnyRedefinedLevels(mRedefinedLevels) || isMipmapEnabledByMinFilter ||
         isMipmapEnabledByGenerateMipmap)
     {
+        WARN() << "CALLING respecifyImageStorage 4";
         ANGLE_TRY(respecifyImageStorage(contextVk));
     }
 
@@ -4811,6 +4876,7 @@ angle::Result TextureVk::ensureMutable(ContextVk *contextVk)
 
     mImageCreateFlags |= VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT;
 
+    WARN() << "CALLING respecifyImageStorage 5";
     ANGLE_TRY(respecifyImageStorage(contextVk));
     ANGLE_TRY(ensureImageInitialized(contextVk, ImageMipLevels::EnabledLevels));
 
@@ -4820,6 +4886,7 @@ angle::Result TextureVk::ensureMutable(ContextVk *contextVk)
 angle::Result TextureVk::ensureRenderable(ContextVk *contextVk,
                                           TextureUpdateResult *updateResultOut)
 {
+    WARN() << "ensureRenderableWithFormat 3";
     return ensureRenderableWithFormat(contextVk, getBaseLevelFormat(contextVk->getRenderer()),
                                       updateResultOut);
 }
@@ -4828,11 +4895,17 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
                                                     const vk::Format &format,
                                                     TextureUpdateResult *updateResultOut)
 {
-    if (mRequiredFormatSupport == vk::ImageFormatSupport::Renderable)
+    bool isBGR565SpecialCase = contextVk->getFeatures().preferBGR565ToRGB565.enabled &&
+                               mImage->valid() &&
+                               mImage->getActualFormatID() == angle::FormatID::R5G6B5_UNORM;
+
+    if (mRequiredFormatSupport == vk::ImageFormatSupport::Renderable && !isBGR565SpecialCase)
     {
+        WARN() << "...NO NEED FOR ENSURING RENDERABLILITY";
         return angle::Result::Continue;
     }
 
+    WARN() << "ERWF: REQUIRED SUPPORT -> RENDERABLE";
     mRequiredFormatSupport = vk::ImageFormatSupport::Renderable;
     if (!mImage)
     {
@@ -4843,6 +4916,7 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
 
     if (!format.hasRenderableImageFallbackFormat())
     {
+        WARN() << "...THERE IS NO FALLBACK FOR RENDERABLILITY";
         // If there is no fallback format for renderable, then nothing to do.
         return angle::Result::Continue;
     }
@@ -4891,6 +4965,7 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
         if (mImage->hasStagedImageUpdatesWithMismatchedFormat(levelGLStart, levelGLEnd,
                                                               actualFormatID))
         {
+            WARN() << "...STAGED IMAGE UPDATES WITH MISMATCHED FORMAT?";
             angle::FormatID sampleOnlyFormatID =
                 format.getActualImageFormatID(vk::ImageFormatSupport::SampleOnly);
 
@@ -4900,6 +4975,7 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
         {
             // First try to convert any staged buffer updates from old format to new format using
             // CPU.
+            WARN() << "...REFORMAT STAGED BUFFER UPDATES?";
             ANGLE_TRY(mImage->reformatStagedBufferUpdates(contextVk, previousActualFormatID,
                                                           actualFormatID));
         }
@@ -4908,6 +4984,7 @@ angle::Result TextureVk::ensureRenderableWithFormat(ContextVk *contextVk,
     // Make sure we update mImageUsage bits
     const bool imageWasInitialized = mImage->valid();
     ANGLE_TRY(ensureImageAllocated(contextVk, format));
+    WARN() << "CALLING respecifyImageStorage 6";
     ANGLE_TRY(respecifyImageStorage(contextVk));
     if (imageWasInitialized)
     {
@@ -4941,6 +5018,7 @@ angle::Result TextureVk::ensureRenderableIfCopyTextureCannotTransfer(
             renderer, source->getImage(), dstVkFormat.getIntendedFormatID(), dstFormatID,
             dstTilingMode, unpackFlipY, unpackPremultiplyAlpha, unpackUnmultiplyAlpha))
     {
+        WARN() << "ensureRenderableWithFormat 4";
         ANGLE_TRY(ensureRenderableWithFormat(contextVk, dstVkFormat, nullptr));
     }
 
@@ -4969,6 +5047,7 @@ angle::Result TextureVk::ensureRenderableIfCopyTexImageCannotTransfer(
                                         dstIntendedFormatID, dstActualFormatID, destTilingMode,
                                         isViewportFlipY))
     {
+        WARN() << "ensureRenderableWithFormat 5";
         ANGLE_TRY(ensureRenderableWithFormat(contextVk, dstVkFormat, nullptr));
     }
 

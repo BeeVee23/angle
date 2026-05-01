@@ -466,6 +466,7 @@ void LoadRGB8ToBGR565(const ImageLoadContext &context,
                       size_t outputRowPitch,
                       size_t outputDepthPitch)
 {
+    WARN() << ANGLE_FUNCTION;
     for (size_t z = 0; z < depth; z++)
     {
         for (size_t y = 0; y < height; y++)
@@ -499,6 +500,7 @@ void LoadRGB8ToRGB565(const ImageLoadContext &context,
                       size_t outputRowPitch,
                       size_t outputDepthPitch)
 {
+    WARN() << ANGLE_FUNCTION;
     for (size_t z = 0; z < depth; z++)
     {
         for (size_t y = 0; y < height; y++)
@@ -516,6 +518,7 @@ void LoadRGB8ToRGB565(const ImageLoadContext &context,
                 auto g6    = static_cast<uint16_t>(g8 >> 2);
                 auto b5    = static_cast<uint16_t>(b8 >> 3);
                 dest[x]    = (r5 << 11) | (g6 << 5) | b5;
+                WARN() << "DATA TEST: [" << x << ", " << y << "]: " << (uint32_t)dest[x];
             }
         }
     }
@@ -532,6 +535,7 @@ void LoadRGB565ToBGR565(const ImageLoadContext &context,
                         size_t outputRowPitch,
                         size_t outputDepthPitch)
 {
+    WARN() << ANGLE_FUNCTION;
     for (size_t z = 0; z < depth; z++)
     {
         for (size_t y = 0; y < height; y++)

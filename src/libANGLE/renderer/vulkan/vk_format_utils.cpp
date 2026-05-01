@@ -154,14 +154,6 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
 {
     size_t skip                 = renderer->getFeatures().forceFallbackFormat.enabled ? 1 : 0;
 
-    // For R5G6B5, the fallback B5G6R5 is for performance reasons, and only used for some
-    // platforms by enabling the proper feature flag. Therefore, forcing format fallback should
-    // not apply to R5G6B5.
-    skip += (info[0].format == angle::FormatID::R5G6B5_UNORM &&
-             renderer->getFeatures().preferBGR565ToRGB565.enabled)
-                ? 1
-                : 0;
-
     SupportTest testFunction    = HasNonRenderableTextureFormatSupport;
     const angle::Format &format = angle::Format::Get(info[0].format);
     if (!IsFilterableFormat(format))
@@ -186,6 +178,12 @@ void Format::initImageFallback(Renderer *renderer, const ImageFormatInitInfo *in
             skip = 1;
         }
 
+        // Test: Use BGR565 instead of RGB565 only for rendering.
+        if (info[0].format == angle::FormatID::R5G6B5_UNORM &&
+            renderer->getFeatures().preferBGR565ToRGB565.enabled)
+        {
+            skip++;
+        }
         // Rendering to RGB SNORM textures is not supported on Android.
         // Compressed textures also need to perform this check.
         testFunction = HasFullTextureFormatSupport;
@@ -216,12 +214,6 @@ size_t Format::getVertexInputAlignment() const
     const angle::Format &bufferFormat = getActualBufferFormat();
     size_t pixelBytes                 = bufferFormat.pixelBytes;
     return mVkBufferFormatIsPacked ? pixelBytes : (pixelBytes / bufferFormat.channelCount);
-}
-
-LoadFunctionMap Format::GetRGB565TextureLoadFunction(const Renderer *renderer)
-{
-    ASSERT(renderer->getFeatures().preferBGR565ToRGB565.enabled);
-    return GetLoadFunctionsMap(GL_RGB565, angle::FormatID::R5G6B5_UNORM);
 }
 
 bool HasEmulatedImageChannels(const angle::Format &intendedFormat,

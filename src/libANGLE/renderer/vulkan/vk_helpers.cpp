@@ -5796,6 +5796,8 @@ angle::Result ImageHelper::initExternal(ErrorContext *context,
     ASSERT(!IsAnySubresourceContentDefined(mVkImageContentDefined));
     ASSERT(!IsAnySubresourceContentDefined(mVkImageStencilContentDefined));
 
+    WARN() << "INIT EXTERNAL: ACTUAL FORMAT IS " << (uint32_t)actualFormatID;
+
     Renderer *renderer = context->getRenderer();
 
     mImageType           = gl_vk::GetImageType(textureType);
@@ -8348,10 +8350,12 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
                                                       ApplyImageUpdate applyUpdate,
                                                       bool *updateAppliedImmediatelyOut)
 {
+    WARN() << mImage.getHandle() << " | STAGE SUBRESOURCE UPDATE " << (uint32_t)formatSupport
+           << " AND " << (uint32_t)mActualFormatID;
+
     *updateAppliedImmediatelyOut = false;
 
     const angle::Format &storageFormat = vkFormat.getActualImageFormat(formatSupport);
-    angle::FormatID storageFormatID    = storageFormat.id;
 
     size_t outputRowPitch;
     size_t outputDepthPitch;
@@ -8362,17 +8366,6 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
 
     LoadImageFunctionInfo loadFunctionInfo = vkFormat.getTextureLoadFunction(formatSupport, type);
     LoadImageFunction stencilLoadFunction  = nullptr;
-
-    // In case the flag for BGR565 usage is enabled, we should make sure that the actual format ID
-    // for the image is also BGR565. Otherwise, the loading functions for RGB565 should be used for
-    // correct data conversions.
-    if (mActualFormatID == angle::FormatID::R5G6B5_UNORM &&
-        storageFormatID == angle::FormatID::B5G6R5_UNORM)
-    {
-        ASSERT(mIntendedFormatID == angle::FormatID::R5G6B5_UNORM);
-        loadFunctionInfo = Format::GetRGB565TextureLoadFunction(contextVk->getRenderer())(type);
-        storageFormatID  = angle::FormatID::R5G6B5_UNORM;
-    }
 
     bool useComputeTransCoding = false;
     if (storageFormat.isBlock)
@@ -8400,7 +8393,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
                                            glExtents.height, &bufferImageHeight));
 
         if (contextVk->getFeatures().supportsComputeTranscodeEtcToBc.enabled &&
-            IsETCFormat(vkFormat.getIntendedFormatID()) && IsBCFormat(storageFormatID))
+            IsETCFormat(vkFormat.getIntendedFormatID()) && IsBCFormat(storageFormat.id))
         {
             useComputeTransCoding =
                 shouldUseComputeForTransCoding(vk::LevelIndex(index.getLevelIndex()));
@@ -8415,7 +8408,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
         ASSERT(storageFormat.pixelBytes != 0);
         const bool stencilOnly = formatInfo.sizedInternalFormat == GL_STENCIL_INDEX8;
 
-        if (!stencilOnly && storageFormatID == angle::FormatID::D24_UNORM_S8_UINT)
+        if (!stencilOnly && storageFormat.id == angle::FormatID::D24_UNORM_S8_UINT)
         {
             switch (type)
             {
@@ -8427,7 +8420,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
                     break;
             }
         }
-        if (!stencilOnly && storageFormatID == angle::FormatID::D32_FLOAT_S8X24_UINT)
+        if (!stencilOnly && storageFormat.id == angle::FormatID::D32_FLOAT_S8X24_UINT)
         {
             // If depth is D32FLOAT_S8, we must pack D32F tightly (no stencil) for CopyBufferToImage
             outputRowPitch = sizeof(float) * glExtents.width;
@@ -8498,6 +8491,7 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
                                           bufferRowLength, bufferImageHeight, &copied));
         if (copied)
         {
+            WARN() << "QUICK EXIT 1";
             *updateAppliedImmediatelyOut = true;
             return angle::Result::Continue;
         }
@@ -8510,8 +8504,8 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
     uint8_t *stagingPointer;
     VkDeviceSize stagingOffset;
     ANGLE_TRY(contextVk->initBufferForImageCopy(currentBuffer, allocationSize,
-                                                MemoryCoherency::CachedNonCoherent, storageFormatID,
-                                                &stagingOffset, &stagingPointer));
+                                                MemoryCoherency::CachedNonCoherent,
+                                                storageFormat.id, &stagingOffset, &stagingPointer));
 
     loadFunctionInfo.loadFunction(
         contextVk->getImageLoadContext(), glExtents.width, glExtents.height, glExtents.depth,
@@ -8551,12 +8545,14 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
             gl_vk::GetExtent(yuvInfo.planeExtent[plane], &copy.imageExtent);
             copy.imageSubresource.baseArrayLayer = 0;
             copy.imageSubresource.aspectMask     = kPlaneAspectFlags[plane];
+            WARN() << "APPEND? 1";
             appendSubresourceUpdate(
                 gl::LevelIndex(0),
-                SubresourceUpdate(stagingBuffer.get(), currentBuffer, copy, storageFormatID));
+                SubresourceUpdate(stagingBuffer.get(), currentBuffer, copy, storageFormat.id));
         }
 
         stagingBuffer.release();
+        WARN() << "QUICK EXIT 2";
         return angle::Result::Continue;
     }
 
@@ -8614,8 +8610,9 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
         stencilCopy.imageOffset                     = copy.imageOffset;
         stencilCopy.imageExtent                     = copy.imageExtent;
         stencilCopy.imageSubresource.aspectMask     = VK_IMAGE_ASPECT_STENCIL_BIT;
+        WARN() << "APPEND? 2";
         appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(stagingBuffer.get(), currentBuffer,
-                                                                 stencilCopy, storageFormatID));
+                                                                 stencilCopy, storageFormat.id));
 
         aspectFlags &= ~VK_IMAGE_ASPECT_STENCIL_BIT;
     }
@@ -8638,10 +8635,11 @@ angle::Result ImageHelper::stageSubresourceUpdateImpl(ContextVk *contextVk,
     if (aspectFlags)
     {
         copy.imageSubresource.aspectMask = aspectFlags;
+        WARN() << this << " | APPEND? 3 " << (uint32_t)storageFormat.id;
         appendSubresourceUpdate(
             updateLevelGL, SubresourceUpdate(stagingBuffer.get(), currentBuffer, copy,
                                              useComputeTransCoding ? vkFormat.getIntendedFormatID()
-                                                                   : storageFormatID));
+                                                                   : storageFormat.id));
         pruneSupersededUpdatesForLevel(contextVk, updateLevelGL, PruneReason::MemoryOptimization);
     }
 
@@ -9278,11 +9276,13 @@ angle::Result ImageHelper::stagePartialClear(ContextVk *contextVk,
         const gl::ImageIndex index = gl::ImageIndex::MakeFromType(
             textureType, levelIndexGL, 0, useLayerAsDepth ? clearArea.depth : 1);
 
+        WARN() << "APPEND? 4";
         appendSubresourceUpdate(gl::LevelIndex(levelIndexGL),
                                 SubresourceUpdate(aspectFlags, clearValue, index));
     }
     else
     {
+        WARN() << "APPEND? 5";
         appendSubresourceUpdate(gl::LevelIndex(levelIndexGL),
                                 SubresourceUpdate(aspectFlags, clearValue, textureType,
                                                   levelIndexGL, layerIndex, layerCount, clearArea));
@@ -9352,6 +9352,7 @@ angle::Result ImageHelper::stageSubresourceUpdateAndGetData(ContextVk *contextVk
     gl_vk::GetOffset(offset, &copy.imageOffset);
     gl_vk::GetExtent(glExtents, &copy.imageExtent);
 
+    WARN() << "APPEND? 6";
     appendSubresourceUpdate(
         updateLevelGL, SubresourceUpdate(stagingBuffer.release(), currentBuffer, copy, formatID));
     return angle::Result::Continue;
@@ -9460,6 +9461,7 @@ angle::Result ImageHelper::stageSubresourceUpdateFromFramebuffer(
     gl_vk::GetExtent(dstExtent, &copyToImage.imageExtent);
 
     // 3- enqueue the destination image subresource update
+    WARN() << "APPEND? 7";
     appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(stagingBuffer.release(), currentBuffer,
                                                              copyToImage, storageFormat.id));
 
@@ -9511,6 +9513,8 @@ void ImageHelper::stageSubresourceUpdateFromImage(RefCounted<ImageHelper> *image
     gl_vk::GetOffset(destOffset, &copyToImage.dstOffset);
     gl_vk::GetExtent(glExtents, &copyToImage.extent);
 
+    WARN() << "APPEND? 8 " << (uint32_t)image->get().getActualFormatID() << " vs "
+           << (uint32_t)mActualFormatID;
     appendSubresourceUpdate(
         updateLevelGL, SubresourceUpdate(image, copyToImage, image->get().getActualFormatID()));
 }
@@ -9524,6 +9528,7 @@ void ImageHelper::stageSubresourceUpdatesFromAllImageLevels(RefCounted<ImageHelp
         const gl::ImageIndex index =
             gl::ImageIndex::Make2DArrayRange(levelGL.get(), 0, image->get().getLayerCount());
 
+        WARN() << "STAGE ALL LEVELS";
         stageSubresourceUpdateFromImage(image, index, levelVk, 0, gl::kOffsetZero,
                                         image->get().getLevelExtents(levelVk),
                                         image->get().getType(), image->get().getType());
@@ -9535,6 +9540,7 @@ void ImageHelper::stageClear(const gl::ImageIndex &index,
                              const VkClearValue &clearValue)
 {
     gl::LevelIndex updateLevelGL(index.getLevelIndex());
+    WARN() << "APPEND? 9";
     appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
 }
 
@@ -9543,6 +9549,7 @@ void ImageHelper::stageRobustResourceClear(const gl::ImageIndex &index,
 {
     ASSERT(mActualFormatID != angle::FormatID::NONE);
     VkClearValue clearValue = GetRobustResourceClearValue(getIntendedFormat(), getActualFormat());
+    WARN() << "APPEND? 10";
 
     gl::LevelIndex updateLevelGL(index.getLevelIndex());
     appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
@@ -9608,12 +9615,14 @@ angle::Result ImageHelper::stageResourceClearWithFormat(ContextVk *contextVk,
         copyRegion.imageSubresource.layerCount     = index.getLayerCount();
 
         // The update structure owns the staging buffer.
+        WARN() << "APPEND? 11";
         appendSubresourceUpdate(
             updateLevelGL,
             SubresourceUpdate(stagingBuffer.release(), currentBuffer, copyRegion, imageFormat.id));
     }
     else
     {
+        WARN() << "APPEND? 12";
         appendSubresourceUpdate(updateLevelGL, SubresourceUpdate(aspectFlags, clearValue, index));
     }
 
@@ -9851,6 +9860,7 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
                     const gl::ImageIndex index =
                         gl::ImageIndex::Make2DArrayRange(levelGL.get(), face, 1);
 
+                    WARN() << "STAGE SELF | IMAGE (PROBABLY NOT THIS)";
                     stageSubresourceUpdateFromImage(prevImage.get(), index, levelVk, face,
                                                     gl::kOffsetZero, getLevelExtents(levelVk),
                                                     mImageType, mImageType);
@@ -9862,6 +9872,7 @@ void ImageHelper::stageSelfAsSubresourceUpdates(
             const gl::ImageIndex index =
                 gl::ImageIndex::Make2DArrayRange(levelGL.get(), 0, mLayerCount);
 
+            WARN() << "STAGE SELF | IMAGE";
             stageSubresourceUpdateFromImage(prevImage.get(), index, levelVk, 0, gl::kOffsetZero,
                                             getLevelExtents(levelVk), mImageType, mImageType);
         }
@@ -9996,6 +10007,8 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                                                   uint32_t layerEnd,
                                                   const gl::TexLevelMask &skipLevelsAllFaces)
 {
+
+    WARN() << "FLUSH STAGED UPDATES IMPL";
     Renderer *renderer = contextVk->getRenderer();
 
     const angle::FormatID &actualformat   = getActualFormatID();
@@ -10060,6 +10073,7 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
 
         for (SubresourceUpdate &update : *levelUpdates)
         {
+            WARN() << "PREPARING UPDATE...";
             ASSERT(IsClearOfAllChannels(update.updateSource) ||
                    (update.updateSource == UpdateSource::ClearPartial) ||
                    (update.updateSource == UpdateSource::Buffer &&
@@ -10110,6 +10124,7 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                 {
                     if (!transCoding && !isDataFormatMatchForCopy(update.data.buffer.formatID))
                     {
+                        FATAL() << "SKIP BUFFER UPDATE";
                         // TODO: http://anglebug.com/42264884, we should handle this in higher level
                         // code. If we have incompatible updates, skip but keep it.
                         updatesToKeep.emplace_back(std::move(update));
@@ -10123,6 +10138,7 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                 {
                     if (!isDataFormatMatchForCopy(update.data.image.formatID))
                     {
+                        FATAL() << "SKIP IMAGE UPDATE";
                         // If we have incompatible updates, skip but keep it.
                         updatesToKeep.emplace_back(std::move(update));
                         continue;
@@ -10190,6 +10206,11 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                         params.layer      = updateBaseLayer;
                         ANGLE_TRY(contextVk->getUtils().clearTexture(contextVk, this, params));
                     }
+                    WARN() << "CLEAR UPDATE..." << update.data.clear.value.color.float32[0] << " "
+                           << update.data.clear.value.color.float32[1] << " "
+                           << update.data.clear.value.color.float32[2] << " "
+                           << update.data.clear.value.color.float32[3];
+
                     contextVk->getPerfCounters().fullImageClears++;
                     // Remember the latest operation is a clear call.  Note that the tracked level
                     // is the GL level.
@@ -10242,6 +10263,7 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                 }
                 case UpdateSource::Buffer:
                 {
+                    WARN() << "BUFFER UPDATE...";
                     BufferUpdate &bufferUpdate = update.data.buffer;
 
                     BufferHelper *currentBuffer = bufferUpdate.bufferHelper;
@@ -10264,6 +10286,9 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                         bufferAccess.onBufferTransferRead(currentBuffer);
                         ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper(
                             bufferAccess, &commandBuffer));
+                        WARN() << "COPY BUFFER TO IMAGE | BUFFER "
+                               << currentBuffer->getBuffer().getHandle() << " -> IMAGE "
+                               << mImage.getHandle();
                         commandBuffer->getCommandBuffer().copyBufferToImage(
                             currentBuffer->getBuffer().getHandle(), mImage,
                             getCurrentLayout(renderer), 1, copyRegion);
@@ -10282,16 +10307,23 @@ angle::Result ImageHelper::flushStagedUpdatesImpl(ContextVk *contextVk,
                         ANGLE_TRY(
                             contextVk->getOutsideRenderPassCommandBufferHelper({}, &commandBuffer));
                     }
+                    WARN() << this << " | ...BUFFER UPDATE DONE " << copyRegion->imageExtent.width
+                           << " " << copyRegion->imageExtent.height << " "
+                           << copyRegion->imageExtent.depth;
                     break;
                 }
                 case UpdateSource::Image:
                 {
+                    WARN() << "IMAGE UPDATE...";
                     CommandResources imageAccess;
                     imageAccess.onImageTransferRead(aspectFlags, &update.refCounted.image->get());
                     ANGLE_TRY(contextVk->getOutsideRenderPassCommandBufferHelper(imageAccess,
                                                                                  &commandBuffer));
 
                     VkImageCopy *copyRegion = &update.data.image.copyRegion;
+                    WARN() << "COPY IMAGE TO IMAGE | "
+                           << update.refCounted.image->get().getImage().getHandle() << " -> IMAGE "
+                           << mImage.getHandle();
                     commandBuffer->getCommandBuffer().copyImage(
                         update.refCounted.image->get().getImage(),
                         update.refCounted.image->get().getCurrentLayout(renderer), mImage,
@@ -10333,10 +10365,12 @@ angle::Result ImageHelper::flushStagedUpdates(ContextVk *contextVk,
                                               uint32_t layerEnd,
                                               const gl::CubeFaceArray<gl::TexLevelMask> &skipLevels)
 {
+    WARN() << "FLUSH STAGED UPDATES";
     Renderer *renderer = contextVk->getRenderer();
 
     if (!hasStagedUpdatesInLevels(levelGLStart, levelGLEnd))
     {
+        WARN() << "NO STAGED UPDATES";
         return angle::Result::Continue;
     }
 
@@ -10655,6 +10689,7 @@ void ImageHelper::pruneSupersededUpdatesForLevel(ContextVk *contextVk,
                                  mTotalStagedBufferUpdateSize < kSubresourceUpdateSizeBeforePruning;
     if (updateCount == 1 || (reason == PruneReason::MemoryOptimization && withinThreshold))
     {
+        WARN() << "...NO";
         return;
     }
 
@@ -10668,6 +10703,7 @@ void ImageHelper::pruneSupersededUpdatesForLevelImpl(ContextVk *contextVk,
     SubresourceUpdates *levelUpdates = getLevelUpdates(level);
     if (levelUpdates == nullptr || levelUpdates->size() == 0)
     {
+        WARN() << "STILL NO";
         return;
     }
 
@@ -10744,6 +10780,7 @@ void ImageHelper::pruneSupersededUpdatesForLevelImpl(ContextVk *contextVk,
             }
 
             // Release the superseded update
+            WARN() << "...UPDATE RELEASED";
             update.release(contextVk->getRenderer());
 
             // Update pruning size
@@ -10761,6 +10798,7 @@ void ImageHelper::pruneSupersededUpdatesForLevelImpl(ContextVk *contextVk,
             {
                 boundingBox[aspectIndex] = currentUpdateBox;
             }
+            WARN() << "...UPDATE NOT RELEASED";
             return false;
         }
     };
@@ -10771,6 +10809,8 @@ void ImageHelper::pruneSupersededUpdatesForLevelImpl(ContextVk *contextVk,
 
     // Update total staging buffer size
     mTotalStagedBufferUpdateSize -= supersededUpdateSize;
+
+    WARN() << "...REMOVED UPDATES: " << supersededUpdateSize;
 
     assertSubresourceUpdateRefCountsConsistent();
 }
@@ -10791,6 +10831,7 @@ void ImageHelper::removeSupersededUpdates(ContextVk *contextVk,
             continue;
         }
 
+        WARN() << "REMOVE UPDATES?";
         pruneSupersededUpdatesForLevel(contextVk, levelGL, PruneReason::MinimizeWorkBeforeFlush);
     }
 }
