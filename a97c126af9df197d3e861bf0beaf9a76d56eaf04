@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7801f1ac_424ddf8a",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-01T21:18:42Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 728,
+        "startChar": 8,
+        "endLine": 728,
+        "endChar": 42
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1475e1b2_ecd9bda2",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-01T21:18:42Z",
+      "side": 1,
+      "message": "This code just got moved up into a higher scope.",
+      "range": {
+        "startLine": 819,
+        "startChar": 0,
+        "endLine": 850,
+        "endChar": 5
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2cca60_28ddf2b3",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-01T21:18:42Z",
+      "side": 1,
+      "message": "This is the code of the change here. Rather check if we\u0027re self-copying within the `if (ClipRectangle(...))` code below, we need to check it earlier to make sure we handle resizing the target buffer to `sourceArea` regardless. This is moved to a function to match the D3D11 implementation.",
+      "range": {
+        "startLine": 852,
+        "startChar": 4,
+        "endLine": 856,
+        "endChar": 74
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cdcccb4_93db9e6f",
+        "filename": "src/libANGLE/renderer/gl/TextureGL.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1369468
+      },
+      "writtenOn": "2026-05-01T21:18:42Z",
+      "side": 1,
+      "message": "This is the only eary return in this function. It seemed a bit gross to have to put the whole rest of this function in an else block. Plus, the D3D11 code early returns. However, this function does two things at the bottom:\n\n```\n    if (features.flushBeforeDeleteTextureIfCopiedTo.enabled)\n    {\n        contextGL-\u003esetNeedsFlushBeforeDeleteTextures();\n    }\n\n    contextGL-\u003emarkWorkSubmitted();\n```\n\nI don\u0027t *think* we need to do the `setNeedsFlushBeforeDeleteTextures` for self copy, but correct me if I\u0027m wrong.\n\nAnother option would be to move the `if (isSelfCopy)` below `if (requiresInitialization)`, which I _think_ would be fine, and then we could `else if (ClipRectangle(...))`.",
+      "range": {
+        "startLine": 858,
+        "startChar": 8,
+        "endLine": 858,
+        "endChar": 39
+      },
+      "revId": "a97c126af9df197d3e861bf0beaf9a76d56eaf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
